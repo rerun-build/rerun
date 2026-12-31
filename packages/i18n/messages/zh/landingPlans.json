@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "价格",
+        "title": "<line>每个<chip>同事</chip>全包含，</line><line>用您已付费的 AI。</line>",
+        "line": "Pro 帮您经营自家业务。白标让 Rerun 以您的品牌服务客户。企业版按您的需求打造。",
+        "trialLine": "Pro 和白标均可试用 {trialDays} 天。今天付 {free}，第 {trialDays} 天前取消则分文不付。",
+        "billingPeriod": "计费周期",
+        "monthly": "按月",
+        "yearly": "按年",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/月",
+        "recommended": "推荐",
+        "included": "已含",
+        "addOnsTitle": "可选附加项",
+        "machineSpec": "{vcpus} vCPU、{memory} GB、{disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {年} other {月}}/每{per, select, number {个号码} other {个账号}}",
+        "pro": {
+            "name": "Pro",
+            "line": "为您的业务：团队与同事并肩工作。",
+            "monthlyNote": "每个工作区，按月计费。",
+            "yearlyNote": "每年一次付 {total}，省 {saving}。",
+            "cta": "以 {free} 试用 {trialDays} 天",
+            "terms": "今天 {free}，之后 {price}/月。随时取消。",
+            "yearlyTerms": "今天 {free}，之后 {total}/年。随时取消。",
+            "rows": {
+                "models": "自带您选的 AI",
+                "unlimited": "同事、运行和席位不限量",
+                "machine": "专属私有机器，24/7 在线",
+                "apps": "{connectors} 款应用，支持 MCP 和 API",
+                "chat": "同事入驻您的 Slack 和 Telegram",
+                "devices": "Mac、Windows、iPhone、Android 应用",
+                "credits": "每月 {credits} Rerun 积分"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "哪些不限量",
+                    "title": "哪些不限量",
+                    "lines": {
+                        "1": "同事和队友：不设上限，不收席位费。",
+                        "2": "运行：从不计次，不按任务收费。",
+                        "3": "同事的用量来自您的 AI 订阅（按其限额）或 Rerun 积分。"
+                    }
+                },
+                "machine": {
+                    "open": "同事在哪里运行",
+                    "lines": {
+                        "1": "专属您工作区的云电脑（{machine}），昼夜在线，合上笔记本也照常。",
+                        "2": "更大配置见下方。"
+                    }
+                },
+                "chat": {
+                    "open": "同事如何加入 Slack 和 Telegram",
+                    "lines": {
+                        "1": "同事以独立应用身份加入您的 Slack。@ 它或私信，它在话题里回复。",
+                        "2": "每位同事都有自己的 Telegram 机器人。私聊或群聊，发文字或语音，就在同一聊天里回复。"
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "同事用您的 LinkedIn 拓客：发消息、发邀请、搜人脉。有回复即唤醒它。"
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "同事用您的 WhatsApp 号码回复：文字、文件、语音。新消息即唤醒它。"
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "白标",
+            "line": "面向以自有品牌向客户销售 AI 的人。",
+            "from": "低至",
+            "note": "{min} 个客户工作区起每个 {start}，{floorFrom} 个起低至 {floor}。按月。",
+            "monthlyOnly": "仅按月",
+            "page": "查看白标页面",
+            "rows": {
+                "brand": "白标，用您自己的品牌",
+                "workspaces": "每位客户一个私有工作区",
+                "buildOnce": "一次搭建，装进每个客户",
+                "unlimited": "每个客户同事和用户不限量",
+                "access": "设定每位客户能看什么",
+                "ai": "用客户的 AI 订阅或您的积分运行",
+                "billing": "客户按您定的价格付给您"
+            },
+            "info": {
+                "brand": {
+                    "open": "哪些带您的品牌",
+                    "lines": {
+                        "1": "应用、邮件和每个同事，都用您的名称、Logo、颜色、域名和支持邮箱。",
+                        "2": "您专属的手机和桌面应用：见下方。"
+                    }
+                },
+                "access": {
+                    "open": "每位客户能看什么",
+                    "lines": {
+                        "1": "完全访问、标准或仅使用。",
+                        "2": "将每个同事的设置设为编辑、查看或隐藏。"
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "您品牌的手机应用",
+                    "price": "{price}/年 · iPhone 和 Android",
+                    "info": "您的应用上架 App Store 和 Google Play，带您的名称、图标和颜色。我们构建、测试、发布；您提供 D-U-N-S 编号及 Apple、Google 账号。"
+                },
+                "desktop": {
+                    "label": "您品牌的桌面应用",
+                    "price": "{price}/年 · Mac、Windows、Linux",
+                    "info": "您的 Mac、Windows、Linux 应用，带您的名称、图标和颜色。我们构建测试；Windows 版由您签名。"
+                },
+                "note": "两款应用：{both}/年，免安装费（{setup}）。或 {bothMonthly}/月，安装费一次付清，承诺期 {commitmentMonths} 个月。"
+            },
+            "cta": "以 {free} 试用 {trialDays} 天"
+        },
+        "enterprise": {
+            "name": "企业版",
+            "line": "面向有自有基础设施和安全要求的机构。",
+            "price": "定制",
+            "note": "按您的要求，与您共建。",
+            "cta": "联系我们",
+            "terms": "发信至 {email}",
+            "lead": "包含 Pro 全部功能，另加：",
+            "rows": {
+                "hosting": "自托管或专用服务器",
+                "sso": "单点登录（SSO）",
+                "sla": "可用性 SLA",
+                "support": "专属支持"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "积分有何用",
+                "title": "积分可选",
+                "subtitle": "用您自己的 AI，同事在模型上零消耗。",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun 自带 AI",
+                        "detail": "基于 Claude 模型"
+                    },
+                    "data": {
+                        "label": "付费数据",
+                        "detail": "工作邮箱、SEO、社交资料"
+                    }
+                },
+                "spends": "积分",
+                "docs": "积分如何运作"
+            },
+            "clientCredit": {
+                "open": "AI 费用谁付",
+                "title": "不含积分",
+                "subtitle": "每位客户用自己的 ChatGPT 或 Claude 订阅登录，或用您发放的积分。一个订阅不能多客户共用。",
+                "rows": {
+                    "reserve": {
+                        "label": "积分储备",
+                        "detail": "{min} 至 {max}，永不过期"
+                    },
+                    "key": {
+                        "label": "您的 OpenRouter 密钥",
+                        "detail": "可为每位客户设月度上限"
+                    }
+                },
+                "docs": "客户积分如何运作"
+            }
+        }
+    },
+    "grid": {
+        "title": "逐项对比所有方案。",
+        "line": "Rerun 的全部功能，按方案列出。新功能一上线，表格即自动更新。",
+        "show": "方案",
+        "groups": {
+            "plan": "方案",
+            "brand": "您的品牌",
+            "features": "每个同事都能做什么",
+            "extras": "付费附加项",
+            "trust": "安全与支持",
+            "new": "最新上线"
+        },
+        "extrasNote": "附加项无年付优惠。",
+        "seeFeatures": "查看全部 {count} 项功能",
+        "hideFeatures": "收起部分功能",
+        "newBadge": "新",
+        "unlimited": "不限",
+        "onRequest": "按需",
+        "custom": "定制",
+        "included": "已含",
+        "notIncluded": "不含",
+        "optional": "可选",
+        "optionalChiefOfStaff": "默认关闭。您按客户逐个开启。",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "免费试用",
+                    "info": "绑卡即开始试用，今天扣款 {free}。第 {trialDays} 天前取消，分文不付。",
+                    "pro": "{days, plural, other {# 天}} · {coworkers, plural, other {# 位同事}} · {credits} 积分",
+                    "whiteLabel": "{days, plural, other {# 天}} · {workspaces, plural, other {# 个客户工作区}}"
+                },
+                "coworkers": {
+                    "label": "同事",
+                    "info": "活有多少，同事就建多少。试用期可同时运行 {count} 位。"
+                },
+                "team": {
+                    "label": "队友",
+                    "info": "邀请所有合作伙伴，无人需付席位费。"
+                },
+                "runs": {
+                    "label": "运行",
+                    "info": "同事可全天候每小时运行，运行从不计次。"
+                },
+                "workspaces": {
+                    "label": "工作区",
+                    "info": "一个工作区对应一项业务：它的同事、成员、应用和云端机器。",
+                    "whiteLabel": "{min} 至 {max}+"
+                },
+                "credits": {
+                    "label": "内含 Rerun 积分",
+                    "info": "积分用于 Rerun 模型和付费数据。用您自己 AI 的同事零消耗。",
+                    "pro": "每月 {credits}",
+                    "whiteLabel": "另购，{price} 起"
+                },
+                "ownAi": {
+                    "label": "自带 AI",
+                    "info": "用 ChatGPT、Claude、Grok、Microsoft 365 Copilot 登录，或加 API 密钥"
+                },
+                "machine": {
+                    "label": "私有机器，24/7 在线",
+                    "info": "专属您工作区的云电脑，昼夜在线，合上笔记本也照常。",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "更大机器",
+                    "info": "重活需要更强算力。Small 已含，Medium 和 Large 按月付费。",
+                    "cell": "+{medium} 或 +{large}/月"
+                },
+                "apps": {
+                    "label": "应用",
+                    "info": "内含 {count}+ 款应用，其他工具可经 MCP 或 API 接入。",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack 和 Telegram",
+                    "info": "同事以独立应用加入您的 Slack，或拥有自己的 Telegram 机器人。不另收费。"
+                },
+                "nativeApps": {
+                    "label": "Mac、Windows、iPhone、Android 应用",
+                    "info": "在电脑或手机上与同事协作。"
+                },
+                "templates": {
+                    "label": "模板",
+                    "info": "模板库里的模板全部包含。"
+                },
+                "billing": {
+                    "label": "计费",
+                    "info": "随时在“账单”中取消。",
+                    "pro": "按月或按年",
+                    "whiteLabel": "按月"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "您的名称和 Logo",
+                    "info": "客户在网页应用里看到您的名称和 Logo。"
+                },
+                "domain": {
+                    "label": "您自己的域名",
+                    "info": "客户在您的网址打开应用。"
+                },
+                "emails": {
+                    "label": "从您的域名发邮件",
+                    "info": "邀请和通知从您的域名发给客户。"
+                },
+                "clients": {
+                    "label": "客户工作区",
+                    "info": "{min}个每个{from}，{breakAt}个{breakPrice}，{floorFrom}个起{floor}。超{max}请联系。",
+                    "cell": "每个 {from} 至 {floor}"
+                },
+                "console": {
+                    "label": "一个控制台",
+                    "info": "一处查看和管理所有客户。"
+                },
+                "templates": {
+                    "label": "面向所有客户的模板",
+                    "info": "同事搭建一次，复制到任意客户工作区。"
+                },
+                "access": {
+                    "label": "按客户设权限",
+                    "info": "逐个客户决定可查看和修改的内容。"
+                },
+                "api": {
+                    "label": "组织 API 和 webhook",
+                    "info": "用您自己的工具创建和运营客户工作区。"
+                },
+                "apps": {
+                    "label": "品牌应用",
+                    "info": "您的手机和电脑应用。手机 {mobile}，桌面 {desktop}，两者 {pack}/年，免安装费（{setup}）。或按月付，承诺 {commitmentMonths} 个月：手机 {mobileMonthly}、桌面 {desktopMonthly}、两者 {packMonthly}/月，另付一次安装费（{setup}，仅桌面为 {desktopSetup}）。",
+                    "cell": "{price}/年起"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "让同事用您本人的 LinkedIn 账号工作。按账号计。",
+                    "cell": "{price}/月/账号"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "让同事用您的 WhatsApp 号码与人沟通。按号码计。",
+                    "cell": "{price}/月/号码"
+                },
+                "storage": {
+                    "label": "额外存储",
+                    "info": "按包为工作区机器扩容，按月付费。",
+                    "cell": "{price}/月/{size} GB"
+                },
+                "pack": {
+                    "label": "积分包",
+                    "info": "{credits} 积分 {price}，一次付清，永不过期。",
+                    "cell": "{price} = {credits} 积分"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "每个工作区一台私有机器",
+                    "info": "每个工作区跑在独立私有机器上，与其他客户隔离。"
+                },
+                "backups": {
+                    "label": "每晚备份",
+                    "info": "您的工作区每晚备份。"
+                },
+                "twoStep": {
+                    "label": "两步验证",
+                    "info": "登录时多一步验证，保护每个账号。"
+                },
+                "openSource": {
+                    "label": "开源",
+                    "info": "Rerun 代码按 AGPL-3.0 公开。"
+                },
+                "selfHosted": {
+                    "label": "为您自托管",
+                    "info": "Rerun 运行在您自己的服务器上，我们协助部署。"
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "团队经公司身份提供商登录。"
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "对可用性和响应时间的书面承诺。"
+                },
+                "support": {
+                    "label": "专属支持",
+                    "info": "直达 Rerun 开发团队。"
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "积分、方案和白标，一次讲清。",
+        "tabs": {
+            "whiteLabel": "白标"
+        },
+        "items": {
+            "payCredits": {
+                "question": "使用 Rerun 需要付积分吗？",
+                "answer": "不需要。用自己的 AI 订阅或 API 密钥时，同事在模型上不耗积分。积分只用于 Rerun 自带 AI、付费数据（如工作邮箱）、媒体和 X 发帖。Pro 每月含 {credits}。",
+                "link": "付费数据"
+            },
+            "runOut": {
+                "question": "积分用完了会怎样？",
+                "answer": "Rerun 的 AI 和付费数据会暂停，直到下月到账 {credits} 积分，或您添加积分包（{packPrice} 起，{packCredits} 积分）。用自己 AI 的同事照常工作。",
+                "link": "添加积分包"
+            },
+            "rollOver": {
+                "question": "没用完的积分会累积吗？",
+                "answer": "Pro 的 {credits} 积分每月重置。积分包永不过期，当月积分用完后才扣。试用的 {trialCredits} 积分也永不过期，Pro 开始后保留。"
+            },
+            "perWhat": {
+                "question": "是按人、按同事还是按运行收费？",
+                "answer": "按工作区：每月 {price}，或每年 {yearly}（折合每月 {yearlyMonthly}）。整个团队、所有同事和模板全部包含，运行从不计次。"
+            },
+            "severalBusinesses": {
+                "question": "我有几家企业，要分别买方案吗？",
+                "answer": "是的，每个工作区一个 Pro。各有自己的云电脑、同事、积分和账单，一个账号即可切换。想把 Rerun 卖给客户？请看“白标”标签页。"
+            },
+            "extras": {
+                "question": "哪些要另付费？",
+                "answer": "只有您自己添加的：LinkedIn Pro 每账号每月 {linkedinPrice}，WhatsApp Pro 每号码 {whatsappPrice}。Medium 机器每月 +{medium}，Large +{large}，存储每 {storageSize} GB {storage}。数据和媒体消耗积分。"
+            },
+            "taxes": {
+                "question": "价格含税吗？",
+                "answer": "所示价格不含税。如您所在国家适用增值税或销售税，结账时加收。请在“账单”中填写增值税号或税号以开具发票。"
+            },
+            "trial": {
+                "question": "免费试用怎么运作？",
+                "answer": "{trialDays, plural, other {# 天}}，今天付 {free}。需绑卡，试用结束后 Pro 每月 {price}，除非您取消。赠 {trialCredits} 积分，可同时运行 {trialCoworkers} 位同事。结束前取消分文不付。"
+            },
+            "cancel": {
+                "question": "可以随时取消吗？",
+                "answer": "可以，在“账单”中操作。我们问下原因，再确认。已付周期结束前同事照常运行，工作区保留 {keptDays} 天，欢迎回来。",
+                "link": "在“账单”中"
+            },
+            "ownKey": {
+                "question": "能用 API 密钥、OpenRouter 或本地模型吗？",
+                "answer": "可以。接入 Anthropic、OpenAI 或 Google 密钥、OpenRouter、OpenCode、Azure，或经 Ollama、LM Studio 使用开源模型。用自己的密钥，模型不耗 Rerun 积分。"
+            },
+            "machine": {
+                "question": "云电脑包含在内吗？需要更强算力呢？",
+                "answer": "包含。工作区有专属云电脑，全体同事共用。Small 已含：{vcpus} vCPU、{memory} GB 内存、{disk} GB 磁盘。Medium 每月 +{medium}，Large +{large}。"
+            },
+            "selfHost": {
+                "question": "我能自己托管 Rerun 吗？",
+                "answer": "可以。Rerun 按 AGPL 开源，自托管免费。需要专用服务器、SSO 或可用性 SLA，企业版可询价：{email}。"
+            },
+            "whiteLabel": {
+                "question": "我为客户交付 AI，能用自己的品牌销售 Rerun 吗？",
+                "answer": "能，用白标：Rerun 跑在您的域名上，带您的 Logo 和主题。每位客户有独立工作区和机器，您在一个控制台统一管理。它是单独的月付方案，按客户计价。",
+                "link": "用白标"
+            },
+            "whiteLabelCost": {
+                "question": "白标多少钱？",
+                "answer": "按客户工作区按月计费，{min} 个起：{min} 个时每个 {from}（每月 {minTotal}），{breakAt} 个时降至每个 {breakPrice}，{floorFrom} 个起 {floor}。超过 {max} 个请联系我们。绝不按席位。仅按月，美元不含税。"
+            },
+            "whiteLabelTrial": {
+                "question": "能试用或只从一个客户开始吗？",
+                "answer": "试用 {trialDays, plural, other {# 天}}，含 {trialWorkspaces, plural, other {# 个客户工作区}}：今天付 {free}，需绑卡。试用后白标从 {min} 个客户工作区起，空余的可给团队自用或演示。无承诺期，无安装费。"
+            },
+            "whiteLabelAi": {
+                "question": "AI 费用谁付？",
+                "answer": "由您按客户决定：客户用自己的 ChatGPT、Claude 或 Grok 订阅登录，或消耗您充值的积分储备（每次 {reserveMin} 至 {reserveMax}），或用您的 OpenRouter 密钥。不含积分。"
+            },
+            "whiteLabelBill": {
+                "question": "怎么向客户收费？",
+                "answer": "价格您定，账单您开。Rerun 只向您收费，从不向客户收费，他们也看不到您付多少。您还可在应用中链接自己的付款页面。"
+            },
+            "whiteLabelApps": {
+                "question": "客户能用上以我命名的应用吗？",
+                "answer": "客户可在手机上经您的网址打开工作区。以您名义上架应用商店，按年付免安装费：手机（iPhone 和 Android）{mobile}，桌面（Mac、Windows、Linux）{desktop}，两者 {pack}。或按月付，承诺 {commitmentMonths} 个月，安装费一次付清：每月 {mobileMonthly}、{desktopMonthly}、{packMonthly}。构建和提交由我们完成。",
+                "link": "构建和提交由我们完成"
+            },
+            "appSumo": {
+                "question": "我的 AppSumo 优惠包含白标吗？",
+                "answer": "不包含。白标是单独的月付方案。AppSumo 优惠仍限于原工作区，该工作区无法加入白标组织。"
+            }
+        }
+    },
+    "seo": {
+        "title": "价格",
+        "breadcrumbHome": "首页",
+        "pageTitle": "Rerun 价格：Pro {price} 起，白标 {whiteLabelFrom} 起",
+        "summary": "AI 同事全天干活，合上笔记本也不停。Pro 每月 {price}，白标 {whiteLabelFrom} 起。各方案均可 {free} 试用 {trialDays} 天。",
+        "imageAlt": "每个同事全包含，用您已付费的 AI。"
+    },
+    "socialApps": {
+        "details": "{app} 让同事做什么",
+        "can": {
+            "linkedin_slot": {
+                "search": "搜人、查看资料",
+                "invite": "发送和接受邀请",
+                "message": "发消息、读所有对话",
+                "post": "发帖、评论、点赞"
+            },
+            "whatsapp_slot": {
+                "send": "发消息、文件、语音",
+                "reply": "读取并回复所有聊天",
+                "check": "查号码是否在 WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Rerun 积分能买什么。",
+        "line": "原本要另买工具的数据和媒体，按用量付费，无需额外订阅。",
+        "items": {
+            "leads": {
+                "title": "线索",
+                "body": "带工作邮箱、电话和公司数据的潜在客户。"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "搜索量、关键词灵感、反向链接、Google 结果、本地商户。"
+            },
+            "social": {
+                "title": "社交",
+                "body": "LinkedIn、TikTok、Instagram、X、YouTube、Facebook、Reddit 公开资料与帖子"
+            },
+            "media": {
+                "title": "媒体",
+                "body": "视频镜头、有声视频、音乐和图片，做成才计费。",
+                "note": "无需额外账号",
+                "album": "夜驰",
+                "length": "0:08"
+            }
+        },
+        "instead": "可替代",
+        "packs": {
+            "monthlyKicker": "Pro 每月到账",
+            "meter": "Rerun 积分",
+            "left": "剩余",
+            "monthly": "每月 {credits}，按月重置",
+            "fromPacks": "来自积分包，永不过期",
+            "packKicker": "不够用？加个积分包",
+            "pick": "积分包金额",
+            "result": "积分 {price}，一次付清",
+            "foot": "{credits} 积分 = {price} · 试用赠 {trialCredits} 积分，Pro 开始后保留。",
+            "docs": "积分如何运作",
+            "ownAi": "自带 AI"
+        }
+    }
+}

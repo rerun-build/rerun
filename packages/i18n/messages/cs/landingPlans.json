@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Ceník",
+        "title": "<line>Každý <chip>kolega</chip> v ceně,</line> <line>na AI, kterou už platíš.</line>",
+        "line": "Pro je pro tvou vlastní firmu. White label dá Rerun pod tvé jméno, pro tvé klienty. Enterprise se staví podle tvých potřeb.",
+        "trialLine": "Pro i white label začínají zkušební dobou na {trialDays} dní. Dnes {free}, a při zrušení před {trialDays}. dnem neplatíš nic.",
+        "billingPeriod": "Fakturační období",
+        "monthly": "Měsíčně",
+        "yearly": "Ročně",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/měsíc",
+        "recommended": "Doporučeno",
+        "included": "V ceně",
+        "addOnsTitle": "Volitelné doplňky",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {rok} other {měs.}} za {per, select, number {číslo} other {účet}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Pro tvou firmu: tvůj tým a kolegové, spolu.",
+            "monthlyNote": "Za pracovní prostor, platba měsíčně.",
+            "yearlyNote": "{total} jednou ročně, ušetříš {saving}.",
+            "cta": "Vyzkoušet {trialDays} dní za {free}",
+            "terms": "Dnes {free}, pak {price}/měsíc. Zrušíš kdykoli.",
+            "yearlyTerms": "Dnes {free}, pak {total}/rok. Zrušíš kdykoli.",
+            "rows": {
+                "models": "Přines si AI dle výběru",
+                "unlimited": "Neomezeně kolegů, běhů i míst",
+                "machine": "Vlastní soukromý stroj, běží 24/7",
+                "apps": "{connectors} aplikací, plus MCP a API",
+                "chat": "Kolegové v tvém Slack a Telegram",
+                "devices": "Aplikace pro Mac, Windows, iPhone a Android",
+                "credits": "{credits} kreditů Rerun měsíčně"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Co je neomezené",
+                    "title": "Co je neomezené",
+                    "lines": {
+                        "1": "Kolegové i spolupracovníci: bez limitu a poplatků.",
+                        "2": "Běhy: nepočítají se, žádný poplatek za úkol.",
+                        "3": "Kolega čerpá z tvého AI předplatného (s jeho limity) nebo z kreditů Rerun."
+                    }
+                },
+                "machine": {
+                    "open": "Kde kolegové běží",
+                    "lines": {
+                        "1": "Cloudový počítač jen pro tvůj pracovní prostor ({machine}), zapnutý dnem i nocí, i se zavřeným notebookem.",
+                        "2": "Větší varianty níže."
+                    }
+                },
+                "chat": {
+                    "open": "Jak se kolegové připojí ke Slack a Telegram",
+                    "lines": {
+                        "1": "Kolega přijde do tvého Slack jako samostatná aplikace. Zmiň ho nebo mu napiš, odpoví ve vlákně.",
+                        "2": "Kolega dostane vlastního bota v Telegram. Napiš mu nebo pošli hlasovku, soukromě i ve skupině, odpoví v tomtéž chatu."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Kolegové oslovují přes tvůj LinkedIn: zprávy, pozvánky, hledání profilů. Odpověď je probudí."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Kolegové odpovídají z tvého čísla WhatsApp: text, soubory, hlasovky. Nová zpráva je probudí."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Pro každého, kdo prodává AI klientům pod svým jménem.",
+            "from": "Od",
+            "note": "{min} pracovních prostorů po {start}, od {floorFrom} po {floor}. Měsíčně.",
+            "monthlyOnly": "Jen měsíčně",
+            "page": "Zobrazit stránku white label",
+            "rows": {
+                "brand": "White label pod tvou značkou",
+                "workspaces": "Soukromý pracovní prostor pro každého klienta",
+                "buildOnce": "Postav jednou, nainstaluj všem klientům",
+                "unlimited": "Neomezeně kolegů i uživatelů na klienta",
+                "access": "Nastav, co který klient vidí",
+                "ai": "Běží na jejich AI, nebo na tvém kreditu",
+                "billing": "Klienti platí tobě, za tvou cenu"
+            },
+            "info": {
+                "brand": {
+                    "open": "Co nese tvou značku",
+                    "lines": {
+                        "1": "Tvé jméno, logo, barva, doména a e-mail podpory v aplikaci, e-mailech i u každého kolegy.",
+                        "2": "Vlastní aplikace pro telefon a počítač: viz níže."
+                    }
+                },
+                "access": {
+                    "open": "Co který klient vidí",
+                    "lines": {
+                        "1": "Plný přístup, Standard nebo Jen používání.",
+                        "2": "Nastavení každého kolegy: Upravit, Zobrazit, Skrýt."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Mobilní aplikace, tvá značka",
+                    "price": "{price}/rok · iPhone a Android",
+                    "info": "Tvá aplikace v App Store a Google Play, s tvým jménem, ikonou a barvou. My ji postavíme, otestujeme a zveřejníme; ty dodáš číslo D-U-N-S a účty Apple a Google."
+                },
+                "desktop": {
+                    "label": "Desktopová aplikace, tvá značka",
+                    "price": "{price}/rok · Mac, Windows a Linux",
+                    "info": "Tvá aplikace pro Mac, Windows a Linux, s tvým jménem, ikonou a barvou. My ji postavíme a otestujeme; ty podepíšeš aplikaci pro Windows."
+                },
+                "note": "Obě aplikace: {both}/rok, nastavení ({setup}) zdarma. Nebo {bothMonthly}/měsíc s jednorázovým poplatkem za nastavení a závazkem na {commitmentMonths} měsíců."
+            },
+            "cta": "Vyzkoušet {trialDays} dní za {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Pro organizace s vlastní infrastrukturou a nároky na bezpečnost.",
+            "price": "Na míru",
+            "note": "Postaveno s tebou, podle tvých požadavků.",
+            "cta": "Kontaktovat nás",
+            "terms": "Napiš na {email}",
+            "lead": "Vše z Pro, navíc:",
+            "rows": {
+                "hosting": "Vlastní nebo vyhrazené servery",
+                "sso": "Jednotné přihlášení (SSO)",
+                "sla": "SLA dostupnosti",
+                "support": "Vyhrazená podpora"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "K čemu jsou kredity",
+                "title": "Kredity jsou volitelné",
+                "subtitle": "S vlastní AI za ni kolegové kredity neutratí.",
+                "rows": {
+                    "ai": {
+                        "label": "Vlastní AI od Rerun",
+                        "detail": "Běží na modelech Claude"
+                    },
+                    "data": {
+                        "label": "Placená data",
+                        "detail": "Pracovní e-maily, SEO, sociální profily"
+                    }
+                },
+                "spends": "Kredity",
+                "docs": "Jak fungují kredity"
+            },
+            "clientCredit": {
+                "open": "Kdo platí AI",
+                "title": "Kredit není v ceně",
+                "subtitle": "Každý klient se přihlásí vlastním předplatným ChatGPT či Claude, nebo čerpá kredit od tebe. Jedno předplatné nejde sdílet mezi klienty.",
+                "rows": {
+                    "reserve": {
+                        "label": "Kreditní rezerva",
+                        "detail": "{min} až {max}, nepropadá"
+                    },
+                    "key": {
+                        "label": "Tvůj klíč OpenRouter",
+                        "detail": "S měsíčním stropem na klienta"
+                    }
+                },
+                "docs": "Jak funguje kredit klientů"
+            }
+        }
+    },
+    "grid": {
+        "title": "Porovnej všechny plány řádek po řádku.",
+        "line": "Vše, co Rerun umí, plán po plánu. Tabulka se sama aktualizuje, když vyjde nová funkce.",
+        "show": "Plán",
+        "groups": {
+            "plan": "Plán",
+            "brand": "Tvá značka",
+            "features": "Co umí každý kolega",
+            "extras": "Placené doplňky",
+            "trust": "Zabezpečení a podpora",
+            "new": "Právě vyšlo"
+        },
+        "extrasNote": "Na doplňky roční sleva není.",
+        "seeFeatures": "Zobrazit všech {count} funkcí",
+        "hideFeatures": "Zobrazit méně funkcí",
+        "newBadge": "Nové",
+        "unlimited": "Neomezeně",
+        "onRequest": "Na vyžádání",
+        "custom": "Na míru",
+        "included": "V ceně",
+        "notIncluded": "Není v ceně",
+        "optional": "Volitelné",
+        "optionalChiefOfStaff": "Ve výchozím stavu vypnuto. Zapínáš po klientech.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Zkouška zdarma",
+                    "info": "Zkoušku spustí karta a dnes se strhne {free}. Zruš před {trialDays}. dnem a neplatíš nic.",
+                    "pro": "{days, plural, one {# den} few {# dny} many {# dne} other {# dní}} · {coworkers, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} · {credits} kreditů",
+                    "whiteLabel": "{days, plural, one {# den} few {# dny} many {# dne} other {# dní}} · {workspaces, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}"
+                },
+                "coworkers": {
+                    "label": "Kolegové",
+                    "info": "Vytvoř tolik kolegů, kolik práce chce. Ve zkoušce jich běží {count} najednou."
+                },
+                "team": {
+                    "label": "Spolupracovníci",
+                    "info": "Pozvi všechny, s kým pracuješ. Za místo nikdo neplatí."
+                },
+                "runs": {
+                    "label": "Běhy",
+                    "info": "Kolegové můžou běžet každou hodinu každý den. Běhy se nepočítají."
+                },
+                "workspaces": {
+                    "label": "Pracovní prostory",
+                    "info": "Pracovní prostor je jedna firma: její kolegové, lidé, aplikace a cloudový stroj.",
+                    "whiteLabel": "{min} až {max}+"
+                },
+                "credits": {
+                    "label": "Kredity Rerun v ceně",
+                    "info": "Kredity platí modely Rerun a placená data. Kolega na tvé AI neutratí nic.",
+                    "pro": "{credits} měsíčně",
+                    "whiteLabel": "Kupují se zvlášť, od {price}"
+                },
+                "ownAi": {
+                    "label": "Přines si vlastní AI",
+                    "info": "Přihlas se přes ChatGPT, Claude, Grok nebo Microsoft 365 Copilot, nebo přidej API klíč."
+                },
+                "machine": {
+                    "label": "Soukromý stroj, běží 24/7",
+                    "info": "Cloudový počítač jen pro tvůj pracovní prostor, zapnutý dnem i nocí, i se zavřeným notebookem.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Větší stroj",
+                    "info": "Víc výkonu na náročné úlohy. Small je v ceně, Medium a Large se platí měsíčně.",
+                    "cell": "+{medium} nebo +{large}/měsíc"
+                },
+                "apps": {
+                    "label": "Aplikace",
+                    "info": "{count}+ aplikací v ceně a jakýkoli další nástroj přes MCP nebo API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack a Telegram",
+                    "info": "Kolega přijde do tvého Slack jako aplikace, nebo dostane bota v Telegram. Bez příplatku."
+                },
+                "nativeApps": {
+                    "label": "Aplikace pro Mac, Windows, iPhone a Android",
+                    "info": "Pracuj s kolegy z počítače nebo telefonu."
+                },
+                "templates": {
+                    "label": "Šablony",
+                    "info": "Všechny šablony z knihovny jsou v ceně."
+                },
+                "billing": {
+                    "label": "Fakturace",
+                    "info": "Zrušíš kdykoli ve Fakturaci.",
+                    "pro": "Měsíčně nebo ročně",
+                    "whiteLabel": "Měsíčně"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Tvé jméno a logo",
+                    "info": "Klienti vidí tvé jméno a logo ve webové aplikaci, kterou používají."
+                },
+                "domain": {
+                    "label": "Vlastní doména",
+                    "info": "Klienti otevírají aplikaci na tvé webové adrese."
+                },
+                "emails": {
+                    "label": "E-maily z tvé domény",
+                    "info": "Pozvánky a oznámení chodí klientům z tvé domény."
+                },
+                "clients": {
+                    "label": "Prostory klientů",
+                    "info": "{from} za prostor při {min}, {breakPrice} při {breakAt}, {floor} od {floorFrom}. Nad {max} se ozvi nám.",
+                    "cell": "Od {from} po {floor} za prostor"
+                },
+                "console": {
+                    "label": "Jedna konzole",
+                    "info": "Všechny klienty vidíš a spravuješ z jednoho místa."
+                },
+                "templates": {
+                    "label": "Šablony pro každého klienta",
+                    "info": "Postav kolegu jednou a nainstaluj kopii do kteréhokoli prostoru klienta."
+                },
+                "access": {
+                    "label": "Přístup po klientech",
+                    "info": "U každého klienta zvol, co vidí a může měnit."
+                },
+                "api": {
+                    "label": "API a webhooky organizace",
+                    "info": "Vytvářej a spravuj prostory klientů z vlastních nástrojů."
+                },
+                "apps": {
+                    "label": "Značkové aplikace",
+                    "info": "Vlastní aplikace pro telefony i počítače. Mobil {mobile}, desktop {desktop}, obě {pack} ročně, nastavení ({setup}) zdarma. Nebo měsíčně se závazkem na {commitmentMonths} měsíců: mobil {mobileMonthly}, desktop {desktopMonthly}, obě {packMonthly} měsíčně plus jednorázové nastavení ({setup}, {desktopSetup} jen u desktopu).",
+                    "cell": "Od {price}/rok"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Kolega pracuje z tvého účtu LinkedIn. Za účet.",
+                    "cell": "{price}/měsíc za účet"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Kolega mluví s lidmi z tvého čísla WhatsApp. Za číslo.",
+                    "cell": "{price}/měsíc za číslo"
+                },
+                "storage": {
+                    "label": "Úložiště navíc",
+                    "info": "Více místa na stroji pracovního prostoru, po balíčcích, měsíčně.",
+                    "cell": "{price}/měsíc za {size} GB"
+                },
+                "pack": {
+                    "label": "Balíčky kreditů",
+                    "info": "{credits} kreditů za {price}, platba jednou. Nepropadají.",
+                    "cell": "{price} = {credits} kreditů"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Soukromý stroj pro každý prostor",
+                    "info": "Každý pracovní prostor běží na vlastním stroji, odděleně od ostatních zákazníků."
+                },
+                "backups": {
+                    "label": "Noční zálohy",
+                    "info": "Pracovní prostor se zálohuje každou noc."
+                },
+                "twoStep": {
+                    "label": "Dvoufázové ověření",
+                    "info": "Druhý krok při přihlášení chrání každý účet."
+                },
+                "openSource": {
+                    "label": "Open source",
+                    "info": "Kód Rerun je veřejný pod AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Vlastní hosting pro tebe",
+                    "info": "Rerun běží na tvých serverech, nasadíme ho s tebou."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Tým se přihlašuje přes poskytovatele identity tvé firmy."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Písemný závazek dostupnosti a doby odezvy."
+                },
+                "support": {
+                    "label": "Vyhrazená podpora",
+                    "info": "Přímá linka na tým, který Rerun staví."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Kredity, plány a white label srozumitelně.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Platím za používání Rerun kredity?",
+                "answer": "Ne. S vlastním AI předplatným nebo API klíčem kolegové za model kredity neutratí. Kredity platí jen vlastní AI od Rerun, placená data jako pracovní e-maily, média a příspěvky na X. Pro zahrnuje {credits} měsíčně.",
+                "link": "placená data"
+            },
+            "runOut": {
+                "question": "Co se stane, když dojdou kredity?",
+                "answer": "AI od Rerun a placená data se zastaví do dalších {credits} kreditů příští měsíc. Nebo si přikup balíček: od {packPrice} za {packCredits} kreditů. Kolegové na tvé AI jedou dál.",
+                "link": "přikup balíček"
+            },
+            "rollOver": {
+                "question": "Převádějí se nevyužité kredity?",
+                "answer": "{credits} kreditů Pro se obnovuje každý měsíc. Balíčky nepropadají a čerpají se po měsíčních kreditech. Ani {trialCredits} kreditů ze zkoušky nepropadne, zůstanou i po začátku Pro."
+            },
+            "perWhat": {
+                "question": "Platí se za člověka, za kolegu, nebo za běh?",
+                "answer": "Za pracovní prostor: {price} měsíčně, nebo {yearly} ročně ({yearlyMonthly} měsíčně). V ceně je celý tým, každý kolega i každá šablona. Běhy se nepočítají."
+            },
+            "severalBusinesses": {
+                "question": "Mám víc firem. Potřebuju plán pro každou?",
+                "answer": "Ano, jeden plán Pro na pracovní prostor. Každý má vlastní cloudový počítač, kolegy, kredity i fakturu a jedno přihlášení mezi nimi přepíná. Prodáváš Rerun klientům? Viz záložka White label."
+            },
+            "extras": {
+                "question": "Co stojí navíc?",
+                "answer": "Jen to, co přidáš: LinkedIn Pro {linkedinPrice} měsíčně za účet a WhatsApp Pro {whatsappPrice} za číslo. Stroj Medium je +{medium} měsíčně, Large +{large}, úložiště {storage} za {storageSize} GB. Data a média stojí kredity."
+            },
+            "taxes": {
+                "question": "Jsou v ceně daně?",
+                "answer": "Ceny jsou bez daně. DPH nebo daň z prodeje, pokud platí pro tvou zemi, se přičte při platbě. Pro faktury doplň ve Fakturaci své DIČ nebo daňové číslo."
+            },
+            "trial": {
+                "question": "Jak funguje zkouška zdarma?",
+                "answer": "{trialDays, plural, one {# den} few {# dny} many {# dne} other {# dní}}, dnes {free}. Chceme kartu a po zkoušce začne Pro za {price} měsíčně, pokud nezrušíš. Dostaneš {trialCredits} kreditů a {trialCoworkers} kolegů najednou. Zruš před koncem a neplatíš nic."
+            },
+            "cancel": {
+                "question": "Můžu kdykoli zrušit?",
+                "answer": "Ano, ve Fakturaci. Zeptáme se proč a potvrdíme. Kolegové běží do konce zaplaceného období a pracovní prostor uchováme {keptDays} dní pro případ návratu.",
+                "link": "ve Fakturaci"
+            },
+            "ownKey": {
+                "question": "Můžu použít API klíč, OpenRouter nebo lokální model?",
+                "answer": "Ano. Připoj klíč Anthropic, OpenAI či Google, OpenRouter, OpenCode, Azure nebo open source model přes Ollama či LM Studio. Na vlastním klíči model nestojí žádné kredity Rerun."
+            },
+            "machine": {
+                "question": "Je cloudový počítač v ceně? A když potřebuju víc výkonu?",
+                "answer": "Ano. Pracovní prostor má vlastní cloudový počítač, sdílený všemi kolegy. Small je v ceně: {vcpus} vCPU, {memory} GB paměti, {disk} GB disku. Medium je +{medium} měsíčně, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Můžu Rerun hostovat u sebe?",
+                "answer": "Ano. Rerun je open source pod AGPL a vlastní hosting je zdarma. Vyhrazené servery, SSO nebo SLA dostupnosti řeší Enterprise na nabídku: {email}."
+            },
+            "whiteLabel": {
+                "question": "Dodávám AI klientům. Můžu Rerun prodávat pod vlastní značkou?",
+                "answer": "Ano, přes white label: Rerun na tvé doméně, s tvým logem a vzhledem. Každý klient má vlastní pracovní prostor a stroj a všechny řídíš z jedné konzole. Je to samostatný měsíční plán s cenou za klienta.",
+                "link": "přes white label"
+            },
+            "whiteLabelCost": {
+                "question": "Kolik stojí white label?",
+                "answer": "Za prostor klienta a měsíc, od {min} prostorů: {from} při {min} ({minTotal} měsíčně), až {breakPrice} při {breakAt}, pak {floor} od {floorFrom}. Nad {max} se ozvi nám. Nikdy za místo. Jen měsíčně, USD bez daně."
+            },
+            "whiteLabelTrial": {
+                "question": "Můžu to zkusit nebo začít s jedním klientem?",
+                "answer": "Vyzkoušej {trialDays, plural, one {# den} few {# dny} many {# dne} other {# dní}} s {trialWorkspaces, plural, one {# prostorem klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostory klientů}}: dnes {free}, s kartou. Po zkoušce začíná white label na {min} prostorech klientů a volné slouží tvému týmu nebo ukázkám. Bez závazku a poplatku za nastavení."
+            },
+            "whiteLabelAi": {
+                "question": "Kdo platí AI?",
+                "answer": "Volíš u každého klienta. Přihlásí se vlastním předplatným ChatGPT, Claude či Grok, čerpá z kreditní rezervy od tebe ({reserveMin} až {reserveMax} na platbu), nebo běží na tvém klíči OpenRouter. Kredit v ceně není."
+            },
+            "whiteLabelBill": {
+                "question": "Jak klientům účtovat?",
+                "answer": "Cenu si určíš a klientům fakturuješ ty. Rerun fakturuje tobě, nikdy jim, a oni nevidí, kolik platíš. Z aplikace můžeš připojit vlastní platební stránku."
+            },
+            "whiteLabelApps": {
+                "question": "Můžou klienti dostat aplikaci pod mým jménem?",
+                "answer": "Jejich pracovní prostor se v telefonu otevře na tvé adrese. Aplikace pod tvým jménem v obchodech jsou roční s nastavením zdarma: mobil (iPhone a Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, obě {pack}. Nebo měsíčně se závazkem na {commitmentMonths} měsíců a jednorázovým nastavením: {mobileMonthly}, {desktopMonthly} a {packMonthly} měsíčně. My je postavíme a odešleme.",
+                "link": "My je postavíme a odešleme"
+            },
+            "appSumo": {
+                "question": "Je v mém balíčku AppSumo i white label?",
+                "answer": "Ne. White label je samostatný měsíční plán. Tvůj balíček AppSumo zůstává na vlastním pracovním prostoru, který nemůže vstoupit do white label organizace."
+            }
+        }
+    },
+    "seo": {
+        "title": "Ceník",
+        "breadcrumbHome": "Domů",
+        "pageTitle": "Ceník Rerun: Pro od {price}, White label od {whiteLabelFrom}",
+        "summary": "AI kolegové pracují celý den, i se zavřeným notebookem. Pro {price} měsíčně, white label od {whiteLabelFrom}. Zkouška: {trialDays} dní za {free}.",
+        "imageAlt": "Každý kolega v ceně, na AI, kterou už platíš."
+    },
+    "socialApps": {
+        "details": "Co {app} umožní tvým kolegům",
+        "can": {
+            "linkedin_slot": {
+                "search": "Hledat lidi, číst profily",
+                "invite": "Posílat a přijímat pozvánky",
+                "message": "Psát a číst všechny konverzace",
+                "post": "Přidávat příspěvky a reakce"
+            },
+            "whatsapp_slot": {
+                "send": "Posílat zprávy, soubory, hlasovky",
+                "reply": "Číst a odpovídat ve všech chatech",
+                "check": "Ověřit čísla na WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Za co jsou kredity Rerun.",
+        "line": "Data a média, na která je jinak potřeba další nástroj, placená dle využití, bez dalšího předplatného.",
+        "items": {
+            "leads": {
+                "title": "Leady",
+                "body": "Kontakty s pracovními e-maily, telefony a daty o firmách."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Hledanost, klíčová slova, zpětné odkazy, výsledky Google, místní firmy."
+            },
+            "social": {
+                "title": "Sítě",
+                "body": "Veřejné profily a příspěvky na LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Média",
+                "body": "Video záběry, video se zvukem, hudba a obrázky, platíš až za hotové.",
+                "note": "Bez dalšího účtu",
+                "album": "Noční jízda",
+                "length": "0:08"
+            }
+        },
+        "instead": "Místo",
+        "packs": {
+            "monthlyKicker": "Každý měsíc s Pro",
+            "meter": "Kredity Rerun",
+            "left": "zbývá",
+            "monthly": "{credits} měsíčně, obnova každý měsíc",
+            "fromPacks": "Z balíčků, nepropadají",
+            "packKicker": "Málo? Přidej balíček",
+            "pick": "Velikost balíčku",
+            "result": "kreditů za {price}, platba jednou",
+            "foot": "{credits} kreditů = {price} · Zkouška obsahuje {trialCredits} kreditů, které zůstanou i v Pro.",
+            "docs": "Jak fungují kredity",
+            "ownAi": "Přines si vlastní AI"
+        }
+    }
+}

@@ -1,0 +1,354 @@
+{
+    "metaTitle": "Agenti AI white label: rivendili col tuo marchio",
+    "metaDescription": "Agenti AI white label col tuo marchio e dominio. Creane uno, installalo da ogni cliente e gestisci tutti da una console.",
+    "hero": {
+        "video": "Agenti AI white label col tuo marchio, Rerun Academy #3",
+        "play": "Guarda il video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Il tuo marchio",
+    "trial": {
+        "label": "Prova {days} giorni a {price}",
+        "menu": "Prova il white label a {price}",
+        "note": "{price} oggi · {count, plural, one {# workspace cliente} other {# workspace clienti}} di prova"
+    },
+    "top": {
+        "lead": "Vendi <chip>agenti AI</chip> <nowrap>ai tuoi clienti,</nowrap>",
+        "tail": "col tuo marchio.",
+        "line": "I Coworker sono agenti AI white label attivi 24/7, ogni cliente nel suo workspace e computer cloud. Crealo una volta, gestisci tutto da una console.",
+        "promises": {
+            "brand": "Nome, logo e dominio tuoi",
+            "workspace": "Un workspace privato per cliente",
+            "price": "Da {price} al mese per {count} clienti"
+        },
+        "seePricing": "Vedi i prezzi",
+        "providers": {
+            "line": "I clienti usano qualsiasi AI. Piano loro o tuo.",
+            "detail": "Il loro piano, uno che gestisci tu o la tua chiave con tetto mensile.",
+            "server": "Il tuo server",
+            "models": "{count, plural, one {<b>#</b> modello} other {<b>#</b> modelli}}",
+            "toolModels": "{count, plural, one {<b>#</b> modello che usa strumenti} other {<b>#</b> modelli che usano strumenti}}",
+            "openModels": "{count, plural, one {<b>#</b> modello open che usa strumenti} other {<b>#</b> modelli open che usano strumenti}}"
+        }
+    },
+    "who": {
+        "title": "Per chi già porta l’AI ai clienti.",
+        "now": "ora",
+        "audiences": {
+            "agency": {
+                "name": "Agenzie AI",
+                "line": "Vendi i tuoi agenti come prodotto tuo.",
+                "notification": "Nuovo cliente. Workspace pronto su app.yourbrand.com, con i tuoi agenti dentro.",
+                "alt": "Illustrazione 3D di una titolare di agenzia AI che gestisce agenti dei clienti col suo marchio"
+            },
+            "freelance": {
+                "name": "Freelance",
+                "line": "Dai a ogni cliente un’app vera, non un gruppo Telegram.",
+                "notification": "Il cliente accede sul tuo dominio e trova i Coworker che hai creato per lui.",
+                "alt": "Illustrazione 3D di un freelance che consegna agenti AI white label a un cliente"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Agenti dietro il tuo nome.",
+                "notification": "Un cliente si iscrive. L’API crea il suo workspace con i tuoi agenti.",
+                "alt": "Illustrazione 3D di un fondatore SaaS"
+            },
+            "consultant": {
+                "name": "Consulenti",
+                "line": "Lascia ai clienti un team che lavora anche dopo l’incarico.",
+                "notification": "Incarico chiuso. Il report arriva ancora ogni lunedì alle 9.",
+                "alt": "Illustrazione 3D di un consulente che lascia ai clienti un team AI che continua a lavorare"
+            },
+            "coach": {
+                "name": "Coach e formatori",
+                "line": "Dai a ogni studente il suo team AI, col tuo marchio.",
+                "notification": "Nuovo gruppo. Ogni studente ha il suo Lead Scout, col tuo marchio.",
+                "alt": "Illustrazione 3D di un coach che dà a ogni studente un team AI"
+            }
+        }
+    },
+    "problem": {
+        "title": "Basta ricreare lo stesso agente per ogni cliente.",
+        "line": "Un agente su misura per cliente vuol dire nuovo server, nuovo setup e una chat di gruppo come app. <next>Qui la piattaforma è pronta e aggiornata: tu crei gli agenti, Rerun fa il resto.</next>",
+        "before": {
+            "label": "Senza Rerun",
+            "line": "Tutto sulle tue spalle.",
+            "alt": "Illustrazione 3D di una donna piegata sotto un’alta pila di server, sopraffatta.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server giù",
+                    "meta": "Cliente 1 · ore 2"
+                },
+                "serverUpdate": {
+                    "title": "Server da aggiornare",
+                    "meta": "Cliente 3"
+                },
+                "rebuild": {
+                    "title": "Rifare da zero",
+                    "meta": "Nuovo cliente"
+                },
+                "botStopped": {
+                    "title": "Bot Telegram fermo",
+                    "meta": "Cliente 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Con Rerun",
+            "line": "Al resto pensiamo noi. Tu all’azienda.",
+            "alt": "Illustrazione 3D della stessa donna rilassata, mani dietro la testa, una nuvoletta accanto.",
+            "chips": {
+                "restarted": {
+                    "title": "Riavviato da solo",
+                    "meta": "Cliente 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine aggiornato",
+                    "meta": "Tutti i clienti"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Nuovo cliente"
+                },
+                "backedUp": {
+                    "title": "Salvato stanotte",
+                    "meta": "Tutti i clienti"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Crea un agente una volta. Mettilo da ogni cliente.",
+        "line": "Salva i tuoi agenti come template. Installane una copia da ogni cliente e adattala.",
+        "templates": "I tuoi template",
+        "templateNames": {
+            "seoWriter": "Redattore SEO",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Reception dentista"
+        },
+        "agentCount": "{count, plural, one {# agente} other {# agenti}}",
+        "client": "Cliente {number}",
+        "alt": "Illustrazione 3D di una donna che distribuisce copie identiche di un agente AI, una per cliente."
+    },
+    "yours": {
+        "title": "Un’app col tuo marchio, ovunque.",
+        "you": "Tu",
+        "tiles": {
+            "theme": {
+                "title": "Sembra fatta da te.",
+                "sub": "Nome, icona, colori e font tuoi, chiaro e scuro."
+            },
+            "domain": {
+                "title": "I clienti accedono al tuo indirizzo.",
+                "sub": "Un tuo sottodominio. All’HTTPS pensiamo noi."
+            },
+            "emails": {
+                "title": "Le email partono dal tuo dominio.",
+                "sub": "Codici di accesso, inviti e avvisi, tutto a tuo nome."
+            },
+            "apps": {
+                "title": "Le tue app white label.",
+                "sub": "Le creiamo e pubblichiamo coi tuoi account sviluppatore. Opzione a pagamento."
+            }
+        },
+        "themes": {
+            "teal": "Ottanio",
+            "pink": "Rosa",
+            "blue": "Blu"
+        },
+        "chat": {
+            "ask": "Ricordi l’appuntamento ai pazienti di domani?",
+            "answer": "Fatto. {count, plural, one {# promemoria inviato} other {# promemoria inviati}} via email."
+        },
+        "workspaceName": "Studio dentistico",
+        "pageTitle": "Orari di apertura"
+    },
+    "console": {
+        "title": "<lead>Gestisci ogni cliente da qui,</lead> <keep>o da <agent>qualsiasi agente</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Vedi chi ha bisogno di te.",
+                "line": "Credito finito, invito non accettato, disco quasi pieno: quei clienti sono in cima, con un tasto per risolvere."
+            },
+            "stepIn": {
+                "title": "Entra in ogni workspace cliente.",
+                "line": "Aprilo per aiutare. Non sei nella loro lista team e i messaggi hanno il tuo marchio."
+            },
+            "api": {
+                "title": "Lascia fare al tuo agente.",
+                "line": "Claude, Codex, Cursor o il tuo agente possono creare un workspace cliente, dargli credito e installare i tuoi agenti."
+            }
+        },
+        "frameTitle": "La console del tuo marchio, con {count, plural, one {# workspace cliente} other {# workspace clienti}}",
+        "hint": "Esplora, è la console vera",
+        "alt": "Console white label di Rerun: {clients, plural, one {# workspace cliente} other {# workspace clienti}}, {urgent, plural, one {quello che ha bisogno di te} other {i # che hanno bisogno di te}} in cima, con Aggiungi credito, Vedi macchina e Invia di nuovo invito."
+    },
+    "firstClient": {
+        "title": "Il primo cliente online in tre passi.",
+        "frameTitle": "La console white label",
+        "step": "Passo {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Inizia la prova</b> e configurala <b>col tuo marchio.</b>",
+                "second": "O lascia che <b>Claude</b> o <b>ChatGPT</b> facciano il setup.",
+                "alt": "Console Rerun alla prima visita: una checklist per marchio, dominio e primo workspace, con una scheda per farlo fare al tuo agente"
+            },
+            "client": {
+                "first": "<b>Accogli il primo cliente.</b>",
+                "second": "Crea il suo workspace e <b>invitalo</b> con un clic.",
+                "alt": "Nuovo workspace cliente per uno studio dentistico nella console Rerun, con l’email dell’admin, poi l’email di invito Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Crea i suoi agenti,</b> o installa <b>i tuoi template.</b>",
+                "second": "Arrivano nel <b>workspace del cliente,</b> pronti all’uso.",
+                "alt": "{templates, plural, one {# template installato} other {# template installati}} in un workspace cliente dalla console Rerun, con la conferma {coworkers, plural, one {# coworker installato} other {# coworker installati}} in Dental clinic"
+            }
+        }
+    },
+    "machine": {
+        "title": "Ogni tuo cliente ha <br></br>la sua macchina privata.",
+        "line": "Scegli il paese in cui gira la macchina di ogni cliente.",
+        "pick": "Regione del server",
+        "clients": {
+            "dental": "Studio dentistico",
+            "store": "Negozio online",
+            "law": "Studio legale"
+        },
+        "alt": "Workspace cliente white label di uno studio dentistico, un negozio online e uno studio legale, ognuno su una macchina privata della sua taglia, nel paese scelto: {countries}."
+    },
+    "price": {
+        "title": "Paghi per cliente. <br></br>Meno man mano che cresci.",
+        "line": "Da {monthly} al mese per {count, plural, one {# cliente} other {# clienti}}, fino a {floor} a cliente da {floorFrom}. Mensile, disdici quando vuoi.",
+        "name": "White label",
+        "nameLine": "Fatturato ogni mese, da {count, plural, one {# workspace cliente} other {# workspace clienti}}.",
+        "question": "Quanti clienti hai?",
+        "fewer": "Un workspace in meno",
+        "more": "Un workspace in più",
+        "valueText": "{count, plural, one {# workspace cliente} other {# workspace clienti}}",
+        "rule": "Ogni cliente in più abbassa il prezzo di tutti: {firstStep} in meno fino a {breakAt} clienti, poi {secondStep} in meno, mai sotto {floor}.",
+        "beyond": "Ne servono più di {max}? <link>Parla col team.</link>",
+        "perWorkspace": "Per workspace cliente",
+        "perMonth": "/mese",
+        "save": "Risparmi {percent}",
+        "total": "{total} al mese per {count, plural, one {# cliente} other {# clienti}}",
+        "note": {
+            "trial": "{count, plural, one {# workspace cliente} other {# workspace clienti}} di prova",
+            "cancel": "Disdici quando vuoi"
+        },
+        "call": {
+            "label": "Prenota una call con i fondatori"
+        },
+        "included": "Incluso",
+        "rows": {
+            "brand": "Logo, colore e dominio tuoi",
+            "machine": "Un workspace e una macchina privata per cliente",
+            "hidden": "Il team in ogni workspace cliente, invisibile ai clienti",
+            "price": "Fissi tu il prezzo. I clienti non vedono il nostro."
+        },
+        "addOn": {
+            "title": "Extra",
+            "name": "Le tue app",
+            "line": "App Store, Google Play, Mac e Windows",
+            "price": "da {price}/anno",
+            "contact": "Contattaci",
+            "subject": "White label: le nostre app"
+        },
+        "alt": "Calcolatore prezzi white label Rerun: {count, plural, one {# workspace cliente} other {# workspace clienti}} a {price} l’uno, {monthly} al mese, {today} da pagare oggi"
+    },
+    "proof": {
+        "title": "<half>Agenzie e consulenti</half><half>lavorano già per i clienti con Rerun.</half>"
+    },
+    "questions": {
+        "title": "Domande prima del primo cliente.",
+        "line": "Cosa si chiede prima di vendere agenti AI col proprio marchio.",
+        "tabs": {
+            "plans": "Prezzo e prova",
+            "first": "Marchio e setup",
+            "runs": "Clienti e dati",
+            "start": "Prima di iniziare"
+        },
+        "items": {
+            "seats": {
+                "question": "Il prezzo è per posto o per workspace?",
+                "answer": "Per workspace cliente, mai per posto: tutto il team del cliente entra senza costi. {from} a workspace al mese con {min}, fino a {breakPrice} con {breakAt} e {floor} da {floorFrom}. Mensile, in USD, tasse escluse. Ne servono più di {max}? Parla col team."
+            },
+            "oneClient": {
+                "question": "Posso iniziare con un cliente?",
+                "answer": "In prova sì: {days} giorni con {trialWorkspaces, plural, one {# workspace cliente} other {# workspace clienti}}, con carta, {free} oggi. Dopo, il piano parte da {min} workspace clienti, anche se ne usi meno. Disdici prima della fine e non paghi nulla."
+            },
+            "ai": {
+                "question": "Chi paga l’AI?",
+                "answer": "Scegli tu, per cliente: il suo piano Claude o ChatGPT, senza costi per te; credito Rerun dalla tua riserva; o la tua chiave OpenRouter con tetto mensile per cliente, che non arriva mai alla sua macchina. Con l’API colleghi un cliente anche al tuo server compatibile OpenAI. Non puoi far girare tutti i clienti su un tuo unico piano AI."
+            },
+            "seeFirst": {
+                "question": "Posso vederlo prima di pagare?",
+                "answer": "Guarda il video in cima alla pagina, poi provalo {days} giorni con {trialWorkspaces, plural, one {un workspace cliente} other {# workspace clienti}}. {free} oggi; disdici prima della fine e non paghi nulla."
+            },
+            "bill": {
+                "question": "Come fatturo ai miei clienti?",
+                "answer": "Fissi tu il prezzo e fatturi da te, fuori da Rerun. Rerun fattura a te, mai a loro. Aggiungi la tua pagina di pagamento nella console (il portale clienti Stripe o un’altra) e i clienti la trovano in Fatturazione."
+            },
+            "domain": {
+                "question": "Posso usare dominio e marchio miei?",
+                "answer": "Sì. I clienti accedono dal tuo sottodominio, come app.yourbrand.com, e le loro email partono dal tuo, come mail.yourbrand.com. App, email e coworker hanno nome, icona e colore tuoi. Aggiungi i record DNS mostrati dalla console; Rerun gestisce il certificato."
+            },
+            "api": {
+                "question": "Il mio sito può creare da sé un workspace cliente?",
+                "answer": "Sì, con l’API. Una chiamata crea il workspace, invita le persone del cliente, può dargli credito e installa fino a {templates} tuoi template; un webhook avvisa il sito quando è pronto. La stessa API funziona come server MCP per Claude, Cursor, Codex o il tuo agente."
+            },
+            "update": {
+                "question": "Posso aggiornare un agente in tutti i clienti insieme?",
+                "answer": "Non con un clic. Installare un template crea una copia, quindi modificarlo non tocca mai gli agenti già installati. Per distribuire una modifica, il tuo codice può aggiornare ogni coworker di ogni cliente via API, un workspace alla volta."
+            },
+            "apps": {
+                "question": "Posso avere la mia app negli store?",
+                "answer": "Sì, a pagamento: la tua app iPhone e Android a {mobile} l’anno, la tua app desktop a {desktop} l’anno, o entrambe a {pack}, setup offerto. Pagando al mese c’è un setup una tantum ({setup}, o {setupDesktop} per la sola app desktop) e le app restano almeno 12 mesi. Senza, i clienti installano l’app Rerun, che dopo l’accesso mostra il tuo nome."
+            },
+            "isolation": {
+                "question": "Ogni cliente ha macchina e dati propri?",
+                "answer": "Sì. Ogni workspace cliente ha macchina, Brain, file, database e Vault propri: nessun cliente vede i dati di un altro. In un workspace, ogni coworker ha memoria, cartella e database suoi, e scegli quali coworker usano ogni account del Vault. Un Box non nasconde nulla: i dati da tenere separati vanno in workspace distinti."
+            },
+            "hosting": {
+                "question": "Dove stanno i dati, e chi è il titolare del trattamento?",
+                "answer": "Ogni workspace cliente ha la sua macchina, nel paese che scegli: Germania, Finlandia, Francia, Polonia, Canada o Stati Uniti. Sei titolare degli account dei tuoi clienti; Reunit SA è tuo responsabile secondo il DPA. Un’eccezione: l’analisi di prodotto, dove titolare resta Reunit SA.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "I clienti vedono le mie istruzioni?",
+                "answer": "Solo se lo permetti. Per ogni cliente scegli Accesso completo, Standard o Solo uso. Con Solo uso chattano con i tuoi agenti ma non aprono istruzioni, skill, memoria né strumenti: il server rifiuta. Ogni agente è inoltre istruito a non rivelare mai il setup, qualunque cosa lo raggiunga, routine e trigger inclusi; quella è un’istruzione, non un lucchetto."
+            },
+            "resell": {
+                "question": "Posso rivenderlo?",
+                "answer": "Sì, secondo i Termini partner White Label. Fissi i prezzi, fatturi e incassi; Reunit SA non ha contratti con i tuoi clienti. Non puoi nominare sub-rivenditori né lasciare che un cliente rivenda. Non promettiamo che un cliente non scopra mai cosa c’è sotto.",
+                "link": "Termini partner White Label"
+            },
+            "limits": {
+                "question": "Quanti clienti e coworker posso gestire?",
+                "answer": "Da {min} a {max} workspace clienti in autonomia; oltre {max}, parla col team. In un workspace cliente non ci sono limiti di posti o coworker."
+            },
+            "what": {
+                "question": "Cos’è una piattaforma di agenti AI white label?",
+                "answer": "Software che vendi a tuo nome. Su Rerun crei agenti AI per ogni cliente nel suo workspace. Li usano sul tuo dominio, con logo ed email tuoi. Rerun fa girare la macchina di ogni cliente e la tiene aggiornata."
+            },
+            "listed": {
+                "question": "Avrò un profilo sulla pagina Rerun Experts?",
+                "answer": "Sì, quando il piano è pagato: scrivici e mettiamo il tuo profilo nella directory Expert, dove i clienti ti mandano progetti via email. La prova gratuita non lo include, e resta online finché paghi."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Porta il primo cliente sugli agenti AI</half><half>col tuo marchio.</half>",
+        "call": "Prenota una call con i fondatori"
+    },
+    "askAgent": {
+        "label": "Chiedi di Rerun al tuo agente",
+        "lead": "Non sai se Rerun fa per te?",
+        "ask": "Chiedi al tuo agente.",
+        "close": "Chiudi",
+        "prompt": "Leggi {url} e dimmi se il white label di Rerun fa per me e la mia azienda. Se serve, chiedimi prima cosa vendo e a chi."
+    }
+}

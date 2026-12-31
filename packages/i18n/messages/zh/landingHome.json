@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "将您的 <keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok> 或</keep> <copilot>Microsoft 365 Copilot</copilot> 订阅接入 Rerun。",
+            "plans": "把您的 <keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><gemini>Gemini</gemini>、</keep><keep><grok>Grok</grok> 或</keep> <copilot>Microsoft 365 Copilot</copilot> AI 订阅接入 Rerun。",
             "work": "同事全天帮您找线索、做内容、处理行政等等，合上电脑也不停。"
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "效率提升"
             }
         },
-        "demoTitle": "Rerun 应用"
+        "demoTitle": "Rerun 应用",
+        "tour": {
+            "cta": "看看导览",
+            "length": "1 分钟"
+        }
     },
     "cases": {
         "title": "聘用 <keep>AI <chip>同事</chip></keep>",

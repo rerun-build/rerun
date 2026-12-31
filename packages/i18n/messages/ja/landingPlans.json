@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "料金",
+        "title": "<line><chip>コワーカー</chip>は全員込み。</line><line>動かすのは契約中のAI。</line>",
+        "line": "Proは自社のビジネスに。ホワイトラベルはRerunを自社ブランドで顧客に。Enterpriseは要件に合わせて。",
+        "trialLine": "Proとホワイトラベルは{trialDays}日間お試し。本日{free}、{trialDays}日目までに解約すれば無料です。",
+        "billingPeriod": "請求期間",
+        "monthly": "月払い",
+        "yearly": "年払い",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/月",
+        "recommended": "おすすめ",
+        "included": "込み",
+        "addOnsTitle": "追加オプション",
+        "machineSpec": "{vcpus} vCPU、{memory} GB、{disk} GB",
+        "addOnPrice": "{per, select, number {1番号} other {1アカウント}}あたり{price}/{interval, select, yearly {年} other {月}}",
+        "pro": {
+            "name": "Pro",
+            "line": "自社向け：チームとコワーカーが一緒に働く。",
+            "monthlyNote": "1ワークスペースごと、月払い。",
+            "yearlyNote": "年1回{total}で{saving}お得。",
+            "cta": "{free}で{trialDays}日間試す",
+            "terms": "本日{free}、以後{price}/月。いつでも解約可。",
+            "yearlyTerms": "本日{free}、以後{total}/年。解約自由。",
+            "rows": {
+                "models": "好きなAIを持ち込み",
+                "unlimited": "コワーカー・実行・席数は無制限",
+                "machine": "24時間稼働の専用マシン",
+                "apps": "{connectors}アプリ、MCP・API対応",
+                "chat": "SlackとTelegramにコワーカー",
+                "devices": "Mac・Windows・iPhone・Android対応",
+                "credits": "Rerunクレジット月{credits}"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "無制限の内容",
+                    "title": "無制限の内容",
+                    "lines": {
+                        "1": "コワーカーもメンバーも上限・席料なし。",
+                        "2": "実行は数えず、タスク課金もなし。",
+                        "3": "コワーカーの利用分はAI契約（上限内）かRerunクレジットから。"
+                    }
+                },
+                "machine": {
+                    "open": "コワーカーの稼働場所",
+                    "lines": {
+                        "1": "ワークスペース専用のクラウドPC（{machine}）。PCを閉じても昼夜稼働。",
+                        "2": "上位サイズは下記。"
+                    }
+                },
+                "chat": {
+                    "open": "Slack・Telegramへの参加方法",
+                    "lines": {
+                        "1": "コワーカーは専用アプリとしてSlackに参加。メンションやDMにスレッドで返信。",
+                        "2": "各コワーカーに専用のTelegramボット。個別でもグループでも、文字や音声に同じチャットで返信。"
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "あなたのLinkedInで営業：メッセージ、申請、人物検索。返信が来たら起動。"
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "あなたのWhatsApp番号で返信：文章、ファイル、音声。新着で起動。"
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "ホワイトラベル",
+            "line": "自社ブランドで顧客にAIを売る方に。",
+            "from": "最安",
+            "note": "顧客ワークスペース{min}個から各{start}、{floorFrom}個以上は各{floor}。月払い。",
+            "monthlyOnly": "月払いのみ",
+            "page": "ホワイトラベル詳細",
+            "rows": {
+                "brand": "自社ブランドのホワイトラベル",
+                "workspaces": "顧客ごとに専用ワークスペース",
+                "buildOnce": "一度作って全顧客に導入",
+                "unlimited": "顧客ごとのコワーカー・人数無制限",
+                "access": "顧客に見せる範囲を設定",
+                "ai": "顧客のAI契約か貴社クレジット",
+                "billing": "顧客は貴社の価格で貴社に支払う"
+            },
+            "info": {
+                "brand": {
+                    "open": "ブランドが反映される範囲",
+                    "lines": {
+                        "1": "アプリ、メール、全コワーカーに貴社の名称・ロゴ・色・ドメイン・サポート窓口。",
+                        "2": "自社のスマホ・PCアプリは下記。"
+                    }
+                },
+                "access": {
+                    "open": "顧客に見える範囲",
+                    "lines": {
+                        "1": "フルアクセス、標準、利用のみ。",
+                        "2": "各コワーカーの設定を編集・閲覧・非表示に。"
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "自社ブランドのアプリ",
+                    "price": "{price}/年 · iPhoneとAndroid",
+                    "info": "貴社の名称・アイコン・色でApp StoreとGoogle Playに。開発・テスト・公開は当社。D-U-N-S番号とApple・Googleアカウントをご用意ください。"
+                },
+                "desktop": {
+                    "label": "自社ブランドのPCアプリ",
+                    "price": "{price}/年 · Mac・Windows・Linux",
+                    "info": "貴社の名称・アイコン・色のMac・Windows・Linuxアプリ。開発とテストは当社、Windows版の署名は貴社。"
+                },
+                "note": "両アプリ：{both}/年、初期費用（{setup}）無料。または月{bothMonthly}、初期費用1回払いで{commitmentMonths}か月契約。"
+            },
+            "cta": "{free}で{trialDays}日間試す"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "独自のインフラやセキュリティ要件を持つ組織に。",
+            "price": "個別見積",
+            "note": "ご要件に合わせて共に構築。",
+            "cta": "お問い合わせ",
+            "terms": "{email}へ",
+            "lead": "Proのすべてに加えて：",
+            "rows": {
+                "hosting": "セルフホスト・専用サーバー",
+                "sso": "シングルサインオン",
+                "sla": "稼働率SLA",
+                "support": "専任サポート"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "クレジットの使い道",
+                "title": "クレジットは任意",
+                "subtitle": "自分のAIならAI分の消費はゼロ。",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun独自のAI",
+                        "detail": "Claudeモデルで動作"
+                    },
+                    "data": {
+                        "label": "有料データ",
+                        "detail": "仕事用メール、SEO、SNS情報"
+                    }
+                },
+                "spends": "消費対象",
+                "docs": "クレジットの仕組み"
+            },
+            "clientCredit": {
+                "open": "AI代は誰が払う？",
+                "title": "クレジットは別",
+                "subtitle": "各顧客は自分のChatGPTかClaude契約でサインイン、または付与クレジットを利用。1契約の共有は不可。",
+                "rows": {
+                    "reserve": {
+                        "label": "クレジット残高",
+                        "detail": "{min}～{max}、無期限"
+                    },
+                    "key": {
+                        "label": "自社OpenRouterキー",
+                        "detail": "顧客ごとに月額上限を設定"
+                    }
+                },
+                "docs": "顧客クレジットの仕組み"
+            }
+        }
+    },
+    "grid": {
+        "title": "全プランを項目ごとに比較。",
+        "line": "Rerunの全機能をプラン別に。新機能が出れば表も自動で更新。",
+        "show": "プラン",
+        "groups": {
+            "plan": "プラン内容",
+            "brand": "自社ブランド",
+            "features": "全コワーカーにできること",
+            "extras": "有料オプション",
+            "trust": "安全とサポート",
+            "new": "新着"
+        },
+        "extrasNote": "オプションに年割はありません。",
+        "seeFeatures": "全{count}機能を表示",
+        "hideFeatures": "表示を減らす",
+        "newBadge": "新着",
+        "unlimited": "無制限",
+        "onRequest": "ご相談",
+        "custom": "個別",
+        "included": "込み",
+        "notIncluded": "対象外",
+        "optional": "任意",
+        "optionalChiefOfStaff": "初期はオフ。顧客ごとに有効化します。",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "無料トライアル",
+                    "info": "カード登録で開始、本日{free}。{trialDays}日目までに解約すれば無料。",
+                    "pro": "{days, plural, other {#日}} · {coworkers, plural, other {コワーカー#人}} · {credits}クレジット",
+                    "whiteLabel": "{days, plural, other {#日}} · {workspaces, plural, other {顧客ワークスペース#個}}"
+                },
+                "coworkers": {
+                    "label": "コワーカー",
+                    "info": "必要なだけ作れます。試用中の同時稼働は{count}人。"
+                },
+                "team": {
+                    "label": "メンバー",
+                    "info": "仲間を全員招待。席料は不要。"
+                },
+                "runs": {
+                    "label": "実行",
+                    "info": "昼夜いつでも稼働。実行回数は数えません。"
+                },
+                "workspaces": {
+                    "label": "ワークスペース",
+                    "info": "1つの事業に1つ。コワーカー、人、アプリ、クラウドマシンをまとめます。",
+                    "whiteLabel": "{min}～{max}+"
+                },
+                "credits": {
+                    "label": "付属Rerunクレジット",
+                    "info": "Rerunのモデルと有料データに使用。自分のAIのコワーカーは消費ゼロ。",
+                    "pro": "月{credits}",
+                    "whiteLabel": "別途購入、{price}から"
+                },
+                "ownAi": {
+                    "label": "自分のAIを利用",
+                    "info": "ChatGPT、Claude、Grok、Microsoft 365 CopilotでログインかAPIキー追加。"
+                },
+                "machine": {
+                    "label": "24時間稼働の専用マシン",
+                    "info": "ワークスペース専用のクラウドPC。ノートPCを閉じても昼夜稼働。",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "上位マシン",
+                    "info": "重い作業により高性能を。Smallは込み、MediumとLargeは月額。",
+                    "cell": "+{medium}か+{large}/月"
+                },
+                "apps": {
+                    "label": "アプリ",
+                    "info": "{count}以上のアプリ込み。他のツールもMCPやAPIで接続。",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "SlackとTelegram",
+                    "info": "専用アプリでSlackに参加、または専用Telegramボット。追加料金なし。"
+                },
+                "nativeApps": {
+                    "label": "Mac・Windows・iPhone・Androidアプリ",
+                    "info": "PCやスマホからコワーカーと協働。"
+                },
+                "templates": {
+                    "label": "テンプレート",
+                    "info": "ライブラリの全テンプレート込み。"
+                },
+                "billing": {
+                    "label": "請求",
+                    "info": "請求画面でいつでも解約。",
+                    "pro": "月払い・年払い",
+                    "whiteLabel": "月払い"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "自社の名称とロゴ",
+                    "info": "顧客のウェブアプリに貴社の名称とロゴを表示。"
+                },
+                "domain": {
+                    "label": "独自ドメイン",
+                    "info": "顧客は貴社のアドレスでアプリを開きます。"
+                },
+                "emails": {
+                    "label": "自社ドメインのメール",
+                    "info": "招待や通知が貴社ドメインから顧客に届きます。"
+                },
+                "clients": {
+                    "label": "顧客ワークスペース",
+                    "info": "{min}個は各{from}、{breakAt}個{breakPrice}、{floorFrom}個～{floor}。{max}超は相談。",
+                    "cell": "各{from}～{floor}"
+                },
+                "console": {
+                    "label": "一元コンソール",
+                    "info": "全顧客を一か所で確認・管理。"
+                },
+                "templates": {
+                    "label": "全顧客向けテンプレート",
+                    "info": "一度作ったコワーカーをどの顧客にも複製。"
+                },
+                "access": {
+                    "label": "顧客別の権限",
+                    "info": "顧客ごとに閲覧・変更できる範囲を指定。"
+                },
+                "api": {
+                    "label": "組織APIとWebhook",
+                    "info": "自社ツールから顧客ワークスペースを作成・運用。"
+                },
+                "apps": {
+                    "label": "ブランドアプリ",
+                    "info": "スマホとPCの自社アプリ。モバイル{mobile}、デスクトップ{desktop}、両方{pack}/年、初期費用（{setup}）無料。月払いは{commitmentMonths}か月契約で、モバイル{mobileMonthly}、デスクトップ{desktopMonthly}、両方{packMonthly}/月、初期費用1回（{setup}、デスクトップのみは{desktopSetup}）。",
+                    "cell": "{price}/年から"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "自分のLinkedInアカウントでコワーカーが作業。アカウント単位。",
+                    "cell": "1アカウント{price}/月"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "自分のWhatsApp番号でコワーカーが対話。番号単位。",
+                    "cell": "1番号{price}/月"
+                },
+                "storage": {
+                    "label": "追加ストレージ",
+                    "info": "ワークスペースのマシン容量を追加。パック単位の月額。",
+                    "cell": "{size} GBごとに{price}/月"
+                },
+                "pack": {
+                    "label": "クレジットパック",
+                    "info": "{price}で{credits}クレジット、一括払い。無期限。",
+                    "cell": "{price} = {credits}クレジット"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "ワークスペース専用マシン",
+                    "info": "各ワークスペースは専用マシンで稼働し、他の顧客と分離。"
+                },
+                "backups": {
+                    "label": "毎晩バックアップ",
+                    "info": "ワークスペースを毎晩バックアップ。"
+                },
+                "twoStep": {
+                    "label": "2段階認証",
+                    "info": "サインイン時の追加確認で全アカウントを保護。"
+                },
+                "openSource": {
+                    "label": "オープンソース",
+                    "info": "RerunのコードはAGPL-3.0で公開。"
+                },
+                "selfHosted": {
+                    "label": "セルフホスト構築",
+                    "info": "貴社のサーバーにRerunを一緒に構築します。"
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "会社のIDプロバイダーでサインイン。"
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "稼働率と応答時間を書面で保証。"
+                },
+                "support": {
+                    "label": "専任サポート",
+                    "info": "Rerunの開発チームに直接相談。"
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "クレジット、プラン、ホワイトラベルをやさしく解説。",
+        "tabs": {
+            "whiteLabel": "ホワイトラベル"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Rerunの利用にクレジット代は必要？",
+                "answer": "いいえ。自分のAI契約やAPIキーなら、モデル分のクレジットは消費しません。クレジットはRerun独自のAI、仕事用メールなどの有料データ、メディア、Xへの投稿のみ。Proは月{credits}付きです。",
+                "link": "有料データ"
+            },
+            "runOut": {
+                "question": "クレジットを使い切ったら？",
+                "answer": "RerunのAIと有料データは、翌月の{credits}クレジットかパック追加（{packCredits}クレジット{packPrice}から）まで停止。自分のAIのコワーカーは稼働を続けます。",
+                "link": "パック追加"
+            },
+            "rollOver": {
+                "question": "未使用分は繰り越せる？",
+                "answer": "Proの{credits}クレジットは毎月リセット。パックは無期限で、月分を使い切ってから消費します。試用の{trialCredits}クレジットも無期限で、Pro開始後も残ります。"
+            },
+            "perWhat": {
+                "question": "人数、コワーカー数、実行回数で課金？",
+                "answer": "ワークスペース単位です。月{price}、年{yearly}（月{yearlyMonthly}相当）。チーム全員、全コワーカー、全テンプレート込み。実行は数えません。"
+            },
+            "severalBusinesses": {
+                "question": "複数の事業があります。プランは別々？",
+                "answer": "はい、ワークスペースごとにProが1つ。クラウドPC、コワーカー、クレジット、請求は別々で、1つのログインで切り替えます。Rerunを顧客に販売するなら「ホワイトラベル」タブへ。"
+            },
+            "extras": {
+                "question": "追加料金がかかるのは？",
+                "answer": "追加した分だけ：LinkedIn Proは1アカウント月{linkedinPrice}、WhatsApp Proは1番号{whatsappPrice}。Mediumマシンは月+{medium}、Largeは+{large}、ストレージは{storageSize} GBごとに{storage}。データとメディアはクレジット。"
+            },
+            "taxes": {
+                "question": "料金は税込ですか？",
+                "answer": "表示は税抜です。お住まいの国でVATや売上税がかかる場合は決済時に加算。請求書用のVAT番号・納税者番号は請求画面で追加できます。"
+            },
+            "trial": {
+                "question": "無料トライアルの仕組みは？",
+                "answer": "{trialDays, plural, other {#日間}}、本日{free}。カード登録が必要で、解約しなければ終了後にProが月{price}で始まります。{trialCredits}クレジット付き、同時稼働は{trialCoworkers}人。終了前の解約なら無料。"
+            },
+            "cancel": {
+                "question": "いつでも解約できる？",
+                "answer": "はい、請求画面から。理由を伺って確定します。支払い済みの期間末まで稼働し、ワークスペースは{keptDays}日間保管。いつでも戻れます。",
+                "link": "請求画面"
+            },
+            "ownKey": {
+                "question": "APIキー、OpenRouter、ローカルモデルは使える？",
+                "answer": "はい。Anthropic、OpenAI、Googleのキー、OpenRouter、OpenCode、Azure、OllamaやLM Studio経由のオープンモデルに対応。自分のキーならRerunクレジットは不要。"
+            },
+            "machine": {
+                "question": "クラウドPCは込み？性能を上げるには？",
+                "answer": "はい。ワークスペース専用のクラウドPCを全コワーカーで共有。Smallは込み：{vcpus} vCPU、メモリ{memory} GB、ディスク{disk} GB。Mediumは月+{medium}、Largeは+{large}。"
+            },
+            "selfHost": {
+                "question": "Rerunは自分でホストできる？",
+                "answer": "はい。RerunはAGPLのオープンソースで、セルフホストは無料。専用サーバー、SSO、稼働率SLAはEnterpriseの見積もりで：{email}。"
+            },
+            "whiteLabel": {
+                "question": "顧客にAIを提供中。Rerunを自社ブランドで売れる？",
+                "answer": "はい、ホワイトラベルで。Rerunが貴社のドメイン、ロゴ、テーマで動きます。顧客ごとにワークスペースとマシンがあり、1つのコンソールで管理。顧客数に応じた別の月額プランです。",
+                "link": "ホワイトラベル"
+            },
+            "whiteLabelCost": {
+                "question": "ホワイトラベルの料金は？",
+                "answer": "顧客ワークスペース単位の月額で{min}個から：{min}個なら各{from}（月{minTotal}）、{breakAt}個で各{breakPrice}、{floorFrom}個以上は各{floor}。{max}超はご相談を。席単位の課金はなし。月払い、米ドル税抜。"
+            },
+            "whiteLabelTrial": {
+                "question": "試用や顧客1社からの開始は？",
+                "answer": "{trialDays, plural, other {#日間}}、{trialWorkspaces, plural, other {顧客ワークスペース#個}}で試せます。本日{free}、カード登録あり。以後は{min}個からで、余りは自社チームやデモに。期間縛りも初期費用もなし。"
+            },
+            "whiteLabelAi": {
+                "question": "AI代は誰が払う？",
+                "answer": "顧客ごとに選べます。顧客自身のChatGPT・Claude・Grok契約、貴社がチャージするクレジット残高（1回{reserveMin}～{reserveMax}）、または貴社のOpenRouterキー。クレジットは別です。"
+            },
+            "whiteLabelBill": {
+                "question": "顧客への請求方法は？",
+                "answer": "価格は自由に決めて、顧客へは貴社が請求。Rerunが請求するのは貴社だけで、顧客に貴社の支払額は見えません。アプリから自社の支払いページへリンクもできます。"
+            },
+            "whiteLabelApps": {
+                "question": "顧客に自社名のアプリを提供できる？",
+                "answer": "顧客のスマホでは貴社のアドレスでワークスペースが開きます。ストア掲載の自社名アプリは年払いで初期費用無料：モバイル（iPhone・Android）{mobile}、デスクトップ（Mac・Windows・Linux）{desktop}、両方{pack}。月払いは{commitmentMonths}か月契約と初期費用1回で、月{mobileMonthly}、{desktopMonthly}、{packMonthly}。開発と申請は当社。",
+                "link": "開発と申請は当社"
+            },
+            "appSumo": {
+                "question": "AppSumoの購入にホワイトラベルは含まれる？",
+                "answer": "いいえ。ホワイトラベルは別の月額プランです。AppSumoの特典は元のワークスペースのままで、そこはホワイトラベル組織に参加できません。"
+            }
+        }
+    },
+    "seo": {
+        "title": "料金",
+        "breadcrumbHome": "ホーム",
+        "pageTitle": "Rerun料金：Pro {price}～、ホワイトラベル{whiteLabelFrom}～",
+        "summary": "PCを閉じても働くAIコワーカー。Proは月{price}、ホワイトラベルは{whiteLabelFrom}から。全プラン{trialDays}日間{free}でお試し。",
+        "imageAlt": "コワーカーは全員込み、契約中のAIで。"
+    },
+    "socialApps": {
+        "details": "{app}でできること",
+        "can": {
+            "linkedin_slot": {
+                "search": "人物検索、プロフィール閲覧",
+                "invite": "つながり申請の送信と承認",
+                "message": "送信、全会話の閲覧",
+                "post": "投稿、コメント、リアクション"
+            },
+            "whatsapp_slot": {
+                "send": "メッセージ・ファイル・音声送信",
+                "reply": "全チャットを読んで返信",
+                "check": "WhatsApp番号の確認"
+            }
+        }
+    },
+    "credits": {
+        "title": "Rerunクレジットで買えるもの。",
+        "line": "別のツールを買うようなデータやメディアを、使った分だけ。追加の契約は不要。",
+        "items": {
+            "leads": {
+                "title": "リード",
+                "body": "仕事用メール、電話番号、企業情報付きの見込み客。"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "検索数、キーワード案、被リンク、Google検索結果、地域の事業者。"
+            },
+            "social": {
+                "title": "SNS",
+                "body": "LinkedIn、TikTok、Instagram、X、YouTube、Facebook、Redditの公開情報と投稿。"
+            },
+            "media": {
+                "title": "メディア",
+                "body": "動画、音声付き動画、音楽、画像。完成分だけ課金。",
+                "note": "別アカウント不要",
+                "album": "夜のドライブ",
+                "length": "0:08"
+            }
+        },
+        "instead": "代わりに",
+        "packs": {
+            "monthlyKicker": "Proの毎月分",
+            "meter": "Rerunクレジット",
+            "left": "残り",
+            "monthly": "月{credits}、毎月リセット",
+            "fromPacks": "パック分は無期限",
+            "packKicker": "足りなければパック追加",
+            "pick": "パック額",
+            "result": "クレジット{price}、一括",
+            "foot": "{credits}クレジット＝{price} · 試用には{trialCredits}クレジット付き、Pro開始後も残ります。",
+            "docs": "クレジットの仕組み",
+            "ownAi": "自分のAIを利用"
+        }
+    }
+}

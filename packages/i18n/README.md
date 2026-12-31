@@ -66,10 +66,10 @@ The copy of rerun.build (the `landing*` namespaces) is translated as marketing c
 character counted as two. A string with a plural or a select, in the English or in the translation,
 has no limit. The translator is told each `maxLength`, and `i18n:check` refuses a string over it.
 
-rerun.build serves only its home page in every language, and its blog in English, Spanish and French:
-every other page is in English only. The namespaces only those pages read (`ENGLISH_ONLY_NAMESPACES`
-of `packages/i18n/src/english-only.ts`: about, community, features, industries, pricing, resources, the feature,
-industry and use case pages, the plans) have no file in the other packs: `i18n:translate` skips them
+rerun.build serves its home page, Pricing and White label in every language, and its blog in English,
+Spanish and French: every other page is in English only. The namespaces only those pages read (`ENGLISH_ONLY_NAMESPACES`
+of `packages/i18n/src/english-only.ts`: about, community, features, industries, the lifetime and partner offers, resources,
+the feature, industry and use case pages) have no file in the other packs: `i18n:translate` skips them
 and `i18n:check` refuses one. A namespace a page in another language starts to read leaves that list,
 then `pnpm i18n:translate --ns <namespace>`.
 

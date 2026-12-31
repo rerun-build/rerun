@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Koppel je abonnement van <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> of</keep> <copilot>Microsoft 365 Copilot</copilot> aan Rerun.",
+            "plans": "Koppel je <keep><chatgpt>ChatGPT</chatgpt>-,</keep> <keep><claude>Claude</claude>-,</keep> <keep><gemini>Gemini</gemini>-,</keep> <keep><grok>Grok</grok>- of</keep> <copilot>Microsoft 365 Copilot</copilot>-abonnement aan Rerun.",
             "work": "Je coworkers vinden leads, maken content, regelen de administratie en nog veel meer, de hele dag, zelfs met je laptop dicht."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "productiever"
             }
         },
-        "demoTitle": "Rerun, de app"
+        "demoTitle": "Rerun, de app",
+        "tour": {
+            "cta": "Neem de tour",
+            "length": "1 min"
+        }
     },
     "cases": {
         "title": "Neem <keep>AI-<chip>Coworkers</chip></keep> aan",

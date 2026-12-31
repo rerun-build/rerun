@@ -27,7 +27,17 @@
         "questions.items.cancel.link": "The words of the answer that link to the docs on cancelling; they must appear as they are in the answer.",
         "questions.items.whiteLabel.link": "The words of the answer that link to the white label page; they must appear as they are in the answer.",
         "questions.items.whiteLabelApps.link": "The words of the answer that link to the docs on branded apps; they must appear as they are in the answer.",
-        "questions.items.whiteLabelCost.answer": "{minTotal} is the monthly total at the smallest number of client workspaces."
+        "questions.items.whiteLabelCost.answer": "{minTotal} is the monthly total at the smallest number of client workspaces.",
+        "seo.title": "Name of the pricing page in its breadcrumb, after \"Home\".",
+        "credits.items.media.album": "Made-up title of an album cover drawn on the Media tile, as a Coworker could make one.",
+        "credits.items.media.length": "Length shown on a made-up video clip drawn on the Media tile.",
+        "credits.instead": "Small label above the tools a kind of data replaces, e.g. \"Instead of Clay, Apollo\".",
+        "credits.packs.left": "After the number of credits on the meter, e.g. \"5,000 left\".",
+        "credits.packs.result": "After the credits a pack adds, e.g. \"+5,000 credits for $50, paid once\".",
+        "credits.packs.foot": "Under the packs: the rate of a credit, then what the trial comes with.",
+        "seo.pageTitle": "Whole title of the pricing page in the browser tab and search results, with no suffix. {price} is Pro's monthly price, {whiteLabelFrom} the white label's lowest monthly total.",
+        "seo.summary": "Meta description of the pricing page in search results. {free} is a zero price, e.g. \"$0\".",
+        "seo.imageAlt": "Alt text of the pricing page's share image: the title of the page."
     },
     "top": {
         "label": "Pricing",
@@ -474,6 +484,68 @@
                 "question": "Does my AppSumo deal include the white label?",
                 "answer": "No. The white label is a separate monthly plan. Your AppSumo deal stays on its own workspace, which cannot join a white label organization."
             }
+        }
+    },
+    "seo": {
+        "title": "Pricing",
+        "breadcrumbHome": "Home",
+        "pageTitle": "Rerun Pricing: Pro from {price}, White Label from {whiteLabelFrom}",
+        "summary": "AI Coworkers that work all day, even with your laptop closed. Pro is {price} a month, white label from {whiteLabelFrom}. Every plan starts with a {trialDays}-day trial for {free}.",
+        "imageAlt": "Every Coworker included, on the AI you already pay for."
+    },
+    "socialApps": {
+        "details": "What {app} lets your Coworkers do",
+        "can": {
+            "linkedin_slot": {
+                "search": "Search people, read profiles",
+                "invite": "Send and accept invitations",
+                "message": "Message, read every conversation",
+                "post": "Post, comment and react"
+            },
+            "whatsapp_slot": {
+                "send": "Send messages, files, voice notes",
+                "reply": "Read and reply to every chat",
+                "check": "Check numbers on WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "What Rerun credits buy.",
+        "line": "Data and media you'd usually buy another tool for, paid per use, no extra subscription.",
+        "items": {
+            "leads": {
+                "title": "Leads",
+                "body": "Prospects with work emails, phone numbers and company data."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Search volumes, keyword ideas, backlinks, Google results, local businesses."
+            },
+            "social": {
+                "title": "Social",
+                "body": "Public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Video shots, video with sound, music and images, billed only once made.",
+                "note": "No extra account needed",
+                "album": "Night Drive",
+                "length": "0:08"
+            }
+        },
+        "instead": "Instead of",
+        "packs": {
+            "monthlyKicker": "Every month on Pro",
+            "meter": "Rerun credits",
+            "left": "left",
+            "monthly": "{credits} a month, reset monthly",
+            "fromPacks": "From packs, never expire",
+            "packKicker": "Need more? Add a pack",
+            "pick": "Pack amount",
+            "result": "credits for {price}, paid once",
+            "foot": "{credits} credits = {price} · Your trial comes with {trialCredits} credits, kept when Pro starts.",
+            "docs": "How credits work",
+            "ownAi": "Bring your own AI"
         }
     }
 }

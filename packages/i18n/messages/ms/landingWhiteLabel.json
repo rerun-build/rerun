@@ -1,0 +1,354 @@
+{
+    "metaTitle": "Ejen AI White Label: Jual Atas Jenama Anda",
+    "metaDescription": "Ejen AI white label atas jenama dan domain anda. Bina sekali, pasang di ruang kerja setiap pelanggan, urus semua dari satu konsol.",
+    "hero": {
+        "video": "Ejen AI white label atas jenama anda, Rerun Academy #3",
+        "play": "Mainkan video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Jenama anda",
+    "trial": {
+        "label": "Cuba {days} hari dengan {price}",
+        "menu": "Cuba white label dengan {price}",
+        "note": "{price} hari ini · {count, plural, other {# ruang kerja pelanggan}} untuk dicuba"
+    },
+    "top": {
+        "lead": "Jual <chip>ejen AI</chip> <nowrap>kepada pelanggan,</nowrap>",
+        "tail": "atas jenama anda.",
+        "line": "Coworker ialah ejen AI white label yang bekerja 24/7, setiap pelanggan ada ruang kerja dan komputer awan sendiri. Bina sekali, urus semua dari satu konsol.",
+        "promises": {
+            "brand": "Nama, logo dan domain anda",
+            "workspace": "Ruang kerja peribadi setiap pelanggan",
+            "price": "Dari {price} sebulan untuk {count} pelanggan"
+        },
+        "seePricing": "Lihat harga",
+        "providers": {
+            "line": "Pelanggan guna mana-mana AI. Pelan mereka atau anda.",
+            "detail": "Pelan mereka, pelan yang anda urus untuk mereka, atau kunci anda dengan had bulanan.",
+            "server": "Pelayan anda",
+            "models": "{count, plural, other {<b>#</b> model}}",
+            "toolModels": "{count, plural, other {<b>#</b> model yang guna alat}}",
+            "openModels": "{count, plural, other {<b>#</b> model terbuka yang guna alat}}"
+        }
+    },
+    "who": {
+        "title": "Untuk sesiapa yang sudah sediakan AI kepada pelanggan.",
+        "now": "kini",
+        "audiences": {
+            "agency": {
+                "name": "Agensi AI",
+                "line": "Bungkus ejen yang anda jual sebagai produk sendiri.",
+                "notification": "Pelanggan baharu masuk. Ruang kerja mereka sedia di app.yourbrand.com, ejen anda sudah ada.",
+                "alt": "Ilustrasi 3D pemilik agensi AI yang menjalankan ejen pelanggan atas jenamanya"
+            },
+            "freelance": {
+                "name": "Pekerja bebas",
+                "line": "Beri setiap pelanggan aplikasi sebenar, bukan kumpulan Telegram.",
+                "notification": "Pelanggan log masuk di domain anda dan jumpa Coworker yang anda bina untuk mereka.",
+                "alt": "Ilustrasi 3D pekerja bebas menyerahkan ejen AI white label kepada pelanggan"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Letak ejen di sebalik nama anda.",
+                "notification": "Pelanggan mendaftar. API cipta ruang kerjanya, lengkap dengan ejen anda.",
+                "alt": "Ilustrasi 3D pengasas SaaS"
+            },
+            "consultant": {
+                "name": "Perunding",
+                "line": "Tinggalkan pasukan yang terus bekerja selepas misi tamat.",
+                "notification": "Misi tamat. Laporan mingguan tetap sampai setiap Isnin pukul 9.",
+                "alt": "Ilustrasi 3D perunding meninggalkan pasukan AI yang terus bekerja"
+            },
+            "coach": {
+                "name": "Jurulatih dan pengajar",
+                "line": "Beri setiap pelajar pasukan AI sendiri, atas jenama anda.",
+                "notification": "Kohort baharu. Setiap pelajar dapat Lead Scout sendiri, atas jenama anda.",
+                "alt": "Ilustrasi 3D jurulatih memberi setiap pelajar pasukan AI sendiri"
+            }
+        }
+    },
+    "problem": {
+        "title": "Jangan bina semula ejen sama untuk setiap pelanggan.",
+        "line": "Ejen tersuai bagi setiap pelanggan bermakna pelayan baharu, persediaan baharu dan kumpulan sembang sebagai aplikasi. <next>Di sini platform sudah sedia dan sentiasa dikemas kini: anda bina ejen, Rerun urus selebihnya.</next>",
+        "before": {
+            "label": "Tanpa Rerun",
+            "line": "Semuanya di bahu anda.",
+            "alt": "Ilustrasi 3D wanita membongkok di bawah timbunan tinggi pelayan, keletihan.",
+            "chips": {
+                "serverDown": {
+                    "title": "Pelayan tergendala",
+                    "meta": "Pelanggan 1 · 2 pagi"
+                },
+                "serverUpdate": {
+                    "title": "Pelayan perlu dikemas kini",
+                    "meta": "Pelanggan 3"
+                },
+                "rebuild": {
+                    "title": "Bina semula dari kosong",
+                    "meta": "Pelanggan baharu"
+                },
+                "botStopped": {
+                    "title": "Bot Telegram terhenti",
+                    "meta": "Pelanggan 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Dengan Rerun",
+            "line": "Selebihnya kami urus. Anda fokus pada bisnes.",
+            "alt": "Ilustrasi 3D wanita yang sama berehat, tangan di belakang kepala, awan kecil di sisinya.",
+            "chips": {
+                "restarted": {
+                    "title": "Dimulakan semula sendiri",
+                    "meta": "Pelanggan 1"
+                },
+                "engineUpdated": {
+                    "title": "Enjin dikemas kini",
+                    "meta": "Semua pelanggan"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Pelanggan baharu"
+                },
+                "backedUp": {
+                    "title": "Disandarkan malam tadi",
+                    "meta": "Semua pelanggan"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Bina ejen sekali. Letak pada setiap pelanggan.",
+        "line": "Simpan ejen sebagai templat. Pasang salinan untuk setiap pelanggan, dan ubah suai untuk mereka.",
+        "templates": "Templat anda",
+        "templateNames": {
+            "seoWriter": "Penulis SEO",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Kaunter klinik gigi"
+        },
+        "agentCount": "{count, plural, other {# ejen}}",
+        "client": "Pelanggan {number}",
+        "alt": "Ilustrasi 3D wanita mengedarkan salinan serupa satu ejen AI, satu untuk setiap pelanggan."
+    },
+    "yours": {
+        "title": "Aplikasi jenama anda sendiri, di mana-mana.",
+        "you": "Anda",
+        "tiles": {
+            "theme": {
+                "title": "Macam anda sendiri yang bina.",
+                "sub": "Nama, ikon, warna dan fon anda, dalam mod cerah dan gelap."
+            },
+            "domain": {
+                "title": "Pelanggan log masuk di alamat anda.",
+                "sub": "Subdomain anda sendiri. HTTPS kami uruskan."
+            },
+            "emails": {
+                "title": "E-mel dihantar dari domain anda.",
+                "sub": "Kod log masuk, jemputan dan makluman, semuanya atas nama anda."
+            },
+            "apps": {
+                "title": "Aplikasi white label anda sendiri.",
+                "sub": "Kami bina dan terbitkan, bawah akaun pembangun anda sendiri. Pilihan berbayar."
+            }
+        },
+        "themes": {
+            "teal": "Teal",
+            "pink": "Merah jambu",
+            "blue": "Biru"
+        },
+        "chat": {
+            "ask": "Boleh ingatkan pesakit esok?",
+            "answer": "Siap. {count, plural, other {# peringatan}} dihantar melalui e-mel."
+        },
+        "workspaceName": "Klinik gigi",
+        "pageTitle": "Waktu operasi"
+    },
+    "console": {
+        "title": "<lead>Urus semua pelanggan dari sini,</lead> <keep>atau dari <agent>mana-mana ejen</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Tahu siapa perlukan anda dulu.",
+                "line": "Kredit habis, jemputan belum diterima, cakera hampir penuh: pelanggan itu di atas, dengan butang baiki."
+            },
+            "stepIn": {
+                "title": "Masuk ke ruang kerja mana-mana pelanggan.",
+                "line": "Buka untuk bantu mereka. Anda tiada dalam senarai pasukan mereka, dan mesej anda membawa jenama anda."
+            },
+            "api": {
+                "title": "Biar ejen anda uruskan.",
+                "line": "Claude, Codex, Cursor atau ejen anda boleh cipta ruang kerja pelanggan, beri kredit dan pasang ejen anda."
+            }
+        },
+        "frameTitle": "Konsol jenama anda, dengan {count, plural, other {# ruang kerja pelanggan}}",
+        "hint": "Klik-klik, ini konsol sebenar",
+        "alt": "Konsol white label Rerun: {clients, plural, other {# ruang kerja pelanggan}}, {urgent, plural, =1 {yang satu perlukan} other {# yang perlukan}} anda di atas, dengan Tambah kredit, Lihat mesin dan Hantar semula jemputan."
+    },
+    "firstClient": {
+        "title": "Pelanggan pertama anda dalam tiga langkah.",
+        "frameTitle": "Konsol white label",
+        "step": "Langkah {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Mulakan percubaan</b> dan sediakannya <b>atas jenama anda.</b>",
+                "second": "Atau biar <b>Claude</b> atau <b>ChatGPT</b> buat persediaan untuk anda.",
+                "alt": "Konsol Rerun pada lawatan pertama: senarai semak untuk tetapkan jenama, sambung domain dan cipta ruang kerja pertama, dengan kad untuk biar ejen anda menyediakannya"
+            },
+            "client": {
+                "first": "<b>Sambut pelanggan pertama anda.</b>",
+                "second": "Cipta ruang kerja mereka dan <b>jemput</b> dengan satu klik.",
+                "alt": "Ruang kerja pelanggan baharu untuk klinik gigi dalam konsol Rerun, dengan e-mel admin, kemudian e-mel jemputan Sertai Klinik gigi"
+            },
+            "agents": {
+                "first": "<b>Bina ejen mereka,</b> atau pasang <b>templat anda.</b>",
+                "second": "Terus masuk <b>ruang kerja pelanggan,</b> sedia diguna.",
+                "alt": "{templates, plural, other {# templat}} dipasang dalam ruang kerja pelanggan dari konsol Rerun, dengan pengesahan {coworkers, plural, other {# coworker}} dipasang dalam Klinik gigi"
+            }
+        }
+    },
+    "machine": {
+        "title": "Setiap pelanggan anda dapat <br></br>mesin peribadi sendiri.",
+        "line": "Pilih negara tempat mesin setiap pelanggan berjalan.",
+        "pick": "Wilayah pelayan",
+        "clients": {
+            "dental": "Klinik gigi",
+            "store": "Kedai dalam talian",
+            "law": "Firma guaman"
+        },
+        "alt": "Ruang kerja pelanggan white label bagi klinik gigi, kedai dalam talian dan firma guaman, masing-masing pada mesin peribadi dengan saiz sendiri, di negara pilihannya: {countries}."
+    },
+    "price": {
+        "title": "Bayar ikut pelanggan. <br></br>Makin ramai, makin murah.",
+        "line": "Dari {monthly} sebulan untuk {count, plural, other {# pelanggan}}, turun ke {floor} setiap pelanggan mulai {floorFrom}. Bulanan, batal bila-bila.",
+        "name": "White label",
+        "nameLine": "Dibil bulanan, dari {count, plural, other {# ruang kerja pelanggan}}.",
+        "question": "Berapa ramai pelanggan anda?",
+        "fewer": "Kurang satu ruang kerja",
+        "more": "Tambah satu ruang kerja",
+        "valueText": "{count, plural, other {# ruang kerja pelanggan}}",
+        "rule": "Setiap pelanggan baharu turunkan harga semuanya: kurang {firstStep} hingga {breakAt} pelanggan, kemudian kurang {secondStep}, tak bawah {floor}.",
+        "beyond": "Perlu lebih {max}? <link>Hubungi pasukan kami.</link>",
+        "perWorkspace": "Setiap ruang kerja",
+        "perMonth": "/bulan",
+        "save": "Jimat {percent}",
+        "total": "{total} sebulan untuk {count, plural, other {# pelanggan}}",
+        "note": {
+            "trial": "{count, plural, other {# ruang kerja pelanggan}} untuk dicuba",
+            "cancel": "Batal bila-bila masa"
+        },
+        "call": {
+            "label": "Tempah panggilan dengan pengasas"
+        },
+        "included": "Disertakan",
+        "rows": {
+            "brand": "Logo, warna dan domain anda sendiri",
+            "machine": "Ruang kerja dan mesin peribadi setiap pelanggan",
+            "hidden": "Pasukan anda dalam setiap ruang kerja, tanpa dilihat mereka",
+            "price": "Anda tetapkan harga. Pelanggan tak nampak harga kami."
+        },
+        "addOn": {
+            "title": "Tambahan",
+            "name": "Aplikasi anda sendiri",
+            "line": "App Store, Google Play, Mac dan Windows",
+            "price": "dari {price}/tahun",
+            "contact": "Hubungi kami",
+            "subject": "White label: aplikasi kami sendiri"
+        },
+        "alt": "Kalkulator harga white label Rerun: {count, plural, other {# ruang kerja pelanggan}} pada {price} setiap satu, {monthly} sebulan, {today} perlu dibayar hari ini"
+    },
+    "proof": {
+        "title": "<half>Agensi dan perunding</half><half>sudah jalankan kerja pelanggan di Rerun.</half>"
+    },
+    "questions": {
+        "title": "Soalan sebelum pelanggan pertama.",
+        "line": "Apa orang tanya sebelum jual ejen AI atas jenama sendiri.",
+        "tabs": {
+            "plans": "Harga & percubaan",
+            "first": "Jenama & persediaan",
+            "runs": "Pelanggan & data",
+            "start": "Sebelum bermula"
+        },
+        "items": {
+            "seats": {
+                "question": "Harga ikut pengguna atau ruang kerja?",
+                "answer": "Ikut ruang kerja pelanggan, tak pernah ikut pengguna: seluruh pasukan pelanggan masuk tanpa kos tambahan. {from} setiap ruang kerja sebulan pada {min}, turun ke {breakPrice} pada {breakAt} dan {floor} mulai {floorFrom}. Bulanan, dalam USD, sebelum cukai. Perlu lebih {max}? Hubungi pasukan kami."
+            },
+            "oneClient": {
+                "question": "Boleh mula dengan seorang pelanggan?",
+                "answer": "Untuk percubaan, boleh: {days} hari dengan {trialWorkspaces, plural, other {# ruang kerja pelanggan}}, kad diperlukan, {free} hari ini. Selepas itu, pelan bermula pada {min} ruang kerja pelanggan, walaupun anda guna kurang. Batal sebelum tamat, tiada caj."
+            },
+            "ai": {
+                "question": "Siapa bayar AI?",
+                "answer": "Anda pilih ikut pelanggan: pelan Claude atau ChatGPT mereka, tanpa kos kepada anda; kredit Rerun dari rizab anda; atau kunci OpenRouter anda dengan had bulanan setiap pelanggan, yang tak pernah sampai ke mesin mereka. Melalui API, anda juga boleh sambungkan pelanggan ke pelayan serasi OpenAI anda. Tiada pilihan untuk jalankan semua pelanggan pada satu pelan AI anda."
+            },
+            "seeFirst": {
+                "question": "Boleh lihat sebelum bayar?",
+                "answer": "Tonton video di atas halaman ini, kemudian cuba {days} hari dengan {trialWorkspaces, plural, =1 {satu ruang kerja pelanggan} other {# ruang kerja pelanggan}}. {free} hari ini; batal sebelum tamat, tiada caj."
+            },
+            "bill": {
+                "question": "Bagaimana saya bil pelanggan?",
+                "answer": "Anda tetapkan harga dan bil mereka sendiri, di luar Rerun. Rerun bil anda, bukan mereka. Tambah halaman bayaran dalam konsol (portal pelanggan Stripe atau mana-mana halaman bayaran) dan pelanggan jumpanya di bawah Pengebilan."
+            },
+            "domain": {
+                "question": "Boleh guna domain dan jenama sendiri?",
+                "answer": "Boleh. Pelanggan log masuk di subdomain anda, seperti app.yourbrand.com, dan e-mel mereka dihantar dari domain anda, seperti mail.yourbrand.com. Aplikasi, e-melnya dan coworker membawa nama, ikon dan warna anda. Anda tambah rekod DNS yang ditunjukkan konsol; Rerun urus sijil."
+            },
+            "api": {
+                "question": "Boleh laman web saya cipta ruang kerja pelanggan sendiri?",
+                "answer": "Boleh, melalui API. Satu panggilan cipta ruang kerja, jemput orang pelanggan, boleh beri kredit dan pasang hingga {templates} templat anda; webhook beritahu laman anda bila sedia. API yang sama berfungsi sebagai pelayan MCP untuk Claude, Cursor, Codex atau ejen anda."
+            },
+            "update": {
+                "question": "Boleh kemas kini ejen semua pelanggan sekali gus?",
+                "answer": "Bukan dengan satu klik. Memasang templat membuat salinan, jadi mengubah templat tak sentuh ejen sedia ada. Untuk sebarkan perubahan, kod anda boleh kemas kini mana-mana coworker setiap pelanggan melalui API, satu ruang kerja demi satu."
+            },
+            "apps": {
+                "question": "Boleh ada aplikasi sendiri di gedung aplikasi?",
+                "answer": "Boleh, sebagai pilihan berbayar: aplikasi iPhone dan Android anda pada {mobile} setahun, aplikasi desktop pada {desktop} setahun, atau kedua-duanya {pack}, persediaan percuma. Jika bayar bulanan, persediaan dibil sekali ({setup}, atau {setupDesktop} untuk desktop sahaja) dan aplikasi disimpan sekurang-kurangnya 12 bulan. Tanpanya, pelanggan pasang aplikasi Rerun, yang tunjuk nama anda selepas log masuk."
+            },
+            "isolation": {
+                "question": "Setiap pelanggan ada mesin dan data sendiri?",
+                "answer": "Ya. Setiap ruang kerja pelanggan ada mesin, Brain, fail, pangkalan data dan Vault sendiri: tiada pelanggan nampak data pelanggan lain. Dalam satu ruang kerja, setiap coworker ada memori, folder dan pangkalan data sendiri, dan anda pilih coworker mana guna setiap akaun Vault. Box tak sembunyikan apa-apa: asingkan data yang perlu berasingan dalam ruang kerja lain."
+            },
+            "hosting": {
+                "question": "Di mana data pelanggan dihos, dan siapa pengawal data?",
+                "answer": "Setiap ruang kerja pelanggan dapat mesin sendiri, di negara pilihan anda: Jerman, Finland, Perancis, Poland, Kanada atau Amerika Syarikat. Anda pengawal akaun pelanggan anda; Reunit SA ialah pemproses anda di bawah DPA. Satu pengecualian: analitik produk, Reunit SA kekal pengawal.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Boleh pelanggan lihat arahan saya?",
+                "answer": "Hanya jika anda benarkan. Bagi setiap pelanggan, pilih Akses penuh, Standard atau Guna sahaja. Dengan Guna sahaja, mereka bersembang dengan ejen anda tetapi tak boleh buka arahan, kemahiran, memori atau alatnya: pelayan menolak. Setiap ejen juga diarah supaya tak dedahkan persediaannya, apa pun yang sampai kepadanya, termasuk rutin dan pencetus; bahagian itu arahan, bukan kunci."
+            },
+            "resell": {
+                "question": "Boleh saya jual semula?",
+                "answer": "Boleh, di bawah White Label Partner Terms. Anda tetapkan harga, bil pelanggan dan kutip bayaran; Reunit SA tiada kontrak dengan mereka. Anda tak boleh lantik penjual semula kecil atau biar pelanggan menjual semula. Kami tak janji pelanggan tak akan tahu apa di sebaliknya.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "Berapa banyak pelanggan dan coworker boleh saya urus?",
+                "answer": "Dari {min} hingga {max} ruang kerja pelanggan sendiri; lebih {max}, hubungi pasukan kami. Dalam ruang kerja pelanggan, tiada had pengguna atau coworker."
+            },
+            "what": {
+                "question": "Apa itu platform ejen AI white label?",
+                "answer": "Perisian yang anda jual atas nama sendiri. Di Rerun, anda bina ejen AI untuk setiap pelanggan dalam ruang kerja mereka. Mereka gunanya di domain anda, dengan logo dan e-mel anda. Rerun jalankan mesin setiap pelanggan dan sentiasa mengemas kininya."
+            },
+            "listed": {
+                "question": "Dapat profil di halaman Rerun Experts?",
+                "answer": "Ya, selepas pelan anda dibayar: tulis kepada kami dan kami letak profil anda dalam direktori Expert, tempat pelanggan e-mel projek mereka. Percubaan percuma tidak termasuk, dan profil disenaraikan selagi anda membayar."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Letak pelanggan pertama pada ejen AI</half><half>atas jenama anda.</half>",
+        "call": "Tempah panggilan dengan pengasas"
+    },
+    "askAgent": {
+        "label": "Tanya ejen anda tentang Rerun",
+        "lead": "Tak pasti Rerun sesuai?",
+        "ask": "Tanya ejen anda.",
+        "close": "Tutup",
+        "prompt": "Baca {url} dan beritahu saya sama ada white label Rerun sesuai untuk saya dan bisnes saya. Jika perlu, tanya dulu apa saya jual dan kepada siapa."
+    }
+}

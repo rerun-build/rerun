@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> 또는</keep> <copilot>Microsoft 365 Copilot</copilot> 구독을 Rerun에 연결하세요.",
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> 또는</keep> <copilot>Microsoft 365 Copilot</copilot> AI 구독을 Rerun에 연결하세요.",
             "work": "동료가 하루 종일 리드 발굴, 콘텐츠 제작, 관리 업무 등을 해요. 노트북을 닫아도요."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "더 높은 생산성"
             }
         },
-        "demoTitle": "Rerun 앱"
+        "demoTitle": "Rerun 앱",
+        "tour": {
+            "cta": "둘러보기",
+            "length": "1분"
+        }
     },
     "cases": {
         "title": "<keep>AI <chip>동료</chip></keep>를 채용하세요",

@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "מחירים",
+        "title": "<line>כל <chip>העמיתים</chip> כלולים,</line> <line>על ה-AI שכבר משלמים עליו.</line>",
+        "line": "Pro לעסק שלך. White Label שם את Rerun תחת שמך, ללקוחותיך. Enterprise נבנה סביב צרכיך.",
+        "trialLine": "Pro ו-White Label מתחילים בניסיון של {trialDays} ימים. {free} היום, ביטול לפני יום {trialDays} ולא משלמים.",
+        "billingPeriod": "תקופת חיוב",
+        "monthly": "חודשי",
+        "yearly": "שנתי",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/חודש",
+        "recommended": "מומלץ",
+        "included": "כלול",
+        "addOnsTitle": "תוספות לבחירה",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {שנה} other {חודש}} לכל {per, select, number {מספר} other {חשבון}}",
+        "pro": {
+            "name": "Pro",
+            "line": "לעסק שלך: הצוות שלך והעמיתים, יחד.",
+            "monthlyNote": "לסביבת עבודה, בחיוב חודשי.",
+            "yearlyNote": "{total} בחיוב שנתי אחד, חוסכים {saving}.",
+            "cta": "להתחיל ניסיון של {trialDays} ימים ב-{free}",
+            "terms": "{free} היום, אחר כך {price}/חודש. ביטול בכל עת.",
+            "yearlyTerms": "{free} היום, אחר כך {total}/שנה. ביטול בכל עת.",
+            "rows": {
+                "models": "מביאים את ה-AI שבחרתם",
+                "unlimited": "עמיתים, הרצות ומושבים ללא הגבלה",
+                "machine": "מכונה פרטית משלך, פועלת 24/7",
+                "apps": "{connectors} אפליקציות, ועוד MCP ו-API",
+                "chat": "עמיתים ב-Slack וב-Telegram",
+                "devices": "אפליקציות ל-Mac, Windows, iPhone ו-Android",
+                "credits": "{credits} קרדיטים של Rerun בחודש"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "מה ללא הגבלה",
+                    "title": "מה ללא הגבלה",
+                    "lines": {
+                        "1": "עמיתים וחברי צוות: בלי תקרה, בלי תשלום למושב.",
+                        "2": "הרצות: לא נספרות, בלי תשלום למשימה.",
+                        "3": "מה שעמית צורך בא מתוכנית ה-AI שלך (עם המגבלות שלה) או מקרדיטים של Rerun."
+                    }
+                },
+                "machine": {
+                    "open": "איפה העמיתים רצים",
+                    "lines": {
+                        "1": "מחשב ענן לסביבת העבודה שלך בלבד ({machine}), דולק יום ולילה, גם כשהלפטופ סגור.",
+                        "2": "גדלים נוספים למטה."
+                    }
+                },
+                "chat": {
+                    "open": "איך עמיתים מצטרפים ל-Slack ול-Telegram",
+                    "lines": {
+                        "1": "עמית מצטרף ל-Slack כאפליקציה משלו. מזכירים אותו או שולחים DM, והוא עונה בשרשור.",
+                        "2": "לעמית יש בוט Telegram משלו. כותבים או שולחים הודעה קולית, בפרטי או בקבוצה, והוא עונה באותו צ׳אט."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "העמיתים מחפשים לקוחות מה-LinkedIn שלך: הודעות, הזמנות, חיפוש פרופילים. תשובה מעירה אותם."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "העמיתים עונים מהמספר שלך ב-WhatsApp: טקסט, קבצים, הודעות קוליות. הודעה חדשה מעירה אותם."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White Label",
+            "line": "למי שמוכר AI ללקוחות, בשם שלו.",
+            "from": "החל מ-",
+            "note": "{min} סביבות לקוח ב-{start} כל אחת, עד {floor} מ-{floorFrom}. חודשי.",
+            "monthlyOnly": "חודשי בלבד",
+            "page": "לעמוד ה-White Label",
+            "rows": {
+                "brand": "White Label, תחת המותג שלך",
+                "workspaces": "סביבת עבודה פרטית לכל לקוח",
+                "buildOnce": "בונים פעם, מתקינים אצל כל לקוח",
+                "unlimited": "עמיתים ומשתמשים ללא הגבלה לכל לקוח",
+                "access": "מה כל לקוח רואה",
+                "ai": "רץ על התוכנית שלהם או הקרדיט שלך",
+                "billing": "הלקוחות משלמים לך, במחיר שלך"
+            },
+            "info": {
+                "brand": {
+                    "open": "מה נושא את המותג שלך",
+                    "lines": {
+                        "1": "השם, הלוגו, הצבע, הדומיין ומייל התמיכה שלך באפליקציה, במיילים ובכל עמית.",
+                        "2": "אפליקציות טלפון ומחשב משלך: ראו למטה."
+                    }
+                },
+                "access": {
+                    "open": "מה כל לקוח רואה",
+                    "lines": {
+                        "1": "גישה מלאה, רגילה או שימוש בלבד.",
+                        "2": "ההגדרות של כל עמית: עריכה, צפייה או הסתרה."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "אפליקציה לנייד, במותג שלך",
+                    "price": "{price}/שנה · iPhone ו-Android",
+                    "info": "האפליקציה שלך ב-App Store וב-Google Play, עם השם, האייקון והצבע שלך. אנחנו בונים, בודקים ומפרסמים; אתם מביאים מספר D-U-N-S וחשבונות Apple ו-Google."
+                },
+                "desktop": {
+                    "label": "אפליקציה למחשב, במותג שלך",
+                    "price": "{price}/שנה · Mac, Windows ו-Linux",
+                    "info": "האפליקציה שלך ל-Mac, Windows ו-Linux, עם השם, האייקון והצבע שלך. אנחנו בונים ובודקים; אתם חותמים על גרסת Windows."
+                },
+                "note": "שתי האפליקציות: {both}/שנה, ההקמה ({setup}) במתנה. או {bothMonthly}/חודש, עם הקמה בתשלום אחד והתחייבות ל-{commitmentMonths} חודשים."
+            },
+            "cta": "להתחיל ניסיון של {trialDays} ימים ב-{free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "לארגונים עם תשתית ודרישות אבטחה משלהם.",
+            "price": "מותאם",
+            "note": "נבנה יחד איתך, לפי הדרישות.",
+            "cta": "צרו קשר",
+            "terms": "כתבו ל-{email}",
+            "lead": "כל מה שיש ב-Pro, ועוד:",
+            "rows": {
+                "hosting": "אירוח עצמי או שרתים ייעודיים",
+                "sso": "כניסה אחודה (SSO)",
+                "sla": "SLA לזמינות",
+                "support": "תמיכה ייעודית"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "למה משמשים קרדיטים",
+                "title": "קרדיטים הם רשות",
+                "subtitle": "על ה-AI שלך, העמיתים לא מוציאים עליו קרדיטים.",
+                "rows": {
+                    "ai": {
+                        "label": "ה-AI של Rerun",
+                        "detail": "רץ על מודלי Claude"
+                    },
+                    "data": {
+                        "label": "נתונים בתשלום",
+                        "detail": "מיילים עסקיים, SEO, פרופילים"
+                    }
+                },
+                "spends": "קרדיטים",
+                "docs": "איך קרדיטים עובדים"
+            },
+            "clientCredit": {
+                "open": "מי משלם על ה-AI",
+                "title": "בלי קרדיט כלול",
+                "subtitle": "כל לקוח מתחבר עם תוכנית ChatGPT או Claude שלו, או משתמש בקרדיט שתחלקו. אי אפשר לחלוק תוכנית אחת בין לקוחות.",
+                "rows": {
+                    "reserve": {
+                        "label": "עתודת קרדיט",
+                        "detail": "{min} עד {max}, לא פג"
+                    },
+                    "key": {
+                        "label": "מפתח OpenRouter שלך",
+                        "detail": "עם תקרה חודשית לכל לקוח"
+                    }
+                },
+                "docs": "איך עובד קרדיט ללקוחות"
+            }
+        }
+    },
+    "grid": {
+        "title": "משווים כל תוכנית, שורה אחר שורה.",
+        "line": "כל מה ש-Rerun עושה, תוכנית אחר תוכנית. הטבלה מתעדכנת כשיוצאת תכונה חדשה.",
+        "show": "תוכנית",
+        "groups": {
+            "plan": "התוכנית",
+            "brand": "המותג שלך",
+            "features": "מה כל עמית יודע לעשות",
+            "extras": "תוספות בתשלום",
+            "trust": "אבטחה ותמיכה",
+            "new": "חדש"
+        },
+        "extrasNote": "אין הנחה שנתית על תוספות.",
+        "seeFeatures": "כל {count} התכונות",
+        "hideFeatures": "להציג פחות תכונות",
+        "newBadge": "חדש",
+        "unlimited": "ללא הגבלה",
+        "onRequest": "לפי בקשה",
+        "custom": "מותאם",
+        "included": "כלול",
+        "notIncluded": "לא כלול",
+        "optional": "רשות",
+        "optionalChiefOfStaff": "כבוי כברירת מחדל. מפעילים לקוח אחר לקוח.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "ניסיון חינם",
+                    "info": "כרטיס מתחיל את הניסיון ו-{free} מחויב היום. מבטלים לפני יום {trialDays} ולא משלמים.",
+                    "pro": "{days, plural, one {יום אחד} two {יומיים} other {# ימים}} · {coworkers, plural, one {עמית אחד} two {2 עמיתים} other {# עמיתים}} · {credits} קרדיטים",
+                    "whiteLabel": "{days, plural, one {יום אחד} two {יומיים} other {# ימים}} · {workspaces, plural, one {סביבת לקוח אחת} two {2 סביבות לקוח} other {# סביבות לקוח}}"
+                },
+                "coworkers": {
+                    "label": "עמיתים",
+                    "info": "יוצרים כמה עמיתים שהעבודה דורשת. בניסיון רצים {count} בו-זמנית."
+                },
+                "team": {
+                    "label": "חברי צוות",
+                    "info": "מזמינים את כל מי שעובד איתך. בלי תשלום למושב."
+                },
+                "runs": {
+                    "label": "הרצות",
+                    "info": "עמיתים יכולים לרוץ בכל שעה בכל יום. הרצות לא נספרות."
+                },
+                "workspaces": {
+                    "label": "סביבות עבודה",
+                    "info": "סביבת עבודה היא עסק אחד: העמיתים, האנשים, האפליקציות ומכונת הענן שלו.",
+                    "whiteLabel": "{min} עד {max}+"
+                },
+                "credits": {
+                    "label": "קרדיטים של Rerun כלולים",
+                    "info": "קרדיטים משלמים על המודלים של Rerun ועל נתונים בתשלום. עמית על ה-AI שלך לא מוציא.",
+                    "pro": "{credits} בחודש",
+                    "whiteLabel": "נרכש בנפרד, מ-{price}"
+                },
+                "ownAi": {
+                    "label": "מביאים AI משלכם",
+                    "info": "מתחברים עם ChatGPT, Claude, Grok או Microsoft 365 Copilot, או מוסיפים מפתח API."
+                },
+                "machine": {
+                    "label": "מכונה פרטית, פועלת 24/7",
+                    "info": "מחשב ענן לסביבת העבודה שלך בלבד, דולק יום ולילה, גם כשהלפטופ סגור.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "מכונה גדולה יותר",
+                    "info": "יותר כוח לעבודות כבדות. Small כלולה, Medium ו-Large בתשלום חודשי.",
+                    "cell": "+{medium} או +{large}/חודש"
+                },
+                "apps": {
+                    "label": "אפליקציות",
+                    "info": "{count}+ אפליקציות כלולות, וכל כלי אחר דרך MCP או API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack ו-Telegram",
+                    "info": "עמית מצטרף ל-Slack כאפליקציה משלו, או מקבל בוט Telegram משלו. ללא תוספת."
+                },
+                "nativeApps": {
+                    "label": "אפליקציות ל-Mac, Windows, iPhone ו-Android",
+                    "info": "עובדים עם העמיתים מהמחשב או מהטלפון."
+                },
+                "templates": {
+                    "label": "תבניות",
+                    "info": "כל תבניות הספרייה כלולות."
+                },
+                "billing": {
+                    "label": "חיוב",
+                    "info": "ביטול בכל עת מעמוד החיוב.",
+                    "pro": "חודשי או שנתי",
+                    "whiteLabel": "חודשי"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "השם והלוגו שלך",
+                    "info": "הלקוחות רואים את השם והלוגו שלך באפליקציית הווב."
+                },
+                "domain": {
+                    "label": "דומיין משלך",
+                    "info": "הלקוחות פותחים את האפליקציה בכתובת שלך."
+                },
+                "emails": {
+                    "label": "מיילים מהדומיין שלך",
+                    "info": "הזמנות והודעות מגיעות ללקוחות מהדומיין שלך."
+                },
+                "clients": {
+                    "label": "סביבות לקוח",
+                    "info": "{from} כל אחת ב-{min}, {breakPrice} ב-{breakAt}, {floor} מ-{floorFrom}. מעל {max}, דברו איתנו.",
+                    "cell": "מ-{from} עד {floor} כל אחת"
+                },
+                "console": {
+                    "label": "קונסולה אחת",
+                    "info": "רואים ומנהלים כל לקוח ממקום אחד."
+                },
+                "templates": {
+                    "label": "תבניות לכל לקוח",
+                    "info": "בונים עמית פעם אחת, מתקינים עותק בכל סביבת לקוח."
+                },
+                "access": {
+                    "label": "גישה לפי לקוח",
+                    "info": "בוחרים מה כל לקוח רואה ומשנה, לקוח אחר לקוח."
+                },
+                "api": {
+                    "label": "API ו-webhooks לארגון",
+                    "info": "יוצרים ומפעילים סביבות לקוח מהכלים שלך."
+                },
+                "apps": {
+                    "label": "אפליקציות ממותגות",
+                    "info": "אפליקציה משלך בטלפונים ובמחשבים. נייד {mobile}, מחשב {desktop}, שתיהן {pack} בשנה, ההקמה ({setup}) במתנה. או חודשי בהתחייבות ל-{commitmentMonths} חודשים: נייד {mobileMonthly}, מחשב {desktopMonthly}, שתיהן {packMonthly} בחודש, ועוד הקמה חד-פעמית ({setup}, {desktopSetup} למחשב בלבד).",
+                    "cell": "מ-{price}/שנה"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "מאפשר לעמית לעבוד מחשבון ה-LinkedIn שלך. לכל חשבון.",
+                    "cell": "{price}/חודש לחשבון"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "מאפשר לעמית לדבר עם אנשים ממספר ה-WhatsApp שלך. לכל מספר.",
+                    "cell": "{price}/חודש למספר"
+                },
+                "storage": {
+                    "label": "אחסון נוסף",
+                    "info": "עוד מקום במכונה של סביבת העבודה, לחבילה, כל חודש.",
+                    "cell": "{price}/חודש לכל {size} GB"
+                },
+                "pack": {
+                    "label": "חבילות קרדיטים",
+                    "info": "{credits} קרדיטים ב-{price}, בתשלום אחד. לא פגים.",
+                    "cell": "{price} = {credits} קרדיטים"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "מכונה פרטית לכל סביבת עבודה",
+                    "info": "כל סביבת עבודה רצה על מכונה פרטית, בנפרד מלקוחות אחרים."
+                },
+                "backups": {
+                    "label": "גיבויים ליליים",
+                    "info": "סביבת העבודה מגובה כל לילה."
+                },
+                "twoStep": {
+                    "label": "אימות דו-שלבי",
+                    "info": "שלב שני בכניסה מגן על כל חשבון."
+                },
+                "openSource": {
+                    "label": "קוד פתוח",
+                    "info": "הקוד של Rerun פתוח תחת AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "אירוח עצמי עבורך",
+                    "info": "Rerun רץ על השרתים שלך, והקמתו איתנו."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "הצוות מתחבר דרך ספק הזהויות של החברה."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "התחייבות בכתב לזמינות ולזמני תגובה."
+                },
+                "support": {
+                    "label": "תמיכה ייעודית",
+                    "info": "קו ישיר לצוות שבונה את Rerun."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "קרדיטים, תוכניות ו-White Label, בפשטות.",
+        "tabs": {
+            "whiteLabel": "White Label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "משלמים קרדיטים כדי להשתמש ב-Rerun?",
+                "answer": "לא. על תוכנית ה-AI או מפתח ה-API שלך, העמיתים לא מוציאים קרדיט על המודל. קרדיטים משלמים רק על ה-AI של Rerun, על נתונים בתשלום כמו מיילים עסקיים, על מדיה ופוסטים ב-X. Pro כולל {credits} בחודש.",
+                "link": "נתונים בתשלום"
+            },
+            "runOut": {
+                "question": "מה קורה כשנגמרים הקרדיטים?",
+                "answer": "ה-AI והנתונים בתשלום של Rerun נעצרים עד {credits} הקרדיטים של החודש הבא, או עד שמוסיפים חבילה, מ-{packPrice} ל-{packCredits} קרדיטים. עמיתים על ה-AI שלך ממשיכים לעבוד.",
+                "link": "מוסיפים חבילה"
+            },
+            "rollOver": {
+                "question": "קרדיטים שלא נוצלו עוברים הלאה?",
+                "answer": "{credits} קרדיטים של Pro מתאפסים כל חודש. חבילות לא פגות ונצרכות אחרי קרדיט החודש. גם {trialCredits} קרדיטי הניסיון לא פגים, ונשארים כש-Pro מתחיל."
+            },
+            "perWhat": {
+                "question": "משלמים לפי אדם, עמית או הרצה?",
+                "answer": "לפי סביבת עבודה: {price} בחודש, או {yearly} בשנה ({yearlyMonthly} בחודש). כל הצוות, כל עמית וכל תבנית כלולים. הרצות לא נספרות."
+            },
+            "severalBusinesses": {
+                "question": "יש לי כמה עסקים. תוכנית לכל אחד?",
+                "answer": "כן, Pro אחד לכל סביבת עבודה. לכל סביבה מחשב ענן, עמיתים, קרדיטים וחשבון משלה, והתחברות אחת עוברת ביניהן. מוכרים את Rerun ללקוחות? ראו את לשונית White Label."
+            },
+            "extras": {
+                "question": "מה עולה בנפרד?",
+                "answer": "רק מה שמוסיפים: LinkedIn Pro ב-{linkedinPrice} בחודש לחשבון ו-WhatsApp Pro ב-{whatsappPrice} למספר. מכונת Medium היא +{medium} בחודש, Large +{large}, אחסון {storage} לכל {storageSize} GB. נתונים ומדיה צורכים קרדיטים."
+            },
+            "taxes": {
+                "question": "המחיר כולל מס?",
+                "answer": "המחירים מוצגים ללא מס. מע״מ או מס מכירות, אם חלים במדינתך, מתווספים בתשלום. הוסיפו מספר עוסק או מזהה מס בחיוב, לחשבוניות."
+            },
+            "trial": {
+                "question": "איך עובד הניסיון החינם?",
+                "answer": "{trialDays, plural, one {יום אחד} two {יומיים} other {# ימים}}, {free} היום. מבקשים כרטיס, ו-Pro מתחיל ב-{price} בחודש בסוף הניסיון, אלא אם מבטלים. מקבלים {trialCredits} קרדיטים ו-{trialCoworkers} עמיתים במקביל. ביטול לפני הסוף ולא משלמים."
+            },
+            "cancel": {
+                "question": "אפשר לבטל בכל עת?",
+                "answer": "כן, מעמוד החיוב. שואלים למה ומאשרים. העמיתים ממשיכים לרוץ עד סוף התקופה ששולמה, וסביבת העבודה נשמרת {keptDays} ימים למקרה שתחזרו.",
+                "link": "מעמוד החיוב"
+            },
+            "ownKey": {
+                "question": "אפשר מפתח API, OpenRouter או מודל מקומי?",
+                "answer": "כן. מחברים מפתח Anthropic, OpenAI או Google, OpenRouter, OpenCode, Azure, או מודל קוד פתוח דרך Ollama או LM Studio. על המפתח שלך, המודל לא עולה קרדיטים של Rerun."
+            },
+            "machine": {
+                "question": "מחשב הענן כלול? ואם צריך יותר כוח?",
+                "answer": "כן. לסביבת העבודה מחשב ענן משלה, משותף לכל העמיתים. Small כלולה: {vcpus} vCPU, {memory} GB זיכרון, {disk} GB דיסק. Medium היא +{medium} בחודש, Large +{large}."
+            },
+            "selfHost": {
+                "question": "אפשר לארח את Rerun בעצמי?",
+                "answer": "כן. Rerun הוא קוד פתוח תחת AGPL וחינמי לאירוח עצמי. לשרתים ייעודיים, SSO או SLA לזמינות, Enterprise בהצעת מחיר: {email}."
+            },
+            "whiteLabel": {
+                "question": "אני מספק AI ללקוחות. אפשר למכור את Rerun במותג שלי?",
+                "answer": "כן, עם ה-White Label: ‏Rerun בדומיין שלך, עם הלוגו והעיצוב שלך. כל לקוח מקבל סביבת עבודה ומכונה משלו, ומנהלים את כולם מקונסולה אחת. תוכנית חודשית נפרדת, בתמחור לפי לקוח.",
+                "link": "ה-White Label"
+            },
+            "whiteLabelCost": {
+                "question": "כמה עולה ה-White Label?",
+                "answer": "לפי סביבת לקוח, לחודש, מ-{min} סביבות: {from} כל אחת ב-{min} ({minTotal} בחודש), עד {breakPrice} ב-{breakAt}, ואז {floor} מ-{floorFrom}. מעל {max}, דברו איתנו. לעולם לא לפי מושב. חודשי בלבד, ב-USD לפני מס."
+            },
+            "whiteLabelTrial": {
+                "question": "אפשר לנסות, או להתחיל עם לקוח אחד?",
+                "answer": "מנסים {trialDays, plural, one {יום אחד} two {יומיים} other {# ימים}} עם {trialWorkspaces, plural, one {סביבת לקוח אחת} two {2 סביבות לקוח} other {# סביבות לקוח}}: {free} היום, עם כרטיס. אחרי הניסיון ה-White Label מתחיל ב-{min} סביבות לקוח, והפנויות משמשות את הצוות או הדגמות. בלי התחייבות ובלי דמי הקמה."
+            },
+            "whiteLabelAi": {
+                "question": "מי משלם על ה-AI?",
+                "answer": "בוחרים לכל לקוח. הוא מתחבר עם תוכנית ChatGPT, Claude או Grok שלו, מושך מעתודת קרדיט שממלאים ({reserveMin} עד {reserveMax} לתשלום), או רץ על מפתח OpenRouter שלך. אין קרדיט כלול."
+            },
+            "whiteLabelBill": {
+                "question": "איך מחייבים את הלקוחות?",
+                "answer": "קובעים מחיר ומחייבים את הלקוחות בעצמכם. Rerun מחייב אתכם, לא אותם, והם לא רואים מה אתם משלמים. אפשר לקשר מהאפליקציה את עמוד התשלום שלכם."
+            },
+            "whiteLabelApps": {
+                "question": "לקוחותיי יקבלו אפליקציה בשמי?",
+                "answer": "סביבת העבודה שלהם נפתחת בטלפון בכתובת שלך. אפליקציות בחנויות בשם שלך הן שנתיות וההקמה במתנה: נייד (iPhone ו-Android) {mobile}, מחשב (Mac, Windows, Linux) {desktop}, שתיהן {pack}. או חודשי, בהתחייבות ל-{commitmentMonths} חודשים והקמה חד-פעמית: {mobileMonthly}, {desktopMonthly} ו-{packMonthly} בחודש. אנחנו בונים ומגישים.",
+                "link": "אנחנו בונים ומגישים"
+            },
+            "appSumo": {
+                "question": "עסקת AppSumo שלי כוללת White Label?",
+                "answer": "לא. White Label היא תוכנית חודשית נפרדת. עסקת AppSumo נשארת בסביבת העבודה שלה, ואינה יכולה להצטרף לארגון White Label."
+            }
+        }
+    },
+    "seo": {
+        "title": "מחירים",
+        "breadcrumbHome": "בית",
+        "pageTitle": "מחירי Rerun: Pro מ-{price}, White Label מ-{whiteLabelFrom}",
+        "summary": "עמיתי AI שעובדים כל היום, גם כשהלפטופ סגור. Pro ב-{price} לחודש, White Label מ-{whiteLabelFrom}. ניסיון {trialDays} ימים ב-{free}.",
+        "imageAlt": "כל העמיתים כלולים, על ה-AI שכבר משלמים."
+    },
+    "socialApps": {
+        "details": "מה {app} מאפשר לעמיתים",
+        "can": {
+            "linkedin_slot": {
+                "search": "חיפוש אנשים, קריאת פרופילים",
+                "invite": "שליחת ואישור הזמנות",
+                "message": "הודעות וקריאת כל שיחה",
+                "post": "פרסום, תגובות ולייקים"
+            },
+            "whatsapp_slot": {
+                "send": "שליחת הודעות, קבצים וקול",
+                "reply": "קריאה ומענה בכל צ׳אט",
+                "check": "בדיקת מספרים ב-WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "מה קונים קרדיטים של Rerun.",
+        "line": "נתונים ומדיה שבדרך כלל קונים בכלי אחר, בתשלום לפי שימוש, בלי מנוי נוסף.",
+        "items": {
+            "leads": {
+                "title": "לידים",
+                "body": "לקוחות פוטנציאליים עם מייל עבודה, טלפון ונתוני חברה."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "נפחי חיפוש, רעיונות למילות מפתח, קישורים, תוצאות Google, עסקים מקומיים."
+            },
+            "social": {
+                "title": "חברתי",
+                "body": "פרופילים ופוסטים ציבוריים ב-LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "מדיה",
+                "body": "קטעי וידאו, וידאו עם סאונד, מוזיקה ותמונות, בחיוב רק כשנוצרו.",
+                "note": "בלי חשבון נוסף",
+                "album": "נסיעת לילה",
+                "length": "0:08"
+            }
+        },
+        "instead": "במקום",
+        "packs": {
+            "monthlyKicker": "כל חודש ב-Pro",
+            "meter": "קרדיטים של Rerun",
+            "left": "נותרו",
+            "monthly": "{credits} בחודש, מתאפס מדי חודש",
+            "fromPacks": "מחבילות, לא פגים",
+            "packKicker": "צריך עוד? מוסיפים חבילה",
+            "pick": "גודל החבילה",
+            "result": "קרדיטים ב-{price}, פעם אחת",
+            "foot": "{credits} קרדיטים = {price} · הניסיון כולל {trialCredits} קרדיטים, שנשארים כש-Pro מתחיל.",
+            "docs": "איך קרדיטים עובדים",
+            "ownAi": "מביאים AI משלכם"
+        }
+    }
+}

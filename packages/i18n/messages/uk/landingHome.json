@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Підключіть до Rerun свою підписку <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> або</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Підключіть свою AI-підписку <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> чи</keep> <copilot>Microsoft 365 Copilot</copilot> до Rerun.",
             "work": "Ваші колеги шукають клієнтів, створюють контент, беруть на себе адміністрування й багато іншого цілий день, навіть із закритим ноутбуком."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "вища продуктивність"
             }
         },
-        "demoTitle": "Rerun, застосунок"
+        "demoTitle": "Rerun, застосунок",
+        "tour": {
+            "cta": "Пройти тур",
+            "length": "1 хв"
+        }
     },
     "cases": {
         "title": "Наймайте <keep>AI <chip>колег</chip></keep>",

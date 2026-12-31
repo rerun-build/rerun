@@ -1,0 +1,354 @@
+{
+    "metaTitle": "White label AI-agents: verkoop ze onder je merk",
+    "metaDescription": "White label AI-agents onder je merk en domein. Bouw ze één keer, installeer ze bij elke klant en beheer alles vanuit één console.",
+    "hero": {
+        "video": "White label AI-agents onder je eigen merk, Rerun Academy #3",
+        "play": "Speel de video af"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Jouw merk",
+    "trial": {
+        "label": "Probeer {days} dagen voor {price}",
+        "menu": "Probeer white label voor {price}",
+        "note": "Vandaag {price} · {count, plural, one {# klantworkspace} other {# klantworkspaces}} om te proberen"
+    },
+    "top": {
+        "lead": "Verkoop <chip>AI-agents</chip> <nowrap>aan je klanten,</nowrap>",
+        "tail": "onder jouw merk.",
+        "line": "Coworkers zijn white label AI-agents die 24/7 werken, elke klant in zijn workspace op zijn cloudcomputer. Bouw één keer, beheer alles vanuit één console.",
+        "promises": {
+            "brand": "Jouw naam, logo en domein",
+            "workspace": "Eén privéworkspace per klant",
+            "price": "Vanaf {price} per maand voor {count} klanten"
+        },
+        "seePricing": "Bekijk prijzen",
+        "providers": {
+            "line": "Je klanten draaien op elke AI. Hun abonnement of het jouwe.",
+            "detail": "Hun eigen abonnement, een dat jij beheert, of je sleutel met maandlimiet.",
+            "server": "Jouw server",
+            "models": "{count, plural, one {<b>#</b> model} other {<b>#</b> modellen}}",
+            "toolModels": "{count, plural, one {<b>#</b> model met tools} other {<b>#</b> modellen met tools}}",
+            "openModels": "{count, plural, one {<b>#</b> open model met tools} other {<b>#</b> open modellen met tools}}"
+        }
+    },
+    "who": {
+        "title": "Voor wie al AI aan klanten levert.",
+        "now": "nu",
+        "audiences": {
+            "agency": {
+                "name": "AI-bureaus",
+                "line": "Verkoop je agents als je eigen product.",
+                "notification": "Nieuwe klant. Zijn workspace staat klaar op app.yourbrand.com, met je agents erin.",
+                "alt": "3D-illustratie van een AI-bureaueigenaar die klantagents onder haar merk draait"
+            },
+            "freelance": {
+                "name": "Freelancers",
+                "line": "Geef elke klant een echte app, geen Telegram-groep.",
+                "notification": "Je klant logt in op jouw domein en vindt de coworkers die jij voor hem bouwde.",
+                "alt": "3D-illustratie van een freelancer die white label AI-agents aan een klant levert"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Agents achter je eigen naam.",
+                "notification": "Een klant meldt zich aan. De API maakt zijn workspace met je agents erin.",
+                "alt": "3D-illustratie van een SaaS-oprichter"
+            },
+            "consultant": {
+                "name": "Consultants",
+                "line": "Laat klanten een team na dat na de opdracht doorwerkt.",
+                "notification": "Opdracht klaar. Het weekrapport komt nog elke maandag om 9 uur.",
+                "alt": "3D-illustratie van een consultant die klanten een doorwerkend AI-team nalaat"
+            },
+            "coach": {
+                "name": "Coaches en trainers",
+                "line": "Geef elke student een eigen AI-team, onder jouw merk.",
+                "notification": "Nieuwe lichting. Elke student krijgt een eigen Lead Scout, onder jouw merk.",
+                "alt": "3D-illustratie van een coach die elke student een eigen AI-team geeft"
+            }
+        }
+    },
+    "problem": {
+        "title": "Bouw niet voor elke klant dezelfde agent opnieuw.",
+        "line": "Een agent op maat per klant betekent een nieuwe server, nieuwe setup en een groepschat als app. <next>Hier staat het platform klaar en up-to-date: jij bouwt de agents, Rerun regelt de rest.</next>",
+        "before": {
+            "label": "Zonder Rerun",
+            "line": "Alles op jouw schouders.",
+            "alt": "3D-illustratie van een vrouw die krom staat onder een hoge stapel servers, overweldigd.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server plat",
+                    "meta": "Klant 1 · 2 uur 's nachts"
+                },
+                "serverUpdate": {
+                    "title": "Server moet bijgewerkt",
+                    "meta": "Klant 3"
+                },
+                "rebuild": {
+                    "title": "Van nul herbouwen",
+                    "meta": "Nieuwe klant"
+                },
+                "botStopped": {
+                    "title": "Telegram-bot gestopt",
+                    "meta": "Klant 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Met Rerun",
+            "line": "Wij doen de rest. Jij je bedrijf.",
+            "alt": "3D-illustratie van dezelfde vrouw, ontspannen, handen achter haar hoofd, een klein wolkje naast haar.",
+            "chips": {
+                "restarted": {
+                    "title": "Zelf herstart",
+                    "meta": "Klant 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine bijgewerkt",
+                    "meta": "Alle klanten"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Nieuwe klant"
+                },
+                "backedUp": {
+                    "title": "Vannacht geback-upt",
+                    "meta": "Alle klanten"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Bouw een agent één keer. Zet hem bij elke klant.",
+        "line": "Sla je agents op als sjabloon. Installeer een kopie bij elke klant en stem hem af.",
+        "templates": "Je sjablonen",
+        "templateNames": {
+            "seoWriter": "SEO-schrijver",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Tandartsbalie"
+        },
+        "agentCount": "{count, plural, one {# agent} other {# agents}}",
+        "client": "Klant {number}",
+        "alt": "3D-illustratie van een vrouw die identieke kopieën van één AI-agent uitdeelt, een per klant."
+    },
+    "yours": {
+        "title": "Een app onder je eigen merk, overal.",
+        "you": "Jij",
+        "tiles": {
+            "theme": {
+                "title": "Alsof je het zelf bouwde.",
+                "sub": "Jouw naam, icoon, kleuren en lettertypes, licht en donker."
+            },
+            "domain": {
+                "title": "Klanten loggen in op jouw adres.",
+                "sub": "Een subdomein van jou. HTTPS regelen wij."
+            },
+            "emails": {
+                "title": "E-mails komen van je domein.",
+                "sub": "Inlogcodes, uitnodigingen en meldingen, allemaal op jouw naam."
+            },
+            "apps": {
+                "title": "Je eigen white label-apps.",
+                "sub": "Wij bouwen en publiceren ze, onder je eigen ontwikkelaarsaccounts. Betaalde optie."
+            }
+        },
+        "themes": {
+            "teal": "Petrol",
+            "pink": "Roze",
+            "blue": "Blauw"
+        },
+        "chat": {
+            "ask": "Herinner je de patiënten van morgen?",
+            "answer": "Klaar. {count, plural, one {# herinnering} other {# herinneringen}} per e-mail verstuurd."
+        },
+        "workspaceName": "Tandartspraktijk",
+        "pageTitle": "Openingstijden"
+    },
+    "console": {
+        "title": "<lead>Beheer al je klanten van hier,</lead> <keep>of vanuit <agent>elke agent</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Zie wie je eerst nodig heeft.",
+                "line": "Tegoed op, uitnodiging open, schijf bijna vol: die klanten staan bovenaan, met een knop om te fixen."
+            },
+            "stepIn": {
+                "title": "Spring in elke klantworkspace.",
+                "line": "Open hem om te helpen. Je staat niet in hun teamlijst, je berichten dragen jouw merk."
+            },
+            "api": {
+                "title": "Laat je agent het doen.",
+                "line": "Claude, Codex, Cursor of je eigen agent kan een klantworkspace maken, tegoed geven en je agents installeren."
+            }
+        },
+        "frameTitle": "Jouw merkconsole, met {count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+        "hint": "Klik rond, dit is de echte console",
+        "alt": "White label-console van Rerun: {clients, plural, one {# klantworkspace} other {# klantworkspaces}}, {urgent, plural, one {die je nodig heeft} other {de # die je nodig hebben}} bovenaan, met Tegoed toevoegen, Machine bekijken en Uitnodiging opnieuw sturen."
+    },
+    "firstClient": {
+        "title": "Je eerste klant live in drie stappen.",
+        "frameTitle": "De white label-console",
+        "step": "Stap {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Start je proef</b> en richt hem in <b>onder je eigen merk.</b>",
+                "second": "Of laat <b>Claude</b> of <b>ChatGPT</b> de setup doen.",
+                "alt": "Rerun-console bij het eerste bezoek: een checklist voor je merk, domein en eerste workspace, met een kaart om je agent de setup te laten doen"
+            },
+            "client": {
+                "first": "<b>Verwelkom je eerste klant.</b>",
+                "second": "Maak de workspace en <b>nodig ze uit</b> met één klik.",
+                "alt": "Nieuwe klantworkspace voor een tandartspraktijk in de Rerun-console, met het e-mailadres van de beheerder, dan de uitnodigingsmail Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Bouw hun agents,</b> of installeer <b>je sjablonen.</b>",
+                "second": "Ze landen in <b>de workspace van je klant,</b> klaar voor gebruik.",
+                "alt": "{templates, plural, one {# sjabloon} other {# sjablonen}} in een klantworkspace geïnstalleerd vanuit de Rerun-console, met de bevestiging {coworkers, plural, one {# coworker} other {# coworkers}} geïnstalleerd in Dental clinic"
+            }
+        }
+    },
+    "machine": {
+        "title": "Elke klant van je krijgt <br></br>zijn eigen privémachine.",
+        "line": "Kies het land waar de machine van elke klant draait.",
+        "pick": "Serverregio",
+        "clients": {
+            "dental": "Tandartspraktijk",
+            "store": "Webwinkel",
+            "law": "Advocatenkantoor"
+        },
+        "alt": "White label-klantworkspaces van een tandartspraktijk, webwinkel en advocatenkantoor, elk op een eigen privémachine van eigen formaat, in het gekozen land: {countries}."
+    },
+    "price": {
+        "title": "Betaal per klant. <br></br>Minder naarmate je groeit.",
+        "line": "Vanaf {monthly} per maand voor {count, plural, one {# klant} other {# klanten}}, tot {floor} per klant vanaf {floorFrom}. Maandelijks, altijd opzegbaar.",
+        "name": "White label",
+        "nameLine": "Maandelijks betaald, vanaf {count, plural, one {# klantworkspace} other {# klantworkspaces}}.",
+        "question": "Hoeveel klanten heb je?",
+        "fewer": "Eén workspace minder",
+        "more": "Eén workspace meer",
+        "valueText": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+        "rule": "Elke klant erbij verlaagt de prijs van allemaal: {firstStep} minder tot {breakAt} klanten, dan {secondStep} minder, nooit onder {floor}.",
+        "beyond": "Meer dan {max} nodig? <link>Praat met ons team.</link>",
+        "perWorkspace": "Per klantworkspace",
+        "perMonth": "/maand",
+        "save": "Bespaar {percent}",
+        "total": "{total} per maand voor {count, plural, one {# klant} other {# klanten}}",
+        "note": {
+            "trial": "{count, plural, one {# klantworkspace} other {# klantworkspaces}} om te proberen",
+            "cancel": "Altijd opzegbaar"
+        },
+        "call": {
+            "label": "Plan een call met de oprichters"
+        },
+        "included": "Inbegrepen",
+        "rows": {
+            "brand": "Je logo, je kleur en je eigen domein",
+            "machine": "Een workspace en privémachine per klant",
+            "hidden": "Je team in elke klantworkspace, onzichtbaar voor hen",
+            "price": "Jij bepaalt je prijs. Klanten zien de onze nooit."
+        },
+        "addOn": {
+            "title": "Add-on",
+            "name": "Je eigen apps",
+            "line": "App Store, Google Play, Mac en Windows",
+            "price": "vanaf {price}/jaar",
+            "contact": "Neem contact op",
+            "subject": "White label: onze eigen apps"
+        },
+        "alt": "White label-prijscalculator van Rerun: {count, plural, one {# klantworkspace} other {# klantworkspaces}} à {price} per stuk, {monthly} per maand, vandaag {today} te betalen"
+    },
+    "proof": {
+        "title": "<half>Bureaus en consultants</half><half>draaien hun klantwerk al op Rerun.</half>"
+    },
+    "questions": {
+        "title": "Vragen vóór je eerste klant.",
+        "line": "Wat mensen vragen voor ze AI-agents onder eigen merk verkopen.",
+        "tabs": {
+            "plans": "Prijs en proef",
+            "first": "Merk en setup",
+            "runs": "Klanten en data",
+            "start": "Voor je start"
+        },
+        "items": {
+            "seats": {
+                "question": "Is de prijs per plek of per workspace?",
+                "answer": "Per klantworkspace, nooit per plek: het hele team van je klant komt gratis mee. {from} per workspace per maand bij {min}, tot {breakPrice} bij {breakAt} en {floor} vanaf {floorFrom}. Maandelijks, in USD, excl. belasting. Meer dan {max}? Praat met ons team."
+            },
+            "oneClient": {
+                "question": "Kan ik met één klant beginnen?",
+                "answer": "Voor de proef wel: {days} dagen met {trialWorkspaces, plural, one {# klantworkspace} other {# klantworkspaces}}, kaart nodig, vandaag {free}. Daarna start het abonnement bij {min} klantworkspaces, ook als je er minder gebruikt. Zeg op vóór het einde en er wordt niets afgeschreven."
+            },
+            "ai": {
+                "question": "Wie betaalt de AI?",
+                "answer": "Jij kiest per klant: hun eigen Claude- of ChatGPT-abonnement, zonder kosten voor jou; Rerun-tegoed uit je reserve; of je OpenRouter-sleutel met maandlimiet per klant, die nooit op hun machine komt. Via de API koppel je een klant ook aan je eigen OpenAI-compatibele server. Alle klanten op één AI-abonnement van jou draaien kan niet."
+            },
+            "seeFirst": {
+                "question": "Kan ik het zien voor ik betaal?",
+                "answer": "Bekijk de film bovenaan en probeer het dan {days} dagen met {trialWorkspaces, plural, one {één klantworkspace} other {# klantworkspaces}}. Vandaag {free}; zeg op vóór het einde en er wordt niets afgeschreven."
+            },
+            "bill": {
+                "question": "Hoe factureer ik mijn klanten?",
+                "answer": "Je bepaalt je prijs en factureert zelf, buiten Rerun. Rerun factureert jou, nooit hen. Voeg je betaalpagina toe in de console (je Stripe-klantportaal of een andere betaalpagina) en klanten vinden hem onder Facturatie."
+            },
+            "domain": {
+                "question": "Kan ik eigen domein en merk gebruiken?",
+                "answer": "Ja. Klanten loggen in op je eigen subdomein, zoals app.yourbrand.com, en hun e-mails komen van het jouwe, zoals mail.yourbrand.com. De app, e-mails en coworkers dragen je naam, icoon en kleur. Jij voegt de DNS-records uit de console toe; Rerun regelt het certificaat."
+            },
+            "api": {
+                "question": "Kan mijn website zelf een klantworkspace maken?",
+                "answer": "Ja, via de API. Eén aanroep maakt de workspace, nodigt de mensen van de klant uit, kan tegoed geven en installeert tot {templates} van je sjablonen; een webhook meldt je site wanneer het klaar is. Dezelfde API werkt als MCP-server voor Claude, Cursor, Codex of je eigen agent."
+            },
+            "update": {
+                "question": "Kan ik een agent bij alle klanten tegelijk bijwerken?",
+                "answer": "Niet met één klik. Een sjabloon installeren maakt een kopie, dus het sjabloon wijzigen raakt geïnstalleerde agents nooit. Wil je iets uitrollen, dan kan je code elke coworker bij elke klant via de API bijwerken, workspace na workspace."
+            },
+            "apps": {
+                "question": "Kan ik een eigen app in de stores krijgen?",
+                "answer": "Ja, als betaalde optie: je eigen iPhone- en Android-app voor {mobile} per jaar, je eigen desktop-app voor {desktop} per jaar, of beide voor {pack}, setup cadeau. Betaal je maandelijks, dan is er eenmalig setup ({setup}, of {setupDesktop} voor alleen de desktop-app) en blijven de apps minstens 12 maanden. Zonder installeren klanten de Rerun-app, die na het inloggen jouw naam toont."
+            },
+            "isolation": {
+                "question": "Krijgt elke klant een eigen machine en data?",
+                "answer": "Ja. Elke klantworkspace heeft een eigen machine, Brain, bestanden, databases en Vault: geen klant ziet de data van een ander. Binnen een workspace houdt elke coworker zijn eigen geheugen, map en database, en jij kiest welke coworkers welk Vault-account gebruiken. Een Box verbergt niets: zet data die gescheiden moet blijven in aparte workspaces."
+            },
+            "hosting": {
+                "question": "Waar staat klantdata, en wie is verwerkingsverantwoordelijke?",
+                "answer": "Elke klantworkspace krijgt een eigen machine, in het land dat jij kiest: Duitsland, Finland, Frankrijk, Polen, Canada of de VS. Jij bent verwerkingsverantwoordelijke voor de accounts van je klanten; Reunit SA is je verwerker onder de DPA. Eén uitzondering: productanalyse, waar Reunit SA verantwoordelijk blijft.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Zien klanten mijn instructies?",
+                "answer": "Alleen als jij dat toestaat. Kies per klant Volledige toegang, Standaard of Alleen gebruik. Bij Alleen gebruik chatten ze met je agents, maar openen ze geen instructies, skills, geheugen of tools: de server weigert. Elke agent is ook verteld zijn setup nooit prijs te geven, wat hem ook bereikt, ook routines en triggers; dat is een instructie, geen slot."
+            },
+            "resell": {
+                "question": "Mag ik het doorverkopen?",
+                "answer": "Ja, onder de White label-partnervoorwaarden. Jij bepaalt prijzen, factureert en int; Reunit SA heeft geen contract met je klanten. Onderwederverkopers aanstellen of klanten laten doorverkopen mag niet. We beloven niet dat een klant nooit merkt wat eronder draait.",
+                "link": "White label-partnervoorwaarden"
+            },
+            "limits": {
+                "question": "Hoeveel klanten en coworkers kan ik draaien?",
+                "answer": "Van {min} tot {max} klantworkspaces op eigen houtje; boven {max}, praat met ons team. Binnen een klantworkspace is er geen limiet op plekken of coworkers."
+            },
+            "what": {
+                "question": "Wat is een white label AI-agentplatform?",
+                "answer": "Software die je onder eigen naam verkoopt. Op Rerun bouw je AI-agents voor elke klant in zijn eigen workspace. Ze gebruiken die op jouw domein, met je logo en e-mails. Rerun draait de machine van elke klant en houdt hem up-to-date."
+            },
+            "listed": {
+                "question": "Krijg ik een profiel op de Rerun Experts-pagina?",
+                "answer": "Ja, zodra je abonnement betaald is: mail ons en we zetten je profiel in de Expert-gids, waar klanten hun projecten mailen. De gratis proef hoort er niet bij, en je staat erin zolang je betaalt."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Zet je eerste klant op AI-agents</half><half>onder jouw merk.</half>",
+        "call": "Plan een call met de oprichters"
+    },
+    "askAgent": {
+        "label": "Vraag je agent over Rerun",
+        "lead": "Twijfel je of Rerun bij je past?",
+        "ask": "Vraag je agent.",
+        "close": "Sluiten",
+        "prompt": "Lees {url} en zeg of Rerun's white label past bij mij en mijn bedrijf. Vraag zo nodig eerst wat ik verkoop en aan wie."
+    }
+}

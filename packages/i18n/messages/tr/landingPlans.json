@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Fiyatlar",
+        "title": "<line>Tüm <chip>Coworker</chip>'lar dahil,</line> <line>zaten ödediğiniz AI ile.</line>",
+        "line": "Pro kendi işiniz için. White label, Rerun'ı müşterilerinize sizin adınızla sunar. Enterprise ihtiyacınıza göre kurulur.",
+        "trialLine": "Pro ve white label {trialDays} günlük denemeyle başlar. Bugün {free}; {trialDays}. günden önce iptal edin, ödemeyin.",
+        "billingPeriod": "Faturalama dönemi",
+        "monthly": "Aylık",
+        "yearly": "Yıllık",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/ay",
+        "recommended": "Önerilen",
+        "included": "Dahil",
+        "addOnsTitle": "İsteğe bağlı eklentiler",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{per, select, number {Numara} other {Hesap}} başına {price}/{interval, select, yearly {yıl} other {ay}}",
+        "pro": {
+            "name": "Pro",
+            "line": "İşiniz için: ekibiniz ve Coworker'larınız bir arada.",
+            "monthlyNote": "Çalışma alanı başına, aylık faturalı.",
+            "yearlyNote": "Yılda bir kez {total}, {saving} tasarruf edin.",
+            "cta": "{free} ile {trialDays} günlük deneme başlatın",
+            "terms": "Bugün {free}, sonra {price}/ay. İstediğiniz an iptal.",
+            "yearlyTerms": "Bugün {free}, sonra {total}/yıl. İstediğiniz an iptal.",
+            "rows": {
+                "models": "İstediğiniz AI ile gelin",
+                "unlimited": "Sınırsız Coworker, çalıştırma ve koltuk",
+                "machine": "Size özel makine, 7/24 açık",
+                "apps": "{connectors} uygulama, ayrıca MCP ve API",
+                "chat": "Slack ve Telegram'da Coworker'lar",
+                "devices": "Mac, Windows, iPhone ve Android uygulaması",
+                "credits": "Ayda {credits} Rerun kredisi"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Sınırsız olanlar",
+                    "title": "Sınırsız olanlar",
+                    "lines": {
+                        "1": "Coworker ve ekip arkadaşı: sınır ve koltuk ücreti yok.",
+                        "2": "Çalıştırmalar: sayılmaz, görev ücreti yok.",
+                        "3": "Coworker'ın harcadığı, AI planınızdan (kendi limitleriyle) veya Rerun kredinizden gelir."
+                    }
+                },
+                "machine": {
+                    "open": "Coworker'larınız nerede çalışır",
+                    "lines": {
+                        "1": "Yalnızca çalışma alanınıza ait bir bulut bilgisayar ({machine}), dizüstünüz kapalıyken bile gece gündüz açık.",
+                        "2": "Daha büyükleri aşağıda."
+                    }
+                },
+                "chat": {
+                    "open": "Coworker'lar Slack ve Telegram'a nasıl katılır",
+                    "lines": {
+                        "1": "Coworker, Slack'inize ayrı bir uygulama olarak katılır. Etiketleyin ya da DM atın, konu içinde yanıtlar.",
+                        "2": "Coworker'ın kendi Telegram botu olur. Özelde ya da grupta yazın veya sesli mesaj atın, aynı sohbette yanıtlar."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker'larınız LinkedIn'inizden müşteri arar: mesaj, davet, profil araması. Yanıt gelince uyanırlar."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker'larınız WhatsApp numaranızdan yanıtlar: metin, dosya, sesli mesaj. Yeni mesaj onları uyandırır."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Müşterilerine kendi adıyla AI satanlar için.",
+            "from": "Başlangıç",
+            "note": "{min} müşteri alanı, tanesi {start}; {floorFrom} adetten itibaren {floor}. Aylık.",
+            "monthlyOnly": "Yalnızca aylık",
+            "page": "White label sayfasını görün",
+            "rows": {
+                "brand": "Kendi markanızla white label",
+                "workspaces": "Her müşteriye özel çalışma alanı",
+                "buildOnce": "Bir kez kurun, her müşteriye yükleyin",
+                "unlimited": "Müşteri başına sınırsız Coworker ve kullanıcı",
+                "access": "Her müşterinin göreceğini siz seçin",
+                "ai": "Onların AI planı ya da sizin krediniz",
+                "billing": "Müşteriler size, sizin fiyatınızla öder"
+            },
+            "info": {
+                "brand": {
+                    "open": "Markanız nerede görünür",
+                    "lines": {
+                        "1": "Adınız, logonuz, renginiz, alan adınız ve destek e-postanız: uygulamada, e-postalarda ve her Coworker'da.",
+                        "2": "Kendi telefon ve masaüstü uygulamanız: aşağıda."
+                    }
+                },
+                "access": {
+                    "open": "Her müşteri ne görür",
+                    "lines": {
+                        "1": "Tam erişim, Standart ya da Yalnız kullanım.",
+                        "2": "Her Coworker'ın ayarı: Düzenle, Gör veya Gizli."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Markanızla mobil uygulama",
+                    "price": "{price}/yıl · iPhone ve Android",
+                    "info": "App Store ve Google Play'de adınız, simgeniz ve renginizle uygulamanız. Biz kurar, test eder, yayınlarız; D-U-N-S numarası ile Apple ve Google hesapları sizden."
+                },
+                "desktop": {
+                    "label": "Markanızla masaüstü uygulaması",
+                    "price": "{price}/yıl · Mac, Windows, Linux",
+                    "info": "Adınız, simgeniz ve renginizle Mac, Windows ve Linux uygulamanız. Biz kurar ve test ederiz; Windows uygulamasını siz imzalarsınız."
+                },
+                "note": "İki uygulama: {both}/yıl, kurulum ({setup}) hediye. Ya da {bothMonthly}/ay, kurulum bir kez faturalanır, {commitmentMonths} ay taahhüt."
+            },
+            "cta": "{free} ile {trialDays} günlük deneme başlatın"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Kendi altyapısı ve güvenlik gereksinimi olan kurumlar için.",
+            "price": "Özel",
+            "note": "Gereksinimlerinize göre sizinle kurulur.",
+            "cta": "Bize ulaşın",
+            "terms": "Yazın: {email}",
+            "lead": "Pro'daki her şey, ayrıca:",
+            "rows": {
+                "hosting": "Kendi sunucunuz veya özel sunucular",
+                "sso": "Tek oturum açma (SSO)",
+                "sla": "Çalışma süresi SLA'sı",
+                "support": "Özel destek"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "Krediler ne için",
+                "title": "Krediler isteğe bağlı",
+                "subtitle": "Kendi AI'nizle Coworker'lar AI için kredi harcamaz.",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun'ın kendi AI'si",
+                        "detail": "Claude modellerinde çalışır"
+                    },
+                    "data": {
+                        "label": "Ücretli veri",
+                        "detail": "İş e-postası, SEO, sosyal profil"
+                    }
+                },
+                "spends": "Krediler",
+                "docs": "Krediler nasıl işler"
+            },
+            "clientCredit": {
+                "open": "AI ücretini kim öder",
+                "title": "Kredi dahil değil",
+                "subtitle": "Her müşteri kendi ChatGPT veya Claude planıyla girer ya da verdiğiniz krediyi kullanır. Tek plan müşteriler arasında paylaşılamaz.",
+                "rows": {
+                    "reserve": {
+                        "label": "Kredi rezervi",
+                        "detail": "{min} - {max}, süresiz"
+                    },
+                    "key": {
+                        "label": "OpenRouter anahtarınız",
+                        "detail": "Müşteri başına aylık limitli"
+                    }
+                },
+                "docs": "Müşteri kredisi nasıl işler"
+            }
+        }
+    },
+    "grid": {
+        "title": "Tüm planları satır satır karşılaştırın.",
+        "line": "Rerun'ın yaptığı her şey, plan plan. Yeni özellik çıkınca tablo kendini günceller.",
+        "show": "Plan",
+        "groups": {
+            "plan": "Plan",
+            "brand": "Markanız",
+            "features": "Her Coworker'ın yapabildikleri",
+            "extras": "Ücretli ekler",
+            "trust": "Güvenlik ve destek",
+            "new": "Yeni çıktı"
+        },
+        "extrasNote": "Eklerde yıllık indirim yok.",
+        "seeFeatures": "{count} özelliğin tümünü gör",
+        "hideFeatures": "Daha az özellik göster",
+        "newBadge": "Yeni",
+        "unlimited": "Sınırsız",
+        "onRequest": "Talebe göre",
+        "custom": "Özel",
+        "included": "Dahil",
+        "notIncluded": "Dahil değil",
+        "optional": "İsteğe bağlı",
+        "optionalChiefOfStaff": "Varsayılan olarak kapalı. Müşteri bazında açarsınız.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Ücretsiz deneme",
+                    "info": "Deneme bir kartla başlar, bugün {free} çekilir. {trialDays}. günden önce iptal edin, hiç ödemeyin.",
+                    "pro": "{days, plural, one {# gün} other {# gün}} · {coworkers, plural, one {# Coworker} other {# Coworker}} · {credits} kredi",
+                    "whiteLabel": "{days, plural, one {# gün} other {# gün}} · {workspaces, plural, one {# müşteri alanı} other {# müşteri alanı}}"
+                },
+                "coworkers": {
+                    "label": "Coworker'lar",
+                    "info": "İşe göre istediğiniz kadar Coworker kurun. Denemede aynı anda {count} tanesi çalışır."
+                },
+                "team": {
+                    "label": "Ekip arkadaşları",
+                    "info": "Birlikte çalıştığınız herkesi davet edin. Koltuk ücreti yok."
+                },
+                "runs": {
+                    "label": "Çalıştırmalar",
+                    "info": "Coworker'lar her gün her saat çalışabilir. Çalıştırmalar sayılmaz."
+                },
+                "workspaces": {
+                    "label": "Çalışma alanları",
+                    "info": "Bir çalışma alanı bir işletmedir: Coworker'ları, kişileri, uygulamaları ve bulut makinesi.",
+                    "whiteLabel": "{min} - {max}+"
+                },
+                "credits": {
+                    "label": "Dahil Rerun kredisi",
+                    "info": "Krediler Rerun modellerini ve ücretli veriyi karşılar. Kendi AI'nizdeki Coworker hiç harcamaz.",
+                    "pro": "Ayda {credits}",
+                    "whiteLabel": "Ayrı alınır, {price} ve üzeri"
+                },
+                "ownAi": {
+                    "label": "Kendi AI'nizle gelin",
+                    "info": "ChatGPT, Claude, Grok veya Microsoft 365 Copilot ile giriş yapın ya da API anahtarı ekleyin."
+                },
+                "machine": {
+                    "label": "Özel makine, 7/24 açık",
+                    "info": "Yalnızca çalışma alanınıza ait bulut bilgisayar, dizüstünüz kapalıyken bile gece gündüz açık.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Daha büyük makine",
+                    "info": "Ağır işler için daha fazla güç. Small dahil, Medium ve Large aylık ödenir.",
+                    "cell": "+{medium} veya +{large}/ay"
+                },
+                "apps": {
+                    "label": "Uygulamalar",
+                    "info": "{count}+ uygulama dahil, diğer araçlar MCP veya API ile.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack ve Telegram",
+                    "info": "Coworker, Slack'inize ayrı uygulama olarak katılır ya da kendi Telegram botunu alır. Ek ücret yok."
+                },
+                "nativeApps": {
+                    "label": "Mac, Windows, iPhone ve Android uygulaması",
+                    "info": "Coworker'larınızla bilgisayar ya da telefondan çalışın."
+                },
+                "templates": {
+                    "label": "Şablonlar",
+                    "info": "Kütüphanedeki tüm şablonlar dahil."
+                },
+                "billing": {
+                    "label": "Faturalama",
+                    "info": "Faturalama'dan istediğiniz an iptal.",
+                    "pro": "Aylık veya yıllık",
+                    "whiteLabel": "Aylık"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Adınız ve logonuz",
+                    "info": "Müşterileriniz web uygulamasında adınızı ve logonuzu görür."
+                },
+                "domain": {
+                    "label": "Kendi alan adınız",
+                    "info": "Müşterileriniz uygulamayı sizin adresinizden açar."
+                },
+                "emails": {
+                    "label": "Alan adınızdan e-posta",
+                    "info": "Davetler ve bildirimler müşterilerinize alan adınızdan gider."
+                },
+                "clients": {
+                    "label": "Müşteri alanları",
+                    "info": "{min} adette tanesi {from}, {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. {max} üstü için yazın.",
+                    "cell": "Tanesi {from} - {floor}"
+                },
+                "console": {
+                    "label": "Tek konsol",
+                    "info": "Tüm müşterileri tek yerden görün ve yönetin."
+                },
+                "templates": {
+                    "label": "Her müşteriye şablon",
+                    "info": "Coworker'ı bir kez kurun, her müşteri alanına kopyasını yükleyin."
+                },
+                "access": {
+                    "label": "Müşteriye özel erişim",
+                    "info": "Her müşterinin neyi görüp değiştireceğini tek tek seçin."
+                },
+                "api": {
+                    "label": "Kuruluş API'si ve webhook'lar",
+                    "info": "Müşteri alanlarını kendi araçlarınızdan açın ve yönetin."
+                },
+                "apps": {
+                    "label": "Markalı uygulamalar",
+                    "info": "Telefon ve bilgisayarda uygulamanız. Mobil {mobile}, masaüstü {desktop}, ikisi yıllık {pack}, kurulum ({setup}) hediye. Ya da {commitmentMonths} ay taahhütle aylık: mobil {mobileMonthly}, masaüstü {desktopMonthly}, ikisi {packMonthly}, ayrıca bir kez kurulum ({setup}, yalnız masaüstü {desktopSetup}).",
+                    "cell": "{price}/yıl ve üzeri"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker, kendi LinkedIn hesabınızdan çalışır. Hesap başına.",
+                    "cell": "Hesap başına {price}/ay"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker, WhatsApp numaranızdan insanlarla konuşur. Numara başına.",
+                    "cell": "Numara başına {price}/ay"
+                },
+                "storage": {
+                    "label": "Ek depolama",
+                    "info": "Çalışma alanı makinenizde daha fazla yer, paket başına, aylık.",
+                    "cell": "{size} GB başına {price}/ay"
+                },
+                "pack": {
+                    "label": "Kredi paketleri",
+                    "info": "{price} karşılığında {credits} kredi, tek ödeme. Süresi dolmaz.",
+                    "cell": "{price} = {credits} kredi"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Alan başına özel makine",
+                    "info": "Her çalışma alanı, diğer müşterilerden ayrı özel makinede çalışır."
+                },
+                "backups": {
+                    "label": "Gecelik yedekler",
+                    "info": "Çalışma alanınız her gece yedeklenir."
+                },
+                "twoStep": {
+                    "label": "İki adımlı doğrulama",
+                    "info": "Girişteki ikinci adım her hesabı korur."
+                },
+                "openSource": {
+                    "label": "Açık kaynak",
+                    "info": "Rerun'ın kodu AGPL-3.0 ile herkese açık."
+                },
+                "selfHosted": {
+                    "label": "Sizin sunucunuzda",
+                    "info": "Rerun kendi sunucularınızda çalışır, birlikte kurarız."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Ekibiniz şirketinizin kimlik sağlayıcısıyla giriş yapar."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Çalışma süresi ve yanıt süreleri için yazılı taahhüt."
+                },
+                "support": {
+                    "label": "Özel destek",
+                    "info": "Rerun'ı geliştiren ekibe doğrudan hat."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Krediler, planlar ve white label, sade anlatımla.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Rerun için kredi ödemem gerekir mi?",
+                "answer": "Hayır. Kendi AI planınız veya API anahtarınızla Coworker'lar model için kredi harcamaz. Kredi yalnızca Rerun'ın AI'si, iş e-postaları gibi ücretli veri, medya ve X gönderileri içindir. Pro ayda {credits} içerir.",
+                "link": "ücretli veri"
+            },
+            "runOut": {
+                "question": "Kredim biterse ne olur?",
+                "answer": "Rerun'ın AI'si ve ücretli veri, gelecek ayın {credits} kredisine ya da paket ekleyene kadar durur; paketler {packPrice} karşılığında {packCredits} krediden başlar. Kendi AI'nizdeki Coworker'lar çalışmaya devam eder.",
+                "link": "paket ekleyene"
+            },
+            "rollOver": {
+                "question": "Kullanılmayan krediler devreder mi?",
+                "answer": "Pro'nun {credits} kredisi her ay yenilenir. Paketlerin süresi dolmaz, ayın kredisi bitince kullanılır. Denemenin {trialCredits} kredisi de dolmaz ve Pro başlayınca sizde kalır."
+            },
+            "perWhat": {
+                "question": "Kişi, Coworker veya çalıştırma başı mı öderim?",
+                "answer": "Çalışma alanı başına: ayda {price} ya da yılda {yearly} (ayda {yearlyMonthly}). Tüm ekibiniz, her Coworker ve her şablon dahil. Çalıştırmalar sayılmaz."
+            },
+            "severalBusinesses": {
+                "question": "Birkaç işletmem var. Her birine plan mı gerekir?",
+                "answer": "Evet, her çalışma alanına bir Pro. Her alanın kendi bulut bilgisayarı, Coworker'ları, kredisi ve faturası var; tek girişle aralarında geçersiniz. Müşterilere Rerun mu satıyorsunuz? White label sekmesine bakın."
+            },
+            "extras": {
+                "question": "Ne ekstra ücretli?",
+                "answer": "Yalnızca eklediğiniz: hesap başına LinkedIn Pro ayda {linkedinPrice}, numara başına WhatsApp Pro {whatsappPrice}. Medium makine ayda +{medium}, Large +{large}, depolama {storageSize} GB başına {storage}. Veri ve medya kredi kullanır."
+            },
+            "taxes": {
+                "question": "Fiyata vergiler dahil mi?",
+                "answer": "Fiyatlar vergi hariçtir. Ülkenizde geçerliyse KDV veya satış vergisi ödemede eklenir. Faturalarınız için Faturalama'ya vergi numaranızı ekleyin."
+            },
+            "trial": {
+                "question": "Ücretsiz deneme nasıl işler?",
+                "answer": "{trialDays, plural, one {# gün} other {# gün}}, bugün {free}. Kart isteriz; iptal etmezseniz deneme sonunda Pro ayda {price} olarak başlar. {trialCredits} kredi ve aynı anda {trialCoworkers} Coworker alırsınız. Bitmeden iptal edin, ödemeyin."
+            },
+            "cancel": {
+                "question": "İstediğim an iptal edebilir miyim?",
+                "answer": "Evet, Faturalama'dan. Nedenini sorar, sonra onaylarız. Coworker'larınız ödediğiniz dönemin sonuna kadar çalışır; dönmeniz ihtimaline karşı alanınız {keptDays} gün saklanır.",
+                "link": "Faturalama'dan"
+            },
+            "ownKey": {
+                "question": "API anahtarı, OpenRouter veya yerel model olur mu?",
+                "answer": "Evet. Anthropic, OpenAI veya Google anahtarı, OpenRouter, OpenCode, Azure ya da Ollama veya LM Studio ile açık kaynak model bağlayın. Kendi anahtarınızla model Rerun kredisi harcamaz."
+            },
+            "machine": {
+                "question": "Bulut bilgisayar dahil mi? Daha fazla güç gerekirse?",
+                "answer": "Evet. Çalışma alanınızın, tüm Coworker'ların paylaştığı kendi bulut bilgisayarı var. Small dahil: {vcpus} vCPU, {memory} GB bellek, {disk} GB disk. Medium ayda +{medium}, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Rerun'ı kendim barındırabilir miyim?",
+                "answer": "Evet. Rerun, AGPL lisanslı açık kaynaktır ve kendi sunucunuzda ücretsizdir. Özel sunucu, SSO veya SLA için Enterprise teklifle: {email}."
+            },
+            "whiteLabel": {
+                "question": "Müşterilere AI sunuyorum. Rerun'ı kendi markamla satabilir miyim?",
+                "answer": "Evet, white label ile: alan adınızda, logonuz ve temanızla Rerun. Her müşteriye ayrı çalışma alanı ve makine; hepsini tek konsoldan yönetirsiniz. Müşteri başına fiyatlanan ayrı bir aylık plandır.",
+                "link": "white label"
+            },
+            "whiteLabelCost": {
+                "question": "White label ne kadar?",
+                "answer": "Müşteri alanı başına aylık, {min} alandan itibaren: {min} adette tanesi {from} (ayda {minTotal}), {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. {max} üstü için bize ulaşın. Koltuk ücreti yok. Yalnızca aylık, vergi hariç USD."
+            },
+            "whiteLabelTrial": {
+                "question": "Deneyebilir ya da tek müşteriyle başlayabilir miyim?",
+                "answer": "{trialWorkspaces, plural, one {# müşteri alanı} other {# müşteri alanı}} ile {trialDays, plural, one {# gün} other {# gün}} deneyin: bugün {free}, kart istenir. Sonrasında white label {min} müşteri alanından başlar; boşta kalanlar ekibinize ya da demolara yarar. Taahhüt ve kurulum ücreti yok."
+            },
+            "whiteLabelAi": {
+                "question": "AI ücretini kim öder?",
+                "answer": "Her müşteri için siz seçersiniz. Kendi ChatGPT, Claude veya Grok planıyla girer, doldurduğunuz kredi rezervinden kullanır (ödeme başına {reserveMin} - {reserveMax}) ya da OpenRouter anahtarınızla çalışır. Kredi dahil değildir."
+            },
+            "whiteLabelBill": {
+                "question": "Müşterilerimi nasıl faturalarım?",
+                "answer": "Fiyatı siz belirler, müşterilerinizi kendiniz faturalarsınız. Rerun size fatura keser, onlara değil; ne ödediğinizi görmezler. Uygulamadan kendi ödeme sayfanızı bağlayabilirsiniz."
+            },
+            "whiteLabelApps": {
+                "question": "Müşterilerim benim adımla uygulama alabilir mi?",
+                "answer": "Çalışma alanları telefonda sizin adresinizde açılır. Mağazalarda adınızla uygulamalar yıllık, kurulum hediye: mobil (iPhone ve Android) {mobile}, masaüstü (Mac, Windows, Linux) {desktop}, ikisi {pack}. Ya da {commitmentMonths} ay taahhüt ve tek seferlik kurulumla aylık: {mobileMonthly}, {desktopMonthly} ve {packMonthly}. Biz geliştirip mağazaya göndeririz.",
+                "link": "Biz geliştirip mağazaya göndeririz"
+            },
+            "appSumo": {
+                "question": "AppSumo anlaşmam white label içerir mi?",
+                "answer": "Hayır. White label ayrı bir aylık plandır. AppSumo anlaşmanız kendi çalışma alanında kalır; o alan bir white label kuruluşuna katılamaz."
+            }
+        }
+    },
+    "seo": {
+        "title": "Fiyatlar",
+        "breadcrumbHome": "Ana sayfa",
+        "pageTitle": "Rerun Fiyatları: Pro {price}, White Label {whiteLabelFrom}",
+        "summary": "Dizüstünüz kapalıyken bile çalışan AI Coworker'lar. Pro ayda {price}, white label {whiteLabelFrom} ve üzeri. {trialDays} gün deneme {free}.",
+        "imageAlt": "Tüm Coworker'lar dahil, zaten ödediğiniz AI ile."
+    },
+    "socialApps": {
+        "details": "{app} ile Coworker'larınız",
+        "can": {
+            "linkedin_slot": {
+                "search": "Kişi arar, profil okur",
+                "invite": "Davet gönderir ve kabul eder",
+                "message": "Mesaj atar, tüm sohbetleri okur",
+                "post": "Paylaşır, yorum yapar, beğenir"
+            },
+            "whatsapp_slot": {
+                "send": "Mesaj, dosya, sesli not gönderir",
+                "reply": "Her sohbeti okur ve yanıtlar",
+                "check": "WhatsApp numaralarını kontrol eder"
+            }
+        }
+    },
+    "credits": {
+        "title": "Rerun kredisi ne alır.",
+        "line": "Normalde başka araçtan alacağınız veri ve medya, kullandıkça öde, ek abonelik yok.",
+        "items": {
+            "leads": {
+                "title": "Lead'ler",
+                "body": "İş e-postası, telefon ve şirket bilgisiyle potansiyel müşteriler."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Arama hacmi, anahtar kelime fikri, backlink, Google sonuçları, yerel işletmeler."
+            },
+            "social": {
+                "title": "Sosyal",
+                "body": "LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit'te herkese açık profil ve gönderiler."
+            },
+            "media": {
+                "title": "Medya",
+                "body": "Video çekimi, sesli video, müzik ve görsel; yalnızca üretilince ücretlenir.",
+                "note": "Ek hesap gerekmez",
+                "album": "Gece Sürüşü",
+                "length": "0:08"
+            }
+        },
+        "instead": "Yerine",
+        "packs": {
+            "monthlyKicker": "Pro'da her ay",
+            "meter": "Rerun kredisi",
+            "left": "kaldı",
+            "monthly": "Ayda {credits}, her ay sıfırlanır",
+            "fromPacks": "Paketlerden, süresiz",
+            "packKicker": "Daha mı lazım? Paket ekleyin",
+            "pick": "Paket miktarı",
+            "result": "kredi, {price}, tek ödeme",
+            "foot": "{credits} kredi = {price} · Denemenizdeki {trialCredits} kredi, Pro başlayınca da sizde kalır.",
+            "docs": "Krediler nasıl işler",
+            "ownAi": "Kendi AI'nizle gelin"
+        }
+    }
+}

@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Preços",
+        "title": "<line>Todos os <chip>Coworkers</chip> incluídos,</line> <line>na IA que você já paga.</line>",
+        "line": "O Pro cuida do seu negócio. O white label põe o Rerun no seu nome, para seus clientes. O Enterprise é sob medida.",
+        "trialLine": "Pro e white label começam com {trialDays} dias de teste. {free} hoje, cancele antes do dia {trialDays} e não pague nada.",
+        "billingPeriod": "Período de cobrança",
+        "monthly": "Mensal",
+        "yearly": "Anual",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/mês",
+        "recommended": "Recomendado",
+        "included": "Incluído",
+        "addOnsTitle": "Adicionais opcionais",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {ano} other {mês}} por {per, select, number {número} other {conta}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Para o seu negócio: sua equipe e seus Coworkers, juntos.",
+            "monthlyNote": "Por workspace, cobrado por mês.",
+            "yearlyNote": "{total} cobrados por ano, economize {saving}.",
+            "cta": "Testar {trialDays} dias por {free}",
+            "terms": "{free} hoje, depois {price}/mês. Cancele quando quiser.",
+            "yearlyTerms": "{free} hoje, depois {total}/ano. Cancele quando quiser.",
+            "rows": {
+                "models": "Traga a IA que quiser",
+                "unlimited": "Coworkers, execuções e assentos ilimitados",
+                "machine": "Sua máquina privada, ligada 24/7",
+                "apps": "{connectors} apps, mais MCP e API",
+                "chat": "Coworkers no seu Slack e Telegram",
+                "devices": "Apps para Mac, Windows, iPhone e Android",
+                "credits": "{credits} créditos Rerun por mês"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "O que é ilimitado",
+                    "title": "O que é ilimitado",
+                    "lines": {
+                        "1": "Coworkers e colegas: sem teto nem taxa por assento.",
+                        "2": "Execuções: nunca contadas nem cobradas.",
+                        "3": "O uso de um Coworker sai do seu plano de IA (com os limites dele) ou dos seus créditos Rerun."
+                    }
+                },
+                "machine": {
+                    "open": "Onde seus Coworkers rodam",
+                    "lines": {
+                        "1": "Um computador na nuvem só do seu workspace ({machine}), ligado dia e noite, mesmo com o notebook fechado.",
+                        "2": "Tamanhos maiores abaixo."
+                    }
+                },
+                "chat": {
+                    "open": "Coworkers no Slack e Telegram",
+                    "lines": {
+                        "1": "Um Coworker entra no seu Slack como app próprio. Mencione ou mande DM, e ele responde na thread.",
+                        "2": "Cada Coworker tem seu bot no Telegram. Escreva ou mande um áudio, no privado ou em grupo, e ele responde no mesmo chat."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Seus Coworkers prospectam pelo seu LinkedIn: mensagens, convites, busca de perfis. Uma resposta os acorda."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Seus Coworkers respondem pelo seu número de WhatsApp: texto, arquivos, áudios. Uma nova mensagem os acorda."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Para quem vende IA a clientes, com o próprio nome.",
+            "from": "A partir de",
+            "note": "{min} workspaces de clientes a {start} cada, até {floor} a partir de {floorFrom}. Mensal.",
+            "monthlyOnly": "Somente mensal",
+            "page": "Ver a página white label",
+            "rows": {
+                "brand": "White label, com a sua marca",
+                "workspaces": "Um workspace privado para cada cliente",
+                "buildOnce": "Crie uma vez, instale em cada cliente",
+                "unlimited": "Coworkers e usuários ilimitados por cliente",
+                "access": "Defina o que cada cliente vê",
+                "ai": "No plano de IA deles ou no seu crédito",
+                "billing": "Seus clientes pagam você, no seu preço"
+            },
+            "info": {
+                "brand": {
+                    "open": "O que leva a sua marca",
+                    "lines": {
+                        "1": "Seu nome, logo, cor, domínio e e-mail de suporte no app, nos e-mails e em cada Coworker.",
+                        "2": "Seus apps de celular e desktop: veja abaixo."
+                    }
+                },
+                "access": {
+                    "open": "O que cada cliente vê",
+                    "lines": {
+                        "1": "Acesso total, Padrão ou Somente uso.",
+                        "2": "A configuração de cada Coworker: Editar, Ver ou Oculta."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "App móvel com sua marca",
+                    "price": "{price}/ano · iPhone e Android",
+                    "info": "Seu app na App Store e no Google Play, com seu nome, ícone e cor. Nós criamos, testamos e publicamos; você traz seu número D-U-N-S e suas contas Apple e Google."
+                },
+                "desktop": {
+                    "label": "App desktop com sua marca",
+                    "price": "{price}/ano · Mac, Windows e Linux",
+                    "info": "Seu app para Mac, Windows e Linux, com seu nome, ícone e cor. Nós criamos e testamos; você assina o app do Windows."
+                },
+                "note": "Os dois apps: {both}/ano, implantação ({setup}) grátis. Ou {bothMonthly}/mês, com a implantação cobrada uma vez e fidelidade de {commitmentMonths} meses."
+            },
+            "cta": "Testar {trialDays} dias por {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Para organizações com infraestrutura e exigências de segurança próprias.",
+            "price": "Sob medida",
+            "note": "Criado com você, nos seus requisitos.",
+            "cta": "Fale conosco",
+            "terms": "Escreva para {email}",
+            "lead": "Tudo do Pro, mais:",
+            "rows": {
+                "hosting": "Self-hosted ou servidores dedicados",
+                "sso": "Login único (SSO)",
+                "sla": "SLA de disponibilidade",
+                "support": "Suporte dedicado"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "Para que servem os créditos",
+                "title": "Créditos são opcionais",
+                "subtitle": "Na sua IA, seus Coworkers não gastam nenhum com IA.",
+                "rows": {
+                    "ai": {
+                        "label": "A IA do Rerun",
+                        "detail": "Roda em modelos Claude"
+                    },
+                    "data": {
+                        "label": "Dados pagos",
+                        "detail": "E-mails corporativos, SEO, perfis sociais"
+                    }
+                },
+                "spends": "Créditos",
+                "docs": "Como funcionam os créditos"
+            },
+            "clientCredit": {
+                "open": "Quem paga a IA",
+                "title": "Sem crédito incluído",
+                "subtitle": "Cada cliente entra com o próprio plano ChatGPT ou Claude, ou usa o crédito que você der. Um plano não pode ser dividido entre clientes.",
+                "rows": {
+                    "reserve": {
+                        "label": "Reserva de crédito",
+                        "detail": "De {min} a {max}, sem validade"
+                    },
+                    "key": {
+                        "label": "Sua chave OpenRouter",
+                        "detail": "Com teto mensal por cliente"
+                    }
+                },
+                "docs": "Como funciona o crédito do cliente"
+            }
+        }
+    },
+    "grid": {
+        "title": "Compare todos os planos, linha a linha.",
+        "line": "Tudo o que o Rerun faz, plano a plano. A tabela se atualiza sozinha a cada novidade.",
+        "show": "Plano",
+        "groups": {
+            "plan": "O plano",
+            "brand": "Sua marca",
+            "features": "O que cada Coworker faz",
+            "extras": "Extras pagos",
+            "trust": "Segurança e suporte",
+            "new": "Novidades"
+        },
+        "extrasNote": "Sem desconto anual nos extras.",
+        "seeFeatures": "Ver os {count} recursos",
+        "hideFeatures": "Ver menos recursos",
+        "newBadge": "Novo",
+        "unlimited": "Ilimitado",
+        "onRequest": "Sob consulta",
+        "custom": "Sob medida",
+        "included": "Incluído",
+        "notIncluded": "Não incluído",
+        "optional": "Opcional",
+        "optionalChiefOfStaff": "Desativado por padrão. Você ativa cliente a cliente.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Teste grátis",
+                    "info": "Um cartão inicia o teste e {free} é cobrado hoje. Cancele antes do dia {trialDays} e não pague nada.",
+                    "pro": "{days, plural, one {# dia} other {# dias}} · {coworkers, plural, one {# Coworker} other {# Coworkers}} · {credits} créditos",
+                    "whiteLabel": "{days, plural, one {# dia} other {# dias}} · {workspaces, plural, one {# workspace de cliente} other {# workspaces de clientes}}"
+                },
+                "coworkers": {
+                    "label": "Coworkers",
+                    "info": "Crie quantos Coworkers precisar. O teste roda {count} ao mesmo tempo."
+                },
+                "team": {
+                    "label": "Colegas",
+                    "info": "Convide toda a equipe. Ninguém paga por assento."
+                },
+                "runs": {
+                    "label": "Execuções",
+                    "info": "Coworkers podem rodar a qualquer hora, todo dia. Execuções nunca são contadas."
+                },
+                "workspaces": {
+                    "label": "Workspaces",
+                    "info": "Um workspace é um negócio: seus Coworkers, suas pessoas, seus apps e sua máquina na nuvem.",
+                    "whiteLabel": "De {min} a {max}+"
+                },
+                "credits": {
+                    "label": "Créditos Rerun incluídos",
+                    "info": "Créditos pagam os modelos do Rerun e dados pagos. Na sua IA, um Coworker não gasta nenhum.",
+                    "pro": "{credits} por mês",
+                    "whiteLabel": "À parte, desde {price}"
+                },
+                "ownAi": {
+                    "label": "Traga sua IA",
+                    "info": "Entre com ChatGPT, Claude, Grok ou Microsoft 365 Copilot, ou adicione uma chave de API."
+                },
+                "machine": {
+                    "label": "Máquina privada, ligada 24/7",
+                    "info": "Um computador na nuvem só do seu workspace, dia e noite, mesmo com o notebook fechado.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Máquina maior",
+                    "info": "Mais força para tarefas pesadas. Small vem incluída; Medium e Large são pagas por mês.",
+                    "cell": "+{medium} ou +{large}/mês"
+                },
+                "apps": {
+                    "label": "Apps",
+                    "info": "{count}+ apps incluídos, e qualquer outra ferramenta via MCP ou API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack e Telegram",
+                    "info": "Um Coworker entra no seu Slack como app próprio, ou ganha um bot no Telegram. Sem taxa extra."
+                },
+                "nativeApps": {
+                    "label": "Apps para Mac, Windows, iPhone e Android",
+                    "info": "Trabalhe com seus Coworkers pelo computador ou celular."
+                },
+                "templates": {
+                    "label": "Modelos prontos",
+                    "info": "Todos os modelos da biblioteca estão incluídos."
+                },
+                "billing": {
+                    "label": "Cobrança",
+                    "info": "Cancele quando quiser em Faturamento.",
+                    "pro": "Mensal ou anual",
+                    "whiteLabel": "Mensal"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Seu nome e logo",
+                    "info": "Seus clientes veem seu nome e logo no app web que usam."
+                },
+                "domain": {
+                    "label": "Seu próprio domínio",
+                    "info": "Seus clientes abrem o app no seu próprio endereço."
+                },
+                "emails": {
+                    "label": "E-mails do seu domínio",
+                    "info": "Convites e avisos chegam aos clientes pelo seu domínio."
+                },
+                "clients": {
+                    "label": "Workspaces de clientes",
+                    "info": "{from} cada com {min}, {breakPrice} com {breakAt}, {floor} a partir de {floorFrom}. Acima de {max}, fale conosco.",
+                    "cell": "De {from} a {floor} cada"
+                },
+                "console": {
+                    "label": "Um só console",
+                    "info": "Veja e gerencie todos os clientes em um só lugar."
+                },
+                "templates": {
+                    "label": "Modelos para cada cliente",
+                    "info": "Crie um Coworker uma vez e instale uma cópia em qualquer workspace de cliente."
+                },
+                "access": {
+                    "label": "Acesso por cliente",
+                    "info": "Escolha o que cada cliente vê e altera, um a um."
+                },
+                "api": {
+                    "label": "API da organização e webhooks",
+                    "info": "Crie e rode workspaces de clientes com suas próprias ferramentas."
+                },
+                "apps": {
+                    "label": "Apps com sua marca",
+                    "info": "Seu app no celular e no computador. Móvel {mobile}, desktop {desktop}, ambos {pack} por ano, implantação ({setup}) grátis. Ou mensal com fidelidade de {commitmentMonths} meses: móvel {mobileMonthly}, desktop {desktopMonthly}, ambos {packMonthly} por mês, mais a implantação uma vez ({setup}, {desktopSetup} só no desktop).",
+                    "cell": "A partir de {price}/ano"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Um Coworker trabalha pela sua própria conta do LinkedIn. Por conta.",
+                    "cell": "{price}/mês por conta"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Um Coworker fala com as pessoas pelo seu próprio número de WhatsApp. Por número.",
+                    "cell": "{price}/mês por número"
+                },
+                "storage": {
+                    "label": "Armazenamento extra",
+                    "info": "Mais espaço na máquina do seu workspace, por pacote, todo mês.",
+                    "cell": "{price}/mês a cada {size} GB"
+                },
+                "pack": {
+                    "label": "Pacotes de créditos",
+                    "info": "{credits} créditos por {price}, pagos uma vez. Nunca expiram.",
+                    "cell": "{price} = {credits} créditos"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Máquina privada por workspace",
+                    "info": "Cada workspace roda na própria máquina privada, separado dos outros clientes."
+                },
+                "backups": {
+                    "label": "Backups toda noite",
+                    "info": "Seu workspace tem backup todas as noites."
+                },
+                "twoStep": {
+                    "label": "Verificação em duas etapas",
+                    "info": "Uma segunda etapa no login protege cada conta."
+                },
+                "openSource": {
+                    "label": "Open source",
+                    "info": "O código do Rerun é público sob AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Self-hosted para você",
+                    "info": "Rerun nos seus próprios servidores, instalado com você."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Sua equipe entra pelo provedor de identidade da empresa."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Um compromisso escrito de disponibilidade e prazo de resposta."
+                },
+                "support": {
+                    "label": "Suporte dedicado",
+                    "info": "Linha direta com o time que cria o Rerun."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Créditos, planos e white label, sem rodeios.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Preciso pagar créditos para usar o Rerun?",
+                "answer": "Não. No seu plano de IA ou chave de API, seus Coworkers não gastam crédito com o modelo. Créditos pagam só a IA do Rerun, dados pagos como e-mails corporativos, mídia e posts no X. O Pro inclui {credits} por mês.",
+                "link": "dados pagos"
+            },
+            "runOut": {
+                "question": "E se meus créditos acabarem?",
+                "answer": "A IA do Rerun e os dados pagos pausam até os {credits} créditos do mês seguinte, ou até você comprar um pacote, a partir de {packPrice} por {packCredits} créditos. Coworkers na sua IA seguem trabalhando.",
+                "link": "comprar um pacote"
+            },
+            "rollOver": {
+                "question": "Créditos não usados acumulam?",
+                "answer": "Os {credits} créditos do Pro renovam todo mês. Pacotes não expiram e são usados depois dos créditos do mês. Os {trialCredits} créditos do teste também não expiram e continuam no Pro."
+            },
+            "perWhat": {
+                "question": "Pago por pessoa, por Coworker ou por execução?",
+                "answer": "Por workspace: {price} por mês, ou {yearly} por ano ({yearlyMonthly} por mês). Toda a equipe, cada Coworker e cada modelo pronto estão incluídos. Execuções nunca são contadas."
+            },
+            "severalBusinesses": {
+                "question": "Tenho vários negócios. Preciso de um plano para cada?",
+                "answer": "Sim, um plano Pro por workspace. Cada um tem seu computador na nuvem, Coworkers, créditos e fatura, e um só login alterna entre eles. Vende Rerun a clientes? Veja a aba White label."
+            },
+            "extras": {
+                "question": "O que é cobrado à parte?",
+                "answer": "Só o que você adicionar: LinkedIn Pro {linkedinPrice} por mês por conta e WhatsApp Pro {whatsappPrice} por número. Máquina Medium: +{medium} por mês; Large, +{large}; armazenamento, {storage} a cada {storageSize} GB. Dados e mídia usam créditos."
+            },
+            "taxes": {
+                "question": "Os preços incluem impostos?",
+                "answer": "Os preços são sem impostos. IVA ou imposto sobre vendas, quando valer no seu país, é somado no checkout. Adicione seu número de IVA ou fiscal em Faturamento para as faturas."
+            },
+            "trial": {
+                "question": "Como funciona o teste grátis?",
+                "answer": "{trialDays, plural, one {# dia} other {# dias}}, {free} hoje. Pedimos um cartão, e o Pro começa a {price} por mês quando o teste acaba, a menos que você cancele. Você tem {trialCredits} créditos e {trialCoworkers} Coworkers rodando ao mesmo tempo. Cancele antes do fim e não pague nada."
+            },
+            "cancel": {
+                "question": "Posso cancelar quando quiser?",
+                "answer": "Sim, em Faturamento. Perguntamos o motivo e confirmamos. Seus Coworkers rodam até o fim do período pago, e seu workspace fica guardado por {keptDays} dias caso você volte.",
+                "link": "em Faturamento"
+            },
+            "ownKey": {
+                "question": "Posso usar chave de API, OpenRouter ou um modelo local?",
+                "answer": "Sim. Conecte uma chave Anthropic, OpenAI ou Google, OpenRouter, OpenCode, Azure, ou um modelo open source via Ollama ou LM Studio. Na sua chave, o modelo não gasta crédito Rerun."
+            },
+            "machine": {
+                "question": "O computador na nuvem está incluído? E se eu precisar de mais força?",
+                "answer": "Sim. Seu workspace tem um computador na nuvem, compartilhado por todos os Coworkers. Small vem incluída: {vcpus} vCPU, {memory} GB de memória, {disk} GB de disco. Medium custa +{medium} por mês; Large, +{large}."
+            },
+            "selfHost": {
+                "question": "Posso hospedar o Rerun eu mesmo?",
+                "answer": "Sim. O Rerun é open source sob AGPL e grátis para self-hosting. Para servidores dedicados, SSO ou SLA, o Enterprise é sob orçamento: {email}."
+            },
+            "whiteLabel": {
+                "question": "Entrego IA a clientes. Posso vender o Rerun com minha marca?",
+                "answer": "Sim, com o white label: Rerun no seu domínio, com seu logo e tema. Cada cliente tem o próprio workspace e máquina, e você roda todos em um só console. É um plano mensal à parte, cobrado por cliente.",
+                "link": "o white label"
+            },
+            "whiteLabelCost": {
+                "question": "Quanto custa o white label?",
+                "answer": "Por workspace de cliente, por mês, a partir de {min} workspaces: {from} cada com {min} ({minTotal} por mês), {breakPrice} com {breakAt} e {floor} a partir de {floorFrom}. Acima de {max}, fale conosco. Nunca por assento. Só mensal, em USD sem impostos."
+            },
+            "whiteLabelTrial": {
+                "question": "Posso testar ou começar com um cliente?",
+                "answer": "Teste por {trialDays, plural, one {# dia} other {# dias}} com {trialWorkspaces, plural, one {# workspace de cliente} other {# workspaces de clientes}}: {free} hoje, pede cartão. Depois, o white label começa em {min} workspaces de clientes, e os livres servem sua equipe ou demos. Sem fidelidade nem taxa de adesão."
+            },
+            "whiteLabelAi": {
+                "question": "Quem paga a IA?",
+                "answer": "Você escolhe por cliente. Ele entra com o próprio plano ChatGPT, Claude ou Grok, usa uma reserva de crédito que você abastece ({reserveMin} a {reserveMax} por pagamento) ou roda na sua chave OpenRouter. Nenhum crédito incluído."
+            },
+            "whiteLabelBill": {
+                "question": "Como cobro meus clientes?",
+                "answer": "Você define o preço e cobra seus clientes. O Rerun cobra você, nunca eles, e eles nunca veem quanto você paga. Dá para vincular sua página de pagamento pelo app."
+            },
+            "whiteLabelApps": {
+                "question": "Meus clientes podem ter um app com meu nome?",
+                "answer": "O workspace deles abre no celular no seu endereço. Apps com seu nome nas lojas são anuais, com implantação grátis: móvel (iPhone e Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, ambos {pack}. Ou mensal, com fidelidade de {commitmentMonths} meses e a implantação cobrada uma vez: {mobileMonthly}, {desktopMonthly} e {packMonthly} por mês. Nós criamos e publicamos.",
+                "link": "Nós criamos e publicamos"
+            },
+            "appSumo": {
+                "question": "Minha oferta AppSumo inclui o white label?",
+                "answer": "Não. O white label é um plano mensal à parte. Sua oferta AppSumo fica no próprio workspace, que não pode entrar em uma organização white label."
+            }
+        }
+    },
+    "seo": {
+        "title": "Preços",
+        "breadcrumbHome": "Início",
+        "pageTitle": "Preços do Rerun: Pro desde {price}, white label desde {whiteLabelFrom}",
+        "summary": "Coworkers de IA que trabalham o dia todo, até com o notebook fechado. Pro {price}/mês, white label desde {whiteLabelFrom}. {trialDays} dias por {free}.",
+        "imageAlt": "Todos os Coworkers incluídos, na IA que você já paga."
+    },
+    "socialApps": {
+        "details": "O que {app} permite aos seus Coworkers",
+        "can": {
+            "linkedin_slot": {
+                "search": "Buscar pessoas, ler perfis",
+                "invite": "Enviar e aceitar convites",
+                "message": "Enviar e ler todas as conversas",
+                "post": "Publicar, comentar e reagir"
+            },
+            "whatsapp_slot": {
+                "send": "Enviar mensagens, arquivos, áudios",
+                "reply": "Ler e responder todos os chats",
+                "check": "Conferir números no WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "O que os créditos Rerun compram.",
+        "line": "Dados e mídia que pediriam outra ferramenta, pagos por uso, sem assinatura extra.",
+        "items": {
+            "leads": {
+                "title": "Leads",
+                "body": "Prospects com e-mail corporativo, telefone e dados da empresa."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Volumes de busca, ideias de palavras-chave, backlinks, Google e negócios locais."
+            },
+            "social": {
+                "title": "Social",
+                "body": "Perfis e posts públicos no LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Mídia",
+                "body": "Takes de vídeo, vídeo com som, música e imagens, cobrados só depois de prontos.",
+                "note": "Sem conta extra",
+                "album": "Rota noturna",
+                "length": "0:08"
+            }
+        },
+        "instead": "No lugar de",
+        "packs": {
+            "monthlyKicker": "Todo mês no Pro",
+            "meter": "Créditos Rerun",
+            "left": "restantes",
+            "monthly": "{credits} por mês, renovados",
+            "fromPacks": "De pacotes, sem validade",
+            "packKicker": "Quer mais? Um pacote",
+            "pick": "Tamanho do pacote",
+            "result": "créditos por {price}, pagos uma vez",
+            "foot": "{credits} créditos = {price} · Seu teste vem com {trialCredits} créditos, mantidos no Pro.",
+            "docs": "Como funcionam os créditos",
+            "ownAi": "Traga sua IA"
+        }
+    }
+}

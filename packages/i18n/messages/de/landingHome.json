@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Verbinde dein Abo von <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> oder</keep> <copilot>Microsoft 365 Copilot</copilot> mit Rerun.",
+            "plans": "Verbinde dein KI-Abo von <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> oder</keep> <copilot>Microsoft 365 Copilot</copilot> mit Rerun.",
             "work": "Deine Coworker finden Interessenten, erstellen Inhalte, erledigen die Verwaltung und vieles mehr, den ganzen Tag, auch bei zugeklapptem Laptop."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "produktiver"
             }
         },
-        "demoTitle": "Rerun, die App"
+        "demoTitle": "Rerun, die App",
+        "tour": {
+            "cta": "Zur Tour",
+            "length": "1 Min."
+        }
     },
     "cases": {
         "title": "Stell <keep>KI-<chip>Coworker</chip></keep> ein",

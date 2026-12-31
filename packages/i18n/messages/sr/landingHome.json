@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Повежи AI претплату <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> или</keep> <copilot>Microsoft 365 Copilot</copilot> са Rerun.",
+            "plans": "Повежи своју AI претплату <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> или</keep> <copilot>Microsoft 365 Copilot</copilot> са Rerun.",
             "work": "Твоје колеге налазе лидове, праве садржај, воде администрацију и још много тога, цео дан, чак и кад је лаптоп затворен."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "продуктивније"
             }
         },
-        "demoTitle": "Rerun, апликација"
+        "demoTitle": "Rerun, апликација",
+        "tour": {
+            "cta": "Крени у обилазак",
+            "length": "1 мин"
+        }
     },
     "cases": {
         "title": "Запосли <keep>AI <chip>колеге</chip></keep>",

@@ -13,7 +13,7 @@
         "hero.screen": "A demo of the product playing inside a screen on the home page: Coworkers on a board, their chat threads, an inbox, the Chief of Staff. Names of companies and people are fictional and stay as they are.",
         "hero.screen.foreman": "{writer}, {social}, {research}, {invoices} are Coworker job titles (hero.tiles.*.job) used as names: \"the Content Marketer\".",
         "hero.title.tail": "Second line of the home H1, about the AI Coworkers of the first line.",
-        "hero.lines.plans": "<chatgpt>, <claude>, <grok> and <copilot> draw the logo of the product they name: keep the four names as they are. <keep> holds a name and the comma or word after it on one line.",
+        "hero.lines.plans": "<chatgpt>, <claude>, <gemini>, <grok> and <copilot> draw the logo of the product they name: keep the five names as they are. <keep> holds a name and the comma or word after it on one line.",
         "hero.screen.classic": "Labels of the app's sidebar and phone home, in a demo. A Box is a group of coworkers.",
         "hero.screen.scripts.track-sales.say": "The Coworker's weekly sales forecast. $42k, $31k, $17k and $90k are demo amounts in US dollars (k = thousand).",
         "hero.screen.scripts.track-sales.checks.activity": "2 deals with no activity for 14 days or more.",
@@ -472,7 +472,7 @@
             }
         },
         "lines": {
-            "plans": "Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> or</keep> <copilot>Microsoft 365 Copilot</copilot> AI subscription into Rerun.",
+            "plans": "Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> or</keep> <copilot>Microsoft 365 Copilot</copilot> AI subscription into Rerun.",
             "work": "Your Coworkers find leads, create content, handle the admin and much more, all day, even with your laptop closed."
         },
         "reviews": {
@@ -489,7 +489,11 @@
                 "label": "more productive"
             }
         },
-        "demoTitle": "Rerun, the app"
+        "demoTitle": "Rerun, the app",
+        "tour": {
+            "cta": "Take the tour",
+            "length": "1 min"
+        }
     },
     "cases": {
         "title": "Hire <keep>AI <chip>Coworkers</chip></keep>",

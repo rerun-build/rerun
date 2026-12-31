@@ -35,7 +35,7 @@ describe('headlineCaseProblems', () => {
 describe('metaLengthProblem', () => {
     it('lets a title and a description that fit in a search result through', () => {
         expect(metaLengthProblem('landingCompare.matchup.items.n8n.seo.title', 'n8n Alternative: AI Agents on Your AI Plan | Rerun')).toBeNull()
-        expect(metaLengthProblem('landingPricing.seo.summary', 'x'.repeat(155))).toBeNull()
+        expect(metaLengthProblem('landingPlans.seo.summary', 'x'.repeat(155))).toBeNull()
         expect(metaLengthProblem('landingGlossary.seo.term.metaTitle', 'What Is {term}?')).toBeNull()
         expect(metaLengthProblem('landingGlossary.seo.metaDescription', 'x'.repeat(156))).toContain('a meta description takes 155 at most')
         expect(metaLengthProblem('landingToolAiStatus.chatgpt.seo.title', 'x'.repeat(61))).toContain('a page title takes 60 at most')

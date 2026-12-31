@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Prijzen",
+        "title": "<line>Elke <chip>Coworker</chip> inbegrepen,</line> <line>op de AI die je al betaalt.</line>",
+        "line": "Pro runt je eigen bedrijf. White label zet Rerun onder jouw naam, voor je klanten. Enterprise is gebouwd rond jouw eisen.",
+        "trialLine": "Pro en white label starten met {trialDays} dagen proef. Vandaag {free}, zeg op vóór dag {trialDays} en je betaalt niets.",
+        "billingPeriod": "Factuurperiode",
+        "monthly": "Maandelijks",
+        "yearly": "Jaarlijks",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/maand",
+        "recommended": "Aanbevolen",
+        "included": "Inbegrepen",
+        "addOnsTitle": "Optionele add-ons",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {jaar} other {maand}} per {per, select, number {nummer} other {account}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Voor je bedrijf: je team en je coworkers, samen.",
+            "monthlyNote": "Per workspace, maandelijks betaald.",
+            "yearlyNote": "{total} eens per jaar, je bespaart {saving}.",
+            "cta": "Probeer {trialDays} dagen voor {free}",
+            "terms": "Vandaag {free}, daarna {price}/maand. Altijd opzegbaar.",
+            "yearlyTerms": "Vandaag {free}, daarna {total}/jaar. Altijd opzegbaar.",
+            "rows": {
+                "models": "Neem de AI van je keuze mee",
+                "unlimited": "Onbeperkt coworkers, runs en plekken",
+                "machine": "Je eigen privémachine, 24/7 aan",
+                "apps": "{connectors} apps, plus MCP en API",
+                "chat": "Coworkers in je Slack en Telegram",
+                "devices": "Apps voor Mac, Windows, iPhone en Android",
+                "credits": "{credits} Rerun-credits per maand"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Wat onbeperkt is",
+                    "title": "Wat onbeperkt is",
+                    "lines": {
+                        "1": "Coworkers en teamleden: geen limiet, niets per plek.",
+                        "2": "Runs: nooit geteld, niets per taak.",
+                        "3": "Wat een coworker verbruikt, komt uit je AI-abonnement (met eigen limieten) of je Rerun-credits."
+                    }
+                },
+                "machine": {
+                    "open": "Waar je coworkers draaien",
+                    "lines": {
+                        "1": "Een cloudcomputer alleen voor je workspace ({machine}), dag en nacht aan, ook als je laptop dicht is.",
+                        "2": "Grotere maten hieronder."
+                    }
+                },
+                "chat": {
+                    "open": "Zo komen coworkers in Slack en Telegram",
+                    "lines": {
+                        "1": "Een coworker komt als eigen app in je Slack. Noem hem of stuur een DM, hij antwoordt in de thread.",
+                        "2": "Een coworker krijgt zijn eigen Telegram-bot. Typ of stuur een spraakbericht, privé of in een groep, hij antwoordt in dezelfde chat."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Je coworkers prospecteren vanaf je LinkedIn: berichten, uitnodigingen, profielen zoeken. Een antwoord maakt ze wakker."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Je coworkers antwoorden vanaf je WhatsApp-nummer: tekst, bestanden, spraakberichten. Een nieuw bericht maakt ze wakker."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Voor wie AI aan klanten verkoopt, onder eigen naam.",
+            "from": "Vanaf",
+            "note": "{min} klantworkspaces à {start} per stuk, tot {floor} per stuk vanaf {floorFrom}. Maandelijks.",
+            "monthlyOnly": "Alleen maandelijks",
+            "page": "Naar de white label-pagina",
+            "rows": {
+                "brand": "White label, onder je eigen merk",
+                "workspaces": "Een privéworkspace voor elke klant",
+                "buildOnce": "Eén keer bouwen, bij elke klant installeren",
+                "unlimited": "Onbeperkt coworkers en gebruikers per klant",
+                "access": "Bepaal wat elke klant ziet",
+                "ai": "Draait op hun AI-abonnement of jouw tegoed",
+                "billing": "Klanten betalen jou, voor jouw prijs"
+            },
+            "info": {
+                "brand": {
+                    "open": "Wat jouw merk draagt",
+                    "lines": {
+                        "1": "Je naam, logo, kleur, domein en support-e-mail op de app, de e-mails en elke coworker.",
+                        "2": "Je eigen mobiele en desktop-apps: zie onder."
+                    }
+                },
+                "access": {
+                    "open": "Wat elke klant ziet",
+                    "lines": {
+                        "1": "Volledige toegang, Standaard of Alleen gebruik.",
+                        "2": "Zet de setup van elke coworker op Bewerken, Zien of Verborgen."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Mobiele app, jouw merk",
+                    "price": "{price}/jaar · iPhone en Android",
+                    "info": "Je app in de App Store en Google Play, met jouw naam, icoon en kleur. Wij bouwen, testen en publiceren; jij levert je D-U-N-S-nummer en je Apple- en Google-accounts."
+                },
+                "desktop": {
+                    "label": "Desktop-app, jouw merk",
+                    "price": "{price}/jaar · Mac, Windows en Linux",
+                    "info": "Je app voor Mac, Windows en Linux, met jouw naam, icoon en kleur. Wij bouwen en testen hem; jij ondertekent de Windows-app."
+                },
+                "note": "Beide apps: {both}/jaar, setup ({setup}) cadeau. Of {bothMonthly}/maand, setup eenmalig betaald en {commitmentMonths} maanden looptijd."
+            },
+            "cta": "Probeer {trialDays} dagen voor {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Voor organisaties met eigen infrastructuur en beveiligingseisen.",
+            "price": "Op maat",
+            "note": "Met jou gebouwd, naar jouw eisen.",
+            "cta": "Neem contact op",
+            "terms": "Mail naar {email}",
+            "lead": "Alles van Pro, plus:",
+            "rows": {
+                "hosting": "Zelf gehost of dedicated servers",
+                "sso": "Single sign-on (SSO)",
+                "sla": "Uptime-SLA",
+                "support": "Vaste support"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "Waar credits voor zijn",
+                "title": "Credits zijn optioneel",
+                "subtitle": "Op je eigen AI verbruiken je coworkers er geen voor de AI.",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun's eigen AI",
+                        "detail": "Draait op Claude-modellen"
+                    },
+                    "data": {
+                        "label": "Betaalde data",
+                        "detail": "Zakelijke e-mails, SEO, social profielen"
+                    }
+                },
+                "spends": "Credits",
+                "docs": "Zo werken credits"
+            },
+            "clientCredit": {
+                "open": "Wie de AI betaalt",
+                "title": "Geen tegoed inbegrepen",
+                "subtitle": "Elke klant logt in met zijn eigen ChatGPT- of Claude-abonnement, of gebruikt tegoed dat jij geeft. Eén abonnement kun je niet over klanten delen.",
+                "rows": {
+                    "reserve": {
+                        "label": "Tegoedreserve",
+                        "detail": "{min} tot {max}, verloopt nooit"
+                    },
+                    "key": {
+                        "label": "Je OpenRouter-sleutel",
+                        "detail": "Met maandlimiet per klant"
+                    }
+                },
+                "docs": "Zo werkt klanttegoed"
+            }
+        }
+    },
+    "grid": {
+        "title": "Vergelijk elk abonnement, regel voor regel.",
+        "line": "Alles wat Rerun doet, per abonnement. Deze tabel werkt zichzelf bij zodra er iets nieuws uitkomt.",
+        "show": "Abonnement",
+        "groups": {
+            "plan": "Het abonnement",
+            "brand": "Jouw merk",
+            "features": "Wat elke coworker kan",
+            "extras": "Betaalde extra's",
+            "trust": "Beveiliging en support",
+            "new": "Net uit"
+        },
+        "extrasNote": "Geen jaarkorting op extra's.",
+        "seeFeatures": "Toon alle {count} functies",
+        "hideFeatures": "Toon minder functies",
+        "newBadge": "Nieuw",
+        "unlimited": "Onbeperkt",
+        "onRequest": "Op aanvraag",
+        "custom": "Op maat",
+        "included": "Inbegrepen",
+        "notIncluded": "Niet inbegrepen",
+        "optional": "Optioneel",
+        "optionalChiefOfStaff": "Standaard uit. Je zet hem per klant aan.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Gratis proefperiode",
+                    "info": "Een kaart start de proef en vandaag wordt {free} afgeschreven. Zeg op vóór dag {trialDays} en betaal niets.",
+                    "pro": "{days, plural, one {# dag} other {# dagen}} · {coworkers, plural, one {# coworker} other {# coworkers}} · {credits} credits",
+                    "whiteLabel": "{days, plural, one {# dag} other {# dagen}} · {workspaces, plural, one {# klantworkspace} other {# klantworkspaces}}"
+                },
+                "coworkers": {
+                    "label": "Coworkers",
+                    "info": "Maak zoveel coworkers als het werk vraagt. In de proef draaien er {count} tegelijk."
+                },
+                "team": {
+                    "label": "Teamleden",
+                    "info": "Nodig iedereen uit met wie je werkt. Niemand betaalt per plek."
+                },
+                "runs": {
+                    "label": "Runs",
+                    "info": "Coworkers kunnen elk uur van elke dag draaien. Runs worden nooit geteld."
+                },
+                "workspaces": {
+                    "label": "Workspaces",
+                    "info": "Een workspace is één bedrijf: coworkers, mensen, apps en cloudmachine.",
+                    "whiteLabel": "{min} tot {max}+"
+                },
+                "credits": {
+                    "label": "Rerun-credits inbegrepen",
+                    "info": "Credits betalen Rerun's modellen en betaalde data. Op je eigen AI verbruikt een coworker niets.",
+                    "pro": "{credits} per maand",
+                    "whiteLabel": "Los te koop, vanaf {price}"
+                },
+                "ownAi": {
+                    "label": "Neem je eigen AI mee",
+                    "info": "Log in met ChatGPT, Claude, Grok of Microsoft 365 Copilot, of voeg een API-sleutel toe."
+                },
+                "machine": {
+                    "label": "Privémachine, 24/7 aan",
+                    "info": "Een cloudcomputer alleen voor je workspace, dag en nacht aan, ook als je laptop dicht is.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Grotere machine",
+                    "info": "Meer kracht voor zwaar werk. Small is inbegrepen, Medium en Large betaal je per maand.",
+                    "cell": "+{medium} of +{large}/maand"
+                },
+                "apps": {
+                    "label": "Apps",
+                    "info": "{count}+ apps inbegrepen, en elke andere tool via MCP of API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack en Telegram",
+                    "info": "Een coworker komt als eigen app in je Slack, of krijgt een eigen Telegram-bot. Niets extra."
+                },
+                "nativeApps": {
+                    "label": "Apps voor Mac, Windows, iPhone en Android",
+                    "info": "Werk met je coworkers vanaf je computer of telefoon."
+                },
+                "templates": {
+                    "label": "Sjablonen",
+                    "info": "Elk sjabloon uit de bibliotheek is inbegrepen."
+                },
+                "billing": {
+                    "label": "Facturatie",
+                    "info": "Altijd opzegbaar via Facturatie.",
+                    "pro": "Maandelijks of jaarlijks",
+                    "whiteLabel": "Maandelijks"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Jouw naam en logo",
+                    "info": "Je klanten zien jouw naam en logo in de webapp die ze gebruiken."
+                },
+                "domain": {
+                    "label": "Je eigen domein",
+                    "info": "Klanten openen de app op jouw eigen webadres."
+                },
+                "emails": {
+                    "label": "E-mails vanaf je domein",
+                    "info": "Uitnodigingen en meldingen komen bij klanten aan vanaf je eigen domein."
+                },
+                "clients": {
+                    "label": "Klantworkspaces",
+                    "info": "{from} per stuk bij {min}, {breakPrice} bij {breakAt}, {floor} vanaf {floorFrom}. Boven {max}? Praat met ons.",
+                    "cell": "Van {from} tot {floor} per stuk"
+                },
+                "console": {
+                    "label": "Eén console",
+                    "info": "Zie en beheer elke klant op één plek."
+                },
+                "templates": {
+                    "label": "Sjablonen voor elke klant",
+                    "info": "Bouw een coworker één keer, installeer een kopie in elke klantworkspace."
+                },
+                "access": {
+                    "label": "Toegang per klant",
+                    "info": "Kies per klant wat hij ziet en kan wijzigen."
+                },
+                "api": {
+                    "label": "Organisatie-API en webhooks",
+                    "info": "Maak en beheer klantworkspaces vanuit je eigen tools."
+                },
+                "apps": {
+                    "label": "Apps in jouw merk",
+                    "info": "Je eigen app op telefoon en computer. Mobiel {mobile}, desktop {desktop}, beide {pack} per jaar, setup ({setup}) cadeau. Of maandelijks met {commitmentMonths} maanden looptijd: mobiel {mobileMonthly}, desktop {desktopMonthly}, beide {packMonthly} per maand, plus eenmalig setup ({setup}, {desktopSetup} voor alleen desktop).",
+                    "cell": "Vanaf {price}/jaar"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Een coworker werkt vanuit je eigen LinkedIn-account. Per account.",
+                    "cell": "{price}/maand per account"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Een coworker praat met mensen vanaf je eigen WhatsApp-nummer. Per nummer.",
+                    "cell": "{price}/maand per nummer"
+                },
+                "storage": {
+                    "label": "Extra opslag",
+                    "info": "Meer ruimte op de machine van je workspace, per pakket, elke maand.",
+                    "cell": "{price}/maand per {size} GB"
+                },
+                "pack": {
+                    "label": "Creditpakketten",
+                    "info": "{credits} credits voor {price}, eenmalig betaald. Ze verlopen nooit.",
+                    "cell": "{price} = {credits} credits"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Privémachine per workspace",
+                    "info": "Elke workspace draait op een eigen privémachine, los van andere klanten."
+                },
+                "backups": {
+                    "label": "Nachtelijke back-ups",
+                    "info": "Van je workspace wordt elke nacht een back-up gemaakt."
+                },
+                "twoStep": {
+                    "label": "Tweestapsverificatie",
+                    "info": "Een tweede stap bij het inloggen beschermt elk account."
+                },
+                "openSource": {
+                    "label": "Open source",
+                    "info": "De code van Rerun is openbaar onder AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Zelf gehost, voor jou",
+                    "info": "Rerun draait op je eigen servers, samen met jou ingericht."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Je team logt in via de identiteitsprovider van je bedrijf."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Schriftelijke belofte over uptime en reactietijden."
+                },
+                "support": {
+                    "label": "Vaste support",
+                    "info": "Een directe lijn met het team dat Rerun bouwt."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Credits, abonnementen en white label, in gewone taal.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Betaal ik credits om Rerun te gebruiken?",
+                "answer": "Nee. Op je eigen AI-abonnement of API-sleutel verbruiken je coworkers geen credits voor het model. Credits betalen alleen Rerun's eigen AI, betaalde data zoals zakelijke e-mails, media en posts op X. Pro bevat {credits} per maand.",
+                "link": "betaalde data"
+            },
+            "runOut": {
+                "question": "Wat als mijn credits op zijn?",
+                "answer": "Rerun's AI en betaalde data pauzeren tot de {credits} credits van volgende maand, of tot je een pakket toevoegt, vanaf {packPrice} voor {packCredits} credits. Coworkers op je eigen AI werken door.",
+                "link": "een pakket toevoegt"
+            },
+            "rollOver": {
+                "question": "Gaan ongebruikte credits mee?",
+                "answer": "De {credits} Pro-credits vernieuwen elke maand. Pakketten verlopen nooit en worden gebruikt na de maandcredits. De {trialCredits} proefcredits verlopen ook nooit en blijven als Pro start."
+            },
+            "perWhat": {
+                "question": "Betaal ik per persoon, coworker of run?",
+                "answer": "Per workspace: {price} per maand, of {yearly} per jaar ({yearlyMonthly} per maand). Je hele team, elke coworker en elk sjabloon zijn inbegrepen. Runs worden nooit geteld."
+            },
+            "severalBusinesses": {
+                "question": "Ik heb meerdere bedrijven. Eén abonnement per bedrijf?",
+                "answer": "Ja, één Pro-abonnement per workspace. Elke workspace heeft eigen cloudcomputer, coworkers, credits en factuur, en met één login wissel je. Verkoop je Rerun aan klanten? Zie het tabblad White label."
+            },
+            "extras": {
+                "question": "Wat kost extra?",
+                "answer": "Alleen wat je toevoegt: LinkedIn Pro {linkedinPrice} per maand per account en WhatsApp Pro {whatsappPrice} per nummer. Een Medium-machine is +{medium} per maand, Large +{large}, opslag {storage} per {storageSize} GB. Data en media gebruiken credits."
+            },
+            "taxes": {
+                "question": "Zit belasting in de prijs?",
+                "answer": "Prijzen zijn exclusief belasting. Btw of sales tax, als die voor jouw land geldt, komt erbij bij het afrekenen. Voeg je btw- of belastingnummer toe in Facturatie voor je facturen."
+            },
+            "trial": {
+                "question": "Hoe werkt de gratis proef?",
+                "answer": "{trialDays, plural, one {# dag} other {# dagen}}, vandaag {free}. We vragen een kaart, en Pro start na de proef voor {price} per maand, tenzij je opzegt. Je krijgt {trialCredits} credits en {trialCoworkers} coworkers tegelijk. Zeg op vóór het einde en je betaalt niets."
+            },
+            "cancel": {
+                "question": "Kan ik altijd opzeggen?",
+                "answer": "Ja, via Facturatie. We vragen waarom en bevestigen dan. Je coworkers draaien door tot het einde van de betaalde periode, en je workspace blijft {keptDays} dagen bewaard voor als je terugkomt.",
+                "link": "via Facturatie"
+            },
+            "ownKey": {
+                "question": "Kan ik een API-sleutel, OpenRouter of lokaal model gebruiken?",
+                "answer": "Ja. Koppel een Anthropic-, OpenAI- of Google-sleutel, OpenRouter, OpenCode, Azure of een open-sourcemodel via Ollama of LM Studio. Op je eigen sleutel kost het model geen Rerun-credits."
+            },
+            "machine": {
+                "question": "Is de cloudcomputer inbegrepen? En als ik meer kracht wil?",
+                "answer": "Ja. Je workspace heeft een eigen cloudcomputer, gedeeld door al zijn coworkers. Small is inbegrepen: {vcpus} vCPU, {memory} GB geheugen, {disk} GB schijf. Medium is +{medium} per maand, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Kan ik Rerun zelf hosten?",
+                "answer": "Ja. Rerun is open source onder AGPL en gratis zelf te hosten. Voor dedicated servers, SSO of een uptime-SLA is Enterprise op offerte: {email}."
+            },
+            "whiteLabel": {
+                "question": "Ik lever AI aan klanten. Kan ik Rerun onder eigen merk verkopen?",
+                "answer": "Ja, met white label: Rerun op je domein, met je logo en thema. Elke klant krijgt een eigen workspace en machine, en je beheert ze allemaal vanuit één console. Een apart maandabonnement, per klant geprijsd.",
+                "link": "white label"
+            },
+            "whiteLabelCost": {
+                "question": "Wat kost white label?",
+                "answer": "Per klantworkspace per maand, vanaf {min} workspaces: {from} per stuk bij {min} ({minTotal} per maand), tot {breakPrice} bij {breakAt}, daarna {floor} vanaf {floorFrom}. Boven {max}? Praat met ons. Nooit per plek. Alleen maandelijks, USD excl. belasting."
+            },
+            "whiteLabelTrial": {
+                "question": "Kan ik het proberen, of met één klant starten?",
+                "answer": "Probeer het {trialDays, plural, one {# dag} other {# dagen}} met {trialWorkspaces, plural, one {# klantworkspace} other {# klantworkspaces}}: vandaag {free}, met kaart. Daarna start white label bij {min} klantworkspaces, en de rest is voor je team of demo's. Geen verplichting, geen setupkosten."
+            },
+            "whiteLabelAi": {
+                "question": "Wie betaalt de AI?",
+                "answer": "Jij kiest per klant. Hij logt in met zijn eigen ChatGPT-, Claude- of Grok-abonnement, put uit een tegoedreserve die jij vult ({reserveMin} tot {reserveMax} per betaling) of draait op je OpenRouter-sleutel. Geen tegoed inbegrepen."
+            },
+            "whiteLabelBill": {
+                "question": "Hoe factureer ik mijn klanten?",
+                "answer": "Je bepaalt je eigen prijs en factureert zelf. Rerun factureert jou, nooit hen, en ze zien nooit wat jij betaalt. Je eigen betaalpagina link je vanuit de app."
+            },
+            "whiteLabelApps": {
+                "question": "Kunnen klanten een app op mijn naam krijgen?",
+                "answer": "Hun workspace opent op hun telefoon op jouw adres. Apps onder jouw naam in de stores zijn jaarlijks met setup cadeau: mobiel (iPhone en Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, beide {pack}. Of maandelijks, met {commitmentMonths} maanden looptijd en eenmalige setup: {mobileMonthly}, {desktopMonthly} en {packMonthly} per maand. Wij bouwen en dienen ze in.",
+                "link": "Wij bouwen en dienen ze in"
+            },
+            "appSumo": {
+                "question": "Zit white label in mijn AppSumo-deal?",
+                "answer": "Nee. White label is een apart maandabonnement. Je AppSumo-deal blijft op zijn eigen workspace, die niet bij een white label-organisatie kan."
+            }
+        }
+    },
+    "seo": {
+        "title": "Prijzen",
+        "breadcrumbHome": "Home",
+        "pageTitle": "Rerun prijzen: Pro vanaf {price}, white label {whiteLabelFrom}",
+        "summary": "AI-coworkers werken de hele dag, ook met je laptop dicht. Pro {price}/maand, white label vanaf {whiteLabelFrom}. {trialDays} dagen proef voor {free}.",
+        "imageAlt": "Elke coworker inbegrepen, op de AI die je al betaalt."
+    },
+    "socialApps": {
+        "details": "Wat {app} je coworkers laat doen",
+        "can": {
+            "linkedin_slot": {
+                "search": "Mensen zoeken, profielen lezen",
+                "invite": "Uitnodigen en accepteren",
+                "message": "Berichten sturen, alle chats lezen",
+                "post": "Posten, reageren, liken"
+            },
+            "whatsapp_slot": {
+                "send": "Stuur berichten, bestanden, spraak",
+                "reply": "Elke chat lezen en beantwoorden",
+                "check": "Nummers checken op WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Wat Rerun-credits kopen.",
+        "line": "Data en media waar je normaal een andere tool voor koopt, per gebruik, zonder extra abonnement.",
+        "items": {
+            "leads": {
+                "title": "Leads",
+                "body": "Prospects met zakelijke e-mails, telefoonnummers en bedrijfsdata."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Zoekvolumes, keyword-ideeën, backlinks, Google-resultaten, lokale bedrijven."
+            },
+            "social": {
+                "title": "Social",
+                "body": "Openbare profielen en posts op LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Videoshots, video met geluid, muziek en beeld, pas betaald als het klaar is.",
+                "note": "Geen extra account nodig",
+                "album": "Nachtrit",
+                "length": "0:08"
+            }
+        },
+        "instead": "In plaats van",
+        "packs": {
+            "monthlyKicker": "Elke maand bij Pro",
+            "meter": "Rerun-credits",
+            "left": "over",
+            "monthly": "{credits} per maand, elke maand nieuw",
+            "fromPacks": "Uit pakketten, verlopen nooit",
+            "packKicker": "Meer nodig? Voeg een pakket toe",
+            "pick": "Pakketgrootte",
+            "result": "credits voor {price}, eenmalig",
+            "foot": "{credits} credits = {price} · Je proef bevat {trialCredits} credits, die blijven als Pro start.",
+            "docs": "Zo werken credits",
+            "ownAi": "Neem je eigen AI mee"
+        }
+    }
+}

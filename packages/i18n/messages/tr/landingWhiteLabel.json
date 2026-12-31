@@ -1,0 +1,354 @@
+{
+    "metaTitle": "White Label AI Ajanları: Kendi Markanızla Satış",
+    "metaDescription": "Markanız ve alan adınızla white label AI ajanları. Ajanı bir kez kurun, her müşteriye yükleyin, hepsini tek konsoldan yönetin.",
+    "hero": {
+        "video": "Markanızla white label AI ajanları, Rerun Academy #3",
+        "play": "Videoyu oynat"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Markanız",
+    "trial": {
+        "label": "{price} ile {days} günlük deneme başlatın",
+        "menu": "{price} ile white label denemesi",
+        "note": "Bugün {price} · denemek için {count, plural, one {# müşteri alanı} other {# müşteri alanı}}"
+    },
+    "top": {
+        "lead": "<nowrap>Müşterilerinize</nowrap> <chip>AI ajanları</chip> satın,",
+        "tail": "kendi markanızla.",
+        "line": "Coworker'lar 7/24 çalışan white label AI ajanlarıdır; her müşteri kendi alanında, kendi bulut bilgisayarında. Bir kez kurun, hepsini tek konsoldan yönetin.",
+        "promises": {
+            "brand": "Adınız, logonuz, alan adınız",
+            "workspace": "Müşteriye özel çalışma alanı",
+            "price": "{count} müşteriye ayda {price}'dan"
+        },
+        "seePricing": "Fiyatları görün",
+        "providers": {
+            "line": "Müşterileriniz her AI ile çalışır. Onların ya da sizin.",
+            "detail": "Kendi planları, sizin yönettiğiniz bir plan ya da aylık limitli anahtarınız.",
+            "server": "Sunucunuz",
+            "models": "{count, plural, one {<b>#</b> model} other {<b>#</b> model}}",
+            "toolModels": "{count, plural, one {Araç kullanan <b>#</b> model} other {Araç kullanan <b>#</b> model}}",
+            "openModels": "{count, plural, one {Araç kullanan <b>#</b> açık model} other {Araç kullanan <b>#</b> açık model}}"
+        }
+    },
+    "who": {
+        "title": "Müşterilerine zaten AI sunan herkes için.",
+        "now": "şimdi",
+        "audiences": {
+            "agency": {
+                "name": "AI ajansları",
+                "line": "Sattığınız ajanları kendi ürününüz olarak sunun.",
+                "notification": "Yeni müşteri imzaladı. Alanı app.yourbrand.com'da hazır, ajanlarınız içinde.",
+                "alt": "Müşteri ajanlarını kendi markasıyla yöneten bir AI ajansı sahibinin 3B çizimi"
+            },
+            "freelance": {
+                "name": "Serbest çalışanlar",
+                "line": "Müşteriye Telegram grubu değil, gerçek bir uygulama verin.",
+                "notification": "Müşteriniz alan adınızdan girer, onun için kurduğunuz Coworker'ları bulur.",
+                "alt": "Müşteriye white label AI ajanları teslim eden bir serbest çalışanın 3B çizimi"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Ajanları kendi adınızla sunun.",
+                "notification": "Müşteri kaydolur. API, ajanlarınız içinde çalışma alanını açar.",
+                "alt": "SaaS kurucusunun 3B çizimi"
+            },
+            "consultant": {
+                "name": "Danışmanlar",
+                "line": "Müşterinize, iş bitince de çalışan bir ekip bırakın.",
+                "notification": "Proje bitti. Haftalık rapor yine her pazartesi 9'da geliyor.",
+                "alt": "Müşterilerine çalışmaya devam eden bir AI ekibi bırakan danışmanın 3B çizimi"
+            },
+            "coach": {
+                "name": "Koçlar ve eğitmenler",
+                "line": "Her öğrenciye markanızla kendi AI ekibini verin.",
+                "notification": "Yeni dönem. Her öğrenci markanızla kendi Lead Scout'unu alır.",
+                "alt": "Her öğrenciye kendi AI ekibini veren bir koçun 3B çizimi"
+            }
+        }
+    },
+    "problem": {
+        "title": "Aynı ajanı her müşteri için baştan kurmayın.",
+        "line": "Her müşteriye özel ajan; yeni sunucu, yeni kurulum, uygulama yerine sohbet grubu demek. <next>Burada platform hazır ve güncel: ajanları siz kurun, gerisini Rerun yürütsün.</next>",
+        "before": {
+            "label": "Rerun'sız",
+            "line": "Tüm yük omuzlarınızda.",
+            "alt": "Yüksek bir sunucu yığını altında eğilmiş, bunalmış bir kadının 3B çizimi.",
+            "chips": {
+                "serverDown": {
+                    "title": "Sunucu çöktü",
+                    "meta": "1. müşteri · 02.00"
+                },
+                "serverUpdate": {
+                    "title": "Sunucu güncellenmeli",
+                    "meta": "3. müşteri"
+                },
+                "rebuild": {
+                    "title": "Sıfırdan kurulum",
+                    "meta": "Yeni müşteri"
+                },
+                "botStopped": {
+                    "title": "Telegram botu durdu",
+                    "meta": "2. müşteri"
+                }
+            }
+        },
+        "after": {
+            "label": "Rerun ile",
+            "line": "Gerisi bizde. Siz işinize bakın.",
+            "alt": "Aynı kadının, elleri başının arkasında rahatlamış, yanında küçük bir bulutla 3B çizimi.",
+            "chips": {
+                "restarted": {
+                    "title": "Kendiliğinden açıldı",
+                    "meta": "1. müşteri"
+                },
+                "engineUpdated": {
+                    "title": "Motor güncellendi",
+                    "meta": "Tüm müşteriler"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Yeni müşteri"
+                },
+                "backedUp": {
+                    "title": "Dün gece yedeklendi",
+                    "meta": "Tüm müşteriler"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Ajanı bir kez kurun. Her müşteriye bırakın.",
+        "line": "Ajanlarınızı şablon olarak kaydedin. Her müşteriye kopyasını yükleyip uyarlayın.",
+        "templates": "Şablonlarınız",
+        "templateNames": {
+            "seoWriter": "SEO yazarı",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Diş kliniği resepsiyonu"
+        },
+        "agentCount": "{count, plural, one {# ajan} other {# ajan}}",
+        "client": "Müşteri {number}",
+        "alt": "Bir AI ajanının aynı kopyalarını her müşteriye dağıtan kadının 3B çizimi."
+    },
+    "yours": {
+        "title": "Her yerde, markanızla bir uygulama.",
+        "you": "Siz",
+        "tiles": {
+            "theme": {
+                "title": "Siz yapmışsınız gibi.",
+                "sub": "Adınız, simgeniz, renkleriniz, fontlarınız; açık ve koyu temada."
+            },
+            "domain": {
+                "title": "Müşteriler adresinizden girer.",
+                "sub": "Size ait bir alt alan adı. HTTPS bizden."
+            },
+            "emails": {
+                "title": "E-postalar alan adınızdan çıkar.",
+                "sub": "Giriş kodları, davetler, uyarılar; hepsi adınızla."
+            },
+            "apps": {
+                "title": "Kendi white label uygulamalarınız.",
+                "sub": "Kendi geliştirici hesaplarınız altında biz geliştirip yayınlarız. Ücretli seçenek."
+            }
+        },
+        "themes": {
+            "teal": "Turkuaz",
+            "pink": "Pembe",
+            "blue": "Mavi"
+        },
+        "chat": {
+            "ask": "Yarınki hastalara hatırlatır mısın?",
+            "answer": "Tamam. {count, plural, one {# hatırlatma} other {# hatırlatma}} e-postayla gönderildi."
+        },
+        "workspaceName": "Diş kliniği",
+        "pageTitle": "Çalışma saatleri"
+    },
+    "console": {
+        "title": "<lead>Her müşteriyi buradan yönetin,</lead> <keep>ya da <agent>herhangi bir ajandan</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Size önce kimin ihtiyacı var, görün.",
+                "line": "Kredi bitti, davet kabul edilmedi, disk doldu dolacak: bu müşteriler en üstte, düzeltme butonuyla."
+            },
+            "stepIn": {
+                "title": "Her müşterinin alanına girin.",
+                "line": "Yardım için açın. Ekip listesinde görünmezsiniz, mesajlarınız markanızı taşır."
+            },
+            "api": {
+                "title": "Ajanınız yönetsin.",
+                "line": "Claude, Codex, Cursor veya kendi ajanınız müşteri alanı açar, kredi verir, ajanlarınızı kurar."
+            }
+        },
+        "frameTitle": "Markanızın konsolu, {count, plural, one {# müşteri alanı} other {# müşteri alanı}}",
+        "hint": "Tıklayın, gerçek konsol bu",
+        "alt": "Rerun white label konsolu: {clients, plural, one {# müşteri alanı} other {# müşteri alanı}}, sizi {urgent, plural, one {bekleyen biri} other {bekleyen # tanesi}} en üstte; Kredi ekle, Makineyi gör ve Daveti yeniden gönder."
+    },
+    "firstClient": {
+        "title": "İlk müşteriniz üç adımda yayında.",
+        "frameTitle": "White label konsolu",
+        "step": "{number}. adım",
+        "steps": {
+            "brand": {
+                "first": "<b>Denemeyi başlatın,</b> <b>markanızla</b> kurun.",
+                "second": "Ya da kurulumu <b>Claude</b> veya <b>ChatGPT</b> yapsın.",
+                "alt": "İlk girişte Rerun konsolu: markayı ayarlama, alan adı bağlama, ilk çalışma alanını açma listesi ve ajanınıza kurdurma kartı"
+            },
+            "client": {
+                "first": "<b>İlk müşterinizi karşılayın.</b>",
+                "second": "Çalışma alanını açın, tek tıkla <b>davet edin.</b>",
+                "alt": "Rerun konsolunda diş kliniği için yeni müşteri alanı ve yönetici e-postası, ardından Dental clinic katılım daveti"
+            },
+            "agents": {
+                "first": "<b>Ajanlarını kurun</b> ya da <b>şablonlarınızı</b> yükleyin.",
+                "second": "<b>Müşterinizin alanına</b> kullanıma hazır gelirler.",
+                "alt": "Rerun konsolundan bir müşteri alanına {templates, plural, one {# şablon} other {# şablon}} yükleniyor; Dental clinic içinde {coworkers, plural, one {# coworker} other {# coworker}} kuruldu onayı"
+            }
+        }
+    },
+    "machine": {
+        "title": "Her müşterinize <br></br>özel bir makine.",
+        "line": "Her müşterinin makinesinin ülkesini seçin.",
+        "pick": "Sunucu bölgesi",
+        "clients": {
+            "dental": "Diş kliniği",
+            "store": "Online mağaza",
+            "law": "Hukuk bürosu"
+        },
+        "alt": "Diş kliniği, online mağaza ve hukuk bürosunun white label müşteri alanları; her biri kendi boyutunda özel makinede, seçilen ülkede: {countries}."
+    },
+    "price": {
+        "title": "Müşteri başı ödeyin. <br></br>Büyüdükçe azalsın.",
+        "line": "{count, plural, one {# müşteri} other {# müşteri}} için ayda {monthly}, {floorFrom} adetten itibaren müşteri başı {floor}. Aylık, istediğiniz an iptal.",
+        "name": "White label",
+        "nameLine": "Aylık faturalı, {count, plural, one {# müşteri alanı} other {# müşteri alanı}} ve üzeri.",
+        "question": "Kaç müşteriniz var?",
+        "fewer": "Bir alan eksilt",
+        "more": "Bir alan ekle",
+        "valueText": "{count, plural, one {# müşteri alanı} other {# müşteri alanı}}",
+        "rule": "Her yeni müşteri hepsinin fiyatını düşürür: {breakAt} müşteriye kadar {firstStep}, sonra {secondStep} ucuzlar, {floor} altına inmez.",
+        "beyond": "{max} üstü mü? <link>Ekibimize yazın.</link>",
+        "perWorkspace": "Müşteri alanı başına",
+        "perMonth": "/ay",
+        "save": "{percent} tasarruf",
+        "total": "{count, plural, one {# müşteri} other {# müşteri}} için ayda {total}",
+        "note": {
+            "trial": "Denemek için {count, plural, one {# müşteri alanı} other {# müşteri alanı}}",
+            "cancel": "İstediğiniz an iptal"
+        },
+        "call": {
+            "label": "Kurucularla görüşme ayarlayın"
+        },
+        "included": "Dahil",
+        "rows": {
+            "brand": "Logonuz, renginiz ve alan adınız",
+            "machine": "Müşteri başına çalışma alanı ve özel makine",
+            "hidden": "Ekibiniz her müşteri alanında, onlara görünmeden",
+            "price": "Fiyatı siz koyun. Müşteriler bizimkini görmez."
+        },
+        "addOn": {
+            "title": "Eklenti",
+            "name": "Kendi uygulamalarınız",
+            "line": "App Store, Google Play, Mac ve Windows",
+            "price": "{price}/yıl ve üzeri",
+            "contact": "Bize ulaşın",
+            "subject": "White label: kendi uygulamalarımız"
+        },
+        "alt": "Rerun white label fiyat hesaplayıcı: tanesi {price} olan {count, plural, one {# müşteri alanı} other {# müşteri alanı}}, ayda {monthly}, bugün {today} ödenir"
+    },
+    "proof": {
+        "title": "<half>Ajanslar ve danışmanlar</half><half>müşteri işini Rerun'da yürütüyor.</half>"
+    },
+    "questions": {
+        "title": "İlk müşteriden önce sorular.",
+        "line": "Kendi markasıyla AI ajanı satmadan önce sorulanlar.",
+        "tabs": {
+            "plans": "Fiyat ve deneme",
+            "first": "Marka ve kurulum",
+            "runs": "Müşteri ve veri",
+            "start": "Başlamadan önce"
+        },
+        "items": {
+            "seats": {
+                "question": "Fiyat koltuk başı mı, çalışma alanı başı mı?",
+                "answer": "Müşteri alanı başına, asla koltuk başına değil: müşterinizin tüm ekibi ek ücretsiz katılır. {min} adette alan başı ayda {from}, {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. Aylık, vergi hariç USD. {max} üstü mü? Ekibimize yazın."
+            },
+            "oneClient": {
+                "question": "Tek müşteriyle başlayabilir miyim?",
+                "answer": "Denemede evet: {trialWorkspaces, plural, one {# müşteri alanı} other {# müşteri alanı}} ile {days} gün, kart gerekir, bugün {free}. Sonrasında plan, daha azını kullansanız da {min} müşteri alanından başlar. Bitmeden iptal ederseniz ücret alınmaz."
+            },
+            "ai": {
+                "question": "AI ücretini kim öder?",
+                "answer": "Müşteri bazında siz seçersiniz: size maliyetsiz kendi Claude veya ChatGPT planı; rezervinizden verdiğiniz Rerun kredisi; ya da müşteri başı aylık limitli OpenRouter anahtarınız (makinesine hiç ulaşmaz). API ile bir müşteriyi OpenAI uyumlu kendi sunucunuza da bağlayabilirsiniz. Tüm müşterileri tek bir AI planınızda çalıştırma seçeneği yoktur."
+            },
+            "seeFirst": {
+                "question": "Ödemeden önce görebilir miyim?",
+                "answer": "Sayfanın başındaki filmi izleyin, sonra {trialWorkspaces, plural, one {bir müşteri alanıyla} other {# müşteri alanıyla}} {days} gün deneyin. Bugün {free}; bitmeden iptal ederseniz ücret alınmaz."
+            },
+            "bill": {
+                "question": "Müşterilerimi nasıl faturalarım?",
+                "answer": "Fiyatı siz belirler, faturayı Rerun dışında siz kesersiniz. Rerun size fatura keser, onlara değil. Konsola ödeme sayfanızı ekleyin (Stripe müşteri portalı ya da ödeme aldıkları herhangi bir sayfa); müşteriler onu Faturalama'da bulur."
+            },
+            "domain": {
+                "question": "Kendi alan adımı ve markamı kullanabilir miyim?",
+                "answer": "Evet. Müşterileriniz app.yourbrand.com gibi kendi alt alan adınızdan girer, e-postalar mail.yourbrand.com gibi sizinkinden gider. Uygulama, e-postalar ve coworker'lar adınızı, simgenizi ve renginizi taşır. Konsolun gösterdiği DNS kayıtlarını ekleyin; sertifikayı Rerun halleder."
+            },
+            "api": {
+                "question": "Sitem müşteri alanını kendisi açabilir mi?",
+                "answer": "Evet, API ile. Tek çağrı alanı açar, müşterinin kişilerini davet eder, kredi verebilir ve şablonlarınızdan {templates} taneye kadar kurar; hazır olunca webhook sitenize haber verir. Aynı API; Claude, Cursor, Codex veya kendi ajanınız için MCP sunucusu olarak da çalışır."
+            },
+            "update": {
+                "question": "Bir ajanı tüm müşterilerde birden güncelleyebilir miyim?",
+                "answer": "Tek tıkla değil. Şablon yüklemek kopya oluşturur; şablonu değiştirmek kurulu ajanlara dokunmaz. Değişikliği yaymak için kodunuz API ile her müşterideki herhangi bir coworker'ı alan alan güncelleyebilir."
+            },
+            "apps": {
+                "question": "Mağazalarda kendi uygulamam olabilir mi?",
+                "answer": "Evet, ücretli seçenek olarak: iPhone ve Android uygulamanız yılda {mobile}, masaüstü uygulamanız yılda {desktop}, ikisi {pack}, kurulum hediye. Aylık ödemede tek seferlik kurulum faturalanır ({setup}, yalnız masaüstü için {setupDesktop}) ve uygulamalar en az 12 ay tutulur. Onsuz müşterileriniz, giriş yapınca adınızı gösteren Rerun uygulamasını yükler."
+            },
+            "isolation": {
+                "question": "Her müşterinin kendi makinesi ve verisi var mı?",
+                "answer": "Evet. Her müşteri alanının kendi makinesi, Brain'i, dosyaları, veritabanları ve Vault'u vardır: kimse başkasının verisini göremez. Bir alanda her coworker kendi hafızasını, klasörünü ve veritabanını tutar; her Vault hesabını hangi coworker'ların kullanacağını siz seçersiniz. Box hiçbir şeyi gizlemez: ayrı kalması gereken veriyi ayrı alanlarda tutun."
+            },
+            "hosting": {
+                "question": "Müşteri verisi nerede barınır, veri sorumlusu kim?",
+                "answer": "Her müşteri alanı, seçtiğiniz ülkede kendi makinesini alır: Almanya, Finlandiya, Fransa, Polonya, Kanada ya da ABD. Müşteri hesaplarının veri sorumlusu sizsiniz; Reunit SA, DPA kapsamında veri işleyeninizdir. Tek istisna: ürün analitiğinde Reunit SA sorumlu kalır.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Müşterilerim talimatlarımı görebilir mi?",
+                "answer": "Yalnızca izin verirseniz. Her müşteri için Tam erişim, Standart veya Yalnız kullanım seçin. Yalnız kullanımda ajanlarınızla sohbet ederler ama talimatlarını, skill'lerini, hafızasını ya da araçlarını açamaz: sunucu reddeder. Her ajana ayrıca, rutinler ve tetikleyiciler dahil ne gelirse gelsin kurulumunu açıklamaması söylenir; bu bir talimattır, kilit değil."
+            },
+            "resell": {
+                "question": "Yeniden satma hakkım var mı?",
+                "answer": "Evet, White Label İş Ortağı Şartları kapsamında. Fiyatı siz belirler, müşterileri faturalar, ücretleri tahsil edersiniz; Reunit SA'nın onlarla sözleşmesi yoktur. Alt bayi atayamaz, müşterinin yeniden satmasına izin veremezsiniz. Müşterinin altta neyin çalıştığını asla anlamayacağını vaat etmiyoruz.",
+                "link": "White Label İş Ortağı Şartları"
+            },
+            "limits": {
+                "question": "Kaç müşteri ve coworker çalıştırabilirim?",
+                "answer": "Kendi başınıza {min} ile {max} arası müşteri alanı; {max} üstü için ekibimize yazın. Müşteri alanında koltuk ya da coworker sınırı yok."
+            },
+            "what": {
+                "question": "White label AI ajan platformu nedir?",
+                "answer": "Kendi adınızla sattığınız yazılım. Rerun'da her müşteri için kendi alanında AI ajanları kurarsınız. Onları alan adınızda, logonuz ve e-postalarınızla kullanırlar. Her müşterinin makinesini Rerun çalıştırır ve güncel tutar."
+            },
+            "listed": {
+                "question": "Rerun Uzmanlar sayfasında profilim olur mu?",
+                "answer": "Evet, planınız ödenince: bize yazın, profilinizi Uzman dizinine ekleyelim; müşteriler projelerini e-postayla gönderir. Ücretsiz deneme bunu içermez, profil ödediğiniz sürece listelenir."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>İlk müşterinizi AI ajanlarıyla buluşturun,</half><half>kendi markanızla.</half>",
+        "call": "Kurucularla görüşme ayarlayın"
+    },
+    "askAgent": {
+        "label": "Ajanınıza Rerun'ı sorun",
+        "lead": "Rerun size göre mi, emin değil misiniz?",
+        "ask": "Ajanınıza sorun.",
+        "close": "Kapat",
+        "prompt": "{url} adresini oku ve Rerun'ın white label'ı bana ve işime uyar mı söyle. Gerekirse önce ne sattığımı ve kime sattığımı sor."
+    }
+}

@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "<keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><copilot>Microsoft 365 Copilot</copilot>のサブスクリプションをRerunにつなぎましょう。",
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><gemini>Gemini</gemini>、</keep><keep><grok>Grok</grok>、</keep><copilot>Microsoft 365 Copilot</copilot>のAI契約をRerunにつなげます。",
             "work": "コワーカーが見込み客探し、コンテンツ制作、事務作業などを一日中こなします。ノートPCを閉じていても。"
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "生産性アップ"
             }
         },
-        "demoTitle": "Rerunアプリ"
+        "demoTitle": "Rerunアプリ",
+        "tour": {
+            "cta": "ツアーを見る",
+            "length": "1分"
+        }
     },
     "cases": {
         "title": "<keep>AI <chip>コワーカー</chip></keep>を迎えよう",

@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Conecta a Rerun tu suscripción de <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> o</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Conecta a Rerun tu suscripción de IA de <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> o</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Tus Coworkers encuentran clientes, crean contenido, llevan la administración y mucho más, todo el día, incluso con la laptop cerrada."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "más productivo"
             }
         },
-        "demoTitle": "Rerun, la app"
+        "demoTitle": "Rerun, la app",
+        "tour": {
+            "cta": "Ver el recorrido",
+            "length": "1 min"
+        }
     },
     "cases": {
         "title": "Contrata <keep><chip>Coworkers</chip> de IA</keep>",

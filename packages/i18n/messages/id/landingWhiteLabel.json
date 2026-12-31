@@ -1,0 +1,354 @@
+{
+    "metaTitle": "Agen AI White Label: Jual dengan Merek Anda",
+    "metaDescription": "Agen AI white label dengan merek dan domain Anda. Buat sekali, pasang di workspace tiap klien, kelola semua klien dari satu konsol.",
+    "hero": {
+        "video": "Agen AI white label dengan merek Anda, Rerun Academy #3",
+        "play": "Putar video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Anda",
+    "trial": {
+        "label": "Uji coba {days} hari seharga {price}",
+        "menu": "Coba white label seharga {price}",
+        "note": "{price} hari ini · coba {count, plural, other {# workspace klien}}"
+    },
+    "top": {
+        "lead": "Jual <chip>agen AI</chip> <nowrap>ke klien Anda,</nowrap>",
+        "tail": "merek Anda.",
+        "line": "Coworker adalah agen AI white label yang kerja 24/7, tiap klien di workspace dan komputer cloud sendiri. Buat sekali, kelola semua klien dari satu konsol.",
+        "promises": {
+            "brand": "Nama, logo, dan domain Anda",
+            "workspace": "Satu workspace pribadi per klien",
+            "price": "Dari {price}/bulan untuk {count} klien"
+        },
+        "seePricing": "Lihat harga",
+        "providers": {
+            "line": "Klien pakai AI apa pun. Paket mereka atau Anda.",
+            "detail": "Paket mereka, paket yang Anda kelola, atau kunci Anda dengan batas bulanan.",
+            "server": "Server Anda",
+            "models": "{count, plural, other {<b>#</b> model}}",
+            "toolModels": "{count, plural, other {<b>#</b> model yang memakai alat}}",
+            "openModels": "{count, plural, other {<b>#</b> model terbuka yang memakai alat}}"
+        }
+    },
+    "who": {
+        "title": "Untuk yang sudah menyediakan AI ke klien.",
+        "now": "kini",
+        "audiences": {
+            "agency": {
+                "name": "Agensi AI",
+                "line": "Kemas agen yang Anda jual jadi produk sendiri.",
+                "notification": "Klien baru masuk. Workspace mereka siap di app.yourbrand.com, agen Anda sudah ada.",
+                "alt": "Ilustrasi 3D pemilik agensi AI menjalankan agen klien dengan mereknya"
+            },
+            "freelance": {
+                "name": "Freelancer",
+                "line": "Beri klien aplikasi sungguhan, bukan grup Telegram.",
+                "notification": "Klien masuk di domain Anda dan menemukan Coworker yang Anda buat untuk mereka.",
+                "alt": "Ilustrasi 3D freelancer menyerahkan agen AI white label ke klien"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Agen di balik nama Anda.",
+                "notification": "Pelanggan mendaftar. API membuat workspace mereka berisi agen Anda.",
+                "alt": "Ilustrasi 3D pendiri SaaS"
+            },
+            "consultant": {
+                "name": "Konsultan",
+                "line": "Tinggalkan tim yang terus bekerja setelah proyek usai.",
+                "notification": "Proyek selesai. Laporan mingguan tetap masuk tiap Senin jam 9.",
+                "alt": "Ilustrasi 3D konsultan meninggalkan tim AI yang terus bekerja untuk klien"
+            },
+            "coach": {
+                "name": "Coach dan trainer",
+                "line": "Beri tiap peserta tim AI sendiri, dengan merek Anda.",
+                "notification": "Angkatan baru. Tiap peserta dapat Lead Scout sendiri, dengan merek Anda.",
+                "alt": "Ilustrasi 3D coach memberi tiap peserta tim AI sendiri"
+            }
+        }
+    },
+    "problem": {
+        "title": "Stop membangun agen yang sama untuk tiap klien.",
+        "line": "Agen khusus tiap klien berarti server baru, setup baru, dan grup chat sebagai aplikasi. <next>Di sini platformnya siap dan selalu terbaru: Anda buat agennya, sisanya urusan Rerun.</next>",
+        "before": {
+            "label": "Tanpa Rerun",
+            "line": "Semua di pundak Anda.",
+            "alt": "Ilustrasi 3D perempuan membungkuk di bawah tumpukan server tinggi, kewalahan.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server mati",
+                    "meta": "Klien 1 · jam 2 pagi"
+                },
+                "serverUpdate": {
+                    "title": "Server perlu diperbarui",
+                    "meta": "Klien 3"
+                },
+                "rebuild": {
+                    "title": "Bangun dari nol",
+                    "meta": "Klien baru"
+                },
+                "botStopped": {
+                    "title": "Bot Telegram berhenti",
+                    "meta": "Klien 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Dengan Rerun",
+            "line": "Sisanya urusan kami. Anda fokus ke bisnis.",
+            "alt": "Ilustrasi 3D perempuan yang sama bersantai, tangan di belakang kepala, ditemani awan kecil.",
+            "chips": {
+                "restarted": {
+                    "title": "Nyala lagi sendiri",
+                    "meta": "Klien 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine diperbarui",
+                    "meta": "Semua klien"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Klien baru"
+                },
+                "backedUp": {
+                    "title": "Dicadangkan semalam",
+                    "meta": "Semua klien"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Buat agen sekali. Taruh di tiap klien.",
+        "line": "Simpan agen sebagai template. Pasang salinan di tiap klien, lalu sesuaikan.",
+        "templates": "Template Anda",
+        "templateNames": {
+            "seoWriter": "Penulis SEO",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Resepsionis klinik gigi"
+        },
+        "agentCount": "{count, plural, other {# agen}}",
+        "client": "Klien {number}",
+        "alt": "Ilustrasi 3D perempuan membagikan salinan identik satu agen AI, satu untuk tiap klien."
+    },
+    "yours": {
+        "title": "Aplikasi dengan merek Anda, di mana saja.",
+        "you": "Anda",
+        "tiles": {
+            "theme": {
+                "title": "Seperti buatan Anda sendiri.",
+                "sub": "Nama, ikon, warna, dan font Anda, terang maupun gelap."
+            },
+            "domain": {
+                "title": "Klien masuk di alamat Anda.",
+                "sub": "Subdomain milik Anda. HTTPS kami urus."
+            },
+            "emails": {
+                "title": "Email terkirim dari domain Anda.",
+                "sub": "Kode masuk, undangan, dan peringatan, semua atas nama Anda."
+            },
+            "apps": {
+                "title": "Aplikasi white label Anda sendiri.",
+                "sub": "Kami buat dan terbitkan, di akun developer Anda. Opsi berbayar."
+            }
+        },
+        "themes": {
+            "teal": "Teal",
+            "pink": "Merah muda",
+            "blue": "Biru"
+        },
+        "chat": {
+            "ask": "Bisa ingatkan pasien besok?",
+            "answer": "Selesai. {count, plural, other {# pengingat}} dikirim lewat email."
+        },
+        "workspaceName": "Klinik gigi",
+        "pageTitle": "Jam buka"
+    },
+    "console": {
+        "title": "<lead>Kelola semua klien dari sini,</lead> <keep>atau dari <agent>agen mana pun</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Lihat siapa yang perlu Anda dulu.",
+                "line": "Kredit habis, undangan belum diterima, disk hampir penuh: klien itu tampil teratas, dengan tombol perbaikan."
+            },
+            "stepIn": {
+                "title": "Masuk ke workspace klien mana pun.",
+                "line": "Buka untuk membantu. Anda tak ada di daftar tim mereka, dan pesan Anda memakai merek Anda."
+            },
+            "api": {
+                "title": "Biar agen Anda yang urus.",
+                "line": "Claude, Codex, Cursor, atau agen Anda bisa membuat workspace klien, memberi kredit, dan memasang agen."
+            }
+        },
+        "frameTitle": "Konsol merek Anda, dengan {count, plural, other {# workspace klien}}",
+        "hint": "Klik saja, ini konsol aslinya",
+        "alt": "Konsol white label Rerun: {clients, plural, other {# workspace klien}}, {urgent, plural, other {# yang perlu Anda}} di atas, dengan Tambah kredit, Lihat mesin, dan Kirim ulang undangan."
+    },
+    "firstClient": {
+        "title": "Klien pertama aktif dalam tiga langkah.",
+        "frameTitle": "Konsol white label",
+        "step": "Langkah {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Mulai uji coba</b> dan atur <b>dengan merek Anda.</b>",
+                "second": "Atau biar <b>Claude</b> atau <b>ChatGPT</b> yang menyiapkannya.",
+                "alt": "Konsol Rerun pertama kali: daftar periksa untuk mengatur merek, hubungkan domain, dan buat workspace pertama, dengan kartu agar agen Anda menyiapkannya"
+            },
+            "client": {
+                "first": "<b>Sambut klien pertama.</b>",
+                "second": "Buat workspace mereka dan <b>undang</b> sekali klik.",
+                "alt": "Workspace klien baru untuk klinik gigi di konsol Rerun, dengan email admin, lalu email undangan Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Buat agen mereka,</b> atau pasang <b>template Anda.</b>",
+                "second": "Masuk ke <b>workspace klien,</b> siap dipakai.",
+                "alt": "{templates, plural, other {# template}} dipasang di workspace klien dari konsol Rerun, dengan konfirmasi {coworkers, plural, other {# coworker}} terpasang di Dental clinic"
+            }
+        }
+    },
+    "machine": {
+        "title": "Tiap klien Anda dapat <br></br>mesin pribadinya.",
+        "line": "Pilih negara tempat mesin tiap klien.",
+        "pick": "Wilayah server",
+        "clients": {
+            "dental": "Klinik gigi",
+            "store": "Toko online",
+            "law": "Firma hukum"
+        },
+        "alt": "Workspace white label klinik gigi, toko online, dan firma hukum, masing-masing di mesin sendiri dengan ukuran sendiri, di negara pilihan: {countries}."
+    },
+    "price": {
+        "title": "Bayar per klien. <br></br>Makin banyak, makin murah.",
+        "line": "Mulai {monthly}/bulan untuk {count, plural, other {# klien}}, turun ke {floor} per klien mulai {floorFrom}. Bulanan, batalkan kapan saja.",
+        "name": "White label",
+        "nameLine": "Ditagih bulanan, mulai {count, plural, other {# workspace klien}}.",
+        "question": "Ada berapa klien Anda?",
+        "fewer": "Kurangi satu workspace",
+        "more": "Tambah satu workspace",
+        "valueText": "{count, plural, other {# workspace klien}}",
+        "rule": "Tiap tambah klien, harga semuanya turun: {firstStep} lebih murah hingga {breakAt} klien, lalu {secondStep}, tak pernah di bawah {floor}.",
+        "beyond": "Butuh lebih dari {max}? <link>Hubungi tim kami.</link>",
+        "perWorkspace": "Per workspace klien",
+        "perMonth": "/bulan",
+        "save": "Hemat {percent}",
+        "total": "{total}/bulan untuk {count, plural, other {# klien}}",
+        "note": {
+            "trial": "{count, plural, other {# workspace klien}} untuk dicoba",
+            "cancel": "Batalkan kapan saja"
+        },
+        "call": {
+            "label": "Jadwalkan telepon dengan pendiri"
+        },
+        "included": "Termasuk",
+        "rows": {
+            "brand": "Logo, warna, dan domain Anda",
+            "machine": "Workspace dan mesin pribadi per klien",
+            "hidden": "Tim Anda di tiap workspace klien, tak terlihat mereka",
+            "price": "Anda tentukan harga. Klien tak melihat harga kami."
+        },
+        "addOn": {
+            "title": "Tambahan",
+            "name": "Aplikasi sendiri",
+            "line": "App Store, Google Play, Mac, Windows",
+            "price": "dari {price}/tahun",
+            "contact": "Hubungi kami",
+            "subject": "White label: aplikasi kami sendiri"
+        },
+        "alt": "Kalkulator harga white label Rerun: {count, plural, other {# workspace klien}} @{price}, {monthly}/bulan, dibayar hari ini {today}"
+    },
+    "proof": {
+        "title": "<half>Agensi dan konsultan</half><half>sudah mengerjakan klien di Rerun.</half>"
+    },
+    "questions": {
+        "title": "Pertanyaan sebelum klien pertama.",
+        "line": "Yang ditanyakan sebelum menjual agen AI dengan merek sendiri.",
+        "tabs": {
+            "plans": "Harga & uji coba",
+            "first": "Merek & setup",
+            "runs": "Klien & data",
+            "start": "Sebelum mulai"
+        },
+        "items": {
+            "seats": {
+                "question": "Harganya per kursi atau per workspace?",
+                "answer": "Per workspace klien, tak pernah per kursi: seluruh tim klien masuk tanpa biaya tambahan. {from} per workspace per bulan untuk {min}, turun ke {breakPrice} di {breakAt} dan {floor} mulai {floorFrom}. Bulanan, USD, belum pajak. Butuh lebih dari {max}? Hubungi tim kami."
+            },
+            "oneClient": {
+                "question": "Bisa mulai dengan satu klien?",
+                "answer": "Untuk uji coba, bisa: {days} hari dengan {trialWorkspaces, plural, other {# workspace klien}}, perlu kartu, {free} hari ini. Setelahnya, paket mulai dari {min} workspace klien, walau dipakai lebih sedikit. Batalkan sebelum usai, tak ditagih."
+            },
+            "ai": {
+                "question": "Siapa yang bayar AI?",
+                "answer": "Anda pilih per klien: paket Claude atau ChatGPT mereka, tanpa biaya bagi Anda; kredit Rerun dari cadangan Anda; atau kunci OpenRouter Anda dengan batas bulanan per klien, yang tak pernah sampai ke mesin mereka. Lewat API, klien juga bisa dihubungkan ke server Anda yang kompatibel OpenAI. Tak ada opsi menjalankan semua klien di satu paket AI Anda."
+            },
+            "seeFirst": {
+                "question": "Bisa lihat dulu sebelum bayar?",
+                "answer": "Tonton film di atas halaman ini, lalu coba {days} hari dengan {trialWorkspaces, plural, other {# workspace klien}}. {free} hari ini; batalkan sebelum usai, tak ditagih."
+            },
+            "bill": {
+                "question": "Bagaimana menagih klien?",
+                "answer": "Anda tentukan harga dan tagih sendiri, di luar Rerun. Rerun menagih Anda, bukan mereka. Tambahkan halaman pembayaran di konsol (portal pelanggan Stripe atau halaman mana pun tempat mereka membayar), klien menemukannya di Penagihan."
+            },
+            "domain": {
+                "question": "Bisa pakai domain dan merek sendiri?",
+                "answer": "Bisa. Klien masuk di subdomain Anda, seperti app.yourbrand.com, dan email mereka terkirim dari domain Anda, seperti mail.yourbrand.com. Aplikasi, email, dan coworker memakai nama, ikon, dan warna Anda. Anda tambah record DNS dari konsol; sertifikat diurus Rerun."
+            },
+            "api": {
+                "question": "Bisakah situs saya membuat workspace klien sendiri?",
+                "answer": "Bisa, lewat API. Satu panggilan membuat workspace, mengundang orang klien, bisa memberi kredit, dan memasang hingga {templates} template Anda; webhook memberi tahu situs saat siap. API yang sama berfungsi sebagai server MCP untuk Claude, Cursor, Codex, atau agen Anda."
+            },
+            "update": {
+                "question": "Bisa perbarui agen di semua klien sekaligus?",
+                "answer": "Tidak sekali klik. Memasang template membuat salinan, jadi mengubah template tak menyentuh agen yang terpasang. Untuk menyebarkan perubahan, kode Anda bisa memperbarui coworker di klien mana pun lewat API, workspace demi workspace."
+            },
+            "apps": {
+                "question": "Bisa punya aplikasi sendiri di toko?",
+                "answer": "Bisa, sebagai opsi berbayar: aplikasi iPhone dan Android sendiri {mobile}/tahun, desktop {desktop}/tahun, atau keduanya {pack}, setup gratis. Jika bayar bulanan, setup sekali ditagih ({setup}, atau {setupDesktop} untuk desktop saja) dan aplikasi dipakai minimal 12 bulan. Tanpa opsi ini, klien memasang aplikasi Rerun, yang menampilkan nama Anda setelah masuk."
+            },
+            "isolation": {
+                "question": "Tiap klien punya mesin dan data sendiri?",
+                "answer": "Ya. Tiap workspace klien punya mesin, Brain, file, database, dan Vault sendiri: tak ada klien yang melihat data klien lain. Di dalam satu workspace, tiap coworker punya memori, folder, dan database sendiri, dan Anda pilih coworker yang memakai tiap akun Vault. Box tidak menyembunyikan apa pun: data yang harus terpisah, taruh di workspace terpisah."
+            },
+            "hosting": {
+                "question": "Di mana data klien disimpan, dan siapa pengendali data?",
+                "answer": "Tiap workspace klien dapat mesin sendiri, di negara pilihan Anda: Jerman, Finlandia, Prancis, Polandia, Kanada, atau Amerika Serikat. Anda pengendali akun klien; Reunit SA pemroses Anda berdasarkan DPA. Satu pengecualian: analitik produk, Reunit SA tetap pengendali.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Bisakah klien melihat instruksi saya?",
+                "answer": "Hanya jika Anda izinkan. Untuk tiap klien, pilih Akses penuh, Standar, atau Pakai saja. Dengan Pakai saja, mereka mengobrol dengan agen tetapi tak bisa membuka instruksi, skill, memori, atau alatnya: server menolak. Tiap agen juga diminta tak pernah membuka setup-nya, apa pun yang sampai, termasuk tugas rutin dan trigger; bagian itu instruksi, bukan kunci."
+            },
+            "resell": {
+                "question": "Boleh saya jual ulang?",
+                "answer": "Ya, di bawah White Label Partner Terms. Anda tentukan harga, tagih klien, dan terima pembayaran; Reunit SA tak punya kontrak dengan mereka. Anda tak bisa menunjuk sub-reseller atau membiarkan klien menjual ulang. Kami tak menjanjikan klien tak akan pernah tahu apa di baliknya.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "Berapa klien dan coworker yang bisa dijalankan?",
+                "answer": "Sendiri: {min} hingga {max} workspace klien; di atas {max}, hubungi tim kami. Di dalam workspace klien, tanpa batas kursi atau coworker."
+            },
+            "what": {
+                "question": "Apa itu platform agen AI white label?",
+                "answer": "Perangkat lunak yang Anda jual atas nama sendiri. Di Rerun, Anda buat agen AI untuk tiap klien di workspace masing-masing. Mereka memakainya di domain Anda, dengan logo dan email Anda. Rerun menjalankan mesin tiap klien dan menjaganya tetap terbaru."
+            },
+            "listed": {
+                "question": "Apa saya dapat profil di halaman Rerun Experts?",
+                "answer": "Ya, setelah paket dibayar: hubungi kami, profil Anda masuk direktori Expert, tempat klien mengirim proyek lewat email. Uji coba gratis tak mencakupnya, dan profil tampil selama Anda membayar."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Beri klien pertama agen AI</half><half>dengan merek Anda.</half>",
+        "call": "Jadwalkan telepon dengan pendiri"
+    },
+    "askAgent": {
+        "label": "Tanya agen Anda soal Rerun",
+        "lead": "Ragu Rerun cocok?",
+        "ask": "Tanya agen Anda.",
+        "close": "Tutup",
+        "prompt": "Baca {url} dan beri tahu apakah white label Rerun cocok untuk saya dan bisnis saya. Jika perlu, tanya dulu apa yang saya jual dan kepada siapa."
+    }
+}

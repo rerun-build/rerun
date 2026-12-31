@@ -1,0 +1,354 @@
+{
+    "metaTitle": "白标 AI 智能体：以您的品牌转售",
+    "metaDescription": "以您的品牌和域名提供白标 AI 智能体。搭建一次，装进每个客户工作区，在一个控制台管理全部客户。",
+    "hero": {
+        "video": "您品牌下的白标 AI 智能体，Rerun Academy #3",
+        "play": "播放视频"
+    },
+    "pricing": {
+        "card": {
+            "title": "白标"
+        }
+    },
+    "yourBrand": "您的品牌",
+    "trial": {
+        "label": "以 {price} 试用 {days} 天",
+        "menu": "以 {price} 试用白标",
+        "note": "今天 {price} · 可试 {count, plural, other {# 个客户工作区}}"
+    },
+    "top": {
+        "lead": "把 <chip>AI 智能体</chip><nowrap>卖给客户，</nowrap>",
+        "tail": "打您的品牌。",
+        "line": "同事是全天候工作的白标 AI 智能体，每位客户在自己的工作区和云电脑上。搭建一次，在一个控制台管理所有客户。",
+        "promises": {
+            "brand": "您的名称、Logo 和域名",
+            "workspace": "每位客户一个私有工作区",
+            "price": "{count} 个客户每月 {price} 起"
+        },
+        "seePricing": "查看价格",
+        "providers": {
+            "line": "客户可用任意 AI。用他们的订阅或您的。",
+            "detail": "他们自己的订阅、您代管的订阅，或设有月度上限的您的密钥。",
+            "server": "您的服务器",
+            "models": "{count, plural, other {<b>#</b> 个模型}}",
+            "toolModels": "{count, plural, other {<b>#</b> 个支持工具的模型}}",
+            "openModels": "{count, plural, other {<b>#</b> 个支持工具的开源模型}}"
+        }
+    },
+    "who": {
+        "title": "为已在向客户交付 AI 的人打造。",
+        "now": "刚刚",
+        "audiences": {
+            "agency": {
+                "name": "AI 代理公司",
+                "line": "把您卖的智能体打包成自有产品。",
+                "notification": "新客户已签约。工作区已在 app.yourbrand.com 就绪，您的智能体已入驻。",
+                "alt": "3D 插图：一位 AI 代理公司老板以自己品牌运营客户智能体"
+            },
+            "freelance": {
+                "name": "自由职业者",
+                "line": "给客户一个像样的应用，而不是 Telegram 群。",
+                "notification": "客户在您的域名登录，就能看到您为他搭建的同事。",
+                "alt": "3D 插图：一位自由职业者向客户交付白标 AI 智能体"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "用您自己的名号提供智能体。",
+                "notification": "有客户注册。API 自动创建工作区，装好您的智能体。",
+                "alt": "3D 插图：一位 SaaS 创始人"
+            },
+            "consultant": {
+                "name": "顾问",
+                "line": "项目结束后，给客户留下一支持续干活的团队。",
+                "notification": "项目结束。周报仍每周一 9 点送达。",
+                "alt": "3D 插图：一位顾问给客户留下持续工作的 AI 团队"
+            },
+            "coach": {
+                "name": "教练和培训师",
+                "line": "给每位学员一支打您品牌的 AI 团队。",
+                "notification": "新一期开班。每位学员都有打您品牌的 Lead Scout。",
+                "alt": "3D 插图：一位教练给每位学员配备专属 AI 团队"
+            }
+        }
+    },
+    "problem": {
+        "title": "别再为每个客户重做同一个智能体。",
+        "line": "每个客户定制一个智能体，意味着新服务器、新配置，还拿聊天群当应用。<next>这里平台现成且持续更新：您搭智能体，其余交给 Rerun。</next>",
+        "before": {
+            "label": "没有 Rerun",
+            "line": "全压在您肩上。",
+            "alt": "3D 插图：一位女士被高高一摞服务器压弯了腰，不堪重负。",
+            "chips": {
+                "serverDown": {
+                    "title": "服务器宕机",
+                    "meta": "客户 1 · 凌晨 2 点"
+                },
+                "serverUpdate": {
+                    "title": "服务器待更新",
+                    "meta": "客户 3"
+                },
+                "rebuild": {
+                    "title": "从头重建",
+                    "meta": "新客户"
+                },
+                "botStopped": {
+                    "title": "Telegram 机器人停了",
+                    "meta": "客户 2"
+                }
+            }
+        },
+        "after": {
+            "label": "有了 Rerun",
+            "line": "其余交给我们，您专注业务。",
+            "alt": "3D 插图：同一位女士放松地双手枕在脑后，身旁飘着一朵小云。",
+            "chips": {
+                "restarted": {
+                    "title": "已自动重启",
+                    "meta": "客户 1"
+                },
+                "engineUpdated": {
+                    "title": "引擎已更新",
+                    "meta": "全部客户"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "新客户"
+                },
+                "backedUp": {
+                    "title": "昨夜已备份",
+                    "meta": "全部客户"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "智能体搭一次，放进每个客户。",
+        "line": "把智能体存为模板。给每个客户装一份，再按需调整。",
+        "templates": "您的模板",
+        "templateNames": {
+            "seoWriter": "SEO 写手",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "牙科前台"
+        },
+        "agentCount": "{count, plural, other {# 个智能体}}",
+        "client": "客户 {number}",
+        "alt": "3D 插图：一位女士分发同一个 AI 智能体的复制品，每个客户一份。"
+    },
+    "yours": {
+        "title": "处处都是您品牌的应用。",
+        "you": "您",
+        "tiles": {
+            "theme": {
+                "title": "看起来就像您自己做的。",
+                "sub": "您的名称、图标、配色和字体，深浅主题皆可。"
+            },
+            "domain": {
+                "title": "客户在您的网址登录。",
+                "sub": "您的子域名，HTTPS 由我们处理。"
+            },
+            "emails": {
+                "title": "邮件从您的域名发出。",
+                "sub": "登录验证码、邀请和提醒，全用您的名义。"
+            },
+            "apps": {
+                "title": "您专属的白标应用。",
+                "sub": "我们用您的开发者账号构建发布。付费可选。"
+            }
+        },
+        "themes": {
+            "teal": "青色",
+            "pink": "粉色",
+            "blue": "蓝色"
+        },
+        "chat": {
+            "ask": "能提醒明天的患者吗？",
+            "answer": "好了。已邮件发送 {count, plural, other {# 条提醒}}。"
+        },
+        "workspaceName": "牙科诊所",
+        "pageTitle": "营业时间"
+    },
+    "console": {
+        "title": "<lead>在这里管理所有客户，</lead><keep>或交给<agent>任意智能体</agent></keep>。",
+        "points": {
+            "needsYou": {
+                "title": "谁最需要您，一眼可见。",
+                "line": "积分用尽、邀请未接受、磁盘将满：这些客户排最前，附修复按钮。"
+            },
+            "stepIn": {
+                "title": "进入任意客户的工作区。",
+                "line": "打开即可帮忙。您不在他们的团队名单里，消息带您的品牌。"
+            },
+            "api": {
+                "title": "让您的智能体来管。",
+                "line": "Claude、Codex、Cursor 或您自己的智能体都能创建客户工作区、发积分、安装智能体。"
+            }
+        },
+        "frameTitle": "您的品牌控制台，含 {count, plural, other {# 个客户工作区}}",
+        "hint": "随便点点，这是真实控制台",
+        "alt": "Rerun 白标控制台：{clients, plural, other {# 个客户工作区}}，{urgent, plural, other {# 个急需您处理的}}排最前，可添加积分、查看机器、重发邀请。"
+    },
+    "firstClient": {
+        "title": "三步上线首位客户。",
+        "frameTitle": "白标控制台",
+        "step": "第 {number} 步",
+        "steps": {
+            "brand": {
+                "first": "<b>开始试用</b>，配置成<b>您的品牌。</b>",
+                "second": "或让 <b>Claude</b> 或 <b>ChatGPT</b> 替您完成设置。",
+                "alt": "首次进入 Rerun 控制台：清单引导设置品牌、连接域名、创建首个工作区，并有卡片让您的智能体代为设置"
+            },
+            "client": {
+                "first": "<b>迎接首位客户。</b>",
+                "second": "创建工作区，一键<b>邀请对方</b>。",
+                "alt": "在 Rerun 控制台为一家牙科诊所新建客户工作区，填管理员邮箱，随后是邀请邮件 Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>搭建他们的智能体</b>，或安装<b>您的模板。</b>",
+                "second": "直接落进<b>客户的工作区</b>，即刻可用。",
+                "alt": "从 Rerun 控制台向客户工作区安装了{templates, plural, other { # 个模板}}，确认提示：Dental clinic 已安装{coworkers, plural, other { # 位同事}}"
+            }
+        }
+    },
+    "machine": {
+        "title": "您的每位客户都有<br></br>专属私有机器。",
+        "line": "自选每位客户机器所在国家。",
+        "pick": "服务器地区",
+        "clients": {
+            "dental": "牙科诊所",
+            "store": "网店",
+            "law": "律师事务所"
+        },
+        "alt": "牙科诊所、网店和律所的白标客户工作区，各有大小不同的专属私有机器，位于各自选定的国家：{countries}。"
+    },
+    "price": {
+        "title": "按客户付费。<br></br>越做越省。",
+        "line": "{count, plural, other {# 个客户}}每月 {monthly} 起，{floorFrom} 个起低至每个 {floor}。按月付，随时取消。",
+        "name": "白标",
+        "nameLine": "按月计费，{count, plural, other {# 个客户工作区}}起。",
+        "question": "您有多少客户？",
+        "fewer": "减少一个工作区",
+        "more": "增加一个工作区",
+        "valueText": "{count, plural, other {# 个客户工作区}}",
+        "rule": "每多一个客户，全部单价下降：{breakAt} 个以内每次降 {firstStep}，之后降 {secondStep}，最低 {floor}。",
+        "beyond": "超过 {max} 个？<link>联系我们团队。</link>",
+        "perWorkspace": "每个客户工作区",
+        "perMonth": "/月",
+        "save": "省 {percent}",
+        "total": "{count, plural, other {# 个客户}}每月 {total}",
+        "note": {
+            "trial": "可试用 {count, plural, other {# 个客户工作区}}",
+            "cancel": "随时取消"
+        },
+        "call": {
+            "label": "预约与创始人通话"
+        },
+        "included": "已含",
+        "rows": {
+            "brand": "您的 Logo、颜色和专属域名",
+            "machine": "每位客户一个工作区和私有机器",
+            "hidden": "您的团队进驻每个客户工作区，对方看不见",
+            "price": "价格您定。客户永远看不到我们的价格。"
+        },
+        "addOn": {
+            "title": "附加项",
+            "name": "您的专属应用",
+            "line": "App Store、Google Play、Mac、Windows",
+            "price": "{price}/年起",
+            "contact": "联系我们",
+            "subject": "白标：我们的专属应用"
+        },
+        "alt": "Rerun 白标价格计算器：{count, plural, other {# 个客户工作区}}，每个 {price}，每月 {monthly}，今天应付 {today}"
+    },
+    "proof": {
+        "title": "<half>代理公司和顾问</half><half>已在 Rerun 上做客户业务。</half>"
+    },
+    "questions": {
+        "title": "接首位客户前的问题。",
+        "line": "以自有品牌销售 AI 智能体前，大家会问什么。",
+        "tabs": {
+            "plans": "价格与试用",
+            "first": "品牌与设置",
+            "runs": "客户与数据",
+            "start": "开始之前"
+        },
+        "items": {
+            "seats": {
+                "question": "按席位还是按工作区计价？",
+                "answer": "按客户工作区，绝不按席位：客户整个团队无额外费用。{min} 个时每工作区每月 {from}，{breakAt} 个时降至 {breakPrice}，{floorFrom} 个起 {floor}。按月付，美元，不含税。超过 {max} 个？联系我们团队。"
+            },
+            "oneClient": {
+                "question": "可以只从一个客户开始吗？",
+                "answer": "试用期可以：{days} 天，含 {trialWorkspaces, plural, other {# 个客户工作区}}，需绑卡，今天付 {free}。试用后方案从 {min} 个客户工作区起，即使用得更少。结束前取消不扣款。"
+            },
+            "ai": {
+                "question": "AI 费用谁付？",
+                "answer": "由您按客户决定：客户自己的 Claude 或 ChatGPT 订阅（您零成本）；从储备发给他们的 Rerun 积分；或设月度上限的您的 OpenRouter 密钥，密钥绝不落到他们的机器上。也可经 API 将客户接到您自己的 OpenAI 兼容服务器。无法让所有客户共用您的一个 AI 订阅。"
+            },
+            "seeFirst": {
+                "question": "付款前能先看看吗？",
+                "answer": "先看本页顶部短片，再试用 {days} 天，含{trialWorkspaces, plural, one {一个客户工作区} other { # 个客户工作区}}。今天付 {free}；结束前取消不扣款。"
+            },
+            "bill": {
+                "question": "怎么向客户收费？",
+                "answer": "价格您定，在 Rerun 之外自行收款。Rerun 只向您收费，从不向客户收费。在控制台添加付款页面（Stripe 客户门户或任何收款页），客户可在“账单”里找到。"
+            },
+            "domain": {
+                "question": "能用自己的域名和品牌吗？",
+                "answer": "能。客户可在您的子域名登录（如 app.yourbrand.com），邮件从您的域名发出（如 mail.yourbrand.com）。应用、邮件和同事都带您的名称、图标和颜色。按控制台提示添加 DNS 记录，证书由 Rerun 处理。"
+            },
+            "api": {
+                "question": "我的网站能自动创建客户工作区吗？",
+                "answer": "能，通过 API。一次调用即创建工作区、邀请客户成员、可发积分并安装最多 {templates} 个您的模板；就绪后由 webhook 通知您的网站。同一 API 也可作为 MCP 服务器供 Claude、Cursor、Codex 或您的智能体使用。"
+            },
+            "update": {
+                "question": "能一次更新所有客户的智能体吗？",
+                "answer": "不能一键完成。安装模板是复制一份，改模板不影响已装的智能体。要推送改动，可用代码经 API 逐个工作区更新任意客户的任意同事。"
+            },
+            "apps": {
+                "question": "能在应用商店拥有自己的应用吗？",
+                "answer": "能，付费可选：自己的 iPhone 和 Android 应用 {mobile}/年，桌面应用 {desktop}/年，两者 {pack}，免安装费。若按月付，收一次性安装费（{setup}，仅桌面应用 {setupDesktop}），应用至少保留 12 个月。不选的话，客户安装 Rerun 应用，登录后显示您的名称。"
+            },
+            "isolation": {
+                "question": "每位客户有独立的机器和数据吗？",
+                "answer": "有。每个客户工作区有自己的机器、Brain、文件、数据库和 Vault：客户之间看不到彼此数据。工作区内，每位同事有自己的记忆、文件夹和数据库，Vault 账号给哪些同事用由您选。Box 不做任何隔离：需分开的数据请放进不同工作区。"
+            },
+            "hosting": {
+                "question": "客户数据存在哪里？谁是数据控制者？",
+                "answer": "每个客户工作区有专属机器，位于您选的国家：德国、芬兰、法国、波兰、加拿大或美国。您是客户账户的数据控制者；Reunit SA 依 DPA 作为您的处理者。例外：产品分析数据，控制者仍为 Reunit SA。",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "客户能看到我的指令吗？",
+                "answer": "仅在您允许时。可为每位客户选完全访问、标准或仅使用。仅使用时，他们能和您的智能体聊天，但打不开指令、技能、记忆或工具：服务器会拒绝。每个智能体还被要求无论收到什么（含例行任务和触发器）都绝不透露设置；这部分是指令，不是锁。"
+            },
+            "resell": {
+                "question": "我可以转售吗？",
+                "answer": "可以，依《白标合作伙伴条款》。您定价、开账单、收费；Reunit SA 与您的客户没有合同关系。您不得设立二级分销商，也不得让客户转售。我们不保证客户永远看不出底层是什么。",
+                "link": "《白标合作伙伴条款》"
+            },
+            "limits": {
+                "question": "能运营多少客户和同事？",
+                "answer": "自助可开 {min} 至 {max} 个客户工作区；超过 {max} 个请联系我们团队。工作区内席位和同事不设上限。"
+            },
+            "what": {
+                "question": "什么是白标 AI 智能体平台？",
+                "answer": "用您自己名义销售的软件。在 Rerun 上，您在各客户工作区里为其搭建 AI 智能体。他们在您的域名上使用，带您的 Logo 和邮件。每台客户机器由 Rerun 运行并保持更新。"
+            },
+            "listed": {
+                "question": "能在 Rerun Experts 页面有个人资料吗？",
+                "answer": "能，方案付费后：写信给我们，我们把您的资料列入专家目录，客户通过邮件把项目发给您。免费试用不含，付费期间一直展示。"
+            }
+        }
+    },
+    "end": {
+        "title": "<half>让首位客户用上您品牌的</half><half>AI 智能体。</half>",
+        "call": "预约与创始人通话"
+    },
+    "askAgent": {
+        "label": "问智能体了解 Rerun",
+        "lead": "不确定 Rerun 适合您？",
+        "ask": "问您的智能体。",
+        "close": "关闭",
+        "prompt": "阅读 {url}，告诉我 Rerun 白标是否适合我和我的业务。如有需要，先问我卖什么、卖给谁。"
+    }
+}

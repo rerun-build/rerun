@@ -1,0 +1,354 @@
+{
+    "metaTitle": "Agenți AI white label: revindeți-i sub brandul dvs.",
+    "metaDescription": "Agenți AI white label, pe brandul și domeniul dvs. Creați un agent o dată, instalați-l la fiecare client, conduceți totul dintr-o consolă.",
+    "hero": {
+        "video": "Agenți AI white label sub brandul dvs., Rerun Academy #3",
+        "play": "Redați video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Brandul dvs.",
+    "trial": {
+        "label": "Încercați {days} zile cu {price}",
+        "menu": "Probă white label cu {price}",
+        "note": "{price} azi · {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}} de încercat"
+    },
+    "top": {
+        "lead": "Vindeți <chip>agenți AI</chip> <nowrap>clienților,</nowrap>",
+        "tail": "sub brandul dvs.",
+        "line": "Coworkerii sunt agenți AI white label care lucrează 24/7, fiecare client cu spațiul și computerul său în cloud. Îi creați o dată, conduceți totul dintr-o consolă.",
+        "promises": {
+            "brand": "Numele, logoul și domeniul dvs.",
+            "workspace": "Un spațiu privat pentru fiecare client",
+            "price": "De la {price} pe lună pentru {count} clienți"
+        },
+        "seePricing": "Vedeți prețurile",
+        "providers": {
+            "line": "Clienții rulează pe orice AI. Al lor sau al dvs.",
+            "detail": "Abonamentul lor, unul gestionat de dvs. pentru ei sau cheia dvs. cu plafon lunar.",
+            "server": "Serverul dvs.",
+            "models": "{count, plural, one {<b>#</b> model} few {<b>#</b> modele} other {<b>#</b> de modele}}",
+            "toolModels": "{count, plural, one {<b>#</b> model care folosește instrumente} few {<b>#</b> modele care folosesc instrumente} other {<b>#</b> de modele care folosesc instrumente}}",
+            "openModels": "{count, plural, one {<b>#</b> model deschis care folosește instrumente} few {<b>#</b> modele deschise care folosesc instrumente} other {<b>#</b> de modele deschise care folosesc instrumente}}"
+        }
+    },
+    "who": {
+        "title": "Pentru cine livrează deja AI clienților.",
+        "now": "acum",
+        "audiences": {
+            "agency": {
+                "name": "Agenții AI",
+                "line": "Vindeți agenții ca produs propriu.",
+                "notification": "Client nou semnat. Spațiul lui e gata pe app.yourbrand.com, cu agenții dvs. deja acolo.",
+                "alt": "Ilustrație 3D cu patroana unei agenții AI care rulează agenți pentru clienți sub brandul ei"
+            },
+            "freelance": {
+                "name": "Freelanceri",
+                "line": "Dați fiecărui client o aplicație reală, nu un grup Telegram.",
+                "notification": "Clientul se conectează pe domeniul dvs. și găsește coworkerii creați pentru el.",
+                "alt": "Ilustrație 3D cu un freelancer care livrează agenți AI white label unui client"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Puneți agenți sub numele dvs.",
+                "notification": "Un client se înscrie. API-ul îi creează spațiul de lucru cu agenții dvs. în el.",
+                "alt": "Ilustrație 3D cu un fondator SaaS"
+            },
+            "consultant": {
+                "name": "Consultanți",
+                "line": "Lăsați clienților o echipă care lucrează și după misiune.",
+                "notification": "Misiune încheiată. Raportul săptămânal ajunge tot lunea, la 9.",
+                "alt": "Ilustrație 3D cu un consultant care lasă clienților o echipă AI ce lucrează mai departe"
+            },
+            "coach": {
+                "name": "Coachi și traineri",
+                "line": "Dați fiecărui cursant propria echipă AI, sub brandul dvs.",
+                "notification": "Serie nouă. Fiecare cursant primește propriul Lead Scout, sub brandul dvs.",
+                "alt": "Ilustrație 3D cu un coach care dă fiecărui cursant o echipă AI"
+            }
+        }
+    },
+    "problem": {
+        "title": "Nu mai reconstruiți același agent pentru fiecare client.",
+        "line": "Un agent pe comandă per client înseamnă server nou, configurare nouă și un grup de chat drept aplicație. <next>Aici platforma e gata și mereu la zi: dvs. creați agenții, Rerun face restul.</next>",
+        "before": {
+            "label": "Fără Rerun",
+            "line": "Totul pe umerii dvs.",
+            "alt": "Ilustrație 3D cu o femeie încovoiată sub un teanc înalt de servere, copleșită.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server picat",
+                    "meta": "Client 1 · 2:00"
+                },
+                "serverUpdate": {
+                    "title": "Server de actualizat",
+                    "meta": "Client 3"
+                },
+                "rebuild": {
+                    "title": "Refăcut de la zero",
+                    "meta": "Client nou"
+                },
+                "botStopped": {
+                    "title": "Bot Telegram oprit",
+                    "meta": "Client 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Cu Rerun",
+            "line": "Restul e treaba noastră. Dvs. vă vedeți de firmă.",
+            "alt": "Ilustrație 3D cu aceeași femeie relaxată, cu mâinile la ceafă și un norișor lângă ea.",
+            "chips": {
+                "restarted": {
+                    "title": "Repornit singur",
+                    "meta": "Client 1"
+                },
+                "engineUpdated": {
+                    "title": "Motor actualizat",
+                    "meta": "Toți clienții"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Client nou"
+                },
+                "backedUp": {
+                    "title": "Backup făcut azi-noapte",
+                    "meta": "Toți clienții"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Creați un agent o dată. Puneți-l la fiecare client.",
+        "line": "Salvați agenții ca șablon. Instalați o copie la fiecare client și ajustați-o pentru el.",
+        "templates": "Șabloanele dvs.",
+        "templateNames": {
+            "seoWriter": "Redactor SEO",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Recepție dentară"
+        },
+        "agentCount": "{count, plural, one {# agent} few {# agenți} other {# de agenți}}",
+        "client": "Client {number}",
+        "alt": "Ilustrație 3D cu o femeie care împarte copii identice ale unui agent AI, câte una fiecărui client."
+    },
+    "yours": {
+        "title": "O aplicație sub brandul dvs., peste tot.",
+        "you": "Dvs.",
+        "tiles": {
+            "theme": {
+                "title": "Pare construită de dvs.",
+                "sub": "Nume, pictogramă, culori și fonturi, pe temă deschisă și închisă."
+            },
+            "domain": {
+                "title": "Clienții se conectează la adresa dvs.",
+                "sub": "Un subdomeniu al dvs. HTTPS e rezolvat de noi."
+            },
+            "emails": {
+                "title": "E-mailurile pleacă de pe domeniul dvs.",
+                "sub": "Coduri de conectare, invitații și alerte, toate în numele dvs."
+            },
+            "apps": {
+                "title": "Propriile aplicații white label.",
+                "sub": "Le construim și publicăm, pe conturile dvs. de dezvoltator. Opțiune cu plată."
+            }
+        },
+        "themes": {
+            "teal": "Turcoaz",
+            "pink": "Roz",
+            "blue": "Albastru"
+        },
+        "chat": {
+            "ask": "Le reamintiți pacienților de mâine?",
+            "answer": "Gata. {count, plural, one {# memento trimis} few {# mementouri trimise} other {# de mementouri trimise}} prin e-mail."
+        },
+        "workspaceName": "Clinică dentară",
+        "pageTitle": "Program de lucru"
+    },
+    "console": {
+        "title": "<lead>Conduceți toți clienții de aici</lead> <keep>sau din <agent>orice agent</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Vedeți cine are nevoie de dvs. întâi.",
+                "line": "Credit epuizat, invitație neacceptată, disc aproape plin: acei clienți apar primii, cu buton de rezolvare."
+            },
+            "stepIn": {
+                "title": "Intrați în spațiul oricărui client.",
+                "line": "Îl deschideți ca să-l ajutați. Nu apăreți în lista echipei, iar mesajele poartă brandul dvs."
+            },
+            "api": {
+                "title": "Lăsați agentul să-l conducă.",
+                "line": "Claude, Codex, Cursor sau propriul agent poate crea spațiul unui client, îi poate da credit și instala agenții dvs."
+            }
+        },
+        "frameTitle": "Consola brandului dvs., cu {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+        "hint": "Dați clic, e consola reală",
+        "alt": "Consola white label Rerun: {clients, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, sus {urgent, plural, one {cel care are} few {cele # care au} other {cele # de spații care au}} nevoie de dvs., cu Adăugați credit, Vedeți mașina și Retrimiteți invitația."
+    },
+    "firstClient": {
+        "title": "Primul client activ în trei pași.",
+        "frameTitle": "Consola white label",
+        "step": "Pasul {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Începeți proba</b> și configurați-o <b>sub brandul dvs.</b>",
+                "second": "Sau lăsați <b>Claude</b> ori <b>ChatGPT</b> să facă setarea pentru dvs.",
+                "alt": "Consola Rerun la prima vizită: o listă pentru a seta brandul, a conecta domeniul și a crea primul spațiu de lucru, cu o fișă pentru a lăsa agentul dvs. să o configureze"
+            },
+            "client": {
+                "first": "<b>Întâmpinați primul client.</b>",
+                "second": "Îi creați spațiul de lucru și <b>îl invitați</b> dintr-un clic.",
+                "alt": "Spațiu de lucru client nou pentru o clinică dentară în consola Rerun, cu e-mailul administratorului, apoi e-mailul de invitație Alăturați-vă la Clinică dentară"
+            },
+            "agents": {
+                "first": "<b>Creați-le agenții</b> sau instalați <b>șabloanele dvs.</b>",
+                "second": "Ajung în <b>spațiul clientului,</b> gata de folosit.",
+                "alt": "{templates, plural, one {# șablon instalat} few {# șabloane instalate} other {# de șabloane instalate}} într-un spațiu client din consola Rerun, cu confirmarea {coworkers, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în Clinică dentară"
+            }
+        }
+    },
+    "machine": {
+        "title": "Fiecare client primește <br></br>propria mașină privată.",
+        "line": "Alegeți țara în care rulează mașina fiecărui client.",
+        "pick": "Regiunea serverului",
+        "clients": {
+            "dental": "Clinică dentară",
+            "store": "Magazin online",
+            "law": "Firmă de avocatură"
+        },
+        "alt": "Spații de lucru client white label ale unei clinici dentare, unui magazin online și unei firme de avocatură, fiecare pe mașina sa privată, de mărimea sa, în țara aleasă: {countries}."
+    },
+    "price": {
+        "title": "Plătiți per client. <br></br>Mai puțin pe măsură ce creșteți.",
+        "line": "De la {monthly} pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}, până la {floor} per client de la {floorFrom}. Lunar, anulați oricând.",
+        "name": "White label",
+        "nameLine": "Facturat lunar, de la {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}.",
+        "question": "Câți clienți aveți?",
+        "fewer": "Un spațiu mai puțin",
+        "more": "Încă un spațiu",
+        "valueText": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+        "rule": "Fiecare client nou scade prețul tuturor: cu {firstStep} mai puțin până la {breakAt} clienți, apoi cu {secondStep}, dar nu sub {floor}.",
+        "beyond": "Peste {max}? <link>Vorbiți cu echipa.</link>",
+        "perWorkspace": "Per spațiu client",
+        "perMonth": "/lună",
+        "save": "Economisiți {percent}",
+        "total": "{total} pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}",
+        "note": {
+            "trial": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}} de încercat",
+            "cancel": "Anulați oricând"
+        },
+        "call": {
+            "label": "Programați un apel cu fondatorii"
+        },
+        "included": "Inclus",
+        "rows": {
+            "brand": "Logoul, culoarea și domeniul dvs.",
+            "machine": "Spațiu de lucru și mașină privată per client",
+            "hidden": "Echipa dvs. în fiecare spațiu client, invizibilă pentru ei",
+            "price": "Dvs. stabiliți prețul. Clienții nu-l văd pe al nostru."
+        },
+        "addOn": {
+            "title": "Extraopțiune",
+            "name": "Propriile aplicații",
+            "line": "App Store, Google Play, Mac și Windows",
+            "price": "de la {price}/an",
+            "contact": "Contactați-ne",
+            "subject": "White label: propriile aplicații"
+        },
+        "alt": "Calculator de preț white label Rerun: {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}} a câte {price}, {monthly} pe lună, {today} de plată azi"
+    },
+    "proof": {
+        "title": "<half>Agenții și consultanți</half><half>își rulează deja clienții pe Rerun.</half>"
+    },
+    "questions": {
+        "title": "Întrebări înainte de primul client.",
+        "line": "Ce se întreabă înainte de a vinde agenți AI sub propriul brand.",
+        "tabs": {
+            "plans": "Preț și probă",
+            "first": "Brand și setare",
+            "runs": "Clienți și date",
+            "start": "Înainte de start"
+        },
+        "items": {
+            "seats": {
+                "question": "Prețul e per loc sau per spațiu de lucru?",
+                "answer": "Per spațiu client, niciodată per loc: toată echipa clientului intră fără costuri. {from} pe spațiu pe lună la {min}, {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Lunar, în USD, fără taxe. Peste {max}? Vorbiți cu echipa noastră."
+            },
+            "oneClient": {
+                "question": "Pot începe cu un singur client?",
+                "answer": "La probă, da: {days} zile cu {trialWorkspaces, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, cu card, {free} azi. Apoi planul începe la {min} spații client, chiar dacă folosiți mai puține. Anulați până la final și nu plătiți nimic."
+            },
+            "ai": {
+                "question": "Cine plătește AI-ul?",
+                "answer": "Alegeți per client: abonamentul lor Claude sau ChatGPT, fără cost pentru dvs.; credit Rerun din rezerva dvs.; sau cheia dvs. OpenRouter cu plafon lunar per client, care nu ajunge niciodată pe mașina lor. Prin API, puteți conecta un client și la propriul server compatibil OpenAI. Nu există opțiunea de a rula toți clienții pe un singur abonament AI al dvs."
+            },
+            "seeFirst": {
+                "question": "Îl pot vedea înainte să plătesc?",
+                "answer": "Vedeți filmul din capul paginii, apoi încercați {days} zile cu {trialWorkspaces, plural, one {un spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}. {free} azi; anulați până la final și nu plătiți nimic."
+            },
+            "bill": {
+                "question": "Cum îmi facturez clienții?",
+                "answer": "Stabiliți prețul și îi facturați singuri, în afara Rerun. Rerun vă facturează pe dvs., nu pe ei. Adăugați în consolă pagina de plată (portalul de clienți Stripe sau orice pagină unde plătesc), iar clienții o găsesc la Facturare."
+            },
+            "domain": {
+                "question": "Pot folosi domeniul și brandul meu?",
+                "answer": "Da. Clienții se conectează pe subdomeniul dvs., de ex. app.yourbrand.com, iar e-mailurile pleacă de pe al dvs., de ex. mail.yourbrand.com. Aplicația, e-mailurile și coworkerii poartă numele, pictograma și culoarea dvs. Adăugați înregistrările DNS din consolă; Rerun se ocupă de certificat."
+            },
+            "api": {
+                "question": "Poate site-ul meu să creeze singur un spațiu client?",
+                "answer": "Da, prin API. Un apel creează spațiul, invită oamenii clientului, poate da credit și instalează până la {templates} șabloane; un webhook anunță site-ul când e gata. Același API e și server MCP pentru Claude, Cursor, Codex sau agentul dvs."
+            },
+            "update": {
+                "question": "Pot actualiza un agent la toți clienții deodată?",
+                "answer": "Nu dintr-un clic. Instalarea unui șablon face o copie, deci modificarea șablonului nu atinge agenții instalați. Pentru a propaga o schimbare, codul dvs. poate actualiza prin API orice coworker al oricărui client, spațiu cu spațiu."
+            },
+            "apps": {
+                "question": "Pot avea propria aplicație în magazine?",
+                "answer": "Da, ca opțiune cu plată: aplicația dvs. iPhone și Android la {mobile} pe an, aplicația desktop la {desktop} pe an sau ambele la {pack}, instalarea oferită. La plata lunară, se facturează o taxă unică de instalare ({setup} sau {setupDesktop} doar pentru desktop), iar aplicațiile se păstrează minimum 12 luni. Fără ea, clienții instalează aplicația Rerun, care afișează numele dvs. după conectare."
+            },
+            "isolation": {
+                "question": "Fiecare client are mașina și datele lui?",
+                "answer": "Da. Fiecare spațiu client are mașina, Brain, fișierele, bazele de date și Vault proprii: niciun client nu vede datele altuia. Într-un spațiu, fiecare coworker își păstrează memoria, dosarul și baza de date, iar dvs. alegeți cine folosește fiecare cont din Vault. Un Box nu ascunde nimic: datele care trebuie separate stau în spații diferite."
+            },
+            "hosting": {
+                "question": "Unde sunt găzduite datele clienților și cine e operatorul?",
+                "answer": "Fiecare spațiu client primește mașina lui, în țara aleasă: Germania, Finlanda, Franța, Polonia, Canada sau Statele Unite. Sunteți operatorul conturilor clienților; Reunit SA este persoana împuternicită, conform DPA. O excepție: analiza produsului, unde Reunit SA rămâne operator.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Îmi pot vedea clienții instrucțiunile?",
+                "answer": "Doar dacă le permiteți. Pentru fiecare client alegeți Acces complet, Standard sau Doar utilizare. Cu Doar utilizare, discută cu agenții, dar nu le pot deschide instrucțiunile, skill-urile, memoria sau instrumentele: serverul refuză. Fiecare agent are și ordinul să nu-și dezvăluie configurarea, orice primește, inclusiv prin rutine și declanșatoare; aceasta e o instrucțiune, nu un lacăt."
+            },
+            "resell": {
+                "question": "Am voie să-l revând?",
+                "answer": "Da, conform White Label Partner Terms. Stabiliți prețurile, facturați clienții și încasați; Reunit SA nu are contract cu ei. Nu puteți numi subrevânzători și nici lăsa un client să revândă. Nu promitem că un client nu va afla vreodată ce rulează dedesubt.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "Câți clienți și coworkeri pot avea?",
+                "answer": "De la {min} la {max} spații client pe cont propriu; peste {max}, vorbiți cu echipa. Într-un spațiu client nu există limită de locuri sau coworkeri."
+            },
+            "what": {
+                "question": "Ce e o platformă white label de agenți AI?",
+                "answer": "Software pe care îl vindeți sub numele dvs. Pe Rerun creați agenți AI pentru fiecare client, în spațiul lui. Îi folosesc pe domeniul dvs., cu logoul și e-mailurile dvs. Rerun rulează mașina fiecărui client și o ține la zi."
+            },
+            "listed": {
+                "question": "Primesc un profil pe pagina Rerun Experts?",
+                "answer": "Da, după ce planul e plătit: scrieți-ne și vă punem profilul în directorul Expert, unde clienții vă trimit proiecte prin e-mail. Proba gratuită nu îl include, iar profilul rămâne listat cât timp plătiți."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Puneți primul client pe agenți AI</half><half>sub brandul dvs.</half>",
+        "call": "Programați un apel cu fondatorii"
+    },
+    "askAgent": {
+        "label": "Întrebați-vă agentul despre Rerun",
+        "lead": "Rerun vi se potrivește?",
+        "ask": "Întrebați-vă agentul.",
+        "close": "Închide",
+        "prompt": "Citește {url} și spune-mi dacă white label de la Rerun mi se potrivește mie și firmei mele. Dacă e nevoie, întreabă-mă întâi ce vând și cui."
+    }
+}

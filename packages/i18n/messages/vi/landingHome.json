@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Kết nối gói <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> hoặc</keep> <copilot>Microsoft 365 Copilot</copilot> của bạn với Rerun.",
+            "plans": "Cắm gói AI <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> hoặc</keep> <copilot>Microsoft 365 Copilot</copilot> của bạn vào Rerun.",
             "work": "Coworker của bạn tìm khách hàng tiềm năng, tạo nội dung, lo việc hành chính và nhiều hơn nữa, cả ngày, kể cả khi bạn gập laptop."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "năng suất hơn"
             }
         },
-        "demoTitle": "Ứng dụng Rerun"
+        "demoTitle": "Ứng dụng Rerun",
+        "tour": {
+            "cta": "Xem tour",
+            "length": "1 phút"
+        }
     },
     "cases": {
         "title": "Thuê <keep>AI <chip>Coworker</chip></keep>",

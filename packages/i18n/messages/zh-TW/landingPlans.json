@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "價格",
+        "title": "<line>每個<chip>同事</chip>全包含，</line><line>用您已付費的 AI。</line>",
+        "line": "Pro 經營您自己的事業。白牌讓 Rerun 以您的品牌服務客戶。企業版依您的需求打造。",
+        "trialLine": "Pro 與白牌皆可試用 {trialDays} 天。今天付 {free}，第 {trialDays} 天前取消就分文不付。",
+        "billingPeriod": "計費週期",
+        "monthly": "月繳",
+        "yearly": "年繳",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/月",
+        "recommended": "推薦",
+        "included": "已含",
+        "addOnsTitle": "選購加值項目",
+        "machineSpec": "{vcpus} vCPU、{memory} GB、{disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {年} other {月}}/每{per, select, number {個號碼} other {個帳號}}",
+        "pro": {
+            "name": "Pro",
+            "line": "為您的事業：團隊與同事並肩合作。",
+            "monthlyNote": "每個工作區，按月計費。",
+            "yearlyNote": "每年一次付 {total}，省 {saving}。",
+            "cta": "以 {free} 試用 {trialDays} 天",
+            "terms": "今天 {free}，之後 {price}/月。隨時取消。",
+            "yearlyTerms": "今天 {free}，之後 {total}/年。隨時取消。",
+            "rows": {
+                "models": "自帶您選的 AI",
+                "unlimited": "同事、執行次數與席次不限",
+                "machine": "專屬私人機器，24/7 運作",
+                "apps": "{connectors} 款應用，含 MCP 與 API",
+                "chat": "同事進駐您的 Slack 和 Telegram",
+                "devices": "Mac、Windows、iPhone、Android 應用",
+                "credits": "每月 {credits} Rerun 點數"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "哪些不限量",
+                    "title": "哪些不限量",
+                    "lines": {
+                        "1": "同事與隊友：不設上限，不收席次費。",
+                        "2": "執行：從不計次，不按任務收費。",
+                        "3": "同事的用量來自您的 AI 訂閱（依其限額）或 Rerun 點數。"
+                    }
+                },
+                "machine": {
+                    "open": "同事在哪裡執行",
+                    "lines": {
+                        "1": "您工作區專屬的雲端電腦（{machine}），日夜運作，闔上筆電也照跑。",
+                        "2": "更大規格見下方。"
+                    }
+                },
+                "chat": {
+                    "open": "同事如何加入 Slack 和 Telegram",
+                    "lines": {
+                        "1": "同事以獨立應用程式加入您的 Slack。@ 它或私訊，它在討論串回覆。",
+                        "2": "每位同事都有自己的 Telegram 機器人。私訊或群組，傳文字或語音，就在同一聊天室回覆。"
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "同事用您的 LinkedIn 開發客戶：傳訊息、發邀請、搜尋人脈。有回覆就喚醒它。"
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "同事用您的 WhatsApp 號碼回覆：文字、檔案、語音。新訊息就喚醒它。"
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "白牌",
+            "line": "給以自有品牌向客戶銷售 AI 的人。",
+            "from": "最低",
+            "note": "{min} 個客戶工作區起每個 {start}，{floorFrom} 個起低至 {floor}。月繳。",
+            "monthlyOnly": "僅限月繳",
+            "page": "查看白牌頁面",
+            "rows": {
+                "brand": "白牌，掛您自己的品牌",
+                "workspaces": "每位客戶一個私人工作區",
+                "buildOnce": "打造一次，裝進每個客戶",
+                "unlimited": "每位客戶同事與使用者不限",
+                "access": "設定每位客戶能看到什麼",
+                "ai": "用客戶的 AI 訂閱或您的點數",
+                "billing": "客戶按您訂的價格付給您"
+            },
+            "info": {
+                "brand": {
+                    "open": "哪些掛您的品牌",
+                    "lines": {
+                        "1": "應用程式、郵件與每位同事，都用您的名稱、標誌、顏色、網域和支援信箱。",
+                        "2": "您專屬的手機與桌面應用程式：見下方。"
+                    }
+                },
+                "access": {
+                    "open": "每位客戶能看到什麼",
+                    "lines": {
+                        "1": "完整存取、標準或僅限使用。",
+                        "2": "將每位同事的設定設為編輯、檢視或隱藏。"
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "您品牌的手機應用程式",
+                    "price": "{price}/年 · iPhone 與 Android",
+                    "info": "您的應用程式上架 App Store 和 Google Play，掛您的名稱、圖示與顏色。我們建置、測試、發布；您提供 D-U-N-S 編號及 Apple、Google 帳號。"
+                },
+                "desktop": {
+                    "label": "您品牌的桌面應用程式",
+                    "price": "{price}/年 · Mac、Windows、Linux",
+                    "info": "您的 Mac、Windows、Linux 應用程式，掛您的名稱、圖示與顏色。我們建置測試；Windows 版由您簽署。"
+                },
+                "note": "兩款應用程式：{both}/年，免設定費（{setup}）。或 {bothMonthly}/月，設定費收一次，綁約 {commitmentMonths} 個月。"
+            },
+            "cta": "以 {free} 試用 {trialDays} 天"
+        },
+        "enterprise": {
+            "name": "企業版",
+            "line": "給有自有基礎架構與資安需求的組織。",
+            "price": "客製",
+            "note": "依您的需求，與您一起打造。",
+            "cta": "聯絡我們",
+            "terms": "來信 {email}",
+            "lead": "Pro 的全部功能，再加：",
+            "rows": {
+                "hosting": "自架或專屬伺服器",
+                "sso": "單一登入（SSO）",
+                "sla": "正常運作 SLA",
+                "support": "專屬支援"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "點數用來做什麼",
+                "title": "點數可選用",
+                "subtitle": "用您自己的 AI，同事在模型上零花費。",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun 內建 AI",
+                        "detail": "使用 Claude 模型"
+                    },
+                    "data": {
+                        "label": "付費資料",
+                        "detail": "公司信箱、SEO、社群檔案"
+                    }
+                },
+                "spends": "點數",
+                "docs": "點數如何運作"
+            },
+            "clientCredit": {
+                "open": "AI 費用誰付",
+                "title": "不含點數",
+                "subtitle": "每位客戶用自己的 ChatGPT 或 Claude 訂閱登入，或使用您發放的點數。一個訂閱無法多客戶共用。",
+                "rows": {
+                    "reserve": {
+                        "label": "點數儲值",
+                        "detail": "{min} 至 {max}，永不過期"
+                    },
+                    "key": {
+                        "label": "您的 OpenRouter 金鑰",
+                        "detail": "可為每位客戶設每月上限"
+                    }
+                },
+                "docs": "客戶點數如何運作"
+            }
+        }
+    },
+    "grid": {
+        "title": "逐項比較所有方案。",
+        "line": "Rerun 的全部功能，依方案列出。新功能一上線，表格自動更新。",
+        "show": "方案",
+        "groups": {
+            "plan": "方案內容",
+            "brand": "您的品牌",
+            "features": "每位同事能做什麼",
+            "extras": "付費加值項目",
+            "trust": "資安與支援",
+            "new": "最新上線"
+        },
+        "extrasNote": "加值項目無年繳優惠。",
+        "seeFeatures": "查看全部 {count} 項功能",
+        "hideFeatures": "收合部分功能",
+        "newBadge": "新",
+        "unlimited": "不限",
+        "onRequest": "依需求",
+        "custom": "客製",
+        "included": "已含",
+        "notIncluded": "未包含",
+        "optional": "選用",
+        "optionalChiefOfStaff": "預設關閉。由您逐一為客戶啟用。",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "免費試用",
+                    "info": "綁卡即開始試用，今天扣款 {free}。第 {trialDays} 天前取消，分文不付。",
+                    "pro": "{days, plural, other {# 天}} · {coworkers, plural, other {# 位同事}} · {credits} 點",
+                    "whiteLabel": "{days, plural, other {# 天}} · {workspaces, plural, other {# 個客戶工作區}}"
+                },
+                "coworkers": {
+                    "label": "同事",
+                    "info": "工作有多少，同事就建多少。試用期可同時執行 {count} 位。"
+                },
+                "team": {
+                    "label": "隊友",
+                    "info": "邀請所有一起工作的人，沒有人要付席次費。"
+                },
+                "runs": {
+                    "label": "執行次數",
+                    "info": "同事可全天候每小時執行，從不計次。"
+                },
+                "workspaces": {
+                    "label": "工作區",
+                    "info": "一個工作區是一項事業：它的同事、成員、應用程式和雲端機器。",
+                    "whiteLabel": "{min} 至 {max}+"
+                },
+                "credits": {
+                    "label": "內含 Rerun 點數",
+                    "info": "點數支付 Rerun 模型與付費資料。用您自己 AI 的同事零花費。",
+                    "pro": "每月 {credits}",
+                    "whiteLabel": "另購，{price} 起"
+                },
+                "ownAi": {
+                    "label": "自帶 AI",
+                    "info": "用 ChatGPT、Claude、Grok、Microsoft 365 Copilot 登入或加 API 金鑰"
+                },
+                "machine": {
+                    "label": "私人機器，24/7 運作",
+                    "info": "您工作區專屬的雲端電腦，日夜運作，闔上筆電也照跑。",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "更大的機器",
+                    "info": "重度工作需要更強效能。Small 已含，Medium 與 Large 按月付費。",
+                    "cell": "+{medium} 或 +{large}/月"
+                },
+                "apps": {
+                    "label": "應用程式",
+                    "info": "內含 {count}+ 款應用，其他工具可經 MCP 或 API 串接。",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack 與 Telegram",
+                    "info": "同事以獨立應用加入您的 Slack，或有自己的 Telegram 機器人。不另收費。"
+                },
+                "nativeApps": {
+                    "label": "Mac、Windows、iPhone、Android 應用",
+                    "info": "用電腦或手機與同事協作。"
+                },
+                "templates": {
+                    "label": "範本",
+                    "info": "範本庫的範本全部包含。"
+                },
+                "billing": {
+                    "label": "計費",
+                    "info": "隨時在「帳單」取消。",
+                    "pro": "月繳或年繳",
+                    "whiteLabel": "月繳"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "您的名稱與標誌",
+                    "info": "客戶在網頁應用程式看到您的名稱與標誌。"
+                },
+                "domain": {
+                    "label": "您自己的網域",
+                    "info": "客戶在您的網址開啟應用程式。"
+                },
+                "emails": {
+                    "label": "從您的網域寄信",
+                    "info": "邀請與通知從您的網域寄給客戶。"
+                },
+                "clients": {
+                    "label": "客戶工作區",
+                    "info": "{min}個每個{from}，{breakAt}個{breakPrice}，{floorFrom}個起{floor}。超{max}請聯絡。",
+                    "cell": "每個 {from} 至 {floor}"
+                },
+                "console": {
+                    "label": "單一主控台",
+                    "info": "在同一處查看與管理所有客戶。"
+                },
+                "templates": {
+                    "label": "給所有客戶的範本",
+                    "info": "同事打造一次，複製到任何客戶工作區。"
+                },
+                "access": {
+                    "label": "依客戶設權限",
+                    "info": "逐一決定每位客戶能看與能改的內容。"
+                },
+                "api": {
+                    "label": "組織 API 與 webhook",
+                    "info": "用您自己的工具建立與營運客戶工作區。"
+                },
+                "apps": {
+                    "label": "品牌應用程式",
+                    "info": "您的手機與電腦應用程式。手機 {mobile}，桌面 {desktop}，兩者 {pack}/年，免設定費（{setup}）。或月繳並綁約 {commitmentMonths} 個月：手機 {mobileMonthly}、桌面 {desktopMonthly}、兩者 {packMonthly}/月，另收一次設定費（{setup}，僅桌面版 {desktopSetup}）。",
+                    "cell": "{price}/年起"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "讓同事用您本人的 LinkedIn 帳號工作。按帳號計。",
+                    "cell": "{price}/月/帳號"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "讓同事用您的 WhatsApp 號碼與人對話。按號碼計。",
+                    "cell": "{price}/月/號碼"
+                },
+                "storage": {
+                    "label": "額外儲存空間",
+                    "info": "按組擴充工作區機器空間，按月付費。",
+                    "cell": "{price}/月/{size} GB"
+                },
+                "pack": {
+                    "label": "點數包",
+                    "info": "{credits} 點 {price}，一次付清，永不過期。",
+                    "cell": "{price} = {credits} 點"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "每個工作區一台私人機器",
+                    "info": "每個工作區在獨立私人機器上執行，與其他客戶隔離。"
+                },
+                "backups": {
+                    "label": "每晚備份",
+                    "info": "您的工作區每晚備份。"
+                },
+                "twoStep": {
+                    "label": "兩步驟驗證",
+                    "info": "登入時多一道步驟，保護每個帳號。"
+                },
+                "openSource": {
+                    "label": "開源",
+                    "info": "Rerun 程式碼以 AGPL-3.0 公開。"
+                },
+                "selfHosted": {
+                    "label": "為您自架",
+                    "info": "Rerun 在您自己的伺服器上執行，我們協助架設。"
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "團隊透過公司的身分供應商登入。"
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "對正常運作時間與回應時間的書面承諾。"
+                },
+                "support": {
+                    "label": "專屬支援",
+                    "info": "直通打造 Rerun 的團隊。"
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "點數、方案和白牌，一次說清楚。",
+        "tabs": {
+            "whiteLabel": "白牌"
+        },
+        "items": {
+            "payCredits": {
+                "question": "使用 Rerun 要付點數嗎？",
+                "answer": "不用。用自己的 AI 訂閱或 API 金鑰時，同事在模型上不花點數。點數只用於 Rerun 內建 AI、付費資料（如公司信箱）、媒體和 X 貼文。Pro 每月含 {credits}。",
+                "link": "付費資料"
+            },
+            "runOut": {
+                "question": "點數用完會怎樣？",
+                "answer": "Rerun 的 AI 和付費資料會暫停，直到下月入帳 {credits} 點，或您加購點數包（{packPrice} 起，{packCredits} 點）。用自己 AI 的同事照常工作。",
+                "link": "加購點數包"
+            },
+            "rollOver": {
+                "question": "沒用完的點數會累積嗎？",
+                "answer": "Pro 的 {credits} 點每月重置。點數包永不過期，當月點數用完才扣。試用的 {trialCredits} 點也永不過期，Pro 開始後保留。"
+            },
+            "perWhat": {
+                "question": "是按人、按同事還是按執行次數收費？",
+                "answer": "按工作區：每月 {price}，或每年 {yearly}（相當每月 {yearlyMonthly}）。整個團隊、所有同事和範本全部包含，執行從不計次。"
+            },
+            "severalBusinesses": {
+                "question": "我有好幾個事業，要分別買方案嗎？",
+                "answer": "是的，每個工作區一個 Pro。各有自己的雲端電腦、同事、點數和帳單，一組帳號即可切換。想把 Rerun 賣給客戶？請看「白牌」分頁。"
+            },
+            "extras": {
+                "question": "哪些要另外付費？",
+                "answer": "只有您加購的：LinkedIn Pro 每帳號每月 {linkedinPrice}，WhatsApp Pro 每號碼 {whatsappPrice}。Medium 機器每月 +{medium}，Large +{large}，儲存空間每 {storageSize} GB {storage}。資料和媒體使用點數。"
+            },
+            "taxes": {
+                "question": "價格含稅嗎？",
+                "answer": "顯示價格未稅。若您所在國家適用加值稅或銷售稅，結帳時加收。請在「帳單」填寫 VAT 號碼或稅籍編號以開立發票。"
+            },
+            "trial": {
+                "question": "免費試用怎麼運作？",
+                "answer": "{trialDays, plural, other {# 天}}，今天付 {free}。需綁卡，試用結束後 Pro 每月 {price}，除非您取消。贈 {trialCredits} 點，可同時執行 {trialCoworkers} 位同事。結束前取消分文不付。"
+            },
+            "cancel": {
+                "question": "可以隨時取消嗎？",
+                "answer": "可以，在「帳單」操作。我們詢問原因，再確認。已付期間結束前同事照常執行，工作區保留 {keptDays} 天，歡迎回來。",
+                "link": "在「帳單」操作"
+            },
+            "ownKey": {
+                "question": "能用 API 金鑰、OpenRouter 或本機模型嗎？",
+                "answer": "可以。接上 Anthropic、OpenAI 或 Google 金鑰、OpenRouter、OpenCode、Azure，或經 Ollama、LM Studio 使用開源模型。用自己的金鑰，模型不花 Rerun 點數。"
+            },
+            "machine": {
+                "question": "雲端電腦包含在內嗎？需要更強效能呢？",
+                "answer": "包含。工作區有專屬雲端電腦，所有同事共用。Small 已含：{vcpus} vCPU、{memory} GB 記憶體、{disk} GB 磁碟。Medium 每月 +{medium}，Large +{large}。"
+            },
+            "selfHost": {
+                "question": "我能自己架設 Rerun 嗎？",
+                "answer": "可以。Rerun 以 AGPL 開源，自架免費。需要專屬伺服器、SSO 或正常運作 SLA，企業版可詢價：{email}。"
+            },
+            "whiteLabel": {
+                "question": "我為客戶導入 AI，能用自己的品牌賣 Rerun 嗎？",
+                "answer": "能，使用白牌：Rerun 跑在您的網域，掛您的標誌和佈景主題。每位客戶有自己的工作區和機器，您在單一主控台全部管理。這是獨立的月繳方案，按客戶計價。",
+                "link": "使用白牌"
+            },
+            "whiteLabelCost": {
+                "question": "白牌多少錢？",
+                "answer": "按客戶工作區按月計費，{min} 個起：{min} 個時每個 {from}（每月 {minTotal}），{breakAt} 個時降至每個 {breakPrice}，{floorFrom} 個起 {floor}。超過 {max} 個請聯絡我們。絕不按席次。僅月繳，美元未稅。"
+            },
+            "whiteLabelTrial": {
+                "question": "能試用，或先從一個客戶開始嗎？",
+                "answer": "試用 {trialDays, plural, other {# 天}}，含 {trialWorkspaces, plural, other {# 個客戶工作區}}：今天付 {free}，需綁卡。試用後白牌從 {min} 個客戶工作區起，多出的可給團隊自用或展示。不綁約，免設定費。"
+            },
+            "whiteLabelAi": {
+                "question": "AI 費用誰付？",
+                "answer": "由您逐一決定：客戶用自己的 ChatGPT、Claude 或 Grok 訂閱登入，或扣您儲值的點數（每次 {reserveMin} 至 {reserveMax}），或用您的 OpenRouter 金鑰。不含點數。"
+            },
+            "whiteLabelBill": {
+                "question": "怎麼向客戶收費？",
+                "answer": "價格您訂，帳單您開。Rerun 只向您收費，從不向客戶收，他們也看不到您付多少。您還能在應用程式中連結自己的付款頁面。"
+            },
+            "whiteLabelApps": {
+                "question": "客戶能用到以我命名的應用程式嗎？",
+                "answer": "客戶可在手機上經您的網址開啟工作區。以您名義上架商店，年繳免設定費：手機（iPhone 與 Android）{mobile}，桌面（Mac、Windows、Linux）{desktop}，兩者 {pack}。或月繳並綁約 {commitmentMonths} 個月，設定費收一次：每月 {mobileMonthly}、{desktopMonthly}、{packMonthly}。由我們建置並送審。",
+                "link": "由我們建置並送審"
+            },
+            "appSumo": {
+                "question": "我的 AppSumo 優惠包含白牌嗎？",
+                "answer": "不包含。白牌是獨立的月繳方案。AppSumo 優惠仍限原工作區，該工作區無法加入白牌組織。"
+            }
+        }
+    },
+    "seo": {
+        "title": "價格",
+        "breadcrumbHome": "首頁",
+        "pageTitle": "Rerun 價格：Pro {price} 起，白牌 {whiteLabelFrom} 起",
+        "summary": "AI 同事整天工作，闔上筆電也不停。Pro 每月 {price}，白牌 {whiteLabelFrom} 起。各方案皆可 {free} 試用 {trialDays} 天。",
+        "imageAlt": "每個同事全包含，用您已付費的 AI。"
+    },
+    "socialApps": {
+        "details": "{app} 讓同事做什麼",
+        "can": {
+            "linkedin_slot": {
+                "search": "搜尋人脈、查看檔案",
+                "invite": "傳送與接受邀請",
+                "message": "傳訊息、讀所有對話",
+                "post": "發文、留言、按讚"
+            },
+            "whatsapp_slot": {
+                "send": "傳訊息、檔案、語音",
+                "reply": "讀取並回覆所有聊天",
+                "check": "查號碼是否在 WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Rerun 點數能買什麼。",
+        "line": "原本得另買工具的資料和媒體，用多少付多少，免加訂閱。",
+        "items": {
+            "leads": {
+                "title": "名單",
+                "body": "附公司信箱、電話和公司資料的潛在客戶。"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "搜尋量、關鍵字靈感、反向連結、Google 結果、在地商家。"
+            },
+            "social": {
+                "title": "社群",
+                "body": "LinkedIn、TikTok、Instagram、X、YouTube、Facebook、Reddit 公開檔案與貼文"
+            },
+            "media": {
+                "title": "媒體",
+                "body": "影片鏡頭、有聲影片、音樂和圖片，做出來才計費。",
+                "note": "免另開帳號",
+                "album": "夜間兜風",
+                "length": "0:08"
+            }
+        },
+        "instead": "取代",
+        "packs": {
+            "monthlyKicker": "Pro 每月入帳",
+            "meter": "Rerun 點數",
+            "left": "剩餘",
+            "monthly": "每月 {credits}，按月重置",
+            "fromPacks": "來自點數包，永不過期",
+            "packKicker": "不夠用？加購點數包",
+            "pick": "點數包金額",
+            "result": "點 {price}，一次付清",
+            "foot": "{credits} 點 = {price} · 試用贈 {trialCredits} 點，Pro 開始後保留。",
+            "docs": "點數如何運作",
+            "ownAi": "自帶 AI"
+        }
+    }
+}

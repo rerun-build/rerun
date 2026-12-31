@@ -1,0 +1,354 @@
+{
+    "metaTitle": "White label AI agenti: prodávej je pod svou značkou",
+    "metaDescription": "White label AI agenti pod tvou značkou a doménou. Postav agenta jednou, nainstaluj ho každému klientovi a řiď vše z jedné konzole.",
+    "hero": {
+        "video": "White label AI agenti pod tvou značkou, Rerun Academy #3",
+        "play": "Přehrát video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Tvá značka",
+    "trial": {
+        "label": "Vyzkoušet {days} dní za {price}",
+        "menu": "Zkusit white label za {price}",
+        "note": "Dnes {price} · {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}} na zkoušku"
+    },
+    "top": {
+        "lead": "Prodávej <chip>AI agenty</chip> <nowrap>klientům</nowrap>",
+        "tail": "pod svou značkou.",
+        "line": "Kolegové jsou white label AI agenti, kteří pracují 24/7, každý klient ve vlastním prostoru na vlastním cloudovém počítači. Postav je jednou a řiď klienty z jedné konzole.",
+        "promises": {
+            "brand": "Tvé jméno, logo a doména",
+            "workspace": "Soukromý prostor pro každého klienta",
+            "price": "Od {price} měsíčně pro {count} klientů"
+        },
+        "seePricing": "Zobrazit ceny",
+        "providers": {
+            "line": "Klienti jedou na jakékoli AI. Jejich nebo tvé.",
+            "detail": "Jejich předplatné, předplatné, které pro ně spravuješ, nebo tvůj klíč s měsíčním stropem.",
+            "server": "Tvůj server",
+            "models": "{count, plural, one {<b>#</b> model} few {<b>#</b> modely} many {<b>#</b> modelu} other {<b>#</b> modelů}}",
+            "toolModels": "{count, plural, one {<b>#</b> model s nástroji} few {<b>#</b> modely s nástroji} many {<b>#</b> modelu s nástroji} other {<b>#</b> modelů s nástroji}}",
+            "openModels": "{count, plural, one {<b>#</b> otevřený model s nástroji} few {<b>#</b> otevřené modely s nástroji} many {<b>#</b> otevřeného modelu s nástroji} other {<b>#</b> otevřených modelů s nástroji}}"
+        }
+    },
+    "who": {
+        "title": "Pro každého, kdo už dodává AI klientům.",
+        "now": "teď",
+        "audiences": {
+            "agency": {
+                "name": "AI agentury",
+                "line": "Zabal agenty, které prodáváš, jako vlastní produkt.",
+                "notification": "Nový klient podepsal. Jeho prostor čeká na app.yourbrand.com, tví agenti už jsou uvnitř.",
+                "alt": "3D ilustrace majitelky AI agentury, která provozuje agenty klientů pod svou značkou"
+            },
+            "freelance": {
+                "name": "Freelanceři",
+                "line": "Dej každému klientovi skutečnou aplikaci, ne skupinu v Telegram.",
+                "notification": "Klient se přihlásí na tvé doméně a najde kolegy, které máš pro něj připravené.",
+                "alt": "3D ilustrace freelancera, který klientovi předává white label AI agenty"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Dej agenty pod vlastní jméno.",
+                "notification": "Zákazník se zaregistruje. API mu vytvoří pracovní prostor s tvými agenty.",
+                "alt": "3D ilustrace zakladatele SaaS"
+            },
+            "consultant": {
+                "name": "Konzultanti",
+                "line": "Nech klientům tým, který pracuje i po skončení zakázky.",
+                "notification": "Zakázka skončila. Týdenní report dál chodí každé pondělí v 9.",
+                "alt": "3D ilustrace konzultanta, který klientům nechává AI tým, co dál pracuje"
+            },
+            "coach": {
+                "name": "Koučové a lektoři",
+                "line": "Dej každému studentovi vlastní AI tým pod svou značkou.",
+                "notification": "Nový ročník. Každý student má vlastního Lead Scout pod tvou značkou.",
+                "alt": "3D ilustrace koučky, která dává každému studentovi vlastní AI tým"
+            }
+        }
+    },
+    "problem": {
+        "title": "Nestav stejného agenta znovu pro každého klienta.",
+        "line": "Agent na míru pro každého klienta znamená nový server, nové nastavení a chatovou skupinu místo aplikace. <next>Tady je platforma hotová a aktuální: ty stavíš agenty, Rerun řídí zbytek.</next>",
+        "before": {
+            "label": "Bez Rerun",
+            "line": "Všechno leží na tobě.",
+            "alt": "3D ilustrace ženy zlomené pod vysokým stohem serverů, zavalené.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server spadl",
+                    "meta": "Klient 1 · 2:00"
+                },
+                "serverUpdate": {
+                    "title": "Server chce aktualizaci",
+                    "meta": "Klient 3"
+                },
+                "rebuild": {
+                    "title": "Stavba od nuly",
+                    "meta": "Nový klient"
+                },
+                "botStopped": {
+                    "title": "Bot v Telegram stojí",
+                    "meta": "Klient 2"
+                }
+            }
+        },
+        "after": {
+            "label": "S Rerun",
+            "line": "Zbytek řešíme my. Ty se věnuj byznysu.",
+            "alt": "3D ilustrace téže ženy v pohodě, ruce za hlavou a vedle ní obláček.",
+            "chips": {
+                "restarted": {
+                    "title": "Sám se restartoval",
+                    "meta": "Klient 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine aktualizován",
+                    "meta": "Všichni klienti"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Nový klient"
+                },
+                "backedUp": {
+                    "title": "Záloha z noci",
+                    "meta": "Všichni klienti"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Postav agenta jednou. Dej ho každému klientovi.",
+        "line": "Ulož agenty jako šablonu. Nainstaluj kopii každému klientovi a dolaď ji.",
+        "templates": "Tvé šablony",
+        "templateNames": {
+            "seoWriter": "SEO copywriter",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Recepce zubaře"
+        },
+        "agentCount": "{count, plural, one {# agent} few {# agenti} many {# agenta} other {# agentů}}",
+        "client": "Klient {number}",
+        "alt": "3D ilustrace ženy, která rozdává stejné kopie jednoho AI agenta, jednu každému klientovi."
+    },
+    "yours": {
+        "title": "Aplikace pod tvou značkou, všude.",
+        "you": "Ty",
+        "tiles": {
+            "theme": {
+                "title": "Jako od tebe.",
+                "sub": "Tvé jméno, ikona, barvy a písma, světlý i tmavý režim."
+            },
+            "domain": {
+                "title": "Klienti se přihlašují na tvé adrese.",
+                "sub": "Tvoje subdoména. HTTPS řešíme my."
+            },
+            "emails": {
+                "title": "E-maily chodí z tvé domény.",
+                "sub": "Přihlašovací kódy, pozvánky i upozornění, vše pod tvým jménem."
+            },
+            "apps": {
+                "title": "Vlastní white label aplikace.",
+                "sub": "Postavíme je a zveřejníme pod tvými vývojářskými účty. Placená volba."
+            }
+        },
+        "themes": {
+            "teal": "Tyrkysová",
+            "pink": "Růžová",
+            "blue": "Modrá"
+        },
+        "chat": {
+            "ask": "Připomeneš zítřejší pacienty?",
+            "answer": "Hotovo. {count, plural, one {# připomínka odeslána} few {# připomínky odeslány} many {# připomínky odesláno} other {# připomínek odesláno}} e-mailem."
+        },
+        "workspaceName": "Zubní klinika",
+        "pageTitle": "Otevírací doba"
+    },
+    "console": {
+        "title": "<lead>Řiď všechny klienty odsud,</lead> <keep>nebo z <agent>libovolného agenta</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Vidíš, kdo tě potřebuje.",
+                "line": "Došlý kredit, nepřijatá pozvánka, skoro plný disk: tito klienti jsou první, s tlačítkem k opravě."
+            },
+            "stepIn": {
+                "title": "Skoč do prostoru kteréhokoli klienta.",
+                "line": "Otevři ho a pomoz. Nejsi v seznamu jejich týmu a tvé zprávy nesou tvou značku."
+            },
+            "api": {
+                "title": "Nech to řídit svého agenta.",
+                "line": "Claude, Codex, Cursor nebo tvůj agent umí klientovi vytvořit prostor, dát mu kredit a nainstalovat tvé agenty."
+            }
+        },
+        "frameTitle": "Konzole tvé značky, {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}",
+        "hint": "Proklikej si ji, je to skutečná konzole",
+        "alt": "White label konzole Rerun: {clients, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, {urgent, plural, one {nahoře ten, který tě potřebuje} few {nahoře # klienti, kteří tě potřebují} many {nahoře # klienta, kteří tě potřebují} other {nahoře # klientů, kteří tě potřebují}}, s volbami Přidat kredit, Zobrazit stroj a Poslat pozvánku znovu."
+    },
+    "firstClient": {
+        "title": "První klient online ve třech krocích.",
+        "frameTitle": "White label konzole",
+        "step": "Krok {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Spusť zkoušku</b> a nastav ji <b>pod svou značkou.</b>",
+                "second": "Nebo nech nastavení na <b>Claude</b> či <b>ChatGPT.</b>",
+                "alt": "Konzole Rerun při první návštěvě: seznam kroků pro značku, doménu a první prostor, s kartou, která to svěří tvému agentovi"
+            },
+            "client": {
+                "first": "<b>Přivítej prvního klienta.</b>",
+                "second": "Vytvoř mu pracovní prostor a <b>pozvi ho</b> jedním klikem.",
+                "alt": "Nový pracovní prostor zubní kliniky v konzoli Rerun s e-mailem správce, pak pozvánkový e-mail Připoj se: Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Postav jim agenty,</b> nebo nainstaluj <b>své šablony.</b>",
+                "second": "Přistanou v <b>prostoru klienta,</b> připravené k práci.",
+                "alt": "{templates, plural, one {# šablona nainstalována} few {# šablony nainstalovány} many {# šablony nainstalováno} other {# šablon nainstalováno}} do prostoru klienta z konzole Rerun, s potvrzením: {coworkers, plural, one {# kolega nainstalován} few {# kolegové nainstalováni} many {# kolegy nainstalováno} other {# kolegů nainstalováno}} v Dental clinic"
+            }
+        }
+    },
+    "machine": {
+        "title": "Každý tvůj klient dostane <br></br>vlastní soukromý stroj.",
+        "line": "Zvol zemi, kde poběží stroj klienta.",
+        "pick": "Region serveru",
+        "clients": {
+            "dental": "Zubní klinika",
+            "store": "E-shop",
+            "law": "Advokáti"
+        },
+        "alt": "White label prostory zubní kliniky, e-shopu a advokátní kanceláře, každý na vlastním stroji vlastní velikosti, ve zvolené zemi: {countries}."
+    },
+    "price": {
+        "title": "Plať za klienta. <br></br>Čím víc, tím levněji.",
+        "line": "Od {monthly} měsíčně za {count, plural, one {# klienta} few {# klienty} many {# klienta} other {# klientů}}, až {floor} za klienta od {floorFrom}. Měsíčně, zrušíš kdykoli.",
+        "name": "White label",
+        "nameLine": "Platba měsíčně, od {count, plural, one {# prostoru klienta} few {# prostorů klientů} many {# prostoru klientů} other {# prostorů klientů}}.",
+        "question": "Kolik máš klientů?",
+        "fewer": "O prostor méně",
+        "more": "O prostor více",
+        "valueText": "{count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}",
+        "rule": "Každý další klient zlevní všechny: o {firstStep} méně až do {breakAt} klientů, pak o {secondStep}, nikdy pod {floor}.",
+        "beyond": "Víc než {max}? <link>Promluv s naším týmem.</link>",
+        "perWorkspace": "Za prostor klienta",
+        "perMonth": "/měsíc",
+        "save": "Ušetři {percent}",
+        "total": "{total} měsíčně za {count, plural, one {# klienta} few {# klienty} many {# klienta} other {# klientů}}",
+        "note": {
+            "trial": "{count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}} na zkoušku",
+            "cancel": "Zrušíš kdykoli"
+        },
+        "call": {
+            "label": "Domluvit hovor se zakladateli"
+        },
+        "included": "V ceně",
+        "rows": {
+            "brand": "Tvé logo, tvá barva a vlastní doména",
+            "machine": "Pracovní prostor a soukromý stroj pro klienta",
+            "hidden": "Tvůj tým v každém prostoru klienta, pro ně neviditelný",
+            "price": "Cenu určuješ ty. Klienti tu naši nevidí."
+        },
+        "addOn": {
+            "title": "Doplněk",
+            "name": "Vlastní aplikace",
+            "line": "App Store, Google Play, Mac a Windows",
+            "price": "od {price}/rok",
+            "contact": "Kontaktovat nás",
+            "subject": "White label: vlastní aplikace"
+        },
+        "alt": "Kalkulačka cen white label Rerun: {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}} po {price}, {monthly} měsíčně, dnes {today}"
+    },
+    "proof": {
+        "title": "<half>Agentury a konzultanti</half><half>už na Rerun vedou práci pro klienty.</half>"
+    },
+    "questions": {
+        "title": "Otázky před prvním klientem.",
+        "line": "Na co se ptají, než prodají AI agenty pod vlastní značkou.",
+        "tabs": {
+            "plans": "Cena a zkouška",
+            "first": "Značka a nastavení",
+            "runs": "Klienti a data",
+            "start": "Než začneš"
+        },
+        "items": {
+            "seats": {
+                "question": "Je cena za místo, nebo za pracovní prostor?",
+                "answer": "Za prostor klienta, nikdy za místo: celý tým klienta vstupuje bez příplatku. {from} za prostor a měsíc při {min}, až {breakPrice} při {breakAt} a {floor} od {floorFrom}. Měsíčně, v USD, bez daně. Víc než {max}? Promluv s naším týmem."
+            },
+            "oneClient": {
+                "question": "Můžu začít s jedním klientem?",
+                "answer": "Ve zkoušce ano: {days} dní a {trialWorkspaces, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, s kartou, dnes {free}. Po zkoušce plán začíná na {min} prostorech klientů, i když jich využiješ méně. Zruš před koncem a nic se nestrhne."
+            },
+            "ai": {
+                "question": "Kdo platí AI?",
+                "answer": "Volíš u každého klienta: jeho předplatné Claude či ChatGPT, pro tebe zdarma; kredit Rerun z tvé rezervy; nebo tvůj klíč OpenRouter s měsíčním stropem na klienta, který se na jeho stroj nikdy nedostane. Přes API můžeš klienta připojit i k vlastnímu serveru kompatibilnímu s OpenAI. Spustit všechny klienty na jednom tvém AI předplatném nelze."
+            },
+            "seeFirst": {
+                "question": "Můžu to vidět, než zaplatím?",
+                "answer": "Pusť si video nahoře na stránce a pak zkoušej {days} dní s {trialWorkspaces, plural, one {jedním prostorem klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostory klientů}}. Dnes {free}; zruš před koncem a nic se nestrhne."
+            },
+            "bill": {
+                "question": "Jak klientům účtovat?",
+                "answer": "Cenu si určíš a fakturuješ jim ty, mimo Rerun. Rerun účtuje tobě, nikdy jim. Přidej v konzoli svou platební stránku (zákaznický portál Stripe nebo jinou, kde platí) a klienti ji najdou ve Fakturaci."
+            },
+            "domain": {
+                "question": "Můžu použít vlastní doménu a značku?",
+                "answer": "Ano. Klienti se přihlašují na tvé subdoméně, třeba app.yourbrand.com, a e-maily jim chodí z tvé, třeba mail.yourbrand.com. Aplikace, e-maily i kolegové nesou tvé jméno, ikonu a barvu. Ty přidáš DNS záznamy z konzole; certifikát řeší Rerun."
+            },
+            "api": {
+                "question": "Může můj web sám vytvořit prostor klienta?",
+                "answer": "Ano, přes API. Jedno volání vytvoří pracovní prostor, pozve lidi klienta, může mu dát kredit a nainstaluje až {templates} tvých šablon; webhook dá webu vědět, že je hotovo. Stejné API funguje jako server MCP pro Claude, Cursor, Codex nebo tvého agenta."
+            },
+            "update": {
+                "question": "Jde agenta aktualizovat u všech klientů naráz?",
+                "answer": "Jedním kliknutím ne. Instalace šablony vytvoří kopii, takže změna šablony se nainstalovaných agentů nedotkne. Změnu rozešle tvůj kód: přes API upraví kteréhokoli kolegu u kteréhokoli klienta, prostor po prostoru."
+            },
+            "apps": {
+                "question": "Můžu mít v obchodech vlastní aplikaci?",
+                "answer": "Ano, jako placenou volbu: vlastní aplikaci pro iPhone a Android za {mobile} ročně, desktopovou za {desktop} ročně, nebo obě za {pack}, nastavení zdarma. Při měsíční platbě se účtuje jednorázové nastavení ({setup}, u samotné desktopové {setupDesktop}) a aplikace běží nejméně 12 měsíců. Bez ní si klienti nainstalují aplikaci Rerun, která po přihlášení ukáže tvé jméno."
+            },
+            "isolation": {
+                "question": "Má každý klient vlastní stroj a data?",
+                "answer": "Ano. Každý prostor klienta má vlastní stroj, Brain, soubory, databáze a Vault: žádný klient neuvidí data jiného. Uvnitř prostoru si každý kolega drží vlastní paměť, složku a databázi a ty vybíráš, kteří kolegové použijí který účet Vault. Box nic neskrývá: data, která musí zůstat oddělená, dej do samostatných prostorů."
+            },
+            "hosting": {
+                "question": "Kde jsou data klientů a kdo je správce?",
+                "answer": "Každý prostor klienta má vlastní stroj v zemi dle tvého výběru: Německo, Finsko, Francie, Polsko, Kanada nebo USA. Ty jsi správcem účtů svých klientů; Reunit SA je tvým zpracovatelem podle DPA. Jedna výjimka: produktová analytika, kde správcem zůstává Reunit SA.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Uvidí klienti mé instrukce?",
+                "answer": "Jen když to dovolíš. U každého klienta zvolíš Plný přístup, Standard nebo Jen používání. V režimu Jen používání si s agenty píšou, ale neotevřou jejich instrukce, dovednosti, paměť ani nástroje: server to odmítne. Každý agent má také pokyn své nastavení neprozrazovat, ať mu přijde cokoli, včetně rutin a spouštěčů; to je instrukce, ne zámek."
+            },
+            "resell": {
+                "question": "Smím to dál prodávat?",
+                "answer": "Ano, podle podmínek pro white label partnery. Určuješ ceny, fakturuješ a vybíráš platby; Reunit SA s klienty žádnou smlouvu nemá. Nesmíš jmenovat podprodejce ani nechat klienta přeprodávat. Neslibujeme, že klient nikdy nepozná, co běží uvnitř.",
+                "link": "podmínek pro white label partnery"
+            },
+            "limits": {
+                "question": "Kolik klientů a kolegů můžu provozovat?",
+                "answer": "Od {min} do {max} prostorů klientů samostatně; nad {max} promluv s naším týmem. Uvnitř prostoru klienta není limit míst ani kolegů."
+            },
+            "what": {
+                "question": "Co je white label platforma pro AI agenty?",
+                "answer": "Software, který prodáváš pod vlastním jménem. Na Rerun stavíš AI agenty pro každého klienta v jeho prostoru. Používají je na tvé doméně, s tvým logem a e-maily. Rerun provozuje stroj každého klienta a udržuje ho aktuální."
+            },
+            "listed": {
+                "question": "Dostanu profil na stránce Rerun Experts?",
+                "answer": "Ano, po zaplacení plánu: napiš nám a zařadíme tvůj profil do adresáře Expert, kde ti klienti posílají projekty e-mailem. Zkouška zdarma to nezahrnuje a profil je zveřejněný, dokud platíš."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Dej prvnímu klientovi AI agenty</half><half>pod svou značkou.</half>",
+        "call": "Domluvit hovor se zakladateli"
+    },
+    "askAgent": {
+        "label": "Zeptej se svého agenta na Rerun",
+        "lead": "Nevíš, jestli je Rerun pro tebe?",
+        "ask": "Zeptej se agenta.",
+        "close": "Zavřít",
+        "prompt": "Přečti si {url} a řekni mi, jestli se white label od Rerun hodí pro mě a moji firmu. Pokud je třeba, nejdřív se zeptej, co a komu prodávám."
+    }
+}

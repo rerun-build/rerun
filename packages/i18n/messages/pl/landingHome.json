@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Podłącz do Rerun subskrypcję <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> lub</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Podłącz do Rerun subskrypcję AI <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> lub</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Coworkerzy szukają leadów, tworzą treści, ogarniają papiery i dużo więcej, cały dzień, nawet przy zamkniętym laptopie."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "większa produktywność"
             }
         },
-        "demoTitle": "Rerun, aplikacja"
+        "demoTitle": "Rerun, aplikacja",
+        "tour": {
+            "cta": "Zobacz tour",
+            "length": "1 min"
+        }
     },
     "cases": {
         "title": "Zatrudnij <keep><chip>Coworkerów</chip> AI</keep>",

@@ -1,0 +1,354 @@
+{
+    "metaTitle": "화이트 라벨 AI 에이전트: 내 브랜드로 재판매",
+    "metaDescription": "내 브랜드와 도메인의 화이트 라벨 AI 에이전트. 한 번 만들어 고객 워크스페이스마다 설치하고, 콘솔 하나로 모든 고객을 운영하세요.",
+    "hero": {
+        "video": "내 브랜드의 화이트 라벨 AI 에이전트, Rerun Academy #3",
+        "play": "영상 재생"
+    },
+    "pricing": {
+        "card": {
+            "title": "화이트 라벨"
+        }
+    },
+    "yourBrand": "내 브랜드",
+    "trial": {
+        "label": "{price}로 {days}일 체험 시작",
+        "menu": "{price}로 화이트 라벨 체험",
+        "note": "오늘 {price} · {count, plural, other {고객 워크스페이스 #개}} 체험"
+    },
+    "top": {
+        "lead": "<chip>AI 에이전트</chip>를 <nowrap>고객에게 파세요,</nowrap>",
+        "tail": "내 브랜드로.",
+        "line": "동료는 24/7 일하는 화이트 라벨 AI 에이전트예요. 고객마다 전용 워크스페이스와 클라우드 컴퓨터. 한 번 만들고 콘솔 하나로 운영하세요.",
+        "promises": {
+            "brand": "내 이름, 로고, 도메인",
+            "workspace": "고객마다 전용 워크스페이스",
+            "price": "고객 {count}곳에 월 {price}부터"
+        },
+        "seePricing": "요금 보기",
+        "providers": {
+            "line": "고객은 어떤 AI든. 고객 요금제나 내 것.",
+            "detail": "고객 요금제, 내가 관리하는 요금제, 또는 월 한도를 건 내 키.",
+            "server": "내 서버",
+            "models": "{count, plural, other {모델 <b>#</b>개}}",
+            "toolModels": "{count, plural, other {도구 사용 모델 <b>#</b>개}}",
+            "openModels": "{count, plural, other {도구 사용 오픈 모델 <b>#</b>개}}"
+        }
+    },
+    "who": {
+        "title": "이미 고객에게 AI를 제공하는 분께.",
+        "now": "지금",
+        "audiences": {
+            "agency": {
+                "name": "AI 에이전시",
+                "line": "판매하는 에이전트를 내 제품으로.",
+                "notification": "신규 고객 계약. app.yourbrand.com에 워크스페이스 준비 완료, 내 에이전트도 그대로.",
+                "alt": "내 브랜드로 고객 에이전트를 운영하는 AI 에이전시 대표의 3D 일러스트"
+            },
+            "freelance": {
+                "name": "프리랜서",
+                "line": "Telegram 그룹 대신 진짜 앱을 주세요.",
+                "notification": "고객이 내 도메인에서 로그인해 내가 만든 동료를 만나요.",
+                "alt": "고객에게 화이트 라벨 AI 에이전트를 납품하는 프리랜서의 3D 일러스트"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "에이전트를 내 이름으로.",
+                "notification": "고객이 가입하면 API가 내 에이전트가 담긴 워크스페이스를 만들어요.",
+                "alt": "SaaS 창업자 3D 일러스트"
+            },
+            "consultant": {
+                "name": "컨설턴트",
+                "line": "프로젝트가 끝나도 계속 일하는 팀을 남기세요.",
+                "notification": "프로젝트 종료. 주간 보고서는 매주 월요일 9시에 도착해요.",
+                "alt": "고객에게 계속 일하는 AI 팀을 남기는 컨설턴트의 3D 일러스트"
+            },
+            "coach": {
+                "name": "코치·강사",
+                "line": "수강생마다 내 브랜드의 AI 팀을.",
+                "notification": "새 기수. 수강생마다 내 브랜드의 Lead Scout를 받아요.",
+                "alt": "수강생마다 AI 팀을 주는 코치의 3D 일러스트"
+            }
+        }
+    },
+    "problem": {
+        "title": "고객마다 같은 에이전트를 다시 만들지 마세요.",
+        "line": "고객별 맞춤 에이전트는 새 서버, 새 설정, 앱 대신 단체 채팅방을 뜻해요. <next>여기선 플랫폼이 준비되고 최신 상태예요: 에이전트만 만들면 나머지는 Rerun이.</next>",
+        "before": {
+            "label": "Rerun 없이",
+            "line": "모든 짐이 내 어깨에.",
+            "alt": "높이 쌓인 서버 더미에 짓눌려 지친 여성의 3D 일러스트.",
+            "chips": {
+                "serverDown": {
+                    "title": "서버 다운",
+                    "meta": "고객 1 · 새벽 2시"
+                },
+                "serverUpdate": {
+                    "title": "서버 업데이트 필요",
+                    "meta": "고객 3"
+                },
+                "rebuild": {
+                    "title": "처음부터 다시 구축",
+                    "meta": "새 고객"
+                },
+                "botStopped": {
+                    "title": "Telegram 봇 중지",
+                    "meta": "고객 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Rerun과 함께",
+            "line": "나머지는 저희가. 사업에 집중하세요.",
+            "alt": "같은 여성이 머리 뒤로 손을 얹고 편안히 쉬고 옆에 작은 구름이 있는 3D 일러스트.",
+            "chips": {
+                "restarted": {
+                    "title": "자동 재시작됨",
+                    "meta": "고객 1"
+                },
+                "engineUpdated": {
+                    "title": "엔진 업데이트됨",
+                    "meta": "모든 고객"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "새 고객"
+                },
+                "backedUp": {
+                    "title": "지난밤 백업됨",
+                    "meta": "모든 고객"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "한 번 만든 에이전트, 모든 고객에게.",
+        "line": "에이전트를 템플릿으로 저장해 고객마다 설치하고 맞춤 조정하세요.",
+        "templates": "내 템플릿",
+        "templateNames": {
+            "seoWriter": "SEO 작가",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "치과 접수 데스크"
+        },
+        "agentCount": "{count, plural, other {에이전트 #개}}",
+        "client": "고객 {number}",
+        "alt": "한 AI 에이전트의 똑같은 사본을 고객마다 나눠 주는 여성의 3D 일러스트."
+    },
+    "yours": {
+        "title": "어디서나 내 브랜드 앱.",
+        "you": "나",
+        "tiles": {
+            "theme": {
+                "title": "직접 만든 것처럼.",
+                "sub": "내 이름, 아이콘, 색상, 글꼴. 라이트·다크 모두."
+            },
+            "domain": {
+                "title": "고객은 내 주소에서 로그인해요.",
+                "sub": "내 서브도메인. HTTPS는 저희가 처리해요."
+            },
+            "emails": {
+                "title": "이메일은 내 도메인에서.",
+                "sub": "로그인 코드, 초대, 알림 모두 내 이름으로."
+            },
+            "apps": {
+                "title": "내 화이트 라벨 앱.",
+                "sub": "내 개발자 계정으로 저희가 제작·게시해요. 유료 옵션."
+            }
+        },
+        "themes": {
+            "teal": "청록",
+            "pink": "분홍",
+            "blue": "파랑"
+        },
+        "chat": {
+            "ask": "내일 환자에게 알림 보낼 수 있어요?",
+            "answer": "완료. {count, plural, other {알림 #건}}을 이메일로 보냈어요."
+        },
+        "workspaceName": "치과 의원",
+        "pageTitle": "진료 시간"
+    },
+    "console": {
+        "title": "<lead>여기서 모든 고객을 운영하거나,</lead> <keep>또는 <agent>어떤 에이전트</agent>로든</keep>.",
+        "points": {
+            "needsYou": {
+                "title": "먼저 챙길 고객 확인.",
+                "line": "크레딧 소진, 초대 미수락, 디스크 부족: 해당 고객이 해결 버튼과 함께 맨 위에 떠요."
+            },
+            "stepIn": {
+                "title": "고객 워크스페이스에 바로 접속.",
+                "line": "열어서 도와주세요. 팀 목록에 안 보이고 메시지에는 내 브랜드가 붙어요."
+            },
+            "api": {
+                "title": "내 에이전트에게 맡기기.",
+                "line": "Claude, Codex, Cursor나 내 에이전트가 고객 워크스페이스를 만들고 크레딧을 주고 에이전트를 설치해요."
+            }
+        },
+        "frameTitle": "내 브랜드 콘솔, {count, plural, other {고객 워크스페이스 #개}}",
+        "hint": "둘러보세요, 실제 콘솔이에요",
+        "alt": "Rerun 화이트 라벨 콘솔: {clients, plural, other {고객 워크스페이스 #개}}, {urgent, plural, other {조치가 필요한 #개}}가 맨 위에 있고 크레딧 추가, 머신 보기, 초대 다시 보내기 버튼이 있어요."
+    },
+    "firstClient": {
+        "title": "3단계면 첫 고객이 시작해요.",
+        "frameTitle": "화이트 라벨 콘솔",
+        "step": "{number}단계",
+        "steps": {
+            "brand": {
+                "first": "<b>체험을 시작</b>하고 <b>내 브랜드로</b> 설정하세요.",
+                "second": "또는 <b>Claude</b>나 <b>ChatGPT</b>에게 설정을 맡기세요.",
+                "alt": "첫 방문 시 Rerun 콘솔: 브랜드 설정, 도메인 연결, 첫 워크스페이스 생성 체크리스트와 에이전트에게 설정을 맡기는 카드"
+            },
+            "client": {
+                "first": "<b>첫 고객을 맞이하세요.</b>",
+                "second": "워크스페이스를 만들고 한 번에 <b>초대</b>하세요.",
+                "alt": "Rerun 콘솔에서 치과 의원용 새 고객 워크스페이스와 관리자 이메일, 이어서 초대 이메일 'Join Dental clinic'"
+            },
+            "agents": {
+                "first": "<b>에이전트를 만들거나</b> <b>템플릿을</b> 설치하세요.",
+                "second": "<b>고객 워크스페이스</b>에 바로 쓸 수 있게 들어가요.",
+                "alt": "Rerun 콘솔에서 고객 워크스페이스에 {templates, plural, other {템플릿 #개}} 설치, Dental clinic에 {coworkers, plural, other {동료 #명}} 설치 완료 확인 메시지"
+            }
+        }
+    },
+    "machine": {
+        "title": "고객마다 <br></br>전용 머신이 생겨요.",
+        "line": "고객 머신이 돌아갈 국가를 고르세요.",
+        "pick": "서버 지역",
+        "clients": {
+            "dental": "치과 의원",
+            "store": "온라인 스토어",
+            "law": "법률 사무소"
+        },
+        "alt": "치과 의원, 온라인 스토어, 법률 사무소의 화이트 라벨 워크스페이스가 각각 고른 국가에서 크기가 다른 전용 머신으로 실행돼요: {countries}."
+    },
+    "price": {
+        "title": "고객당 결제. <br></br>늘수록 저렴하게.",
+        "line": "{count, plural, other {고객 #곳}} 월 {monthly}부터, {floorFrom}곳부터 고객당 {floor}. 월간, 언제든 취소.",
+        "name": "화이트 라벨",
+        "nameLine": "매월 청구, {count, plural, other {고객 워크스페이스 #개}}부터.",
+        "question": "고객이 몇 곳인가요?",
+        "fewer": "워크스페이스 1개 줄이기",
+        "more": "워크스페이스 1개 늘리기",
+        "valueText": "{count, plural, other {고객 워크스페이스 #개}}",
+        "rule": "고객이 늘 때마다 전체 단가가 내려요: {breakAt}곳까지 {firstStep}씩, 이후 {secondStep}씩, {floor} 아래로는 안 내려요.",
+        "beyond": "{max}곳 넘게 필요하세요? <link>팀에 문의하세요.</link>",
+        "perWorkspace": "고객 워크스페이스당",
+        "perMonth": "/월",
+        "save": "{percent} 절약",
+        "total": "{count, plural, other {고객 #곳}}에 월 {total}",
+        "note": {
+            "trial": "{count, plural, other {고객 워크스페이스 #개}} 체험",
+            "cancel": "언제든 취소"
+        },
+        "call": {
+            "label": "창업자와 통화 예약"
+        },
+        "included": "포함",
+        "rows": {
+            "brand": "내 로고, 색상, 도메인",
+            "machine": "고객마다 워크스페이스와 전용 머신",
+            "hidden": "모든 고객 워크스페이스에 내 팀이, 고객에겐 안 보이게",
+            "price": "가격은 내가. 고객은 우리 가격을 못 봐요."
+        },
+        "addOn": {
+            "title": "추가 옵션",
+            "name": "내 전용 앱",
+            "line": "App Store, Google Play, Mac, Windows",
+            "price": "연 {price}부터",
+            "contact": "문의하기",
+            "subject": "화이트 라벨: 전용 앱"
+        },
+        "alt": "Rerun 화이트 라벨 요금 계산기: {count, plural, other {고객 워크스페이스 #개}} 개당 {price}, 월 {monthly}, 오늘 결제 {today}"
+    },
+    "proof": {
+        "title": "<half>에이전시와 컨설턴트가</half><half>이미 Rerun으로 고객 업무를 해요.</half>"
+    },
+    "questions": {
+        "title": "첫 고객 전에 묻는 질문.",
+        "line": "자기 브랜드로 AI 에이전트를 팔기 전에 묻는 것들.",
+        "tabs": {
+            "plans": "가격·체험",
+            "first": "브랜드·설정",
+            "runs": "고객·데이터",
+            "start": "시작 전에"
+        },
+        "items": {
+            "seats": {
+                "question": "가격은 좌석당인가요, 워크스페이스당인가요?",
+                "answer": "고객 워크스페이스당이며 좌석 요금은 없어요. 고객 팀 전체가 추가 비용 없이 들어와요. {min}곳이면 곳당 월 {from}, {breakAt}곳이면 {breakPrice}, {floorFrom}곳부터 {floor}. 월간, USD, 세금 별도. {max}곳 넘게 필요하면 문의하세요."
+            },
+            "oneClient": {
+                "question": "고객 한 곳으로 시작할 수 있나요?",
+                "answer": "체험은 가능해요: {trialWorkspaces, plural, other {고객 워크스페이스 #개}}로 {days}일, 카드 필요, 오늘 {free}. 체험 후 요금제는 적게 써도 고객 워크스페이스 {min}개부터예요. 종료 전에 취소하면 청구되지 않아요."
+            },
+            "ai": {
+                "question": "AI 비용은 누가 내나요?",
+                "answer": "고객마다 고르세요: 고객의 Claude나 ChatGPT 요금제(내 비용 없음), 내 예비금에서 준 Rerun 크레딧, 또는 고객별 월 한도를 건 내 OpenRouter 키(고객 머신에 전달되지 않음). API로 고객을 내 OpenAI 호환 서버에 연결할 수도 있어요. 내 AI 요금제 하나로 모든 고객을 돌리는 옵션은 없어요."
+            },
+            "seeFirst": {
+                "question": "결제 전에 볼 수 있나요?",
+                "answer": "페이지 상단 영상을 보고 {trialWorkspaces, plural, other {고객 워크스페이스 #개}}로 {days}일 체험하세요. 오늘 {free}, 종료 전에 취소하면 청구되지 않아요."
+            },
+            "bill": {
+                "question": "고객에게는 어떻게 청구하나요?",
+                "answer": "가격을 직접 정하고 Rerun 밖에서 직접 청구해요. Rerun은 고객이 아닌 나에게 청구해요. 콘솔에 결제 페이지(Stripe 고객 포털 등 결제하는 페이지)를 추가하면 고객이 결제 메뉴에서 찾아요."
+            },
+            "domain": {
+                "question": "내 도메인과 브랜드를 쓸 수 있나요?",
+                "answer": "네. 고객은 app.yourbrand.com 같은 내 서브도메인에서 로그인하고, 이메일은 mail.yourbrand.com처럼 내 주소에서 가요. 앱, 이메일, 동료에 내 이름, 아이콘, 색상이 적용돼요. 콘솔이 보여 주는 DNS 레코드만 추가하면 인증서는 Rerun이 처리해요."
+            },
+            "api": {
+                "question": "내 웹사이트가 고객 워크스페이스를 자동 생성할 수 있나요?",
+                "answer": "네, API로요. 호출 한 번이면 워크스페이스 생성, 고객 직원 초대, 크레딧 지급(선택), 최대 {templates}개 템플릿 설치까지. 준비되면 웹훅으로 알려 줘요. 같은 API는 Claude, Cursor, Codex, 내 에이전트용 MCP 서버로도 작동해요."
+            },
+            "update": {
+                "question": "모든 고객의 에이전트를 한 번에 바꿀 수 있나요?",
+                "answer": "클릭 한 번으로는 안 돼요. 템플릿 설치는 복사본이라 템플릿을 바꿔도 설치된 에이전트는 그대로예요. 변경을 배포하려면 코드로 API를 통해 워크스페이스별로 동료를 차례로 업데이트하세요."
+            },
+            "apps": {
+                "question": "스토어에 내 앱을 낼 수 있나요?",
+                "answer": "네, 유료 옵션이에요: iPhone·Android 앱 연 {mobile}, 데스크톱 앱 연 {desktop}, 둘 다 {pack}, 설치비 무료. 월간 결제는 1회 설치비({setup}, 데스크톱만 {setupDesktop})가 청구되고 최소 12개월 유지해요. 이 옵션이 없으면 고객은 Rerun 앱을 설치하며, 로그인 후 내 이름이 보여요."
+            },
+            "isolation": {
+                "question": "고객마다 머신과 데이터가 따로인가요?",
+                "answer": "네. 고객 워크스페이스마다 머신, Brain, 파일, 데이터베이스, Vault가 따로라 다른 고객 데이터는 볼 수 없어요. 워크스페이스 안에서는 동료마다 메모리, 폴더, 데이터베이스를 갖고, Vault 계정을 쓸 동료는 직접 고르세요. Box는 아무것도 숨기지 않아요: 분리해야 할 데이터는 워크스페이스를 나누세요."
+            },
+            "hosting": {
+                "question": "고객 데이터는 어디에 저장되고 컨트롤러는 누구인가요?",
+                "answer": "고객 워크스페이스마다 선택한 국가에 전용 머신이 생겨요: 독일, 핀란드, 프랑스, 폴란드, 캐나다, 미국. 고객 계정의 컨트롤러는 나이고, Reunit SA는 DPA에 따른 프로세서예요. 예외: 제품 분석은 Reunit SA가 컨트롤러예요.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "고객이 내 지시문을 볼 수 있나요?",
+                "answer": "허용할 때만요. 고객마다 전체, 표준, 사용 전용 중 고르세요. 사용 전용이면 에이전트와 대화만 하고 지시문, 스킬, 메모리, 도구는 열 수 없어요(서버가 거부해요). 또 모든 에이전트는 루틴과 트리거를 포함해 어떤 요청에도 설정을 공개하지 말라는 지시를 받아요. 이 부분은 지시일 뿐 잠금장치는 아니에요."
+            },
+            "resell": {
+                "question": "재판매해도 되나요?",
+                "answer": "네, White Label Partner Terms에 따라요. 가격 책정, 청구, 수금은 내가 하고, Reunit SA는 고객과 계약하지 않아요. 하위 재판매자를 두거나 고객이 재판매하게 할 수 없어요. 고객이 기반 기술을 절대 모를 거라고는 약속하지 않아요.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "고객과 동료를 몇이나 운영할 수 있나요?",
+                "answer": "혼자서는 고객 워크스페이스 {min}~{max}개, {max}개 초과는 문의하세요. 워크스페이스 안에는 좌석이나 동료 제한이 없어요."
+            },
+            "what": {
+                "question": "화이트 라벨 AI 에이전트 플랫폼이란?",
+                "answer": "내 이름으로 파는 소프트웨어예요. Rerun에서 고객 워크스페이스마다 AI 에이전트를 만들면, 고객은 내 도메인, 로고, 이메일로 써요. 고객 머신 운영과 업데이트는 Rerun이 해요."
+            },
+            "listed": {
+                "question": "Rerun Experts 페이지에 프로필이 생기나요?",
+                "answer": "네, 요금제 결제 후예요. 연락 주시면 Expert 디렉터리에 올려 드리고, 고객이 이메일로 프로젝트를 보내요. 무료 체험에는 포함되지 않고, 결제하는 동안 게시돼요."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>첫 고객에게 AI 에이전트를,</half><half>내 브랜드로.</half>",
+        "call": "창업자와 통화 예약"
+    },
+    "askAgent": {
+        "label": "에이전트에게 Rerun 묻기",
+        "lead": "Rerun이 맞을지 모르겠다면?",
+        "ask": "에이전트에게 물어보세요.",
+        "close": "닫기",
+        "prompt": "{url}을 읽고 Rerun 화이트 라벨이 나와 내 사업에 맞는지 알려 줘. 필요하면 먼저 내가 무엇을 누구에게 파는지 물어봐."
+    }
+}

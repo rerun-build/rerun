@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "요금제",
+        "title": "<line>모든 <chip>동료</chip> 포함,</line> <line>이미 결제 중인 AI로.</line>",
+        "line": "Pro는 내 비즈니스용. 화이트 라벨은 Rerun을 내 이름으로. Enterprise는 맞춤 구축.",
+        "trialLine": "Pro와 화이트 라벨은 {trialDays}일 체험으로 시작해요. 오늘 {free}, {trialDays}일째 전에 취소하면 0원이에요.",
+        "billingPeriod": "결제 주기",
+        "monthly": "월간",
+        "yearly": "연간",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/월",
+        "recommended": "추천",
+        "included": "포함",
+        "addOnsTitle": "선택 추가 옵션",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{per, select, number {번호} other {계정}}당 {interval, select, yearly {연} other {월}} {price}",
+        "pro": {
+            "name": "Pro",
+            "line": "내 비즈니스를 위해: 팀과 동료가 함께.",
+            "monthlyNote": "워크스페이스당, 매월 청구.",
+            "yearlyNote": "연 1회 {total} 청구, {saving} 절약.",
+            "cta": "{free}로 {trialDays}일 체험 시작",
+            "terms": "오늘 {free}, 이후 월 {price}. 언제든 취소.",
+            "yearlyTerms": "오늘 {free}, 이후 연 {total}. 언제든 취소.",
+            "rows": {
+                "models": "원하는 AI를 그대로",
+                "unlimited": "동료, 실행, 좌석 무제한",
+                "machine": "24/7 켜진 전용 머신",
+                "apps": "앱 {connectors}개, MCP와 API",
+                "chat": "Slack과 Telegram 속 동료",
+                "devices": "Mac, Windows, iPhone, Android 앱",
+                "credits": "매월 Rerun 크레딧 {credits}"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "무제한 항목",
+                    "title": "무제한 항목",
+                    "lines": {
+                        "1": "동료와 팀원: 제한도 좌석 요금도 없어요.",
+                        "2": "실행: 세지 않고, 건당 요금도 없어요.",
+                        "3": "동료가 쓰는 양은 AI 요금제(자체 한도)나 Rerun 크레딧에서 나가요."
+                    }
+                },
+                "machine": {
+                    "open": "동료가 일하는 곳",
+                    "lines": {
+                        "1": "워크스페이스 전용 클라우드 컴퓨터({machine}). 노트북을 닫아도 밤낮없이 켜져 있어요.",
+                        "2": "더 큰 사양은 아래에."
+                    }
+                },
+                "chat": {
+                    "open": "Slack·Telegram 연동 방식",
+                    "lines": {
+                        "1": "동료가 별도 앱으로 Slack에 들어와요. 멘션하거나 DM하면 스레드에 답해요.",
+                        "2": "동료마다 Telegram 봇이 생겨요. 개인·그룹 채팅에서 글이나 음성 메시지를 보내면 같은 채팅에 답해요."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "동료가 내 LinkedIn으로 영업해요: 메시지, 초대, 프로필 검색. 답장이 오면 깨어나요."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "동료가 내 WhatsApp 번호로 답해요: 글, 파일, 음성 메시지. 새 메시지에 깨어나요."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "화이트 라벨",
+            "line": "자기 이름으로 고객에게 AI를 파는 분께.",
+            "from": "최저",
+            "note": "고객 워크스페이스 {min}개부터 개당 {start}, {floorFrom}개부터 {floor}. 월간.",
+            "monthlyOnly": "월간 결제만",
+            "page": "화이트 라벨 페이지 보기",
+            "rows": {
+                "brand": "내 브랜드로 쓰는 화이트 라벨",
+                "workspaces": "고객마다 전용 워크스페이스",
+                "buildOnce": "한 번 만들어 모든 고객에게 설치",
+                "unlimited": "고객당 동료와 사용자 무제한",
+                "access": "고객이 볼 범위 설정",
+                "ai": "고객 AI 요금제나 내 크레딧으로",
+                "billing": "고객은 내 가격으로 내게 결제"
+            },
+            "info": {
+                "brand": {
+                    "open": "브랜드가 적용되는 곳",
+                    "lines": {
+                        "1": "앱, 이메일, 모든 동료에 내 이름, 로고, 색상, 도메인, 지원 이메일이 적용돼요.",
+                        "2": "전용 휴대폰·데스크톱 앱은 아래 참고."
+                    }
+                },
+                "access": {
+                    "open": "고객이 보는 범위",
+                    "lines": {
+                        "1": "전체, 표준, 사용 전용.",
+                        "2": "동료 설정을 편집, 보기, 숨김 중에서 지정."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "내 브랜드 모바일 앱",
+                    "price": "연 {price} · iPhone·Android",
+                    "info": "내 이름, 아이콘, 색상으로 App Store와 Google Play에 올려요. 제작·테스트·게시는 저희가, D-U-N-S 번호와 Apple·Google 계정은 직접 준비해 주세요."
+                },
+                "desktop": {
+                    "label": "내 브랜드 데스크톱 앱",
+                    "price": "연 {price} · Mac·Windows·Linux",
+                    "info": "내 이름, 아이콘, 색상의 Mac, Windows, Linux 앱. 제작·테스트는 저희가, Windows 앱 서명은 직접 해 주세요."
+                },
+                "note": "두 앱 모두 연 {both}, 설치비({setup}) 무료. 또는 월 {bothMonthly}, 설치비 1회 청구와 {commitmentMonths}개월 약정."
+            },
+            "cta": "{free}로 {trialDays}일 체험 시작"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "자체 인프라와 보안 요건이 있는 조직용.",
+            "price": "맞춤",
+            "note": "요구 사항에 맞춰 함께 구축해요.",
+            "cta": "문의하기",
+            "terms": "{email}로 문의",
+            "lead": "Pro의 모든 것, 그리고:",
+            "rows": {
+                "hosting": "셀프 호스팅 또는 전용 서버",
+                "sso": "싱글 사인온(SSO)",
+                "sla": "가동률 SLA",
+                "support": "전담 지원"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "크레딧 사용처",
+                "title": "크레딧은 선택 사항",
+                "subtitle": "내 AI를 쓰면 AI에는 크레딧이 안 들어요.",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun 자체 AI",
+                        "detail": "Claude 모델 사용"
+                    },
+                    "data": {
+                        "label": "유료 데이터",
+                        "detail": "업무 이메일, SEO, 소셜 프로필"
+                    }
+                },
+                "spends": "크레딧",
+                "docs": "크레딧 작동 방식"
+            },
+            "clientCredit": {
+                "open": "AI 비용은 누가 내나",
+                "title": "크레딧 미포함",
+                "subtitle": "고객은 각자 ChatGPT나 Claude 요금제로 로그인하거나 내가 준 크레딧을 써요. 요금제 하나를 여러 고객이 나눠 쓸 수 없어요.",
+                "rows": {
+                    "reserve": {
+                        "label": "크레딧 예비금",
+                        "detail": "{min}~{max}, 만료 없음"
+                    },
+                    "key": {
+                        "label": "내 OpenRouter 키",
+                        "detail": "고객별 월 한도 설정"
+                    }
+                },
+                "docs": "고객 크레딧 작동 방식"
+            }
+        }
+    },
+    "grid": {
+        "title": "모든 요금제를 한 줄씩 비교.",
+        "line": "Rerun의 모든 기능을 요금제별로. 새 기능이 나오면 표가 자동 업데이트돼요.",
+        "show": "요금제",
+        "groups": {
+            "plan": "요금제",
+            "brand": "내 브랜드",
+            "features": "모든 동료가 할 수 있는 일",
+            "extras": "유료 추가 옵션",
+            "trust": "보안과 지원",
+            "new": "새 기능"
+        },
+        "extrasNote": "추가 옵션은 연간 할인 없음.",
+        "seeFeatures": "기능 {count}개 모두 보기",
+        "hideFeatures": "기능 접기",
+        "newBadge": "신규",
+        "unlimited": "무제한",
+        "onRequest": "요청 시",
+        "custom": "맞춤",
+        "included": "포함",
+        "notIncluded": "미포함",
+        "optional": "선택",
+        "optionalChiefOfStaff": "기본은 꺼짐. 고객별로 켜요.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "무료 체험",
+                    "info": "카드 등록으로 체험 시작, 오늘 청구액 {free}. {trialDays}일째 전에 취소하면 0원.",
+                    "pro": "{days, plural, other {#일}} · {coworkers, plural, other {동료 #명}} · 크레딧 {credits}",
+                    "whiteLabel": "{days, plural, other {#일}} · {workspaces, plural, other {고객 워크스페이스 #개}}"
+                },
+                "coworkers": {
+                    "label": "동료",
+                    "info": "필요한 만큼 동료를 만드세요. 체험 중엔 {count}명이 동시에 일해요."
+                },
+                "team": {
+                    "label": "팀원",
+                    "info": "함께 일하는 모두를 초대하세요. 좌석 요금은 없어요."
+                },
+                "runs": {
+                    "label": "실행",
+                    "info": "동료는 24시간 매일 일해요. 실행 횟수는 세지 않아요."
+                },
+                "workspaces": {
+                    "label": "워크스페이스",
+                    "info": "워크스페이스 하나는 사업 하나: 동료, 사람, 앱, 클라우드 머신.",
+                    "whiteLabel": "{min}~{max}+"
+                },
+                "credits": {
+                    "label": "포함된 Rerun 크레딧",
+                    "info": "크레딧은 Rerun 모델과 유료 데이터에 써요. 내 AI를 쓰는 동료는 소모하지 않아요.",
+                    "pro": "월 {credits}",
+                    "whiteLabel": "별도 구매, {price}부터"
+                },
+                "ownAi": {
+                    "label": "내 AI 연결",
+                    "info": "ChatGPT, Claude, Grok, Microsoft 365 Copilot으로 로그인하거나 API 키 추가."
+                },
+                "machine": {
+                    "label": "24/7 전용 머신",
+                    "info": "워크스페이스 전용 클라우드 컴퓨터. 노트북을 닫아도 밤낮없이 켜져 있어요.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "더 큰 머신",
+                    "info": "무거운 작업엔 더 큰 성능을. Small은 포함, Medium과 Large는 월 결제.",
+                    "cell": "월 +{medium} 또는 +{large}"
+                },
+                "apps": {
+                    "label": "앱",
+                    "info": "앱 {count}개 이상 포함, 그 외 도구는 MCP나 API로.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack과 Telegram",
+                    "info": "동료가 별도 앱으로 Slack에 들어오거나 자체 Telegram 봇을 받아요. 추가 비용 없음."
+                },
+                "nativeApps": {
+                    "label": "Mac, Windows, iPhone, Android 앱",
+                    "info": "컴퓨터나 휴대폰에서 동료와 일하세요."
+                },
+                "templates": {
+                    "label": "템플릿",
+                    "info": "라이브러리의 모든 템플릿 포함."
+                },
+                "billing": {
+                    "label": "결제",
+                    "info": "결제 메뉴에서 언제든 취소.",
+                    "pro": "월간 또는 연간",
+                    "whiteLabel": "월간"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "내 이름과 로고",
+                    "info": "고객은 웹 앱에서 내 이름과 로고를 봐요."
+                },
+                "domain": {
+                    "label": "내 도메인",
+                    "info": "고객은 내 웹 주소에서 앱을 열어요."
+                },
+                "emails": {
+                    "label": "내 도메인 이메일",
+                    "info": "초대와 알림이 내 도메인에서 고객에게 가요."
+                },
+                "clients": {
+                    "label": "고객 워크스페이스",
+                    "info": "{min}개면 개당 {from}, {breakAt}개면 {breakPrice}, {floorFrom}개부터 {floor}. {max}개 초과는 문의.",
+                    "cell": "개당 {from}~{floor}"
+                },
+                "console": {
+                    "label": "통합 콘솔",
+                    "info": "모든 고객을 한곳에서 확인하고 관리."
+                },
+                "templates": {
+                    "label": "모든 고객용 템플릿",
+                    "info": "동료를 한 번 만들고 어느 고객 워크스페이스에든 복사 설치."
+                },
+                "access": {
+                    "label": "고객별 접근 권한",
+                    "info": "고객마다 볼 수 있고 바꿀 수 있는 범위를 선택."
+                },
+                "api": {
+                    "label": "조직 API와 웹훅",
+                    "info": "내 도구에서 고객 워크스페이스를 만들고 운영."
+                },
+                "apps": {
+                    "label": "브랜드 앱",
+                    "info": "휴대폰과 컴퓨터에 내 앱. 모바일 연 {mobile}, 데스크톱 {desktop}, 둘 다 {pack}, 설치비({setup}) 무료. 또는 {commitmentMonths}개월 약정 월간 결제: 모바일 {mobileMonthly}, 데스크톱 {desktopMonthly}, 둘 다 {packMonthly}, 설치비 1회 추가({setup}, 데스크톱만 {desktopSetup}).",
+                    "cell": "연 {price}부터"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "동료가 내 LinkedIn 계정으로 일해요. 계정당.",
+                    "cell": "계정당 월 {price}"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "동료가 내 WhatsApp 번호로 사람들과 대화해요. 번호당.",
+                    "cell": "번호당 월 {price}"
+                },
+                "storage": {
+                    "label": "추가 저장 공간",
+                    "info": "워크스페이스 머신에 공간 추가. 팩당 월 결제.",
+                    "cell": "{size} GB당 월 {price}"
+                },
+                "pack": {
+                    "label": "크레딧 팩",
+                    "info": "{price}에 크레딧 {credits}, 1회 결제. 만료 없음.",
+                    "cell": "{price} = 크레딧 {credits}"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "워크스페이스별 전용 머신",
+                    "info": "워크스페이스마다 다른 고객과 분리된 전용 머신에서 실행돼요."
+                },
+                "backups": {
+                    "label": "매일 밤 백업",
+                    "info": "워크스페이스는 매일 밤 백업돼요."
+                },
+                "twoStep": {
+                    "label": "2단계 인증",
+                    "info": "로그인 2단계 인증으로 모든 계정을 보호해요."
+                },
+                "openSource": {
+                    "label": "오픈 소스",
+                    "info": "Rerun 코드는 AGPL-3.0으로 공개돼요."
+                },
+                "selfHosted": {
+                    "label": "셀프 호스팅 설치 지원",
+                    "info": "내 서버에서 Rerun 실행, 설치를 함께해요."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "팀은 회사 ID 제공업체로 로그인해요."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "가동률과 응답 시간을 서면으로 약속해요."
+                },
+                "support": {
+                    "label": "전담 지원",
+                    "info": "Rerun 개발팀과 직접 연결돼요."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "크레딧, 요금제, 화이트 라벨을 쉽게.",
+        "tabs": {
+            "whiteLabel": "화이트 라벨"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Rerun을 쓰려면 크레딧을 내야 하나요?",
+                "answer": "아니요. 내 AI 요금제나 API 키를 쓰면 동료의 모델 크레딧은 들지 않아요. 크레딧은 Rerun 자체 AI, 업무 이메일 같은 유료 데이터, 미디어, X 게시물에만 써요. Pro에는 매월 {credits}이 포함돼요.",
+                "link": "유료 데이터"
+            },
+            "runOut": {
+                "question": "크레딧이 다 떨어지면 어떻게 되나요?",
+                "answer": "Rerun AI와 유료 데이터는 다음 달 크레딧 {credits}이 들어오거나 팩 추가 전까지 멈춰요. 팩은 {packCredits} 크레딧에 {packPrice}부터. 내 AI를 쓰는 동료는 계속 일해요.",
+                "link": "팩 추가"
+            },
+            "rollOver": {
+                "question": "남은 크레딧은 이월되나요?",
+                "answer": "Pro 크레딧 {credits}은 매월 초기화돼요. 팩은 만료가 없고 그달 크레딧을 다 쓴 뒤 사용돼요. 체험 크레딧 {trialCredits}도 만료 없이 Pro 시작 후에도 남아요."
+            },
+            "perWhat": {
+                "question": "사람, 동료, 실행 중 무엇에 요금이 붙나요?",
+                "answer": "워크스페이스당이에요: 월 {price} 또는 연 {yearly}(월 {yearlyMonthly}). 팀 전원, 모든 동료와 템플릿이 포함돼요. 실행은 세지 않아요."
+            },
+            "severalBusinesses": {
+                "question": "사업이 여러 개예요. 요금제도 각각 필요한가요?",
+                "answer": "네, 워크스페이스마다 Pro 하나예요. 각각 클라우드 컴퓨터, 동료, 크레딧, 청구서가 있고 로그인 하나로 전환해요. 고객에게 Rerun을 판매하시나요? 화이트 라벨 탭을 보세요."
+            },
+            "extras": {
+                "question": "추가 비용은요?",
+                "answer": "직접 추가한 것만요: LinkedIn Pro는 계정당 월 {linkedinPrice}, WhatsApp Pro는 번호당 {whatsappPrice}. Medium 머신은 월 +{medium}, Large는 +{large}, 저장 공간은 {storageSize} GB당 {storage}. 데이터와 미디어는 크레딧을 써요."
+            },
+            "taxes": {
+                "question": "가격에 세금이 포함되나요?",
+                "answer": "표시 가격은 세금 별도예요. 국가에 따라 부가가치세나 판매세가 결제 시 추가돼요. 청구서용 VAT 번호나 사업자 번호는 결제 메뉴에 추가하세요."
+            },
+            "trial": {
+                "question": "무료 체험은 어떻게 진행되나요?",
+                "answer": "{trialDays, plural, other {#일}}, 오늘 {free}. 카드를 등록하며, 취소하지 않으면 체험 종료 후 월 {price}의 Pro가 시작돼요. 크레딧 {trialCredits}과 동시 실행 동료 {trialCoworkers}명이 제공돼요. 종료 전에 취소하면 0원이에요."
+            },
+            "cancel": {
+                "question": "언제든 취소할 수 있나요?",
+                "answer": "네, 결제 메뉴에서요. 이유를 묻고 확인해요. 결제한 기간이 끝날 때까지 동료는 계속 일하고, 워크스페이스는 돌아올 때를 위해 {keptDays}일 보관해요.",
+                "link": "결제 메뉴에서"
+            },
+            "ownKey": {
+                "question": "API 키, OpenRouter, 로컬 모델도 되나요?",
+                "answer": "네. Anthropic, OpenAI, Google 키, OpenRouter, OpenCode, Azure, 또는 Ollama·LM Studio의 오픈 소스 모델을 연결하세요. 내 키를 쓰면 모델에 Rerun 크레딧이 들지 않아요."
+            },
+            "machine": {
+                "question": "클라우드 컴퓨터가 포함되나요? 성능이 더 필요하면요?",
+                "answer": "네. 워크스페이스 전용 클라우드 컴퓨터를 모든 동료가 함께 써요. Small 포함: {vcpus} vCPU, 메모리 {memory} GB, 디스크 {disk} GB. Medium은 월 +{medium}, Large는 +{large}."
+            },
+            "selfHost": {
+                "question": "Rerun을 직접 호스팅할 수 있나요?",
+                "answer": "네. Rerun은 AGPL 오픈 소스이며 셀프 호스팅은 무료예요. 전용 서버, SSO, 가동률 SLA는 Enterprise 견적으로: {email}."
+            },
+            "whiteLabel": {
+                "question": "고객에게 AI를 제공해요. 내 브랜드로 Rerun을 팔 수 있나요?",
+                "answer": "네, 화이트 라벨로 가능해요: 내 도메인, 로고, 테마의 Rerun. 고객마다 전용 워크스페이스와 머신이 있고, 콘솔 하나로 모두 운영해요. 고객 수 기준의 별도 월 요금제예요.",
+                "link": "화이트 라벨"
+            },
+            "whiteLabelCost": {
+                "question": "화이트 라벨 비용은 얼마인가요?",
+                "answer": "고객 워크스페이스당 월 요금, {min}개부터: {min}개면 개당 {from}(월 {minTotal}), {breakAt}개면 {breakPrice}, {floorFrom}개부터 {floor}. {max}개 초과는 문의하세요. 좌석 요금 없음. 월간만, USD 세금 별도."
+            },
+            "whiteLabelTrial": {
+                "question": "체험하거나 고객 한 곳으로 시작할 수 있나요?",
+                "answer": "{trialWorkspaces, plural, other {고객 워크스페이스 #개}}로 {trialDays, plural, other {#일}} 체험하세요: 오늘 {free}, 카드 필요. 체험 후 화이트 라벨은 고객 워크스페이스 {min}개부터이며, 남는 것은 팀이나 데모에 쓸 수 있어요. 약정도 설치비도 없어요."
+            },
+            "whiteLabelAi": {
+                "question": "AI 비용은 누가 내나요?",
+                "answer": "고객마다 고르세요. 고객이 자기 ChatGPT, Claude, Grok 요금제로 로그인하거나, 내가 채운 크레딧 예비금(결제당 {reserveMin}~{reserveMax})을 쓰거나, 내 OpenRouter 키로 실행해요. 크레딧은 포함되지 않아요."
+            },
+            "whiteLabelBill": {
+                "question": "고객에게는 어떻게 청구하나요?",
+                "answer": "가격을 직접 정하고 직접 청구해요. Rerun은 고객이 아닌 나에게 청구하며, 고객은 내 지불액을 볼 수 없어요. 앱에서 내 결제 페이지를 연결할 수 있어요."
+            },
+            "whiteLabelApps": {
+                "question": "고객이 내 이름의 앱을 쓸 수 있나요?",
+                "answer": "고객 워크스페이스는 휴대폰에서 내 주소로 열려요. 내 이름의 스토어 앱은 연간 결제 시 설치비 무료: 모바일(iPhone·Android) {mobile}, 데스크톱(Mac, Windows, Linux) {desktop}, 둘 다 {pack}. 월간은 {commitmentMonths}개월 약정에 설치비 1회: 월 {mobileMonthly}, {desktopMonthly}, {packMonthly}. 저희가 제작·제출해요",
+                "link": "저희가 제작·제출해요"
+            },
+            "appSumo": {
+                "question": "AppSumo 딜에 화이트 라벨이 포함되나요?",
+                "answer": "아니요. 화이트 라벨은 별도 월 요금제예요. AppSumo 딜은 자체 워크스페이스에 남으며 화이트 라벨 조직에 합칠 수 없어요."
+            }
+        }
+    },
+    "seo": {
+        "title": "요금제",
+        "breadcrumbHome": "홈",
+        "pageTitle": "Rerun 요금: Pro {price}부터, 화이트 라벨 {whiteLabelFrom}",
+        "summary": "노트북을 닫아도 종일 일하는 AI 동료. Pro 월 {price}, 화이트 라벨 {whiteLabelFrom}부터. 모든 요금제는 {free}로 {trialDays}일 체험.",
+        "imageAlt": "모든 동료 포함, 이미 결제 중인 AI로."
+    },
+    "socialApps": {
+        "details": "{app}로 동료가 할 수 있는 일",
+        "can": {
+            "linkedin_slot": {
+                "search": "사람 검색, 프로필 읽기",
+                "invite": "초대 보내기와 수락",
+                "message": "메시지 전송, 모든 대화 읽기",
+                "post": "게시, 댓글, 반응"
+            },
+            "whatsapp_slot": {
+                "send": "메시지, 파일, 음성 메시지 전송",
+                "reply": "모든 채팅 읽고 답장",
+                "check": "WhatsApp 번호 확인"
+            }
+        }
+    },
+    "credits": {
+        "title": "Rerun 크레딧으로 사는 것.",
+        "line": "보통 다른 도구를 사야 할 데이터와 미디어를 쓴 만큼만. 추가 구독 없이.",
+        "items": {
+            "leads": {
+                "title": "리드",
+                "body": "업무 이메일, 전화번호, 회사 데이터가 있는 잠재 고객."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "검색량, 키워드 아이디어, 백링크, Google 결과, 지역 업체."
+            },
+            "social": {
+                "title": "소셜",
+                "body": "LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit의 공개 프로필과 게시물."
+            },
+            "media": {
+                "title": "미디어",
+                "body": "영상 컷, 사운드 영상, 음악, 이미지. 만들어진 것만 청구.",
+                "note": "추가 계정 불필요",
+                "album": "Night Drive",
+                "length": "0:08"
+            }
+        },
+        "instead": "대체 대상",
+        "packs": {
+            "monthlyKicker": "Pro 매월 제공",
+            "meter": "Rerun 크레딧",
+            "left": "남음",
+            "monthly": "매월 {credits}, 월별 초기화",
+            "fromPacks": "팩 크레딧은 만료 없음",
+            "packKicker": "더 필요하면 팩 추가",
+            "pick": "팩 금액",
+            "result": "크레딧, {price}에 1회 결제",
+            "foot": "{credits} 크레딧 = {price} · 체험 크레딧 {trialCredits}은 Pro 시작 후에도 남아요.",
+            "docs": "크레딧 작동 방식",
+            "ownAi": "내 AI 연결"
+        }
+    }
+}

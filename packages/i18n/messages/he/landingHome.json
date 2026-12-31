@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "מחברים ל-Rerun את מנוי <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> או</keep> <copilot>Microsoft 365 Copilot</copilot> שלך.",
+            "plans": "מחברים ל-Rerun את מנוי ה-AI שלכם ב-<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> או</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "העמיתים שלך מוצאים לידים, יוצרים תוכן, מטפלים באדמיניסטרציה ועוד, כל היום, גם כשהמחשב סגור."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "יותר פרודוקטיביות"
             }
         },
-        "demoTitle": "Rerun, האפליקציה"
+        "demoTitle": "Rerun, האפליקציה",
+        "tour": {
+            "cta": "לצאת לסיור",
+            "length": "דקה"
+        }
     },
     "cases": {
         "title": "לגייס <keep><chip>עמיתים</chip> מבוססי AI</keep>",

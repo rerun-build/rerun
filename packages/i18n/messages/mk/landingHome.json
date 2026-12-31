@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "Поврзи ја со Rerun твојата AI претплата за <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> или</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Поврзи ја твојата AI претплата за <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><gemini>Gemini</gemini>,</keep> <keep><grok>Grok</grok> или</keep> <copilot>Microsoft 365 Copilot</copilot> со Rerun.",
             "work": "Твоите колеги наоѓаат клиенти, создаваат содржини, ја средуваат администрацијата и уште многу, цел ден, и со затворен лаптоп."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "поголема продуктивност"
             }
         },
-        "demoTitle": "Апликацијата Rerun"
+        "demoTitle": "Апликацијата Rerun",
+        "tour": {
+            "cta": "Тргни на тура",
+            "length": "1 мин"
+        }
     },
     "cases": {
         "title": "Вработи <keep>AI <chip>колеги</chip></keep>",

@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Prețuri",
+        "title": "<line>Fiecare <chip>coworker</chip> inclus,</line> <line>pe AI-ul pe care îl plătiți deja.</line>",
+        "line": "Pro vă conduce propria firmă. White label pune Rerun sub numele dumneavoastră, pentru clienți. Enterprise e construit pe nevoile dumneavoastră.",
+        "trialLine": "Pro și white label încep cu {trialDays} zile de probă. {free} azi, anulați înainte de ziua {trialDays} și nu plătiți nimic.",
+        "billingPeriod": "Perioada de facturare",
+        "monthly": "Lunar",
+        "yearly": "Anual",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/lună",
+        "recommended": "Recomandat",
+        "included": "Inclus",
+        "addOnsTitle": "Extraopțiuni",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {an} other {lună}} per {per, select, number {număr} other {cont}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Pentru firma dumneavoastră: echipa și coworkerii, împreună.",
+            "monthlyNote": "Per spațiu de lucru, facturat lunar.",
+            "yearlyNote": "{total} facturat o dată pe an, economisiți {saving}.",
+            "cta": "Încercați {trialDays} zile cu {free}",
+            "terms": "{free} azi, apoi {price}/lună. Anulați oricând.",
+            "yearlyTerms": "{free} azi, apoi {total}/an. Anulați oricând.",
+            "rows": {
+                "models": "Aduceți AI-ul preferat",
+                "unlimited": "Coworkeri, rulări și locuri nelimitate",
+                "machine": "Propria mașină privată, pornită 24/7",
+                "apps": "{connectors} aplicații, plus MCP și API",
+                "chat": "Coworkeri în Slack și Telegram",
+                "devices": "Aplicații Mac, Windows, iPhone și Android",
+                "credits": "{credits} credite Rerun pe lună"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Ce e nelimitat",
+                    "title": "Ce e nelimitat",
+                    "lines": {
+                        "1": "Coworkeri și colegi: fără limită, fără taxă per loc.",
+                        "2": "Rulări: nenumărate, fără taxă per sarcină.",
+                        "3": "Consumul unui coworker vine din abonamentul AI (cu limitele lui) sau din creditele Rerun."
+                    }
+                },
+                "machine": {
+                    "open": "Unde rulează coworkerii",
+                    "lines": {
+                        "1": "Un computer în cloud doar pentru spațiul dumneavoastră ({machine}), pornit zi și noapte, chiar cu laptopul închis.",
+                        "2": "Mărimi mai mari mai jos."
+                    }
+                },
+                "chat": {
+                    "open": "Cum intră coworkerii în Slack și Telegram",
+                    "lines": {
+                        "1": "Un coworker intră în Slack ca aplicație proprie. Îl menționați sau îi scrieți direct, iar el răspunde în fir.",
+                        "2": "Un coworker are propriul bot Telegram. Scrieți-i sau trimiteți un mesaj vocal, în privat ori în grup: răspunde în același chat."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworkerii prospectează din LinkedIn-ul dumneavoastră: mesaje, invitații, căutare de profiluri. Un răspuns îi trezește."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworkerii răspund de pe numărul dumneavoastră WhatsApp: text, fișiere, mesaje vocale. Un mesaj nou îi trezește."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Pentru cine vinde AI clienților, sub propriul nume.",
+            "from": "De la",
+            "note": "{min} spații de lucru client a câte {start}, până la {floor} fiecare de la {floorFrom}. Lunar.",
+            "monthlyOnly": "Doar lunar",
+            "page": "Vedeți pagina white label",
+            "rows": {
+                "brand": "White label, sub propriul brand",
+                "workspaces": "Un spațiu privat pentru fiecare client",
+                "buildOnce": "Construiți o dată, instalați la fiecare",
+                "unlimited": "Coworkeri și utilizatori nelimitați per client",
+                "access": "Alegeți ce vede fiecare client",
+                "ai": "Pe abonamentul lor AI sau creditul dvs.",
+                "billing": "Clienții vă plătesc, la prețul dumneavoastră"
+            },
+            "info": {
+                "brand": {
+                    "open": "Ce poartă brandul dumneavoastră",
+                    "lines": {
+                        "1": "Numele, logoul, culoarea, domeniul și e-mailul de asistență pe aplicație, e-mailuri și fiecare coworker.",
+                        "2": "Propriile aplicații mobile și desktop: vezi jos."
+                    }
+                },
+                "access": {
+                    "open": "Ce vede fiecare client",
+                    "lines": {
+                        "1": "Acces complet, Standard sau Doar utilizare.",
+                        "2": "Configurarea coworkerului: Editare, Vizualizare sau Ascunsă."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Aplicație mobilă, brandul dvs.",
+                    "price": "{price}/an · iPhone și Android",
+                    "info": "Aplicația dumneavoastră în App Store și Google Play, cu nume, pictogramă și culoare. Noi o construim, testăm și publicăm; dvs. aduceți numărul D-U-N-S și conturile Apple și Google."
+                },
+                "desktop": {
+                    "label": "Aplicație desktop, brandul dvs.",
+                    "price": "{price}/an · Mac, Windows și Linux",
+                    "info": "Aplicația dumneavoastră pentru Mac, Windows și Linux, cu nume, pictogramă și culoare. O construim și testăm; dvs. semnați aplicația Windows."
+                },
+                "note": "Ambele aplicații: {both}/an, instalarea ({setup}) oferită. Sau {bothMonthly}/lună, cu instalarea facturată o dată și angajament de {commitmentMonths} luni."
+            },
+            "cta": "Încercați {trialDays} zile cu {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Pentru organizații cu infrastructură și cerințe de securitate proprii.",
+            "price": "La comandă",
+            "note": "Construit cu dvs., pe cerințele dvs.",
+            "cta": "Contactați-ne",
+            "terms": "Scrieți la {email}",
+            "lead": "Tot din Pro, plus:",
+            "rows": {
+                "hosting": "Găzduire proprie sau servere dedicate",
+                "sso": "Conectare unică (SSO)",
+                "sla": "SLA de disponibilitate",
+                "support": "Asistență dedicată"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "La ce servesc creditele",
+                "title": "Creditele sunt opționale",
+                "subtitle": "Pe AI-ul propriu, coworkerii nu consumă credite pentru AI.",
+                "rows": {
+                    "ai": {
+                        "label": "AI-ul propriu Rerun",
+                        "detail": "Rulează pe modele Claude"
+                    },
+                    "data": {
+                        "label": "Date cu plată",
+                        "detail": "E-mailuri de firmă, SEO, profiluri sociale"
+                    }
+                },
+                "spends": "Credite",
+                "docs": "Cum funcționează creditele"
+            },
+            "clientCredit": {
+                "open": "Cine plătește AI-ul",
+                "title": "Niciun credit inclus",
+                "subtitle": "Fiecare client se conectează cu abonamentul său ChatGPT ori Claude sau folosește credit de la dvs. Un abonament nu se poate împărți.",
+                "rows": {
+                    "reserve": {
+                        "label": "Rezervă de credit",
+                        "detail": "Între {min} și {max}, nu expiră"
+                    },
+                    "key": {
+                        "label": "Cheia dvs. OpenRouter",
+                        "detail": "Cu plafon lunar per client"
+                    }
+                },
+                "docs": "Cum funcționează creditul client"
+            }
+        }
+    },
+    "grid": {
+        "title": "Comparați planurile, rând cu rând.",
+        "line": "Tot ce face Rerun, plan cu plan. Tabelul se actualizează singur când apare o funcție nouă.",
+        "show": "Plan",
+        "groups": {
+            "plan": "Planul",
+            "brand": "Brandul dumneavoastră",
+            "features": "Ce poate orice coworker",
+            "extras": "Extraopțiuni cu plată",
+            "trust": "Securitate și asistență",
+            "new": "Nou-nouț"
+        },
+        "extrasNote": "Fără reducere anuală la extraopțiuni.",
+        "seeFeatures": "Vedeți toate cele {count} funcții",
+        "hideFeatures": "Mai puține funcții",
+        "newBadge": "Nou",
+        "unlimited": "Nelimitat",
+        "onRequest": "La cerere",
+        "custom": "La comandă",
+        "included": "Inclus",
+        "notIncluded": "Neinclus",
+        "optional": "Opțional",
+        "optionalChiefOfStaff": "Dezactivat implicit. Îl activați client cu client.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Probă gratuită",
+                    "info": "Un card pornește proba și azi se percep {free}. Anulați înainte de ziua {trialDays} și nu plătiți nimic.",
+                    "pro": "{days, plural, one {# zi} few {# zile} other {# de zile}} · {coworkers, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} · {credits} credite",
+                    "whiteLabel": "{days, plural, one {# zi} few {# zile} other {# de zile}} · {workspaces, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}"
+                },
+                "coworkers": {
+                    "label": "Coworkeri",
+                    "info": "Creați câți coworkeri cere munca. În probă rulează {count} simultan."
+                },
+                "team": {
+                    "label": "Colegi",
+                    "info": "Invitați toți colegii. Nimeni nu plătește pe loc."
+                },
+                "runs": {
+                    "label": "Rulări",
+                    "info": "Coworkerii pot rula oră de oră, zi de zi. Rulările nu se numără."
+                },
+                "workspaces": {
+                    "label": "Spații de lucru",
+                    "info": "Un spațiu de lucru e o firmă: coworkerii, oamenii, aplicațiile și mașina ei în cloud.",
+                    "whiteLabel": "Între {min} și {max}+"
+                },
+                "credits": {
+                    "label": "Credite Rerun incluse",
+                    "info": "Creditele plătesc modelele Rerun și datele. Un coworker pe AI-ul dvs. nu consumă niciunul.",
+                    "pro": "{credits} pe lună",
+                    "whiteLabel": "Se cumpără separat, de la {price}"
+                },
+                "ownAi": {
+                    "label": "Aduceți propriul AI",
+                    "info": "Conectați-vă cu ChatGPT, Claude, Grok sau Microsoft 365 Copilot, ori adăugați o cheie API."
+                },
+                "machine": {
+                    "label": "Mașină privată, pornită 24/7",
+                    "info": "Un computer în cloud doar pentru spațiul dvs., pornit zi și noapte, chiar cu laptopul închis.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Mașină mai mare",
+                    "info": "Mai multă putere pentru sarcini grele. Small e inclus, Medium și Large se plătesc lunar.",
+                    "cell": "+{medium} sau +{large}/lună"
+                },
+                "apps": {
+                    "label": "Aplicații",
+                    "info": "Peste {count} aplicații incluse și orice alt instrument prin MCP sau API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack și Telegram",
+                    "info": "Un coworker intră în Slack ca aplicație proprie sau are bot Telegram. Fără cost extra."
+                },
+                "nativeApps": {
+                    "label": "Aplicații Mac, Windows, iPhone și Android",
+                    "info": "Lucrați cu coworkerii de pe computer sau telefon."
+                },
+                "templates": {
+                    "label": "Șabloane",
+                    "info": "Toate șabloanele din bibliotecă sunt incluse."
+                },
+                "billing": {
+                    "label": "Facturare",
+                    "info": "Anulați oricând din Facturare.",
+                    "pro": "Lunar sau anual",
+                    "whiteLabel": "Lunar"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Numele și logoul dvs.",
+                    "info": "Clienții văd numele și logoul dvs. în aplicația web."
+                },
+                "domain": {
+                    "label": "Propriul domeniu",
+                    "info": "Clienții deschid aplicația la adresa dvs. web."
+                },
+                "emails": {
+                    "label": "E-mailuri de pe domeniul dvs.",
+                    "info": "Invitațiile și notificările ajung la clienți de pe domeniul dvs."
+                },
+                "clients": {
+                    "label": "Spații de lucru client",
+                    "info": "{from} fiecare la {min}, {breakPrice} la {breakAt}, {floor} de la {floorFrom}. Peste {max}, scrieți-ne.",
+                    "cell": "De la {from} la {floor} fiecare"
+                },
+                "console": {
+                    "label": "O singură consolă",
+                    "info": "Vedeți și gestionați toți clienții dintr-un loc."
+                },
+                "templates": {
+                    "label": "Șabloane pentru toți clienții",
+                    "info": "Creați un coworker o dată, instalați o copie în orice spațiu client."
+                },
+                "access": {
+                    "label": "Acces per client",
+                    "info": "Alegeți ce vede și modifică fiecare client."
+                },
+                "api": {
+                    "label": "API și webhookuri de organizație",
+                    "info": "Creați și rulați spații client din propriile instrumente."
+                },
+                "apps": {
+                    "label": "Aplicații cu brand",
+                    "info": "Propria aplicație pe telefon și computer. Mobil {mobile}, desktop {desktop}, ambele {pack} pe an, instalarea ({setup}) oferită. Sau lunar, cu angajament de {commitmentMonths} luni: mobil {mobileMonthly}, desktop {desktopMonthly}, ambele {packMonthly} pe lună, plus instalarea o dată ({setup}, {desktopSetup} doar pentru desktop).",
+                    "cell": "De la {price}/an"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Un coworker lucrează din propriul cont LinkedIn. Per cont.",
+                    "cell": "{price}/lună per cont"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Un coworker discută cu oamenii de pe numărul dvs. WhatsApp. Per număr.",
+                    "cell": "{price}/lună per număr"
+                },
+                "storage": {
+                    "label": "Stocare extra",
+                    "info": "Mai mult spațiu pe mașina spațiului de lucru, pe pachet, lunar.",
+                    "cell": "{price}/lună per {size} GB"
+                },
+                "pack": {
+                    "label": "Pachete de credite",
+                    "info": "{credits} credite cu {price}, plată unică. Nu expiră.",
+                    "cell": "{price} = {credits} credite"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Mașină privată per spațiu de lucru",
+                    "info": "Fiecare spațiu de lucru are mașina lui privată, separată de alți clienți."
+                },
+                "backups": {
+                    "label": "Backup în fiecare noapte",
+                    "info": "Spațiul de lucru e salvat în fiecare noapte."
+                },
+                "twoStep": {
+                    "label": "Verificare în doi pași",
+                    "info": "Un al doilea pas la conectare protejează fiecare cont."
+                },
+                "openSource": {
+                    "label": "Open source",
+                    "info": "Codul Rerun e public, sub AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Găzduit la dumneavoastră",
+                    "info": "Rerun rulează pe serverele dvs., instalat împreună."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Echipa se conectează prin furnizorul de identitate al firmei."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Angajament scris privind disponibilitatea și timpii de răspuns."
+                },
+                "support": {
+                    "label": "Asistență dedicată",
+                    "info": "Linie directă cu echipa care construiește Rerun."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Credite, planuri și white label, pe înțelesul tuturor.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Plătesc credite ca să folosesc Rerun?",
+                "answer": "Nu. Pe abonamentul AI sau cheia API proprie, coworkerii nu consumă credite pentru model. Creditele plătesc doar AI-ul Rerun, date cu plată precum e-mailuri de firmă, media și postări pe X. Pro include {credits} pe lună.",
+                "link": "date cu plată"
+            },
+            "runOut": {
+                "question": "Ce se întâmplă când rămân fără credite?",
+                "answer": "AI-ul Rerun și datele cu plată fac pauză până la cele {credits} credite de luna viitoare sau până adăugați un pachet, de la {packPrice} pentru {packCredits} credite. Coworkerii pe AI-ul propriu lucrează mai departe.",
+                "link": "adăugați un pachet"
+            },
+            "rollOver": {
+                "question": "Creditele nefolosite se reportează?",
+                "answer": "Cele {credits} credite Pro se resetează lunar. Pachetele nu expiră și se folosesc după creditele lunii. Nici cele {trialCredits} credite din probă nu expiră și rămân când începe Pro."
+            },
+            "perWhat": {
+                "question": "Plătesc per persoană, per coworker sau per rulare?",
+                "answer": "Per spațiu de lucru: {price} pe lună sau {yearly} pe an ({yearlyMonthly} pe lună). Toată echipa, toți coworkerii și toate șabloanele sunt incluse. Rulările nu se numără."
+            },
+            "severalBusinesses": {
+                "question": "Am mai multe firme. Îmi trebuie câte un plan?",
+                "answer": "Da, un plan Pro per spațiu de lucru. Fiecare are computerul său în cloud, coworkeri, credite și factură, iar o singură conectare trece între ele. Vindeți Rerun clienților? Vedeți fila White label."
+            },
+            "extras": {
+                "question": "Ce costă în plus?",
+                "answer": "Doar ce adăugați: LinkedIn Pro {linkedinPrice} pe lună per cont și WhatsApp Pro {whatsappPrice} per număr. O mașină Medium e +{medium} pe lună, Large +{large}, stocarea {storage} per {storageSize} GB. Datele și media consumă credite."
+            },
+            "taxes": {
+                "question": "Prețurile includ taxele?",
+                "answer": "Prețurile sunt fără taxe. TVA sau taxa pe vânzări, dacă se aplică în țara dvs., se adaugă la plată. Adăugați codul de TVA sau fiscal în Facturare pentru facturi."
+            },
+            "trial": {
+                "question": "Cum funcționează proba gratuită?",
+                "answer": "{trialDays, plural, one {# zi} few {# zile} other {# de zile}}, {free} azi. Cerem un card, iar Pro începe la {price} pe lună la finalul probei, dacă nu anulați. Primiți {trialCredits} credite și {trialCoworkers} coworkeri în paralel. Anulați până la final și nu plătiți nimic."
+            },
+            "cancel": {
+                "question": "Pot anula oricând?",
+                "answer": "Da, din Facturare. Întrebăm de ce, apoi confirmăm. Coworkerii rulează până la finalul perioadei plătite, iar spațiul de lucru se păstrează {keptDays} zile, în caz că reveniți.",
+                "link": "din Facturare"
+            },
+            "ownKey": {
+                "question": "Pot folosi o cheie API, OpenRouter sau un model local?",
+                "answer": "Da. Conectați o cheie Anthropic, OpenAI sau Google, OpenRouter, OpenCode, Azure ori un model open source prin Ollama sau LM Studio. Pe cheia proprie, modelul nu consumă credite Rerun."
+            },
+            "machine": {
+                "question": "Computerul în cloud e inclus? Dacă vreau mai multă putere?",
+                "answer": "Da. Spațiul de lucru are propriul computer în cloud, comun tuturor coworkerilor. Small e inclus: {vcpus} vCPU, {memory} GB memorie, {disk} GB disc. Medium e +{medium} pe lună, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Pot găzdui singur Rerun?",
+                "answer": "Da. Rerun e open source sub AGPL și gratuit la găzduire proprie. Pentru servere dedicate, SSO sau SLA, Enterprise e pe ofertă: {email}."
+            },
+            "whiteLabel": {
+                "question": "Livrez AI clienților. Pot vinde Rerun sub brandul meu?",
+                "answer": "Da, cu white label: Rerun pe domeniul dvs., cu logoul și tema dvs. Fiecare client primește spațiul de lucru și mașina lui, iar dvs. îi gestionați dintr-o consolă. E un plan lunar separat, cu preț per client.",
+                "link": "cu white label"
+            },
+            "whiteLabelCost": {
+                "question": "Cât costă white label?",
+                "answer": "Per spațiu de lucru client, pe lună, de la {min} spații: {from} fiecare la {min} ({minTotal} pe lună), apoi {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Peste {max}, scrieți-ne. Niciodată per loc. Doar lunar, USD fără taxe."
+            },
+            "whiteLabelTrial": {
+                "question": "Pot să-l încerc sau să încep cu un client?",
+                "answer": "Încercați-l {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {trialWorkspaces, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}: {free} azi, cu card. După probă, white label începe la {min} spații client, iar cele libere pot servi echipa sau demonstrații. Fără angajament, fără taxă de instalare."
+            },
+            "whiteLabelAi": {
+                "question": "Cine plătește AI-ul?",
+                "answer": "Alegeți pentru fiecare client. Se conectează cu abonamentul său ChatGPT, Claude sau Grok, folosește o rezervă de credit alimentată de dvs. ({reserveMin} până la {reserveMax} per plată) ori rulează pe cheia dvs. OpenRouter. Niciun credit inclus."
+            },
+            "whiteLabelBill": {
+                "question": "Cum îmi facturez clienții?",
+                "answer": "Stabiliți prețul și facturați singuri. Rerun vă facturează pe dvs., nu pe ei, iar ei nu văd ce plătiți. Puteți lega din aplicație propria pagină de plată."
+            },
+            "whiteLabelApps": {
+                "question": "Pot primi clienții mei o aplicație sub numele meu?",
+                "answer": "Spațiul lor se deschide pe telefon la adresa dvs. Aplicațiile sub numele dvs. în magazine sunt anuale, cu instalarea oferită: mobil (iPhone și Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, ambele {pack}. Sau lunar, cu angajament de {commitmentMonths} luni și instalarea facturată o dată: {mobileMonthly}, {desktopMonthly} și {packMonthly} pe lună. Noi le construim și le trimitem.",
+                "link": "Noi le construim și le trimitem"
+            },
+            "appSumo": {
+                "question": "Oferta mea AppSumo include white label?",
+                "answer": "Nu. White label e un plan lunar separat. Oferta AppSumo rămâne pe spațiul ei de lucru, care nu poate intra într-o organizație white label."
+            }
+        }
+    },
+    "seo": {
+        "title": "Prețuri",
+        "breadcrumbHome": "Acasă",
+        "pageTitle": "Prețuri Rerun: Pro de la {price}, White Label de la {whiteLabelFrom}",
+        "summary": "Coworkeri AI care lucrează toată ziua. Pro costă {price} pe lună, white label de la {whiteLabelFrom}. Planurile au {trialDays} zile de probă cu {free}.",
+        "imageAlt": "Fiecare coworker inclus, pe AI-ul pe care îl plătiți deja."
+    },
+    "socialApps": {
+        "details": "Ce pot face coworkerii cu {app}",
+        "can": {
+            "linkedin_slot": {
+                "search": "Caută persoane, citește profiluri",
+                "invite": "Trimite și acceptă invitații",
+                "message": "Scrie mesaje, citește conversațiile",
+                "post": "Postează, comentează, reacționează"
+            },
+            "whatsapp_slot": {
+                "send": "Trimite mesaje, fișiere, vocale",
+                "reply": "Citește și răspunde în chaturi",
+                "check": "Verifică numere pe WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Ce cumpără creditele Rerun.",
+        "line": "Date și media pentru care ați plăti alt instrument, plată pe consum, fără abonament în plus.",
+        "items": {
+            "leads": {
+                "title": "Lead-uri",
+                "body": "Potențiali clienți cu e-mail de firmă, telefon și date despre companie."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Volume de căutare, idei de cuvinte cheie, backlinkuri, rezultate Google, firme locale."
+            },
+            "social": {
+                "title": "Social",
+                "body": "Profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Cadre video, video cu sunet, muzică și imagini, facturate doar după creare.",
+                "note": "Fără cont în plus",
+                "album": "Drum de noapte",
+                "length": "0:08"
+            }
+        },
+        "instead": "În loc de",
+        "packs": {
+            "monthlyKicker": "Lunar, cu Pro",
+            "meter": "Credite Rerun",
+            "left": "rămase",
+            "monthly": "{credits} pe lună, resetate lunar",
+            "fromPacks": "Din pachete, nu expiră",
+            "packKicker": "Vreți mai mult? Adăugați un pachet",
+            "pick": "Mărimea pachetului",
+            "result": "credite cu {price}, plată unică",
+            "foot": "{credits} credite = {price} · Proba vine cu {trialCredits} credite, păstrate când începe Pro.",
+            "docs": "Cum funcționează creditele",
+            "ownAi": "Aduceți propriul AI"
+        }
+    }
+}

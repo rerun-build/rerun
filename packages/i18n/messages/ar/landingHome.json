@@ -423,7 +423,7 @@
             }
         },
         "lines": {
-            "plans": "اربط اشتراكك في <keep><chatgpt>ChatGPT</chatgpt>،</keep> <keep><claude>Claude</claude>،</keep> <keep><grok>Grok</grok> أو</keep> <copilot>Microsoft 365 Copilot</copilot> بـ Rerun.",
+            "plans": "صِل اشتراك الذكاء الاصطناعي لديك في <keep><chatgpt>ChatGPT</chatgpt>،</keep> أو <keep><claude>Claude</claude>،</keep> أو <keep><gemini>Gemini</gemini>،</keep> أو <keep><grok>Grok</grok> أو</keep> <copilot>Microsoft 365 Copilot</copilot> بـ Rerun.",
             "work": "يجد زملاؤك العملاء المحتملين، وينشئون المحتوى، ويتولّون الإدارة وأكثر، طوال اليوم، حتى والحاسوب مغلق."
         },
         "reviews": {
@@ -440,7 +440,11 @@
                 "label": "إنتاجية أعلى"
             }
         },
-        "demoTitle": "Rerun، التطبيق"
+        "demoTitle": "Rerun، التطبيق",
+        "tour": {
+            "cta": "خذ الجولة",
+            "length": "دقيقة"
+        }
     },
     "cases": {
         "title": "وظّف <keep><chip>زملاء</chip> بالذكاء</keep>",

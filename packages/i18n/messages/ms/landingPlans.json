@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Harga",
+        "title": "<line>Semua <chip>Coworker</chip> disertakan,</line> <line>pada AI yang anda dah bayar.</line>",
+        "line": "Pro untuk bisnes anda sendiri. White label letak Rerun atas nama anda, untuk pelanggan. Enterprise dibina ikut keperluan anda.",
+        "trialLine": "Pro dan white label bermula dengan percubaan {trialDays} hari. {free} hari ini, batal sebelum hari ke-{trialDays} dan anda tak bayar apa-apa.",
+        "billingPeriod": "Tempoh pengebilan",
+        "monthly": "Bulanan",
+        "yearly": "Tahunan",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/bulan",
+        "recommended": "Disyorkan",
+        "included": "Disertakan",
+        "addOnsTitle": "Tambahan pilihan",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {tahun} other {bulan}} setiap {per, select, number {nombor} other {akaun}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Untuk bisnes anda: pasukan dan Coworker anda, bersama.",
+            "monthlyNote": "Setiap ruang kerja, dibil bulanan.",
+            "yearlyNote": "{total} dibil setahun sekali, jimat {saving}.",
+            "cta": "Cuba {trialDays} hari dengan {free}",
+            "terms": "{free} hari ini, kemudian {price}/bulan. Batal bila-bila.",
+            "yearlyTerms": "{free} hari ini, kemudian {total}/tahun. Batal bila-bila.",
+            "rows": {
+                "models": "Bawa AI pilihan anda",
+                "unlimited": "Coworker, pelaksanaan dan pengguna tanpa had",
+                "machine": "Mesin peribadi anda sendiri, hidup 24/7",
+                "apps": "{connectors} aplikasi, serta MCP dan API",
+                "chat": "Coworker dalam Slack dan Telegram anda",
+                "devices": "Aplikasi Mac, Windows, iPhone dan Android",
+                "credits": "{credits} kredit Rerun sebulan"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Apa yang tanpa had",
+                    "title": "Apa yang tanpa had",
+                    "lines": {
+                        "1": "Coworker dan rakan pasukan: tiada had, tiada yuran pengguna.",
+                        "2": "Pelaksanaan: tak dikira, tiada yuran setiap tugas.",
+                        "3": "Penggunaan Coworker diambil daripada pelan AI anda (ikut hadnya) atau kredit Rerun anda."
+                    }
+                },
+                "machine": {
+                    "open": "Tempat Coworker anda berjalan",
+                    "lines": {
+                        "1": "Komputer awan khas untuk ruang kerja anda ({machine}), hidup siang malam, walaupun laptop anda ditutup.",
+                        "2": "Saiz lebih besar di bawah."
+                    }
+                },
+                "chat": {
+                    "open": "Cara Coworker sertai Slack dan Telegram",
+                    "lines": {
+                        "1": "Coworker sertai Slack anda sebagai aplikasi sendiri. Sebut namanya atau hantar DM, ia jawab dalam urutan.",
+                        "2": "Coworker ada bot Telegram sendiri. Taip atau hantar nota suara, secara peribadi atau dalam kumpulan, ia jawab dalam sembang yang sama."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker cari prospek dari LinkedIn anda: mesej, jemputan, carian profil. Balasan akan membangunkannya."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker jawab dari nombor WhatsApp anda: teks, fail, nota suara. Mesej baharu akan membangunkannya."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Untuk sesiapa yang jual AI kepada pelanggan, atas nama sendiri.",
+            "from": "Dari",
+            "note": "{min} ruang kerja pelanggan pada {start} setiap satu, turun hingga {floor} mulai {floorFrom}. Bulanan.",
+            "monthlyOnly": "Bulanan sahaja",
+            "page": "Lihat halaman white label",
+            "rows": {
+                "brand": "White label, atas jenama anda sendiri",
+                "workspaces": "Ruang kerja peribadi setiap pelanggan",
+                "buildOnce": "Bina sekali, pasang pada setiap pelanggan",
+                "unlimited": "Coworker dan pengguna tanpa had setiap pelanggan",
+                "access": "Tetapkan apa pelanggan lihat",
+                "ai": "Guna pelan AI mereka atau kredit anda",
+                "billing": "Pelanggan bayar anda, ikut harga anda"
+            },
+            "info": {
+                "brand": {
+                    "open": "Apa yang membawa jenama anda",
+                    "lines": {
+                        "1": "Nama, logo, warna, domain dan e-mel sokongan anda pada aplikasi, e-melnya dan setiap Coworker.",
+                        "2": "Aplikasi telefon dan desktop sendiri: lihat bawah."
+                    }
+                },
+                "access": {
+                    "open": "Apa setiap pelanggan lihat",
+                    "lines": {
+                        "1": "Akses penuh, Standard atau Guna sahaja.",
+                        "2": "Tetapkan persediaan Coworker: Edit, Lihat atau Tersembunyi."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Aplikasi mudah alih jenama anda",
+                    "price": "{price}/tahun · iPhone dan Android",
+                    "info": "Aplikasi anda di App Store dan Google Play, dengan nama, ikon dan warna anda. Kami bina, uji dan terbitkan; anda sediakan nombor D-U-N-S serta akaun Apple dan Google anda."
+                },
+                "desktop": {
+                    "label": "Aplikasi desktop jenama anda",
+                    "price": "{price}/tahun · Mac, Windows dan Linux",
+                    "info": "Aplikasi anda untuk Mac, Windows dan Linux, dengan nama, ikon dan warna anda. Kami bina dan uji; anda tandatangani aplikasi Windows."
+                },
+                "note": "Kedua-dua aplikasi: {both}/tahun, yuran persediaan ({setup}) percuma. Atau {bothMonthly}/bulan, persediaan dibil sekali dengan komitmen {commitmentMonths} bulan."
+            },
+            "cta": "Cuba {trialDays} hari dengan {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Untuk organisasi dengan infrastruktur dan keperluan keselamatan sendiri.",
+            "price": "Tersuai",
+            "note": "Dibina bersama anda, ikut keperluan anda.",
+            "cta": "Hubungi kami",
+            "terms": "Tulis ke {email}",
+            "lead": "Semua dalam Pro, serta:",
+            "rows": {
+                "hosting": "Hos sendiri atau pelayan khusus",
+                "sso": "Log masuk tunggal (SSO)",
+                "sla": "SLA masa operasi",
+                "support": "Sokongan khusus"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "Guna kredit untuk apa",
+                "title": "Kredit itu pilihan",
+                "subtitle": "Dengan AI anda sendiri, Coworker tak guna kredit untuk AI.",
+                "rows": {
+                    "ai": {
+                        "label": "AI Rerun sendiri",
+                        "detail": "Guna model Claude"
+                    },
+                    "data": {
+                        "label": "Data berbayar",
+                        "detail": "E-mel kerja, SEO, profil sosial"
+                    }
+                },
+                "spends": "Kredit",
+                "docs": "Cara kredit berfungsi"
+            },
+            "clientCredit": {
+                "open": "Siapa bayar AI",
+                "title": "Kredit tidak disertakan",
+                "subtitle": "Setiap pelanggan log masuk dengan pelan ChatGPT atau Claude sendiri, atau guna kredit yang anda beri. Satu pelan tak boleh dikongsi.",
+                "rows": {
+                    "reserve": {
+                        "label": "Rizab kredit",
+                        "detail": "{min} hingga {max}, tiada luput"
+                    },
+                    "key": {
+                        "label": "Kunci OpenRouter anda",
+                        "detail": "Dengan had bulanan setiap pelanggan"
+                    }
+                },
+                "docs": "Cara kredit pelanggan berfungsi"
+            }
+        }
+    },
+    "grid": {
+        "title": "Bandingkan setiap pelan, satu demi satu.",
+        "line": "Semua keupayaan Rerun, ikut pelan. Jadual ini dikemas kini sendiri setiap kali ada ciri baharu.",
+        "show": "Pelan",
+        "groups": {
+            "plan": "Pelannya",
+            "brand": "Jenama anda",
+            "features": "Keupayaan setiap Coworker",
+            "extras": "Tambahan berbayar",
+            "trust": "Keselamatan dan sokongan",
+            "new": "Baru dilancarkan"
+        },
+        "extrasNote": "Tiada diskaun tahunan untuk tambahan.",
+        "seeFeatures": "Lihat semua {count} ciri",
+        "hideFeatures": "Tunjuk kurang ciri",
+        "newBadge": "Baharu",
+        "unlimited": "Tanpa had",
+        "onRequest": "Atas permintaan",
+        "custom": "Tersuai",
+        "included": "Disertakan",
+        "notIncluded": "Tidak disertakan",
+        "optional": "Pilihan",
+        "optionalChiefOfStaff": "Dimatikan secara lalai. Hidupkan ikut pelanggan.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Percubaan percuma",
+                    "info": "Kad memulakan percubaan dan {free} dicaj hari ini. Batal sebelum hari ke-{trialDays} dan tak bayar apa-apa.",
+                    "pro": "{days, plural, other {# hari}} · {coworkers, plural, other {# Coworker}} · {credits} kredit",
+                    "whiteLabel": "{days, plural, other {# hari}} · {workspaces, plural, other {# ruang kerja pelanggan}}"
+                },
+                "coworkers": {
+                    "label": "Coworker",
+                    "info": "Cipta seberapa banyak Coworker yang perlu. Percubaan jalankan {count} serentak."
+                },
+                "team": {
+                    "label": "Rakan pasukan",
+                    "info": "Jemput semua rakan kerja anda. Tiada yuran pengguna."
+                },
+                "runs": {
+                    "label": "Pelaksanaan",
+                    "info": "Coworker boleh berjalan setiap jam, setiap hari. Pelaksanaan tak dikira."
+                },
+                "workspaces": {
+                    "label": "Ruang kerja",
+                    "info": "Satu ruang kerja ialah satu bisnes: Coworker, orang, aplikasi dan mesin awannya.",
+                    "whiteLabel": "{min} hingga {max}+"
+                },
+                "credits": {
+                    "label": "Kredit Rerun disertakan",
+                    "info": "Kredit membayar model Rerun dan data berbayar. Coworker pada AI anda tak gunakannya.",
+                    "pro": "{credits} sebulan",
+                    "whiteLabel": "Dibeli berasingan, dari {price}"
+                },
+                "ownAi": {
+                    "label": "Bawa AI anda sendiri",
+                    "info": "Log masuk dengan ChatGPT, Claude, Grok atau Microsoft 365 Copilot, atau tambah kunci API."
+                },
+                "machine": {
+                    "label": "Mesin peribadi, hidup 24/7",
+                    "info": "Komputer awan khas untuk ruang kerja anda, hidup siang malam, walaupun laptop ditutup.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Mesin lebih besar",
+                    "info": "Lebih kuasa untuk kerja berat. Small disertakan, Medium dan Large dibayar setiap bulan.",
+                    "cell": "+{medium} atau +{large}/bulan"
+                },
+                "apps": {
+                    "label": "Aplikasi",
+                    "info": "{count}+ aplikasi disertakan, dan alat lain melalui MCP atau API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack dan Telegram",
+                    "info": "Coworker sertai Slack sebagai aplikasi sendiri, atau ada bot Telegram. Tiada caj tambahan."
+                },
+                "nativeApps": {
+                    "label": "Aplikasi Mac, Windows, iPhone dan Android",
+                    "info": "Bekerja dengan Coworker dari komputer atau telefon anda."
+                },
+                "templates": {
+                    "label": "Templat",
+                    "info": "Semua templat dalam pustaka disertakan."
+                },
+                "billing": {
+                    "label": "Pengebilan",
+                    "info": "Batal bila-bila masa dari Pengebilan.",
+                    "pro": "Bulanan atau tahunan",
+                    "whiteLabel": "Bulanan"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Nama dan logo anda",
+                    "info": "Pelanggan nampak nama dan logo anda dalam aplikasi web."
+                },
+                "domain": {
+                    "label": "Domain anda sendiri",
+                    "info": "Pelanggan buka aplikasi di alamat web anda sendiri."
+                },
+                "emails": {
+                    "label": "E-mel dari domain anda",
+                    "info": "Jemputan dan makluman sampai kepada pelanggan dari domain anda."
+                },
+                "clients": {
+                    "label": "Ruang kerja pelanggan",
+                    "info": "{from} setiap satu pada {min}, {breakPrice} pada {breakAt}, {floor} mulai {floorFrom}. Lebih {max}, hubungi kami.",
+                    "cell": "Dari {from} hingga {floor} setiap satu"
+                },
+                "console": {
+                    "label": "Satu konsol",
+                    "info": "Lihat dan urus semua pelanggan dari satu tempat."
+                },
+                "templates": {
+                    "label": "Templat untuk semua pelanggan",
+                    "info": "Bina Coworker sekali, pasang salinan di mana-mana ruang kerja pelanggan."
+                },
+                "access": {
+                    "label": "Akses ikut pelanggan",
+                    "info": "Pilih apa setiap pelanggan boleh lihat dan ubah."
+                },
+                "api": {
+                    "label": "API dan webhook organisasi",
+                    "info": "Cipta dan jalankan ruang kerja pelanggan dari alat anda."
+                },
+                "apps": {
+                    "label": "Aplikasi berjenama",
+                    "info": "Aplikasi anda sendiri di telefon dan komputer. Mudah alih {mobile}, desktop {desktop}, kedua-duanya {pack} setahun, persediaan ({setup}) percuma. Atau bulanan dengan komitmen {commitmentMonths} bulan: mudah alih {mobileMonthly}, desktop {desktopMonthly}, kedua-duanya {packMonthly} sebulan, serta persediaan sekali ({setup}, {desktopSetup} untuk desktop sahaja).",
+                    "cell": "Dari {price}/tahun"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker bekerja dari akaun LinkedIn anda sendiri. Setiap akaun.",
+                    "cell": "{price}/bulan setiap akaun"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker berbual dengan orang dari nombor WhatsApp anda. Setiap nombor.",
+                    "cell": "{price}/bulan setiap nombor"
+                },
+                "storage": {
+                    "label": "Storan tambahan",
+                    "info": "Lebih ruang pada mesin ruang kerja anda, ikut pek, setiap bulan.",
+                    "cell": "{price}/bulan setiap {size} GB"
+                },
+                "pack": {
+                    "label": "Pek kredit",
+                    "info": "{credits} kredit dengan {price}, bayar sekali. Tiada luput.",
+                    "cell": "{price} = {credits} kredit"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Mesin peribadi setiap ruang kerja",
+                    "info": "Setiap ruang kerja ada mesin peribadinya, terpisah daripada pelanggan lain."
+                },
+                "backups": {
+                    "label": "Sandaran setiap malam",
+                    "info": "Ruang kerja anda disandarkan setiap malam."
+                },
+                "twoStep": {
+                    "label": "Pengesahan dua langkah",
+                    "info": "Langkah kedua semasa log masuk lindungi semua akaun."
+                },
+                "openSource": {
+                    "label": "Sumber terbuka",
+                    "info": "Kod Rerun terbuka di bawah AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Dihoskan sendiri untuk anda",
+                    "info": "Rerun berjalan di pelayan anda, disediakan bersama anda."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Pasukan log masuk melalui penyedia identiti syarikat anda."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Komitmen bertulis tentang masa operasi dan masa respons."
+                },
+                "support": {
+                    "label": "Sokongan khusus",
+                    "info": "Talian terus ke pasukan yang membina Rerun."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Kredit, pelan dan white label, dalam bahasa mudah.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Perlu bayar kredit untuk guna Rerun?",
+                "answer": "Tidak. Dengan pelan AI atau kunci API anda sendiri, Coworker tak guna kredit untuk model. Kredit hanya untuk AI Rerun sendiri, data berbayar seperti e-mel kerja, media dan hantaran di X. Pro termasuk {credits} sebulan.",
+                "link": "data berbayar"
+            },
+            "runOut": {
+                "question": "Apa jadi bila kredit habis?",
+                "answer": "AI Rerun dan data berbayar berhenti hingga {credits} kredit bulan depan, atau sehingga anda tambah pek, dari {packPrice} untuk {packCredits} kredit. Coworker pada AI anda terus bekerja.",
+                "link": "tambah pek"
+            },
+            "rollOver": {
+                "question": "Kredit tak diguna dibawa ke depan?",
+                "answer": "{credits} kredit Pro ditetapkan semula setiap bulan. Pek tiada luput dan diguna selepas kredit bulanan habis. {trialCredits} kredit percubaan juga tiada luput dan kekal apabila Pro bermula."
+            },
+            "perWhat": {
+                "question": "Bayar ikut orang, Coworker atau pelaksanaan?",
+                "answer": "Ikut ruang kerja: {price} sebulan, atau {yearly} setahun ({yearlyMonthly} sebulan). Seluruh pasukan, semua Coworker dan templat disertakan. Pelaksanaan tak dikira."
+            },
+            "severalBusinesses": {
+                "question": "Saya ada beberapa bisnes. Perlu satu pelan setiap satu?",
+                "answer": "Ya, satu pelan Pro setiap ruang kerja. Setiap satu ada komputer awan, Coworker, kredit dan bil sendiri, dan satu log masuk untuk bertukar antaranya. Jual Rerun kepada pelanggan? Lihat tab White label."
+            },
+            "extras": {
+                "question": "Apa yang kena bayar lebih?",
+                "answer": "Hanya apa anda tambah: LinkedIn Pro {linkedinPrice} sebulan setiap akaun dan WhatsApp Pro {whatsappPrice} setiap nombor. Mesin Medium +{medium} sebulan, Large +{large}, storan {storage} setiap {storageSize} GB. Data dan media guna kredit."
+            },
+            "taxes": {
+                "question": "Harga termasuk cukai?",
+                "answer": "Harga dipaparkan tanpa cukai. VAT atau cukai jualan, jika dikenakan di negara anda, ditambah semasa bayaran. Tambah nombor VAT atau ID cukai dalam Pengebilan untuk invois."
+            },
+            "trial": {
+                "question": "Bagaimana percubaan percuma berfungsi?",
+                "answer": "{trialDays, plural, other {# hari}}, {free} hari ini. Kami minta kad, dan Pro bermula pada {price} sebulan selepas percubaan, kecuali anda batal. Anda dapat {trialCredits} kredit dan {trialCoworkers} Coworker berjalan serentak. Batal sebelum tamat, tak bayar apa-apa."
+            },
+            "cancel": {
+                "question": "Boleh batal bila-bila masa?",
+                "answer": "Boleh, dari Pengebilan. Kami tanya sebab, kemudian sahkan. Coworker terus berjalan hingga hujung tempoh yang dibayar, dan ruang kerja disimpan {keptDays} hari kalau anda kembali.",
+                "link": "dari Pengebilan"
+            },
+            "ownKey": {
+                "question": "Boleh guna kunci API, OpenRouter atau model tempatan?",
+                "answer": "Boleh. Sambungkan kunci Anthropic, OpenAI atau Google, OpenRouter, OpenCode, Azure, atau model sumber terbuka melalui Ollama atau LM Studio. Dengan kunci sendiri, model tak guna kredit Rerun."
+            },
+            "machine": {
+                "question": "Komputer awan disertakan? Kalau perlu lebih kuasa?",
+                "answer": "Ya. Ruang kerja anda ada komputer awan sendiri, dikongsi semua Coworker. Small disertakan: {vcpus} vCPU, memori {memory} GB, cakera {disk} GB. Medium +{medium} sebulan, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Boleh hos Rerun sendiri?",
+                "answer": "Boleh. Rerun sumber terbuka di bawah AGPL dan percuma dihos sendiri. Untuk pelayan khusus, SSO atau SLA, Enterprise ikut sebut harga: {email}."
+            },
+            "whiteLabel": {
+                "question": "Saya sediakan AI untuk pelanggan. Boleh jual Rerun atas jenama saya?",
+                "answer": "Boleh, dengan white label: Rerun di domain anda, dengan logo dan tema anda. Setiap pelanggan dapat ruang kerja dan mesin sendiri, dan anda urus semuanya dari satu konsol. Ia pelan bulanan berasingan, dihargakan ikut pelanggan.",
+                "link": "dengan white label"
+            },
+            "whiteLabelCost": {
+                "question": "Berapa harga white label?",
+                "answer": "Setiap ruang kerja pelanggan, sebulan, mulai {min} ruang kerja: {from} setiap satu pada {min} ({minTotal} sebulan), turun ke {breakPrice} pada {breakAt}, kemudian {floor} mulai {floorFrom}. Lebih {max}, hubungi kami. Tak pernah ikut pengguna. Bulanan sahaja, USD sebelum cukai."
+            },
+            "whiteLabelTrial": {
+                "question": "Boleh cuba, atau mula dengan seorang pelanggan?",
+                "answer": "Cuba {trialDays, plural, other {# hari}} dengan {trialWorkspaces, plural, other {# ruang kerja pelanggan}}: {free} hari ini, kad diperlukan. Selepas percubaan, white label bermula pada {min} ruang kerja pelanggan, dan yang lebih boleh untuk pasukan anda atau demo. Tiada komitmen, tiada yuran persediaan."
+            },
+            "whiteLabelAi": {
+                "question": "Siapa bayar AI?",
+                "answer": "Anda pilih ikut pelanggan. Ia log masuk dengan pelan ChatGPT, Claude atau Grok sendiri, guna rizab kredit yang anda isi ({reserveMin} hingga {reserveMax} setiap bayaran), atau kunci OpenRouter anda. Kredit tidak disertakan."
+            },
+            "whiteLabelBill": {
+                "question": "Bagaimana saya bil pelanggan?",
+                "answer": "Anda tetapkan harga dan bil pelanggan sendiri. Rerun bil anda, bukan mereka, dan mereka tak nampak bayaran anda. Anda boleh pautkan halaman bayaran sendiri dari aplikasi."
+            },
+            "whiteLabelApps": {
+                "question": "Pelanggan boleh dapat aplikasi atas nama saya?",
+                "answer": "Ruang kerja mereka dibuka di telefon di alamat anda. Aplikasi atas nama anda di gedung aplikasi ditawarkan tahunan dengan persediaan percuma: mudah alih (iPhone dan Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, kedua-duanya {pack}. Atau bulanan, dengan komitmen {commitmentMonths} bulan dan persediaan dibil sekali: {mobileMonthly}, {desktopMonthly} dan {packMonthly} sebulan. Kami bina dan hantarkannya.",
+                "link": "Kami bina dan hantarkannya"
+            },
+            "appSumo": {
+                "question": "Tawaran AppSumo saya termasuk white label?",
+                "answer": "Tidak. White label pelan bulanan berasingan. Tawaran AppSumo anda kekal pada ruang kerjanya, yang tak boleh sertai organisasi white label."
+            }
+        }
+    },
+    "seo": {
+        "title": "Harga",
+        "breadcrumbHome": "Utama",
+        "pageTitle": "Harga Rerun: Pro dari {price}, White Label dari {whiteLabelFrom}",
+        "summary": "Coworker AI bekerja sepanjang hari, walau laptop ditutup. Pro {price} sebulan, white label dari {whiteLabelFrom}. Cuba {trialDays} hari dengan {free}.",
+        "imageAlt": "Semua Coworker disertakan, pada AI yang anda dah bayar."
+    },
+    "socialApps": {
+        "details": "Apa {app} bolehkan Coworker buat",
+        "can": {
+            "linkedin_slot": {
+                "search": "Cari orang, baca profil",
+                "invite": "Hantar dan terima jemputan",
+                "message": "Hantar mesej, baca semua perbualan",
+                "post": "Siar, komen dan beri reaksi"
+            },
+            "whatsapp_slot": {
+                "send": "Hantar mesej, fail, nota suara",
+                "reply": "Baca dan balas semua sembang",
+                "check": "Semak nombor di WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Guna kredit Rerun untuk apa.",
+        "line": "Data dan media yang biasanya perlu alat lain, bayar ikut guna, tanpa langganan tambahan.",
+        "items": {
+            "leads": {
+                "title": "Prospek",
+                "body": "Prospek dengan e-mel kerja, nombor telefon dan data syarikat."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Jumlah carian, idea kata kunci, pautan balik, hasil Google, bisnes tempatan."
+            },
+            "social": {
+                "title": "Sosial",
+                "body": "Profil dan hantaran awam di LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Syot video, video berbunyi, muzik dan imej, dicaj hanya bila siap.",
+                "note": "Tak perlu akaun tambahan",
+                "album": "Pandu Malam",
+                "length": "0:08"
+            }
+        },
+        "instead": "Ganti",
+        "packs": {
+            "monthlyKicker": "Setiap bulan dengan Pro",
+            "meter": "Kredit Rerun",
+            "left": "berbaki",
+            "monthly": "{credits} sebulan, ditetapkan semula bulanan",
+            "fromPacks": "Daripada pek, tiada luput",
+            "packKicker": "Perlu lagi? Tambah pek",
+            "pick": "Jumlah pek",
+            "result": "kredit dengan {price}, bayar sekali",
+            "foot": "{credits} kredit = {price} · Percubaan disertakan {trialCredits} kredit, kekal apabila Pro bermula.",
+            "docs": "Cara kredit berfungsi",
+            "ownAi": "Bawa AI anda sendiri"
+        }
+    }
+}

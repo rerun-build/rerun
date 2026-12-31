@@ -1,0 +1,511 @@
+{
+    "top": {
+        "label": "Bảng giá",
+        "title": "<line>Gồm mọi <chip>Coworker</chip>,</line> <line>chạy trên AI bạn đang trả tiền.</line>",
+        "line": "Pro cho doanh nghiệp của bạn. White label đưa Rerun mang tên bạn đến khách. Enterprise theo nhu cầu riêng.",
+        "trialLine": "Pro và white label có dùng thử {trialDays} ngày. {free} hôm nay, hủy trước ngày {trialDays} là không tốn gì.",
+        "billingPeriod": "Chu kỳ thanh toán",
+        "monthly": "Theo tháng",
+        "yearly": "Theo năm",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/tháng",
+        "recommended": "Nên chọn",
+        "included": "Đã gồm",
+        "addOnsTitle": "Tiện ích tùy chọn",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price} mỗi {interval, select, yearly {năm} other {tháng}} cho mỗi {per, select, number {số} other {tài khoản}}",
+        "pro": {
+            "name": "Pro",
+            "line": "Cho doanh nghiệp: đội ngũ và Coworker, cùng làm.",
+            "monthlyNote": "Mỗi workspace, trả theo tháng.",
+            "yearlyNote": "Trả {total} mỗi năm, tiết kiệm {saving}.",
+            "cta": "Dùng thử {trialDays} ngày giá {free}",
+            "terms": "{free} hôm nay, rồi {price}/tháng. Hủy lúc nào cũng được.",
+            "yearlyTerms": "{free} hôm nay, rồi {total}/năm. Hủy bất cứ lúc nào.",
+            "rows": {
+                "models": "Dùng AI bạn thích",
+                "unlimited": "Coworker, lượt chạy, chỗ ngồi vô hạn",
+                "machine": "Máy riêng của bạn, chạy 24/7",
+                "apps": "{connectors} ứng dụng, cả MCP và API",
+                "chat": "Coworker trong Slack và Telegram",
+                "devices": "Ứng dụng Mac, Windows, iPhone, Android",
+                "credits": "{credits} credit Rerun mỗi tháng"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "Cái gì không giới hạn",
+                    "title": "Cái gì không giới hạn",
+                    "lines": {
+                        "1": "Coworker và đồng đội: không giới hạn, không phí ghế.",
+                        "2": "Lượt chạy: không đếm, không phí mỗi việc.",
+                        "3": "Coworker dùng từ gói AI của bạn (theo hạn mức của gói) hoặc credit Rerun."
+                    }
+                },
+                "machine": {
+                    "open": "Coworker chạy ở đâu",
+                    "lines": {
+                        "1": "Máy tính đám mây riêng cho workspace ({machine}), chạy ngày đêm, kể cả khi bạn gập laptop.",
+                        "2": "Cỡ lớn hơn ở dưới."
+                    }
+                },
+                "chat": {
+                    "open": "Coworker vào Slack, Telegram ra sao",
+                    "lines": {
+                        "1": "Coworker vào Slack như một ứng dụng riêng. Nhắc tên hoặc nhắn riêng, nó trả lời trong luồng.",
+                        "2": "Mỗi Coworker có bot Telegram riêng. Nhắn hoặc gửi ghi âm, riêng hay trong nhóm, nó trả lời ngay tại đó."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker tìm khách từ LinkedIn của bạn: nhắn tin, mời kết nối, tìm hồ sơ. Có phản hồi là chúng dậy."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker trả lời bằng số WhatsApp của bạn: chữ, tệp, ghi âm. Có tin mới là chúng dậy."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "Cho ai bán AI cho khách dưới tên riêng.",
+            "from": "Từ",
+            "note": "{min} workspace khách, mỗi cái {start}, còn {floor} từ {floorFrom}. Theo tháng.",
+            "monthlyOnly": "Chỉ theo tháng",
+            "page": "Xem trang white label",
+            "rows": {
+                "brand": "White label, mang thương hiệu của bạn",
+                "workspaces": "Mỗi khách một workspace riêng",
+                "buildOnce": "Tạo một lần, cài cho mọi khách",
+                "unlimited": "Coworker và người dùng không giới hạn",
+                "access": "Chọn khách được thấy gì",
+                "ai": "Chạy trên gói AI của họ hoặc credit",
+                "billing": "Khách trả bạn, theo giá của bạn"
+            },
+            "info": {
+                "brand": {
+                    "open": "Chỗ nào mang thương hiệu bạn",
+                    "lines": {
+                        "1": "Tên, logo, màu, tên miền và email hỗ trợ của bạn trên ứng dụng, email và mọi Coworker.",
+                        "2": "Ứng dụng điện thoại, desktop riêng: xem dưới."
+                    }
+                },
+                "access": {
+                    "open": "Mỗi khách thấy gì",
+                    "lines": {
+                        "1": "Toàn quyền, Tiêu chuẩn hoặc Chỉ dùng.",
+                        "2": "Đặt thiết lập mỗi Coworker: Sửa, Xem hoặc Ẩn."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Ứng dụng di động riêng",
+                    "price": "{price}/năm · iPhone và Android",
+                    "info": "Ứng dụng trên App Store và Google Play với tên, biểu tượng, màu của bạn. Chúng tôi dựng, thử và phát hành; bạn cung cấp số D-U-N-S và tài khoản Apple, Google."
+                },
+                "desktop": {
+                    "label": "Ứng dụng desktop riêng",
+                    "price": "{price}/năm · Mac, Windows, Linux",
+                    "info": "Ứng dụng cho Mac, Windows, Linux với tên, biểu tượng, màu của bạn. Chúng tôi dựng và thử; bạn ký bản Windows."
+                },
+                "note": "Cả hai ứng dụng: {both}/năm, tặng phí cài đặt ({setup}). Hoặc {bothMonthly}/tháng, phí cài đặt trả một lần, cam kết {commitmentMonths} tháng."
+            },
+            "cta": "Dùng thử {trialDays} ngày giá {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "Cho tổ chức có hạ tầng và yêu cầu bảo mật riêng.",
+            "price": "Tùy chỉnh",
+            "note": "Dựng cùng bạn, theo yêu cầu của bạn.",
+            "cta": "Liên hệ",
+            "terms": "Gửi thư tới {email}",
+            "lead": "Mọi thứ trong Pro, thêm:",
+            "rows": {
+                "hosting": "Tự vận hành hoặc máy chủ riêng",
+                "sso": "Đăng nhập một lần (SSO)",
+                "sla": "SLA về uptime",
+                "support": "Hỗ trợ riêng"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "Credit dùng làm gì",
+                "title": "Credit là tùy chọn",
+                "subtitle": "Dùng AI riêng, Coworker không tốn credit cho AI.",
+                "rows": {
+                    "ai": {
+                        "label": "AI của Rerun",
+                        "detail": "Chạy bằng model Claude"
+                    },
+                    "data": {
+                        "label": "Dữ liệu trả phí",
+                        "detail": "Email công việc, SEO, hồ sơ mạng xã hội"
+                    }
+                },
+                "spends": "Credit",
+                "docs": "Credit hoạt động ra sao"
+            },
+            "clientCredit": {
+                "open": "Ai trả tiền AI",
+                "title": "Không kèm credit",
+                "subtitle": "Mỗi khách đăng nhập bằng gói ChatGPT hoặc Claude riêng, hoặc dùng credit bạn cấp. Không thể dùng chung một gói cho nhiều khách.",
+                "rows": {
+                    "reserve": {
+                        "label": "Quỹ credit",
+                        "detail": "Từ {min} đến {max}, không hết hạn"
+                    },
+                    "key": {
+                        "label": "Khóa OpenRouter của bạn",
+                        "detail": "Đặt trần tháng cho mỗi khách"
+                    }
+                },
+                "docs": "Credit cho khách hoạt động ra sao"
+            }
+        }
+    },
+    "grid": {
+        "title": "So sánh mọi gói, từng dòng.",
+        "line": "Mọi thứ Rerun làm được, theo từng gói. Bảng tự cập nhật khi có tính năng mới.",
+        "show": "Gói",
+        "groups": {
+            "plan": "Gói",
+            "brand": "Thương hiệu của bạn",
+            "features": "Coworker nào cũng làm được",
+            "extras": "Tiện ích trả phí",
+            "trust": "Bảo mật và hỗ trợ",
+            "new": "Vừa ra mắt"
+        },
+        "extrasNote": "Tiện ích không giảm giá năm.",
+        "seeFeatures": "Xem cả {count} tính năng",
+        "hideFeatures": "Thu gọn tính năng",
+        "newBadge": "Mới",
+        "unlimited": "Không giới hạn",
+        "onRequest": "Theo yêu cầu",
+        "custom": "Tùy chỉnh",
+        "included": "Đã gồm",
+        "notIncluded": "Không gồm",
+        "optional": "Tùy chọn",
+        "optionalChiefOfStaff": "Mặc định tắt. Bạn bật cho từng khách.",
+        "rows": {
+            "plan": {
+                "trial": {
+                    "label": "Dùng thử miễn phí",
+                    "info": "Thêm thẻ để bắt đầu, hôm nay trả {free}. Hủy trước ngày {trialDays} là không tốn gì.",
+                    "pro": "{days, plural, other {# ngày}} · {coworkers, plural, other {# Coworker}} · {credits} credit",
+                    "whiteLabel": "{days, plural, other {# ngày}} · {workspaces, plural, other {# workspace khách}}"
+                },
+                "coworkers": {
+                    "label": "Coworker",
+                    "info": "Tạo bao nhiêu Coworker tùy việc. Bản dùng thử chạy {count} cùng lúc."
+                },
+                "team": {
+                    "label": "Đồng đội",
+                    "info": "Mời mọi người cùng làm. Không ai phải trả phí ghế."
+                },
+                "runs": {
+                    "label": "Lượt chạy",
+                    "info": "Coworker chạy mọi giờ, mọi ngày. Lượt chạy không bị đếm."
+                },
+                "workspaces": {
+                    "label": "Workspace",
+                    "info": "Một workspace là một doanh nghiệp: Coworker, con người, ứng dụng và máy đám mây.",
+                    "whiteLabel": "Từ {min} đến {max}+"
+                },
+                "credits": {
+                    "label": "Credit Rerun đi kèm",
+                    "info": "Credit trả cho model của Rerun và dữ liệu trả phí. Coworker dùng AI riêng không tốn.",
+                    "pro": "{credits} mỗi tháng",
+                    "whiteLabel": "Mua riêng, từ {price}"
+                },
+                "ownAi": {
+                    "label": "Dùng AI của bạn",
+                    "info": "Đăng nhập bằng ChatGPT, Claude, Grok, Microsoft 365 Copilot, hoặc thêm khóa API."
+                },
+                "machine": {
+                    "label": "Máy riêng, chạy 24/7",
+                    "info": "Máy đám mây riêng cho workspace, chạy ngày đêm, kể cả khi bạn gập laptop.",
+                    "cell": "{vcpus} vCPU · {memory} GB · {disk} GB"
+                },
+                "bigger": {
+                    "label": "Máy lớn hơn",
+                    "info": "Thêm sức mạnh cho việc nặng. Small đã gồm, Medium và Large trả theo tháng.",
+                    "cell": "+{medium} hoặc +{large}/tháng"
+                },
+                "apps": {
+                    "label": "Ứng dụng",
+                    "info": "Gồm {count}+ ứng dụng, công cụ khác qua MCP hoặc API.",
+                    "cell": "{count}+"
+                },
+                "chat": {
+                    "label": "Slack và Telegram",
+                    "info": "Coworker vào Slack như ứng dụng riêng, hoặc có bot Telegram riêng. Không phụ phí."
+                },
+                "nativeApps": {
+                    "label": "Ứng dụng Mac, Windows, iPhone và Android",
+                    "info": "Làm việc với Coworker trên máy tính hay điện thoại."
+                },
+                "templates": {
+                    "label": "Mẫu",
+                    "info": "Gồm mọi mẫu trong thư viện."
+                },
+                "billing": {
+                    "label": "Thanh toán",
+                    "info": "Hủy bất cứ lúc nào ở Thanh toán.",
+                    "pro": "Theo tháng hoặc năm",
+                    "whiteLabel": "Theo tháng"
+                }
+            },
+            "brand": {
+                "name": {
+                    "label": "Tên và logo của bạn",
+                    "info": "Khách thấy tên và logo của bạn trên ứng dụng web."
+                },
+                "domain": {
+                    "label": "Tên miền của bạn",
+                    "info": "Khách mở ứng dụng trên địa chỉ web của bạn."
+                },
+                "emails": {
+                    "label": "Email từ tên miền của bạn",
+                    "info": "Lời mời và thông báo đến khách từ tên miền của bạn."
+                },
+                "clients": {
+                    "label": "Workspace khách",
+                    "info": "{from} mỗi cái ở {min}, {breakPrice} ở {breakAt}, {floor} từ {floorFrom}. Trên {max}, hãy trao đổi.",
+                    "cell": "Từ {from} xuống {floor} mỗi cái"
+                },
+                "console": {
+                    "label": "Một bảng điều khiển",
+                    "info": "Xem và quản lý mọi khách từ một chỗ."
+                },
+                "templates": {
+                    "label": "Mẫu cho mọi khách",
+                    "info": "Tạo Coworker một lần, cài bản sao vào mọi workspace khách."
+                },
+                "access": {
+                    "label": "Quyền theo từng khách",
+                    "info": "Chọn mỗi khách được xem và sửa gì, từng khách một."
+                },
+                "api": {
+                    "label": "API tổ chức và webhook",
+                    "info": "Tạo và vận hành workspace khách từ công cụ của bạn."
+                },
+                "apps": {
+                    "label": "Ứng dụng thương hiệu",
+                    "info": "Ứng dụng riêng trên điện thoại và máy tính. Di động {mobile}, desktop {desktop}, cả hai {pack} mỗi năm, tặng phí cài đặt ({setup}). Hoặc trả tháng, cam kết {commitmentMonths} tháng: di động {mobileMonthly}, desktop {desktopMonthly}, cả hai {packMonthly}, cộng phí cài đặt một lần ({setup}, {desktopSetup} nếu chỉ desktop).",
+                    "cell": "Từ {price}/năm"
+                }
+            },
+            "extras": {
+                "linkedin": {
+                    "label": "LinkedIn Pro",
+                    "info": "Coworker làm việc trên tài khoản LinkedIn của bạn. Tính theo tài khoản.",
+                    "cell": "{price}/tháng mỗi tài khoản"
+                },
+                "whatsapp": {
+                    "label": "WhatsApp Pro",
+                    "info": "Coworker trò chuyện với mọi người từ số WhatsApp của bạn. Theo số.",
+                    "cell": "{price}/tháng mỗi số"
+                },
+                "storage": {
+                    "label": "Thêm dung lượng",
+                    "info": "Thêm chỗ trên máy của workspace, theo gói, mỗi tháng.",
+                    "cell": "{price}/tháng mỗi {size} GB"
+                },
+                "pack": {
+                    "label": "Gói credit",
+                    "info": "{credits} credit giá {price}, trả một lần. Không hết hạn.",
+                    "cell": "{price} = {credits} credit"
+                }
+            },
+            "trust": {
+                "private": {
+                    "label": "Máy riêng cho mỗi workspace",
+                    "info": "Mỗi workspace chạy trên máy riêng, tách khỏi khách khác."
+                },
+                "backups": {
+                    "label": "Sao lưu mỗi đêm",
+                    "info": "Workspace của bạn được sao lưu mỗi đêm."
+                },
+                "twoStep": {
+                    "label": "Xác minh hai bước",
+                    "info": "Bước thứ hai khi đăng nhập bảo vệ mọi tài khoản."
+                },
+                "openSource": {
+                    "label": "Mã nguồn mở",
+                    "info": "Mã Rerun công khai theo AGPL-3.0."
+                },
+                "selfHosted": {
+                    "label": "Tự vận hành giúp bạn",
+                    "info": "Rerun chạy trên máy chủ của bạn, cài cùng bạn."
+                },
+                "sso": {
+                    "label": "SSO",
+                    "info": "Đội đăng nhập bằng nhà cung cấp danh tính công ty."
+                },
+                "sla": {
+                    "label": "SLA",
+                    "info": "Cam kết bằng văn bản về uptime và phản hồi."
+                },
+                "support": {
+                    "label": "Hỗ trợ riêng",
+                    "info": "Liên lạc trực tiếp với đội làm ra Rerun."
+                }
+            }
+        }
+    },
+    "questions": {
+        "line": "Credit, gói và white label, nói dễ hiểu.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Dùng Rerun có phải trả credit không?",
+                "answer": "Không. Với gói AI hoặc khóa API riêng, Coworker không tốn credit cho model. Credit chỉ trả cho AI của Rerun, dữ liệu trả phí như email công việc, media và bài đăng trên X. Pro kèm {credits} mỗi tháng.",
+                "link": "dữ liệu trả phí"
+            },
+            "runOut": {
+                "question": "Hết credit thì sao?",
+                "answer": "AI và dữ liệu trả phí của Rerun tạm dừng đến khi có {credits} credit tháng sau, hoặc bạn thêm gói, từ {packPrice} cho {packCredits} credit. Coworker dùng AI riêng vẫn chạy.",
+                "link": "thêm gói"
+            },
+            "rollOver": {
+                "question": "Credit chưa dùng có cộng dồn không?",
+                "answer": "{credits} credit Pro đặt lại mỗi tháng. Gói mua thêm không hết hạn, dùng sau khi hết credit tháng. {trialCredits} credit dùng thử cũng không hết hạn và vẫn còn khi Pro bắt đầu."
+            },
+            "perWhat": {
+                "question": "Trả theo người, Coworker hay lượt chạy?",
+                "answer": "Theo workspace: {price} mỗi tháng, hoặc {yearly} mỗi năm ({yearlyMonthly}/tháng). Gồm cả đội, mọi Coworker và mẫu. Lượt chạy không bị đếm."
+            },
+            "severalBusinesses": {
+                "question": "Tôi có nhiều doanh nghiệp. Cần mỗi nơi một gói?",
+                "answer": "Có, mỗi workspace một gói Pro. Mỗi workspace có máy đám mây, Coworker, credit và hóa đơn riêng, chuyển qua lại bằng một đăng nhập. Bán Rerun cho khách? Xem tab White label."
+            },
+            "extras": {
+                "question": "Gì tính thêm tiền?",
+                "answer": "Chỉ những gì bạn thêm: LinkedIn Pro {linkedinPrice}/tháng mỗi tài khoản, WhatsApp Pro {whatsappPrice} mỗi số. Máy Medium +{medium}/tháng, Large +{large}, dung lượng {storage} mỗi {storageSize} GB. Dữ liệu và media dùng credit."
+            },
+            "taxes": {
+                "question": "Giá đã gồm thuế chưa?",
+                "answer": "Giá hiển thị chưa gồm thuế. VAT hoặc thuế bán hàng, nếu áp dụng ở nước bạn, được cộng khi thanh toán. Thêm mã số thuế trong Thanh toán để ghi trên hóa đơn."
+            },
+            "trial": {
+                "question": "Dùng thử miễn phí thế nào?",
+                "answer": "{trialDays, plural, other {# ngày}}, {free} hôm nay. Cần thẻ, Pro bắt đầu với {price}/tháng khi hết thử, trừ khi bạn hủy. Bạn có {trialCredits} credit và {trialCoworkers} Coworker chạy cùng lúc. Hủy trước khi hết hạn là không tốn gì."
+            },
+            "cancel": {
+                "question": "Tôi hủy lúc nào cũng được?",
+                "answer": "Được, ở Thanh toán. Chúng tôi hỏi lý do rồi xác nhận. Coworker vẫn chạy đến hết kỳ đã trả, workspace được giữ {keptDays} ngày phòng khi bạn quay lại.",
+                "link": "ở Thanh toán"
+            },
+            "ownKey": {
+                "question": "Dùng khóa API, OpenRouter hay model cục bộ được không?",
+                "answer": "Được. Cắm khóa Anthropic, OpenAI hoặc Google, OpenRouter, OpenCode, Azure, hay model mã nguồn mở qua Ollama hoặc LM Studio. Dùng khóa riêng thì model không tốn credit Rerun."
+            },
+            "machine": {
+                "question": "Có kèm máy đám mây không? Cần mạnh hơn thì sao?",
+                "answer": "Có. Workspace có máy đám mây riêng, mọi Coworker dùng chung. Small đã gồm: {vcpus} vCPU, {memory} GB bộ nhớ, {disk} GB đĩa. Medium +{medium}/tháng, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Tôi tự vận hành Rerun được không?",
+                "answer": "Được. Rerun là mã nguồn mở theo AGPL, tự vận hành miễn phí. Cần máy chủ riêng, SSO hay SLA uptime, Enterprise báo giá: {email}."
+            },
+            "whiteLabel": {
+                "question": "Tôi bán AI cho khách. Bán Rerun dưới thương hiệu mình được không?",
+                "answer": "Được, với white label: Rerun trên tên miền, logo và giao diện của bạn. Mỗi khách có workspace và máy riêng, bạn quản hết từ một bảng điều khiển. Đây là gói tháng riêng, tính theo khách.",
+                "link": "white label"
+            },
+            "whiteLabelCost": {
+                "question": "White label giá bao nhiêu?",
+                "answer": "Tính theo workspace khách, theo tháng, từ {min} cái: {from} mỗi cái ở {min} ({minTotal}/tháng), còn {breakPrice} ở {breakAt}, rồi {floor} từ {floorFrom}. Trên {max}, hãy trao đổi. Không tính theo ghế. Chỉ theo tháng, USD chưa thuế."
+            },
+            "whiteLabelTrial": {
+                "question": "Tôi thử, hoặc bắt đầu với một khách được không?",
+                "answer": "Thử {trialDays, plural, other {# ngày}} với {trialWorkspaces, plural, other {# workspace khách}}: {free} hôm nay, cần thẻ. Sau thử nghiệm, white label bắt đầu từ {min} workspace khách, cái dư dùng cho đội bạn hoặc demo. Không cam kết, không phí cài đặt."
+            },
+            "whiteLabelAi": {
+                "question": "Ai trả tiền AI?",
+                "answer": "Bạn chọn cho từng khách. Họ đăng nhập bằng gói ChatGPT, Claude hay Grok riêng, dùng quỹ credit bạn nạp ({reserveMin} đến {reserveMax} mỗi lần trả), hoặc chạy bằng khóa OpenRouter của bạn. Không kèm credit."
+            },
+            "whiteLabelBill": {
+                "question": "Tôi tính tiền khách thế nào?",
+                "answer": "Bạn tự đặt giá và thu tiền khách. Rerun thu của bạn, không thu của họ, và họ không thấy bạn trả bao nhiêu. Có thể gắn trang thanh toán riêng trong ứng dụng."
+            },
+            "whiteLabelApps": {
+                "question": "Khách có ứng dụng mang tên tôi được không?",
+                "answer": "Workspace của họ mở trên điện thoại tại địa chỉ của bạn. Ứng dụng mang tên bạn trên kho tính theo năm, tặng phí cài đặt: di động (iPhone và Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, cả hai {pack}. Hoặc theo tháng, cam kết {commitmentMonths} tháng, phí cài đặt trả một lần: {mobileMonthly}, {desktopMonthly} và {packMonthly} mỗi tháng. Chúng tôi dựng và gửi duyệt.",
+                "link": "Chúng tôi dựng và gửi duyệt"
+            },
+            "appSumo": {
+                "question": "Gói AppSumo của tôi có gồm white label không?",
+                "answer": "Không. White label là gói tháng riêng. Gói AppSumo vẫn ở workspace riêng, không thể vào tổ chức white label."
+            }
+        }
+    },
+    "seo": {
+        "title": "Bảng giá",
+        "breadcrumbHome": "Trang chủ",
+        "pageTitle": "Bảng giá Rerun: Pro từ {price}, White label từ {whiteLabelFrom}",
+        "summary": "Coworker AI làm cả ngày, dù gập máy. Pro {price}/tháng, white label từ {whiteLabelFrom}. Gói nào cũng dùng thử {trialDays} ngày giá {free}.",
+        "imageAlt": "Gồm mọi Coworker, trên AI bạn đang trả tiền."
+    },
+    "socialApps": {
+        "details": "{app} giúp Coworker làm gì",
+        "can": {
+            "linkedin_slot": {
+                "search": "Tìm người, đọc hồ sơ",
+                "invite": "Gửi và nhận lời mời",
+                "message": "Nhắn tin, đọc mọi hội thoại",
+                "post": "Đăng, bình luận, thả cảm xúc"
+            },
+            "whatsapp_slot": {
+                "send": "Gửi tin nhắn, tệp, ghi âm",
+                "reply": "Đọc và trả lời mọi chat",
+                "check": "Kiểm tra số trên WhatsApp"
+            }
+        }
+    },
+    "credits": {
+        "title": "Credit Rerun mua được gì.",
+        "line": "Dữ liệu và media thường phải mua công cụ khác, trả theo lần dùng, không thuê bao thêm.",
+        "items": {
+            "leads": {
+                "title": "Lead",
+                "body": "Khách tiềm năng kèm email công việc, số điện thoại và dữ liệu công ty."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Lượng tìm kiếm, ý tưởng từ khóa, backlink, kết quả Google, doanh nghiệp địa phương."
+            },
+            "social": {
+                "title": "Mạng xã hội",
+                "body": "Hồ sơ và bài công khai trên LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Cảnh video, video có tiếng, nhạc và ảnh, chỉ tính phí khi đã tạo xong.",
+                "note": "Không cần tài khoản thêm",
+                "album": "Night Drive",
+                "length": "0:08"
+            }
+        },
+        "instead": "Thay cho",
+        "packs": {
+            "monthlyKicker": "Hằng tháng với Pro",
+            "meter": "Credit Rerun",
+            "left": "còn lại",
+            "monthly": "{credits} mỗi tháng, đặt lại hằng tháng",
+            "fromPacks": "Từ gói mua, không hết hạn",
+            "packKicker": "Cần thêm? Thêm gói",
+            "pick": "Số lượng gói",
+            "result": "credit giá {price}, trả một lần",
+            "foot": "{credits} credit = {price} · Dùng thử kèm {trialCredits} credit, vẫn còn khi Pro bắt đầu.",
+            "docs": "Credit hoạt động ra sao",
+            "ownAi": "Dùng AI của bạn"
+        }
+    }
+}

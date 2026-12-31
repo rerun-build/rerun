@@ -1,0 +1,354 @@
+{
+    "metaTitle": "Agent AI white label: Bán dưới thương hiệu bạn",
+    "metaDescription": "Agent AI white label với thương hiệu, tên miền của bạn. Tạo một lần, cài vào workspace mỗi khách, quản mọi khách từ một bảng điều khiển.",
+    "hero": {
+        "video": "Agent AI white label mang thương hiệu của bạn, Rerun Academy #3",
+        "play": "Phát video"
+    },
+    "pricing": {
+        "card": {
+            "title": "White label"
+        }
+    },
+    "yourBrand": "Bạn",
+    "trial": {
+        "label": "Dùng thử {days} ngày giá {price}",
+        "menu": "Thử white label với {price}",
+        "note": "{price} hôm nay · thử với {count, plural, other {# workspace khách}}"
+    },
+    "top": {
+        "lead": "Bán <chip>agent AI</chip> <nowrap>cho khách của bạn,</nowrap>",
+        "tail": "mang tên bạn.",
+        "line": "Coworker là agent AI white label làm việc 24/7, mỗi khách một workspace trên máy đám mây riêng. Tạo một lần, quản mọi khách từ một nơi.",
+        "promises": {
+            "brand": "Tên, logo và tên miền của bạn",
+            "workspace": "Mỗi khách một workspace riêng",
+            "price": "Từ {price}/tháng cho {count} khách"
+        },
+        "seePricing": "Xem giá",
+        "providers": {
+            "line": "Khách chạy AI nào cũng được. Của họ hoặc bạn.",
+            "detail": "Gói của họ, gói bạn quản cho họ, hoặc khóa của bạn kèm trần tháng.",
+            "server": "Máy chủ của bạn",
+            "models": "{count, plural, other {<b>#</b> model}}",
+            "toolModels": "{count, plural, other {<b>#</b> model dùng được công cụ}}",
+            "openModels": "{count, plural, other {<b>#</b> model mở dùng được công cụ}}"
+        }
+    },
+    "who": {
+        "title": "Cho ai đang giao AI cho khách.",
+        "now": "bây giờ",
+        "audiences": {
+            "agency": {
+                "name": "Agency AI",
+                "line": "Đóng gói agent bạn bán thành sản phẩm riêng.",
+                "notification": "Có khách mới. Workspace đã sẵn trên app.yourbrand.com, agent của bạn nằm trong đó.",
+                "alt": "Minh họa 3D chủ agency AI vận hành agent cho khách dưới thương hiệu của cô"
+            },
+            "freelance": {
+                "name": "Freelancer",
+                "line": "Trao khách một ứng dụng thật, không phải nhóm Telegram.",
+                "notification": "Khách đăng nhập trên tên miền bạn và thấy Coworker bạn làm cho họ.",
+                "alt": "Minh họa 3D freelancer giao agent AI white label cho khách"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Agent đứng sau tên bạn.",
+                "notification": "Khách đăng ký. API tạo workspace cho họ, có sẵn agent của bạn.",
+                "alt": "Minh họa 3D nhà sáng lập SaaS"
+            },
+            "consultant": {
+                "name": "Tư vấn viên",
+                "line": "Để lại cho khách một đội vẫn làm sau dự án.",
+                "notification": "Dự án xong. Báo cáo tuần vẫn đến lúc 9 giờ mỗi thứ Hai.",
+                "alt": "Minh họa 3D tư vấn viên để lại cho khách một đội AI vẫn làm việc"
+            },
+            "coach": {
+                "name": "Huấn luyện viên, giảng viên",
+                "line": "Mỗi học viên một đội AI, mang tên bạn.",
+                "notification": "Khóa mới. Mỗi học viên nhận Lead Scout riêng, mang thương hiệu bạn.",
+                "alt": "Minh họa 3D huấn luyện viên trao mỗi học viên một đội AI riêng"
+            }
+        }
+    },
+    "problem": {
+        "title": "Đừng dựng lại cùng một agent cho mỗi khách.",
+        "line": "Agent riêng cho từng khách nghĩa là máy chủ mới, thiết lập mới, nhóm chat làm ứng dụng. <next>Ở đây nền tảng đã sẵn và luôn cập nhật: bạn dựng agent, Rerun lo phần còn lại.</next>",
+        "before": {
+            "label": "Không có Rerun",
+            "line": "Bạn gánh hết mọi thứ.",
+            "alt": "Minh họa 3D người phụ nữ còng lưng dưới chồng máy chủ cao, quá tải.",
+            "chips": {
+                "serverDown": {
+                    "title": "Máy chủ sập",
+                    "meta": "Khách 1 · 2 giờ sáng"
+                },
+                "serverUpdate": {
+                    "title": "Máy chủ cần cập nhật",
+                    "meta": "Khách 3"
+                },
+                "rebuild": {
+                    "title": "Dựng lại từ đầu",
+                    "meta": "Khách mới"
+                },
+                "botStopped": {
+                    "title": "Bot Telegram dừng",
+                    "meta": "Khách 2"
+                }
+            }
+        },
+        "after": {
+            "label": "Có Rerun",
+            "line": "Phần còn lại để chúng tôi. Bạn lo kinh doanh.",
+            "alt": "Minh họa 3D người phụ nữ ấy thư giãn, tay gối đầu, một đám mây nhỏ bên cạnh.",
+            "chips": {
+                "restarted": {
+                    "title": "Tự khởi động lại",
+                    "meta": "Khách 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine đã cập nhật",
+                    "meta": "Mọi khách"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "Khách mới"
+                },
+                "backedUp": {
+                    "title": "Đã sao lưu đêm qua",
+                    "meta": "Mọi khách"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Tạo agent một lần. Đưa vào mọi khách.",
+        "line": "Lưu agent thành mẫu. Cài bản sao cho mỗi khách rồi tinh chỉnh riêng.",
+        "templates": "Mẫu của bạn",
+        "templateNames": {
+            "seoWriter": "Viết SEO",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Lễ tân nha khoa"
+        },
+        "agentCount": "{count, plural, other {# agent}}",
+        "client": "Khách {number}",
+        "alt": "Minh họa 3D người phụ nữ phát các bản sao giống hệt của một agent AI cho từng khách."
+    },
+    "yours": {
+        "title": "Ứng dụng mang tên bạn, ở mọi nơi.",
+        "you": "Bạn",
+        "tiles": {
+            "theme": {
+                "title": "Như thể bạn tự làm.",
+                "sub": "Tên, biểu tượng, màu và phông của bạn, cả sáng lẫn tối."
+            },
+            "domain": {
+                "title": "Khách đăng nhập tại địa chỉ của bạn.",
+                "sub": "Tên miền phụ của bạn. HTTPS được lo sẵn."
+            },
+            "emails": {
+                "title": "Email đi từ tên miền của bạn.",
+                "sub": "Mã đăng nhập, lời mời, cảnh báo, đều mang tên bạn."
+            },
+            "apps": {
+                "title": "Ứng dụng white label của riêng bạn.",
+                "sub": "Chúng tôi dựng và phát hành bằng tài khoản nhà phát triển của bạn. Tùy chọn trả phí."
+            }
+        },
+        "themes": {
+            "teal": "Xanh ngọc",
+            "pink": "Hồng",
+            "blue": "Xanh dương"
+        },
+        "chat": {
+            "ask": "Nhắc lịch bệnh nhân mai được không?",
+            "answer": "Xong. Đã gửi {count, plural, other {# lời nhắc}} qua email."
+        },
+        "workspaceName": "Phòng khám nha",
+        "pageTitle": "Giờ mở cửa"
+    },
+    "console": {
+        "title": "<lead>Quản mọi khách từ đây,</lead> <keep>hoặc từ <agent>bất kỳ agent nào</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "Thấy ai cần bạn trước.",
+                "line": "Hết credit, lời mời chưa nhận, đĩa gần đầy: những khách này lên đầu, kèm nút sửa."
+            },
+            "stepIn": {
+                "title": "Vào thẳng workspace của khách.",
+                "line": "Mở ra để giúp họ. Bạn không hiện trong danh sách đội, tin nhắn mang thương hiệu bạn."
+            },
+            "api": {
+                "title": "Để agent của bạn lo.",
+                "line": "Claude, Codex, Cursor hay agent của bạn có thể tạo workspace khách, cấp credit và cài agent."
+            }
+        },
+        "frameTitle": "Bảng điều khiển thương hiệu với {count, plural, other {# workspace khách}}",
+        "hint": "Bấm thử đi, đây là bảng điều khiển thật",
+        "alt": "Bảng điều khiển white label Rerun: {clients, plural, other {# workspace khách}}, {urgent, plural, other {# cái cần bạn}} ở trên cùng, kèm Thêm credit, Xem máy và Gửi lại lời mời."
+    },
+    "firstClient": {
+        "title": "Khách đầu tiên chạy sau ba bước.",
+        "frameTitle": "Bảng điều khiển white label",
+        "step": "Bước {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Bắt đầu dùng thử</b> và cài đặt <b>theo thương hiệu bạn.</b>",
+                "second": "Hoặc để <b>Claude</b> hay <b>ChatGPT</b> cài đặt giúp.",
+                "alt": "Bảng điều khiển Rerun lần đầu: danh sách đặt thương hiệu, kết nối tên miền, tạo workspace đầu tiên, kèm thẻ để agent của bạn cài đặt"
+            },
+            "client": {
+                "first": "<b>Đón khách đầu tiên.</b>",
+                "second": "Tạo workspace và <b>mời họ</b> trong một cú nhấp.",
+                "alt": "Workspace khách mới cho phòng khám nha trên bảng điều khiển Rerun, kèm email quản trị, rồi email mời Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Dựng agent cho họ,</b> hoặc cài <b>mẫu của bạn.</b>",
+                "second": "Chúng vào <b>workspace của khách,</b> sẵn để dùng.",
+                "alt": "Cài {templates, plural, other {# mẫu}} vào workspace khách từ bảng điều khiển Rerun, kèm xác nhận đã cài {coworkers, plural, other {# coworker}} vào Dental clinic"
+            }
+        }
+    },
+    "machine": {
+        "title": "Mỗi khách của bạn có <br></br>máy riêng.",
+        "line": "Chọn quốc gia đặt máy của từng khách.",
+        "pick": "Khu vực máy chủ",
+        "clients": {
+            "dental": "Phòng khám nha",
+            "store": "Cửa hàng online",
+            "law": "Hãng luật"
+        },
+        "alt": "Workspace white label của phòng khám nha, cửa hàng online và hãng luật, mỗi nơi trên máy riêng với cỡ riêng, ở quốc gia đã chọn: {countries}."
+    },
+    "price": {
+        "title": "Trả theo khách. <br></br>Càng đông càng rẻ.",
+        "line": "Từ {monthly}/tháng cho {count, plural, other {# khách}}, còn {floor} mỗi khách từ {floorFrom}. Theo tháng, hủy bất cứ lúc nào.",
+        "name": "White label",
+        "nameLine": "Tính theo tháng, từ {count, plural, other {# workspace khách}}.",
+        "question": "Bạn có bao nhiêu khách?",
+        "fewer": "Bớt một workspace",
+        "more": "Thêm một workspace",
+        "valueText": "{count, plural, other {# workspace khách}}",
+        "rule": "Mỗi khách thêm vào làm giá mọi khách giảm: bớt {firstStep} đến {breakAt} khách, rồi bớt {secondStep}, không dưới {floor}.",
+        "beyond": "Cần hơn {max}? <link>Trao đổi với đội chúng tôi.</link>",
+        "perWorkspace": "Mỗi workspace khách",
+        "perMonth": "/tháng",
+        "save": "Tiết kiệm {percent}",
+        "total": "{total}/tháng cho {count, plural, other {# khách}}",
+        "note": {
+            "trial": "Thử với {count, plural, other {# workspace khách}}",
+            "cancel": "Hủy bất cứ lúc nào"
+        },
+        "call": {
+            "label": "Đặt lịch gọi với nhà sáng lập"
+        },
+        "included": "Đã gồm",
+        "rows": {
+            "brand": "Logo, màu và tên miền của bạn",
+            "machine": "Mỗi khách một workspace và máy riêng",
+            "hidden": "Đội bạn ở mọi workspace khách, họ không thấy",
+            "price": "Bạn tự đặt giá. Khách không thấy giá của chúng tôi."
+        },
+        "addOn": {
+            "title": "Tiện ích",
+            "name": "Ứng dụng riêng",
+            "line": "App Store, Google Play, Mac và Windows",
+            "price": "từ {price}/năm",
+            "contact": "Liên hệ",
+            "subject": "White label: ứng dụng riêng"
+        },
+        "alt": "Công cụ tính giá white label Rerun: {count, plural, other {# workspace khách}}, mỗi cái {price}, {monthly}/tháng, trả hôm nay {today}"
+    },
+    "proof": {
+        "title": "<half>Agency và tư vấn viên</half><half>đã làm việc cho khách trên Rerun.</half>"
+    },
+    "questions": {
+        "title": "Câu hỏi trước khách đầu tiên.",
+        "line": "Điều người ta hỏi trước khi bán agent AI dưới thương hiệu riêng.",
+        "tabs": {
+            "plans": "Giá và dùng thử",
+            "first": "Thương hiệu và cài đặt",
+            "runs": "Khách và dữ liệu",
+            "start": "Trước khi bắt đầu"
+        },
+        "items": {
+            "seats": {
+                "question": "Giá tính theo ghế hay workspace?",
+                "answer": "Theo workspace khách, không theo ghế: cả đội của khách vào không tốn thêm. {from} mỗi workspace/tháng ở {min}, còn {breakPrice} ở {breakAt} và {floor} từ {floorFrom}. Theo tháng, USD, chưa thuế. Cần hơn {max}? Trao đổi với đội chúng tôi."
+            },
+            "oneClient": {
+                "question": "Tôi bắt đầu với một khách được không?",
+                "answer": "Khi dùng thử thì được: {days} ngày với {trialWorkspaces, plural, other {# workspace khách}}, cần thẻ, {free} hôm nay. Sau đó, gói bắt đầu từ {min} workspace khách, dù bạn dùng ít hơn. Hủy trước khi hết hạn thì không bị tính phí."
+            },
+            "ai": {
+                "question": "Ai trả tiền AI?",
+                "answer": "Bạn chọn theo từng khách: gói Claude hay ChatGPT của họ, bạn không tốn; credit Rerun bạn cấp từ quỹ; hoặc khóa OpenRouter của bạn kèm trần tháng mỗi khách, không bao giờ tới máy của họ. Qua API, bạn cũng có thể nối khách với máy chủ tương thích OpenAI của mình. Không có cách chạy mọi khách trên một gói AI của bạn."
+            },
+            "seeFirst": {
+                "question": "Xem trước khi trả tiền được không?",
+                "answer": "Xem phim ở đầu trang, rồi thử {days} ngày với {trialWorkspaces, plural, other {# workspace khách}}. {free} hôm nay; hủy trước khi hết hạn thì không bị tính phí."
+            },
+            "bill": {
+                "question": "Tôi tính tiền khách thế nào?",
+                "answer": "Bạn đặt giá và tự thu, ngoài Rerun. Rerun thu của bạn, không thu của họ. Thêm trang thanh toán trong bảng điều khiển (cổng khách hàng Stripe hoặc trang nào họ trả) và khách thấy nó ở Thanh toán."
+            },
+            "domain": {
+                "question": "Dùng tên miền và thương hiệu riêng được không?",
+                "answer": "Được. Khách đăng nhập tại tên miền phụ của bạn, như app.yourbrand.com, email gửi đi từ tên miền của bạn, như mail.yourbrand.com. Ứng dụng, email và coworker mang tên, biểu tượng, màu của bạn. Bạn thêm bản ghi DNS theo bảng điều khiển; Rerun lo chứng chỉ."
+            },
+            "api": {
+                "question": "Website của tôi tự tạo workspace khách được không?",
+                "answer": "Được, qua API. Một lệnh gọi tạo workspace, mời người của khách, có thể cấp credit và cài tối đa {templates} mẫu của bạn; webhook báo site khi xong. API ấy cũng chạy như máy chủ MCP cho Claude, Cursor, Codex hay agent của bạn."
+            },
+            "update": {
+                "question": "Cập nhật agent cho mọi khách một lượt được không?",
+                "answer": "Không phải một cú nhấp. Cài mẫu là tạo bản sao, nên đổi mẫu không đụng agent đã cài. Để triển khai thay đổi, mã của bạn có thể cập nhật từng coworker của mọi khách qua API, lần lượt từng workspace."
+            },
+            "apps": {
+                "question": "Tôi có ứng dụng riêng trên kho được không?",
+                "answer": "Được, là tùy chọn trả phí: ứng dụng iPhone và Android riêng {mobile}/năm, ứng dụng desktop {desktop}/năm, hoặc cả hai {pack}, tặng phí cài đặt. Trả theo tháng thì tính phí cài đặt một lần ({setup}, hoặc {setupDesktop} nếu chỉ desktop) và giữ ứng dụng ít nhất 12 tháng. Không có tùy chọn này, khách cài ứng dụng Rerun, hiện tên bạn sau khi đăng nhập."
+            },
+            "isolation": {
+                "question": "Mỗi khách có máy và dữ liệu riêng không?",
+                "answer": "Có. Mỗi workspace khách có máy, Brain, tệp, cơ sở dữ liệu và Vault riêng: không khách nào thấy dữ liệu khách khác. Trong một workspace, mỗi coworker có bộ nhớ, thư mục và cơ sở dữ liệu riêng, và bạn chọn coworker nào dùng mỗi tài khoản Vault. Box không che giấu gì: dữ liệu cần tách thì để ở workspace riêng."
+            },
+            "hosting": {
+                "question": "Dữ liệu khách lưu ở đâu, ai là bên kiểm soát?",
+                "answer": "Mỗi workspace khách có máy riêng ở quốc gia bạn chọn: Đức, Phần Lan, Pháp, Ba Lan, Canada hoặc Mỹ. Bạn là bên kiểm soát tài khoản khách; Reunit SA là bên xử lý theo DPA. Một ngoại lệ: phân tích sản phẩm, Reunit SA vẫn là bên kiểm soát.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Khách có thấy chỉ dẫn của tôi không?",
+                "answer": "Chỉ khi bạn cho phép. Với mỗi khách, chọn Toàn quyền, Tiêu chuẩn hoặc Chỉ dùng. Ở Chỉ dùng, họ chat với agent nhưng không mở được chỉ dẫn, skill, bộ nhớ hay công cụ: máy chủ từ chối. Mỗi agent cũng được dặn không bao giờ tiết lộ thiết lập, dù yêu cầu đến từ đâu, kể cả tác vụ định kỳ và trigger; phần này là chỉ dẫn, không phải khóa."
+            },
+            "resell": {
+                "question": "Tôi được phép bán lại không?",
+                "answer": "Được, theo White Label Partner Terms. Bạn đặt giá, tính tiền và thu phí; Reunit SA không ký hợp đồng với họ. Bạn không được chỉ định đại lý phụ hay cho khách bán lại. Chúng tôi không hứa khách sẽ không bao giờ biết nền bên dưới.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "Tôi vận hành được bao nhiêu khách và coworker?",
+                "answer": "Tự bạn: từ {min} đến {max} workspace khách; trên {max}, trao đổi với đội chúng tôi. Trong workspace khách không giới hạn ghế hay coworker."
+            },
+            "what": {
+                "question": "Nền tảng agent AI white label là gì?",
+                "answer": "Phần mềm bạn bán dưới tên mình. Trên Rerun, bạn dựng agent AI cho từng khách trong workspace riêng. Họ dùng trên tên miền bạn, với logo và email của bạn. Rerun chạy máy của mỗi khách và cập nhật liên tục."
+            },
+            "listed": {
+                "question": "Tôi có hồ sơ trên trang Rerun Experts không?",
+                "answer": "Có, khi gói đã trả tiền: nhắn chúng tôi, chúng tôi đưa hồ sơ vào danh bạ Expert, nơi khách gửi dự án qua email. Dùng thử miễn phí không gồm mục này, và hồ sơ hiển thị chừng nào bạn còn trả."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Đưa khách đầu tiên lên agent AI</half><half>mang thương hiệu bạn.</half>",
+        "call": "Đặt lịch gọi với nhà sáng lập"
+    },
+    "askAgent": {
+        "label": "Hỏi agent của bạn về Rerun",
+        "lead": "Chưa chắc Rerun hợp bạn?",
+        "ask": "Hỏi agent của bạn.",
+        "close": "Đóng",
+        "prompt": "Đọc {url} và cho tôi biết white label của Rerun có hợp với tôi và việc kinh doanh không. Nếu cần, hãy hỏi trước tôi bán gì và cho ai."
+    }
+}
