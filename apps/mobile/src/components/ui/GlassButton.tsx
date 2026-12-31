@@ -1,6 +1,5 @@
 import { Button, Host, RNHostView } from '@expo/ui/swift-ui'
 import { accessibilityLabel, buttonBorderShape, buttonStyle, disabled as disabledModifier } from '@expo/ui/swift-ui/modifiers'
-import { createContext, use } from 'react'
 import { View } from 'react-native'
 
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -10,13 +9,8 @@ export const GLASS_BUTTON_SIZE = 44
 // What `.buttonStyle(.glass)` pads around its label, on each side: a label framed `size - 2 × inset` gives a button of `size`.
 export const GLASS_INSET = 7
 
-// Glass does not render under a parent faded below full opacity: a layer that fades in and out
-// switches it off while hidden and lets it come back natively.
-export const GlassShown = createContext(true)
-
 export function useGlassStyle() {
-    const shown = use(GlassShown)
-    return { style: shown ? 'regular' : 'none', animate: true, animationDuration: 0.25 } as const
+    return { style: 'regular', animate: true, animationDuration: 0.25 } as const
 }
 
 type GlassButtonProps = {

@@ -14,6 +14,10 @@ jest.mock('@/components/ui/GlassButton', () => {
     const { Pressable } = jest.requireActual('react-native')
     return { ...jest.requireActual('@/components/ui/GlassButton'), GlassButton: ({ label, onPress }: { label: string; onPress: () => void }) => <Pressable accessibilityLabel={label} onPress={onPress} /> }
 })
+jest.mock('@/components/ui/GlassSurface', () => {
+    const { View } = jest.requireActual('react-native')
+    return { GlassSurface: ({ glassEffectStyle, children }: { glassEffectStyle: { style: string }; children: React.ReactNode }) => <View testID={`glass:${glassEffectStyle.style}`}>{children}</View> }
+})
 jest.mock('react-native-svg', () => {
     const Shape = () => null
     return { __esModule: true, default: Shape, Svg: Shape, Path: Shape, G: Shape, Circle: Shape, Rect: Shape, Defs: Shape, LinearGradient: Shape, RadialGradient: Shape, Stop: Shape, Polygon: Shape, Ellipse: Shape, Line: Shape, ClipPath: Shape, Mask: Shape }
@@ -90,5 +94,20 @@ describe('the band that hides the messages passing under the header', () => {
         await render(header(true))
         expect(bandBottom()).toBe(spacing.xs + GLASS_BUTTON_SIZE)
         await act(() => hook.result.current.look.setLook(DEFAULT_CHAT_LOOK))
+    })
+})
+
+describe('the glass of the header', () => {
+    it('stays on every layer while the header folds and unfolds: iOS drops the glass put back on a layer still invisible', async () => {
+        const glass = () => screen.getAllByTestId(/^glass:/).map(surface => surface.props.testID)
+        const header = (folded: boolean) => <ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} folded={folded} />
+        const everyLayer = ['glass:regular', 'glass:regular', 'glass:regular']
+
+        await render(header(false))
+        expect(glass()).toEqual(everyLayer)
+        await screen.rerender(header(true))
+        expect(glass()).toEqual(everyLayer)
+        await screen.rerender(header(false))
+        expect(glass()).toEqual(everyLayer)
     })
 })

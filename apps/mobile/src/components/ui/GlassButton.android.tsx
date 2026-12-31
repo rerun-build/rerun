@@ -1,4 +1,3 @@
-import { createContext, use } from 'react'
 import { Pressable } from 'react-native'
 
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -9,12 +8,8 @@ import { palette, withAlpha } from '@/theme/tokens'
 export const GLASS_BUTTON_SIZE = 44
 export const GLASS_INSET = 7
 
-// Android has no system glass: the twins draw an opaque surface, so there is nothing to switch off.
-export const GlassShown = createContext(true)
-
 export function useGlassStyle() {
-    const shown = use(GlassShown)
-    return { style: shown ? 'regular' : 'none', animate: true, animationDuration: 0.25 } as const
+    return { style: 'regular', animate: true, animationDuration: 0.25 } as const
 }
 
 type GlassButtonProps = {

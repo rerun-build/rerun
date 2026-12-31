@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Pressable, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -9,7 +9,7 @@ import { useOptionalSide } from '@/components/layout/SideShell'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { EdgeFade } from '@/components/ui/EdgeFade'
-import { GlassButton, GLASS_BUTTON_SIZE, GlassShown, useGlassStyle } from '@/components/ui/GlassButton'
+import { GlassButton, GLASS_BUTTON_SIZE, useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
 import { useHeaderFace } from '@/lib/chat-look'
@@ -166,20 +166,6 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     const title = general ? t('general') : (conversation.title ?? t('newThread'))
     const identityLabel = t('identityLabel', { name: coworker.name, title })
     const progress = useFoldProgress(folded)
-    // Glass does not draw under a faded parent: each layer switches it off while it is the hidden one. The
-    // capsule keeps it through its fade out.
-    const [shownFolded, setShownFolded] = useState(folded)
-    const [fadingOut, setFadingOut] = useState(false)
-    if (shownFolded !== folded) {
-        setShownFolded(folded)
-        setFadingOut(!folded)
-    }
-    useEffect(() => {
-        if (!fadingOut) return
-        const timer = setTimeout(() => setFadingOut(false), MOTION.base)
-        return () => clearTimeout(timer)
-    }, [fadingOut])
-    const capsuleShown = folded || fadingOut
     const status = running ? 'working' : coworker.status === 'working' ? 'idle' : coworker.status
     const waiting = (conversations?.waiting ?? 0) > 0
 
@@ -211,11 +197,9 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
                 <View pointerEvents="box-none" style={{ flex: 1, height: PILL_HEIGHT, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <View style={{ width: evenOut, flexShrink: 1 }} />
                     <Animated.View pointerEvents={folded ? 'auto' : 'none'} style={capsuleStyle}>
-                        <GlassShown value={capsuleShown}>
-                            <Pressable onPress={onOpenDetails} disabled={!onOpenDetails} accessibilityRole={onOpenDetails ? 'button' : undefined} accessibilityLabel={identityLabel} accessibilityHint={onOpenDetails ? t('coworkerDetails') : undefined}>
-                                {capsule}
-                            </Pressable>
-                        </GlassShown>
+                        <Pressable onPress={onOpenDetails} disabled={!onOpenDetails} accessibilityRole={onOpenDetails ? 'button' : undefined} accessibilityLabel={identityLabel} accessibilityHint={onOpenDetails ? t('coworkerDetails') : undefined}>
+                            {capsule}
+                        </Pressable>
                     </Animated.View>
                 </View>
                 {callable || conversations ? (
@@ -225,9 +209,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
                 )}
             </View>
             <Animated.View pointerEvents={folded ? 'none' : 'box-none'} style={[{ position: 'absolute', top: insets.top + spacing.xs, left: 0, right: 0, alignItems: 'center' }, faceStyle]}>
-                <GlassShown value={!folded}>
-                    <ChatHeaderFace coworker={coworker} running={running} waiting={waiting} onPress={onOpenDetails} />
-                </GlassShown>
+                <ChatHeaderFace coworker={coworker} running={running} waiting={waiting} onPress={onOpenDetails} />
             </Animated.View>
         </View>
     )
