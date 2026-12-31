@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, MAX_TEXT_WRITE_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONNECTOR_TOOL_DEFS } from './connector-tools'
 import { DATABASE_TOOL_DEFS } from './database-tools'
@@ -475,6 +475,10 @@ export const AGENT_TOOL_DEFS = [
                 message: { type: 'string' },
                 sessionId: { type: 'string', description: 'Continue this conversation. Omit to start a new one.' },
                 waitSeconds: { type: 'number', description: 'How long to wait for the answer. Default 120, max 150.' },
+                data: {
+                    type: ['object', 'string'],
+                    description: `Values for a script of the coworker, such as a signed token: a JSON object, or its JSON text, up to ${MAX_TEXT_WRITE_CHARS} characters. It is written to a JSON file attached to the message, so no model copies the values: ask the coworker to pass the path of the file to its script. Coworkers only, not the Chief of Staff.`,
+                },
             },
             required: ['agentId', 'message'],
         },

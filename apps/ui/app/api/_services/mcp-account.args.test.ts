@@ -1,7 +1,7 @@
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createMemory, createTrigger, executeDb, getTrigger, listRuns, patchAgent as enginePatchAgent, queryDb } from '@/lib/engine/client'
+import { chat, createMemory, createTrigger, executeDb, getTrigger, listRuns, patchAgent as enginePatchAgent, queryDb, writeFileText } from '@/lib/engine/client'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
@@ -214,6 +214,12 @@ describe('dispatchAccountTool arguments', () => {
     })
 
     describe('objects', () => {
+        it.each([[null], [[{ token: 'x' }]], [42], [true], [''], ['eyJhbGciOi'], ['[1]'], ['null']])('refuses %j as the data of a message, and starts no run', async data => {
+            await expect(call('send_message', { agentId: AGENT_ID, message: 'hi', data })).rejects.toThrow('data must be a JSON object')
+            expect(writeFileText).not.toHaveBeenCalled()
+            expect(chat).not.toHaveBeenCalled()
+        })
+
         it('refuses an empty soul and a malformed setup', async () => {
             await expect(call('update_agent', { agentId: AGENT_ID, soul: '  ' })).rejects.toThrow('soul cannot be empty.')
             await expect(call('update_agent', { agentId: AGENT_ID, setup: 'yes' })).rejects.toThrow('setup must be an object, e.g. {"required": true, "prompt": "..."}.')

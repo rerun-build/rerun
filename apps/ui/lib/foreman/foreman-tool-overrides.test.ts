@@ -22,7 +22,7 @@ function withoutDescriptions(value: unknown): unknown {
 
 // The account MCP server and the organizations API keep their descriptions: only the Chief of Staff,
 // who reads its charter beside them, gets them short (RER-1061).
-const FIELDS_APART: Record<string, string[]> = { create_agent: ['tools', 'selfImprovement'], update_agent: ['look', 'tools', 'selfImprovement'] }
+const FIELDS_APART: Record<string, string[]> = { create_agent: ['tools', 'selfImprovement'], update_agent: ['look', 'tools', 'selfImprovement'], send_message: ['data'] }
 // Only the Chief of Staff sends them, for the hub to check (RER-1765).
 const FIELDS_ADDED: Record<string, string[]> = { update_brain_skill: ['userApproved'] }
 // Longer than the server's: each carries a rule its charter used to say (RER-678 for cancel_run).
@@ -56,6 +56,7 @@ describe('the account tools the Chief of Staff is handed', () => {
         expect(original('update_agent').description).toContain('Renaming moves the handle too')
         for (const field of ['look', 'tools', 'selfImprovement']) expect((original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty(field)
         expect((original('create_agent').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty('tools')
+        expect((original('send_message').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty('data')
     })
 
     it('reach the look through a tool of its own, on demand, with the same look schema', () => {

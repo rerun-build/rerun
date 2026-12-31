@@ -1,8 +1,10 @@
-import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, parseHitlReply, type VoiceCall } from '@rerun/contracts'
+import { agentKindPolicy, appendAttachmentsRef, bestEffort, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, parseHitlReply, uniqueAttachmentName, type VoiceCall } from '@rerun/contracts'
+import { nanoid } from 'nanoid'
 
 import { assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
 import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
+import { agentFilesBase, deleteFile, writeFileText } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { discardBody } from '@/lib/net/discard-body'
 import { turnRulesFor } from '@/lib/workspace/features.server'
@@ -27,18 +29,43 @@ async function conversationArchivedOn(agentId: string, engineSessionId: string):
 export type CoworkerTurn = { conn: EngineConnection; engineAgentId: string; res: Response; runId: string; sessionId: string | null; conversationId: string | null }
 
 // `title`: the name of the conversation it opens, when it should not be named after the message.
-type TurnOptions = { call?: VoiceCall; title?: string; signal?: AbortSignal }
+// `data`: JSON the coworker gets as a file attached to the message.
+type TurnOptions = { call?: VoiceCall; title?: string; signal?: AbortSignal; data?: string }
+
+function dropTurnData(conn: EngineConnection, engineAgentId: string, path: string): void {
+    bestEffort(deleteFile(conn, agentFilesBase(engineAgentId), path), 'send_message: delete the data of a message not sent', { workspaceId: conn.workspaceId })
+}
+
+async function writeTurnData(conn: EngineConnection, engineAgentId: string, data: string): Promise<string> {
+    const path = `${CHAT_ATTACHMENTS_DIR}/${uniqueAttachmentName('data.json', nanoid(6))}`
+    try {
+        await writeFileText(conn, agentFilesBase(engineAgentId), path, data)
+    } catch (err) {
+        // A write that timed out may have landed.
+        dropTurnData(conn, engineAgentId, path)
+        throw new Error(`The data could not be written to the coworker's files, so the message was not sent: ${errorMessage(err)}`)
+    }
+    return path
+}
+
+// The engine refuses a message before it starts a run. A proxy in front of it answers these when the
+// connection broke, and the run may be on its way.
+const mayHaveStarted = (res: Response) => res.ok || res.status === 502 || res.status === 504
 
 // A message an API key sends to a coworker other than the Chief of Staff, as its member would send it.
 // A caller writes again as soon as a run reads done, while the engine still holds the conversation until
 // the run's CLI is down (up to 15 s): the message waits for it rather than failing (RER-1895).
-export async function startCoworkerTurn(actor: Actor, agentId: string, message: string, continued: string | undefined, followerId: string | null, { call, title, signal }: TurnOptions = {}): Promise<CoworkerTurn> {
+export async function startCoworkerTurn(actor: Actor, agentId: string, message: string, continued: string | undefined, followerId: string | null, { call, title, signal, data }: TurnOptions = {}): Promise<CoworkerTurn> {
     const [{ conn, engineAgentId, access }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, parseHitlReply(message) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
     // Its conversations are each member's own: they go through the door that opens one of the member's.
     if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
+    if (data !== undefined && parseHitlReply(message)) throw new Error('This message answers a card, which takes no data: send the answer alone, then the data with your next message. The message was not sent.')
 
     if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-    const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...(call && { call }), ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS, { signal }))
+    const dataPath = data === undefined ? null : await writeTurnData(conn, engineAgentId, data)
+    const sent = dataPath ? appendAttachmentsRef(message, buildAttachmentsRef([dataPath])) : message
+    const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message: sent, sessionId: continued, source: 'api', ...(call && { call }), ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS, { signal }))
+    if (dataPath && !mayHaveStarted(res)) dropTurnData(conn, engineAgentId, dataPath)
     if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
     const awaited = await refusedForApprover(res)
     if (awaited) {

@@ -146,7 +146,8 @@ export const LOOK_TOOL_NAME = 'update_agent_look'
 export const CAPABILITIES_TOOL_NAME = 'update_agent_capabilities'
 
 const CAPABILITY_FIELDS = ['tools', 'selfImprovement'] as const
-const FIELDS_APART: Readonly<Record<string, readonly string[]>> = { create_agent: CAPABILITY_FIELDS, update_agent: ['look', ...CAPABILITY_FIELDS] }
+// The `data` of send_message serves a program that calls the API: the Chief of Staff would copy the values itself.
+const FIELDS_APART: Readonly<Record<string, readonly string[]>> = { create_agent: CAPABILITY_FIELDS, update_agent: ['look', ...CAPABILITY_FIELDS], send_message: ['data'] }
 
 function withoutFieldsApart(def: ForemanToolDef): ForemanToolDef {
     const apart = FIELDS_APART[def.name]

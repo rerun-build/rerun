@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, reportBestEffortFailure, sleep } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, isRecord, MAX_TEXT_WRITE_CHARS, reportBestEffortFailure, sleep } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { assertRunInReach, coworkerRowIdsOf, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
@@ -7,6 +7,7 @@ import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { conversationUrl, webhookOrigin } from '@/lib/webhooks/payload'
 import { getRun as engineGetRun, getRunTools as engineGetRunTools, listRuns as engineListRuns } from '@/lib/engine/client'
 import type { EngineConnection, EngineRunDetail } from '@/lib/engine/types'
+import { jsonOrNull } from '@/lib/json'
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
 import { memberBehindKey } from '@/lib/mcp/member'
 import { projectOrigin, projectRun, projectStarter } from '@/lib/mcp/run-projection'
@@ -81,22 +82,34 @@ async function messageChiefOfStaff(actor: Actor, message: string, sessionId: str
     }
 }
 
+// The text of the file the coworker gets. JSON sent as text is kept to the letter: read and written
+// again, a number past 2^53 would change.
+function readData(value: unknown): string | undefined {
+    if (value === undefined) return undefined
+    const text = typeof value === 'string' ? value : JSON.stringify(value)
+    if (text.length > MAX_TEXT_WRITE_CHARS) throw new Error(`data is ${text.length} characters of JSON, over the limit of ${MAX_TEXT_WRITE_CHARS}. The message was not sent.`)
+    if (!isRecord(typeof value === 'string' ? jsonOrNull(value) : value)) throw new Error('data must be a JSON object, e.g. {"token": "..."}. The message was not sent.')
+    return text
+}
+
 const sendMessageArgs = z.object({
     agentId: mcpArg.required('agentId'),
     message: mcpArg.required('message'),
     sessionId: mcpArg.string(),
     waitSeconds: mcpArg.clamped(DEFAULT_WAIT_SECONDS, MAX_WAIT_SECONDS),
+    data: mcpArg.read(readData),
 })
 const listRunsArgs = z.object({ agentId: mcpArg.required('agentId'), limit: mcpArg.clamped(20, 200) })
 const getRunArgs = z.object({ agentId: mcpArg.required('agentId'), runId: mcpArg.required('runId'), includeToolCalls: mcpArg.boolean() })
 
 export const runTools: Record<string, AccountToolHandler> = {
     send_message: async ({ actor, args, followerId }) => {
-        const { agentId, message, sessionId: continued, waitSeconds } = parseArgs(sendMessageArgs, args)
+        const { agentId, message, sessionId: continued, waitSeconds, data } = parseArgs(sendMessageArgs, args)
+        if (agentId === FOREMAN_AGENT_ID && data !== undefined) throw new Error(`The ${FOREMAN_DISPLAY_NAME} takes no data: send it to a coworker, or write to the ${FOREMAN_DISPLAY_NAME} without it. The message was not sent.`)
         if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, message, continued, waitSeconds)
 
         const deadline = waitDeadline(waitSeconds)
-        const { conn, engineAgentId, res, runId, sessionId, conversationId } = await startCoworkerTurn(actor, agentId, message, continued, followerId)
+        const { conn, engineAgentId, res, runId, sessionId, conversationId } = await startCoworkerTurn(actor, agentId, message, continued, followerId, { data })
         // The engine buffers the run's stream on its side, so dropping the response here
         // reads as one subscriber leaving: the agent keeps working either way.
         discardBody(res)

@@ -14,6 +14,7 @@ description: "What the API caps, what it refuses, and what it promises."
 | Rate limit on the MCP endpoint | 600 tool calls a minute per workspace. Past it, a call answers as a tool error that says how many seconds to wait |
 | Rate limit on the [Organization API](/api/organization/overview#rate-limit) | 120 calls a minute per organization key |
 | `send_message` wait | 120 seconds by default, between 1 and 150 |
+| `send_message` [data](/api/tools/runs#pass-data-to-a-script) | 1,000,000 characters of JSON |
 | [Voice calls](/api/voice-calls#limits) | 2 open at once per workspace, a token of 2 hours, 30 turns a minute per call |
 | `list_runs` | 20 runs by default, between 1 and 200 |
 | `get_team_status` runs in flight | 20 per coworker |

@@ -2,8 +2,10 @@
 import { resolveRow, WORKSPACE_ID } from './mcp-account.harness'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { APPROVER_ONLY, HITL_CANCELLED, MAX_TEXT_WRITE_CHARS, parseAttachments, SESSION_ARCHIVED } from '@rerun/contracts'
+
 import { workspaceActor } from '@/app/api/_auth/access'
-import { chat as engineChat, getRun } from '@/lib/engine/client'
+import { agentFilesBase, chat as engineChat, deleteFile, getRun, writeFileText } from '@/lib/engine/client'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
@@ -185,5 +187,140 @@ describe('send_message to a conversation that is not free yet', () => {
 
         expect(answer).toMatchObject({ runId: 'run-2', status: 'running' })
         expect(tookMs).toBeLessThan(33_000)
+    })
+})
+
+// RER-1862: a model asked to copy a long signed token into a command got it wrong, and the signature was refused.
+describe('send_message with data', () => {
+    const CONN = { baseUrl: 'https://engine.test', apiKey: null }
+    const BASE = '/agents/engine-own/files'
+    const PATH = /^chat-uploads\/[0-9a-z]{8,9}-[A-Za-z0-9_-]{6}-data\.json$/
+    const DATA = { token: `eyJhbGciOiJSUzI1NiJ9.${'aZ09-_'.repeat(400)}`, motif: 'Congé d\'été "payé"', shell: '$(whoami) `id` \\ \n', jours: [1, 2.5] }
+    const started = () => new Response(null, { status: 200, headers: { 'x-run-id': 'run-1', 'x-session-id': 'enginesession123' } })
+
+    const send = (args: Record<string, unknown> = {}) => dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'send_message', { agentId: 'agent-own', message: 'Add this leave.', data: DATA, ...args })
+    const written = () => vi.mocked(writeFileText).mock.calls.map(([, base, path, content]) => ({ base, path, content }))
+    const deleted = () => vi.mocked(deleteFile).mock.calls.map(([, base, path]) => ({ base, path }))
+    const sentMessages = () => vi.mocked(engineChat).mock.calls.map(([, , params]) => params.message)
+
+    beforeEach(() => {
+        vi.mocked(agentFilesBase).mockImplementation(id => `/agents/${id}/files`)
+        vi.mocked(writeFileText).mockResolvedValue(undefined)
+        vi.mocked(deleteFile).mockResolvedValue(undefined)
+        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-own' } as never)
+        vi.mocked(engineChat).mockImplementation(async () => started())
+        vi.mocked(getRun).mockResolvedValue({ id: 'run-1', status: 'done', sessionId: 'enginesession123', output: 'Done.' } as never)
+        vi.mocked(ensureSessionRow).mockResolvedValue(null)
+    })
+
+    it('writes the values to a file before the message leaves, and attaches its path', async () => {
+        await expect(send()).resolves.toMatchObject({ runId: 'run-1', output: 'Done.' })
+
+        const [file] = written()
+        expect(file).toMatchObject({ base: BASE, path: expect.stringMatching(PATH) })
+        expect(JSON.parse(file.content)).toEqual(DATA)
+        expect(parseAttachments(sentMessages()[0])).toEqual({ text: 'Add this leave.', paths: [file.path] })
+        expect(vi.mocked(writeFileText).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(engineChat).mock.invocationCallOrder[0])
+        expect(deleteFile).not.toHaveBeenCalled()
+    })
+
+    it('names the conversation after the message, without the path', async () => {
+        await send()
+
+        expect(ensureSessionRow).toHaveBeenCalledWith('agent-own', 'enginesession123', 'Add this leave.', { source: 'api', status: 'working' })
+    })
+
+    it('keeps JSON sent as text to the letter, numbers past 2^53 included', async () => {
+        const text = '{ "id": 12345678901234567890 }'
+        await send({ data: text })
+
+        expect(written()[0].content).toBe(text)
+    })
+
+    it('gives two calls at once a file each', async () => {
+        await Promise.all([send({ message: 'First', data: { n: 1 } }), send({ message: 'Second', data: { n: 2 } })])
+
+        const files = written()
+        expect(new Set(files.map(file => file.path)).size).toBe(2)
+        for (const message of sentMessages()) {
+            const attached = parseAttachments(message)
+            const file = files.find(({ path }) => path === attached?.paths[0])
+            expect(JSON.parse(file?.content ?? 'null')).toEqual({ n: attached?.text === 'First' ? 1 : 2 })
+        }
+    })
+
+    it('sends nothing when the file cannot be written, and says so', async () => {
+        vi.mocked(writeFileText).mockRejectedValue(new Error('The Box has no disk space left.'))
+
+        await expect(send()).rejects.toThrow(/could not be written.*message was not sent: The Box has no disk space left/)
+        expect(engineChat).not.toHaveBeenCalled()
+        expect(deleted()).toEqual([{ base: BASE, path: written()[0].path }])
+    })
+
+    it.each([
+        ['an archived conversation', () => Response.json({ code: SESSION_ARCHIVED }, { status: 409 }), /archived/],
+        ['an approval someone else answers', () => Response.json({ code: APPROVER_ONLY, approver: { id: 'u-9', name: 'Léa' } }, { status: 403 }), /answer_card/],
+        ['a machine that refuses', () => new Response('draining', { status: 503 }), /could not be reached/],
+    ])('leaves no file behind after %s', async (_case, answer, error) => {
+        vi.mocked(engineChat).mockImplementation(async () => answer())
+
+        await expect(send()).rejects.toThrow(error)
+        expect(deleted()).toEqual([{ base: BASE, path: written()[0].path }])
+    })
+
+    it('attaches the same file at every retry, and removes it once the coworker stays busy', async () => {
+        vi.useFakeTimers()
+        try {
+            vi.mocked(engineChat).mockImplementation(async () => Response.json({ code: 'run_in_flight', runId: 'run-0' }, { status: 409 }))
+            const refused = expect(send()).rejects.toThrow(/still working/)
+            await vi.runAllTimersAsync()
+            await refused
+        } finally {
+            vi.useRealTimers()
+        }
+
+        expect(sentMessages().length).toBeGreaterThan(1)
+        expect(new Set(sentMessages()).size).toBe(1)
+        expect(deleted()).toEqual([{ base: BASE, path: written()[0].path }])
+    })
+
+    // The run may have started behind the broken connection, and it reads the file.
+    it('keeps the file when the connection breaks while the message leaves', async () => {
+        vi.mocked(engineChat).mockRejectedValueOnce(new Error('socket hang up'))
+        await expect(send()).rejects.toThrow('socket hang up')
+        for (const status of [502, 504]) {
+            vi.mocked(engineChat).mockResolvedValueOnce(new Response('', { status }))
+            await expect(send()).rejects.toThrow(/could not be reached/)
+        }
+
+        expect(written()).toHaveLength(3)
+        expect(deleteFile).not.toHaveBeenCalled()
+    })
+
+    it('takes data up to the limit, counted once written as JSON', async () => {
+        const fits = { v: 'x'.repeat(MAX_TEXT_WRITE_CHARS - '{"v":""}'.length) }
+        await send({ data: fits })
+        expect(written()[0].content).toHaveLength(MAX_TEXT_WRITE_CHARS)
+
+        const over = { v: `${fits.v}x` }
+        for (const data of [over, JSON.stringify(over), 'x'.repeat(MAX_TEXT_WRITE_CHARS + 1)]) await expect(send({ data })).rejects.toThrow(`over the limit of ${MAX_TEXT_WRITE_CHARS}`)
+        expect(writeFileText).toHaveBeenCalledTimes(1)
+        expect(engineChat).toHaveBeenCalledTimes(1)
+    })
+
+    it('refuses data with the answer to a card, and with the Chief of Staff', async () => {
+        await expect(send({ message: HITL_CANCELLED.question })).rejects.toThrow(/answers a card/)
+        await expect(send({ agentId: 'foreman' })).rejects.toThrow(/takes no data/)
+
+        expect(writeFileText).not.toHaveBeenCalled()
+        expect(engineChat).not.toHaveBeenCalled()
+        expect(sendForemanTurnAsMember).not.toHaveBeenCalled()
+    })
+
+    it('changes nothing to a message without data', async () => {
+        await send({ data: undefined })
+
+        expect(sentMessages()).toEqual(['Add this leave.'])
+        expect(writeFileText).not.toHaveBeenCalled()
     })
 })
