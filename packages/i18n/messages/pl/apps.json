@@ -61,6 +61,11 @@
         "button": "Dodaj miejsce",
         "startTrial": "Rozpocznij okres próbny"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Zachować miejsce?} few {Zachować # miejsca?} many {Zachować # miejsc?} other {Zachować # miejsca?}}",
+        "description": "{count, plural, one {Nie wygaśnie już {date}: od tego dnia {price}, dopóki go nie oddasz.} few {Nie wygasną już {date}: od tego dnia {price}, dopóki ich nie oddasz.} many {Nie wygasną już {date}: od tego dnia {price}, dopóki ich nie oddasz.} other {Nie wygasną już {date}: od tego dnia {price}, dopóki ich nie oddasz.}}",
+        "confirm": "Zachowaj i połącz"
+    },
     "intro": {
         "connect": "Połącz {provider}",
         "yourAccounts": "{count, plural, one {Twoje konto} few {Twoje # konta} many {Twoich # kont} other {Twojego # konta}}"

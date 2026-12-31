@@ -65,6 +65,7 @@ const overview = (over: Partial<AppsOverview> = {}): AppsOverview => ({
     lifetime: false,
     managed: false,
     slotsEndAt: null,
+    resumes: null,
     paused: false,
     subscriberTrialEndsAt: null,
     allowance: 'buy_slot',

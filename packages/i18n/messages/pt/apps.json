@@ -61,6 +61,11 @@
         "button": "Adicionar uma vaga",
         "startTrial": "Começar o teste grátis"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Manter sua vaga?} many {Manter suas # vagas?} other {Manter suas # vagas?}}",
+        "description": "{count, plural, one {Ela não termina mais em {date}: {price} a partir dessa data, até você devolvê-la.} many {Elas não terminam mais em {date}: {price} a partir dessa data, até você devolvê-las.} other {Elas não terminam mais em {date}: {price} a partir dessa data, até você devolvê-las.}}",
+        "confirm": "Manter e conectar"
+    },
     "intro": {
         "connect": "Conectar {provider}",
         "yourAccounts": "{count, plural, one {Sua conta} other {Suas # contas}}"

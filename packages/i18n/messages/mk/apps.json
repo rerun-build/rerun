@@ -61,6 +61,11 @@
         "button": "Додај место",
         "startTrial": "Започни бесплатна проба"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Да се задржи местото?} other {Да се задржат # места?}}",
+        "description": "{count, plural, one {Веќе не завршува на {date}: {price} од тој датум, додека не се откажете од него.} other {Веќе не завршуваат на {date}: {price} од тој датум, додека не се откажете од нив.}}",
+        "confirm": "Задржи и поврзи"
+    },
     "intro": {
         "connect": "Поврзи {provider}",
         "yourAccounts": "{count, plural, =1 {Твојата сметка} one {Твојата # сметка} other {Твоите # сметки}}"

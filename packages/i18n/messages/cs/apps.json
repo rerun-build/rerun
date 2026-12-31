@@ -61,6 +61,11 @@
         "button": "Přidat slot",
         "startTrial": "Vyzkoušet zdarma"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Ponechat slot?} few {Ponechat # sloty?} many {Ponechat # slotu?} other {Ponechat # slotů?}}",
+        "description": "{count, plural, one {{date} už neskončí: od té doby {price}, dokud ho nevrátíš.} few {{date} už neskončí: od té doby {price}, dokud je nevrátíš.} many {{date} už neskončí: od té doby {price}, dokud je nevrátíš.} other {{date} už neskončí: od té doby {price}, dokud je nevrátíš.}}",
+        "confirm": "Ponechat a připojit"
+    },
     "intro": {
         "connect": "Připojit {provider}",
         "yourAccounts": "{count, plural, one {Tvůj účet} few {Tvoje # účty} many {Tvého # účtu} other {Tvých # účtů}}"

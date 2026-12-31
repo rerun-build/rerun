@@ -61,6 +61,11 @@
         "button": "Adăugați un loc",
         "startTrial": "Începeți perioada de probă"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Păstrați locul?} few {Păstrați cele # locuri?} other {Păstrați cele # de locuri?}}",
+        "description": "{count, plural, one {Nu se mai încheie pe {date}: {price} de la acea dată, până când îl returnați.} few {Nu se mai încheie pe {date}: {price} de la acea dată, până când le returnați.} other {Nu se mai încheie pe {date}: {price} de la acea dată, până când le returnați.}}",
+        "confirm": "Păstrați și conectați"
+    },
     "intro": {
         "connect": "Conectați {provider}",
         "yourAccounts": "{count, plural, one {Contul dumneavoastră} few {Cele # conturi ale dumneavoastră} other {Cele # de conturi ale dumneavoastră}}"

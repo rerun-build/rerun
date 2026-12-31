@@ -38,6 +38,7 @@ export function freeTerms(access: AppAccess): AppTerms {
         lifetime: false,
         managed: false,
         slotsEndAt: null,
+        resumes: null,
         paused: access.boxesArchived || access.app?.status === 'frozen',
         subscriberTrialEndsAt: null,
         allowance: 'free_slot',

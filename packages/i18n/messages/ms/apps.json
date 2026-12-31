@@ -61,6 +61,11 @@
         "button": "Tambah slot",
         "startTrial": "Mula percubaan percuma"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {Kekalkan # slot anda?}}",
+        "description": "{count, plural, other {Slot tidak lagi tamat pada {date}: {price} mulai tarikh itu, sehingga anda memulangkannya.}}",
+        "confirm": "Kekalkan dan sambung"
+    },
     "intro": {
         "connect": "Sambung {provider}",
         "yourAccounts": "{count, plural, other {Akaun anda}}"

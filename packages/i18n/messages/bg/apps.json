@@ -61,6 +61,11 @@
         "button": "Добавяне на място",
         "startTrial": "Безплатен пробен период"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Да се запази ли мястото ви?} other {Да се запазят ли вашите # места?}}",
+        "description": "{count, plural, one {Вече не изтича на {date}: {price} от тази дата, докато не го върнете.} other {Вече не изтичат на {date}: {price} от тази дата, докато не ги върнете.}}",
+        "confirm": "Запазване и свързване"
+    },
     "intro": {
         "connect": "Свързване на {provider}",
         "yourAccounts": "{count, plural, one {Твоят акаунт} other {Твоите # акаунта}}"

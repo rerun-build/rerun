@@ -61,6 +61,11 @@
         "button": "Platz hinzufügen",
         "startTrial": "Kostenlosen Test starten"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Deinen Platz behalten?} other {Deine # Plätze behalten?}}",
+        "description": "{count, plural, one {Er endet nicht mehr am {date}: ab dann {price}, bis du ihn zurückgibst.} other {Sie enden nicht mehr am {date}: ab dann {price}, bis du sie zurückgibst.}}",
+        "confirm": "Behalten und verbinden"
+    },
     "intro": {
         "connect": "{provider} verbinden",
         "yourAccounts": "{count, plural, one {Dein Konto} other {Deine # Konten}}"

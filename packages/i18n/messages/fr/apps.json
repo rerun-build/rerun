@@ -61,6 +61,11 @@
         "button": "Ajouter un emplacement",
         "startTrial": "Commencer l’essai gratuit"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Garder votre emplacement ?} many {Garder vos # emplacements ?} other {Garder vos # emplacements ?}}",
+        "description": "{count, plural, one {Il ne prend plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous le rendiez.} many {Ils ne prennent plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous les rendiez.} other {Ils ne prennent plus fin le {date} : {price} à partir de cette date, jusqu’à ce que vous les rendiez.}}",
+        "confirm": "Garder et connecter"
+    },
     "intro": {
         "connect": "Connecter {provider}",
         "yourAccounts": "{count, plural, one {Votre compte} other {Vos # comptes}}"

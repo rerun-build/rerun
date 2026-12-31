@@ -28,6 +28,7 @@ const overview = (slug: AppsOverview['slug']): AppsOverview => ({
     slotsCheckoutTrialDays: 0,
     lifetime: false,
     slotsEndAt: null,
+    resumes: null,
     paused: false,
     subscriberTrialEndsAt: null,
     managed: false,
@@ -260,6 +261,56 @@ describe('LinkedIn Pro dialog', () => {
         showConnected(true)
         expect(header()).toBeNull()
         expect(document.querySelector('[data-slot=dialog-content] h2')?.textContent).toBe('LinkedIn Pro')
+    })
+})
+
+// Slots given back run on once an account fills one: the person agrees to it first (RER-2054).
+describe('A slot set to end on a lifetime workspace', () => {
+    const ending: AppsOverview = { ...overview('linkedin'), slotPriceCents: 900, lifetime: true, slotsEndAt: '2027-01-03T12:00:00Z', resumes: { slots: 1, priceCents: 900 } }
+    const connection = { id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }
+    const accounts: AppsOverview = { ...ending, stripeSlots: 2, heldSlots: 2, resumes: { slots: 2, priceCents: 1800 }, connections: [connection], accountCount: 1 }
+    const show = (shown: AppsOverview, onConnectStart: () => void) =>
+        act(() =>
+            root.render(
+                <LinkedinProDialogView open {...handlers} onConnectStart={onConnectStart} overview={shown} screen={{ kind: 'accounts' }} pending={null} error={null} defaultCountry="FR" onSubmitCredentials={noop} onSubmitCode={noop} onResend={noop} />
+            )
+        )
+    const confirmation = () => document.querySelector('[data-slot=alert-dialog-content]')
+    const click = (label: string) =>
+        act(async () => {
+            const buttons = [...document.querySelectorAll<HTMLButtonElement>(confirmation() ? '[data-slot=alert-dialog-content] button' : '[data-slot=dialog-content] button')]
+            const button = buttons.find(each => each.textContent?.includes(label))
+            if (!button) throw new Error(`No button "${label}" among: ${buttons.map(each => each.textContent).join(' | ')}`)
+            button.click()
+        })
+
+    it.each([
+        ['from the presentation', ending, 'Connect LinkedIn', 'Keep your slot?', '$9/mo'],
+        ['from the free place of the list', accounts, 'Free slot', 'Keep your 2 slots?', '$18/mo'],
+    ])('asks before it runs on, %s', async (_, shown, entry, title, price) => {
+        const onConnectStart = vi.fn()
+        show(shown, onConnectStart)
+
+        await click(entry)
+        expect(confirmation()?.textContent).toContain(title)
+        expect(confirmation()?.textContent).toContain(price)
+        expect(onConnectStart).not.toHaveBeenCalled()
+
+        await click('Cancel')
+        expect(confirmation()).toBeNull()
+        expect(onConnectStart).not.toHaveBeenCalled()
+
+        await click(entry)
+        await click('Keep and connect')
+        expect(onConnectStart).toHaveBeenCalledTimes(1)
+    })
+
+    it('connects at once when a slot of the store covers the account', async () => {
+        const onConnectStart = vi.fn()
+        show({ ...ending, resumes: null }, onConnectStart)
+        await click('Connect LinkedIn')
+        expect(confirmation()).toBeNull()
+        expect(onConnectStart).toHaveBeenCalledTimes(1)
     })
 })
 

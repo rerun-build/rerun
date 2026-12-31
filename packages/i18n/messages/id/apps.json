@@ -61,6 +61,11 @@
         "button": "Tambah slot",
         "startTrial": "Mulai uji coba gratis"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {Pertahankan # slot Anda?}}",
+        "description": "{count, plural, other {Slot tidak lagi berakhir pada {date}: {price} mulai saat itu, sampai Anda mengembalikannya.}}",
+        "confirm": "Pertahankan dan hubungkan"
+    },
     "intro": {
         "connect": "Hubungkan {provider}",
         "yourAccounts": "{count, plural, =1 {Akun} other {# akun}} Anda"

@@ -9,7 +9,7 @@ import { appInfo } from '@/lib/apps/catalog'
 
 export type AppsTranslator = ReturnType<typeof useTranslations<'apps'>>
 
-function pricePerInterval(t: AppsTranslator, cents: number, interval: AppsOverview['interval']): string {
+export function pricePerInterval(t: AppsTranslator, cents: number, interval: AppsOverview['interval']): string {
     return t(interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(cents, 'usd') })
 }
 
@@ -22,7 +22,7 @@ export function planPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, '
     return pricePerInterval(t, overview.planPriceCents, overview.interval)
 }
 
-function shortDate(iso: string, locale: string) {
+export function shortDate(iso: string, locale: string) {
     return formatDate(iso, locale, { month: 'long', day: 'numeric' })
 }
 

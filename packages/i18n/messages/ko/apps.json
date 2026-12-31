@@ -61,6 +61,11 @@
         "button": "슬롯 추가",
         "startTrial": "무료 체험 시작"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {슬롯 #개를 유지할까요?}}",
+        "description": "{count, plural, other {{date}에 종료되지 않고, 그날부터 반납할 때까지 {price}가 청구돼요.}}",
+        "confirm": "유지하고 연결"
+    },
     "intro": {
         "connect": "{provider} 연결",
         "yourAccounts": "{count, plural, other {내 계정 #개}}"

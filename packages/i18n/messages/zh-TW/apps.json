@@ -61,6 +61,11 @@
         "button": "新增名額",
         "startTrial": "開始免費試用"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {要保留您的 # 個名額嗎？}}",
+        "description": "{count, plural, other {不會再於 {date} 到期：自該日起以 {price} 計費，直到您歸還為止。}}",
+        "confirm": "保留並連結"
+    },
     "intro": {
         "connect": "連結 {provider}",
         "yourAccounts": "{count, plural, other {你的 # 個帳號}}"

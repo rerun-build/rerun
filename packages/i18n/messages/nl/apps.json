@@ -61,6 +61,11 @@
         "button": "Plek toevoegen",
         "startTrial": "Gratis proefperiode starten"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Je plek houden?} other {Je # plekken houden?}}",
+        "description": "{count, plural, one {Hij eindigt niet meer op {date}: vanaf dan {price}, tot je hem teruggeeft.} other {Ze eindigen niet meer op {date}: vanaf dan {price}, tot je ze teruggeeft.}}",
+        "confirm": "Houden en koppelen"
+    },
     "intro": {
         "connect": "{provider} koppelen",
         "yourAccounts": "{count, plural, one {Je account} other {Je # accounts}}"

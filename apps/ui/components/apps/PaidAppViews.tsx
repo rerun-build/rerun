@@ -1,7 +1,7 @@
 'use client'
 
 import { useCan } from '@/hooks/useCan'
-import { cloneElement, type ComponentProps, type ComponentType, type ReactElement, type ReactNode } from 'react'
+import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import { TRIAL_DAYS, appNeedsSlot } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { BorderBeam } from '@rerun/ui'
@@ -23,6 +23,7 @@ import { serviceIconProps } from '@/lib/services/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { cn } from '@/lib/utils'
 import { PaidAppCapabilities, PaidAppHero } from './PaidAppHero'
+import { AddSlotConfirm, ConnectConfirm } from './SlotConfirms'
 import { blockedReason, disconnectDescriptionKey, freeSlotHint, managedAskMore, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
 
 // The screens every paid app shares in its dialog: what it does before the first account, the
@@ -63,24 +64,6 @@ function ConnectHint({ overview, reconnectLabel }: { overview: AppsOverview | nu
     if (overview?.allowance === 'workspace_trial_slot' && overview.lifetime) return t('connectHint.lifetimeTrial', { price: slotPriceLabel(t, overview) })
     if (overview?.allowance === 'workspace_trial_slot') return t('connectHint.workspaceTrial', { price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
     return t('connectHint.default')
-}
-
-// A lifetime workspace's first slot needs no confirmation here: Stripe's Checkout page is one.
-function AddSlotConfirm({ overview, pending, onAddSlot, children }: { overview: AppsOverview; pending: boolean; onAddSlot: () => void; children: ReactElement<{ onClick?: () => void }> }) {
-    const t = useTranslations('apps')
-    if (overview.slotsCheckout) return cloneElement(children, { onClick: onAddSlot })
-    return (
-        <ConfirmDialog
-            title={t('addSlot.title', { provider: appInfo(overview.slug).providerLabel })}
-            description={t(overview.lifetime ? 'addSlot.descriptionLifetime' : 'addSlot.description', { price: slotPriceLabel(t, overview) })}
-            confirmLabel={t('addSlot.confirm')}
-            confirmVariant="default"
-            pending={pending}
-            onConfirm={onAddSlot}
-        >
-            {children}
-        </ConfirmDialog>
-    )
 }
 
 // How an app sold by the account buys a slot and gives it back. Slack and Telegram have no slot.
@@ -158,10 +141,12 @@ export function PaidAppIntroFooter({ overview, pending, connectLabel, onConnectS
                 <div className="flex gap-2 max-sm:w-full max-sm:flex-col-reverse">
                     {onRemoveSlot && canGiveBack(overview, adminOnly) && <GiveBackSlot overview={overview} pending={pending === 'slot'} onConfirm={onRemoveSlot} />}
                     <TooltipDisabledReason reason={blocked} className="max-sm:flex max-sm:w-full">
-                        <Button disabled={!!blocked} onClick={onConnectStart} className="max-sm:w-full">
-                            {connectLabel ?? t('intro.connect', { provider: providerLabel })}
-                            <ArrowRightIcon />
-                        </Button>
+                        <ConnectConfirm overview={overview} onConnectStart={onConnectStart}>
+                            <Button disabled={!!blocked} className="max-sm:w-full">
+                                {connectLabel ?? t('intro.connect', { provider: providerLabel })}
+                                <ArrowRightIcon />
+                            </Button>
+                        </ConnectConfirm>
                     </TooltipDisabledReason>
                 </div>
             )}
@@ -235,14 +220,15 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
                     {Array.from({ length: freeSlots }, (_, index) => (
                         <OpenSlotRow
                             key={index}
+                            overview={overview}
                             title={t('accounts.freeSlot')}
                             description={freeSlotHint(t, overview)}
                             blocked={blocked}
-                            onClick={onConnectStart}
+                            onConnectStart={onConnectStart}
                             giveBack={onRemoveSlot && canGiveBack(overview, !!adminOnly) ? <GiveBackSlot overview={overview} pending={pending === 'slot'} onConfirm={onRemoveSlot} /> : null}
                         />
                     ))}
-                    {!needsSlot && <OpenSlotRow title={t('accounts.addAnotherCoworker')} blocked={blocked} onClick={onConnectStart} />}
+                    {!needsSlot && <OpenSlotRow overview={overview} title={t('accounts.addAnotherCoworker')} blocked={blocked} onConnectStart={onConnectStart} />}
                     {onAddSlot && freeSlots === 0 && !awaitingSlot && <AddSlotRow overview={overview} blocked={blocked} pending={pending === 'slot'} onAddSlot={onAddSlot} />}
                 </div>
             </PanelScroller>
@@ -277,11 +263,15 @@ function OpenSlotButton({ title, description, className, ...props }: ComponentPr
     )
 }
 
-function OpenSlotRow({ title, description, blocked, onClick, giveBack }: { title: string; description?: string; blocked?: string; onClick: () => void; giveBack?: ReactNode }) {
+type OpenSlotRowProps = { overview: AppsOverview; title: string; description?: string; blocked?: string; onConnectStart: () => void; giveBack?: ReactNode }
+
+function OpenSlotRow({ overview, title, description, blocked, onConnectStart, giveBack }: OpenSlotRowProps) {
     return (
         <div className="flex items-center gap-2">
             <TooltipDisabledReason reason={blocked} className="flex min-w-0 flex-1">
-                <OpenSlotButton title={title} description={description} disabled={!!blocked} onClick={onClick} />
+                <ConnectConfirm overview={overview} onConnectStart={onConnectStart}>
+                    <OpenSlotButton title={title} description={description} disabled={!!blocked} />
+                </ConnectConfirm>
             </TooltipDisabledReason>
             {giveBack}
         </div>

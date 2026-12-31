@@ -61,6 +61,11 @@
         "button": "Aggiungi uno slot",
         "startTrial": "Inizia la prova gratuita"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Mantenere il tuo slot?} many {Mantenere i tuoi # slot?} other {Mantenere i tuoi # slot?}}",
+        "description": "{count, plural, one {Non termina più il {date}: {price} da quella data, finché non lo restituisci.} many {Non terminano più il {date}: {price} da quella data, finché non li restituisci.} other {Non terminano più il {date}: {price} da quella data, finché non li restituisci.}}",
+        "confirm": "Mantieni e collega"
+    },
     "intro": {
         "connect": "Collega {provider}",
         "yourAccounts": "{count, plural, one {Il tuo account} other {I tuoi # account}}"

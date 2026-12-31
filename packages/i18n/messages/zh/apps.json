@@ -61,6 +61,11 @@
         "button": "添加名额",
         "startTrial": "开始免费试用"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {保留您的 # 个名额？}}",
+        "description": "{count, plural, other {不再于 {date} 结束：从该日起按 {price} 计费，直到您退还为止。}}",
+        "confirm": "保留并连接"
+    },
     "intro": {
         "connect": "连接 {provider}",
         "yourAccounts": "{count, plural, other {您的 # 个账户}}"

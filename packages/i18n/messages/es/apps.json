@@ -61,6 +61,11 @@
         "button": "Añadir un espacio",
         "startTrial": "Empezar la prueba gratuita"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {¿Conservar tu espacio?} many {¿Conservar tus # espacios?} other {¿Conservar tus # espacios?}}",
+        "description": "{count, plural, one {Ya no termina el {date}: {price} a partir de entonces, hasta que lo devuelvas.} many {Ya no terminan el {date}: {price} a partir de entonces, hasta que los devuelvas.} other {Ya no terminan el {date}: {price} a partir de entonces, hasta que los devuelvas.}}",
+        "confirm": "Conservar y conectar"
+    },
     "intro": {
         "connect": "Conectar {provider}",
         "yourAccounts": "{count, plural, one {Tu cuenta} other {Tus # cuentas}}"

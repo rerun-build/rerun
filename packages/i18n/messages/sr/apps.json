@@ -61,6 +61,11 @@
         "button": "Додај слот",
         "startTrial": "Започни пробни период"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Задржати # слот?} few {Задржати # слота?} other {Задржати # слотова?}}",
+        "description": "{count, plural, one {Више не истиче {date}: {price} од тог датума, док га не вратиш.} few {Више не истичу {date}: {price} од тог датума, док их не вратиш.} other {Више не истичу {date}: {price} од тог датума, док их не вратиш.}}",
+        "confirm": "Задржи и повежи"
+    },
     "intro": {
         "connect": "Повежи {provider}",
         "yourAccounts": "{count, plural, one {Твој налог} few {Твоја # налога} other {Твојих # налога}}"

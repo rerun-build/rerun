@@ -61,6 +61,11 @@
         "button": "Yer ekle",
         "startTrial": "Ücretsiz denemeyi başlat"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {Yeriniz kalsın mı?} other {# yeriniz kalsın mı?}}",
+        "description": "{count, plural, one {Artık {date} tarihinde bitmiyor: iade edene kadar o tarihten itibaren {price}.} other {Artık {date} tarihinde bitmiyorlar: iade edene kadar o tarihten itibaren {price}.}}",
+        "confirm": "Tut ve bağla"
+    },
     "intro": {
         "connect": "{provider} hesabını bağla",
         "yourAccounts": "{count, plural, one {Hesabınız} other {# hesabınız}}"

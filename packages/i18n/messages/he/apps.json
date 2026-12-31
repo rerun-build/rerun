@@ -61,6 +61,11 @@
         "button": "להוסיף משבצת",
         "startTrial": "להתחיל תקופת ניסיון"
     },
+    "resumeSlot": {
+        "title": "{count, plural, one {לשמור על המשבצת שלך?} two {לשמור על שתי המשבצות שלך?} other {לשמור על # המשבצות שלך?}}",
+        "description": "{count, plural, one {היא כבר לא תסתיים ב-{date}: {price} החל ממועד זה, עד שתוחזר.} two {הן כבר לא יסתיימו ב-{date}: {price} החל ממועד זה, עד שיוחזרו.} other {הן כבר לא יסתיימו ב-{date}: {price} החל ממועד זה, עד שיוחזרו.}}",
+        "confirm": "לשמור ולחבר"
+    },
     "intro": {
         "connect": "לחבר את {provider}",
         "yourAccounts": "{count, plural, one {החשבון שלך} two {שני החשבונות שלך} other {# החשבונות שלך}}"

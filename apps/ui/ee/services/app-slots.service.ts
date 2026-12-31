@@ -10,9 +10,9 @@ import { APP_ADDON_KEYS, SLOT_HOLDING_STATUSES } from '@/lib/apps/types'
 import { isMachineEntitled, isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { arePaidAppsOffered, isLifetimePlan, isOrganizationPlan } from '@/ee/lib/billing/plans'
-import { stripe } from '@/ee/lib/billing/stripe'
+import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { isStoreProvider, type SlotAppSlug, type StoreProvider } from '@rerun/contracts'
+import { isStoreProvider, PLAN_PRICES_CENTS, SLOT_APP_SLUGS, type SlotAppSlug, type StoreProvider } from '@rerun/contracts'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What a workspace may do with the accounts of a paid app: its plan, its slots subscription on Stripe,
@@ -108,9 +108,26 @@ export function allowanceOf(state: SlotState, excludeConnectionId?: string): Con
 
 // The slots subscription a lifetime workspace had set to end, when the account being connected needs it
 // to run on: the slots bought in the mobile app's store cover the accounts first, and what they cover
-// must not bill the web slot given back again. The account counts once, whether its row is open yet or not.
-export function slotsToKeep(state: SlotState, connectionId: string): Stripe.Subscription | null {
+// must not bill the web slot given back again. The account counts once, whether its row is open yet or not:
+// left out, it answers for the next account.
+export function slotsToKeep(state: SlotState, connectionId?: string): Stripe.Subscription | null {
     if (!state.lifetime || !state.subscription?.cancel_at_period_end) return null
     const otherAccounts = state.holding.filter(connection => connection.id !== connectionId).length
     return otherAccounts + 1 > state.storeSlots ? state.subscription : null
+}
+
+// What the next account of `slug` puts back on the bill: every slot the subscription carries, plus the one
+// a trial adds for the account. A machine size or storage given back on it stays given back.
+export function resumedSlots(state: SlotState, slug: SlotAppSlug): { slots: number; priceCents: number } | null {
+    const subscription = slotsToKeep(state)
+    if (!subscription) return null
+    const prices = PLAN_PRICES_CENTS[intervalOfItems(subscription.items.data)]
+    const added = allowanceOf(state) === 'workspace_trial_slot' ? slug : null
+    const resumed = { slots: 0, priceCents: 0 }
+    for (const app of SLOT_APP_SLUGS) {
+        const slots = slotQuantity(subscription, APP_ADDON_KEYS[app]) + (app === added ? 1 : 0)
+        resumed.slots += slots
+        resumed.priceCents += slots * prices[APP_ADDON_KEYS[app]]
+    }
+    return resumed.slots > 0 ? resumed : null
 }

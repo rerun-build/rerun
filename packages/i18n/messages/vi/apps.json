@@ -61,6 +61,11 @@
         "button": "Thêm một slot",
         "startTrial": "Dùng thử miễn phí"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {Giữ # slot của bạn?}}",
+        "description": "{count, plural, other {Slot không còn kết thúc vào {date}: {price} kể từ ngày đó, cho đến khi bạn trả lại.}}",
+        "confirm": "Giữ và kết nối"
+    },
     "intro": {
         "connect": "Kết nối {provider}",
         "yourAccounts": "{count, plural, other {# tài khoản của bạn}}"

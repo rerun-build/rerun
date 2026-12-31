@@ -61,6 +61,11 @@
         "button": "枠を追加",
         "startTrial": "無料トライアルを開始"
     },
+    "resumeSlot": {
+        "title": "{count, plural, other {#件の枠を継続しますか？}}",
+        "description": "{count, plural, other {{date}に終了しなくなり、その日から返却するまで{price}が請求されます。}}",
+        "confirm": "継続して接続"
+    },
     "intro": {
         "connect": "{provider}を接続",
         "yourAccounts": "{count, plural, other {アカウント（#件）}}"

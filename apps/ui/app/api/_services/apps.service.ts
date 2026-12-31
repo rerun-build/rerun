@@ -41,7 +41,7 @@ import { readRegistry } from '@/lib/services/registry'
 import { appUrl } from '@/lib/app-url'
 import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { allowanceOf, readSlotState, slotsToKeep, type SlotState } from '@/ee/services/app-slots.service'
+import { allowanceOf, readSlotState, resumedSlots, slotsToKeep, type SlotState } from '@/ee/services/app-slots.service'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -90,6 +90,7 @@ function slotTerms(slug: SlotAppSlug, state: SlotState): AppTerms {
         lifetime: state.lifetime,
         managed: state.organization,
         slotsEndAt: state.lifetime && state.subscription?.cancel_at_period_end ? subscriptionPeriodEndIso(state.subscription) : null,
+        resumes: resumedSlots(state, slug),
         paused: state.boxesArchived || state.app?.status === 'frozen',
         subscriberTrialEndsAt: subscriberTrialOpen(state.app) ? state.app?.trial_ends_at ?? null : null,
         allowance: allowanceOf(state),

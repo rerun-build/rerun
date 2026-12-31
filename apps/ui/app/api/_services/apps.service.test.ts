@@ -245,6 +245,26 @@ describe('slots of a lifetime workspace', () => {
         expect(resumeLifetimeAddons).toHaveBeenCalledTimes(2)
     })
 
+    it.each([
+        ['a slot set to end', 1, { cancel_at_period_end: true }, { slots: 1, priceCents: 900 }],
+        ['every slot set to end', 3, { cancel_at_period_end: true }, { slots: 3, priceCents: 2700 }],
+        ['nothing while the slots run on', 1, {}, null],
+    ])('says the next account puts back on the bill %s', async (_, slots, fields, resumes) => {
+        useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' })
+        withServiceRole(supabase)
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(slotsSubscription('active', slots, fields) as never)
+
+        await expect(getAppsOverview('linkedin')).resolves.toMatchObject({ allowance: 'free_slot', resumes })
+    })
+
+    it('counts the slot of another app that a trial account brings back with its own', async () => {
+        useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' })
+        withServiceRole(supabase)
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(slotsSubscription('trialing', 1, { cancel_at_period_end: true }) as never)
+
+        await expect(getAppsOverview('whatsapp')).resolves.toMatchObject({ allowance: 'workspace_trial_slot', stripeSlots: 0, resumes: { slots: 2, priceCents: 1800 } })
+    })
+
     it('gives back a slot no account holds', async () => {
         useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' }, [{ id: 'c1', status: 'connected', pause_reason: null }])
         const subscription = slotsSubscription('active', 2)
