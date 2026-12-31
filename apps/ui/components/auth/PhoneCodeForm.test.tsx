@@ -45,4 +45,28 @@ describe('PhoneCodeForm', () => {
         await act(async () => capsule?.click())
         expect(steps).toEqual(['phone'])
     })
+
+    it('sends an accepted code once, even when Continue is clicked before the page changes', async () => {
+        const verifyCode = vi.fn(async () => {})
+        await act(async () =>
+            root.render(
+                <NextIntlClientProvider locale="en" messages={{ auth: messages }}>
+                    <TooltipProvider>
+                        <PhoneCodeForm initialSent={{ phone: '6 12 34 56 78', country: 'FR', channel: 'sms' }} sendCode={async () => {}} verifyCode={verifyCode} />
+                    </TooltipProvider>
+                </NextIntlClientProvider>
+            )
+        )
+        const input = container.querySelector('input')!
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '123456')
+            input.dispatchEvent(new Event('input', { bubbles: true }))
+        })
+        const submit = container.querySelector<HTMLButtonElement>('button[type="submit"]')!
+        await act(async () => submit.click())
+
+        expect(verifyCode).toHaveBeenCalledTimes(1)
+        expect(submit.disabled).toBe(true)
+        expect(input.disabled).toBe(true)
+    })
 })

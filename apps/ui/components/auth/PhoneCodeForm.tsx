@@ -114,6 +114,9 @@ export function PhoneCodeForm({
 
     const phoneForm = useForm<z.infer<typeof phoneSchema>>({ resolver: zodResolver(phoneSchema), defaultValues: { phone: initialPhone ? nationalOfE164(initialPhone) : '' } })
     const codeForm = useForm<z.infer<typeof codeSchema>>({ resolver: zodResolver(codeSchema), defaultValues: { code: '' } })
+    const { isSubmitting: checkingCode, isSubmitSuccessful: codeAccepted } = codeForm.formState
+    // An accepted code is spent, and the page takes a moment to change: sent again, it would be refused.
+    const codeLocked = checkingCode || codeAccepted
     // The picker keeps its country on a shared calling code, the number itself does not: the
     // channels follow the number as soon as it is complete, as the server will.
     const typedPhone = useWatch({ control: phoneForm.control, name: 'phone' })
@@ -326,7 +329,7 @@ export function PhoneCodeForm({
                                             pattern={REGEXP_ONLY_DIGITS}
                                             autoComplete="one-time-code"
                                             autoFocus
-                                            disabled={codeForm.formState.isSubmitting}
+                                            disabled={codeLocked}
                                             {...field}
                                             onComplete={() => submitCode()}
                                         >
@@ -341,7 +344,7 @@ export function PhoneCodeForm({
                                 </FormItem>
                             )}
                         />
-                        <Button type="submit" className="w-full" loading={codeForm.formState.isSubmitting}>
+                        <Button type="submit" className="w-full" loading={codeLocked}>
                             {t('code.submit')}
                         </Button>
                         {nudged && canSwitch && (

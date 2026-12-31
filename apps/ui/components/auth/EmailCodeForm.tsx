@@ -90,6 +90,9 @@ export function EmailCodeForm({
 
     const emailForm = useForm<z.infer<typeof emailSchema>>({ resolver: zodResolver(emailSchema), defaultValues: { email: defaultEmail } })
     const codeForm = useForm<z.infer<typeof codeSchema>>({ resolver: zodResolver(codeSchema), defaultValues: { code: '' } })
+    const { isSubmitting: checkingCode, isSubmitSuccessful: codeAccepted } = codeForm.formState
+    // An accepted code is spent, and the page takes a moment to change: sent again, it would be refused.
+    const codeLocked = checkingCode || codeAccepted
 
     useEffect(() => {
         if (cooldown <= 0) return
@@ -198,7 +201,7 @@ export function EmailCodeForm({
                                             pattern={REGEXP_ONLY_DIGITS}
                                             autoComplete="one-time-code"
                                             autoFocus
-                                            disabled={codeForm.formState.isSubmitting}
+                                            disabled={codeLocked}
                                             {...field}
                                             onComplete={() => submitCode()}
                                         >
@@ -217,7 +220,7 @@ export function EmailCodeForm({
                             <AlertTriangle />
                             <AlertDescription>{t('code.spamHint')}</AlertDescription>
                         </Alert>
-                        <Button type="submit" className="w-full" loading={codeForm.formState.isSubmitting}>
+                        <Button type="submit" className="w-full" loading={codeLocked}>
                             {t('code.submit')}
                         </Button>
                         <div className="flex items-center justify-between text-sm text-muted-foreground">
