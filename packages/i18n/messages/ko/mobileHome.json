@@ -30,7 +30,8 @@
         "opensConversation": "대화 열기",
         "pin": "고정",
         "unpin": "고정 해제",
-        "pinToTop": "맨 위에 고정"
+        "pinToTop": "맨 위에 고정",
+        "pinFailed": "고정을 변경하지 못했습니다"
     },
     "line": {
         "paused": "일시 중지됨",

@@ -13,6 +13,7 @@ import { LongPressMenu, MenuItem, MenuToggle } from '@/components/ui/NativeMenu'
 import { UnreadDot } from '@/components/ui/UnreadDot'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
+import type { Coworker } from '@/types/coworker'
 
 const FEWEST_COLUMNS = 3
 const MIN_CELL = 108
@@ -31,21 +32,25 @@ export function usePinnedCell(): PinnedCell {
     return { width: cellWidth, disc: Math.min(DISC_MAX, cellWidth - 2 * spacing.md), columns }
 }
 
-// A pinned coworker as iMessage draws a pinned contact: a round disc, the name under it.
-export function PinnedAvatar({ coworker, cell, animated = true }: { coworker: HomeCoworker; cell: PinnedCell; animated?: boolean }) {
+export function PinnedAvatar({ coworker, cell, animated }: { coworker: HomeCoworker; cell: PinnedCell; animated?: boolean }) {
+    const waiting = waitsForYou(coworker)
+    const { id, name } = coworker
+    return <PinnedFace coworker={id === FOREMAN_AGENT_ID ? { id, kind: 'foreman', name, status: coworker.status === 'working' ? 'working' : 'idle' } : { id, kind: 'coworker', name, status: moodStatus(coworker) }} waiting={waiting} unread={coworker.pending > 0 || waiting} cell={cell} animated={animated} />
+}
+
+// A coworker or a conversation of it as iMessage draws a pinned contact: a round disc, the name under it.
+export function PinnedFace({ coworker, name = coworker.name, waiting, unread, cell, animated = true }: { coworker: Coworker; name?: string; waiting: boolean; unread: boolean; cell: PinnedCell; animated?: boolean }) {
     const theme = useTheme()
     const t = useTranslations('mobileHome')
-    const waiting = waitsForYou(coworker)
-    const unread = coworker.pending > 0 || waiting
     const dotInset = Math.round((cell.disc / 2) * (1 - Math.SQRT1_2) - UNREAD_DOT / 2)
     return (
         <View style={{ width: cell.width, alignItems: 'center', gap: spacing.xs + 2, paddingVertical: spacing.sm }}>
             <View style={{ width: cell.disc, height: cell.disc, borderRadius: cell.disc / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
-                {coworker.id === FOREMAN_AGENT_ID ? <CoworkerAvatar coworker={{ id: coworker.id, kind: 'foreman', status: coworker.status === 'working' ? 'working' : 'idle' }} size={Math.round(cell.disc * 0.7)} animated={animated} /> : <CoworkerFace coworker={{ id: coworker.id, kind: 'coworker', status: moodStatus(coworker) }} size={Math.round(cell.disc * 0.7)} animated={animated} />}
+                {coworker.kind === 'foreman' ? <CoworkerAvatar coworker={coworker} size={Math.round(cell.disc * 0.7)} animated={animated} /> : <CoworkerFace coworker={coworker} size={Math.round(cell.disc * 0.7)} animated={animated} />}
                 {unread && <UnreadDot label={waiting ? t('line.waiting') : undefined} style={{ position: 'absolute', top: dotInset, left: dotInset, width: UNREAD_DOT, height: UNREAD_DOT, borderRadius: UNREAD_DOT / 2, borderWidth: 2, borderColor: theme.background }} />}
             </View>
             <AppText variant="footnote" tone={unread ? 'default' : 'muted'} medium={unread} numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ maxWidth: cell.width - spacing.sm, textAlign: 'center' }}>
-                {coworker.name}
+                {name}
             </AppText>
         </View>
     )

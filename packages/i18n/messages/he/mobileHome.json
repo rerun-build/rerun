@@ -30,7 +30,8 @@
         "opensConversation": "פותח את השיחה",
         "pin": "להצמיד",
         "unpin": "לבטל הצמדה",
-        "pinToTop": "להצמיד למעלה"
+        "pinToTop": "להצמיד למעלה",
+        "pinFailed": "לא ניתן לעדכן את ההצמדה"
     },
     "line": {
         "paused": "מושהה",

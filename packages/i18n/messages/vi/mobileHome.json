@@ -30,7 +30,8 @@
         "opensConversation": "Mở cuộc trò chuyện",
         "pin": "Ghim",
         "unpin": "Bỏ ghim",
-        "pinToTop": "Ghim lên đầu"
+        "pinToTop": "Ghim lên đầu",
+        "pinFailed": "Không thể cập nhật ghim"
     },
     "line": {
         "paused": "Đã tạm dừng",

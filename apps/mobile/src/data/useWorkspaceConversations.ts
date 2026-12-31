@@ -1,10 +1,10 @@
-import { CONVERSATION_LIST_MAX, realtimeInFilters, type Conversation } from '@rerun/contracts'
+import { CONVERSATION_LIST_MAX, realtimeInFilters, withConversationPin, type Conversation } from '@rerun/contracts'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { ApiError, type Caller } from '@/api/client'
-import { fetchWorkspaceConversations } from '@/api/conversations-list'
+import { fetchWorkspaceConversations, setConversationPin } from '@/api/conversations-list'
 import { useAuth } from '@/auth/AuthProvider'
-import { useHub } from '@/data/hub-store'
+import { putHub, useHub } from '@/data/hub-store'
 import { cachedWorkspaceConversations, type WorkspaceConversationsRead } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 import { digestOf } from '@/lib/digest'
@@ -22,10 +22,10 @@ async function readConversations(caller: Caller, limit: number): Promise<Workspa
     }
 }
 
-// `unserved`: the hub is older than this list, the Home then lists the coworkers.
-type ConversationList = { state: 'off' } | { state: 'loading' } | { state: 'error' } | { state: 'unserved' } | { state: 'ready'; conversations: Conversation[]; loadingOlder: boolean }
+// `pins`: null on a hub older than them. `unserved`: the hub is older than this list, the Home then lists the coworkers.
+type ConversationList = { state: 'off' } | { state: 'loading' } | { state: 'error' } | { state: 'unserved' } | { state: 'ready'; conversations: Conversation[]; pins: string[] | null; loadingOlder: boolean }
 
-export type WorkspaceConversationList = ConversationList & { reload: () => void; loadOlder: () => void }
+export type WorkspaceConversationList = ConversationList & { reload: () => void; loadOlder: () => void; setPinned: (pin: string, pinned: boolean) => Promise<void> }
 
 // The conversations of every coworker of the Home, and the caller's own with the Chief of Staff, read
 // again whenever one of them changes. The end of the list asks for more, up to what the hub answers at
@@ -39,7 +39,8 @@ export function useWorkspaceConversations(enabled: boolean, agentIds: readonly s
     const [limit, setLimit] = useState(CONVERSATIONS_PAGE)
     const persisted = useMemo(() => (workspaceId === undefined ? undefined : cachedWorkspaceConversations(workspaceId)), [workspaceId])
     const on = enabled && !!accessToken && workspaceId !== undefined
-    const { value, failed, reload: readAgain } = useHub(on ? `${reader === 'car' ? 'car-conversations' : 'conversations'}:${workspaceId}` : null, () => readConversations({ accessToken: accessToken!, workspaceId: workspaceId! }, limit), { persisted, freshFor: 0, foreground: false })
+    const hubKey = on ? `${reader === 'car' ? 'car-conversations' : 'conversations'}:${workspaceId}` : null
+    const { value, failed, reload: readAgain } = useHub(hubKey, () => readConversations({ accessToken: accessToken!, workspaceId: workspaceId! }, limit), { persisted, freshFor: 0, foreground: false })
     const reload = useCallback(() => void readAgain(), [readAgain])
     const reloadSoon = useBurstReload(reload)
 
@@ -80,10 +81,24 @@ export function useWorkspaceConversations(enabled: boolean, agentIds: readonly s
         setLimit(Math.min(CONVERSATION_LIST_MAX, limit + CONVERSATIONS_PAGE))
     }, [hasOlder, loadingOlder, value, limit, reload])
 
+    // The list moves at once; a refusal puts the pins back, and says why to whoever asked.
+    const setPinned = async (pin: string, pinned: boolean) => {
+        if (!hubKey || !value?.pins || !accessToken || workspaceId === undefined) return
+        putHub(hubKey, { ...value, pins: withConversationPin(value.pins, { pin, pinned }) })
+        try {
+            await setConversationPin({ accessToken, workspaceId }, { pin, pinned })
+        } catch (error) {
+            putHub(hubKey, value)
+            throw error
+        } finally {
+            reload()
+        }
+    }
+
     const list = useMemo((): ConversationList => {
         if (!enabled) return { state: 'off' }
-        if (value) return value.served ? { state: 'ready', conversations: value.conversations, loadingOlder } : { state: 'unserved' }
+        if (value) return value.served ? { state: 'ready', conversations: value.conversations, pins: value.pins ?? null, loadingOlder } : { state: 'unserved' }
         return { state: failed ? 'error' : 'loading' }
     }, [enabled, value, failed, loadingOlder])
-    return { ...list, reload, loadOlder }
+    return { ...list, reload, loadOlder, setPinned }
 }

@@ -26,8 +26,6 @@ export type PinControl = { pinned: boolean; onToggle: () => void }
 
 type CoworkerRowProps = {
     coworker: Coworker
-    // What the row is named by when it is not the coworker: a conversation of it.
-    title?: string
     // Where it stands, said by the chip at the start of the line; `count`: its results nobody opened yet.
     state: CoworkerState
     count: number
@@ -53,9 +51,41 @@ export function PinSwipe({ pin, children }: { pin: PinControl; children: ReactNo
     )
 }
 
-export function CoworkerRow({ coworker, title = coworker.name, state, count, line, minutesAgo, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
+type CoworkerRowContentProps = Pick<CoworkerRowProps, 'coworker' | 'state' | 'count' | 'line' | 'minutesAgo'> & {
+    // What the row is named by when it is not the coworker: a conversation of it.
+    title?: string
+}
+
+export function CoworkerRowContent({ coworker, title = coworker.name, state, count, line, minutesAgo }: CoworkerRowContentProps) {
     const theme = useTheme()
     const timeAgo = useTimeAgo()
+    return (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingVertical: ROW_PADDING, paddingHorizontal: HOME_GUTTER }}>
+            <CoworkerFace coworker={coworker} size={AVATAR} />
+            <View style={{ flex: 1, gap: ROW_LINE_GAP }}>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
+                    <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_TITLE, { flex: 1 }]}>
+                        {title}
+                    </AppText>
+                    {minutesAgo !== null && (
+                        <AppText variant="callout" maxFontSizeMultiplier={1.4} style={{ color: withAlpha(theme.mutedForeground, 0.6) }}>
+                            {timeAgo(minutesAgo)}
+                        </AppText>
+                    )}
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                    <StateChip state={state} count={count} agentId={coworker.id} />
+                    <AppText variant="callout" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
+                        {line || '\u00a0'}
+                    </AppText>
+                </View>
+            </View>
+        </View>
+    )
+}
+
+export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
+    const theme = useTheme()
     const t = useTranslations('mobileHome')
     const stateLabel = useStateLabel(state, count)
     const row = (
@@ -64,7 +94,7 @@ export function CoworkerRow({ coworker, title = coworker.name, state, count, lin
             onPressIn={onPressIn}
             unstable_pressDelay={80}
             accessibilityRole="button"
-            accessibilityLabel={line ? t('row.label', { name: title, line }) : title}
+            accessibilityLabel={line ? t('row.label', { name: coworker.name, line }) : coworker.name}
             accessibilityValue={stateLabel ? { text: stateLabel } : undefined}
             accessibilityHint={t('row.opensConversation')}
             accessibilityActions={pin ? [{ name: 'togglePin', label: pin.pinned ? t('row.unpin') : t('row.pinToTop') }] : undefined}
@@ -74,26 +104,8 @@ export function CoworkerRow({ coworker, title = coworker.name, state, count, lin
             accessibilityState={{ selected }}
         >
             {({ pressed }) => (
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingVertical: ROW_PADDING, paddingHorizontal: HOME_GUTTER, opacity: pressed ? 0.6 : 1 }}>
-                    <CoworkerFace coworker={coworker} size={AVATAR} />
-                    <View style={{ flex: 1, gap: ROW_LINE_GAP }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
-                            <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_TITLE, { flex: 1 }]}>
-                                {title}
-                            </AppText>
-                            {minutesAgo !== null && (
-                                <AppText variant="callout" maxFontSizeMultiplier={1.4} style={{ color: withAlpha(theme.mutedForeground, 0.6) }}>
-                                    {timeAgo(minutesAgo)}
-                                </AppText>
-                            )}
-                        </View>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                            <StateChip state={state} count={count} agentId={coworker.id} />
-                            <AppText variant="callout" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
-                                {line || '\u00a0'}
-                            </AppText>
-                        </View>
-                    </View>
+                <View style={{ opacity: pressed ? 0.6 : 1 }}>
+                    <CoworkerRowContent coworker={coworker} state={state} count={count} line={line} minutesAgo={minutesAgo} />
                 </View>
             )}
         </Pressable>

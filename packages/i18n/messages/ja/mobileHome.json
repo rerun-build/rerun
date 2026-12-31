@@ -30,7 +30,8 @@
         "opensConversation": "会話を開きます",
         "pin": "ピン留め",
         "unpin": "ピンを外す",
-        "pinToTop": "先頭にピン留め"
+        "pinToTop": "先頭にピン留め",
+        "pinFailed": "ピン留めを変更できませんでした"
     },
     "line": {
         "paused": "一時停止中",

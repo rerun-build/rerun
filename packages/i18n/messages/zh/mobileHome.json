@@ -30,7 +30,8 @@
         "opensConversation": "打开对话",
         "pin": "置顶",
         "unpin": "取消置顶",
-        "pinToTop": "置于顶部"
+        "pinToTop": "置于顶部",
+        "pinFailed": "无法更新置顶"
     },
     "line": {
         "paused": "已暂停",

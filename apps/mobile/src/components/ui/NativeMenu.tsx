@@ -95,11 +95,12 @@ export function SubMenu({ label, icon, children }: SubMenuProps) {
 }
 
 // A tap runs `onPress`, a long press opens the system's context menu. The cell is a SwiftUI button
-// around an inert RN view, so both gestures stay native.
+// around an inert RN view, so both gestures stay native. A cell mounted while the page scrolls would keep
+// the status bar's inset and stay drawn that much too low, hence `ignoreSafeArea`.
 export function LongPressMenu({ onPress, label, items, children }: LongPressMenuProps) {
     const theme = useTheme()
     return (
-        <Host matchContents colorScheme={theme.scheme}>
+        <Host matchContents ignoreSafeArea="all" colorScheme={theme.scheme}>
             <ContextMenu>
                 <ContextMenu.Items>{items}</ContextMenu.Items>
                 <ContextMenu.Trigger>

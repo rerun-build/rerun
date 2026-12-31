@@ -30,7 +30,8 @@
         "opensConversation": "Otevře konverzaci",
         "pin": "Připnout",
         "unpin": "Odepnout",
-        "pinToTop": "Připnout nahoru"
+        "pinToTop": "Připnout nahoru",
+        "pinFailed": "Připnutí se nepodařilo změnit"
     },
     "line": {
         "paused": "Pozastaveno",

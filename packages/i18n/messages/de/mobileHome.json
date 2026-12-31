@@ -30,7 +30,8 @@
         "opensConversation": "Öffnet die Unterhaltung",
         "pin": "Anheften",
         "unpin": "Lösen",
-        "pinToTop": "Oben anheften"
+        "pinToTop": "Oben anheften",
+        "pinFailed": "Anheften nicht geändert"
     },
     "line": {
         "paused": "Pausiert",

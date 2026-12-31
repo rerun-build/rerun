@@ -30,7 +30,8 @@
         "opensConversation": "Opens the conversation",
         "pin": "Pin",
         "unpin": "Unpin",
-        "pinToTop": "Pin to top"
+        "pinToTop": "Pin to top",
+        "pinFailed": "Could not update the pin"
     },
     "line": {
         "paused": "Paused",

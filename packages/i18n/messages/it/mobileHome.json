@@ -30,7 +30,8 @@
         "opensConversation": "Apre la conversazione",
         "pin": "Fissa",
         "unpin": "Sblocca",
-        "pinToTop": "Fissa in alto"
+        "pinToTop": "Fissa in alto",
+        "pinFailed": "Impossibile modificare il fissaggio"
     },
     "line": {
         "paused": "In pausa",

@@ -30,7 +30,8 @@
         "opensConversation": "Membuka percakapan",
         "pin": "Sematkan",
         "unpin": "Lepas sematan",
-        "pinToTop": "Sematkan di atas"
+        "pinToTop": "Sematkan di atas",
+        "pinFailed": "Gagal memperbarui sematan"
     },
     "line": {
         "paused": "Dijeda",

@@ -30,7 +30,8 @@
         "opensConversation": "Deschide conversația",
         "pin": "Fixați",
         "unpin": "Anulați fixarea",
-        "pinToTop": "Fixați sus"
+        "pinToTop": "Fixați sus",
+        "pinFailed": "Fixarea nu a putut fi modificată"
     },
     "line": {
         "paused": "Suspendat",

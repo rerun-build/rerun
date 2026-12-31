@@ -30,7 +30,8 @@
         "opensConversation": "Otwiera rozmowę",
         "pin": "Przypnij",
         "unpin": "Odepnij",
-        "pinToTop": "Przypnij na górze"
+        "pinToTop": "Przypnij na górze",
+        "pinFailed": "Nie udało się zmienić przypięcia"
     },
     "line": {
         "paused": "Wstrzymano",

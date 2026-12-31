@@ -11,7 +11,8 @@ import { useWorkspaceConversations } from './useWorkspaceConversations'
 const mockFetch = jest.fn<Promise<WorkspaceConversations>, [unknown, number]>()
 
 jest.mock('expo-file-system', () => ({ Directory: class {}, File: class {}, Paths: {} }))
-jest.mock('@/api/conversations-list', () => ({ fetchWorkspaceConversations: (caller: unknown, limit: number) => mockFetch(caller, limit) }))
+const mockPin = jest.fn<Promise<void>, [unknown, unknown]>()
+jest.mock('@/api/conversations-list', () => ({ setConversationPin: (caller: unknown, input: unknown) => mockPin(caller, input), fetchWorkspaceConversations: (caller: unknown, limit: number) => mockFetch(caller, limit) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }) }))
 jest.mock('@/auth/supabase', () => ({ supabase: require('@/test/realtime').fakeSupabase }))
 
@@ -108,5 +109,26 @@ describe('useWorkspaceConversations', () => {
     it('tells a hub older than the list from one that failed', async () => {
         mockFetch.mockRejectedValue(new ApiError(404, 'Not found'))
         expect((await mount()).result.current.state).toBe('unserved')
+    })
+
+    it('pins at once, and puts the pins back when the hub refuses', async () => {
+        mockFetch.mockResolvedValue({ ...answer(['a', 'b']), pins: ['b'] })
+        const { result } = await mount()
+        let refuse!: (error: Error) => void
+        mockPin.mockReturnValueOnce(new Promise((_, reject) => (refuse = reject)))
+        let pinning!: Promise<void>
+        await act(async () => void (pinning = result.current.setPinned('a', true)))
+        expect(result.current).toMatchObject({ pins: ['b', 'a'] })
+        const refused = expect(pinning).rejects.toThrow('full')
+        await act(async () => refuse(new Error('full')))
+        await refused
+        expect(result.current).toMatchObject({ pins: ['b'] })
+        expect(mockPin).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, { pin: 'a', pinned: true })
+    })
+
+    it('has no pins on a hub older than them', async () => {
+        mockFetch.mockResolvedValue(answer(['a']))
+        const { result } = await mount()
+        expect(result.current).toMatchObject({ state: 'ready', pins: null })
     })
 })

@@ -30,7 +30,8 @@
         "opensConversation": "Membuka perbualan",
         "pin": "Semat",
         "unpin": "Nyahsemat",
-        "pinToTop": "Semat di atas"
+        "pinToTop": "Semat di atas",
+        "pinFailed": "Gagal mengemas kini semat"
     },
     "line": {
         "paused": "Dijeda",

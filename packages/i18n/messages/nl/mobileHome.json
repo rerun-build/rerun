@@ -30,7 +30,8 @@
         "opensConversation": "Opent het gesprek",
         "pin": "Vastzetten",
         "unpin": "Losmaken",
-        "pinToTop": "Bovenaan vastzetten"
+        "pinToTop": "Bovenaan vastzetten",
+        "pinFailed": "Vastzetten kon niet worden gewijzigd"
     },
     "line": {
         "paused": "Gepauzeerd",

@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
-import type { MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps } from '@/components/ui/menu-types'
+import type { LongPressMenuProps, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps } from '@/components/ui/menu-types'
 
 const Nothing = () => null
 const Children = ({ children }: { children?: ReactNode }) => children ?? null
@@ -13,6 +13,18 @@ function OpenMenu({ trigger, children }: NativeMenuProps) {
         <>
             {trigger}
             <View testID={testID && `${testID}-items`}>{children}</View>
+        </>
+    )
+}
+
+// Its rows sit under `<label>-items`.
+function OpenLongPressMenu({ label, onPress, items, children }: LongPressMenuProps) {
+    return (
+        <>
+            <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
+                {children}
+            </Pressable>
+            <View testID={`${label}-items`}>{items}</View>
         </>
     )
 }
@@ -36,6 +48,7 @@ const Section = ({ title, children }: MenuSectionProps) => (
 // jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 export const openNativeMenu = () => ({
     NativeMenu: OpenMenu,
+    LongPressMenu: OpenLongPressMenu,
     MenuItem: ({ label, subtitle, disabled, onPress }: MenuItemProps) => <Row label={label} subtitle={subtitle} disabled={disabled} onPress={onPress} />,
     MenuToggle: ({ label, subtitle, isOn, onChange }: MenuToggleProps) => <Row label={label} subtitle={subtitle} checked={isOn} onPress={onChange} />,
     MenuSection: Section,

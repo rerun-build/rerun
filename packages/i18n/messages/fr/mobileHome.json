@@ -30,7 +30,8 @@
         "opensConversation": "Ouvre la conversation",
         "pin": "Épingler",
         "unpin": "Désépingler",
-        "pinToTop": "Épingler en haut"
+        "pinToTop": "Épingler en haut",
+        "pinFailed": "Impossible de modifier l’épingle"
     },
     "line": {
         "paused": "En pause",

@@ -30,7 +30,8 @@
         "opensConversation": "Sohbeti açar",
         "pin": "Sabitle",
         "unpin": "Sabitlemeyi kaldır",
-        "pinToTop": "En üste sabitle"
+        "pinToTop": "En üste sabitle",
+        "pinFailed": "Sabitleme güncellenemedi"
     },
     "line": {
         "paused": "Duraklatıldı",
