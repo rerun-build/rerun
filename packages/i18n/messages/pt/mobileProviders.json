@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Créditos esgotados",
         "signInAgain": "Entrar de novo",
+        "noActivePlan": "Sem plano ativo",
         "keyRejected": "Chave recusada",
         "keyMissing": "Chave ausente",
         "ready": "Pronto"
@@ -65,6 +66,9 @@
         "signInRejected": "Este login foi recusado. Os coworkers que o usam estão parados até você entrar de novo.",
         "signInExpired": "Este login expirou. Os coworkers que o usam estão parados até você entrar de novo.",
         "signInAgain": "Entrar de novo",
+        "planEnded": "Esta conta Claude não tem um plano ativo. Os coworkers que a usam estão parados até você renovar o plano ou entrar com outra conta.",
+        "renewPlan": "Renovar em claude.ai",
+        "otherAccount": "Entrar com outra conta",
         "keyRejected": "Esta chave foi recusada. Os coworkers que a usam estão parados até você colar uma nova.",
         "keyMissing": "Nenhuma chave registrada. Os coworkers que a usam estão parados até você colar uma.",
         "keyLabel": "Chave de API",

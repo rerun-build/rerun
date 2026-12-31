@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Crédits épuisés",
         "signInAgain": "Reconnexion requise",
+        "noActivePlan": "Aucun forfait actif",
         "keyRejected": "Clé refusée",
         "keyMissing": "Clé manquante",
         "ready": "Prêt"
@@ -65,6 +66,9 @@
         "signInRejected": "Cette connexion a été refusée. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous vous reconnectiez.",
         "signInExpired": "Cette connexion a expiré. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous vous reconnectiez.",
         "signInAgain": "Se reconnecter",
+        "planEnded": "Ce compte Claude n'a pas de forfait actif. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous le renouveliez ou vous connectiez avec un autre compte.",
+        "renewPlan": "Renouveler sur claude.ai",
+        "otherAccount": "Se connecter avec un autre compte",
         "keyRejected": "Cette clé a été refusée. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous en colliez une nouvelle.",
         "keyMissing": "Aucune clé enregistrée. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous en colliez une.",
         "keyLabel": "Clé API",

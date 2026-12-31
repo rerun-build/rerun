@@ -18,7 +18,7 @@ import { fonts, spacing } from '@/theme/tokens'
 import { CUSTOM_BASE_URL_PLACEHOLDER } from './ApiKeyForm'
 import { CustomRetrySettings } from './CustomRetrySettings'
 import { AntigravityRisk } from './AntigravityRisk'
-import { ConnectionBadge, ErrorLine, LogoTile, Notice, PlanWindowRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
+import { ConnectionBadge, ErrorLine, LogoTile, Notice, PlanWindowRow, ReadOnlyNote, RenewPlanButton, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
 
 type ConnectionDetailProps = {
@@ -126,6 +126,17 @@ function CreditBlock({ view, onAddCredit }: { view: AiConnectionsView; onAddCred
 
 function ReconnectBlock({ connection, readOnly, onSignInAgain, replacement }: { connection: AiConnectionView; readOnly: boolean; onSignInAgain: () => void; replacement: ConnectionDetailProps['replacement'] }) {
     const t = useTranslations('mobileProviders.reconnect')
+    if (connection.planEnded) {
+        return (
+            <Notice tone="orange">
+                <AppText variant="callout">{t('planEnded')}</AppText>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                    <RenewPlanButton />
+                    <Button label={t('otherAccount')} variant="outline" disabled={readOnly} onPress={onSignInAgain} />
+                </View>
+            </Notice>
+        )
+    }
     if (signsIn(connection.provider)) {
         return (
             <Notice tone="orange">

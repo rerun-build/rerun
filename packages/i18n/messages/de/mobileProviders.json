@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Guthaben aufgebraucht",
         "signInAgain": "Neu anmelden",
+        "noActivePlan": "Kein aktiver Tarif",
         "keyRejected": "Schlüssel abgelehnt",
         "keyMissing": "Schlüssel fehlt",
         "ready": "Bereit"
@@ -65,6 +66,9 @@
         "signInRejected": "Diese Anmeldung wurde abgelehnt. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "signInExpired": "Diese Anmeldung ist abgelaufen. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "signInAgain": "Neu anmelden",
+        "planEnded": "Dieses Claude-Konto hat keinen aktiven Tarif. Coworker, die es nutzen, sind gestoppt, bis du ihn verlängerst oder dich mit einem anderen Konto anmeldest.",
+        "renewPlan": "Auf claude.ai verlängern",
+        "otherAccount": "Mit einem anderen Konto anmelden",
         "keyRejected": "Dieser Schlüssel wurde abgelehnt. Coworker, die ihn nutzen, sind gestoppt, bis du einen neuen einfügst.",
         "keyMissing": "Kein Schlüssel hinterlegt. Coworker, die ihn nutzen, sind gestoppt, bis du einen einfügst.",
         "keyLabel": "API-Schlüssel",

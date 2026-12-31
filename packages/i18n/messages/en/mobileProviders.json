@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Credits used up",
         "signInAgain": "Sign in again",
+        "noActivePlan": "No active plan",
         "keyRejected": "Key rejected",
         "keyMissing": "Key missing",
         "ready": "Ready"
@@ -65,6 +66,9 @@
         "signInRejected": "This sign-in was rejected. Coworkers using it are stopped until you sign in again.",
         "signInExpired": "This sign-in expired. Coworkers using it are stopped until you sign in again.",
         "signInAgain": "Sign in again",
+        "planEnded": "This Claude account has no active plan. Coworkers using it are stopped until you renew it or sign in with another account.",
+        "renewPlan": "Renew on claude.ai",
+        "otherAccount": "Sign in with another account",
         "keyRejected": "This key was rejected. Coworkers using it are stopped until you paste a new one.",
         "keyMissing": "No key on file. Coworkers using it are stopped until you paste one.",
         "keyLabel": "API key",

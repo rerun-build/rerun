@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "크레딧 소진",
         "signInAgain": "다시 로그인",
+        "noActivePlan": "활성 요금제 없음",
         "keyRejected": "키 거부됨",
         "keyMissing": "키 없음",
         "ready": "준비됨"
@@ -65,6 +66,9 @@
         "signInRejected": "이 로그인이 거부되었어요. 다시 로그인할 때까지 이 연결을 쓰는 동료는 멈춰요.",
         "signInExpired": "이 로그인이 만료되었어요. 다시 로그인할 때까지 이 연결을 쓰는 동료는 멈춰요.",
         "signInAgain": "다시 로그인",
+        "planEnded": "이 Claude 계정에 활성 요금제가 없어요. 요금제를 갱신하거나 다른 계정으로 로그인할 때까지 이걸 쓰는 동료는 멈춰 있어요.",
+        "renewPlan": "claude.ai에서 갱신",
+        "otherAccount": "다른 계정으로 로그인",
         "keyRejected": "이 키가 거부되었어요. 새 키를 붙여 넣을 때까지 이 키를 쓰는 동료는 멈춰요.",
         "keyMissing": "저장된 키가 없어요. 키를 붙여 넣을 때까지 이 연결을 쓰는 동료는 멈춰요.",
         "keyLabel": "API 키",

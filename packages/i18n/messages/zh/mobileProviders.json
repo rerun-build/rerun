@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "积分已用完",
         "signInAgain": "重新登录",
+        "noActivePlan": "没有有效套餐",
         "keyRejected": "密钥被拒绝",
         "keyMissing": "缺少密钥",
         "ready": "就绪"
@@ -65,6 +66,9 @@
         "signInRejected": "此登录被拒绝。使用它的同事将停止工作，直到您重新登录。",
         "signInExpired": "此登录已过期。使用它的同事将停止工作，直到您重新登录。",
         "signInAgain": "重新登录",
+        "planEnded": "此 Claude 账户没有有效套餐。使用它的同事将停止工作，直到您续订或使用其他账户登录。",
+        "renewPlan": "在 claude.ai 续订",
+        "otherAccount": "使用其他账号登录",
         "keyRejected": "此密钥被拒绝。使用它的同事将停止工作，直到您粘贴新的密钥。",
         "keyMissing": "没有已保存的密钥。使用它的同事将停止工作，直到您粘贴密钥。",
         "keyLabel": "API 密钥",

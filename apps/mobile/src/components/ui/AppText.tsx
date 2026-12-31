@@ -1,5 +1,6 @@
-import { Text, type TextProps } from 'react-native'
+import { StyleSheet, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native'
 
+import { RIGHT_TO_LEFT } from '@/lib/reading-direction'
 import { useTheme } from '@/theme/theme'
 import { fonts } from '@/theme/tokens'
 
@@ -21,8 +22,15 @@ type AppTextProps = TextProps & {
     medium?: boolean
 }
 
+// Android measures joined Arabic letters narrower than it draws them once they are tightened, and cuts the
+// end of a label that has room.
+function untightened(style: StyleProp<TextStyle>): StyleProp<TextStyle> {
+    return (StyleSheet.flatten(style)?.letterSpacing ?? 0) < 0 ? [style, { letterSpacing: 0 }] : style
+}
+
 export function AppText({ variant = 'body', tone = 'default', medium, style, ...props }: AppTextProps) {
     const theme = useTheme()
     const color = tone === 'muted' ? theme.mutedForeground : tone === 'warning' ? theme.warning : tone === 'destructive' ? theme.destructive : theme.foreground
-    return <Text {...props} style={[VARIANTS[variant], { color }, medium && { fontFamily: fonts.medium }, style]} />
+    const drawn = [VARIANTS[variant], { color }, medium && { fontFamily: fonts.medium }, style]
+    return <Text {...props} style={RIGHT_TO_LEFT ? untightened(drawn) : drawn} />
 }

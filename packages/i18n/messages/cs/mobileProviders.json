@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Kredity vyčerpány",
         "signInAgain": "Přihlásit se znovu",
+        "noActivePlan": "Žádný aktivní tarif",
         "keyRejected": "Klíč odmítnut",
         "keyMissing": "Chybí klíč",
         "ready": "Připraveno"
@@ -65,6 +66,9 @@
         "signInRejected": "Přihlášení bylo odmítnuto. Kolegové, kteří ho používají, stojí, dokud se znovu nepřihlásíš.",
         "signInExpired": "Platnost přihlášení vypršela. Kolegové, kteří ho používají, stojí, dokud se znovu nepřihlásíš.",
         "signInAgain": "Přihlásit se znovu",
+        "planEnded": "Tento účet Claude nemá aktivní tarif. Kolegové, kteří ho používají, stojí, dokud tarif neobnovíš nebo se nepřihlásíš jiným účtem.",
+        "renewPlan": "Obnovit na claude.ai",
+        "otherAccount": "Přihlásit se jiným účtem",
         "keyRejected": "Klíč byl odmítnut. Kolegové, kteří ho používají, stojí, dokud nevložíš nový.",
         "keyMissing": "Není uložený žádný klíč. Kolegové, kteří ho používají, stojí, dokud ho nevložíš.",
         "keyLabel": "Klíč API",

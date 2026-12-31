@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Brak kredytów",
         "signInAgain": "Zaloguj ponownie",
+        "noActivePlan": "Brak aktywnego planu",
         "keyRejected": "Klucz odrzucony",
         "keyMissing": "Brak klucza",
         "ready": "Gotowe"
@@ -65,6 +66,9 @@
         "signInRejected": "To logowanie odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
         "signInExpired": "To logowanie wygasło. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
         "signInAgain": "Zaloguj ponownie",
+        "planEnded": "To konto Claude nie ma aktywnego planu. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie odnowisz planu lub nie zalogujesz się na inne konto.",
+        "renewPlan": "Odnów na claude.ai",
+        "otherAccount": "Zaloguj się na inne konto",
         "keyRejected": "Ten klucz odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie wkleisz nowego.",
         "keyMissing": "Brak klucza. Coworkerzy, którzy z niego korzystają, stoją, dopóki go nie wkleisz.",
         "keyLabel": "Klucz API",

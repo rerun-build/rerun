@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Đã hết credit",
         "signInAgain": "Đăng nhập lại",
+        "noActivePlan": "Không có gói hoạt động",
         "keyRejected": "Khóa bị từ chối",
         "keyMissing": "Thiếu khóa",
         "ready": "Sẵn sàng"
@@ -65,6 +66,9 @@
         "signInRejected": "Phiên đăng nhập này đã bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
         "signInExpired": "Phiên đăng nhập này đã hết hạn. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
         "signInAgain": "Đăng nhập lại",
+        "planEnded": "Tài khoản Claude này không có gói đang hoạt động. Các coworker dùng nó sẽ dừng cho đến khi bạn gia hạn hoặc đăng nhập bằng tài khoản khác.",
+        "renewPlan": "Gia hạn tại claude.ai",
+        "otherAccount": "Đăng nhập bằng tài khoản khác",
         "keyRejected": "Khóa này đã bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn dán khóa mới.",
         "keyMissing": "Chưa có khóa nào. Các coworker dùng nó sẽ dừng cho đến khi bạn dán một khóa.",
         "keyLabel": "Khóa API",

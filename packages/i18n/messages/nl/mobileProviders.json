@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Credits op",
         "signInAgain": "Opnieuw inloggen",
+        "noActivePlan": "Geen actief abonnement",
         "keyRejected": "Sleutel geweigerd",
         "keyMissing": "Sleutel ontbreekt",
         "ready": "Klaar"
@@ -65,6 +66,9 @@
         "signInRejected": "Deze login is geweigerd. Coworkers die hem gebruiken zijn gestopt tot je opnieuw inlogt.",
         "signInExpired": "Deze login is verlopen. Coworkers die hem gebruiken zijn gestopt tot je opnieuw inlogt.",
         "signInAgain": "Opnieuw inloggen",
+        "planEnded": "Dit Claude-account heeft geen actief abonnement. Coworkers die het gebruiken, staan stil tot je het verlengt of met een ander account inlogt.",
+        "renewPlan": "Verlengen op claude.ai",
+        "otherAccount": "Inloggen met een ander account",
         "keyRejected": "Deze sleutel is geweigerd. Coworkers die hem gebruiken zijn gestopt tot je een nieuwe plakt.",
         "keyMissing": "Geen sleutel opgeslagen. Coworkers die hem gebruiken zijn gestopt tot je er een plakt.",
         "keyLabel": "API-sleutel",

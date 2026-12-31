@@ -1,4 +1,4 @@
-import { planLimitTone, type AiConnectionView, type ConnectionUsage, type PlanWindowView, type Provider } from '@rerun/contracts'
+import { CLAUDE_BILLING_URL, planLimitTone, type AiConnectionView, type ConnectionUsage, type PlanWindowView, type Provider } from '@rerun/contracts'
 import * as WebBrowser from 'expo-web-browser'
 import type { ReactNode } from 'react'
 import { Pressable, ScrollView, View } from 'react-native'
@@ -9,6 +9,7 @@ import type { AccessReason } from '@/auth/access'
 
 import { AppText } from '@/components/ui/AppText'
 import { Badge, TONES } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { GROUPED_ROW_HEIGHT } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
@@ -51,8 +52,15 @@ export function LogoTile({ provider, size = LOGO_TILE }: { provider: Provider; s
 export function ConnectionBadge({ connection }: { connection: AiConnectionView }) {
     const t = useTranslations('mobileProviders.badge')
     if (connection.status === 'credit_used_up') return <Badge label={t('creditsUsedUp')} tone="red" size="xs" />
+    if (connection.planEnded) return <Badge label={t('noActivePlan')} tone="orange" size="xs" />
     if (connection.status === 'reconnect') return <Badge label={signsIn(connection.provider) ? t('signInAgain') : connection.credentialOnFile ? t('keyRejected') : t('keyMissing')} tone="orange" size="xs" />
     return <Badge label={t('ready')} tone="green" size="xs" />
+}
+
+// The web's RenewPlanLink.
+export function RenewPlanButton({ size }: { size?: 'sm' }) {
+    const t = useTranslations('mobileProviders.reconnect')
+    return <Button label={t('renewPlan')} symbol="arrow-up-right" size={size} onPress={() => WebBrowser.openBrowserAsync(CLAUDE_BILLING_URL)} />
 }
 
 type ProviderRowProps = {

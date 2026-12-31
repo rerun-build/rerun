@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Credite epuizate",
         "signInAgain": "Reconectați-vă",
+        "noActivePlan": "Niciun plan activ",
         "keyRejected": "Cheie respinsă",
         "keyMissing": "Cheie lipsă",
         "ready": "Pregătit"
@@ -65,6 +66,9 @@
         "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
         "signInExpired": "Această conectare a expirat. Coworkerii care o folosesc sunt opriți până vă reconectați.",
         "signInAgain": "Reconectați-vă",
+        "planEnded": "Acest cont Claude nu are un plan activ. Coworkerii care îl folosesc sunt opriți până îl reînnoiți sau vă conectați cu alt cont.",
+        "renewPlan": "Reînnoiți pe claude.ai",
+        "otherAccount": "Conectați-vă cu alt cont",
         "keyRejected": "Această cheie a fost respinsă. Coworkerii care o folosesc sunt opriți până lipiți una nouă.",
         "keyMissing": "Nicio cheie salvată. Coworkerii care o folosesc sunt opriți până lipiți una.",
         "keyLabel": "Cheie API",

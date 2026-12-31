@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Kredit habis",
         "signInAgain": "Log masuk semula",
+        "noActivePlan": "Tiada pelan aktif",
         "keyRejected": "Kunci ditolak",
         "keyMissing": "Kunci tiada",
         "ready": "Sedia"
@@ -65,6 +66,9 @@
         "signInRejected": "Log masuk ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
         "signInExpired": "Log masuk ini tamat tempoh. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
         "signInAgain": "Log masuk semula",
+        "planEnded": "Akaun Claude ini tiada pelan aktif. Coworker yang menggunakannya dihentikan sehingga anda memperbaharuinya atau log masuk dengan akaun lain.",
+        "renewPlan": "Perbaharui di claude.ai",
+        "otherAccount": "Log masuk dengan akaun lain",
         "keyRejected": "Kunci ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda menampal kunci baharu.",
         "keyMissing": "Tiada kunci dalam rekod. Coworker yang menggunakannya dihentikan sehingga anda menampalnya.",
         "keyLabel": "Kunci API",

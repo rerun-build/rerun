@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "Krediler tükendi",
         "signInAgain": "Yeniden giriş yapın",
+        "noActivePlan": "Etkin plan yok",
         "keyRejected": "Anahtar reddedildi",
         "keyMissing": "Anahtar eksik",
         "ready": "Hazır"
@@ -65,6 +66,9 @@
         "signInRejected": "Bu giriş reddedildi. Onu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "signInExpired": "Bu girişin süresi doldu. Onu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "signInAgain": "Yeniden giriş yapın",
+        "planEnded": "Bu Claude hesabının etkin bir planı yok. Siz planı yenileyene veya başka bir hesapla giriş yapana kadar bunu kullanan coworker'lar durduruldu.",
+        "renewPlan": "claude.ai'de yenileyin",
+        "otherAccount": "Başka bir hesapla giriş yap",
         "keyRejected": "Bu anahtar reddedildi. Onu kullanan coworker'lar siz yeni bir anahtar yapıştırana kadar durduruldu.",
         "keyMissing": "Kayıtlı anahtar yok. Onu kullanan coworker'lar siz bir anahtar yapıştırana kadar durduruldu.",
         "keyLabel": "API anahtarı",

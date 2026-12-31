@@ -2,6 +2,7 @@
     "badge": {
         "creditsUsedUp": "點數已用完",
         "signInAgain": "重新登入",
+        "noActivePlan": "沒有有效方案",
         "keyRejected": "金鑰遭拒",
         "keyMissing": "缺少金鑰",
         "ready": "就緒"
@@ -65,6 +66,9 @@
         "signInRejected": "此登入遭拒。使用它的同事已停止，直到您重新登入。",
         "signInExpired": "此登入已過期。使用它的同事已停止，直到您重新登入。",
         "signInAgain": "重新登入",
+        "planEnded": "此 Claude 帳號沒有有效方案。使用它的同事已停止，直到您續訂或使用其他帳號登入。",
+        "renewPlan": "在 claude.ai 續訂",
+        "otherAccount": "使用其他帳號登入",
         "keyRejected": "此金鑰遭拒。使用它的同事已停止，直到您貼上新的金鑰。",
         "keyMissing": "尚未提供金鑰。使用它的同事已停止，直到您貼上金鑰。",
         "keyLabel": "API 金鑰",

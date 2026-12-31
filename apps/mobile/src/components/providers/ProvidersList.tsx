@@ -15,7 +15,7 @@ import { radius, spacing } from '@/theme/tokens'
 import { useBrandName } from '@/data/useBrand'
 import { useCreditsOpen } from '@/data/useCreditsOpen'
 
-import { ConnectionBadge, LOGO_TILE, ProviderRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
+import { ConnectionBadge, LOGO_TILE, ProviderRow, ReadOnlyNote, RenewPlanButton, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
 
 const ROW_INSET = spacing.lg + LOGO_TILE + spacing.md
@@ -107,7 +107,7 @@ function DefaultCard({ view, readOnly, routingReadOnly, onChange, onFix }: { vie
             <ProviderRow id="provider-default" provider={source?.provider ?? 'rerun'} title={view.default.label} subtitle={subtitle} subtitleLines={broken || noAi ? 0 : 2} onPress={canChange ? onChange : undefined} disabled={routingReadOnly} />
             {broken && !creditGone && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
-                    <Button label={signsIn(source.provider) ? t('signInAgain') : t('addKey')} size="sm" disabled={readOnly} onPress={() => onFix(source.id)} />
+                    {source.planEnded ? <RenewPlanButton size="sm" /> : <Button label={signsIn(source.provider) ? t('signInAgain') : t('addKey')} size="sm" disabled={readOnly} onPress={() => onFix(source.id)} />}
                 </View>
             )}
         </Card>
