@@ -286,3 +286,47 @@ stays in the list. Six runs a side on OpenRouter, both sides interleaved:
   |---|---|---|---|---|---|---|
   | skill-choice | openrouter:claude-haiku-5.5 | 0.1674 (3) | 0.0585 (3) | -65.1 % | 58/69 → 42/69 | loses checks |
   | skill-choice | custom:gpt-6-luna | 0.1014 (1) | 0.0319 (1) | -68.5 % | 23/23 → 18/23 | loses checks |
+
+### The audit of the starting context (RER-1944, 30/12/2026)
+
+About 4,290 runs, both sides interleaved, on Claude and Codex subscriptions, OpenCode Go, OpenRouter and a custom
+endpoint. Nothing was kept, and nothing changed in the engine. "Fleet" is the estimated share of the whole cost in
+production, from counters read since 17/12. The scenarios written for it stay in the bench.
+
+On a subscription, a cost here is in tokens at the weight of the input: a cache read counts 0.1, a Claude write 2, an output 5,
+with no price step. `compare.ts` prices the same runs in dollars, and applies Haiku's step past 100,000 tokens to a turn
+a CLI reports as one call: on `routine-state` with the state in the turn, it says -46 % for Haiku where this table says -21 %.
+
+| idea | on the bench | fleet | checks | why not |
+|---|---|---|---|---|
+| Claude: the workspace state in a system block of its own | `routine-state` -4 to -6 % | 0.8 % at best | none lost | `routine`, whose state never moves, +13 % ±7: the first run writes 32 to 47 % more |
+| Claude: the workspace state in the turn | `routine-state` -13 to -21 % | -0.4 to +0.8 % | none lost | rewritten at every run; the bench holds 1,100 tokens of state, production likely more |
+| Tool results cut at 15,000 characters | `far-result` -23 to -45 % | 2.0 % | none lost | `tool-heavy` on Luna +60 % ±51, `ops` on Haiku +8 % ±7 |
+| Tool results cut at 8,000 | `far-result` -22 to -61 % | 2.1 % | none lost | costs 6.6 % more when results are read again more often |
+| Past 25,000 or 40,000, 10,000 shown | `far-result` -25 to -61 % | 3 to 4.7 % | **lost** | a long text summed up without its far decisions: `long-minutes` 30/30 → 28/30, `long-minutes-60` 29/30 → 27/30 on Luna |
+| Past 25,000, 10,000 shown, with a note on the share read | `long-minutes` -5 to +19 % | 3 to 4.7 % | **lost** | Luna 150/150 → 145/150 |
+| Past 40,000, 10,000 shown, same note | `far-result` -28 to -64 % | 3.1 % | none lost beyond copying slips | a file barely too long costs more: `tool-heavy-long` +13 % ±9 on Sonnet, +20 % ±18 on Haiku |
+| Past 50,000, 10,000 shown, same note | see below | 2.2 %, 1.4 % at worst | one of 42 lost on Luna | the gain does not justify changing what coworkers read |
+| Runs without a human: cards, questions, secrets, Brain and skill writing on demand | `routine-state` -8 to -16 % on an API, nothing beyond noise on Claude and Codex | under 0.5 % | **lost** | a missing key is no longer asked for with the masked form: Luna 3/3 → 1/3 |
+| The same, questions and secrets left in the list | `routine-state` -4 to -18 % on an API, nothing on Claude and Codex | 0.3 to 0.45 % | none lost | too small for a second list of tools |
+| Codex: the cache read from one session to the next | no matrix, probes only | 2.1 % at most | - | its protocol has no cache key; the one fork that reads the cache is experimental and cannot be resumed |
+| Four more groups of tools on demand | `ops` -4 to -11 % on an API, +3.5 % ±7 on Sonnet | 0.9 % at best | **lost** | a method is announced, then left a draft: `skill-offer` 4/6 → 1/6 on Luna, 5/6 → 3/6 on DeepSeek |
+| Old results pruned in stages in very long runs | computed, not measured | 0.4 to 1.1 % | - | runs of more than 50 calls on an API are 9 % of the cost, and each stage writes the cache again |
+
+Cutting only past 50,000 characters is the cut that came closest: one check lost, and no scenario dearer beyond the
+noise. It sends the same request as the 40,000 variant above 50,000, so their runs add up:
+
+| scenario | change | checks before → after |
+|---|---|---|
+| far-result | Sonnet -56 and -61 %, Opus -64 %, Haiku -47 to -53 %, DeepSeek flash -43 %, Codex -28 %, Luna +3 % ±20 on its longest series | none lost |
+| tool-heavy-edge | -23 to -34 %; Haiku on OpenRouter -77 % in dollars, a quarter in tokens (it stays under the 100,000 token price step) | one of 42 lost on Luna |
+| tool-heavy-long | -10 to +10 %, within the noise | 42/42 → 42/42, Luna 76/84 → 80/84 |
+| long-minutes-46 (only the note changes) | -15 to +6 %, within the noise | Luna 54/60 → 59/60, none lost elsewhere |
+| long-minutes-60 | -23 to -30 % on Sonnet, within the noise elsewhere | none lost |
+
+- Not measured on Codex: the four groups on demand, the scenarios meant to break the first light mode, `far-result`
+  at 8,000 and `mcp` at 15,000. Antigravity, Kimi and Grok were not measured at all.
+- More calls on custom endpoints and OpenRouter: the engine of 05/12 against the one of 30/12 makes 3 to 26 % fewer
+  calls on `ops`, and 31 to 34 % more on `research` for about half the cost, since web pages are cut at 15,000
+  characters and searched in their copy. The rest of the rise seen in production comes from use.
+- OpenRouter and custom endpoint spend: 18.0 $.
