@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { providerSchema } from './agent.js'
+import { MESSAGES_TRIGGER_MAX_CHATS, messagesChatSchema } from './mac-apps.js'
 import { automationRouteSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { vaultEnvKeySchema } from './vault.js'
@@ -38,6 +39,14 @@ export const triggerVerificationSchema = z.discriminatedUnion('mode', [
 ])
 export type TriggerVerification = z.infer<typeof triggerVerificationSchema>
 
+// A trigger started by the messages a linked Mac receives, not by a URL. `chats`: the conversations that
+// start it, whatever they come through; null: any iMessage.
+export const messagesTriggerSchema = z.object({
+    computerId: z.string().min(1).max(64),
+    chats: z.array(messagesChatSchema).min(1).max(MESSAGES_TRIGGER_MAX_CHATS).nullable(),
+})
+export type MessagesTrigger = z.infer<typeof messagesTriggerSchema>
+
 export const triggerSchema = z.object({
     slug: z.string(),
     name: z.string(),
@@ -70,6 +79,8 @@ export const triggerSchema = z.object({
     // The add-on (`AddonSlug`) whose setting this trigger follows: the setting switches it on and off, never
     // the coworker itself. Null for a trigger someone made; an engine older than the field sends none.
     managedBy: z.string().nullable().optional(),
+    // Null for a webhook; an engine without ENGINE_CAPABILITY_MESSAGES_TRIGGER sends none.
+    messages: messagesTriggerSchema.nullable().optional(),
     createdAt: z.string(),
 })
 export type Trigger = z.infer<typeof triggerSchema>
@@ -96,6 +107,7 @@ export const createTriggerSchema = z.object({
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
     managedBy: z.string().min(1).max(40).nullable().optional(),
+    messages: messagesTriggerSchema.optional(),
 })
 
 // The slug is derived from the name and the public URL is built from the slug, so renaming
@@ -115,6 +127,7 @@ export const updateTriggerSchema = z.object({
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
     managedBy: z.string().min(1).max(40).nullable().optional(),
+    messages: messagesTriggerSchema.optional(),
 })
 
 export const triggerHoldReasonSchema = z.enum(['unknown-sender'])

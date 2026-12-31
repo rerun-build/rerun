@@ -2,7 +2,7 @@ import { app, BrowserWindow, dialog, net, powerSaveBlocker, shell, type MenuItem
 import { existsSync } from 'node:fs'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { errorMessage, MAC_APPS, MAC_PERMISSIONS, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type MacApp, type MacPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
+import { errorMessage, MAC_APPS, MAC_PERMISSIONS, messageWatchSchema, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type MacApp, type MacPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -12,6 +12,7 @@ import { t } from '../messages'
 import { readSettings, updateSettings } from '../settings'
 import { adminSupported, forgetSudoPassword, saveSudoPassword, sudoPassword } from './admin'
 import { MacApps, MacAppsFailure } from './apps'
+import { MessageWatcher } from './message-watch'
 import { readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
 import { keychainAvailable } from './secrets'
 import { NativeHelper } from '../native-helper'
@@ -76,14 +77,29 @@ function macApps(): MacApps {
         saveAutomation: macAutomation => updateSettings({ remoteComputer: { ...readSettings().remoteComputer, macAutomation } }),
         openExternal: url => shell.openExternal(url),
         onChange: () => changed(),
+        onMessageSent: text => messages.rememberSent(text),
     })
     return macAppsInstance
 }
 
-const appsHelper = new NativeHelper({ path: appsHelperPath, name: 'apps helper' })
+const appsHelper = new NativeHelper({ path: appsHelperPath, name: 'apps helper', onEvent: event => void (event.event === 'messages.changed' && messages.changed()) })
+
+const messages = new MessageWatcher({
+    request: (cmd, fields) => appsHelper.request(cmd, fields),
+    cursors: () => readSettings().remoteComputer?.messageCursors ?? {},
+    saveCursors: messageCursors => updateSettings({ remoteComputer: { ...readSettings().remoteComputer, messageCursors } }),
+    namesAllowed: () => enabledMacApps().includes('contacts'),
+    send: (computerId, message) => host.post({ type: 'message.received', computerId, message }),
+})
+
+async function answerApps(computerId: string, method: string, params: Record<string, unknown>): Promise<unknown> {
+    if (method === 'apps.call') return macApps().call(params)
+    await macApps().refuseUnless('messages', permission => method === 'apps.chats' && permission === 'fullDiskAccess')
+    return method === 'apps.chats' ? messages.chats() : messages.watch(computerId, messageWatchSchema.parse(params))
+}
 
 function answerMain(id: string, computerId: string, method: string, params: Record<string, unknown>): void {
-    const answer = method.startsWith('apps.') ? macApps().call(params) : screen().handle(computerId, method, params)
+    const answer = method.startsWith('apps.') ? answerApps(computerId, method, params) : screen().handle(computerId, method, params)
     void answer
         .then(result => host.post({ type: 'main.answer', id, result }))
         .catch((err: unknown) => {
@@ -98,6 +114,7 @@ function receive(message: WorkerToMain): void {
         linkStates = new Map(message.links.map(state => [state.computerId, state]))
         if (screenSupported()) for (const state of message.links) if (state.status !== 'online') screen().linkGone(state.computerId)
     }
+    if (message.type === 'message.acknowledged') return messages.acknowledged(message.computerId, message.messageId)
     if (message.type === 'revoked') forget(message.computerId)
     if (message.type === 'busy') setRunningJobs(message.runningJobs)
     changed()
@@ -176,6 +193,7 @@ function syncWorker(): void {
 // The sudo password goes with the last link: a later link, to any workspace, starts without it.
 function forget(computerId: string): void {
     removeLink(computerId)
+    messages.forget(computerId)
     linkStates.delete(computerId)
     if (readLinks().length === 0 && readSettings().remoteComputer?.admin) {
         forgetSudoPassword()
@@ -231,6 +249,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
 function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
+    if (patch.paused || !enabledMacApps().includes('messages')) messages.forgetAll()
     host.post({ type: 'settings', settings: localSettings() })
     changed()
     return remoteComputerState()
@@ -323,6 +342,7 @@ export function confirmQuitWithJobs(): boolean {
 
 export function stopRemoteComputer(): void {
     host.stop()
+    messages.stop()
     setRunningJobs(0)
 }
 

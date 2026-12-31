@@ -11,6 +11,7 @@ import {
     remoteCapabilitiesFor,
     remoteEngineFrameSchema,
     type MacApp,
+    type RemoteAckFrame,
     type RemoteCapability,
     type RemoteEventFrame,
     type RemoteFacts,
@@ -25,7 +26,7 @@ export type LinkDeps = {
     hello: () => Promise<HelloParts>
     handle: (request: RemoteRequestFrame, link: WorkerLink) => Promise<unknown>
     onState: (state: WorkerLinkState) => void
-    onAck?: (jobId: string) => void
+    onAck?: (ack: RemoteAckFrame) => void
     onWelcome?: () => void
     fetch?: typeof fetch
     pingIntervalMs?: number
@@ -181,7 +182,7 @@ export class LinkConnection {
                 this.deps.onWelcome?.()
                 return
             }
-            if (frame.type === 'ack') return this.deps.onAck?.(frame.jobId)
+            if (frame.type === 'ack') return this.deps.onAck?.(frame)
             void this.answer(ws, frame)
         })
         ws.on('pong', () => (this.missed = 0))

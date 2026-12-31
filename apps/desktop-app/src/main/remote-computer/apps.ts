@@ -2,7 +2,7 @@ import { errorMessage, MAC_APP_LABELS, MAC_APP_PERMISSIONS, MAC_APPS, macAppCall
 
 // The apps of this Mac a coworker may use (Reminders, Notes, Messages, Mail, Contacts, Calendar),
 // each switched on here only, by the person, like the screen. The native helper
-// (`native/mac/apps-helper.swift`) reads the permissions macOS gave Rerun and does the work.
+// (`native/mac/apps-helper`) reads the permissions macOS gave Rerun and does the work.
 
 export class MacAppsFailure extends Error {
     constructor(
@@ -49,6 +49,7 @@ export type MacAppsDeps = {
     saveAutomation: (known: Partial<Record<AutomatedApp, boolean>>) => void
     openExternal: (url: string) => Promise<void>
     onChange: () => void
+    onMessageSent?: (text: string) => void
 }
 
 const CALL_TIMEOUT_MS = 40_000
@@ -122,21 +123,25 @@ export class MacApps {
         return this.deps.openExternal(MAC_PERMISSION_PANES[permission])
     }
 
-    // One `apps.call` of an engine. An app switched off, or a permission macOS has not given, is
-    // refused with what the person has to do, in the words the coworker reads.
-    async call(params: Record<string, unknown>): Promise<{ data: unknown }> {
-        const parsed = macAppCallSchema.safeParse(params.call)
-        if (!parsed.success) throw new MacAppsFailure('invalid', 'Invalid apps.call request.')
-        const app = macAppOfAction(parsed.data.action)
+    // An app switched off, or a permission it cannot do without that macOS has not given, is refused with
+    // what the person has to do, in the words the coworker reads.
+    async refuseUnless(app: MacApp, needs: (permission: MacPermission) => boolean): Promise<void> {
         if (!this.deps.enabled().includes(app)) throw new MacAppsFailure('capability_off', `${MAC_APP_LABELS[app]} is off on this Mac: its owner turns it on in Rerun › My account › This computer.`)
         await this.refresh()
         const granted = this.granted(app)
-        const missing = MAC_APP_PERMISSIONS[app].filter(permission => !granted[permission])
-        // Automation is asked by macOS on the first script; the others have to be given beforehand.
-        const blocking = missing.filter(permission => permission !== 'automation' && (permission !== 'fullDiskAccess' || parsed.data.action !== 'messages.send'))
+        const blocking = MAC_APP_PERMISSIONS[app].filter(permission => !granted[permission] && needs(permission))
         if (blocking.length > 0) throw new MacAppsFailure('permission', `${blocking.map(permission => PERMISSION_LABELS[permission]).join(' and ')} is off for Rerun on this Mac: its owner turns it on in System Settings › Privacy & Security.`)
+    }
+
+    // One `apps.call` of an engine.
+    async call(params: Record<string, unknown>): Promise<{ data: unknown }> {
+        const parsed = macAppCallSchema.safeParse(params.call)
+        if (!parsed.success) throw new MacAppsFailure('invalid', 'Invalid apps.call request.')
+        // Automation is asked by macOS on the first script; the others have to be given beforehand.
+        await this.refuseUnless(macAppOfAction(parsed.data.action), permission => permission !== 'automation' && (permission !== 'fullDiskAccess' || parsed.data.action !== 'messages.send'))
         try {
             const answer = await this.deps.request('call', { call: parsed.data }, CALL_TIMEOUT_MS)
+            if (parsed.data.action === 'messages.send') this.deps.onMessageSent?.(parsed.data.text)
             return { data: answer.data }
         } catch (err) {
             const message = errorMessage(err)

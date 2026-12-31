@@ -40,6 +40,7 @@ port.on('message', ({ data }) => {
     if (data.type === 'links') return worker?.setLinks(data.links)
     if (data.type === 'settings') return worker?.setSettings(data.settings)
     if (data.type === 'screen.ended') return worker?.screenEnded(data.computerId, data.session, data.reason)
+    if (data.type === 'message.received') return worker?.messageReceived(data.computerId, data.message)
     if (data.type === 'main.answer') {
         const call = mainCalls.get(data.id)
         if (!call) return

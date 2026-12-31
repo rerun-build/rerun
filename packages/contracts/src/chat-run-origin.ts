@@ -1,4 +1,6 @@
 import { escapeMarkerAttribute, findOpeningTag, unescapeMarkerAttribute } from './marker-attribute.js'
+import { z } from 'zod'
+import { messagesChatSchema } from './mac-apps.js'
 import { remoteJobStateSchema, type RemoteJobState } from './remote-computer.js'
 
 // The ways a run starts without the user typing: a webhook, a routine, a guided install, the end of
@@ -16,6 +18,8 @@ export type TriggerPayload = {
     truncated: boolean
     body: string
     isJson: boolean
+    // What called when it is not a web request: MESSAGES_TRIGGER_SOURCE.
+    source?: string
 }
 
 // Mirrors buildTriggerMessage in apps/engine/src/triggers/message.ts: the block is appended at the
@@ -55,6 +59,30 @@ export function parseTriggerPayload(text: string): TriggerPayload | null {
         truncated: attributes.get('truncated') === 'true',
         body: raw === '(no payload)' ? '' : raw.replaceAll('<\\/trigger_payload>', '</trigger_payload>'),
         isJson: !!contentType?.includes('json'),
+        source: attributes.get('source') || undefined,
+    }
+}
+
+// The body of a run started by a message a linked Mac received: what the coworker reads, and what the
+// chat draws as that message.
+export const MESSAGES_TRIGGER_SOURCE = 'imessage'
+
+const triggeringMessageSchema = z.object({
+    computer: z.string(),
+    conversation: messagesChatSchema,
+    from: z.object({ handle: z.string(), name: z.string().optional() }),
+    service: z.string(),
+    text: z.string(),
+    attachments: z.array(z.string()).default([]),
+})
+export type TriggeringMessage = z.infer<typeof triggeringMessageSchema>
+
+export function parseTriggeringMessage(payload: TriggerPayload): TriggeringMessage | null {
+    if (payload.source !== MESSAGES_TRIGGER_SOURCE) return null
+    try {
+        return triggeringMessageSchema.parse(JSON.parse(payload.body))
+    } catch {
+        return null
     }
 }
 

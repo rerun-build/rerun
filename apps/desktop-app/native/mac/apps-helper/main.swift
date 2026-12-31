@@ -9,7 +9,6 @@ import AppKit
 import Contacts
 import EventKit
 import Foundation
-import SQLite3
 
 let output = FileHandle.standardOutput
 let outputLock = NSLock()
@@ -45,7 +44,6 @@ let store = EKEventStore()
 let contactStore = CNContactStore()
 
 let AUTOMATION_TARGETS: [String: String] = ["notes": "com.apple.Notes", "mail": "com.apple.mail", "messages": "com.apple.MobileSMS"]
-let MESSAGES_DB = (NSHomeDirectory() as NSString).appendingPathComponent("Library/Messages/chat.db")
 
 func eventKitGranted(_ type: EKEntityType) -> Bool {
     let status = EKEventStore.authorizationStatus(for: type)
@@ -429,88 +427,6 @@ func sendMessage(_ request: [String: Any]) throws -> [String: Any] {
     return ["sent": true, "service": try runScript(script)]
 }
 
-// MARK: - Messages database (read only)
-
-func openMessages() throws -> OpaquePointer {
-    var db: OpaquePointer?
-    guard sqlite3_open_v2(MESSAGES_DB, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK, let opened = db else {
-        sqlite3_close(db)
-        throw Failure(message: "Full Disk Access is off for Rerun on this Mac (System Settings › Privacy & Security › Full Disk Access).")
-    }
-    return opened
-}
-
-func query(_ db: OpaquePointer, _ sql: String, _ bind: [Any], _ row: (OpaquePointer) -> [String: Any]) throws -> [[String: Any]] {
-    var statement: OpaquePointer?
-    guard sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK, let prepared = statement else { throw Failure(message: String(cString: sqlite3_errmsg(db))) }
-    defer { sqlite3_finalize(prepared) }
-    let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
-    for (index, value) in bind.enumerated() {
-        if let number = value as? Int { sqlite3_bind_int64(prepared, Int32(index + 1), Int64(number)) } else { sqlite3_bind_text(prepared, Int32(index + 1), "\(value)", -1, transient) }
-    }
-    var out: [[String: Any]] = []
-    while sqlite3_step(prepared) == SQLITE_ROW { out.append(row(prepared)) }
-    return out
-}
-
-func text(_ statement: OpaquePointer, _ column: Int32) -> String { sqlite3_column_text(statement, column).map { String(cString: $0) } ?? "" }
-
-// Message dates count from 2001, in nanoseconds since macOS 10.13.
-func messageDate(_ raw: Int64) -> Any {
-    let seconds = raw > 1_000_000_000_000 ? Double(raw) / 1_000_000_000 : Double(raw)
-    return isoString(Date(timeIntervalSinceReferenceDate: seconds))
-}
-
-// Since macOS 13 the text often lives only in `attributedBody`, an archived NSAttributedString: its
-// string follows the `NSString` class name, after five bytes, prefixed by its length.
-func attributedText(_ data: Data) -> String? {
-    guard let marker = data.range(of: Data("NSString".utf8)) else { return nil }
-    var index = marker.upperBound + 5
-    guard index < data.count else { return nil }
-    var length = Int(data[index])
-    index += 1
-    if length == 0x81, index + 2 <= data.count {
-        length = Int(data[index]) | Int(data[index + 1]) << 8
-        index += 2
-    }
-    guard length > 0, index + length <= data.count else { return nil }
-    return String(data: data.subdata(in: index..<(index + length)), encoding: .utf8)
-}
-
-func chats(_ request: [String: Any]) throws -> [String: Any] {
-    let db = try openMessages()
-    defer { sqlite3_close(db) }
-    let sql = """
-    SELECT c.chat_identifier, c.display_name, MAX(m.date),
-      (SELECT group_concat(h.id, ', ') FROM chat_handle_join chj JOIN handle h ON h.ROWID = chj.handle_id WHERE chj.chat_id = c.ROWID)
-    FROM chat c JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID JOIN message m ON m.ROWID = cmj.message_id
-    GROUP BY c.ROWID ORDER BY MAX(m.date) DESC LIMIT ?
-    """
-    let items = try query(db, sql, [int(request, "limit", 20)]) { row in
-        ["chat": text(row, 0), "name": text(row, 1), "lastMessage": messageDate(sqlite3_column_int64(row, 2)), "with": text(row, 3)]
-    }
-    return ["items": items]
-}
-
-func readChat(_ request: [String: Any]) throws -> [String: Any] {
-    let db = try openMessages()
-    defer { sqlite3_close(db) }
-    let sql = """
-    SELECT m.text, m.attributedBody, m.is_from_me, m.date, h.id
-    FROM message m JOIN chat_message_join cmj ON cmj.message_id = m.ROWID JOIN chat c ON c.ROWID = cmj.chat_id
-    LEFT JOIN handle h ON h.ROWID = m.handle_id
-    WHERE c.chat_identifier = ? ORDER BY m.date DESC LIMIT ?
-    """
-    let items = try query(db, sql, [try required(request, "chat"), int(request, "limit", 30)]) { row -> [String: Any] in
-        var body = text(row, 0)
-        if body.isEmpty, let blob = sqlite3_column_blob(row, 1) {
-            body = attributedText(Data(bytes: blob, count: Int(sqlite3_column_bytes(row, 1)))) ?? ""
-        }
-        return ["text": body, "fromMe": sqlite3_column_int(row, 2) == 1, "at": messageDate(sqlite3_column_int64(row, 3)), "from": text(row, 4)]
-    }
-    return ["items": Array(items.reversed())]
-}
-
 // MARK: - Requests
 
 func call(_ request: [String: Any]) throws -> [String: Any] {
@@ -564,6 +480,11 @@ func handle(_ request: [String: Any]) throws -> [String: Any] {
     case "call":
         guard let body = request["call"] as? [String: Any] else { throw Failure(message: "call is missing") }
         return ["data": try call(body)]
+    case "messages.chats": return try listChats(names: request["contacts"] as? Bool == true)
+    case "messages.since": return try receivedMessages(after: (request["after"] as? NSNumber)?.intValue, names: request["contacts"] as? Bool == true)
+    case "messages.unwatch":
+        messagesWatch.stop()
+        return [:]
     default: throw Failure(message: "Unknown command")
     }
 }

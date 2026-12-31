@@ -282,6 +282,11 @@ export const ENGINE_CAPABILITY_TRIGGER_JWT = 'triggers.jwt'
 // the call with every tool.
 export const ENGINE_CAPABILITY_READ_ONLY_TRIGGER = 'triggers.read-only'
 
+// A trigger may be started by the messages a linked Mac receives (`messages`), and `GET
+// /remote/computers/:id/messages/chats` lists its conversations. An older engine would drop the field and
+// open a webhook instead, so the hub never sends it one.
+export const ENGINE_CAPABILITY_MESSAGES_TRIGGER = 'triggers.messages'
+
 // `POST /agents/:id/sessions/:sid/messages/:mid/fork` opens a new conversation of the coworker on a
 // copy of that message, without a run.
 export const ENGINE_CAPABILITY_MESSAGE_FORK = 'messages.fork'

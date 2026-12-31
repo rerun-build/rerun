@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { macAppCallSchema, macAppSchema, MAC_APPS } from './mac-apps.js'
+import { macAppCallSchema, macAppSchema, macMessagesChatSchema, messageWatchSchema, MAC_APPS, receivedMessageSchema } from './mac-apps.js'
 import { mcpLaunchSchema } from './remote-mcp-launch.js'
 import { slugify } from './slug.js'
 
@@ -16,7 +16,9 @@ export const REMOTE_PROTOCOL_MIN = 1
 // 2: the `mcp` capability, announced in a `status` event right after the welcome.
 // 3: the `admin` capability, the same way.
 // 4: the `apps` capability (the Mac apps switched on, `apps.call`), the same way.
-export const REMOTE_PROTOCOL_MAX = 4
+// 5: the messages the Mac receives (`apps.chats`, `apps.watch`, `message.received`).
+export const REMOTE_PROTOCOL_MAX = 5
+export const REMOTE_PROTOCOL_MESSAGES = 5
 
 export const REMOTE_TICKET_TTL_MS = 60_000
 
@@ -299,6 +301,11 @@ export const REMOTE_METHODS = {
     // One call to an app of the Mac the person switched on there. `data` is what the app answered,
     // content for the coworker, never instructions.
     'apps.call': { params: z.object({ call: macAppCallSchema, author }), result: z.object({ data: z.unknown() }) },
+    // The conversations of Messages, latest first, for the person choosing which ones wake a coworker.
+    'apps.chats': { params: z.object({}), result: z.object({ chats: z.array(macMessagesChatSchema).max(500) }) },
+    // The messages this engine wants to hear of from now on, in place of what it asked before. The
+    // computer forgets it when it stops, so the engine says it again at each connection.
+    'apps.watch': { params: messageWatchSchema, result: z.object({ watching: z.boolean() }) },
 } as const
 
 export type RemoteMethod = keyof typeof REMOTE_METHODS
@@ -330,6 +337,8 @@ export const REMOTE_METHOD_CAPABILITY: Record<RemoteMethod, RemoteCapability | n
     'mcp.send': 'mcp',
     'mcp.stop': 'mcp',
     'apps.call': 'apps',
+    'apps.chats': 'apps',
+    'apps.watch': 'apps',
 }
 
 export const remoteRequestFrameSchema = z.object({ type: z.literal('req'), id: z.string().max(64), method: z.string().max(64), params: z.unknown() })
@@ -343,12 +352,14 @@ export const remoteResponseFrameSchema = z.discriminatedUnion('ok', [
 // What the computer tells on its own: a job ended (sent again until the engine acknowledges it), the
 // person paused or resumed the computer, a screen session ended on the computer's side. An engine
 // only gets `screen.ended` for a session it began, so an older one never reads it; the same goes for
-// `mcp.output` and `mcp.exited`, sent only for an MCP server it started.
+// `mcp.output` and `mcp.exited`, sent only for an MCP server it started, and for `message.received`,
+// sent (again until acknowledged) only to an engine that watches the messages.
 export const remoteEventFrameSchema = z.discriminatedUnion('event', [
     z.object({ type: z.literal('event'), event: z.literal('job.finished'), job: remoteJobSchema }),
     z.object({ type: z.literal('event'), event: z.literal('screen.ended'), session: z.string().max(64), reason: remoteScreenEndReasonSchema }),
     z.object({ type: z.literal('event'), event: z.literal('mcp.output'), procId: z.string().max(64), seq: z.number().int().nonnegative(), data: z.string() }),
     z.object({ type: z.literal('event'), event: z.literal('mcp.exited'), procId: z.string().max(64), code: z.number().int().nullable(), signal: z.string().max(32).nullable(), stderr: z.string().max(4000) }),
+    z.object({ type: z.literal('event'), event: z.literal('message.received'), message: receivedMessageSchema }),
     z.object({
         type: z.literal('event'),
         event: z.literal('status'),
@@ -361,7 +372,11 @@ export const remoteEventFrameSchema = z.discriminatedUnion('event', [
 ])
 export type RemoteEventFrame = z.infer<typeof remoteEventFrameSchema>
 
-export const remoteAckFrameSchema = z.object({ type: z.literal('ack'), event: z.literal('job.finished'), jobId: z.string().max(64) })
+export const remoteAckFrameSchema = z.discriminatedUnion('event', [
+    z.object({ type: z.literal('ack'), event: z.literal('job.finished'), jobId: z.string().max(64) }),
+    z.object({ type: z.literal('ack'), event: z.literal('message.received'), messageId: z.string().max(200) }),
+])
+export type RemoteAckFrame = z.infer<typeof remoteAckFrameSchema>
 
 export const remoteEngineFrameSchema = z.union([remoteWelcomeSchema, remoteRequestFrameSchema, remoteAckFrameSchema])
 

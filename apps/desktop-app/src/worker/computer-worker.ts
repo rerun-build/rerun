@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
+import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type ReceivedMessage, type RemoteAckFrame, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
 import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
@@ -95,7 +95,12 @@ export class ComputerWorker {
         })
     }
 
-    private acknowledged(jobId: string): void {
+    private acknowledged(computerId: string, ack: RemoteAckFrame): void {
+        if (ack.event === 'message.received') {
+            this.record({ computerId, author: null, kind: 'app', summary: 'messages.received', outcome: 'ok' })
+            return this.options.send({ type: 'message.acknowledged', computerId, messageId: ack.messageId })
+        }
+        const { jobId } = ack
         clearTimeout(this.resendTimers.get(jobId))
         this.resendTimers.delete(jobId)
         void this.jobs.acknowledge(jobId)
@@ -135,7 +140,7 @@ export class ComputerWorker {
                 handle: (request, from) => this.handle(request, from),
                 onState: state => this.linkChanged(state),
                 onWelcome: () => this.resendJobs(link.computerId),
-                onAck: jobId => this.acknowledged(jobId),
+                onAck: ack => this.acknowledged(link.computerId, ack),
                 fetch: this.options.fetch,
                 pingIntervalMs: this.options.pingIntervalMs,
             })
@@ -235,6 +240,7 @@ export class ComputerWorker {
         if (method.startsWith('job.')) return this.job(method, params, link)
         if (method.startsWith('screen.')) return this.screen(method, params, link)
         if (method === 'apps.call') return this.app(params as { call: { action: string }; author?: string }, link)
+        if (method === 'apps.chats' || method === 'apps.watch') return this.toMain(link.computerId, method, params)
         if (method === 'mcp.send') return this.mcp.send(link.computerId, params.procId as string, params.data as string)
         if (method === 'mcp.stop') return this.mcp.stop(link.computerId, params.procId as string)
         if (method === 'mcp.start') return this.startMcp(params as { procId: string; command: string; args: string[]; env: Record<string, string>; cwd?: string; author?: string }, link)
@@ -287,18 +293,27 @@ export class ComputerWorker {
         }
     }
 
-    private async app(params: { call: { action: string }; author?: string }, link: WorkerLink): Promise<unknown> {
+    private toMain(computerId: string, method: RemoteMethod, params: Record<string, unknown>): Promise<unknown> {
         const call = this.options.callMain
         if (!call) throw new RemoteFailure('unsupported', 'This computer cannot use its apps for a coworker.')
+        return call(computerId, method, params)
+    }
+
+    private async app(params: { call: { action: string }; author?: string }, link: WorkerLink): Promise<unknown> {
         const base = { computerId: link.computerId, author: params.author ?? null, kind: 'app' as const, summary: params.call.action }
         try {
-            const result = await call(link.computerId, 'apps.call', params)
+            const result = await this.toMain(link.computerId, 'apps.call', params)
             this.record({ ...base, outcome: 'ok' })
             return result
         } catch (err) {
             this.record({ ...base, outcome: err instanceof RemoteFailure && err.code === 'capability_off' ? 'refused' : 'failed' })
             throw err
         }
+    }
+
+    // Told by the main process again until the engine acknowledges it, so one lost with the socket is not lost.
+    messageReceived(computerId: string, message: ReceivedMessage): void {
+        this.links.get(computerId)?.send({ type: 'event', event: 'message.received', message })
     }
 
     // The session ended on this side (the person took the screen back, pressed Stop, locked the Mac):

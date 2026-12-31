@@ -1,5 +1,5 @@
 // Builds the native helpers where the app ships them:
-//   macOS    `native/mac/screen-helper.swift` and `native/mac/apps-helper.swift` into
+//   macOS    `native/mac/screen-helper.swift` and the files of `native/mac/apps-helper` into
 //            `native/mac/build/rerun-{screen,apps}-helper`, one universal binary for both chips
 //   Windows  the Rust crate `native/win` into `native/win/build/<x64|arm64>/rerun-screen-helper.exe`,
 //            one per installer
@@ -19,7 +19,7 @@ const upToDate = (outputs, sources) => outputs.every(existsSync) && Math.min(...
 // The screen helper, and the helper of the Mac apps a coworker may use (Reminders, Notes…).
 const MAC_HELPERS = [
     ['screen-helper.swift', 'rerun-screen-helper'],
-    ['apps-helper.swift', 'rerun-apps-helper'],
+    ['apps-helper', 'rerun-apps-helper'],
 ]
 
 function buildMacHelper(sourceName, binary) {
@@ -28,9 +28,10 @@ function buildMacHelper(sourceName, binary) {
     const output = join(buildDir, binary)
     if (upToDate([output], [source])) return
     mkdirSync(buildDir, { recursive: true })
+    const files = statSync(source).isDirectory() ? readdirSync(source).filter(name => name.endsWith('.swift')).map(name => join(source, name)) : [source]
     const slices = ['arm64', 'x86_64'].map(arch => {
         const slice = join(buildDir, `${binary}-${arch}`)
-        execFileSync('xcrun', ['swiftc', '-O', '-target', `${arch}-apple-macos${MINIMUM_MACOS}`, source, '-o', slice], { stdio: 'inherit' })
+        execFileSync('xcrun', ['swiftc', '-O', '-target', `${arch}-apple-macos${MINIMUM_MACOS}`, ...files, '-o', slice], { stdio: 'inherit' })
         return slice
     })
     execFileSync('lipo', ['-create', ...slices, '-output', output], { stdio: 'inherit' })

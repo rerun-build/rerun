@@ -1,9 +1,10 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { MacApp, RemoteEventFrame } from '@rerun/contracts'
+import type { MacApp, RemoteAckFrame, RemoteEventFrame } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { MAC_PERMISSION_PANES, MacApps, type MacAppsDeps } from '../src/main/remote-computer/apps'
+import type { WorkerToMain } from '../src/shared/remote-worker'
 import { ComputerWorker } from '../src/worker/computer-worker'
 
 type Status = { reminders: boolean; calendars: boolean; contacts: boolean; fullDiskAccess: boolean; automation: Record<string, boolean | null> }
@@ -143,6 +144,38 @@ describe('the computer worker and the Mac apps', () => {
         await expect(on.handle({ type: 'req', id: '3', method: 'apps.call', params: { call: { action: 'reminders.nope' } } }, link)).rejects.toMatchObject({ code: 'invalid' })
         on.shutdown()
         off.shutdown()
+    })
+
+    it('hands the messages to the main process and back, and says once acknowledged that one left', async () => {
+        const dir = mkdtempSync(join(tmpdir(), 'rerun-apps-messages-'))
+        const calls: { method: string; params: Record<string, unknown> }[] = []
+        const sent: WorkerToMain[] = []
+        const worker = new ComputerWorker({
+            dataDir: dir,
+            appVersion: '1.0.0',
+            settings: { paused: false, workDir: dir, capabilities: ['apps'], macApps: ['messages'] },
+            send: message => void sent.push(message),
+            env: Promise.resolve({}),
+            callMain: async (_computerId, method, params) => {
+                calls.push({ method, params })
+                return { watching: true }
+            },
+        })
+        expect(await worker.handle({ type: 'req', id: '1', method: 'apps.watch', params: { imessage: true, chats: [] } }, link)).toEqual({ watching: true })
+        expect(calls).toEqual([{ method: 'apps.watch', params: { imessage: true, chats: [] } }])
+        expect(sent.filter(message => message.type === 'activity')).toEqual([])
+        const told: RemoteEventFrame[] = []
+        const internals = worker as unknown as { links: Map<string, { send: (frame: RemoteEventFrame) => void; stop: () => void }>; acknowledged: (computerId: string, ack: RemoteAckFrame) => void }
+        internals.links.set('c1', { send: frame => void told.push(frame), stop: () => {} })
+        const message = { id: 'guid-1', chat: { id: '+15550100', name: 'Sam', group: false }, from: { handle: '+15550100' }, service: 'iMessage', text: 'A secret', attachments: [], at: '2026-12-31T12:00:00Z' }
+        worker.messageReceived('c1', message)
+        expect(told).toEqual([{ type: 'event', event: 'message.received', message }])
+        internals.acknowledged('c1', { type: 'ack', event: 'message.received', messageId: 'guid-1' })
+        expect(sent).toContainEqual({ type: 'message.acknowledged', computerId: 'c1', messageId: 'guid-1' })
+        const activity = sent.filter(item => item.type === 'activity')
+        expect(activity).toMatchObject([{ entry: { computerId: 'c1', kind: 'app', summary: 'messages.received' } }])
+        expect(JSON.stringify(activity)).not.toContain('secret')
+        worker.shutdown()
     })
 
     it('tells the engines when the apps switched on change', () => {

@@ -1,4 +1,4 @@
-import type { MacApp, RemoteCapability, RemoteErrorCode, RemoteScreenEndReason } from '@rerun/contracts'
+import type { MacApp, ReceivedMessage, RemoteCapability, RemoteErrorCode, RemoteScreenEndReason } from '@rerun/contracts'
 
 // What the main process and the computer's worker (a utilityProcess, `src/worker/`) tell each other.
 // The worker holds the sockets, the commands and the jobs; the main process holds the tokens (in the
@@ -23,6 +23,7 @@ export type MainToWorker =
     | { type: 'settings'; settings: WorkerLocalSettings }
     | { type: 'main.answer'; id: string; result?: unknown; error?: MainCallError }
     | { type: 'screen.ended'; computerId: string; session: string; reason: RemoteScreenEndReason }
+    | { type: 'message.received'; computerId: string; message: ReceivedMessage }
     | { type: 'shutdown' }
 
 type WorkerLinkStatus = 'connecting' | 'online' | 'offline' | 'revoked'
@@ -36,5 +37,6 @@ export type WorkerToMain =
     | { type: 'state'; links: WorkerLinkState[] }
     | { type: 'revoked'; computerId: string }
     | { type: 'activity'; entry: ActivityEntry }
+    | { type: 'message.acknowledged'; computerId: string; messageId: string }
     | { type: 'busy'; runningJobs: number }
     | { type: 'main.call'; id: string; computerId: string; method: string; params: Record<string, unknown> }

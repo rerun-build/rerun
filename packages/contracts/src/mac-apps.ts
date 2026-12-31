@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 // The apps of a linked Mac a coworker may use, each one switched on by the person on the Mac itself
 // (My account › This computer): the desktop app reaches them through its native helper
-// (`apps/desktop-app/native/mac/apps-helper.swift`) and answers the engine's `apps.call`.
+// (`apps/desktop-app/native/mac/apps-helper`) and answers the engine's `apps.call`.
 
 export const MAC_APPS = ['reminders', 'notes', 'messages', 'mail', 'contacts', 'calendar'] as const
 export const macAppSchema = z.enum(MAC_APPS)
@@ -73,3 +73,46 @@ export const MAC_APP_ACTIONS = macAppCallSchema.options.map(option => option.sha
 export const MAC_APP_WRITES: ReadonlySet<MacAppAction> = new Set<MacAppAction>(['reminders.create', 'reminders.complete', 'notes.create', 'notes.append', 'messages.send', 'mail.draft', 'calendar.create'])
 
 export const macAppOfAction = (action: MacAppAction): MacApp => action.slice(0, action.indexOf('.')) as MacApp
+
+// A conversation of Messages, by the identifier macOS gives it (a number, an address, or a group's own
+// id), the same one whether the last message came as an iMessage or an SMS.
+export const messagesChatSchema = z.object({ id, name: z.string().max(300), group: z.boolean().default(false) })
+export type MessagesChat = z.infer<typeof messagesChatSchema>
+
+// The same one as the Mac lists it, with the number or address behind a name.
+export const macMessagesChatSchema = messagesChatSchema.extend({ handle: z.string().max(500).optional() })
+export type MacMessagesChat = z.infer<typeof macMessagesChatSchema>
+
+export const MESSAGES_TRIGGER_MAX_CHATS = 100
+
+// Whether the conversations of a linked Mac can be read now: the Rerun app is on a version that tells the
+// messages received (`update` otherwise), not paused, Messages switched on in it (`off`), and macOS lets
+// it read them (`permission`).
+const messagesChatsStateSchema = z.enum(['ready', 'offline', 'update', 'paused', 'off', 'permission'])
+export type MessagesChatsState = z.infer<typeof messagesChatsStateSchema>
+export const messagesChatsSchema = z.object({ state: messagesChatsStateSchema, chats: z.array(macMessagesChatSchema) })
+export type MessagesChats = z.infer<typeof messagesChatsSchema>
+
+// What one engine wants to hear of from Messages: any iMessage, and whatever arrives in the
+// conversations named. Neither: nothing.
+export const messageWatchSchema = z.object({ imessage: z.boolean(), chats: z.array(id).max(2000) })
+export type MessageWatch = z.infer<typeof messageWatchSchema>
+
+const isIMessage = (service: string): boolean => service.toLowerCase().startsWith('imessage')
+
+export const watchesMessage = (watch: MessageWatch, message: { chatId: string; service: string }): boolean => watch.chats.includes(message.chatId) || (watch.imessage && isIMessage(message.service))
+
+export const RECEIVED_MESSAGE_MAX_CHARS = 10_000
+export const RECEIVED_MESSAGE_MAX_ATTACHMENTS = 20
+
+// A message somebody sent to the owner of the Mac. `id` is its guid, the same on every device.
+export const receivedMessageSchema = z.object({
+    id: z.string().min(1).max(200),
+    chat: messagesChatSchema,
+    from: z.object({ handle: z.string().max(500), name: z.string().max(300).optional() }),
+    service: z.string().max(40),
+    text: z.string().max(RECEIVED_MESSAGE_MAX_CHARS),
+    attachments: z.array(z.string().max(300)).max(RECEIVED_MESSAGE_MAX_ATTACHMENTS).default([]),
+    at: z.string().datetime(),
+})
+export type ReceivedMessage = z.infer<typeof receivedMessageSchema>
