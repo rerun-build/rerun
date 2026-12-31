@@ -1,5 +1,7 @@
 import { READ_ONLY_OFF_TOOLS, TOOL_KEYS, agentKindOfEngineId, agentKindPolicy, type AgentConfig, type ToolKey } from '@rerun/contracts'
 
+import type { EngineAgentConfigPatch } from '@/lib/engine/types'
+
 export type CapabilityPreset = 'full' | 'readOnly' | 'chatOnly'
 
 export const CAPABILITY_PRESETS: readonly CapabilityPreset[] = ['full', 'readOnly', 'chatOnly']
@@ -47,14 +49,40 @@ export function leavesReadOnly(family: string, enabled: boolean): boolean {
     return enabled && offInPreset('readOnly', family)
 }
 
+// What a capability can be set to once it is on, as a new coworker has it.
+const CAPABILITY_SETTING_DEFAULTS = {
+    browser: { browserAllowedSites: [], browserKeepConsentBanners: false, browserFreshSession: false },
+    paidData: { paidDataAlwaysAllow: false },
+    skills: { skillWriting: true },
+    self: { selfImprovement: { allowToolInstall: true, allowSoulEdit: true, autoMemory: true } },
+} satisfies Record<string, EngineAgentConfigPatch>
+
+type CapabilityConfig = Pick<AgentConfig, 'readOnly' | 'selfImprovement' | 'browserAllowedSites' | 'browserKeepConsentBanners' | 'browserFreshSession' | 'paidDataAlwaysAllow' | 'skillWriting'>
+
+const SETTINGS_AT_DEFAULT: Record<keyof typeof CAPABILITY_SETTING_DEFAULTS, (config: CapabilityConfig) => boolean> = {
+    browser: config => config.browserAllowedSites.length === 0 && !config.browserKeepConsentBanners && !config.browserFreshSession,
+    paidData: config => !config.paidDataAlwaysAllow,
+    skills: config => config.skillWriting,
+    self: ({ selfImprovement }) => selfImprovement.allowToolInstall && selfImprovement.allowSoulEdit && selfImprovement.autoMemory,
+}
+
+// The families whose settings a preset answers for: those it leaves on, and the kind does not lock.
+function familiesSetBy(preset: CapabilityPreset, locked: (family: string) => boolean) {
+    const families = Object.keys(CAPABILITY_SETTING_DEFAULTS) as (keyof typeof CAPABILITY_SETTING_DEFAULTS)[]
+    return families.filter(family => !locked(family) && !offInPreset(preset, family))
+}
+
 /**
- * The preset the capabilities match, `null` when they were set one by one. Read only is the engine's
- * own setting: the families it keeps may be narrowed further and it stays read only.
+ * The preset the capabilities match, `null` when a switch or a setting was moved away from it. Read
+ * only is the engine's own setting: what it keeps may be narrowed further and it stays read only.
  */
-export function matchingPreset(switches: readonly CapabilitySwitch[], locked: (family: string) => boolean, readOnly: boolean): CapabilityPreset | null {
-    if (readOnly) return 'readOnly'
+export function matchingPreset(switches: readonly CapabilitySwitch[], locked: (family: string) => boolean, config: CapabilityConfig): CapabilityPreset | null {
+    if (config.readOnly) return 'readOnly'
     const free = switches.filter(entry => !locked(entry.family))
-    return (['full', 'chatOnly'] as const).find(preset => free.every(entry => !setByPreset(preset, entry.family) || (preset === 'full' && SET_ON_ADDONS.includes(entry.family)) || !!entry.enabled === !offInPreset(preset, entry.family))) ?? null
+    const shown = new Set(free.map(entry => entry.family))
+    const switched = (preset: CapabilityPreset) => free.every(entry => !setByPreset(preset, entry.family) || (preset === 'full' && SET_ON_ADDONS.includes(entry.family)) || !!entry.enabled === !offInPreset(preset, entry.family))
+    const untouched = (preset: CapabilityPreset) => familiesSetBy(preset, locked).every(family => !shown.has(family) || SETTINGS_AT_DEFAULT[family](config))
+    return (['full', 'chatOnly'] as const).find(preset => switched(preset) && untouched(preset)) ?? null
 }
 
 // Every switch of a coworker's config, the families the engine does not show included, so the card
@@ -63,8 +91,15 @@ export function switchesOf(config: Pick<AgentConfig, 'tools' | 'selfImprovement'
     return [...TOOL_KEYS.map(family => ({ family, enabled: config.tools[family] })), { family: 'self', enabled: config.selfImprovement.enabled }]
 }
 
-// The patch a preset writes: every switch its kind does not lock, and the engine's read-only setting.
-export function presetPatch(preset: CapabilityPreset, locked: (family: string) => boolean): { tools: Record<string, boolean>; selfImprovement?: { enabled: boolean }; readOnly: boolean } {
+export type CapabilityPresetPatch = Pick<EngineAgentConfigPatch, 'selfImprovement' | 'browserAllowedSites' | 'browserKeepConsentBanners' | 'browserFreshSession' | 'paidDataAlwaysAllow' | 'skillWriting' | 'readOnly'> & { tools: Record<string, boolean> }
+
+// The patch a preset writes: every switch its kind does not lock, the engine's read-only setting, and
+// the settings of what it leaves on, back to their default. Read only keeps them: putting back the
+// default of a list of sites would open what a person had closed. A kind whose soul the engine owns
+// refuses a patch that names its learning or its read-only setting, whatever the value.
+export function presetPatch(preset: CapabilityPreset, locked: (family: string) => boolean): CapabilityPresetPatch {
     const tools = Object.fromEntries(TOOL_KEYS.filter(family => !locked(family) && setByPreset(preset, family)).map(family => [family, !offInPreset(preset, family)]))
-    return { tools, ...(locked('self') ? {} : { selfImprovement: { enabled: !offInPreset(preset, 'self') } }), readOnly: preset === 'readOnly' }
+    const { selfImprovement, ...settings }: EngineAgentConfigPatch = preset === 'readOnly' ? {} : Object.assign({}, ...familiesSetBy(preset, locked).map(family => CAPABILITY_SETTING_DEFAULTS[family]))
+    const engineOwned = locked('self') ? {} : { selfImprovement: { ...selfImprovement, enabled: !offInPreset(preset, 'self') }, readOnly: preset === 'readOnly' }
+    return { ...settings, tools, ...engineOwned }
 }

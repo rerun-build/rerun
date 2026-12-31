@@ -1,6 +1,10 @@
 import { DAY_MS } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
+import { updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
+import { setAgentApproverAction } from '@/app/api/_actions/approver.actions'
+import { updateBrowserAllowedSitesAction, updateBrowserSettingAction } from '@/app/api/_actions/browser-sites.actions'
+import { applyCapabilityPresetAction, updateSkillWritingAction } from '@/app/api/_actions/capability-presets.actions'
 import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { getSecurityAction } from '@/app/api/_actions/two-step.actions'
@@ -41,6 +45,7 @@ const READ_ON_OPEN: Record<string, Action[]> = {
 
 // What a visitor can click on those places: each write answers that it went through.
 const WRITES: Record<string, Action[]> = {
+    'capabilities of a coworker': [updateAgentConfigAction, applyCapabilityPresetAction, updateSkillWritingAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, setAgentApproverAction],
     general: [updateWorkspaceAction, updatePublishPolicyAction],
     'add-ons': [saveAddonAction, saveWorkspaceInboundMailAction],
     privacy: [saveAiDataAction],
@@ -62,7 +67,7 @@ async function expectAnswered(actions: Action[]) {
 }
 
 // The settings of a coworker, read through `/api/bootstrap`.
-const COWORKER_PARTS = ['agentDetail:lead', 'agentVariables:lead', 'agentRoutesSupport:lead', 'agentBackupsSupport:lead', 'agentShares', 'memberInstructions']
+const COWORKER_PARTS = ['agentDetail:lead', 'agentCapabilities:lead', 'agentVariables:lead', 'agentRoutesSupport:lead', 'agentBackupsSupport:lead', 'agentShares', 'memberInstructions']
 const ADDON_PARTS = ['addons', 'machineAddons', 'slackChannels']
 
 describe('the settings of the Northwind demo', () => {

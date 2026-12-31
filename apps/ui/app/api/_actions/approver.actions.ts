@@ -17,20 +17,16 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 export type ApproverChoices = { supported: boolean; members: ApproverMember[] }
 
-const NO_CHOICE: ApproverChoices = { supported: false, members: [] }
-
 // Who may answer the approvals of this coworker: the members its Box is open to, the owner marked. A
-// coworker whose conversations are each member's own has nobody else to address them to.
+// coworker whose conversations are each member's own has nobody else to address them to. It throws when
+// they cannot be read: nobody to choose from would hide the member chosen before.
 export async function getApproverChoicesAction(agentId: string): Promise<ApproverChoices> {
-    try {
-        const ctx = await requireCoworkerConfigContext('view')
-        const { conn } = await resolveAgentTarget(agentId)
-        const [supported, members, { data: memberships }] = await Promise.all([supportsApprover(conn), listMentionMembers(ctx, agentId), selectWorkspaceMembers(createServiceRoleClient(), ['user_id', 'role'] as const, { workspace_id: ctx.workspace.id })])
-        const ownerId = earliestAdminFirst(memberships ?? [])?.user_id
-        return { supported, members: members.filter(member => member.canSee).map(member => ({ id: member.id, name: member.name, photo: member.avatarUrl, owner: member.id === ownerId })) }
-    } catch {
-        return NO_CHOICE
-    }
+    const ctx = await requireCoworkerConfigContext('view')
+    const { conn } = await resolveAgentTarget(agentId)
+    const [supported, members, { data: memberships, error }] = await Promise.all([supportsApprover(conn), listMentionMembers(ctx, agentId), selectWorkspaceMembers(createServiceRoleClient(), ['user_id', 'role'] as const, { workspace_id: ctx.workspace.id })])
+    if (error) throw new Error(error.message)
+    const ownerId = earliestAdminFirst(memberships ?? [])?.user_id
+    return { supported, members: members.filter(member => member.canSee).map(member => ({ id: member.id, name: member.name, photo: member.avatarUrl, owner: member.id === ownerId })) }
 }
 
 export type AwaitedApprover = { name: string; photo: string | null }

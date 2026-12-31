@@ -79,16 +79,21 @@ import { getEngineHealth } from './health'
 const CAPABILITIES_TTL_MS = 5 * 60 * 1000
 const capabilityCache = new Map<string, { caps: Set<string>; at: number }>()
 
-async function engineCapabilities(conn: EngineConnection): Promise<Set<string>> {
+// Read ahead of the checks by a screen that would rather fail than hide what a slow box can do: the
+// checks that follow answer from what it kept.
+export async function requireEngineCapabilities(conn: EngineConnection, timeoutMs?: number): Promise<Set<string>> {
     const cached = capabilityCache.get(conn.baseUrl)
     if (cached && Date.now() - cached.at < CAPABILITIES_TTL_MS) return cached.caps
 
-    // A box that did not answer (restarting, unreachable) says nothing about what it can do: kept
-    // for five minutes, that silence would hide its Vault and send writes back to each coworker.
-    const health = await getEngineHealth(conn).catch(() => null)
-    const caps = new Set(health?.capabilities ?? [])
-    if (health) capabilityCache.set(conn.baseUrl, { caps, at: Date.now() })
+    const caps = new Set((await getEngineHealth(conn, timeoutMs)).capabilities ?? [])
+    capabilityCache.set(conn.baseUrl, { caps, at: Date.now() })
     return caps
+}
+
+// A box that did not answer (restarting, unreachable) says nothing about what it can do: kept for
+// five minutes, that silence would hide its Vault and send writes back to each coworker.
+async function engineCapabilities(conn: EngineConnection): Promise<Set<string>> {
+    return requireEngineCapabilities(conn).catch(() => new Set<string>())
 }
 
 async function engineSupports(conn: EngineConnection, capability: string): Promise<boolean> {

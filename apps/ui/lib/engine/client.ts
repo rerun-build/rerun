@@ -7,6 +7,7 @@ export { request } from './client/http'
 
 export {
     forgetEngineCapabilities,
+    requireEngineCapabilities,
     supportsAutomationEffort,
     supportsBrainSearch,
     supportsBrainPageAccess,

@@ -15,7 +15,7 @@ import {
 } from '../types'
 import { withEffortForEngine } from './capabilities'
 import { EngineRequestError } from './errors'
-import { ARCHIVE_TIMEOUT_MS, authHeaders, buildHeaders, fetchEngine, refusedRequest, request } from './http'
+import { ARCHIVE_TIMEOUT_MS, DEFAULT_TIMEOUT_MS, authHeaders, buildHeaders, fetchEngine, refusedRequest, request } from './http'
 
 // The config is a patch, not a full set: the engine parses it with agentConfigSchema.partial(),
 // so a partial tools / selfImprovement is completed from the engine's own defaults. That is what
@@ -25,8 +25,8 @@ export async function createAgent(conn: EngineConnection, params: { config: Engi
     return request(conn, '/agents', { method: 'POST', body: JSON.stringify(body) }, d => engineAgentDetailSchema.parse(d))
 }
 
-export async function getAgent(conn: EngineConnection, id: string): Promise<EngineAgentDetail> {
-    return request(conn, `/agents/${encodeURIComponent(id)}`, { method: 'GET' }, d => engineAgentDetailSchema.parse(d))
+export async function getAgent(conn: EngineConnection, id: string, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<EngineAgentDetail> {
+    return request(conn, `/agents/${encodeURIComponent(id)}`, { method: 'GET', signal: AbortSignal.timeout(timeoutMs) }, d => engineAgentDetailSchema.parse(d))
 }
 
 // API variables / secrets are stored in the agent's .env on the engine. Only key
@@ -101,8 +101,8 @@ export async function getMcpServerStatuses(conn: EngineConnection, agentId: stri
 
 // Per-agent tool catalog: families with descriptions, enabled state, and the
 // individual tools each family exposes. Drives the tools panel.
-export async function listAgentTools(conn: EngineConnection, agentId: string): Promise<EngineToolFamily[]> {
-    return request(conn, `/agents/${encodeURIComponent(agentId)}/tools`, { method: 'GET' }, d => engineToolsListSchema.parse(d).families)
+export async function listAgentTools(conn: EngineConnection, agentId: string, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<EngineToolFamily[]> {
+    return request(conn, `/agents/${encodeURIComponent(agentId)}/tools`, { method: 'GET', signal: AbortSignal.timeout(timeoutMs) }, d => engineToolsListSchema.parse(d).families)
 }
 
 // The engine's HTTP server refuses an address past 16 KB, headers included, and a list names every file

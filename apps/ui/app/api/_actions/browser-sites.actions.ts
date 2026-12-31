@@ -12,18 +12,11 @@ export type BrowserSetting = 'browserKeepConsentBanners' | 'browserFreshSession'
 
 const SUPPORT_OF: Record<BrowserSetting, keyof BrowserSettingsSupport> = { browserKeepConsentBanners: 'keepConsentBanners', browserFreshSession: 'freshSession' }
 
-const NOTHING_SUPPORTED: BrowserSettingsSupport = { allowedSites: false, keepConsentBanners: false, freshSession: false }
-
 async function browserSettingsOfBox(agentId: string): Promise<BrowserSettingsSupport> {
     await requireCoworkerConfigContext('view')
     const { conn } = await resolveAgentTarget(agentId)
     const [allowedSites, keepConsentBanners, freshSession] = await Promise.all([supportsBrowserAllowedSites(conn), supportsBrowserKeepConsentBanners(conn), supportsBrowserFreshSession(conn)])
     return { allowedSites, keepConsentBanners, freshSession }
-}
-
-// Which settings of its browser the box of this coworker holds to: the panel offers only those.
-export async function getBrowserSettingsSupportAction(agentId: string): Promise<BrowserSettingsSupport> {
-    return browserSettingsOfBox(agentId).catch(() => NOTHING_SUPPORTED)
 }
 
 // An older box drops the list from the PATCH and still answers 200, its browser left open to every site.

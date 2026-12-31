@@ -8,6 +8,7 @@ import { listAgentSharesAction } from '@/app/api/_actions/agent-share.actions'
 import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
 import { getSenderRoutingAction, getWhatsappChatsAction } from '@/app/api/_actions/apps.actions'
 import { countBrainProposalsAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction } from '@/app/api/_actions/brain.actions'
+import { loadCapabilitiesAction } from '@/app/api/_actions/capabilities.actions'
 import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
 import { getCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
 import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
@@ -50,6 +51,7 @@ const BOOT_PARTS = {
     agentContext: (agentId: string) => getAgentContextAction(agentId),
     agentConnectors: (agentId: string) => listAgentConnectorsAction(agentId),
     agentDetail: (agentId: string) => getAgentDetailAction(agentId),
+    agentCapabilities: (agentId: string) => loadCapabilitiesAction(agentId),
     agentVariables: (agentId: string) => listAgentVariablesAction(agentId),
     agentRoutesSupport: (agentId: string) => getAgentRoutesSupportAction(agentId),
     agentBackupsSupport: (agentId: string) => getAgentBackupsSupportAction(agentId),

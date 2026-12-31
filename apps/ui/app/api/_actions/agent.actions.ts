@@ -27,7 +27,6 @@ import {
     getRunTools as engineGetRunTools,
     getAgentUsage as engineGetAgentUsage,
     getAgentStats as engineGetAgentStats,
-    listAgentTools as engineListAgentTools,
     agentDataBase,
     type ReadDbTableRowsParams,
     listDbTables as engineListDbTables,
@@ -45,7 +44,7 @@ import {
 } from '@/lib/engine/client'
 import type { TableListResult } from '@/lib/data/source'
 import { answerForemanSecretRequest, writeRequestedSecrets, type SavedVaultEntry } from '@/app/api/_services/secret-request.service'
-import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
+import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineToolCall, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
 import type { CoworkerLook, ModelRoute, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { connectorMcpServerNames, readRegistry } from '@/lib/services/registry'
@@ -141,16 +140,6 @@ export async function getAgentDetailAction(agentId: string): Promise<EngineAgent
         return await engineGetAgent(conn, engineAgentId)
     } catch {
         return null
-    }
-}
-
-export async function listAgentToolsAction(agentId: string): Promise<EngineToolFamily[]> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineListAgentTools(conn, engineAgentId)
-    } catch {
-        return []
     }
 }
 

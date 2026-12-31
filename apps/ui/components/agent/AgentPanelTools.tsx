@@ -4,14 +4,15 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { BrowserAllowedSites } from '@/components/agent/BrowserAllowedSites'
 import { type CapabilityPreset, READ_ONLY_NARROWED, SET_ON_ADDONS, capabilityLockedBy, leavesReadOnly, matchingPreset, presetPatch, readOnlyOfferedTo } from '@/components/agent/capability-presets'
 import { CapabilityPresetSelect } from '@/components/agent/CapabilityPresetSelect'
-import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
-import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
-import { applyCapabilityPresetAction, getReadOnlySupportAction, getSkillWritingSupportAction, updateSkillWritingAction } from '@/app/api/_actions/capability-presets.actions'
-import { getApproverChoicesAction, setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
+import { updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
+import { updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
+import { applyCapabilityPresetAction, updateSkillWritingAction } from '@/app/api/_actions/capability-presets.actions'
+import { setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
 import { ApproverSetting, type ApproverChoice } from '@/components/agent/ApproverSetting'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { ENGINE_SELF_IMPROVEMENT_KEYS } from '@/lib/engine/constants'
 import type { EngineSelfImprovement, EngineToolFamily } from '@/lib/engine/types'
 import type { SuccessResult } from '@/lib/i18n/action-error'
@@ -25,7 +26,7 @@ import { useAgentPresetStore } from '@/stores/agent-preset.store'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Badge } from '@rerun/ui/primitives'
-import type { Approver } from '@rerun/contracts'
+import { bestEffort, type Approver } from '@rerun/contracts'
 
 type SelfImprovementKey = (typeof ENGINE_SELF_IMPROVEMENT_KEYS)[number]
 
@@ -141,34 +142,43 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const lockedBy = useMemo(() => capabilityLockedBy(agentId), [agentId])
-    const preset = matchingPreset(families, lockedBy, readOnly)
+    const preset = useMemo(
+        () =>
+            selfImprovement &&
+            matchingPreset(families.filter(({ family }) => credits || family !== 'paidData'), lockedBy, {
+                readOnly,
+                selfImprovement,
+                browserAllowedSites: allowedSites,
+                browserKeepConsentBanners: keepConsentBanners,
+                browserFreshSession: freshSession,
+                paidDataAlwaysAllow,
+                skillWriting,
+            }),
+        [families, credits, lockedBy, readOnly, selfImprovement, allowedSites, keepConsentBanners, freshSession, paidDataAlwaysAllow, skillWriting]
+    )
     const publishPreset = useAgentPresetStore(state => state.setPreset)
     const readOnlyUnavailable = !readOnlyOfferedTo(agentId) ? t('presets.readOnly.notForKind') : readOnlySupported ? undefined : t('presets.readOnly.needsUpdate')
 
     useEffect(() => {
         setLoading(true)
         setError(null)
-        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId), getReadOnlySupportAction(agentId), getApproverChoicesAction(agentId), getSkillWritingSupportAction(agentId)])
-            .then(([tools, detail, support, readOnlyHeld, choices, skillWritingHeld]) => {
-                if (tools.length === 0 || !detail) {
-                    setError(t('unreachable'))
-                    return
-                }
-                setFamilies(tools)
-                setSelfImprovement(detail.config.selfImprovement)
-                setPaidDataAlwaysAllow(detail.config.paidDataAlwaysAllow)
-                setSkillWriting(detail.config.skillWriting ?? true)
-                setSkillWritingSupported(skillWritingHeld)
-                setAllowedSites(detail.config.browserAllowedSites)
-                setKeepConsentBanners(detail.config.browserKeepConsentBanners ?? false)
-                setFreshSession(detail.config.browserFreshSession ?? false)
-                setBrowserSupport(support)
-                setReadOnly(detail.config.readOnly)
-                setOnChatgptPlan(detail.resolvedProvider === 'codex')
-                setReadOnlySupported(readOnlyHeld)
+        readBootPartFor('agentCapabilities', agentId)
+            .then(({ families: listed, config, onChatgptPlan: chatgptPlan, supports, approverChoices: choices }) => {
+                setFamilies(listed)
+                setSelfImprovement(config.selfImprovement)
+                setPaidDataAlwaysAllow(config.paidDataAlwaysAllow)
+                setSkillWriting(config.skillWriting)
+                setSkillWritingSupported(supports.skillWriting)
+                setAllowedSites(config.browserAllowedSites)
+                setKeepConsentBanners(config.browserKeepConsentBanners)
+                setFreshSession(config.browserFreshSession)
+                setBrowserSupport(supports)
+                setReadOnly(config.readOnly)
+                setOnChatgptPlan(chatgptPlan)
+                setReadOnlySupported(supports.readOnly)
                 setApproverChoices(choices)
-                setApprover(detail.config.approver?.id ?? null)
-                setStoredApprover(detail.config.approver ?? null)
+                setApprover(config.approver?.id ?? null)
+                setStoredApprover(config.approver ?? null)
             })
             .catch(() => setError(t('unreachable')))
             .finally(() => setLoading(false))
@@ -218,25 +228,35 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
 
     const handlePreset = useCallback(
         async (next: CapabilityPreset) => {
-            const previous = { families, readOnly, selfImprovement }
+            const previous = { families, readOnly, selfImprovement, allowedSites, keepConsentBanners, freshSession, paidDataAlwaysAllow, skillWriting }
             const patch = presetPatch(next, lockedBy)
-            const enabledIn = (family: string): boolean | undefined => (family === 'self' ? patch.selfImprovement?.enabled : patch.tools[family])
+            const enabledIn = (family: string): boolean | undefined => (family === 'self' ? patch.selfImprovement?.enabled : patch.tools?.[family])
             await withPending(
                 'preset',
                 () => {
                     setFamilies(prev => prev.map(f => ({ ...f, enabled: enabledIn(f.family) ?? f.enabled })))
-                    if (patch.selfImprovement) setSelfImprovement(prev => (prev ? { ...prev, enabled: patch.selfImprovement!.enabled } : prev))
-                    setReadOnly(patch.readOnly)
+                    if (patch.selfImprovement) setSelfImprovement(prev => (prev ? { ...prev, ...patch.selfImprovement } : prev))
+                    setReadOnly(prev => patch.readOnly ?? prev)
+                    setAllowedSites(prev => patch.browserAllowedSites ?? prev)
+                    setKeepConsentBanners(prev => patch.browserKeepConsentBanners ?? prev)
+                    setFreshSession(prev => patch.browserFreshSession ?? prev)
+                    setPaidDataAlwaysAllow(prev => patch.paidDataAlwaysAllow ?? prev)
+                    setSkillWriting(prev => patch.skillWriting ?? prev)
                 },
                 () => {
                     setFamilies(previous.families)
                     setSelfImprovement(previous.selfImprovement)
                     setReadOnly(previous.readOnly)
+                    setAllowedSites(previous.allowedSites)
+                    setKeepConsentBanners(previous.keepConsentBanners)
+                    setFreshSession(previous.freshSession)
+                    setPaidDataAlwaysAllow(previous.paidDataAlwaysAllow)
+                    setSkillWriting(previous.skillWriting)
                 },
                 () => applyCapabilityPresetAction(agentId, patch)
             )
         },
-        [agentId, families, readOnly, selfImprovement, lockedBy, withPending]
+        [agentId, families, readOnly, selfImprovement, allowedSites, keepConsentBanners, freshSession, paidDataAlwaysAllow, skillWriting, lockedBy, withPending]
     )
 
     const handleSelfImprovement = useCallback(
@@ -272,7 +292,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 () => setSkillWriting(!value),
                 async () => {
                     const result = await updateSkillWritingAction(agentId, value)
-                    if (result.success) void listAgentToolsAction(agentId).then(fresh => setFamilies(prev => prev.map(f => (f.family === 'skills' ? { ...f, tools: fresh.find(x => x.family === 'skills')?.tools ?? f.tools } : f))))
+                    if (result.success) bestEffort(readBootPartFor('agentCapabilities', agentId).then(fresh => setFamilies(prev => prev.map(f => (f.family === 'skills' ? { ...f, tools: fresh.families.find(x => x.family === 'skills')?.tools ?? f.tools } : f)))), 'coworker capability tools')
                     return result
                 }
             )

@@ -19,6 +19,7 @@ import { randomUuid } from '@/lib/random-uuid'
 
 import { ADDON_ACTIONS, ADDON_PARTS } from './northwind-addons'
 import { BRAIN_ACTIONS, BRAIN_BOOT } from './northwind-brain'
+import { CAPABILITIES_ACTIONS, CAPABILITIES_BOOT } from './northwind-capabilities'
 import { CARD_ACTIONS, emailOf } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
 import { SHARED_ACTIONS, SHARED_BOOT, SHARED_READS } from './northwind-shared'
@@ -179,6 +180,7 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     ...VAULT_BOOT,
     ...BRAIN_BOOT,
     ...SHARED_BOOT,
+    ...CAPABILITIES_BOOT,
     machineDisk: () => null,
     machineSaturation: () => null,
     machine: () => null,
@@ -340,5 +342,6 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         ...VAULT_ACTIONS,
         ...BRAIN_ACTIONS,
         ...SHARED_ACTIONS,
+        ...CAPABILITIES_ACTIONS,
     ],
 }

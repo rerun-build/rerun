@@ -3,8 +3,8 @@ import type { MachineResources } from '@rerun/contracts'
 import { engineDoctorSchema, engineHealthSchema, engineUpdateResultSchema, machineResourcesAnswerSchema, type EngineConnection, type EngineDoctor, type EngineHealth, type EngineUpdateResult } from '../types'
 import { buildHeaders, DEFAULT_TIMEOUT_MS, fetchEngine, refusedRequest, request } from './http'
 
-export async function getEngineHealth(conn: EngineConnection): Promise<EngineHealth> {
-    return request(conn, '/health', { method: 'GET', signal: AbortSignal.timeout(5000) }, d => engineHealthSchema.parse(d))
+export async function getEngineHealth(conn: EngineConnection, timeoutMs = 5000): Promise<EngineHealth> {
+    return request(conn, '/health', { method: 'GET', signal: AbortSignal.timeout(timeoutMs) }, d => engineHealthSchema.parse(d))
 }
 
 // The last sample of the machine with the coworkers that hold the most memory, which /health leaves
