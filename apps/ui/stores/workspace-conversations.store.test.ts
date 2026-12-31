@@ -1,20 +1,23 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { setConversationPinAction } from '@/app/api/_actions/session.actions'
 import { readConversationsById, readWorkspaceConversations, type WorkspaceConversationPage, type WorkspaceConversationRow } from '@/lib/chat/workspace-conversations'
 
 import { useWorkspaceConversationsStore, type WorkspaceConversationsScope } from './workspace-conversations.store'
 
+vi.mock('@/app/api/_actions/session.actions', () => ({ setConversationPinAction: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/lib/chat/workspace-conversations', () => ({ WORKSPACE_CONVERSATIONS_PAGE: 50, readWorkspaceConversations: vi.fn(), readConversationsById: vi.fn() }))
 
 const readPage = vi.mocked(readWorkspaceConversations)
 const readById = vi.mocked(readConversationsById)
+const savePin = vi.mocked(setConversationPinAction)
 
-const SCOPE: WorkspaceConversationsScope = { workspaceId: 7, routines: false, coworkerIds: ['scout'], foreman: { rowId: 'chief', ownerId: 'ada' } }
+const SCOPE: WorkspaceConversationsScope = { workspaceId: 7, userId: 'ada', routines: false, coworkerIds: ['scout'], foreman: { rowId: 'chief', ownerId: 'ada' } }
 
 const at = (minute: number) => new Date(Date.UTC(2026, 10, 19, 8, minute)).toISOString()
 const row = (id: string, minute: number, more: Partial<WorkspaceConversationRow> = {}) => ({ id, agent_id: 'scout', title: id, status: 'idle', archived_at: null, updated_at: at(minute), ...more }) as WorkspaceConversationRow
-const page = (rows: WorkspaceConversationRow[], before: string | null = null): WorkspaceConversationPage => ({ rows, before })
+const page = (rows: WorkspaceConversationRow[], before: string | null = null, pins: string[] | null = []): WorkspaceConversationPage => ({ rows, before, pins })
 
 const store = () => useWorkspaceConversationsStore.getState()
 const held = () => [...(store().rows?.keys() ?? [])].sort()
@@ -126,5 +129,37 @@ describe('the conversations of the workspace', () => {
         readPage.mockResolvedValueOnce(page([row('quote', 5)]))
         await store().reload()
         expect(held()).toEqual(['old-run', 'quote'])
+    })
+
+    it('pins at once, and keeps the pins the hub answers', async () => {
+        await opened(row('quote', 1))
+        savePin.mockResolvedValueOnce({ ok: true, pins: ['elsewhere', 'quote'] })
+        const pinning = store().setPinned('quote', true)
+        expect(store().pins).toEqual(['quote'])
+        expect(await pinning).toBeNull()
+        expect(store().pins).toEqual(['elsewhere', 'quote'])
+        expect(savePin).toHaveBeenLastCalledWith({ pin: 'quote', pinned: true })
+    })
+
+    it('puts the pins back when the hub refuses, or never answers', async () => {
+        readPage.mockResolvedValueOnce(page([row('quote', 1)], null, ['invoice', 'quote']))
+        store().open(SCOPE)
+        await settle()
+        savePin.mockResolvedValueOnce({ ok: false, error: 'full', code: 'conversationPinsFull', params: { max: 50 } })
+        expect(await store().setPinned('fresh', true)).toMatchObject({ code: 'conversationPinsFull' })
+        expect(store().pins).toEqual(['invoice', 'quote'])
+        savePin.mockRejectedValueOnce(new Error('offline'))
+        expect(await store().setPinned('invoice', false)).toMatchObject({ code: 'setConversationPinFailed' })
+        expect(store().pins).toEqual(['invoice', 'quote'])
+    })
+
+    it('keeps a pin made while the list was being read again', async () => {
+        await opened(row('quote', 1))
+        const answer = pendingPage()
+        void store().reload()
+        savePin.mockResolvedValueOnce({ ok: true, pins: ['quote'] })
+        await store().setPinned('quote', true)
+        await answer(page([row('quote', 1)]))
+        expect(store().pins).toEqual(['quote'])
     })
 })

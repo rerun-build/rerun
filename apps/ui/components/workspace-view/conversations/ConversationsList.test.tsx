@@ -11,6 +11,7 @@ import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useWorkspaceConversationsStore } from '@/stores/workspace-conversations.store'
 
 const unseen = vi.hoisted(() => ({ runs: [] as { session_id: string }[] }))
+const actions = vi.hoisted(() => ({ setConversationPinAction: vi.fn(), renameSessionAction: vi.fn() }))
 const machine = vi.hoisted(() => ({ away: null as string | null }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
@@ -18,6 +19,8 @@ vi.mock('next-intl', async () => {
     const messages = await loadMessages('en')
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
+vi.mock('@/app/api/_actions/session.actions', () => actions)
+vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { error: vi.fn(), dismiss: vi.fn() }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: 'ada' }, workspace: { id: 7 } }) }))
 vi.mock('@/components/foreman/useForemanVisible', () => ({ useForemanVisible: () => true }))
@@ -45,13 +48,24 @@ let container: HTMLDivElement
 let root: Root
 
 const render = (routines = false) => act(async () => root.render(createElement(ConversationsList, { routines })))
-const rows = () => [...container.querySelectorAll('li button')].map(button => button.textContent)
-const rowOf = (title: string) => [...container.querySelectorAll<HTMLButtonElement>('li button')].find(button => button.textContent?.includes(title))!
+const rows = () => [...container.querySelectorAll('li button:not([aria-haspopup])')].map(button => button.textContent)
+const faces = () => [...container.querySelectorAll('ul[aria-label="Pinned"] button')].map(button => button.textContent)
+const menuOf = async (title: string) => {
+    await act(async () => rowOf(title).dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
+    return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+}
+const choose = async (title: string, item: string) => {
+    const entry = (await menuOf(title)).find(element => element.textContent === item)!
+    await act(async () => entry.click())
+}
+const rowOf = (title: string) => [...container.querySelectorAll<HTMLButtonElement>('li button:not([aria-haspopup])')].find(button => button.textContent?.includes(title))!
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     MotionGlobalConfig.skipAnimations = true
     unseen.runs = []
+    vi.clearAllMocks()
+    Element.prototype.scrollIntoView = vi.fn()
     machine.away = null
     useBoardStore.setState({ agents: [agent('scout', 'Scout'), agent('writer', 'Writer')] })
     useUnseenRunsStore.setState({ viewing: {} })
@@ -137,5 +151,69 @@ describe('ConversationsList', () => {
         await act(async () => rowOf('Old quote').click())
         expect(focusAgentOnBoard).toHaveBeenCalledWith('writer', 'chat')
         expect(setPendingOpenSession).toHaveBeenCalledWith({ agentId: 'writer', sessionId: 'Old quote', runId: null, title: 'Old quote' })
+    })
+
+    it('puts what is pinned first, a routine’s run included, in the order it was pinned', async () => {
+        useWorkspaceConversationsStore.setState({
+            rows: new Map([row('Old quote', 'writer', lastYear), row('Seen run', 'scout', today(3), { source: 'schedule' }), row('New leads', 'scout', today(2)), row('Scout general', 'scout', today(1), { kind: 'general', last_message: 'Done' })]),
+            pins: ['general:scout', 'Old quote', 'archived-elsewhere', 'Seen run'],
+        })
+        await render()
+        expect(faces()).toEqual(['Scout', 'Old quote', 'Seen run'])
+        expect([...container.querySelectorAll('section li')]).toHaveLength(1)
+    })
+
+    it('pins from the right click, a General by its coworker', async () => {
+        actions.setConversationPinAction.mockImplementation(async ({ pin }: { pin: string }) => ({ ok: true, pins: [pin] }))
+        useWorkspaceConversationsStore.setState({ rows: new Map([row('Scout general', 'scout', today(1), { kind: 'general', last_message: 'All sent' })]), pins: [], scope: { workspaceId: 7, userId: 'ada', routines: false, coworkerIds: ['scout'], foreman: null } })
+        await render()
+        await choose('All sent', 'Pin to top')
+        expect(actions.setConversationPinAction).toHaveBeenCalledWith({ pin: 'general:scout', pinned: true })
+        expect(faces()).toEqual(['Scout'])
+    })
+
+    it('scrolls to the conversation a tab opened, and stays put while it moves in the list', async () => {
+        useWorkspaceConversationsStore.setState({ rows: new Map([row('Old quote', 'writer', lastYear), row('New leads', 'scout', today(1))]) })
+        await render()
+        expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
+        await act(async () => useUnseenRunsStore.setState({ viewing: { 'Old quote': 1 } }))
+        await vi.waitFor(() => expect(vi.mocked(Element.prototype.scrollIntoView).mock.contexts).toEqual([rowOf('Old quote'), rowOf('Old quote')]))
+        await act(async () => useWorkspaceConversationsStore.setState({ rows: new Map([row('Old quote', 'writer', today(2)), row('New leads', 'scout', today(1))]) }))
+        expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2)
+    })
+
+    it('shows it again when a page read later lands above it', async () => {
+        const old = row('Old quote', 'writer', '2024-03-05T10:00:00.000Z')
+        useUnseenRunsStore.setState({ viewing: { 'Old quote': 1 } })
+        useWorkspaceConversationsStore.setState({ before: lastYear, rows: new Map([old, row('New leads', 'scout', today(1))]) })
+        await render()
+        await vi.waitFor(() => expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2))
+        await act(async () => useWorkspaceConversationsStore.setState({ before: null, rows: new Map([old, row('Between', 'scout', lastYear), row('New leads', 'scout', today(1))]) }))
+        await vi.waitFor(() => expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(4))
+    })
+
+    it('keeps the lit row in sight when a card takes room under the list, unless the person scrolled away from it', async () => {
+        const resized: (() => void)[] = []
+        vi.stubGlobal('ResizeObserver', class { constructor(callback: () => void) { resized.push(callback) } observe() {} unobserve() {} disconnect() {} })
+        useUnseenRunsStore.setState({ viewing: { 'Old quote': 1 } })
+        useWorkspaceConversationsStore.setState({ rows: new Map([row('Old quote', 'writer', lastYear), row('New leads', 'scout', today(1))]) })
+        let height = 800
+        vi.spyOn(container, 'clientHeight', 'get').mockImplementation(() => height)
+        vi.spyOn(container, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, 288, height))
+        await render()
+        await vi.waitFor(() => expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2))
+        const resizeTo = (next: number) => {
+            height = next
+            for (const callback of resized) callback()
+        }
+        const lit = vi.spyOn(rowOf('Old quote'), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 710, 288, 58))
+        resizeTo(620)
+        expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(3)
+        resizeTo(800)
+        expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(3)
+        lit.mockReturnValue(new DOMRect(0, 1400, 288, 58))
+        resizeTo(620)
+        expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(3)
+        vi.unstubAllGlobals()
     })
 })

@@ -1,17 +1,22 @@
+import { withConversationPin } from '@rerun/contracts'
 import { create } from 'zustand'
 
+import { setConversationPinAction } from '@/app/api/_actions/session.actions'
+import type { Refusal } from '@/hooks/useErrorText'
 import { readConversationsById, readWorkspaceConversations, WORKSPACE_CONVERSATIONS_PAGE, type ConversationListScope, type WorkspaceConversationRow } from '@/lib/chat/workspace-conversations'
 import { createClient } from '@/supabase/client'
 
 // PostgREST caps a response at 1000 rows.
 const WINDOW_MAX = 1000
 
-export type WorkspaceConversationsScope = ConversationListScope & { workspaceId: number; routines: boolean }
+export type WorkspaceConversationsScope = ConversationListScope & { workspaceId: number; userId: string; routines: boolean }
 
 type WorkspaceConversationsState = {
     scope: WorkspaceConversationsScope | null
     // Null until the first read of the workspace answers.
     rows: ReadonlyMap<string, WorkspaceConversationRow> | null
+    // What the person pinned, in order; null until the first read.
+    pins: readonly string[] | null
     before: string | null
     failed: boolean
     loadingOlder: boolean
@@ -23,9 +28,10 @@ type WorkspaceConversationsState = {
     readMissing: (ids: readonly string[]) => Promise<void>
     applySession: (row: WorkspaceConversationRow) => void
     forget: (id: string) => void
+    setPinned: (pin: string, pinned: boolean) => Promise<Refusal | null>
 }
 
-const CLOSED = { scope: null, rows: null, before: null, failed: false, loadingOlder: false, olderFailed: false }
+const CLOSED = { scope: null, rows: null, pins: null, before: null, failed: false, loadingOlder: false, olderFailed: false }
 
 const isOlder = (row: WorkspaceConversationRow, held: WorkspaceConversationRow | undefined) => !!held && Date.parse(row.updated_at) < Date.parse(held.updated_at)
 
@@ -38,6 +44,8 @@ let inFlight = 0
 let asked = new Set<string>()
 // Moves on when the list is read from its start: an older answer still on its way is dropped.
 let generation = 0
+// Moves on when a pin changes here and when the server took it: a read that crossed either holds older pins.
+let pinChange = 0
 
 // `read` merges its answer with what was heard before it returns: nothing is kept once no read is left.
 async function whileHearing(read: () => Promise<void>): Promise<void> {
@@ -87,12 +95,14 @@ export const useWorkspaceConversationsStore = create<WorkspaceConversationsState
         if (!scope) return
         const read = ++generation
         set({ loadingOlder: false, olderFailed: false })
+        const pinsRead = pinChange
         const limit = Math.min(WINDOW_MAX, Math.max(WORKSPACE_CONVERSATIONS_PAGE, rows?.size ?? 0))
         await whileHearing(async () => {
             try {
                 const supabase = createClient()
-                const [page, byId] = await Promise.all([readWorkspaceConversations(supabase, scope, { routines: scope.routines, limit }), readConversationsById(supabase, scope, [...asked])])
-                if (read === generation) set({ rows: withHeard([...page.rows, ...byId]), before: page.before, failed: false })
+                const [page, byId] = await Promise.all([readWorkspaceConversations(supabase, scope, { routines: scope.routines, limit, pinOwner: scope }), readConversationsById(supabase, scope, [...asked])])
+                if (read !== generation) return
+                set({ rows: withHeard([...page.rows, ...byId]), before: page.before, failed: false, ...(pinsRead === pinChange ? { pins: page.pins } : {}) })
             } catch {
                 if (read === generation) set({ failed: true })
             }
@@ -128,7 +138,7 @@ export const useWorkspaceConversationsStore = create<WorkspaceConversationsState
                 if (read === generation) set(state => ({ rows: withHeard(found, state.rows ?? []) }))
             } catch (error) {
                 missing.forEach(id => asked.delete(id))
-                console.error('[workspace-conversations] failed to read the unseen runs', error)
+                console.error('[workspace-conversations] failed to read the conversations past the pages', error)
             }
         })
     },
@@ -150,5 +160,19 @@ export const useWorkspaceConversationsStore = create<WorkspaceConversationsState
         const left = new Map(rows)
         left.delete(id)
         set({ rows: left })
+    },
+
+    // The list moves at once; a refusal puts the pins back as they were.
+    setPinned: async (pin, pinned) => {
+        const { scope, pins } = get()
+        if (!scope || !pins) return null
+        const change = ++pinChange
+        set({ pins: withConversationPin(pins, { pin, pinned }) })
+        const result = await setConversationPinAction({ pin, pinned }).catch(() => ({ ok: false, code: 'setConversationPinFailed' }) as const)
+        if (change === pinChange && get().scope?.workspaceId === scope.workspaceId) {
+            pinChange += 1
+            set({ pins: result.ok ? result.pins : pins })
+        }
+        return result.ok ? null : result
     },
 }))
