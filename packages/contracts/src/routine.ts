@@ -19,6 +19,9 @@ export const routineViewSchema = z.object({
     timezone: z.string().nullable(),
     // The add-on a trigger belongs to: it is set there, and is not deleted on its own.
     addon: addonSlugSchema.nullable().optional(),
+    // A trigger started by the iMessages a linked Mac receives: the conversations it listens to, `names`
+    // null for any of them.
+    messages: z.object({ names: z.array(z.string()).nullable() }).nullable().optional(),
 })
 export type RoutineView = z.infer<typeof routineViewSchema>
 

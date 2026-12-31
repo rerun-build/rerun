@@ -1,8 +1,9 @@
+import { formatContact } from '@rerun/i18n/format'
 import { useEffect } from 'react'
 import { Pressable, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import { usePaneInsets, usePaneSize } from '@/components/layout/PaneSize'
 import { useOptionalSide } from '@/components/layout/SideShell'
@@ -156,6 +157,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     const pane = usePaneInsets({ clearWindowControls: true })
     const { width: paneWidth } = usePaneSize()
     const t = useTranslations('mobileChat.header')
+    const locale = useLocale()
     // The capsule has the room between Back and the buttons: a width in points, which Android lays out
     // where a percentage of an animated view leaves the name no room.
     const capsuleWidth = paneWidth - pane.left - pane.right - 2 * spacing.lg - GLASS_BUTTON_SIZE * (callable ? 3 : 2) - spacing.sm * 2
@@ -163,7 +165,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     // face it folds from, and gives way to a long name.
     const evenOut = GLASS_BUTTON_SIZE * (Math.max(1, Number(callable) + Number(Boolean(conversations))) - 1)
     const general = conversation.kind === 'general'
-    const title = general ? t('general') : (conversation.title ?? t('newThread'))
+    const title = general ? t('general') : conversation.title ? formatContact(conversation.title, locale) : t('newThread')
     const identityLabel = t('identityLabel', { name: coworker.name, title })
     const progress = useFoldProgress(folded)
     const status = running ? 'working' : coworker.status === 'working' ? 'idle' : coworker.status

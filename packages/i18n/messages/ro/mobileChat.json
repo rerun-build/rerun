@@ -265,6 +265,8 @@
         "viewPayload": "Vedeți conținutul",
         "viewPrompt": "Vedeți promptul",
         "webhookReceived": "Webhook primit",
+        "messageReceived": "iMessage primit",
+        "messageAttachments": "{count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}",
         "jobEnded": "Sarcină încheiată pe #{computer}",
         "viewReport": "Vedeți raportul",
         "reportOf": "Ce a raportat #{computer}",
@@ -388,7 +390,7 @@
         "open": "Deschideți conversația {title}",
         "opener": {
             "schedule": "Rulare programată · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Declanșator · {name}",
             "askedBy": "Cerut de {name}",
             "askedByUnknown": "Cerut de alt coworker",
             "started": "A început o conversație"

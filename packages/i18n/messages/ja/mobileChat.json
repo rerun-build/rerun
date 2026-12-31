@@ -265,6 +265,8 @@
         "viewPayload": "ペイロードを表示",
         "viewPrompt": "プロンプトを表示",
         "webhookReceived": "Webhookを受信",
+        "messageReceived": "iMessageを受信",
+        "messageAttachments": "{count, plural, other {#件の添付ファイル}}",
         "jobEnded": "#{computer}でジョブが終了しました",
         "viewReport": "レポートを表示",
         "reportOf": "#{computer}からの報告",
@@ -388,7 +390,7 @@
         "open": "会話 {title} を開く",
         "opener": {
             "schedule": "スケジュール実行・{name}",
-            "trigger": "Webhook・{name}",
+            "trigger": "トリガー · {name}",
             "askedBy": "{name}からの依頼",
             "askedByUnknown": "別のコワーカーからの依頼",
             "started": "会話を開始しました"

@@ -1,8 +1,9 @@
 import { isScheduledSource } from '@rerun/contracts'
+import { formatContact } from '@rerun/i18n/format'
 import { memo, useId } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Mask, Path, Pattern, Rect, Stop } from 'react-native-svg'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import { minutesSince } from '@/components/home/board'
 import { AppText } from '@/components/ui/AppText'
@@ -24,9 +25,9 @@ export const isAutomated = (thread: ThreadItem) => isScheduledSource(thread.sour
 
 // What stands in for the opening message when the hub never saw one: a run the engine started, a
 // coworker's request, or a thread older than the column that keeps it.
-function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
+function genericOpener(thread: ThreadItem, locale: string, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
     if (thread.source === 'schedule') return t('schedule', { name: thread.automationName ?? thread.title })
-    if (thread.source === 'trigger') return t('trigger', { name: thread.automationName ?? thread.title })
+    if (thread.source === 'trigger') return t('trigger', { name: formatContact(thread.automationName ?? thread.title, locale) })
     if (thread.source === 'agent' || thread.source === 'delegate') return thread.originAgentName ? t('askedBy', { name: thread.originAgentName }) : t('askedByUnknown')
     return t('started')
 }
@@ -72,10 +73,11 @@ export const ThreadBranch = memo(function ThreadBranch({ thread, onOpen }: Threa
     const theme = useTheme()
     const t = useTranslations('mobileChat.threadBranch')
     const tOpener = useTranslations('mobileChat.threadBranch.opener')
+    const locale = useLocale()
     const timeAgo = useTimeAgo()
     const state = threadStateOf(thread.status)
     const badge = state === 'needs' || state === 'error' ? { label: t(state), tone: STATE_BADGE_TONE[state] } : null
-    const opener = thread.firstMessage?.trim() || genericOpener(thread, tOpener)
+    const opener = thread.firstMessage?.trim() || genericOpener(thread, locale, tOpener)
     const live = theme.brandText
     const branchTone = { live: withAlpha(live, 0.7), needs: withAlpha(TONES.brand[theme.scheme], 0.7), error: withAlpha(TONES.red[theme.scheme], 0.7), done: theme.border }[state]
     const titleColor = thread.outcome === 'failed' ? theme.destructive : thread.outcome === 'nothing' ? theme.mutedForeground : theme.foreground
@@ -97,7 +99,7 @@ export const ThreadBranch = memo(function ThreadBranch({ thread, onOpen }: Threa
                     {state === 'live' && <View accessibilityLabel={t('running')} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: live }} />}
                     {isAutomated(thread) && <Icon name={thread.source === 'trigger' ? 'webhook' : 'calendar-clock'} size={13} color={theme.mutedForeground} />}
                     <AppText variant="callout" medium numberOfLines={1} style={{ flexShrink: 1, color: titleColor }}>
-                        {thread.title}
+                        {formatContact(thread.title, locale)}
                     </AppText>
                     {badge && (
                         <View>

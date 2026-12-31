@@ -265,6 +265,8 @@
         "viewPayload": "Payload bekijken",
         "viewPrompt": "Prompt bekijken",
         "webhookReceived": "Webhook ontvangen",
+        "messageReceived": "iMessage ontvangen",
+        "messageAttachments": "{count, plural, one {# bijlage} other {# bijlagen}}",
         "jobEnded": "Taak beëindigd op #{computer}",
         "viewReport": "Rapport bekijken",
         "reportOf": "Wat #{computer} meldde",
@@ -388,7 +390,7 @@
         "open": "Gesprek {title} openen",
         "opener": {
             "schedule": "Geplande run · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Gevraagd door {name}",
             "askedByUnknown": "Gevraagd door een andere coworker",
             "started": "Heeft een gesprek gestart"

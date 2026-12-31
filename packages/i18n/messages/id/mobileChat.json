@@ -265,6 +265,8 @@
         "viewPayload": "Lihat payload",
         "viewPrompt": "Lihat prompt",
         "webhookReceived": "Webhook diterima",
+        "messageReceived": "iMessage diterima",
+        "messageAttachments": "{count, plural, other {# lampiran}}",
         "jobEnded": "Pekerjaan selesai di #{computer}",
         "viewReport": "Lihat laporan",
         "reportOf": "Laporan #{computer}",
@@ -388,7 +390,7 @@
         "open": "Buka percakapan {title}",
         "opener": {
             "schedule": "Eksekusi terjadwal · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Pemicu · {name}",
             "askedBy": "Diminta oleh {name}",
             "askedByUnknown": "Diminta oleh coworker lain",
             "started": "Memulai percakapan"

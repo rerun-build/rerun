@@ -265,6 +265,8 @@
         "viewPayload": "View payload",
         "viewPrompt": "View prompt",
         "webhookReceived": "Webhook received",
+        "messageReceived": "iMessage received",
+        "messageAttachments": "{count, plural, one {# attachment} other {# attachments}}",
         "jobEnded": "Job ended on #{computer}",
         "viewReport": "View report",
         "reportOf": "What #{computer} reported",
@@ -388,7 +390,7 @@
         "open": "Open conversation {title}",
         "opener": {
             "schedule": "Scheduled run · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Asked by {name}",
             "askedByUnknown": "Asked by another coworker",
             "started": "Started a conversation"

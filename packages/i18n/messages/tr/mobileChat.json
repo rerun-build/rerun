@@ -265,6 +265,8 @@
         "viewPayload": "Yükü gör",
         "viewPrompt": "Prompt'u gör",
         "webhookReceived": "Webhook alındı",
+        "messageReceived": "iMessage alındı",
+        "messageAttachments": "{count, plural, one {# ek} other {# ek}}",
         "jobEnded": "İş bitti: #{computer}",
         "viewReport": "Raporu gör",
         "reportOf": "#{computer} raporu",
@@ -388,7 +390,7 @@
         "open": "{title} konuşmasını aç",
         "opener": {
             "schedule": "Zamanlanmış çalıştırma · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Tetikleyici · {name}",
             "askedBy": "İsteyen: {name}",
             "askedByUnknown": "Başka bir coworker istedi",
             "started": "Bir konuşma başlattı"

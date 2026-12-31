@@ -113,7 +113,7 @@ describe('coworker details', () => {
         expect(routines).toEqual([
             { kind: 'schedule', slug: 'digest', name: 'Daily digest', enabled: true, cronLabel: expect.stringMatching(/^Every day at 9:00\sAM$/), runAt: null, timezone: 'Europe/Paris' },
             { kind: 'schedule', slug: 'once', name: 'Reminder', enabled: false, cronLabel: null, runAt: '2026-11-01T08:00:00.000Z', timezone: null },
-            { kind: 'trigger', slug: 'stripe', name: 'Stripe webhook', enabled: true, cronLabel: null, runAt: null, timezone: null, addon: null },
+            { kind: 'trigger', slug: 'stripe', name: 'Stripe webhook', enabled: true, cronLabel: null, runAt: null, timezone: null, addon: null, messages: null },
         ])
         expect(mocks.recipientLocale).toHaveBeenCalledWith(ctx.supabase, 'u1', 7)
 
@@ -140,6 +140,7 @@ describe('coworker details', () => {
 
     it('switches a schedule or a trigger with nothing but its enabled flag', async () => {
         mocks.updateSchedule.mockResolvedValue({ name: 'Digest' })
+        mocks.getTrigger.mockResolvedValue({ slug: 'stripe', messages: null })
         mocks.updateTrigger.mockResolvedValue({ name: 'Stripe' })
         await updateCoworkerRoutine(ctx, 'a1', 'schedule', 'digest', { enabled: false })
         await updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { enabled: true })
@@ -210,6 +211,7 @@ describe('coworker details', () => {
         expect(mocks.listSchedules).not.toHaveBeenCalled()
         await expect(getCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')).rejects.toBeInstanceOf(FeatureUnavailableError)
         await expect(deleteCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        mocks.getTrigger.mockResolvedValue({ slug: 'stripe', messages: null })
         mocks.updateTrigger.mockResolvedValue({ name: 'Stripe webhook' })
         await updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { enabled: false })
         expect(mocks.updateTrigger).toHaveBeenCalledOnce()

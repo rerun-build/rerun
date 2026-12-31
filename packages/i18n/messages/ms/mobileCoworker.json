@@ -101,6 +101,7 @@
         "title": "Rutin",
         "once": "Sekali, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Sebarang mesej baharu",
         "empty": "Belum ada rutin.",
         "askInChat": "Minta {name} dalam sembang untuk sediakannya.",
         "turnOnFailed": "Tidak dapat menghidupkan {name}",

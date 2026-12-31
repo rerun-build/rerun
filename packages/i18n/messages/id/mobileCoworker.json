@@ -101,6 +101,7 @@
         "title": "Tugas rutin",
         "once": "Sekali, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Setiap pesan baru",
         "empty": "Belum ada tugas rutin.",
         "askInChat": "Minta {name} di chat untuk membuatnya.",
         "turnOnFailed": "Tidak dapat mengaktifkan {name}",

@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggeringMessage, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { router } from 'expo-router'
 import { memo } from 'react'
@@ -24,6 +24,7 @@ import { MeetingCardView, MeetingNeedsMachineView } from './cards/MeetingCardVie
 import { TableCardView } from './cards/TableCardView'
 import { ApprovalReceipt, CancelledReceipt, McpReceipt, QuestionReceipt, SecretReceipt, ServiceReceipt, SpendReceipt, TakeoverReceipt, FeatureRequestReceipt, ComputerLinkedReceipt } from './hitl/Receipts'
 import { attachmentsOf, quoteOf, userTextOf, voiceOf } from './message-text'
+import { MessagesRunBlock } from './origins/MessagesRunBlock'
 import { CallEndDivider, ForkedFromDivider, InstallDivider, JobEndDivider, RouteDivider, ScheduledRunDivider, ScheduledRunLabel, WebhookRunDivider } from './origins/RunOrigins'
 import { ParagraphSelectable } from './Markdown'
 import { AssistantMessage, UserBubble } from './Messages'
@@ -50,7 +51,7 @@ function isStep(part: ToolPart): boolean {
     return !hitlKindOf(name) || part.state === 'output-error'
 }
 
-type Origin = { kind: 'install'; agentName: string; guide: string } | { kind: 'scheduled'; name: string; prompt: string } | { kind: 'webhook'; payload: TriggerPayload } | { kind: 'jobEnd'; end: JobEnd } | { kind: 'callEnd'; end: CallEnd } | { kind: 'forkedFrom'; from: ForkedFrom }
+type Origin = { kind: 'install'; agentName: string; guide: string } | { kind: 'scheduled'; name: string; prompt: string } | { kind: 'webhook'; payload: TriggerPayload } | { kind: 'message'; message: TriggeringMessage } | { kind: 'jobEnd'; end: JobEnd } | { kind: 'callEnd'; end: CallEnd } | { kind: 'forkedFrom'; from: ForkedFrom }
 
 // A first message no one typed. The hub lifts the install and the routine into metadata and keeps
 // the bare guide or prompt as text; a message streamed before that still carries its raw marker.
@@ -64,6 +65,8 @@ function originOf(message: UIMessage): Origin | null {
     const scheduled = parseScheduledRun(text)
     if (scheduled) return { kind: 'scheduled', ...scheduled }
     const payload = parseTriggerPayload(text)
+    const triggeringMessage = payload && parseTriggeringMessage(payload)
+    if (triggeringMessage) return { kind: 'message', message: triggeringMessage }
     if (payload) return { kind: 'webhook', payload }
     const end = parseJobEnd(text)
     if (end) return { kind: 'jobEnd', end }
@@ -162,6 +165,7 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
             if (opensThread) return <ScheduledRunDivider run={origin} owner={fileOwner} />
             return wroteNothing && !running ? null : <ScheduledRunLabel run={origin} owner={fileOwner} at={timeStamp?.createdAt} running={running} />
         }
+        if (origin?.kind === 'message') return <MessagesRunBlock message={origin.message} />
         if (origin?.kind === 'webhook') return <WebhookRunDivider payload={origin.payload} owner={fileOwner} />
         if (origin?.kind === 'jobEnd') return <JobEndDivider end={origin.end} owner={fileOwner} />
         if (origin?.kind === 'callEnd') return <CallEndDivider end={origin.end} owner={fileOwner} />

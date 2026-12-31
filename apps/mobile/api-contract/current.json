@@ -7013,6 +7013,22 @@
                                                         ],
                                                         "type": "string"
                                                     },
+                                                    "messages": {
+                                                        "nullable": true,
+                                                        "properties": {
+                                                            "names": {
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "nullable": true,
+                                                                "type": "array"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "names"
+                                                        ],
+                                                        "type": "object"
+                                                    },
                                                     "name": {
                                                         "type": "string"
                                                     },
@@ -7185,6 +7201,22 @@
                                                 "trigger"
                                             ],
                                             "type": "string"
+                                        },
+                                        "messages": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "names": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "nullable": true,
+                                                    "type": "array"
+                                                }
+                                            },
+                                            "required": [
+                                                "names"
+                                            ],
+                                            "type": "object"
                                         },
                                         "name": {
                                             "type": "string"

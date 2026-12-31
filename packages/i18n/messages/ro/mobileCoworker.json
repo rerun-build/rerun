@@ -101,6 +101,7 @@
         "title": "Rutine",
         "once": "O dată, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Orice mesaj nou",
         "empty": "Încă nicio rutină.",
         "askInChat": "Cereți-i lui {name} în chat să configureze una.",
         "turnOnFailed": "Nu s-a putut activa {name}",

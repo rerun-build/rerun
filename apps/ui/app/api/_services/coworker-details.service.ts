@@ -58,7 +58,7 @@ async function cronLabeler(ctx: WorkspaceContext): Promise<CronLabeler> {
 }
 
 const scheduleView = (schedule: EngineSchedule, label: CronLabeler) => ({ kind: 'schedule' as const, slug: schedule.slug, name: schedule.name, enabled: schedule.enabled, cronLabel: label(schedule), runAt: schedule.runAt, timezone: schedule.timezone })
-const triggerView = (trigger: EngineTrigger) => ({ kind: 'trigger' as const, slug: trigger.slug, name: trigger.name, enabled: trigger.enabled, cronLabel: null, runAt: null, timezone: null, addon: addonSlugSchema.safeParse(trigger.managedBy).data ?? null })
+const triggerView = (trigger: EngineTrigger) => ({ kind: 'trigger' as const, slug: trigger.slug, name: trigger.name, enabled: trigger.enabled, cronLabel: null, runAt: null, timezone: null, addon: addonSlugSchema.safeParse(trigger.managedBy).data ?? null, messages: trigger.messages ? { names: trigger.messages.chats?.map(chat => chat.name) ?? null } : null })
 
 // The phone shows scheduled tasks and triggers in one list, and an organization closes each on its own
 // (Routines, Incoming webhooks), as on the web: the list keeps what is open, a closed kind is a 403.

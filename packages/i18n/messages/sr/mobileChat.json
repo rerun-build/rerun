@@ -265,6 +265,8 @@
         "viewPayload": "Погледај садржај",
         "viewPrompt": "Прикажи промпт",
         "webhookReceived": "Webhook је примљен",
+        "messageReceived": "Примљен iMessage",
+        "messageAttachments": "{count, plural, one {# прилог} few {# прилога} other {# прилога}}",
         "jobEnded": "Посао је завршен на #{computer}",
         "viewReport": "Погледај извештај",
         "reportOf": "Извештај са #{computer}",
@@ -388,7 +390,7 @@
         "open": "Отвори разговор {title}",
         "opener": {
             "schedule": "Заказано извршавање · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Окидач · {name}",
             "askedBy": "Тражи {name}",
             "askedByUnknown": "Тражи други колега",
             "started": "Започет је разговор"

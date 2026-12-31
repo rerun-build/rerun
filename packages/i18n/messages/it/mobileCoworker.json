@@ -101,6 +101,7 @@
         "title": "Routine",
         "once": "Una volta, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Qualsiasi nuovo messaggio",
         "empty": "Nessuna routine per ora.",
         "askInChat": "Chiedi a {name} in chat di crearne una.",
         "turnOnFailed": "Impossibile attivare {name}",

@@ -101,6 +101,7 @@
         "title": "Рутини",
         "once": "Один раз, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Будь-яке нове повідомлення",
         "empty": "Рутин поки немає.",
         "askInChat": "Попросіть {name} у чаті налаштувати її.",
         "turnOnFailed": "Не вдалося ввімкнути {name}",

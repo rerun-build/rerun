@@ -101,6 +101,7 @@
         "title": "例行工作",
         "once": "一次，{date}",
         "webhook": "Webhook",
+        "anyMessage": "任何新訊息",
         "empty": "還沒有例行工作。",
         "askInChat": "在聊天中請 {name} 設定一個。",
         "turnOnFailed": "無法開啟 {name}",

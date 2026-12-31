@@ -101,6 +101,7 @@
         "title": "Rutiny",
         "once": "Jednou, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Jakákoli nová zpráva",
         "empty": "Zatím žádná rutina.",
         "askInChat": "O nastavení popros v chatu. Kolega: {name}.",
         "turnOnFailed": "{name}: zapnutí se nezdařilo",

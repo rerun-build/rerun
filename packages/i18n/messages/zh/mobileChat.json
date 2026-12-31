@@ -265,6 +265,8 @@
         "viewPayload": "查看负载",
         "viewPrompt": "查看提示词",
         "webhookReceived": "已收到 Webhook",
+        "messageReceived": "收到 iMessage",
+        "messageAttachments": "{count, plural, other {# 个附件}}",
         "jobEnded": "#{computer} 上的任务已结束",
         "viewReport": "查看报告",
         "reportOf": "#{computer} 的报告",
@@ -388,7 +390,7 @@
         "open": "打开对话 {title}",
         "opener": {
             "schedule": "计划运行 · {name}",
-            "trigger": "Webhook 触发 · {name}",
+            "trigger": "触发器 · {name}",
             "askedBy": "由 {name} 发起",
             "askedByUnknown": "由另一位同事发起",
             "started": "开始了一个对话"

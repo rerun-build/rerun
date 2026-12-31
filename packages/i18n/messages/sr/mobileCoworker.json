@@ -101,6 +101,7 @@
         "title": "Рутине",
         "once": "Једном, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Свака нова порука",
         "empty": "Још нема рутина.",
         "askInChat": "Затражи је у ћаскању: {name}.",
         "turnOnFailed": "Укључивање није успело: {name}",

@@ -101,6 +101,7 @@
         "title": "Rutyny",
         "once": "Raz, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Każda nowa wiadomość",
         "empty": "Brak rutyn.",
         "askInChat": "Poproś na czacie, aby coworker {name} ustawił rutynę.",
         "turnOnFailed": "Nie udało się włączyć: {name}",

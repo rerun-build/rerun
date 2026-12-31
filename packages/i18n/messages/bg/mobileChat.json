@@ -265,6 +265,8 @@
         "viewPayload": "Виж данните",
         "viewPrompt": "Виж промпта",
         "webhookReceived": "Получен webhook",
+        "messageReceived": "Получен iMessage",
+        "messageAttachments": "{count, plural, one {# прикачен файл} other {# прикачени файла}}",
         "jobEnded": "Задачата приключи на #{computer}",
         "viewReport": "Виж отчета",
         "reportOf": "Какво съобщи #{computer}",
@@ -388,7 +390,7 @@
         "open": "Отваряне на разговор {title}",
         "opener": {
             "schedule": "Планирано изпълнение · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Тригер · {name}",
             "askedBy": "Поискано от {name}",
             "askedByUnknown": "Поискано от друг колега",
             "started": "Започнат разговор"

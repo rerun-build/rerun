@@ -58,7 +58,6 @@ export default function EditRoutineScreen() {
     const insets = useSafeAreaInsets()
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.routineEdit')
-    const tRoutines = useTranslations('mobileCoworker.routines')
     const tCommon = useTranslations('mobileCommon')
     const kind: RoutineKind | null = routineKindSchema.safeParse(kindParam).data ?? null
     const [routine, setRoutine] = useState<RoutineDetail | null>(null)
@@ -161,7 +160,7 @@ export default function EditRoutineScreen() {
                         ) : manual ? (
                             <RoutineTimingCard manual={manual} timezone={routine.timezone} now={now} nextRun={nextRun} customLabel={whenOf(routine)} disabled={saving} onChange={next => patch({ manual: next })} />
                         ) : (
-                            <Card>{routine.kind === 'trigger' ? <SettingsRow icon="zap" label={t('runsOn')} value={tRoutines('webhook')} /> : <SettingsRow icon="clock" label={t('rhythm')} value={whenOf(routine) || undefined} />}</Card>
+                            <Card>{routine.kind === 'trigger' ? <SettingsRow icon={routine.messages ? 'message-circle' : 'zap'} label={t('runsOn')} value={whenOf(routine)} /> : <SettingsRow icon="clock" label={t('rhythm')} value={whenOf(routine) || undefined} />}</Card>
                         )}
 
                         {routine.script ? (

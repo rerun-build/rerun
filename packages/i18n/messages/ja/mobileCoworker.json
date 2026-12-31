@@ -101,6 +101,7 @@
         "title": "ルーティン",
         "once": "1回のみ、{date}",
         "webhook": "Webhook",
+        "anyMessage": "すべての新着メッセージ",
         "empty": "ルーティンはまだありません。",
         "askInChat": "設定するには、チャットで{name}に依頼してください。",
         "turnOnFailed": "{name}をオンにできませんでした",

@@ -101,6 +101,7 @@
         "title": "المهام الدورية",
         "once": "مرة واحدة، {date}",
         "webhook": "Webhook",
+        "anyMessage": "أي رسالة جديدة",
         "empty": "لا توجد مهمة دورية بعد.",
         "askInChat": "اطلب من {name} في المحادثة إعداد واحدة.",
         "turnOnFailed": "تعذّر تفعيل {name}",

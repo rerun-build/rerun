@@ -101,6 +101,7 @@
         "title": "Рутини",
         "once": "Веднъж, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Всяко ново съобщение",
         "empty": "Още няма рутина.",
         "askInChat": "Поискай от {name} в чата да настрои такава.",
         "turnOnFailed": "{name} не можа да се включи",

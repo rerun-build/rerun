@@ -265,6 +265,8 @@
         "viewPayload": "Xem payload",
         "viewPrompt": "Xem prompt",
         "webhookReceived": "Đã nhận webhook",
+        "messageReceived": "Đã nhận iMessage",
+        "messageAttachments": "{count, plural, other {# tệp đính kèm}}",
         "jobEnded": "Tác vụ đã kết thúc trên #{computer}",
         "viewReport": "Xem báo cáo",
         "reportOf": "Báo cáo của #{computer}",
@@ -388,7 +390,7 @@
         "open": "Mở cuộc trò chuyện {title}",
         "opener": {
             "schedule": "Lượt chạy theo lịch · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Được {name} yêu cầu",
             "askedByUnknown": "Được một coworker khác yêu cầu",
             "started": "Đã bắt đầu một cuộc trò chuyện"

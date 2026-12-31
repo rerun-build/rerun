@@ -265,6 +265,8 @@
         "viewPayload": "Переглянути дані",
         "viewPrompt": "Переглянути промпт",
         "webhookReceived": "Отримано вебхук",
+        "messageReceived": "Отримано iMessage",
+        "messageAttachments": "{count, plural, one {# вкладення} few {# вкладення} many {# вкладень} other {# вкладення}}",
         "jobEnded": "Завдання завершено на #{computer}",
         "viewReport": "Переглянути звіт",
         "reportOf": "Що повідомив #{computer}",
@@ -388,7 +390,7 @@
         "open": "Відкрити розмову {title}",
         "opener": {
             "schedule": "Запланований запуск · {name}",
-            "trigger": "Вебхук · {name}",
+            "trigger": "Тригер · {name}",
             "askedBy": "Попросив {name}",
             "askedByUnknown": "Попросив інший колега",
             "started": "Розпочато розмову"

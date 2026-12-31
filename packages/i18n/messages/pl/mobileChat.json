@@ -265,6 +265,8 @@
         "viewPayload": "Zobacz treść",
         "viewPrompt": "Zobacz prompt",
         "webhookReceived": "Odebrano webhook",
+        "messageReceived": "Otrzymano iMessage",
+        "messageAttachments": "{count, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}",
         "jobEnded": "Zadanie zakończone na #{computer}",
         "viewReport": "Zobacz raport",
         "reportOf": "Raport z #{computer}",
@@ -388,7 +390,7 @@
         "open": "Otwórz rozmowę {title}",
         "opener": {
             "schedule": "Z harmonogramu · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Wyzwalacz · {name}",
             "askedBy": "Prośba od: {name}",
             "askedByUnknown": "Prośba od innego coworkera",
             "started": "Rozpoczęto rozmowę"

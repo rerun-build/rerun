@@ -265,6 +265,8 @@
         "viewPayload": "Zobrazit data",
         "viewPrompt": "Zobrazit prompt",
         "webhookReceived": "Přijatý webhook",
+        "messageReceived": "Přijatá iMessage",
+        "messageAttachments": "{count, plural, one {# příloha} few {# přílohy} many {# přílohy} other {# příloh}}",
         "jobEnded": "Práce skončila na #{computer}",
         "viewReport": "Zobrazit zprávu",
         "reportOf": "Co hlásí #{computer}",
@@ -388,7 +390,7 @@
         "open": "Otevřít konverzaci {title}",
         "opener": {
             "schedule": "Plánovaný běh · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Spouštěč · {name}",
             "askedBy": "Na žádost: {name}",
             "askedByUnknown": "Na žádost jiného kolegy",
             "started": "Zahájená konverzace"

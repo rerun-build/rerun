@@ -1,5 +1,5 @@
 import { validTimeZone, type RoutineView } from '@rerun/contracts'
-import { fullDateTime } from '@rerun/i18n/format'
+import { formatContact, formatList, fullDateTime } from '@rerun/i18n/format'
 import { Fragment } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -26,6 +26,15 @@ export function whenOf(routine: RoutineView): string {
     if (routine.cronLabel) return routine.cronLabel
     if (routine.addon) return translatorFor('mobileSettings')(`addOns.name.${routine.addon}`)
     const t = translatorFor('mobileCoworker')
+    if (routine.messages) {
+        const locale = currentLocale()
+        return routine.messages.names
+            ? formatList(
+                  routine.messages.names.map(name => formatContact(name, locale)),
+                  locale
+              )
+            : t('routines.anyMessage')
+    }
     if (routine.runAt) return t('routines.once', { date: fullDateTime(routine.runAt, currentLocale(), validTimeZone(routine.timezone)) })
     return routine.kind === 'trigger' ? t('routines.webhook') : ''
 }
@@ -106,7 +115,11 @@ export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onTo
         <CoworkerPage title={t('title')} onBack={onBack}>
             <View style={{ gap: spacing.sm }}>
                 {!routines ? (
-                    refusal ? null : failed ? <LoadFailed /> : <RoutinesSkeleton />
+                    refusal ? null : failed ? (
+                        <LoadFailed />
+                    ) : (
+                        <RoutinesSkeleton />
+                    )
                 ) : routines.length === 0 ? (
                     <Card>
                         <View style={{ padding: spacing.lg }}>
@@ -120,15 +133,7 @@ export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onTo
                         {routines.map((routine, index) => (
                             <Fragment key={routineKey(routine)}>
                                 {index > 0 && <Separator />}
-                                <RoutineRow
-                                    routine={routine}
-                                    saving={savingKeys.includes(routineKey(routine))}
-                                    running={runningKeys.includes(routineKey(routine))}
-                                    readOnly={lock.locked}
-                                    onToggle={enabled => onToggle(routine, enabled)}
-                                    onRunNow={() => onRunNow(routine)}
-                                    onEdit={() => onEdit(routine)}
-                                />
+                                <RoutineRow routine={routine} saving={savingKeys.includes(routineKey(routine))} running={runningKeys.includes(routineKey(routine))} readOnly={lock.locked} onToggle={enabled => onToggle(routine, enabled)} onRunNow={() => onRunNow(routine)} onEdit={() => onEdit(routine)} />
                             </Fragment>
                         ))}
                     </Card>

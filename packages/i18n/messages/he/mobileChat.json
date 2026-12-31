@@ -265,6 +265,8 @@
         "viewPayload": "להציג מטען",
         "viewPrompt": "להציג פרומפט",
         "webhookReceived": "התקבל וובהוק",
+        "messageReceived": "התקבל iMessage",
+        "messageAttachments": "{count, plural, one {קובץ מצורף אחד} two {שני קבצים מצורפים} other {# קבצים מצורפים}}",
         "jobEnded": "העבודה הסתיימה ב-#{computer}",
         "viewReport": "להציג דוח",
         "reportOf": "מה ש-#{computer} דיווח",
@@ -388,7 +390,7 @@
         "open": "פתיחת השיחה {title}",
         "opener": {
             "schedule": "הרצה מתוזמנת · {name}",
-            "trigger": "וובהוק · {name}",
+            "trigger": "טריגר · {name}",
             "askedBy": "התבקש על ידי {name}",
             "askedByUnknown": "התבקש על ידי עמית אחר",
             "started": "פתח שיחה"

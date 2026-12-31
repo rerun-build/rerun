@@ -101,6 +101,7 @@
         "title": "Tác vụ định kỳ",
         "once": "Một lần, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Mọi tin nhắn mới",
         "empty": "Chưa có tác vụ định kỳ nào.",
         "askInChat": "Hãy nhờ {name} trong chat để thiết lập một routine.",
         "turnOnFailed": "Không thể bật {name}",

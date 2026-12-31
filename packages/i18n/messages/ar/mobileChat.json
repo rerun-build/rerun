@@ -265,6 +265,8 @@
         "viewPayload": "عرض الحمولة",
         "viewPrompt": "عرض التعليمات",
         "webhookReceived": "تم استلام خطاف ويب",
+        "messageReceived": "وصلت رسالة iMessage",
+        "messageAttachments": "{count, plural, zero {# مرفق} one {مرفق واحد} two {مرفقان} few {# مرفقات} many {# مرفقًا} other {# مرفق}}",
         "jobEnded": "انتهت المهمة على #{computer}",
         "viewReport": "عرض التقرير",
         "reportOf": "ما أبلغ عنه #{computer}",
@@ -388,7 +390,7 @@
         "open": "فتح المحادثة {title}",
         "opener": {
             "schedule": "تشغيل مجدول · {name}",
-            "trigger": "خطاف ويب · {name}",
+            "trigger": "المشغّل · {name}",
             "askedBy": "طلبها {name}",
             "askedByUnknown": "طلبها زميل آخر",
             "started": "بدأ محادثة"

@@ -101,6 +101,7 @@
         "title": "Routines",
         "once": "Eenmalig, {date}",
         "webhook": "Webhook",
+        "anyMessage": "Elk nieuw bericht",
         "empty": "Nog geen routine.",
         "askInChat": "Vraag {name} in de chat om er een in te stellen.",
         "turnOnFailed": "Kon {name} niet aanzetten",

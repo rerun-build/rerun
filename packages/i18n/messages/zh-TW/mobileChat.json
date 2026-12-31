@@ -265,6 +265,8 @@
         "viewPayload": "檢視酬載",
         "viewPrompt": "檢視提示詞",
         "webhookReceived": "已收到 Webhook",
+        "messageReceived": "已收到 iMessage",
+        "messageAttachments": "{count, plural, other {# 個附件}}",
         "jobEnded": "#{computer} 上的工作已結束",
         "viewReport": "檢視報告",
         "reportOf": "#{computer} 回報的內容",
@@ -388,7 +390,7 @@
         "open": "開啟對話 {title}",
         "opener": {
             "schedule": "排程執行 · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "觸發條件 · {name}",
             "askedBy": "由 {name} 提出",
             "askedByUnknown": "由另一位同事提出",
             "started": "開始了一個對話"

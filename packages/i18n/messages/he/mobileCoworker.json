@@ -101,6 +101,7 @@
         "title": "שגרות",
         "once": "פעם אחת, {date}",
         "webhook": "Webhook",
+        "anyMessage": "כל הודעה חדשה",
         "empty": "עדיין אין שגרות.",
         "askInChat": "אפשר לבקש מ-{name} בצ'אט להגדיר אחת.",
         "turnOnFailed": "לא ניתן להפעיל את {name}",

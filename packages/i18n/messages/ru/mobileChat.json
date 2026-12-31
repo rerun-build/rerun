@@ -265,6 +265,8 @@
         "viewPayload": "Открыть данные",
         "viewPrompt": "Открыть промпт",
         "webhookReceived": "Получен вебхук",
+        "messageReceived": "Получено сообщение iMessage",
+        "messageAttachments": "{count, plural, one {# вложение} few {# вложения} many {# вложений} other {# вложения}}",
         "jobEnded": "Задание завершено на #{computer}",
         "viewReport": "Открыть отчёт",
         "reportOf": "Отчёт #{computer}",
@@ -388,7 +390,7 @@
         "open": "Открыть беседу {title}",
         "opener": {
             "schedule": "Запуск по расписанию · {name}",
-            "trigger": "Вебхук · {name}",
+            "trigger": "Триггер · {name}",
             "askedBy": "Запрос: {name}",
             "askedByUnknown": "Запрос другого коллеги",
             "started": "Начата беседа"

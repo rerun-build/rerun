@@ -1,8 +1,9 @@
 import { foldText, type ThreadRoutine } from '@rerun/contracts'
+import { formatContact } from '@rerun/i18n/format'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { minutesSince } from '@/components/home/board'
@@ -199,6 +200,7 @@ type PanelRowProps = { thread: ThreadItem; current: boolean; withTime: boolean; 
 export function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRowProps) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.panel')
+    const locale = useLocale()
     const timeAgo = useTimeAgo()
     const state = threadStateOf(thread.status)
     const waiting = state === 'needs' || state === 'error'
@@ -226,7 +228,7 @@ export function PanelRow({ thread, current, withTime, query, onOpen, actions }: 
     const body = (
         <View style={{ marginHorizontal: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: 11, minHeight: 44, borderRadius: radius.md, borderCurve: 'continuous', backgroundColor: current ? theme.muted : 'transparent', flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <AppText numberOfLines={1} maxFontSizeMultiplier={1.4} style={{ flex: 1, fontFamily: waiting || unseen ? fonts.semibold : fonts.regular, fontSize: 17, lineHeight: 22, color: thread.outcome === 'failed' ? theme.destructive : theme.foreground }}>
-                <Highlighted text={thread.title} query={query} />
+                <Highlighted text={formatContact(thread.title, locale)} query={query} />
             </AppText>
             {trailing}
         </View>
