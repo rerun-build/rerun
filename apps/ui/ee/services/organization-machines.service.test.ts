@@ -133,7 +133,7 @@ describe('the size of a client machine', () => {
         onStripe([SEATS], fields)
         vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Additional user action is required.'), { type: 'StripeCardError', code: 'subscription_payment_intent_requires_action' }))
 
-        await expect(resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'chargeRefused' })
+        await expect(resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'organizationAddOnConfirm' })
         expect(sizeOf(CLIENT)).toBe('small')
         expect(m.applyMachineSize).not.toHaveBeenCalled()
     })

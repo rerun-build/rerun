@@ -53,6 +53,12 @@ function itemChange(subscription: Stripe.Subscription, wanted: WantedItem): Stri
     return wanted.quantity === 0 ? { id: item.id, deleted: true } : { id: item.id, quantity: wanted.quantity }
 }
 
+// An add-on has no screen where the bank's confirmation could be given: another card is the way out.
+function addOnRefusal(err: unknown): AppError | null {
+    const refusal = chargeRefusalOf(err)
+    return refusal && new AppError(refusal === 'needsConfirmation' ? 'organizationAddOnConfirm' : 'chargeRefused')
+}
+
 // Every item brought to its quantity. `charge`: a raise is billed now, prorated, and refused rather than
 // left unpaid when the card declines, like a slot bought from a plan; otherwise the change lands on the
 // next invoice. A cut is never credited, so it goes in a call of its own when a raise is charged, unless
@@ -74,7 +80,7 @@ export async function setOrganizationItems(subscription: Stripe.Subscription, wa
     try {
         await stripe.subscriptions.update(subscription.id, { items: prorate ? [...cuts, ...raises] : raises, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
     } catch (err) {
-        throw chargeRefusalOf(err) ? new AppError('chargeRefused') : err
+        throw addOnRefusal(err) ?? err
     }
     if (!prorate && cuts.length > 0) await stripe.subscriptions.update(subscription.id, { items: cuts, proration_behavior: 'none' }, key('cut'))
 }
@@ -123,6 +129,6 @@ export async function setOrganizationAddOns(subscription: Stripe.Subscription, w
             options.idempotencyKey ? { idempotencyKey: `${options.idempotencyKey}-end-trial` } : undefined,
         )
     } catch (err) {
-        throw chargeRefusalOf(err) ? new AppError('chargeRefused') : err
+        throw addOnRefusal(err) ?? err
     }
 }

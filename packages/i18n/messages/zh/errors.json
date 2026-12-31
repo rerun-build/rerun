@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "您的银行要求您确认这笔付款。未扣任何费用：请在“账单”中自行购买这些工作区。",
     "organizationSeatsBusy": "您的工作区正在进行另一项更改。请稍后重试。",
     "organizationTrialRunning": "您正在免费试用中。请在“账单”中立即付款，以获得更多工作区。",
+    "organizationAddOnConfirm": "您的银行要求您确认这笔付款，但无法在此处确认。未产生任何费用：请在“账单”中使用其他银行卡。",
     "organizationTrialEnds": "这将结束您的免费试用：今天将为整个订阅扣款 {amount}。",
     "organizationStillSubscribed": "您的订阅仍在生效。",
     "organizationAppsPackOwned": "您的应用已包含在套餐中。",

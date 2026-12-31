@@ -70,7 +70,7 @@ export const workspaceOperations = {
         path: '/workspaces/{workspaceId}/resize',
         access: 'write',
         ownerOnly: true,
-        description: `Change the size of the machine a workspace runs on. A larger one is charged to your card at once, prorated, and grows in place with one restart; a smaller one moves the workspace to a fresh machine, a few minutes offline, and costs less from the next invoice, with no refund. Files, coworkers and chats stay. Refused with \`refused\` and the reason \`machineDataTooBig\` when what the machine holds would fill more than ${MACHINE_DISK_FILL_LIMIT * 100}% of the smaller disk, \`chargeRefused\` when the card declines. Owner keys only.`,
+        description: `Change the size of the machine a workspace runs on. A larger one is charged to your card at once, prorated, and grows in place with one restart; a smaller one moves the workspace to a fresh machine, a few minutes offline, and costs less from the next invoice, with no refund. Files, coworkers and chats stay. Refused with \`refused\` and the reason \`machineDataTooBig\` when what the machine holds would fill more than ${MACHINE_DISK_FILL_LIMIT * 100}% of the smaller disk, \`chargeRefused\` when the card declines, \`organizationAddOnConfirm\` when the bank wants a confirmation (use another card in Billing). Owner keys only.`,
         params: workspacePath,
         body: resizeOrganizationWorkspaceSchema,
         response: organizationWorkspaceSchema,

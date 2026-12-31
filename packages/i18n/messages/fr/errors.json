@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Votre banque vous demande de confirmer ce paiement. Rien n’a été débité : achetez ces workspaces vous-même dans Facturation.",
     "organizationSeatsBusy": "Un autre changement sur vos workspaces est en cours. Réessayez dans un instant.",
     "organizationTrialRunning": "Votre essai gratuit est en cours. Payez maintenant dans Facturation pour avoir plus de workspaces.",
+    "organizationAddOnConfirm": "Votre banque vous demande de confirmer ce paiement, ce qui n’est pas possible ici. Rien n’a été débité : utilisez une autre carte dans Facturation.",
     "organizationTrialEnds": "Cela met fin à votre essai gratuit : {amount} sont prélevés aujourd’hui pour tout l’abonnement.",
     "organizationStillSubscribed": "Votre abonnement est toujours en cours.",
     "organizationAppsPackOwned": "Vos apps sont déjà dans votre pack.",

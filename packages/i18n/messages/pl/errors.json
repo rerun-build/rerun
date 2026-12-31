@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Twój bank prosi o potwierdzenie tej płatności. Nic nie pobrano: kup te workspace’y ręcznie w sekcji Płatności.",
     "organizationSeatsBusy": "Trwa inna zmiana twoich workspace’ów. Spróbuj ponownie za chwilę.",
     "organizationTrialRunning": "Trwa bezpłatny okres próbny. Zapłać teraz w sekcji Płatności, aby mieć więcej workspace’ów.",
+    "organizationAddOnConfirm": "Twój bank prosi o potwierdzenie tej płatności, ale tutaj nie można tego zrobić. Nic nie pobrano: użyj innej karty w sekcji Płatności.",
     "organizationTrialEnds": "To kończy bezpłatny okres próbny: dziś pobierzemy {amount} za całą subskrypcję.",
     "organizationStillSubscribed": "Twoja subskrypcja nadal trwa.",
     "organizationAppsPackOwned": "Twoje aplikacje są już w pakiecie.",

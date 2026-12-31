@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Bank meminta Anda mengonfirmasi pembayaran ini. Tidak ada yang ditagih: beli sendiri workspace ini di Penagihan.",
     "organizationSeatsBusy": "Perubahan lain pada workspace Anda sedang berlangsung. Coba lagi sebentar lagi.",
     "organizationTrialRunning": "Masa uji coba berjalan. Bayar di Penagihan untuk tambah workspace.",
+    "organizationAddOnConfirm": "Bank meminta Anda mengonfirmasi pembayaran ini, tetapi itu tidak bisa dilakukan di sini. Tidak ada yang ditagih: gunakan kartu lain di Penagihan.",
     "organizationTrialEnds": "Ini mengakhiri uji coba gratis: {amount} ditagih hari ini untuk seluruh langganan.",
     "organizationStillSubscribed": "Langganan Anda masih berjalan.",
     "organizationAppsPackOwned": "Aplikasi Anda sudah ada di paket.",

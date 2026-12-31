@@ -134,7 +134,7 @@ describe('the accounts an organization gives a workspace', () => {
         onStripe(fields)
         vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Additional user action is required.'), { type: 'StripeCardError', code: 'subscription_payment_intent_requires_action' }))
 
-        await expect(saveWorkspaceProApps(ctx(), CLIENT, slots, REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'chargeRefused' })
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, slots, REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'organizationAddOnConfirm' })
         expect(slotsOf(CLIENT)).toEqual({})
     })
 

@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Bankanız bu ödemeyi onaylamanızı istiyor. Hiçbir tahsilat yapılmadı: bu çalışma alanlarını Faturalandırma bölümünden kendiniz satın alın.",
     "organizationSeatsBusy": "Çalışma alanlarınızda başka bir değişiklik sürüyor. Birazdan tekrar deneyin.",
     "organizationTrialRunning": "Ücretsiz denemeniz sürüyor. Daha fazla çalışma alanı için Faturalandırma bölümünden şimdi ödeyin.",
+    "organizationAddOnConfirm": "Bankanız bu ödemeyi onaylamanızı istiyor, ancak bu işlem burada yapılamıyor. Hiçbir ücret alınmadı: Faturalandırma bölümünde başka bir kart kullanın.",
     "organizationTrialEnds": "Bu, ücretsiz denemenizi bitirir: tüm abonelik için bugün {amount} tahsil edilir.",
     "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor.",
     "organizationAppsPackOwned": "Uygulamalarınız zaten paketinizde.",

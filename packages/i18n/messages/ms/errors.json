@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Bank anda meminta anda mengesahkan bayaran ini. Tiada apa-apa dicaj: beli sendiri ruang kerja ini di Pengebilan.",
     "organizationSeatsBusy": "Perubahan lain pada ruang kerja anda sedang berjalan. Cuba lagi sebentar lagi.",
     "organizationTrialRunning": "Percubaan berjalan. Bayar di Pengebilan untuk tambah ruang kerja.",
+    "organizationAddOnConfirm": "Bank anda meminta anda mengesahkan bayaran ini, tetapi ia tidak boleh dibuat di sini. Tiada caj dibuat: gunakan kad lain di Pengebilan.",
     "organizationTrialEnds": "Ini menamatkan percubaan percuma: {amount} dicaj hari ini untuk seluruh langganan.",
     "organizationStillSubscribed": "Langganan anda masih berjalan.",
     "organizationAppsPackOwned": "Aplikasi anda sudah ada dalam pek anda.",

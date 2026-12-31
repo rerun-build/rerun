@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Deine Bank bittet dich, diese Zahlung zu bestätigen. Es wurde nichts abgebucht: Kaufe diese Workspaces selbst unter Abrechnung.",
     "organizationSeatsBusy": "Eine andere Änderung an deinen Workspaces läuft gerade. Versuche es gleich noch einmal.",
     "organizationTrialRunning": "Dein kostenloser Test läuft. Bezahle jetzt unter Abrechnung, um mehr Workspaces zu bekommen.",
+    "organizationAddOnConfirm": "Deine Bank bittet dich, diese Zahlung zu bestätigen, was hier nicht möglich ist. Es wurde nichts abgebucht: Verwende unter Abrechnung eine andere Karte.",
     "organizationTrialEnds": "Damit endet dein kostenloser Test: {amount} werden heute für das gesamte Abo abgebucht.",
     "organizationStillSubscribed": "Dein Abo läuft noch.",
     "organizationAppsPackOwned": "Deine Apps sind schon in deinem Pack.",

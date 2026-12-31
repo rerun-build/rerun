@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "은행에서 이 결제의 확인을 요청해요. 청구된 금액은 없어요. 결제에서 이 워크스페이스를 직접 구매하세요.",
     "organizationSeatsBusy": "워크스페이스의 다른 변경이 진행 중이에요. 잠시 후 다시 시도하세요.",
     "organizationTrialRunning": "무료 체험 중이에요. 워크스페이스를 늘리려면 결제에서 지금 결제하세요.",
+    "organizationAddOnConfirm": "은행에서 이 결제의 확인을 요청하지만 여기서는 확인할 수 없어요. 결제된 금액은 없어요. 결제에서 다른 카드를 사용하세요.",
     "organizationTrialEnds": "이 작업은 무료 체험을 끝내요. 오늘 전체 구독 요금이 청구돼요: {amount}",
     "organizationStillSubscribed": "구독이 아직 진행 중이에요.",
     "organizationAppsPackOwned": "앱이 이미 팩에 포함되어 있어요.",

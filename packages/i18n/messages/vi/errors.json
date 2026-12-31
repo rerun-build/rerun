@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Ngân hàng yêu cầu bạn xác nhận khoản thanh toán này. Chưa có khoản nào bị tính: hãy tự mua các workspace này trong Thanh toán.",
     "organizationSeatsBusy": "Một thay đổi khác với workspace của bạn đang được xử lý. Hãy thử lại sau giây lát.",
     "organizationTrialRunning": "Bạn đang dùng thử miễn phí. Hãy thanh toán ngay trong Thanh toán để có thêm workspace.",
+    "organizationAddOnConfirm": "Ngân hàng yêu cầu bạn xác nhận khoản thanh toán này, nhưng không thể thực hiện tại đây. Bạn chưa bị tính phí: hãy dùng thẻ khác trong Thanh toán.",
     "organizationTrialEnds": "Việc này sẽ kết thúc bản dùng thử miễn phí của bạn: {amount} được tính hôm nay cho toàn bộ gói đăng ký.",
     "organizationStillSubscribed": "Gói đăng ký của bạn vẫn đang chạy.",
     "organizationAppsPackOwned": "Ứng dụng của bạn đã có trong gói.",

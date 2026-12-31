@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Tu banco te pide confirmar este pago. No se cobró nada: compra estos workspaces tú mismo en Facturación.",
     "organizationSeatsBusy": "Hay otro cambio en tus workspaces en curso. Inténtalo de nuevo en un momento.",
     "organizationTrialRunning": "Tu prueba gratuita está en curso. Paga ahora en Facturación para tener más workspaces.",
+    "organizationAddOnConfirm": "Tu banco te pide confirmar este pago, pero aquí no es posible. No se cobró nada: usa otra tarjeta en Facturación.",
     "organizationTrialEnds": "Esto termina tu prueba gratuita: se cobran {amount} hoy por toda la suscripción.",
     "organizationStillSubscribed": "Tu suscripción sigue activa.",
     "organizationAppsPackOwned": "Tus apps ya están en tu pack.",

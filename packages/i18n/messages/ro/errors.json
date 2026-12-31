@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Banca vă cere să confirmați această plată. Nu s-a perceput nimic: cumpărați chiar dumneavoastră aceste spații de lucru în Facturare.",
     "organizationSeatsBusy": "O altă modificare a spațiilor de lucru este în curs. Încercați din nou imediat.",
     "organizationTrialRunning": "Sunteți în proba gratuită. Plătiți în Facturare pentru mai multe.",
+    "organizationAddOnConfirm": "Banca vă cere să confirmați această plată, ceea ce nu este posibil aici. Nu s-a debitat nimic: folosiți alt card în Facturare.",
     "organizationTrialEnds": "Aceasta încheie perioada de probă gratuită: {amount} se percep astăzi pentru întregul abonament.",
     "organizationStillSubscribed": "Abonamentul dumneavoastră este încă activ.",
     "organizationAppsPackOwned": "Aplicațiile dumneavoastră sunt deja în pachet.",

@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "銀行からこのお支払いの確認を求められています。請求はされていません。「請求」でこれらのワークスペースをご自身で購入してください。",
     "organizationSeatsBusy": "ワークスペースの別の変更を処理中です。しばらくしてから再試行してください。",
     "organizationTrialRunning": "無料トライアル中です。ワークスペースを増やすには「請求」で今すぐお支払いください。",
+    "organizationAddOnConfirm": "銀行からこのお支払いの確認を求められていますが、ここでは確認できません。料金は発生していません。「請求」で別のカードを使用してください。",
     "organizationTrialEnds": "これで無料トライアルが終了し、サブスクリプション全体の{amount}が本日請求されます。",
     "organizationStillSubscribed": "サブスクリプションはまだ継続中です。",
     "organizationAppsPackOwned": "アプリはすでにパックに含まれています。",

@@ -725,6 +725,7 @@
     "organizationSeatsConfirm": "Je bank vraagt je deze betaling te bevestigen. Er is niets afgeschreven: koop deze workspaces zelf in Facturatie.",
     "organizationSeatsBusy": "Er loopt een andere wijziging aan je workspaces. Probeer het zo opnieuw.",
     "organizationTrialRunning": "Je gratis proefperiode loopt. Betaal nu in Facturatie om meer workspaces te krijgen.",
+    "organizationAddOnConfirm": "Je bank vraagt je deze betaling te bevestigen, maar dat kan hier niet. Er is niets afgeschreven: gebruik een andere kaart in Facturatie.",
     "organizationTrialEnds": "Hiermee eindigt je gratis proefperiode: {amount} wordt vandaag afgeschreven voor het hele abonnement.",
     "organizationStillSubscribed": "Je abonnement loopt nog.",
     "organizationAppsPackOwned": "Je apps zitten al in je pakket.",
