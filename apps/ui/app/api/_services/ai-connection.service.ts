@@ -15,6 +15,7 @@ import {
     creditResetPhrase,
     effectiveDefault,
     isCreditExhausted,
+    isPlanEnded,
     isCreditUsedUp,
     isRerunNotIncluded,
     isModelEnabled,
@@ -471,6 +472,7 @@ function connectionView(source: BoxConnection, list: BoxConnectionsList, credit:
         kind: sourceKind(source.provider),
         status,
         credentialOnFile: source.connected,
+        ...(isPlanEnded(source) && { planEnded: true }),
         summary: sourceSummary(source, credit, t, locale),
         isDefault: effectiveDefault(list.default).connectionId === source.id,
         models: offeredModels(source, brandName).map(model => ({

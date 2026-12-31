@@ -7,7 +7,7 @@ import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
 import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID, addableProviderSchema, planLimitTone } from '@rerun/contracts'
+import { CLAUDE_BILLING_URL, RERUN_CONNECTION_ID, addableProviderSchema, planLimitTone } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -27,9 +27,6 @@ export function AddSlot({ className, ...props }: ComponentProps<'button'>) {
     )
 }
 
-const CLAUDE_BILLING_URL = 'https://claude.ai/settings/billing'
-
-// Claude is the only provider that says a plan ended (`planEnded`).
 export function RenewPlanLink({ size }: { size: 'xs' | 'sm' }) {
     const t = useTranslations('connections.detail')
     return (

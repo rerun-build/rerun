@@ -71,3 +71,23 @@ describe('the retry setting of a custom endpoint (RER-1514)', () => {
         expect(view.connections.find(connection => connection.id === 'c1')).not.toHaveProperty('retry')
     })
 })
+
+describe('a Claude account turned away', () => {
+    const viewOf = async (patch: Partial<BoxConnection>) => {
+        engine.listConnections.mockReset().mockResolvedValue({ connections: [source(patch)], default: { connectionId: 'c1', model: 'claude-opus-5' }, backups: { backups: [], rerunCreditLastResort: false } })
+        return (await readAiConnectionsView(contextOf({ plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }))).connections[0]
+    }
+
+    it('says its plan ended, under the status the builds already installed know', async () => {
+        expect(await viewOf({ credentialRejected: true, planEnded: true })).toMatchObject({ status: 'reconnect', credentialOnFile: true, planEnded: true })
+    })
+
+    it('says nothing of the plan for a rejected sign-in, nor for one no longer on file', async () => {
+        const rejected = await viewOf({ credentialRejected: true })
+        expect(rejected.status).toBe('reconnect')
+        expect(rejected).not.toHaveProperty('planEnded')
+        const gone = await viewOf({ connected: false, credentialRejected: true, planEnded: true })
+        expect(gone.status).toBe('reconnect')
+        expect(gone).not.toHaveProperty('planEnded')
+    })
+})

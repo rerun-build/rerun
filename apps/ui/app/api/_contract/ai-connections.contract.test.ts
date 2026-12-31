@@ -71,6 +71,15 @@ describe('the AI providers of the mobile app', () => {
         expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'anthropic', 'openai', 'google', 'openrouter'])
     })
 
+    it('tells a Claude plan that ended, in an answer the builds already installed still read', async () => {
+        engine.listConnections.mockResolvedValue({ connections: [{ ...claude, credentialRejected: true, planEnded: true }, rerun], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
+        const { GET } = await import('@/app/api/v1/ai-connections/route')
+        const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
+        expect(view.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ status: 'reconnect', planEnded: true })
+        const shipped = shippedIosConnectionsViewSchema.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.1 (30)' })))
+        expect(shipped.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ status: 'reconnect' })
+    })
+
     it('adds a provider from an API key, under a name not taken yet', async () => {
         const { POST } = await import('@/app/api/v1/ai-connections/route')
         const res = await callRoute(POST, mobileApi.createAiConnection, { body: { provider: 'anthropic', apiKey: 'sk-ant-api03-key' } })

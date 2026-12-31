@@ -465,6 +465,9 @@ export type AiConnectionKind = z.infer<typeof aiConnectionKindSchema>
 // tells the two apart for the wording.
 export const aiConnectionStatusSchema = z.enum(['connected', 'reconnect', 'credit_used_up'])
 
+// Where a Claude plan that ended is renewed. Claude is the only provider that says so (`planEnded`).
+export const CLAUDE_BILLING_URL = 'https://claude.ai/settings/billing'
+
 export const aiConnectionViewSchema = z.object({
     id: z.string(),
     name: z.string(),
@@ -472,6 +475,9 @@ export const aiConnectionViewSchema = z.object({
     kind: aiConnectionKindSchema,
     status: aiConnectionStatusSchema,
     credentialOnFile: z.boolean(),
+    // Under `reconnect`: the plan has to be renewed, the sign-in still works. Beside the status, whose
+    // values the builds already installed read strictly.
+    planEnded: z.boolean().optional(),
     summary: z.string(),
     isDefault: z.boolean(),
     models: z.array(z.object({ id: z.string(), label: z.string(), description: z.string().optional(), enabled: z.boolean(), locked: z.boolean() })),
