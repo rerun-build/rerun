@@ -124,6 +124,7 @@
         "archive_conversations": "أرشفة المحادثات",
         "restore_conversations": "استعادة المحادثات",
         "delete_conversations": "حذف المحادثات",
+        "list_email_settings": "قراءة إعدادات البريد",
         "enable_smart_routing_for_all": "التوجيه الذكي للجميع",
         "list_skills": "عرض المهارات",
         "get_skill": "قراءة مهارة",

@@ -14,6 +14,7 @@ import { callTools } from './mcp-account/calls'
 import { connectorTools } from './mcp-account/connectors'
 import type { AccountToolHandler } from './mcp-account/context'
 import { dbTools } from './mcp-account/db'
+import { emailTools } from './mcp-account/emails'
 import { fileTools } from './mcp-account/files'
 import { memoryTools } from './mcp-account/memories'
 import { modelTools } from './mcp-account/models'
@@ -30,7 +31,7 @@ import { dispatchKnowledgeTool } from './mcp-knowledge.service'
 // its arguments through a zod schema (lib/mcp/args.ts).
 
 const ACCOUNT_TOOLS = new Map<string, AccountToolHandler>(
-    Object.entries({ ...boxTools, ...agentTools, ...modelTools, ...skillTools, ...memoryTools, ...fileTools, ...scheduleTools, ...triggerTools, ...runTools, ...callTools, ...dbTools, ...connectorTools }),
+    Object.entries({ ...boxTools, ...agentTools, ...modelTools, ...skillTools, ...memoryTools, ...fileTools, ...scheduleTools, ...triggerTools, ...runTools, ...callTools, ...dbTools, ...connectorTools, ...emailTools }),
 )
 
 // The keyless connection goes by the name of the workspace's brand, and is left out while nothing pays for it.

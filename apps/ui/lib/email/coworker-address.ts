@@ -3,14 +3,14 @@ import 'server-only'
 import { randomInt } from 'node:crypto'
 import { verifiedWorkspaceCoworkerDomain } from '@rerun/cloud/coworker-domain.server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isAllowedLocalPart, isCoworkerMailLevel, isWhiteLabel, localPartFromName, settledLocalPart, slugify, typedLocalPart, type CoworkerAddressCheck } from '@rerun/contracts'
+import { agentAddress, isAllowedLocalPart, isCoworkerMailLevel, isWhiteLabel, localPartFromName, settledLocalPart, slugify, typedLocalPart, type CoworkerAddressCheck } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { isUnknownSenderPolicy, type CoworkerEmailSettings } from '@/lib/email/coworker-senders'
 import { MARKETING_FROM, NEWSLETTER_FROM, REPLY_TO, TRANSACTIONAL_FROM } from '@/lib/email/client'
 import { addressOf, coworkerEmailDomain, sharedOrganizationEmailDomain } from '@/lib/email/sender'
 import { AppError } from '@/lib/i18n/action-error'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
@@ -125,6 +125,31 @@ export function splitAddress(address: string): { localPart: string; domain: stri
 
 const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_sender_name', 'email_allowed_senders', 'email_unknown_senders', 'email_level'] as const
 
+type SettingsRow = Pick<Database['public']['Tables']['agents']['Row'], 'email_sender_name' | 'email_allowed_senders' | 'email_unknown_senders' | 'email_level'>
+
+function mailRulesOf(agent: SettingsRow): Omit<CoworkerEmailSettings, 'address'> {
+    return {
+        senderName: agent.email_sender_name,
+        allowedSenders: agent.email_allowed_senders,
+        unknownSenders: isUnknownSenderPolicy(agent.email_unknown_senders) ? agent.email_unknown_senders : 'ask',
+        level: isCoworkerMailLevel(agent.email_level) ? agent.email_level : 'open',
+    }
+}
+
+type ListedEmailSettings = Omit<CoworkerEmailSettings, 'address'> & { rowId: string; agentId: string; name: string; disabled: boolean; address: string | null }
+
+// The settings of every coworker of a workspace, the Chief of Staff first, as they are: one that has no
+// address yet is not given one by being listed. Null when the workspace gives its coworkers none.
+export async function listWorkspaceEmailSettings(supabase: Client, workspaceId: number): Promise<ListedEmailSettings[] | null> {
+    const domain = await coworkerEmailDomainOf(workspaceId)
+    if (!domain) return null
+    const { data, error } = await selectAll(supabase, 'agents', ['id', 'created_at', 'disabled_at', ...SETTINGS_COLUMNS] as const, { workspace_id: workspaceId }, { column: 'created_at', ascending: true })
+    if (error) throw new Error(`Failed to read the email settings of workspace ${workspaceId}: ${error.message}`)
+    return [...data]
+        .sort((a, b) => Number(b.kind === 'foreman') - Number(a.kind === 'foreman'))
+        .map(agent => ({ rowId: agent.id, agentId: agentAddress(agent), name: agent.name, disabled: agent.disabled_at !== null, address: agent.email_local_part ? coworkerAddress(agent.email_local_part, domain) : null, ...mailRulesOf(agent) }))
+}
+
 // A coworker's address, given the first time it is asked for and kept through a rename. Null when
 // the feature is off or the coworker is gone.
 export async function ensureCoworkerAddress(supabase: Client, agentRowId: string): Promise<CoworkerEmailSettings | null> {
@@ -134,13 +159,7 @@ export async function ensureCoworkerAddress(supabase: Client, agentRowId: string
     if (!agent) return null
     const domain = await coworkerEmailDomainOf(agent.workspace_id)
     if (!domain) return null
-    const settings = (localPart: string): CoworkerEmailSettings => ({
-        address: coworkerAddress(localPart, domain),
-        senderName: agent.email_sender_name,
-        allowedSenders: agent.email_allowed_senders,
-        unknownSenders: isUnknownSenderPolicy(agent.email_unknown_senders) ? agent.email_unknown_senders : 'ask',
-        level: isCoworkerMailLevel(agent.email_level) ? agent.email_level : 'open',
-    })
+    const settings = (localPart: string): CoworkerEmailSettings => ({ address: coworkerAddress(localPart, domain), ...mailRulesOf(agent) })
     if (agent.email_local_part) return settings(agent.email_local_part)
 
     for (let attempt = 0; attempt < ALLOCATION_ATTEMPTS; attempt++) {

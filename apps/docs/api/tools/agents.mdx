@@ -131,6 +131,28 @@ When a part cannot be read, the call still answers: that part comes back empty a
   `get_agent` deliberately omits trigger URLs, because a trigger URL carries a secret. Use [`list_triggers`](/api/tools/triggers) to read them on purpose.
 </Note>
 
+## list_email_settings
+
+The [email settings](/agents/email) of every coworker you can reach, the Chief of Staff first. Takes no argument, and changes nothing: the settings are changed in the app.
+
+```json Response
+{
+  "workspaceReceives": true,
+  "coworkers": [
+    { "agentId": "…", "name": "Nora", "address": "nora.k7f2@rerun.email", "senderName": null, "allowedSenders": ["@partner.io"], "unknownSenders": "ask", "level": "open" }
+  ]
+}
+```
+
+- `address`: `null` while the coworker has none yet. Reading the settings never gives it one.
+- `senderName`: the name it signs its mail with, `null` for its own name.
+- `allowedSenders`: the **Also allowed** list, addresses or whole domains.
+- `unknownSenders`: **Anyone else**, `ask` or `ignore`. It counts at the `open` level only.
+- `level`: `open`, `strict` or `off`.
+- `disabled`: `true` on a deactivated coworker, absent otherwise. It receives no mail.
+
+`workspaceReceives` is `false` when an admin turned mail off for the whole workspace, whatever each coworker says. In a workspace whose coworkers have no address, `coworkers` is empty and `note` says so.
+
 ## create_agent
 
 Creates a coworker and places it on the board. It is visible in the app immediately.

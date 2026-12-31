@@ -9,7 +9,7 @@ A workspace exposes two programmatic surfaces, and only two. An agency that runs
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
-    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 94 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links and the template library.
+    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 96 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links and the template library.
   </Card>
   <Card title="Webhook triggers" icon="bolt" href="/api/webhooks">
     A public URL per trigger. Anything that can send an HTTP request can start a coworker run, with no SDK and no key exchange.
@@ -52,7 +52,7 @@ An API key belongs to one workspace and acts with the access of the member who c
 
 <Columns cols={2}>
   <Card title="Coworkers" icon="bot" href="/api/tools/agents">
-    `list_spaces` `create_boxes` `rename_box` `delete_box` `list_agents` `get_team_status` `get_agent` `create_agent` `update_agent` `delete_agent` `list_ai_connections` `set_default_model` `set_backup_models` `set_model_routes` `enable_smart_routing_for_all`
+    `list_spaces` `create_boxes` `rename_box` `delete_box` `list_agents` `get_team_status` `get_agent` `list_email_settings` `create_agent` `update_agent` `delete_agent` `list_ai_connections` `set_default_model` `set_backup_models` `set_model_routes` `enable_smart_routing_for_all`
   </Card>
   <Card title="Skills" icon="book" href="/api/tools/skills">
     `list_skills` `get_skill` `read_skill_file` `upsert_skill` `delete_skill` `list_brain_skills` `get_brain_skill` `update_brain_skill` `share_skill_to_brain` `set_brain_skill_audience` `delete_brain_skill`

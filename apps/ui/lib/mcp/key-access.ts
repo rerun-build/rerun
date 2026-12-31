@@ -42,6 +42,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     list_agents: read('coworkers'),
     get_team_status: read('coworkers'),
     get_agent: read('coworkers'),
+    list_email_settings: read('coworkers'),
     create_agent: write('coworkers'),
     update_agent: destroy('coworkers'),
     list_ai_connections: read('coworkers'),

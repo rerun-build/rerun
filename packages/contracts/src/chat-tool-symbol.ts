@@ -168,6 +168,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     archive_conversations: 'folder',
     restore_conversations: 'refresh',
     delete_conversations: 'trash',
+    list_email_settings: 'mail',
     search_connectors: 'search',
     list_agent_connectors: 'plug',
     attach_connector: 'plug',

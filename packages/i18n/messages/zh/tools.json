@@ -124,6 +124,7 @@
         "archive_conversations": "归档对话",
         "restore_conversations": "恢复对话",
         "delete_conversations": "删除对话",
+        "list_email_settings": "读取邮件设置",
         "enable_smart_routing_for_all": "为所有同事开启智能路由",
         "list_skills": "列出技能",
         "get_skill": "读取技能",

@@ -124,6 +124,7 @@
         "archive_conversations": "העברת שיחות לארכיון",
         "restore_conversations": "שחזור שיחות",
         "delete_conversations": "מחיקת שיחות",
+        "list_email_settings": "קריאת הגדרות האימייל",
         "enable_smart_routing_for_all": "ניתוב חכם לכולם",
         "list_skills": "רשימת מיומנויות",
         "get_skill": "קריאת מיומנות",

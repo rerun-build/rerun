@@ -124,6 +124,7 @@
         "archive_conversations": "Archivace konverzací",
         "restore_conversations": "Obnovení konverzací",
         "delete_conversations": "Smazání konverzací",
+        "list_email_settings": "Čtení nastavení e-mailu",
         "enable_smart_routing_for_all": "Chytré směrování pro všechny",
         "list_skills": "Výpis dovedností",
         "get_skill": "Čtení dovednosti",

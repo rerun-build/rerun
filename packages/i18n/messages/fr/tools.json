@@ -124,6 +124,7 @@
         "archive_conversations": "Archiver les conversations",
         "restore_conversations": "Restaurer les conversations",
         "delete_conversations": "Supprimer les conversations",
+        "list_email_settings": "Lire les réglages e-mail",
         "enable_smart_routing_for_all": "Routage intelligent pour tous",
         "list_skills": "Lister les skills",
         "get_skill": "Lire un skill",

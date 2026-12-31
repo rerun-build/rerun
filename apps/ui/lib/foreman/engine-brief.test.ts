@@ -39,7 +39,7 @@ describe('foremanEngineBrief', () => {
         const everything = foremanEngineBrief(state, { vault: true, brainSkills: true, variableMove: true })
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
-            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'conversations', 'inbox', 'members', 'vault'])
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'conversations', 'emails', 'inbox', 'members', 'vault'])
             expect(everything.toolsOnDemand?.map(group => group.name)).toContain('brain_skills')
             const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
             for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
@@ -97,6 +97,14 @@ describe('foremanEngineBrief', () => {
         expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(conversationTools))
         expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toEqual(conversationTools)
         expect(conversationTools.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
+    })
+
+    it('hands the email settings, which are only read, to a box past the 64 tools, on demand', () => {
+        const emailTools = ['list_email_settings']
+        expect(brief.tools.map(tool => tool.name)).not.toContain('list_email_settings')
+        const updated = foremanEngineBrief(state, { vault: true })
+        expect(updated.toolsOnDemand?.find(group => group.name === 'emails')?.tools).toEqual(emailTools)
+        expect(emailTools.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name) || !FOREMAN_READ_TOOL_NAMES.has(name))).toEqual([])
     })
 
     it('hands move_box only to a box past the 64 tools, among the Box tools on demand', () => {

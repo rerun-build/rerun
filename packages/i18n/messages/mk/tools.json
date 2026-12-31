@@ -124,6 +124,7 @@
         "archive_conversations": "Архивирање разговори",
         "restore_conversations": "Враќање разговори",
         "delete_conversations": "Бришење разговори",
+        "list_email_settings": "Преглед на поставки за имејл",
         "enable_smart_routing_for_all": "Паметно насочување за сите",
         "list_skills": "Список на вештини",
         "get_skill": "Читање вештина",

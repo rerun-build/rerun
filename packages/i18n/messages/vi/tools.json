@@ -124,6 +124,7 @@
         "archive_conversations": "Lưu trữ cuộc trò chuyện",
         "restore_conversations": "Khôi phục cuộc trò chuyện",
         "delete_conversations": "Xóa cuộc trò chuyện",
+        "list_email_settings": "Đọc cài đặt email",
         "enable_smart_routing_for_all": "Định tuyến thông minh cho tất cả",
         "list_skills": "Liệt kê skill",
         "get_skill": "Đọc skill",

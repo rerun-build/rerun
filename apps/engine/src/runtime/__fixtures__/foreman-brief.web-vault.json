@@ -2541,6 +2541,16 @@
             "serial": false
         },
         {
+            "name": "list_email_settings",
+            "description": "The email settings of every coworker you can reach, the Chief of Staff first, in one read: its `address` (null while it has none yet), `senderName` (null when it signs with its own name), `allowedSenders` (the \"Also allowed\" list: outside addresses, or whole domains written @company.com), `unknownSenders` (the \"Anyone else\" setting: `ask` keeps a stranger's mail waiting for a person, `ignore` never reads it) and `level`: `open` (members and allowedSenders are read, unknownSenders decides for the rest), `strict` (only allowedSenders are read) or `off` (no mail at all). unknownSenders counts only at `open`. `workspaceReceives` false means the workspace switched mail off for everyone, whatever each coworker says; `disabled` marks a deactivated coworker, which receives nothing. Read only: these settings are changed in the Rerun app, by clicking the coworker's address on its card.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "file_in_box",
             "description": "File pages of the Brain and files or folders of the shared folder under a Box, so they read as belonging to that team, or give them back to everyone with spaceId null. Nothing else moves: not the content, not its hash, not its history. Write a new page first, then file it here. 50 pages and 50 paths at most per call.",
             "inputSchema": {
@@ -2924,6 +2934,13 @@
                 "archive_conversations",
                 "restore_conversations",
                 "delete_conversations"
+            ]
+        },
+        {
+            "name": "emails",
+            "description": "The team's own email addresses: every coworker's address and who may write to it. Read only.",
+            "tools": [
+                "list_email_settings"
             ]
         },
         {

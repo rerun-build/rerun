@@ -23,6 +23,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     start_agent_setup: feature('createCoworkers'),
 
     get_agent: reads,
+    list_email_settings: reads,
     update_agent: edits,
     // The Chief of Staff's update_agent with only the look, or only the capabilities, run by the hub as update_agent.
     update_agent_look: edits,
