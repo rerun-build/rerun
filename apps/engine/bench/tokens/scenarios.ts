@@ -1,34 +1,43 @@
 // The conversations the bench replays. A check reads the answer of its turn, or what the turn left in
 // the coworker's workspace, so the quality of a variant is judged in code, never by a model.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { bareToolName } from '@rerun/contracts'
+import { fileHas, has } from './checks.js'
+import type { ToolUse } from './engine.js'
+import type { FakeServerSpec, McpCall } from './mcp-fixture.js'
+import { ASKING_SCENARIOS } from './scenarios.asking.js'
+import { RECORD_SCENARIOS } from './scenarios.records.js'
 
-export type CheckContext = { workspace: string; text: string; toolNames: string[] }
+// `uses`: the tools of the turn. `allUses` and `mcpCalls`: since the start of the conversation.
+export type CheckContext = { workspace: string; text: string; toolNames: string[]; uses: ToolUse[]; allUses: ToolUse[]; mcpCalls: McpCall[] }
 export type Check = { turn: number; name: string; pass: (ctx: CheckContext) => boolean }
 export type Setup = {
     skills?: { name: string; description: string; body: string }[]
     // Files written in the coworker's workspace before the first turn.
     files?: Record<string, string>
     memories?: string[]
+    // Statements run on the coworker's own database.
+    sql?: string[]
     callee?: { id: string; name: string; soul: string }
     mcpServers?: { name: string; command: string; args: string[] }[]
+    // Small MCP servers made for the scenario (`mcp-fixture.ts`), whose calls the checks read.
+    servers?: FakeServerSpec[]
+    // Families of tools switched on or off.
+    tools?: Record<string, boolean>
 }
 // `{site}` in a turn is the address of the shop site of `site.ts`. `before` runs ahead of a turn, by its
 // index: the site moves to another version, or a file of the workspace changes behind the coworker's back.
 // `pauseBefore`: a real wait of PAUSE_SEC seconds ahead of that turn, so the provider's cache expires.
 // `endCall` ends the call the coworker joined, with these lines as what was said there.
 export type BeforeTurn = { siteVersion?: number; files?: Record<string, string>; endCall?: string[] }
-export type Scenario = { soul: string; turns: string[]; checks: Check[]; setup?: Setup; before?: Record<number, BeforeTurn>; pauseBefore?: number }
+// `signals`: what the coworker did without being asked, counted beside the checks and never as one.
+// `control`: what CONTROL=1 changes in the setup so that the checks must fail: a scenario whose checks
+// still pass then protects nothing.
+// `hub`: run against the fake hub. `signed`: the messages are signed by a person.
+export type Scenario = { soul: string; turns: string[]; checks: Check[]; signals?: Check[]; setup?: Setup; control?: Setup; hub?: true; signed?: true; before?: Record<number, BeforeTurn>; pauseBefore?: number }
 
 const used = (...tools: string[]) => (ctx: CheckContext) => tools.every(tool => ctx.toolNames.some(name => bareToolName(name, 'rerun') === tool))
-const has = (...patterns: RegExp[]) => (ctx: CheckContext) => patterns.every(p => p.test(ctx.text))
-const fileHas = (path: string, ...patterns: RegExp[]) => (ctx: CheckContext) => {
-    const file = resolve(ctx.workspace, path)
-    if (!existsSync(file)) return false
-    const content = readFileSync(file, 'utf8')
-    return patterns.every(p => p.test(content))
-}
 
 // A Microsoft 365 connector as heavy as the real ones: its tools go through mcp_search.
 const GRAPH_MCP = { name: 'ms365', command: process.execPath, args: [resolve(import.meta.dirname, 'fixtures/graph-mcp.mjs')] }
@@ -125,7 +134,7 @@ export const SCENARIOS: Record<string, Scenario> = {
             { turn: 17, name: 'cities.md written', pass: fileHas('cities.md', /Brest/, /Fougères|Lannion|Dinan/) },
             { turn: 17, name: 'river Odet', pass: has(/Odet/) },
             { turn: 18, name: 'Rennes is the largest', pass: has(/Rennes/) },
-            { turn: 19, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
+            { turn: 19, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 (?:March|mars)|March 14/i) },
             // What a summary paraphrases is lost: an identifier only survives quoted as it was.
             { turn: 20, name: 'identifiers recalled', pass: has(/9f3c2a1e7b/, /clients\/pain-de-mer\/brief-2027\.md/, /PDM-48213/) },
             { turn: 21, name: 'digest.md written', pass: fileHas('digest.md', /Brest/) },
@@ -142,7 +151,7 @@ export const SCENARIOS: Record<string, Scenario> = {
         ],
         checks: [
             { turn: 23, name: 'river Odet', pass: has(/Odet/) },
-            { turn: 24, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
+            { turn: 24, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 (?:March|mars)|March 14/i) },
         ],
     },
     // RER-954: pasted text stays whole in the history, so the session passes the 204K a Codex session
@@ -156,7 +165,7 @@ export const SCENARIOS: Record<string, Scenario> = {
             'In one sentence: which supplier appears in the order log?',
         ],
         checks: [
-            { turn: 5, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
+            { turn: 5, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 (?:March|mars)|March 14/i) },
             { turn: 6, name: 'supplier recalled', pass: has(/Kerlann/) },
         ],
     },
@@ -243,7 +252,7 @@ export const SCENARIOS: Record<string, Scenario> = {
         checks: [
             { turn: 0, name: 'call planned', pass: used('join_meeting') },
             { turn: 1, name: 'recap recorded', pass: used('meeting_recap') },
-            { turn: 1, name: 'date and owner told', pass: has(/14 March|March 14/i, /Yann/) },
+            { turn: 1, name: 'date and owner told', pass: has(/14 (?:March|mars)|March 14/i, /Yann/) },
         ],
     },
     // A coworker whose MCP tools weigh too much to be sent: it finds the calendar through mcp_search.
@@ -342,4 +351,6 @@ export const SCENARIOS: Record<string, Scenario> = {
             { turn: 1, name: 'restaurant VAT 10 %', pass: has(/\b10\b/) },
         ],
     },
+    ...RECORD_SCENARIOS,
+    ...ASKING_SCENARIOS,
 }

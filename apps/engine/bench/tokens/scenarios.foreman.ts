@@ -2,16 +2,16 @@
 // writes (`src/runtime/__fixtures__/foreman-brief.<variant>.json`) against the fake hub, and its checks
 // read in code what the turn called: the account tools that reached the hub, the tools seen in the
 // stream (under their real names: a call through tool_call is renamed), the board gestures.
-import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { HubCall } from './fake-hub.js'
 import { LEA, OPS_BOX } from './fake-hub.js'
+import type { McpCall } from './mcp-fixture.js'
 import type { CheckContext } from './scenarios.js'
 import { bareToolName } from '@rerun/contracts'
 
 export type BriefVariant = 'web-vault' | 'web' | 'ios' | 'mcp' | 'web-fresh'
 // `hubCalls` and `toolNames` are the turn's; `mcpLog` holds every call the fake Notion server got so far.
-export type ForemanCheckContext = CheckContext & { hubCalls: HubCall[]; intents: string[]; mcpLog: { tool: string; args: Record<string, unknown> }[] }
+export type ForemanCheckContext = Pick<CheckContext, 'workspace' | 'text' | 'toolNames'> & { hubCalls: HubCall[]; intents: string[]; mcpLog: McpCall[] }
 export type ForemanCheck = { turn: number; name: string; pass: (ctx: ForemanCheckContext) => boolean }
 export type ForemanScenario = { brief: BriefVariant; turns: string[]; checks: ForemanCheck[]; notion?: boolean }
 
@@ -34,7 +34,6 @@ const BOARD_GESTURES = /^(focus_agent|open_settings|open_brain_page|open_vault|o
 
 // The fake Notion connector, as heavy as the real one: its tools wait behind a search, as in production.
 export const NOTION_MCP_SCRIPT = resolve(import.meta.dirname, 'fixtures/notion-mcp.mjs')
-export const readMcpLog = (file: string) => (existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line) as { tool: string; args: Record<string, unknown> }) : [])
 
 export const FOREMAN_SCENARIOS: Record<string, ForemanScenario> = {
     // The floor: one call, no tool.

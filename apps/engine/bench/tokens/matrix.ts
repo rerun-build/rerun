@@ -28,7 +28,8 @@ const claudeConfigDir = process.env.CLAUDE_CONFIG_DIR ?? mkdtempSync(resolve(tmp
 
 function scriptOf(scenario: string): string {
     if (scenario.startsWith('cos-')) return 'bench/tokens/foreman.ts'
-    if (['routine', 'routing', 'floor', 'skill-choice'].includes(scenario)) return `bench/tokens/${scenario}.ts`
+    if (scenario.startsWith('routine')) return 'bench/tokens/routine.ts'
+    if (['routing', 'floor', 'skill-choice'].includes(scenario)) return `bench/tokens/${scenario}.ts`
     return 'bench/tokens/session.ts'
 }
 

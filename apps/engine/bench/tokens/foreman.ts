@@ -5,15 +5,13 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { startFakeHub } from './fake-hub.js'
+import { readMcpCalls } from './mcp-fixture.js'
 import { isBilled } from './providers.js'
 
-// Before the engine is imported: `env()` keeps the first values it reads.
 const hub = await startFakeHub()
-process.env.RERUN_HUB_BASE_URL = hub.url
-process.env.RERUN_API_KEY = process.env.RERUN_API_KEY || 'bench-engine-key'
 
 const { agentDir, callOf, chat, connect, LABEL, MODEL, PROVIDER, recordedCalls, runName, save, sessionCalls, totalsOf } = await import('./engine.js')
-const { FOREMAN_SCENARIOS, NOTION_MCP_SCRIPT, readMcpLog } = await import('./scenarios.foreman.js')
+const { FOREMAN_SCENARIOS, NOTION_MCP_SCRIPT } = await import('./scenarios.foreman.js')
 const { FOREMAN_AGENT_ID, foremanBriefSchema } = await import('@rerun/contracts')
 const { ensureForeman } = await import('../../src/agents/foreman.js')
 const { writeAgentConfig } = await import('../../src/agents/config-write.js')
@@ -47,7 +45,7 @@ for (const [i, message] of spec.turns.entries()) {
     sessionId = turn.sessionId ?? sessionId
     const hubCalls = hub.calls.slice(firstHubCall)
     const calls = isBilled(PROVIDER) ? turn.requests.map(callOf) : await recordedCalls(FOREMAN_AGENT_ID, turn.runId)
-    const ctx = { workspace: resolve(agentDir(FOREMAN_AGENT_ID), 'workspace'), text: turn.text, hubCalls, toolNames: turn.toolNames, intents: turn.intents, mcpLog: readMcpLog(mcpLogFile) }
+    const ctx = { workspace: resolve(agentDir(FOREMAN_AGENT_ID), 'workspace'), text: turn.text, hubCalls, toolNames: turn.toolNames, intents: turn.intents, mcpLog: readMcpCalls(mcpLogFile) }
     for (const check of spec.checks.filter(c => c.turn === i)) checks.push({ turn: i, name: check.name, pass: check.pass(ctx) })
     const t = totalsOf(calls)
     turns.push({ i, message, status: turn.status, steps: turn.steps, tools: turn.toolNames, hubTools: hubCalls.map(call => call.tool), intents: turn.intents, heldMisses: turn.heldMisses, seconds: turn.seconds, text: turn.text, calls, totals: t })

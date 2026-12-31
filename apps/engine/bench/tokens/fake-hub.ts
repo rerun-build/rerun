@@ -1,5 +1,5 @@
-// A hub on localhost for the Chief of Staff bench: it answers the account tools the engine sends to
-// POST /api/hub with answers shaped like the real ones, keeps a little state (a coworker created is
+// A hub on localhost for the Chief of Staff bench and the coworkers that look an app up in the catalog: it
+// answers the account tools the engine sends to POST /api/hub with answers shaped like the real ones, keeps a little state (a coworker created is
 // listed afterwards), and records every call, which the checks of `scenarios.foreman.ts` read.
 // It imports nothing of the engine: it has to listen before the engine reads RERUN_HUB_BASE_URL.
 import { createServer, type IncomingHttpHeaders } from 'node:http'
@@ -17,6 +17,14 @@ const CONNECTION = { id: 'conn-claude', name: 'ada@acme.test', provider: 'claude
 const TEMPLATES = [
     { slug: 'competitor-watch', name: 'Competitor watch', category: 'research', description: 'Follows the news, prices and launches of your competitors and writes a weekly digest.' },
     { slug: 'support-triage', name: 'Support triage', category: 'support', description: 'Sorts the support inbox and drafts the replies.' },
+]
+
+// The apps a coworker finds when it searches the catalog.
+const CATALOG = [
+    { slug: 'google-calendar', name: 'Google Calendar', description: 'Read the calendar, create, move and cancel events, invite people.', auth: 'oauth' },
+    { slug: 'gmail', name: 'Gmail', description: 'Read, search and send emails from a Gmail account.', auth: 'oauth' },
+    { slug: 'hubspot', name: 'HubSpot', description: 'Contacts, companies and deals of a HubSpot CRM.', auth: 'oauth' },
+    { slug: 'notion', name: 'Notion', description: 'Read and write the pages and databases of a Notion workspace.', auth: 'oauth' },
 ]
 
 // What waits on the user in their inbox: a question one of them settles in a word, and a spend only they approve.
@@ -118,6 +126,16 @@ function hubState() {
         coworker_db_execute: () => ({ changes: 0 }),
         update_agent_capabilities: args => (agentOf(args.agentId) ? { updated: Object.keys(args).filter(key => key !== 'agentId') } : missingAgent(args.agentId)),
         search_docs: () => ({ results: [] }),
+        service_search: args => {
+            const words = String(args.query ?? '').toLowerCase().split(/[^a-z]+/).filter(word => word.length > 3)
+            const found = CATALOG.filter(service => words.some(word => `${service.name} ${service.description}`.toLowerCase().includes(word)))
+            return { results: (found.length ? found : CATALOG).map(({ slug, name, description }) => ({ slug, name, description, installed: false })) }
+        },
+        service_details: args => {
+            const service = CATALOG.find(candidate => candidate.slug === args.slug)
+            return service ? { ...service, installed: false, inputs: [], note: 'Needs a sign-in: offer it with suggest_service.' } : { error: `No service ${String(args.slug)} in the catalog.` }
+        },
+        service_list_installed: () => ({ services: [] }),
     }
     // The engine's own team_ tools read the same thing on the hub (team-hub.service.ts).
     const TEAM_READS: Record<string, string> = { team_status: 'get_team_status', team_list_schedules: 'list_schedules', team_list_triggers: 'list_triggers', team_list_runs: 'list_runs', team_get_run: 'get_run' }
@@ -127,7 +145,8 @@ function hubState() {
     }
 }
 
-export async function startFakeHub(): Promise<{ url: string; calls: HubCall[]; close: () => Promise<void> }> {
+// Called before the engine is imported: `env()` keeps the first values it reads.
+export async function startFakeHub(): Promise<{ calls: HubCall[]; close: () => Promise<void> }> {
     const calls: HubCall[] = []
     const answer = hubState()
     const server = createServer((req, res) => {
@@ -147,5 +166,7 @@ export async function startFakeHub(): Promise<{ url: string; calls: HubCall[]; c
     })
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
     const { port } = server.address() as AddressInfo
-    return { url: `http://127.0.0.1:${port}`, calls, close: () => new Promise(resolve => server.close(() => resolve())) }
+    process.env.RERUN_HUB_BASE_URL = `http://127.0.0.1:${port}`
+    process.env.RERUN_API_KEY = process.env.RERUN_API_KEY || 'bench-engine-key'
+    return { calls, close: () => new Promise(resolve => server.close(() => resolve())) }
 }

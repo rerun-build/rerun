@@ -17,7 +17,7 @@ export type Usage = Record<string, unknown>
 export type Captured = { at: number; url: string; body: Record<string, unknown>; usage?: Usage; ms: number }
 export const captured: Captured[] = []
 
-const MODEL_URL = /openrouter\.ai\/api\/v1\/chat|api\.anthropic\.com\/v1\/messages|api\.openai\.com\/v1\/(chat|responses)/
+const MODEL_URL = /openrouter\.ai\/api\/v1\/chat|api\.anthropic\.com\/v1\/messages|api\.openai\.com\/v1\/(chat|responses)|opencode\.ai\/inference/
 
 const realFetch = globalThis.fetch
 globalThis.fetch = async (input, init) => {
@@ -43,6 +43,9 @@ globalThis.fetch = async (input, init) => {
     return new Response(forEngine, { status: res.status, statusText: res.statusText, headers: res.headers })
 }
 
+// The engine outlives them too (`lib/process-safety.ts`): a reply that aborts the end of a run leaves one behind.
+process.on('unhandledRejection', reason => console.error('unhandled rejection, bench kept alive:', reason))
+
 const { migrate } = await import('../../src/db/migrate.js')
 const { createServer } = await import('../../src/http/server.js')
 const { agentConfigSchema } = await import('../../src/agents/types.js')
@@ -50,7 +53,7 @@ const { writeAgentConfig } = await import('../../src/agents/config-write.js')
 export const { agentDir } = await import('../../src/config/paths.js')
 export const { getRun } = await import('../../src/db/repos/runs.js')
 const { parseJsonEventStream, uiMessageChunkSchema } = await import('ai')
-const { FOREMAN_INTENT_PART } = await import('@rerun/contracts')
+const { FOREMAN_INTENT_PART, bareToolName, isRecord } = await import('@rerun/contracts')
 
 await migrate()
 export const app = createServer()
@@ -76,6 +79,13 @@ function codexKeys(): Record<string, string> {
     return { CODEX_OAUTH_TOKEN: auth.tokens.access_token, CODEX_OAUTH_ID_TOKEN: auth.tokens.id_token, CODEX_OAUTH_ACCOUNT_ID: auth.tokens.account_id, CODEX_OAUTH_EXPIRES_AT: String(expiresAt) }
 }
 
+// The key `opencode auth login` keeps on this machine.
+function openCodeKey(): string {
+    const auth = JSON.parse(readFileSync(`${process.env.HOME}/.local/share/opencode/auth.json`, 'utf8')) as { opencode?: { key?: string } }
+    if (!auth.opencode?.key) throw new Error('no OpenCode key on this machine (opencode auth login)')
+    return auth.opencode.key
+}
+
 export async function connect(provider: Provider = PROVIDER, models: string[] = [MODEL]): Promise<string> {
     if (provider === 'openrouter') return createConnection({ name: 'OpenRouter', provider, models, keys: { OPENROUTER_API_KEY: openrouterKey() } })
     if (provider === 'custom') return createConnection({ name: 'Custom', provider, models, baseUrl: 'https://openrouter.ai/api/v1', keys: { CUSTOM_API_KEY: openrouterKey() } })
@@ -84,6 +94,7 @@ export async function connect(provider: Provider = PROVIDER, models: string[] = 
         if (!token) throw new Error('CLAUDE_CODE_OAUTH_TOKEN missing (claude setup-token)')
         return createConnection({ name: 'Claude', provider, models, keys: { CLAUDE_CODE_OAUTH_TOKEN: token } })
     }
+    if (provider === 'opencode') return createConnection({ name: 'OpenCode', provider, models, keys: { OPENCODE_API_KEY: openCodeKey() } })
     return createConnection({ name: 'Codex', provider, models, keys: codexKeys() })
 }
 
@@ -102,7 +113,9 @@ export function engineGet(path: string): Promise<Response> {
 // `heldMisses`: the answers of a tool held back that ran nothing, a name that is no tool or arguments it refused.
 // `followUpReads`: the calls that read on in a copy the engine saved (a page, a cut result), what a
 // shorter result can cost back.
-export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; skillsRead: string[]; intents: string[]; heldMisses: number; followUpReads: number; compactions: number; context?: number; seconds: number }
+// `uses`: every tool the turn ran under its real name, a call through `tool_call` included.
+export type ToolUse = { name: string; input: Record<string, unknown> }
+export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; uses: ToolUse[]; skillsRead: string[]; intents: string[]; heldMisses: number; followUpReads: number; compactions: number; context?: number; seconds: number }
 
 const HELD_MISS = /None of your tools is named|These arguments do not fit/
 
@@ -112,11 +125,21 @@ export function isFollowUpRead(toolName: string, input: unknown): boolean {
     return /(fs_read|^Read|shell_exec|^Bash|^Grep)$/.test(toolName) && /\.rerun\/(pages|tool-results)\//.test(JSON.stringify(input ?? ''))
 }
 
+export function toolUse(toolName: string, input: unknown): ToolUse {
+    const args = isRecord(input) ? input : {}
+    const name = bareToolName(toolName, 'rerun')
+    if (name !== 'tool_call' || typeof args.tool !== 'string') return { name, input: args }
+    return { name: bareToolName(args.tool, 'rerun'), input: isRecord(args.arguments) ? args.arguments : args }
+}
+
+// Who writes in a scenario that needs a person: some tools (`brain_write`) refuse a message nobody signed.
+export const BENCH_AUTHOR = { id: 'bench-user', name: 'Camille' }
+
 // `foreman`: the brief the hub sends with a message to the Chief of Staff.
-export async function chat(agentId: string, message: string, connectionId: string, sessionId?: string, foreman?: unknown): Promise<Turn> {
+export async function chat(agentId: string, message: string, connectionId: string, sessionId?: string, foreman?: unknown, author?: typeof BENCH_AUTHOR): Promise<Turn> {
     const first = captured.length
     const started = Date.now()
-    const res = await app.request(`/agents/${agentId}/chat`, { method: 'POST', headers: json, body: JSON.stringify({ message, connectionId, model: MODEL, ...(sessionId ? { sessionId } : {}), ...(foreman ? { foreman } : {}) }) })
+    const res = await app.request(`/agents/${agentId}/chat`, { method: 'POST', headers: json, body: JSON.stringify({ message, connectionId, model: MODEL, ...(sessionId ? { sessionId } : {}), ...(foreman ? { foreman } : {}), ...(author ? { author } : {}) }) })
     const chunks: Record<string, unknown>[] = []
     if (res.body) {
         const reader = parseJsonEventStream({ stream: res.body, schema: uiMessageChunkSchema }).getReader()
@@ -134,6 +157,7 @@ export async function chat(agentId: string, message: string, connectionId: strin
         steps: run?.stepCount,
         requests: captured.slice(first),
         toolNames: chunks.filter(c => c.type === 'tool-input-available').map(c => String(c.toolName)),
+        uses: chunks.filter(c => c.type === 'tool-input-available').map(c => toolUse(String(c.toolName), c.input)),
         skillsRead: chunks.filter(c => c.type === 'tool-input-available' && /skill_read$/.test(String(c.toolName))).map(c => String((c.input as { slug?: string } | undefined)?.slug ?? '').replace(/^\//, '')),
         followUpReads: chunks.filter(c => c.type === 'tool-input-available' && isFollowUpRead(String(c.toolName), c.input)).length,
         intents: chunks.filter(c => c.type === FOREMAN_INTENT_PART).map(c => String((c.data as { tool?: string })?.tool)),
@@ -226,6 +250,9 @@ const PRICES: Record<string, { input: number; read: number; write: number; write
     haiku: { input: 0.1, read: 0.1, write: 2, write5m: 1.25, output: 0.5, tier: 100_000 },
     sonnet: { input: 2, read: 0.05, write: 2, write5m: 1.25, output: 10 },
     opus: { input: 4, read: 0.05, write: 2, write5m: 1.25, output: 20 },
+    luna: { input: 0.1, read: 0.1, write: 1, write5m: 1, output: 0.5 },
+    'deepseek-v4-pro': { input: 0.66, read: 0.0333, write: 1, write5m: 1, output: 1.98 },
+    deepseek: { input: 0.15, read: 0.02, write: 1, write5m: 1, output: 0.6 },
     gpt: { input: 1.25, read: 0.1, write: 1, write5m: 1, output: 10 },
 }
 
@@ -275,5 +302,11 @@ export function save(name: string, data: unknown): string {
 }
 
 export function runName(scenario: string): string {
-    return `${scenario}-${PROVIDER}-${LABEL}-${new Date().toISOString().replace(/[:.]/g, '-')}`
+    return `${scenario}-${PROVIDER}-${LABEL}-${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`
+}
+
+// KEEP_BODIES=1 saves the requests themselves, with the usage the provider counted: what `calibration.ts` builds
+// the fixture of the estimator's test from. Kept out of the run file, they weigh megabytes.
+export function saveBodies(name: string): void {
+    if (process.env.KEEP_BODIES) save(`bodies-${name}`, { model: MODEL, requests: captured.map(({ body, usage }) => ({ body, usage })) })
 }

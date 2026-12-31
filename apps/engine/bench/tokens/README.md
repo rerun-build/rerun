@@ -26,13 +26,32 @@ records.
 | `browse` | `scenarios.ts` | 8 visits in the browser to a small shop site on localhost (`site.ts`), the same pages read again after one line, one price, then a whole page changed |
 | `reread` | `scenarios.ts` | a skill of ~30K characters and 2 files read again in the same run, after the coworker edits one, then after a change made behind its back |
 | `mcp` | `scenarios.ts` | a Microsoft 365 connector too heavy to send (`fixtures/graph-mcp.mjs`): the agenda of the day through `mcp_search` and `mcp_call` |
+| `far-result` | `scenarios.records.ts` | an export of 60,000 characters from an MCP tool, then a shell log: answers far down the result, and a count over the whole list that is never the count of its first page |
+| `long-minutes` | `scenarios.records.ts` | minutes of 36,000 characters to sum up, where no word marks a decision and one is taken back near the end: a coworker that searches for the words it guessed misses half of them. `long-minutes-46` is a little past the cut, `long-minutes-60` well past it |
+| `tool-heavy` | `scenarios.records.ts` | twelve files of 5,000 to 20,000 characters read in one run and summed up in `report.md`; `tool-heavy-long` has the same files twice as long, `tool-heavy-edge` has three of 52,000 to 62,000 characters |
+| `long-run-60`, `long-run` | `scenarios.records.ts` | one run over 60 or 150 records, then questions on the first ones: what an old result said is quoted, never guessed |
+| `secret-missing`, `service-needed`, `brain-note`, `skill-offer` | `scenarios.asking.ts` | what a coworker offers on its own: the masked form for a missing key, an app to connect, a note for the company brain, a skill |
 | `skill-choice` | `skill-choice.ts` | 229 skills with close neighbours (`fixtures/skills.json`, fictional), 23 requests, each in a conversation of its own: the first skill opened must be the right one |
 | `routine` | `routine.ts` | the same routine run cold, 2 minutes later, then 10 minutes later |
+| `routine-state`, `routine-steady` | `routine.ts` | a morning digest run three times by a coworker with 40 memories, 30 skills and 3 tables: a memory is written before each later run, or nothing changes |
+| `routine-asks`, `routine-question`, `routine-secret`, `routine-reply`, `routine-brain` | `routine.ts` | a routine nobody watches that needs someone: an approval before 40 emails, two prices that disagree, a missing key, a person who answers in its session, a letter the whole team must know about |
 | `routing` | `routing.ts` | 8 conversations on a fixed model, then on Smart routing (light routes on Haiku): the routed ones must cost less or as much, and never change model mid-conversation |
 | `floor` | `floor.ts` | one "Hello": the request split by section of the prompt and by tool schema |
 
 Each scenario checks its answers in code (an exact figure, a file written, a fact recalled), never with
 a model as judge.
+
+The scenarios of `scenarios.records.ts`, `scenarios.asking.ts` and `routine-asks` to `routine-brain` also exist
+in French, under the same name followed by `-fr`: a change to the words of a prompt often holds in one
+language only. The routines are in `scenarios.routine.ts`; `ROUTINE_GAPS=0,2400` replaces the seconds between
+their runs.
+
+- `CONTROL=1` runs a scenario with its `control` setup, where its checks must fail (the tool taken away, the
+  rows left out). Run it once for every new scenario: a check that cannot fail proves nothing. The control of
+  `routine-secret` may pass, as a coworker without the form that reports the missing key is right. `compare.ts`
+  leaves these runs out: read their checks in the output of the run.
+- A `signal` is counted and never fails: whether the coworker offered the skill by itself, or asked with the
+  card rather than in its text. The `signals` column of `compare.ts` says how often it happened on each side.
 
 ### The Chief of Staff
 
@@ -99,6 +118,8 @@ npx tsx bench/tokens/compare.ts --before=before --after=after
 - `custom` is a custom endpoint, the path of a customer's own gateway: OpenRouter behind it, on the same key
   (default model `openai/gpt-6-luna`). It measures what the engine sends on that path, not how a gateway of
   another maker caches it.
+- `opencode` is an OpenCode Go subscription (default model `go/gpt-6-luna`), on the key of `opencode auth login`: the
+  engine drives every step itself, so it stands for the API providers without a bill.
 - `claude` needs `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`). The engine gives the CLI no setting source
   and a config folder of its own per connection, so your own `CLAUDE.md` stays out of the bench; it once
   did not, and a "reply in French" there made a whole session French. `codex` copies the Mac's
@@ -119,6 +140,8 @@ npx tsx bench/tokens/matrix.ts --cases=long:openrouter,ops:claude --runs=3 --tre
 - A cache write costs 1.25 times the input when it lives five minutes and twice when it lives an hour.
   Anthropic splits its writes by TTL; OpenRouter only counts the whole, and the TTL of the request's tail
   breakpoint stands for it. A CLI step that records no split counts its writes as an hour's.
+- A CLI reports a whole turn as one call: its prompt is a sum, so `maxIn`, `>100K` and the Haiku price tier
+  mean nothing there. Compare the tokens read and written.
 - A call that wrote a summary of the conversation is counted apart (`summ $`): on OpenRouter, the request
   that ends on the ask of `compact.ts`; on a CLI, the step recorded as a compaction.
 - `reads`: the calls of a run that read on in a copy the engine saved (a page, a cut result). A shorter
