@@ -11,6 +11,7 @@ import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
+import { useCalls } from '@/call/active-call'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
 import { ChatSubject, useChatLook } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
@@ -179,6 +180,15 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             if (queueRef.current?.queue.length) queueRef.current.rebind(runId)
         },
     })
+    // The car can call in the very conversation shown here: what was said there is read once the call is over.
+    const { placed } = useCalls()
+    const calledHere = !!placed?.sessionId && placed.sessionId === chat.sessionId
+    const wasCalledHere = useRef(calledHere)
+    const callEnded = useEffectEvent(() => void chat.reread())
+    useEffect(() => {
+        if (wasCalledHere.current && !calledHere) callEnded()
+        wasCalledHere.current = calledHere
+    }, [calledHere])
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(chat.sessionId, chat.busy)

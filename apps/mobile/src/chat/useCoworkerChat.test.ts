@@ -340,6 +340,44 @@ describe('useCoworkerChat opening a conversation', () => {
         expect(mockChat.setMessages.mock.invocationCallOrder[0]).toBeLessThan(mockChat.resumeStream.mock.invocationCallOrder[0]!)
     })
 
+    it('is opened only once the hub answered, whatever the phone kept', async () => {
+        saveTranscript(7, 's1', stored)
+        const endpoints = fakeEndpoints(null)
+        type Read = { messages: typeof stored; etag: null; updatedAt: null }
+        let answer: (read: Read) => void = () => {}
+        endpoints.messages = jest.fn(() => new Promise<Read>(resolve => (answer = resolve)))
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        expect(result.current).toMatchObject({ history: 'ready', opened: false })
+
+        await act(async () => answer({ messages: stored, etag: null, updatedAt: null }))
+        expect(result.current.opened).toBe(true)
+    })
+
+    it('is not opened while it reconnects to the run holding the conversation, nor before that run ends', async () => {
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints: fakeEndpoints('run-2'), initialSessionId: 's1' }))
+        await act(async () => {})
+        expect(result.current).toMatchObject({ history: 'ready', busy: false, opened: false })
+
+        await act(async () => mockChat.reconnected())
+        expect(result.current).toMatchObject({ busy: true, opened: false })
+        await act(async () => {
+            mockChat.setStatus('ready')
+            mockChat.streamEnded()
+        })
+        expect(result.current).toMatchObject({ busy: false, opened: true })
+    })
+
+    it('is opened at once when new, and when the hub cannot be reached', async () => {
+        const born = await renderHook(() => useCoworkerChat({ endpoints: fakeEndpoints(null), initialSessionId: null }))
+        expect(born.result.current.opened).toBe(true)
+
+        const endpoints = fakeEndpoints(null)
+        endpoints.messages = jest.fn(async () => Promise.reject(new Error('offline')))
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+        expect(result.current).toMatchObject({ history: 'error', opened: true })
+    })
+
     it('still shows the transcript when the run lookup fails', async () => {
         const endpoints = fakeEndpoints(null)
         endpoints.messages = jest.fn(async () => ({ messages: stored, etag: null, updatedAt: null }))

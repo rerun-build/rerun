@@ -4,8 +4,8 @@ import { hangUpCall, publishCall, unpublishCall, useCalls } from './active-call'
 import { onHangUpRequest } from './call-control'
 import { useCall } from './useCall'
 
-function OngoingCall({ id, agentId, name }: { id: number; agentId: string; name: string }) {
-    const { session, waitingOnPhone } = useCall(agentId, name)
+function OngoingCall({ id, agentId, name, sessionId }: { id: number; agentId: string; name: string; sessionId: string | null }) {
+    const { session, waitingOnPhone } = useCall(agentId, name, sessionId)
     // Before paint: the screen that placed the call draws it on its next frame.
     useLayoutEffect(() => {
         publishCall({ id, session, waitingOnPhone })
@@ -21,5 +21,5 @@ function OngoingCall({ id, agentId, name }: { id: number; agentId: string; name:
 export function CallHost() {
     const { placed } = useCalls()
     useLayoutEffect(() => () => hangUpCall(), [])
-    return placed ? <OngoingCall key={placed.id} id={placed.id} agentId={placed.agentId} name={placed.name} /> : null
+    return placed ? <OngoingCall key={placed.id} id={placed.id} agentId={placed.agentId} name={placed.name} sessionId={placed.sessionId} /> : null
 }

@@ -26,7 +26,8 @@ export type CallLinks = { send: (text: string) => void; stop: () => void; speech
 const ACK_DELAY_MS = 600
 const PICK_UP_TURN = 0
 
-type Turn = { n: number; heard: string; sent: string; speechEndAt: number; line: Line; held: boolean; sawBusy: boolean; streamDone: boolean; settled: boolean; offset: number; firstSentence: boolean; heardAt: number | null }
+// `after`: the last message of the conversation when the turn left. Its answer comes past it.
+type Turn = { n: number; heard: string; sent: string; after: string | undefined; speechEndAt: number; line: Line; held: boolean; sawBusy: boolean; streamDone: boolean; settled: boolean; offset: number; firstSentence: boolean; heardAt: number | null }
 
 // A phone call with a coworker, turn by turn: the phone's recognizer hears, the conversation's own
 // chat answers, the voice says the answer sentence by sentence as it streams.
@@ -38,6 +39,7 @@ export class CallSession {
     private live = false
     private turn: Turn | null = null
     private turnCount = PICK_UP_TURN
+    private lastMessageId: string | undefined
     private heardLetters = ''
     private lastWordAt = 0
     private lastVoiceAt = 0
@@ -138,6 +140,7 @@ export class CallSession {
     }
 
     onStream(messages: UIMessage[], busy: boolean, error: Error | undefined): void {
+        this.lastMessageId = messages.at(-1)?.id
         const turn = this.turn
         if (!turn || turn.settled || turn.streamDone) return
         if (busy) turn.sawBusy = true
@@ -146,7 +149,8 @@ export class CallSession {
             this.set({ problem: 'sendFailed' })
             return this.listen()
         }
-        const reply = replyTo(messages, turn.sent)
+        // A conversation picked up again may hold the same words, already answered: never read out again.
+        const reply = replyTo(messages.slice(messages.findIndex(message => message.id === turn.after) + 1), turn.sent)
         const text = reply ? replyText(reply) : ''
         if (reply && text.length >= turn.offset) {
             const { sentences, next } = takeSentences(text, turn.offset, turn.firstSentence)
@@ -165,7 +169,7 @@ export class CallSession {
     }
 
     private beginTurn(heard: string, sent: string, speechEndAt: number, held: boolean): void {
-        const turn: Turn = { n: this.turnCount, heard, sent, speechEndAt, held, sawBusy: false, streamDone: false, settled: false, offset: 0, firstSentence: true, heardAt: null, line: null as unknown as Line }
+        const turn: Turn = { n: this.turnCount, heard, sent, after: this.lastMessageId, speechEndAt, held, sawBusy: false, streamDone: false, settled: false, offset: 0, firstSentence: true, heardAt: null, line: null as unknown as Line }
         turn.line = this.speaker.line(held, {
             onSaying: sentence => this.heardSaying(turn, sentence),
             onWords: count => {

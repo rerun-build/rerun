@@ -5,6 +5,7 @@ import { Alert } from 'react-native'
 import { asking, callingUnknown, chatIs, composerInput, conversation, describeOnIos, FOREMAN, mockChat, mockQueue, mockReturnKey, mockSkillProposalsFor, mockTakeover, mockUploadChatFile, openPane, PULSE, said, type, withAppInForeground } from './conversation-pane.harness'
 
 import { ApiError } from '@/api/client'
+import { hangUpCall, placeCall } from '@/call/active-call'
 import type { VoiceSender } from '@/components/chat/useVoiceMessage'
 
 // What one conversation on screen shows and does, whatever page holds it: its loading, failed and
@@ -67,6 +68,16 @@ describeOnIos('what a conversation shows', () => {
         chatIs({ busy: true, status: 'streaming' })
         await openPane({ status: 'working' })
         expect(screen.getByTestId('run-status')).toBeTruthy()
+    })
+
+    it('reads the conversation again once a call the car held in it is over, and only then', async () => {
+        await openPane()
+        await act(async () => void placeCall('car', { agentId: 'a1', name: 'Pulse', sessionId: 'another' }))
+        await act(async () => hangUpCall())
+        await act(async () => void placeCall('car', { agentId: 'a1', name: 'Pulse', sessionId: 's1' }))
+        expect(mockChat.reread).not.toHaveBeenCalled()
+        await act(async () => hangUpCall())
+        expect(mockChat.reread).toHaveBeenCalledTimes(1)
     })
 
     describe('the pull for a new conversation', () => {

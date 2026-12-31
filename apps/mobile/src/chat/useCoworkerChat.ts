@@ -66,6 +66,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const [read, setRead] = useState(!initialSessionId)
     const fresh = read || (!!cached?.updatedAt && cached.updatedAt === knownUpdatedAt)
     const [pageId] = useState(() => initialSessionId ?? `new-${endpoints.agentId}-${Date.now()}`)
+    // The first read is over, answered or not, and the run it found holding the conversation has ended.
+    const [opened, setOpened] = useState(!initialSessionId)
     // Older turns are left to read above what the phone holds. Unknown for a transcript an older app
     // kept: a read above it says.
     const [olderLeft, setOlderLeft] = useState(() => !!endpoints.page && !!cached && cached.olderLeft !== false)
@@ -191,7 +193,9 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
 
     useEffect(() => {
         if (!initialSessionId || !me) return
-        refresh({ resume: true }).catch(failToLoad)
+        refresh({ resume: true })
+            .catch(failToLoad)
+            .finally(() => setOpened(true))
         // Read once per conversation opened; the caller only has to be there.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initialSessionId, Boolean(me)])
@@ -516,5 +520,5 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         return credits ? read : withoutSpending(read)
     }, [chat.messages, credits])
 
-    return { messages, usageSeed, olderLeft, loadingOlder, loadOlder, setMessages, clearError, status, runStartedAt, activeRunId, regenerate, retryError, error: recovering ? undefined : connectionLost ? CONNECTION_LOST : error && !error.message.includes('run_in_flight') && !error.message.includes(REQUEST_ALREADY_ANSWERED) ? error : undefined, replayedError, busy, sessionId, history, fresh, send, stop, retry: () => refresh({ resume: true }).catch(() => setHistory('error')) }
+    return { messages, usageSeed, olderLeft, loadingOlder, loadOlder, setMessages, clearError, status, runStartedAt, activeRunId, regenerate, retryError, error: recovering ? undefined : connectionLost ? CONNECTION_LOST : error && !error.message.includes('run_in_flight') && !error.message.includes(REQUEST_ALREADY_ANSWERED) ? error : undefined, replayedError, busy, sessionId, history, fresh, opened, send, stop, reread: () => refresh({ resume: true }).catch(() => {}), retry: () => refresh({ resume: true }).catch(() => setHistory('error')) }
 }

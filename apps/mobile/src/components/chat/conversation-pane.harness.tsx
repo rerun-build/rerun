@@ -21,6 +21,7 @@ export const mockChat = {
     send: jest.fn(async (_text: string, _files?: unknown, _options?: unknown) => {}),
     stop: jest.fn(async () => true),
     retry: jest.fn(),
+    reread: jest.fn(async () => {}),
     regenerate: jest.fn(async () => {}),
     retryError: jest.fn(async () => {}),
     clearError: jest.fn(),
@@ -40,8 +41,8 @@ jest.mock('@/chat/useCoworkerChat', () => {
             const [state, setState] = useState(() => mockChat.state)
             mockChat.set = setState
             mockChat.options = options
-            const { send, stop, retry, regenerate, retryError, clearError, loadOlder, activeRunId } = mockChat
-            return { ...state, send, stop, retry, regenerate, retryError, clearError, loadOlder, activeRunId, olderLeft: false, loadingOlder: false, runStartedAt: 0, setMessages: () => {} }
+            const { send, stop, retry, reread, regenerate, retryError, clearError, loadOlder, activeRunId } = mockChat
+            return { ...state, send, stop, retry, reread, regenerate, retryError, clearError, loadOlder, activeRunId, olderLeft: false, loadingOlder: false, runStartedAt: 0, setMessages: () => {} }
         },
     }
 })

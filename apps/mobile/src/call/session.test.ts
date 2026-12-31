@@ -113,6 +113,19 @@ describe('a call', () => {
         expect(session.getSnapshot().phase).toBe('listening')
     })
 
+    it('goes on in a conversation without reading out what was already answered there', async () => {
+        const { session } = newCall()
+        const past = [{ ...user(CALL_PICK_UP_MARKER), id: 'past-cue' }, { ...answer('Hi, Scout here.'), id: 'past-answer' }]
+        session.onStream(past, false, undefined)
+        await session.start()
+        session.onStream(past, true, undefined)
+        session.onStream([...past, user(CALL_PICK_UP_MARKER)], true, undefined)
+        expect(lines.at(-1)!.sentences).toEqual([])
+
+        session.onStream([...past, user(CALL_PICK_UP_MARKER), answer('Hello again.')], true, undefined)
+        expect(lines.at(-1)!.sentences).toEqual(['Hello again.'])
+    })
+
     it('is not picked up when the coworker could not answer', async () => {
         const { session } = newCall()
         await session.start()

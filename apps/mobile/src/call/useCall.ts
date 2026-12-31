@@ -26,10 +26,11 @@ function newCallId(): string {
     return `call-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 }
 
-// A call with a coworker or the Chief of Staff, in a conversation of its own that the pick-up opens.
+// A call with a coworker or the Chief of Staff, in the conversation `sessionId` names, else in one of its
+// own that the pick-up opens.
 // Every message of the call names it, so the engine keeps the coworker's CLI open between turns.
 // Run by `CallHost`, at the root of the app: the phone's call screen and the car only show it.
-export function useCall(agentId: string, name: string) {
+export function useCall(agentId: string, name: string, sessionId: string | null) {
     const { me, session: signedIn } = useAuth()
     const locale = useLocale()
     const t = useTranslations('mobileChat.call')
@@ -43,9 +44,9 @@ export function useCall(agentId: string, name: string) {
     const [endpoints] = useState(() => {
         const base = foreman ? foremanEndpoints(() => true) : coworkerEndpoints(agentId)
         // `queued`: a sentence sent right after an early answer was dropped waits for the conversation to be free.
-        return { ...base, sendBody: (sessionId: string | null, text: string) => ({ ...base.sendBody(sessionId, text), queued: true, call: { id: callId, thinking: 'off' as const, language: locale } }) }
+        return { ...base, sendBody: (current: string | null, text: string) => ({ ...base.sendBody(current, text), queued: true, call: { id: callId, thinking: 'off' as const, language: locale } }) }
     })
-    const chat = useCoworkerChat({ endpoints, initialSessionId: null, keepStreamInBackground: true, onRefused: () => session.refused() })
+    const chat = useCoworkerChat({ endpoints, initialSessionId: sessionId, keepStreamInBackground: true, onRefused: () => session.refused() })
     const hubVoice = started?.speech && voice ? voice : null
 
     useEffect(() => {
@@ -90,10 +91,16 @@ export function useCall(agentId: string, name: string) {
         }
     }, [session, agentId, callId, foreman])
 
-    // The call starts once the hub said how it speaks, so the first words already have their voice.
+    // A card the coworker stopped on, once its answer is over: the coworker says it out loud, the phone answers it.
+    const waitingOnPhone = chat.opened && !chat.busy && findPendingHitl(chat.messages) !== null
+
+    // The call starts once the hub said how it speaks, so the first words already have their voice, and
+    // once the conversation it goes on in is read and free: the pick-up is its next turn, which a card
+    // left waiting there would take for its answer.
+    const ready = started !== undefined && chat.opened && !chat.busy && !waitingOnPhone
     useEffect(() => {
-        if (started !== undefined) void session.start()
-    }, [session, started])
+        if (ready) void session.start()
+    }, [session, ready])
 
     useEffect(() => {
         session.onStream(chat.messages, chat.busy, chat.error)
@@ -106,7 +113,5 @@ export function useCall(agentId: string, name: string) {
     useEffect(() => {
         if (state.pickedUpAt !== null) showCallPresence({ ...presence, since: state.pickedUpAt, channel: presence.text })
     }, [state.pickedUpAt, presence])
-    // A card the coworker stopped on, once its answer is over: the coworker says it out loud, the phone answers it.
-    const waitingOnPhone = !chat.busy && findPendingHitl(chat.messages) !== null
     return { session, waitingOnPhone }
 }

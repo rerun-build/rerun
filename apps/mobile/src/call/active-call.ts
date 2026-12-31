@@ -6,7 +6,8 @@ import type { CallSession } from './session'
 // or when one of them hangs up.
 export type CallViewer = 'phone' | 'car'
 
-type PlacedCall = { id: number; agentId: string; name: string; viewers: ReadonlySet<CallViewer> }
+// `sessionId`: the conversation the call goes on in, null for one of its own that its pick-up opens.
+type PlacedCall = { id: number; agentId: string; name: string; sessionId: string | null; viewers: ReadonlySet<CallViewer> }
 
 // The session of the placed call, once the app's call host has started it. `waitingOnPhone`: the
 // coworker stopped on a card (an approval, a question) that only the phone answers.
@@ -26,16 +27,21 @@ export const useCalls = calls.useValue
 
 export const readCalls = calls.get
 
-// The call with this coworker, joined when it is already up, else placed instead of any other.
+// Placed instead of any other call, one with the same coworker included.
+export function placeCall(viewer: CallViewer, { agentId, name, sessionId }: Pick<PlacedCall, 'agentId' | 'name' | 'sessionId'>): number {
+    const id = nextId++
+    change({ placed: { id, agentId, name, sessionId, viewers: new Set([viewer]) }, live: null })
+    return id
+}
+
+// The call with this coworker, whatever its conversation, joined when it is already up, else placed in a new one.
 export function joinCall(viewer: CallViewer, agentId: string, name: string): number {
     const { placed } = calls.get()
     if (placed?.agentId === agentId) {
         if (!placed.viewers.has(viewer)) change({ placed: { ...placed, viewers: new Set([...placed.viewers, viewer]) } })
         return placed.id
     }
-    const id = nextId++
-    change({ placed: { id, agentId, name, viewers: new Set([viewer]) }, live: null })
-    return id
+    return placeCall(viewer, { agentId, name, sessionId: null })
 }
 
 export function leaveCall(viewer: CallViewer): void {
