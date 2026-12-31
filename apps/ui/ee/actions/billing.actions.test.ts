@@ -53,7 +53,7 @@ beforeEach(() => {
 
 describe('a member whose role does not pay', () => {
     const writes: [string, () => Promise<unknown>][] = [
-        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION)],
+        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION, 'usd')],
         ['updatePlanCheckoutAction', () => updatePlanCheckoutAction('cs_1', SELECTION)],
         ['acceptPlanTermsAction', () => acceptPlanTermsAction('cs_1')],
         ['createPlanCardSetupAction', () => createPlanCardSetupAction()],
@@ -128,7 +128,7 @@ const CHECKOUT_CONVERSION = { event: 'InitiateCheckout' as const, eventId: 'chk_
 
 describe('the thin billing actions', () => {
     const cases: [string, () => Promise<unknown>, () => void, unknown][] = [
-        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION), () => vi.mocked(billing.createPlanCheckoutSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1', trial: false, adConversion: CHECKOUT_CONVERSION }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1', trial: false, adConversion: CHECKOUT_CONVERSION }],
+        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION, 'usd'), () => vi.mocked(billing.createPlanCheckoutSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1', currency: 'usd', trial: false, adConversion: CHECKOUT_CONVERSION }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1', currency: 'usd', trial: false, adConversion: CHECKOUT_CONVERSION }],
         ['updatePlanCheckoutAction', () => updatePlanCheckoutAction('cs_1', SELECTION), () => vi.mocked(billing.updatePlanCheckoutSession).mockResolvedValue(undefined), { ok: true }],
         ['acceptPlanTermsAction', () => acceptPlanTermsAction('cs_1'), () => vi.mocked(billing.acceptPlanTerms).mockResolvedValue(undefined), { ok: true }],
         ['createPlanCardSetupAction', () => createPlanCardSetupAction(), () => vi.mocked(billing.createPlanCardSetupSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1' }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1' }],
@@ -195,7 +195,7 @@ describe('the thin billing actions', () => {
 
     it('refuses a selection the schema does not know before reaching the service', async () => {
         await expect(changePlanAction({ quantities: { linkedin_slot: -1, whatsapp_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toMatchObject({ ok: false })
-        await expect(createPlanCheckoutAction({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, interval: 'weekly' as never })).resolves.toMatchObject({ ok: false })
+        await expect(createPlanCheckoutAction({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, interval: 'weekly' as never }, 'usd')).resolves.toMatchObject({ ok: false })
         expect(billing.changePlan).not.toHaveBeenCalled()
         expect(billing.createPlanCheckoutSession).not.toHaveBeenCalled()
     })

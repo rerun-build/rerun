@@ -1,6 +1,7 @@
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, baseLimitsToColumns, compareMachineSizes, largerMachineSize, parseMachineSize, type AddonKey, type AddonQuantities, type BillingInterval, type MachineSize, type WorkspaceLimitColumns } from '@/ee/lib/billing/plans'
+import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, baseLimitsToColumns, compareMachineSizes, currencyOf, largerMachineSize, otherCurrency, parseMachineSize, type AddonKey, type AddonQuantities, type BillingInterval, type Currency, type MachineSize, type WorkspaceLimitColumns } from '@/ee/lib/billing/plans'
 import { cancelFlowPhase, retentionOfferOfCoupon, type CancelPhase, type RetentionCouponKind } from '@/ee/lib/billing/cancel-flow'
+import { pendingCurrencyChange, type CurrencyLock, type PendingCurrencyChange } from '@/ee/lib/billing/currency-change'
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
 import { invoiceItemsOf, type InvoiceItems } from '@/ee/lib/billing/invoice-items'
 import { addonForPriceId, intervalOfItems, isBasePriceId, isYearlyBasePriceId, legacyBaseDiscountCents, legacySlotAppForPriceId, machineOfItems, machineSizeForPriceId, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
@@ -12,6 +13,7 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 import { readMachine } from '@rerun/cloud/engines'
 import type Stripe from 'stripe'
 import { type BusinessDetails, businessDetailsOf } from './business-details'
+import { CURRENCY_LOCK_EXPAND, currencyLock } from './currency-lock'
 import { type FullPlanSelection } from './selection'
 
 export type SavedCard = { brand: string; last4: string; expMonth: number; expYear: number }
@@ -21,6 +23,12 @@ export type SubscriptionState = {
     status: Stripe.Subscription.Status
     quantities: AddonQuantities
     interval: BillingInterval
+    // What the subscription bills in, frozen for as long as it runs: every amount below is in it.
+    currency: Currency
+    // Changed since the last invoice, which was in `from`: the one of `at` is the first in `currency`.
+    pendingCurrency: PendingCurrencyChange | null
+    // Why the currency cannot be changed right now.
+    currencyLock: CurrencyLock | null
     // The machine size the subscription pays for, and what the machine has right now: they differ while
     // a resize is under way. null where machines are not sold in sizes.
     machineSize: MachineSize
@@ -45,7 +53,7 @@ export type SubscriptionState = {
     // What the next invoice bills, tax included. null once the plan is set to end.
     nextInvoice: { at: string; amountCents: number } | null
     // The invoice a failed payment left open, for the past-due card form.
-    openInvoice: { amountCents: number; createdAt: string } | null
+    openInvoice: { amountCents: number; currency: string; createdAt: string } | null
     // False only on a trial started without a card before 2026-09-05 that has not been through the
     // setup Checkout yet: the dialog shows the add-a-card call to action off this, and add-on
     // purchases are refused without one. A trial out of Checkout always has a card.
@@ -89,11 +97,12 @@ export function partnerOfferOf(subscription: Stripe.Subscription, now = new Date
 // Only flat, never-ending coupons count: a percentage or a time-limited promo would make the
 // figure shown next to the plan wrong the day it lapses, and the list price is the safe default.
 //
-// A coupon holds an amount in one currency, and a coupon minted in another one cannot be read as
-// dollars: doing so would overstate the discount by the exchange rate.
-function permanentCouponCents(coupon: Stripe.Coupon | null): number {
-    if (!coupon || coupon.duration !== 'forever' || coupon.currency !== PLAN_CURRENCY) return 0
-    return coupon.amount_off ?? 0
+// A coupon holds one amount per currency it was written in, and none of them can be read as another:
+// doing so would be wrong by the exchange rate.
+function permanentCouponCents(coupon: Stripe.Coupon, currency: Currency): number {
+    if (coupon.duration !== 'forever') return 0
+    if (coupon.currency === currency) return coupon.amount_off ?? 0
+    return coupon.currency_options?.[currency]?.amount_off ?? 0
 }
 
 // A coupon limited to products is applied by Stripe to the items of those products only: none on the
@@ -113,13 +122,14 @@ function couponTarget(coupon: Stripe.Coupon, items: Stripe.SubscriptionItem[]): 
 }
 
 function permanentDiscounts(subscription: Stripe.Subscription): Pick<SubscriptionState, 'monthlyDiscountCents' | 'addonDiscountCents'> {
+    const currency = currencyOf(subscription.currency)
     const discounts = { monthlyDiscountCents: 0, addonDiscountCents: { ...ZERO_QUANTITIES } }
     for (const discount of subscription.discounts ?? []) {
         const coupon = typeof discount === 'string' ? null : discount.source?.coupon
         if (!coupon || typeof coupon === 'string') continue
         const target = couponTarget(coupon, subscription.items.data)
-        if (target === 'plan') discounts.monthlyDiscountCents += permanentCouponCents(coupon)
-        else if (target) discounts.addonDiscountCents[target] += permanentCouponCents(coupon)
+        if (target === 'plan') discounts.monthlyDiscountCents += permanentCouponCents(coupon, currency)
+        else if (target) discounts.addonDiscountCents[target] += permanentCouponCents(coupon, currency)
     }
     return discounts
 }
@@ -139,7 +149,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     if (!workspace?.stripe_subscription_id || isStoreBilled(workspace)) return null
 
     const subscription = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id, {
-        expand: ['discounts.source.coupon.applies_to', 'customer.invoice_settings.default_payment_method', 'customer.tax_ids', 'default_payment_method'],
+        expand: ['discounts.source.coupon.applies_to', 'customer.invoice_settings.default_payment_method', 'customer.tax_ids', 'default_payment_method', ...CURRENCY_LOCK_EXPAND],
     })
     const { hasBase, quantities } = quantitiesFromItems(subscription.items.data)
     if (!hasBase) return null
@@ -156,11 +166,13 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     if (workspace.storage_packs > quantities.storage_pack) pendingDowngrade.storage_packs = quantities.storage_pack
 
     const { monthlyDiscountCents, addonDiscountCents } = permanentDiscounts(subscription)
-    const [pendingSwitch, nextInvoice, openInvoice, machine] = await Promise.all([
+    const currency = currencyOf(subscription.currency)
+    const [pendingSwitch, nextInvoice, openInvoice, machine, lock] = await Promise.all([
         readPendingSwitch(subscription),
         subscription.cancel_at_period_end ? null : readNextInvoice(subscription),
         subscription.status === 'past_due' ? readOpenInvoice(subscription) : null,
         readMachine(workspaceId),
+        currencyLock(subscription, otherCurrency(currency)),
     ])
 
     return {
@@ -168,12 +180,15 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
         status: subscription.status,
         quantities,
         interval: intervalOfItems(subscription.items.data),
+        currency,
+        pendingCurrency: pendingCurrencyChange(subscription),
+        currencyLock: lock,
         machineSize,
         machine,
         heldMachine: { machineSize: largerMachineSize(parseMachineSize(workspace.machine_size), machineSize), storagePacks: Math.max(workspace.storage_packs, quantities.storage_pack) },
         giftedStorageGib: workspace.gifted_storage_gib,
         pendingSwitch,
-        monthlyDiscountCents: monthlyDiscountCents + legacyBaseDiscountCents(subscription.items.data),
+        monthlyDiscountCents: monthlyDiscountCents + legacyBaseDiscountCents(subscription),
         addonDiscountCents,
         pendingDowngrade,
         periodEnd: workspace.current_period_end,
@@ -211,10 +226,10 @@ export async function readNextInvoice(subscription: Stripe.Subscription): Promis
 async function readOpenInvoice(subscription: Stripe.Subscription): Promise<SubscriptionState['openInvoice']> {
     const { data } = await stripe.invoices.list({ subscription: subscription.id, status: 'open', limit: 1 })
     const invoice = data[0]
-    return invoice ? { amountCents: invoice.amount_due, createdAt: new Date(invoice.created * 1000).toISOString() } : null
+    return invoice ? { amountCents: invoice.amount_due, currency: invoice.currency, createdAt: new Date(invoice.created * 1000).toISOString() } : null
 }
 
-export type InvoiceSummary = { id: string; createdAt: string; amountCents: number; status: string; pdfUrl: string | null; hostedUrl: string | null } & InvoiceItems
+export type InvoiceSummary = { id: string; createdAt: string; amountCents: number; currency: string; status: string; pdfUrl: string | null; hostedUrl: string | null } & InvoiceItems
 
 export async function listInvoices(): Promise<InvoiceSummary[]> {
     const workspaceId = await requireWorkspaceId()
@@ -229,6 +244,7 @@ export async function listInvoices(): Promise<InvoiceSummary[]> {
             id: invoice.id!,
             createdAt: new Date(invoice.created * 1000).toISOString(),
             amountCents: invoice.total,
+            currency: invoice.currency,
             status: invoice.status ?? 'open',
             pdfUrl: invoice.invoice_pdf ?? null,
             hostedUrl: invoice.hosted_invoice_url ?? null,

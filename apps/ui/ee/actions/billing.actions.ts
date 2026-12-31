@@ -12,6 +12,7 @@ import {
     cancelPendingSwitch,
     cancelSubscription,
     changePlan,
+    changePlanCurrency,
     claimRetentionOffer,
     resumePausedSubscription,
     completeCardSetupSession,
@@ -49,12 +50,13 @@ import { readCancelReason } from '@/ee/lib/billing/read-cancel-reason'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import type { CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { ADDON_MAX_QUANTITIES, BILLING_INTERVALS, MACHINE_SIZES } from '@/ee/lib/billing/plans'
-import { CREDIT_PACK_OFFERS_USD, MAX_CREDIT_PACKS_PER_PURCHASE } from '@rerun/contracts'
+import { CREDIT_PACK_OFFERS_USD, CURRENCIES, MAX_CREDIT_PACKS_PER_PURCHASE, type Currency } from '@rerun/contracts'
 import { stripe } from '@/ee/lib/billing/stripe'
 import type { TaxIdType } from '@/ee/lib/billing/tax-id'
 import { z } from 'zod'
 import { AppError, failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
+const currencySchema = z.enum(CURRENCIES)
 const stripeIdSchema = z.string().trim().min(1).max(200)
 
 const requireBilling = () => requirePermission('workspace.billing', 'adminOnlyBilling')
@@ -262,10 +264,10 @@ export async function requestRenewalReminderAction(): Promise<{ ok: true; remind
 
 // The plan Checkout rendered by the dialog itself. On a card trial the server sells the base plan
 // monthly whatever the selection says, and `trial` tells the dialog so.
-export async function createPlanCheckoutAction(selection: PlanSelection): Promise<({ ok: true } & PlanCheckoutSession) | ActionFailure> {
+export async function createPlanCheckoutAction(selection: PlanSelection, currency: Currency): Promise<({ ok: true } & PlanCheckoutSession) | ActionFailure> {
     try {
         await requireBuyer()
-        const session = await createPlanCheckoutSession(planSelectionSchema.parse(selection))
+        const session = await createPlanCheckoutSession(planSelectionSchema.parse(selection), currencySchema.parse(currency))
         await reportRequestConversion(session.adConversion)
         return { ok: true, ...session }
     } catch (err) {
@@ -326,16 +328,27 @@ export async function changePlanAction(selection: PlanSelection): Promise<({ ok:
     }
 }
 
+// The plan runs on as it is; its invoices are in the other currency from the next one.
+export async function changePlanCurrencyAction(currency: Currency): Promise<{ ok: true } | ActionFailure> {
+    try {
+        await requireBuyer()
+        await changePlanCurrency(currencySchema.parse(currency))
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err, 'currencyChangeFailed')
+    }
+}
+
 const lifetimeMachineSchema = z.object({
     machineSize: z.enum(MACHINE_SIZES),
     storagePacks: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.storage_pack),
 })
 
 // `requestId` is minted by the button, once per click: a retry of the same click opens one Checkout.
-export async function changeLifetimeMachineAction(selection: LifetimeMachineSelection, requestId: string): Promise<({ ok: true } & LifetimeMachineChange) | ActionFailure> {
+export async function changeLifetimeMachineAction(selection: LifetimeMachineSelection, requestId: string, currency: Currency): Promise<({ ok: true } & LifetimeMachineChange) | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, ...(await changeLifetimeMachine(lifetimeMachineSchema.parse(selection), z.string().uuid().parse(requestId))) }
+        return { ok: true, ...(await changeLifetimeMachine(lifetimeMachineSchema.parse(selection), z.string().uuid().parse(requestId), currencySchema.parse(currency))) }
     } catch (err) {
         return planChargeFailure(err)
     }
@@ -366,19 +379,19 @@ function planChargeFailure(err: unknown, fallback: ErrorCode = 'changePlanFailed
 
 // --- Rerun credit bought once ---
 
-export async function quoteCreditPacksAction(packsList: number[]): Promise<{ ok: true; quotes: CreditQuote[] } | ActionFailure> {
+export async function quoteCreditPacksAction(packsList: number[], currency: Currency): Promise<{ ok: true; quotes: CreditQuote[] } | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, quotes: await quoteCreditPacks(creditPacksListSchema.parse(packsList)) }
+        return { ok: true, quotes: await quoteCreditPacks(creditPacksListSchema.parse(packsList), currencySchema.parse(currency)) }
     } catch (err) {
         return failureOf(err, 'quoteCreditFailed')
     }
 }
 
-export async function buyCreditAction(packs: number): Promise<({ ok: true } & CreditPurchaseResult) | ActionFailure> {
+export async function buyCreditAction(packs: number, currency: Currency): Promise<({ ok: true } & CreditPurchaseResult) | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, ...(await buyCredit(creditPacksSchema.parse(packs))) }
+        return { ok: true, ...(await buyCredit(creditPacksSchema.parse(packs), currencySchema.parse(currency))) }
     } catch (err) {
         return planChargeFailure(err, 'buyCreditFailed')
     }

@@ -1,11 +1,13 @@
 'use client'
 
+import { CurrencyProvider } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Skeleton } from '@/components/ui/skeleton'
+import { changePlanCurrencyAction } from '@/ee/actions/billing.actions'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { SLOT_APP_SLUGS } from '@rerun/contracts'
@@ -18,6 +20,7 @@ import { useCreditUsage } from '../credit-usage/useCreditUsage'
 import { useInvoices } from '../invoices'
 import { SuccessPanel } from '../parts'
 import { useReferrals } from '../referrals/useReferrals'
+import { useInvoiceCurrency } from '../useInvoiceCurrency'
 import { daysLeft } from './account'
 import { AppsPanel } from './AppsPanel'
 import { CancelFlowPanel, CancelPanel } from './CancelPanels'
@@ -163,6 +166,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
                   : { ...pageHeader, icon: <Skeleton className="size-10 rounded-lg" />, key: 'cancel:loading', onBack: () => go('cancel'), trail }
               : { ...pageHeader, key: stepKey, onBack: back, trail }
 
+    const invoiceCurrency = useInvoiceCurrency(state, changePlanCurrencyAction, reload)
     const props: PanelProps = { state, data, go, onBack: back, onDone: done }
     const body = success ? (
         <SuccessPanel
@@ -186,7 +190,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     ) : view === 'apps' ? (
         <AppsPanel {...props} />
     ) : view === 'payment' ? (
-        <PaymentPanel {...props} />
+        <PaymentPanel {...props} currency={invoiceCurrency} />
     ) : view === 'card' ? (
         <CardPanel {...props} onDone={cardFrom === 'machine' ? cardSavedForMachine : done} />
     ) : view === 'business' ? (
@@ -202,9 +206,11 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     )
 
     return (
-        <TilesFrame header={header} stepKey={stepKey} depth={depth} fill={view === 'business' && !success} scrollKey={cancelHeader?.key}>
-            {body}
-        </TilesFrame>
+        <CurrencyProvider currency={state.currency}>
+            <TilesFrame header={header} stepKey={stepKey} depth={depth} fill={view === 'business' && !success} scrollKey={cancelHeader?.key}>
+                {body}
+            </TilesFrame>
+        </CurrencyProvider>
     )
 }
 

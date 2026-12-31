@@ -37,6 +37,9 @@ describe('getSubscriptionState', () => {
         await expect(getSubscriptionState()).resolves.toEqual({
             entitled: true,
             status: 'active',
+            currency: 'usd',
+            pendingCurrency: null,
+            currencyLock: 'discount',
             quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
             interval: 'monthly',
             machineSize: 'small',

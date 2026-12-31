@@ -1,6 +1,10 @@
 'use client'
 
+import { formatAmount, type Currency } from '@rerun/contracts'
+import { CurrencyPicker } from '@rerun/ui/forms'
+import { MOTION } from '@rerun/ui/motion'
 import { Badge } from '@rerun/ui/primitives'
+import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
@@ -16,11 +20,14 @@ import { BusinessDetailsForm, TaxIdStatusBadge } from '../BusinessDetailsPane'
 import { countryName } from '@/lib/country-name'
 import { CardSetupForm } from '../CardSetup'
 import { invoiceStatusLabel } from '../invoices'
-import { SummaryRows, usd } from '../parts'
-import { billingDate, CardLine, Explain, Panel } from './bits'
+import { SummaryRows } from '../parts'
+import { billingDate, CardLine, Explain, Note, Panel } from './bits'
 import type { PanelProps, TilesData } from './views'
 
-export function PaymentPanel({ state, go }: PanelProps) {
+// What the next invoices are in. `startsAt`: changed since the last one, so the note says from which on.
+export type InvoiceCurrency = { value: Currency; startsAt: string | null; locked?: string; changing: boolean; onChange: (currency: Currency) => void }
+
+export function PaymentPanel({ state, go, currency }: Pick<PanelProps, 'state' | 'go'> & { currency?: InvoiceCurrency }) {
     const t = useTranslations('billing.tiles.payment')
     const tBusiness = useTranslations('billing.business')
     const locale = useLocale()
@@ -43,6 +50,16 @@ export function PaymentPanel({ state, go }: PanelProps) {
                 </div>
                 <SummaryRows
                     rows={[
+                        ...(currency ? [
+                                  {
+                                      label: t('currency'),
+                                      value: (
+                                          <TooltipDisabledReason reason={currency.locked}>
+                                              <CurrencyPicker value={currency.value} onChange={currency.onChange} disabled={!!currency.locked || currency.changing} />
+                                          </TooltipDisabledReason>
+                                      ),
+                                  },
+                              ] : []),
                         { label: t('company'), value: business.name ?? '-', muted: !business.name },
                         { label: t('country'), value: business.country ? countryName(business.country, locale) : '-', muted: !business.country },
                         {
@@ -59,6 +76,13 @@ export function PaymentPanel({ state, go }: PanelProps) {
                         },
                     ]}
                 />
+                <AnimatePresence initial={false}>
+                    {currency?.startsAt && (
+                        <motion.div key="next-currency" {...MOTION.collapse} className="overflow-hidden">
+                            <Note>{t('currencyFrom', { currency: currency.value, date: billingDate(currency.startsAt, locale) })}</Note>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         </Panel>
     )
@@ -73,11 +97,11 @@ export function CardPanel({ state, onDone }: PanelProps) {
     return (
         <Panel>
             <CardSetupForm
-                cta={due ? t('saveAndPay', { amount: usd(due.amountCents) }) : t('saveCard')}
+                cta={due ? t('saveAndPay', { amount: formatAmount(due.amountCents, due.currency) }) : t('saveCard')}
                 footnote={due ? undefined : t('cardFootnote')}
                 onSaved={() => void onDone(pastDue ? { title: t('success.paidTitle'), body: t('success.paidBody') } : { title: t('success.cardTitle'), body: t('success.cardBody') })}
             >
-                {due && <SummaryRows rows={[{ label: t('invoiceOf', { date: billingDate(due.createdAt, locale) }), value: usd(due.amountCents), strong: true }]} />}
+                {due && <SummaryRows rows={[{ label: t('invoiceOf', { date: billingDate(due.createdAt, locale) }), value: formatAmount(due.amountCents, due.currency), strong: true }]} />}
             </CardSetupForm>
         </Panel>
     )
@@ -176,7 +200,7 @@ export function InvoiceRows({ invoices, limit, download }: { invoices: InvoiceSu
                         <span className="flex items-center gap-3 text-sm">
                             <span className="min-w-14 shrink-0 whitespace-nowrap text-muted-foreground">{billingDate(invoice.createdAt, locale)}</span>
                             <span className="min-w-0 flex-1 truncate">{invoiceLabel(invoice, t, tSize)}</span>
-                            <span className="tabular-nums">{usd(invoice.amountCents)}</span>
+                            <span className="tabular-nums">{formatAmount(invoice.amountCents, invoice.currency)}</span>
                             <InvoiceBadge status={invoice.status} />
                         </span>
                     </PanelRow>

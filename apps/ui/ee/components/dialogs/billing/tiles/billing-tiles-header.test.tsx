@@ -12,7 +12,7 @@ vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ work
 vi.mock('@/hooks/useCan', () => ({ useCan: () => true }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ access: 'live' }) }))
 vi.mock('@/components/layout/FeatureFlagsProvider', () => ({ useEnabledPaidApps: () => [] }))
-vi.mock('@/ee/actions/billing.actions', () => ({ resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
+vi.mock('@/ee/actions/billing.actions', () => ({ changePlanCurrencyAction: vi.fn(), resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
 vi.mock('../invoices', () => ({ useInvoices: () => [] }))
 vi.mock('../credit-usage/useCreditUsage', () => ({ useCreditUsage: () => ({ status: 'loading' }) }))
 vi.mock('../referrals/useReferrals', () => ({ useReferrals: () => ({ overview: null, error: null, retry: () => {} }) }))
@@ -29,6 +29,9 @@ const PLAN: SubscriptionState = {
     status: 'active',
     quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     interval: 'monthly',
+    currency: 'usd',
+    pendingCurrency: null,
+    currencyLock: null,
     machineSize: 'small',
     machine: null,
     heldMachine: { machineSize: 'small', storagePacks: 0 },

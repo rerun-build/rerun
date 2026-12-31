@@ -67,6 +67,8 @@ export {
     resumePausedSubscription,
     requestRenewalReminder,
 } from './cancel-flow'
+export { changePlanCurrency, replaceInCurrency } from './currency-change'
+export { CURRENCY_LOCK_EXPAND, currencyLock } from './currency-lock'
 export {
     findWorkspaceId,
     adoptCheckoutPaymentMethodAsDefault,
