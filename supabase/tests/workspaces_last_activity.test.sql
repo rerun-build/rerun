@@ -1,13 +1,13 @@
--- The last sign of life of a workspace (migration 20261230010000), which decides whether it may go to
+-- The last sign of life of a workspace (migration 20261231075554), which decides whether it may go to
 -- sleep: one workspace per kind of signal. Runs with `pnpm exec supabase test db` on the local stack;
 -- everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(17);
+select plan(19);
 
-insert into public.workspaces (id, icon_url, name, created_at) select id, '', 'Quiet', '2026-01-01T00:00:00Z' from generate_series(990401, 990409) id;
+insert into public.workspaces (id, icon_url, name, created_at) select id, '', 'Quiet', '2026-01-01T00:00:00Z' from generate_series(990401, 990410) id;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000a1101', 'last-activity@rerun.test');
 insert into public.users (id, workspace_id) values ('00000000-0000-0000-0000-0000000a1101', 990402)
 on conflict (id) do update set workspace_id = excluded.workspace_id;
@@ -55,6 +55,46 @@ select is(pg_temp.last_of(990402), '2026-05-09T00:00:00Z'::timestamptz, 'a membe
 
 insert into auth.sessions (id, user_id, created_at, refreshed_at) values ('00000000-0000-0000-0000-0000000a1110', '00000000-0000-0000-0000-0000000a1101', '2026-05-10T00:00:00Z', '2026-05-11T00:00:00');
 select is(pg_temp.last_of(990402), case when now() < '2027-01-16T00:00:00Z' then '2026-05-11T00:00:00Z' else '2026-05-09T00:00:00Z' end::timestamptz, 'a sign-in still refreshed, until the days of the web app cover a month');
+
+-- A busy workspace (RER-2059): a call used to read every conversation of every coworker to keep one date.
+insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end, row_end) values ('00000000-0000-0000-0000-0000000a1130', 990410, 'Busy', 0, 0, 3, 3);
+insert into public.agents (id, workspace_id, space_id, name, col, "row") values
+    ('00000000-0000-0000-0000-0000000a1120', 990410, '00000000-0000-0000-0000-0000000a1130', 'First coworker', 1, 1),
+    ('00000000-0000-0000-0000-0000000a1121', 990410, '00000000-0000-0000-0000-0000000a1130', 'Second coworker', 2, 1);
+
+-- One conversation per number, the higher the older, one coworker after the other: the newest is the second one's.
+create function pg_temp.conversations(first integer, last integer) returns void language sql as $$
+    insert into public.sessions (agent_id, engine_session_id, created_at, updated_at)
+    select ('00000000-0000-0000-0000-0000000a112' || n % 2)::uuid, 'last-activity-busy-' || n, at, at
+    from generate_series(first, last) n, lateral (select '2026-05-12T00:00:00Z'::timestamptz - (n - 1) * interval '1 minute' as at) t;
+$$;
+-- The first call also reads the catalogs: the second one is measured.
+create function pg_temp.blocks_read(workspace integer) returns bigint language plpgsql as $$
+declare
+    plan json;
+begin
+    for i in 1..2 loop
+        execute format('explain (analyze, buffers, format json) select * from public.workspaces_last_activity(array[%s])', workspace) into plan;
+    end loop;
+    return (plan -> 0 -> 'Plan' ->> 'Shared Hit Blocks')::bigint + (plan -> 0 -> 'Plan' ->> 'Shared Read Blocks')::bigint;
+end;
+$$;
+create temp table blocks (conversations integer, read bigint);
+
+-- The planner needs the statistics a live database has: without them it picks its indexes blindly.
+select pg_temp.conversations(1, 1000);
+analyze public.sessions, public.agents;
+insert into blocks values (1000, pg_temp.blocks_read(990410));
+select pg_temp.conversations(1001, 4000);
+analyze public.sessions, public.agents;
+insert into blocks values (4000, pg_temp.blocks_read(990410));
+
+select is(pg_temp.last_of(990410), '2026-05-12T00:00:00Z'::timestamptz, 'the newest conversation of all its coworkers');
+select diag('blocks read: ' || string_agg(conversations || ' conversations, ' || read, '; ' order by conversations)) from blocks;
+select cmp_ok(
+    (select read from blocks where conversations = 4000), '<', (select read + 20 from blocks where conversations = 1000),
+    'four times the conversations do not cost more blocks'
+);
 
 select is((select count(*) from public.workspaces_last_activity(array[990401, 990402])), 2::bigint, 'it answers for every workspace asked');
 select is((select count(*) from public.workspaces_last_activity(array[]::integer[])), 0::bigint, 'and for no other');
