@@ -178,8 +178,9 @@
             "caches": "Muat turun pemasangan, diambil semula apabila perlu",
             "logs": "Catatan enjin dan arahan",
             "home": "Ditambah oleh coworker anda di luar folder mereka",
-            "system": "Diperlukan untuk menjalankan mesin"
+            "system": "Sistem pengendalian, {brand} dan program yang dipasang"
         },
+        "systemSplit": "Sistem pengendalian {os} · {brand} {rerun}",
         "parts": {
             "files": "Fail",
             "database": "Pangkalan data",

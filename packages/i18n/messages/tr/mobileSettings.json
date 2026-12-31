@@ -178,8 +178,9 @@
             "caches": "Kurulum indirmeleri, gerektiğinde yeniden alınır",
             "logs": "Altyapının ve komutların yazdıkları",
             "home": "Coworker'larınızın kendi klasörleri dışına ekledikleri",
-            "system": "Makinenin çalışması için gerekli"
+            "system": "İşletim sistemi, {brand} ve yüklü programlar"
         },
+        "systemSplit": "İşletim sistemi {os} · {brand} {rerun}",
         "parts": {
             "files": "Dosyalar",
             "database": "Veritabanı",

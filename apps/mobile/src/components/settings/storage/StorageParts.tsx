@@ -167,15 +167,18 @@ function KindRow({ total, storage, open, onToggle, onFree, canFree }: { total: S
     const theme = useTheme()
     const t = useTranslations('mobileSettings.storage')
     const format = useStorageFormat()
-    const locked = total.kind === 'system'
+    const home = total.kind === 'home'
+    // The hub keeps the folders of the home from a member who does not reach every Box.
+    const locked = total.kind === 'system' || (home && total.places.every(place => place.largest.length === 0))
+    const rerun = total.places[0]?.rerunBytes
     return (
         <View>
             <Pressable disabled={locked} onPress={onToggle} accessibilityRole="button" accessibilityState={{ expanded: open }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, backgroundColor: pressed ? theme.muted : 'transparent' })}>
                 <Icon name={KIND_ICON[total.kind]} size={18} color={storageKindColor(total.kind)} />
                 <View style={{ flex: 1, gap: 2 }}>
                     <AppText variant="body">{t(`kinds.${total.kind}`)}</AppText>
-                    <AppText variant="footnote" tone="muted" numberOfLines={1}>
-                        {t(`hints.${total.kind}`)}
+                    <AppText variant="footnote" tone="muted" numberOfLines={home || total.kind === 'system' ? undefined : 1}>
+                        {rerun ? t('systemSplit', { os: format.bytes(total.bytes - rerun), rerun: format.bytes(rerun) }) : t(`hints.${total.kind}`)}
                     </AppText>
                 </View>
                 <View style={{ alignItems: 'flex-end' }}>

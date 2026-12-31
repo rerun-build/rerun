@@ -178,8 +178,9 @@
             "caches": "Tệp tải về khi cài đặt, sẽ tải lại khi cần",
             "logs": "Những gì engine và các lệnh đã ghi",
             "home": "Do coworker của bạn thêm vào bên ngoài thư mục của họ",
-            "system": "Cần thiết để máy hoạt động"
+            "system": "Hệ điều hành, {brand} và các chương trình đã cài đặt"
         },
+        "systemSplit": "Hệ điều hành {os} · {brand} {rerun}",
         "parts": {
             "files": "Tệp",
             "database": "Cơ sở dữ liệu",

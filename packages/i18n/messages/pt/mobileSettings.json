@@ -178,8 +178,9 @@
             "caches": "Downloads de instalação, baixados de novo se preciso",
             "logs": "O que o engine e os comandos escreveram",
             "home": "Adicionados pelos seus coworkers fora das pastas deles",
-            "system": "Necessário para a máquina funcionar"
+            "system": "Sistema operacional, {brand} e programas instalados"
         },
+        "systemSplit": "Sistema operacional {os} · {brand} {rerun}",
         "parts": {
             "files": "Arquivos",
             "database": "Banco de dados",

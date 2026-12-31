@@ -178,8 +178,9 @@
             "caches": "Téléchargements d’installation, récupérés au besoin",
             "logs": "Ce qu’ont écrit l’engine et les commandes",
             "home": "Ajoutés par vos coworkers hors de leurs dossiers",
-            "system": "Nécessaire au fonctionnement de la machine"
+            "system": "Système d’exploitation, {brand} et programmes installés"
         },
+        "systemSplit": "Système d’exploitation {os} · {brand} {rerun}",
         "parts": {
             "files": "Fichiers",
             "database": "Base de données",

@@ -178,8 +178,9 @@
             "caches": "安装时下载的内容，需要时会重新获取",
             "logs": "引擎和命令写入的内容",
             "home": "由您的同事添加在各自文件夹之外",
-            "system": "运行机器所需"
+            "system": "操作系统、{brand} 和已安装的程序"
         },
+        "systemSplit": "操作系统 {os} · {brand} {rerun}",
         "parts": {
             "files": "文件",
             "database": "数据库",

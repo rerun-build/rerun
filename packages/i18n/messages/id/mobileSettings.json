@@ -178,8 +178,9 @@
             "caches": "Unduhan instalasi, diunduh lagi bila perlu",
             "logs": "Catatan dari engine dan perintah",
             "home": "Ditambahkan coworker Anda di luar folder mereka",
-            "system": "Diperlukan untuk menjalankan mesin"
+            "system": "Sistem operasi, {brand}, dan program yang terpasang"
         },
+        "systemSplit": "Sistem operasi {os} · {brand} {rerun}",
         "parts": {
             "files": "File",
             "database": "Database",

@@ -178,8 +178,9 @@
             "caches": "설치할 때 받은 파일, 필요하면 다시 받아요",
             "logs": "엔진과 명령이 남긴 기록",
             "home": "동료가 자기 폴더 밖에 추가한 항목",
-            "system": "머신 실행에 필요해요"
+            "system": "운영체제, {brand}, 설치된 프로그램"
         },
+        "systemSplit": "운영체제 {os} · {brand} {rerun}",
         "parts": {
             "files": "파일",
             "database": "데이터베이스",

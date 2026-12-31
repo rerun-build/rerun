@@ -178,8 +178,9 @@
             "caches": "Descărcări de instalare, preluate din nou la nevoie",
             "logs": "Ce au scris engine-ul și comenzile",
             "home": "Adăugate de coworkerii dumneavoastră în afara folderelor lor",
-            "system": "Necesar pentru funcționarea mașinii"
+            "system": "Sistemul de operare, {brand} și programele instalate"
         },
+        "systemSplit": "Sistem de operare {os} · {brand} {rerun}",
         "parts": {
             "files": "Fișiere",
             "database": "Bază de date",

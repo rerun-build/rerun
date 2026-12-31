@@ -167,6 +167,7 @@
         "preferences.linksBrowser": "Option of the \"Open links in\" setting: links open in the phone's own web browser (Safari, Chrome).",
         "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name.",
         "storage.grew": "Under a size: how much it grew over the last 7 days. {size} is already formatted, such as \"1.2 GB\".",
+        "storage.systemSplit": "Under the System row: what the operating system and the product ({brand}) each take. {os} and {rerun} are sizes already formatted, such as \"1.2 GB\".",
         "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden.",
         "computers.endsIn": "On a button: how long a coworker keeps its own approval mode. {count} is a number, {unit} is minute, hour or day.",
         "voice.preview": "Sentence said out loud by the voice {name} when the user taps it to hear it, as a coworker picking up a phone call would.",
@@ -225,8 +226,9 @@
             "caches": "Install downloads, fetched again when needed",
             "logs": "What the engine and the commands wrote",
             "home": "Added by your coworkers outside their own folders",
-            "system": "Needed to run the machine"
+            "system": "Operating system, {brand} and installed programs"
         },
+        "systemSplit": "Operating system {os} · {brand} {rerun}",
         "parts": {
             "files": "Files",
             "database": "Database",

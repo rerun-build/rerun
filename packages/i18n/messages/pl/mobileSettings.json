@@ -178,8 +178,9 @@
             "caches": "Pobrane instalatory, wrócą w razie potrzeby",
             "logs": "Zapisy silnika i poleceń",
             "home": "Dodane przez twoich coworkerów poza ich folderami",
-            "system": "Potrzebne do działania maszyny"
+            "system": "System operacyjny, {brand} i zainstalowane programy"
         },
+        "systemSplit": "System operacyjny {os} · {brand} {rerun}",
         "parts": {
             "files": "Pliki",
             "database": "Baza danych",

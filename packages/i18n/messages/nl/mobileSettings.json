@@ -178,8 +178,9 @@
             "caches": "Installatiedownloads, opnieuw opgehaald als dat nodig is",
             "logs": "Wat de engine en de opdrachten schreven",
             "home": "Door je coworkers buiten hun eigen mappen gezet",
-            "system": "Nodig om de machine te laten draaien"
+            "system": "Besturingssysteem, {brand} en geïnstalleerde programma's"
         },
+        "systemSplit": "Besturingssysteem {os} · {brand} {rerun}",
         "parts": {
             "files": "Bestanden",
             "database": "Database",

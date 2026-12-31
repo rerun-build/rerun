@@ -178,8 +178,9 @@
             "caches": "Stažené instalace, v případě potřeby se stáhnou znovu",
             "logs": "Co zapsaly engine a příkazy",
             "home": "Přidali je tvoji kolegové mimo své složky",
-            "system": "Nutné pro běh stroje"
+            "system": "Operační systém, {brand} a nainstalované programy"
         },
+        "systemSplit": "Operační systém {os} · {brand} {rerun}",
         "parts": {
             "files": "Soubory",
             "database": "Databáze",

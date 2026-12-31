@@ -178,8 +178,9 @@
             "caches": "Installations-Downloads, bei Bedarf neu geladen",
             "logs": "Was die Engine und die Befehle geschrieben haben",
             "home": "Von deinen Coworkern außerhalb ihrer Ordner abgelegt",
-            "system": "Für den Betrieb der Maschine nötig"
+            "system": "Betriebssystem, {brand} und installierte Programme"
         },
+        "systemSplit": "Betriebssystem {os} · {brand} {rerun}",
         "parts": {
             "files": "Dateien",
             "database": "Datenbank",

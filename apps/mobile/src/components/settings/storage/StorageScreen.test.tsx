@@ -70,6 +70,27 @@ describe('the Storage screen of the app', () => {
         expect(screen.getByText('Free 3.0 GB now')).toBeTruthy()
     })
 
+    it('sets what the coworkers left in the home apart from the system, to read only', async () => {
+        const base = view(true)
+        const places = [
+            ...base.storage!.places.filter(place => place.kind !== 'system'),
+            { id: 'home', kind: 'home' as const, bytes: 6 * GB, grewBytes: 0, largest: [{ path: '~/.local/torch/', bytes: 2 * GB, modifiedAt: new Date().toISOString(), folder: true, action: null, ref: null }], clearable: false },
+            { id: 'system', kind: 'system' as const, bytes: 4 * GB, grewBytes: 0, largest: [], clearable: false, rerunBytes: 1 * GB },
+        ]
+        jest.mocked(fetchMachineStorage).mockResolvedValue({ ...base, storage: { ...base.storage!, places } })
+        await render(<StorageScreen />)
+        expect(await screen.findByText('Operating system 3.0 GB · Rerun 1.0 GB')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Added by your coworkers outside their own folders'))
+        expect(screen.getByText('torch/')).toBeTruthy()
+        expect(screen.queryByLabelText(/^Delete torch/)).toBeNull()
+    })
+
+    it('says what the system holds where the machine does not tell the home apart', async () => {
+        jest.mocked(fetchMachineStorage).mockResolvedValue(view(true))
+        await render(<StorageScreen />)
+        expect(await screen.findByText('Operating system, Rerun and installed programs')).toBeTruthy()
+    })
+
     it('asks before clearing the caches, then frees them', async () => {
         jest.mocked(fetchMachineStorage).mockResolvedValue(view(true))
         jest.mocked(freeMachineStorage).mockResolvedValue(view(true))
