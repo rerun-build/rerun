@@ -76,7 +76,6 @@
         "notchIslandSounds": "Звуки острова",
         "notchIslandSoundsHint": "Короткий звук, когда коллеге нужны вы или он закончил задачу.",
         "reduceMotionOnBattery": "Меньше анимации на батарее",
-        "reduceMotionOnBatteryHint": "Анимации отключаются, пока компьютер работает от батареи, и возвращаются после подключения к зарядке.",
         "animateWhenUnfocused": "Анимация в фоне",
         "animateWhenUnfocusedHint": "Пока впереди другое приложение.",
         "links": "Открытие ссылок",

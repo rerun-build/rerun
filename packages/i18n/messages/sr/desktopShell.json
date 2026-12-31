@@ -76,7 +76,6 @@
         "notchIslandSounds": "Звуци острва",
         "notchIslandSoundsHint": "Кратак звук када те колега треба или заврши задатак.",
         "reduceMotionOnBattery": "Мање анимација на батерији",
-        "reduceMotionOnBatteryHint": "Анимације стају док овај рачунар ради на батерији, а враћају се када га прикључиш на струју.",
         "animateWhenUnfocused": "Анимације у позадини",
         "animateWhenUnfocusedHint": "Док је друга апликација у првом плану.",
         "links": "Отварање линкова",

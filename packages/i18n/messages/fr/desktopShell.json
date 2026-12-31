@@ -76,7 +76,6 @@
         "notchIslandSounds": "Sons de l’île",
         "notchIslandSoundsHint": "Un court son quand un coworker a besoin de vous ou termine une tâche.",
         "reduceMotionOnBattery": "Réduire les animations sur batterie",
-        "reduceMotionOnBatteryHint": "Les animations s’arrêtent quand cet ordinateur est sur batterie, et reviennent dès qu’il est branché.",
         "animateWhenUnfocused": "Animer en arrière-plan",
         "animateWhenUnfocusedHint": "Quand une autre app est au premier plan.",
         "links": "Ouvrir les liens",

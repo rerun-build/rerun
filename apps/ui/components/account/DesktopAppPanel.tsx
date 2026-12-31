@@ -109,12 +109,6 @@ export function DesktopAppPanel() {
                         {settings.notchIsland && settings.notchIslandSounds !== undefined && (
                             <PanelToggle id="desktop-notch-island-sounds" title={t('notchIslandSounds')} description={t('notchIslandSoundsHint')} checked={settings.notchIslandSounds} onCheckedChange={(notchIslandSounds) => void change({ notchIslandSounds })} />
                         )}
-                        {settings.reduceMotionOnBattery !== undefined && (
-                            <PanelToggle id="desktop-reduce-motion-on-battery" title={t('reduceMotionOnBattery')} description={t('reduceMotionOnBatteryHint')} checked={settings.reduceMotionOnBattery} onCheckedChange={(reduceMotionOnBattery) => void change({ reduceMotionOnBattery })} />
-                        )}
-                        {settings.animateWhenUnfocused !== undefined && (
-                            <PanelToggle id="desktop-animate-when-unfocused" title={t('animateWhenUnfocused')} description={t('animateWhenUnfocusedHint')} checked={settings.animateWhenUnfocused} onCheckedChange={(animateWhenUnfocused) => void change({ animateWhenUnfocused })} />
-                        )}
                         {shell.platform !== 'mac' && (
                             <PanelToggle id="desktop-close-to-tray" title={t('closeToTray')} description={t('closeToTrayHint', { app: desktopAppName() })} checked={settings.closeToTray} onCheckedChange={(closeToTray) => void change({ closeToTray })} />
                         )}

@@ -4,6 +4,7 @@ import { ThemeToggle } from '@rerun/ui/theme'
 import { PanelList, PanelSection, useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
+import { DesktopAnimationFields } from '@/components/account/DesktopAnimationFields'
 import { SidebarListField } from '@/components/account/SidebarListField'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { HolidayThemeField } from '@/components/settings/HolidayThemeField'
@@ -93,6 +94,7 @@ export function DisplayPanel() {
             <PanelSection label={t('animations')}>
                 <PanelList>
                     <ReduceMotionField />
+                    {desktop && <DesktopAnimationFields />}
                     <HolidayThemeField />
                 </PanelList>
             </PanelSection>
