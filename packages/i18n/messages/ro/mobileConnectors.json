@@ -154,6 +154,11 @@
         "reconnect": "Conectați-vă din nou",
         "addSlot": "Adăugați un cont",
         "addSlotOnWeb": "Adăugați un cont de pe {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Păstrați locul?} few {Păstrați cele # locuri?} other {Păstrați cele # de locuri?}}",
+            "body": "{count, plural, one {Nu se mai încheie pe {date}: este facturat din nou de la acea dată, pe {host}.} few {Nu se mai încheie pe {date}: sunt facturate din nou de la acea dată, pe {host}.} other {Nu se mai încheie pe {date}: sunt facturate din nou de la acea dată, pe {host}.}}",
+            "confirm": "Păstrați și conectați"
+        },
         "subscribe": "Alegeți un plan",
         "askAdmin": "Un administrator conectează conturile",
         "askAdminToBuy": "Cereți un cont unui administrator",

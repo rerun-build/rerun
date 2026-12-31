@@ -54,6 +54,9 @@ export const paidAppViewSchema = z.object({
     allowance: z.enum(PAID_APP_ALLOWANCES),
     // The free days of the subscriber trial still running.
     trialEndsAt: z.string().nullable(),
+    // Slots set to end that the next account puts back on the bill, all apps together: agreed to before it
+    // connects. Null when it bills nothing again, absent from an older hub.
+    resumes: z.object({ slots: z.number(), endsAt: z.string() }).nullish(),
     // The caller's role connects and removes the workspace's accounts.
     canConnect: z.boolean(),
     connections: z.array(paidAppConnectionSchema),

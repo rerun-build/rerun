@@ -154,6 +154,11 @@
         "reconnect": "再度サインイン",
         "addSlot": "アカウントを追加",
         "addSlotOnWeb": "{host}からアカウントを追加してください",
+        "keepSlots": {
+            "title": "{count, plural, other {#件の枠を継続しますか？}}",
+            "body": "{count, plural, other {{date}に終了しなくなり、その日から{host}で再び請求されます。}}",
+            "confirm": "継続して接続"
+        },
         "subscribe": "プランを選ぶ",
         "askAdmin": "アカウントは管理者が接続します",
         "askAdminToBuy": "アカウントの追加を管理者に依頼してください",

@@ -12240,6 +12240,22 @@
                                         "paused": {
                                             "type": "boolean"
                                         },
+                                        "resumes": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "endsAt": {
+                                                    "type": "string"
+                                                },
+                                                "slots": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "slots",
+                                                "endsAt"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "slack": {
                                             "nullable": true,
                                             "properties": {

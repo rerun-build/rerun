@@ -154,6 +154,11 @@
         "reconnect": "重新登录",
         "addSlot": "添加账号",
         "addSlotOnWeb": "请从 {host} 添加账号",
+        "keepSlots": {
+            "title": "{count, plural, other {保留您的 # 个名额？}}",
+            "body": "{count, plural, other {不再于 {date} 结束：从该日起在 {host} 上重新计费。}}",
+            "confirm": "保留并连接"
+        },
         "subscribe": "选择方案",
         "askAdmin": "由管理员连接账号",
         "askAdminToBuy": "请管理员添加账号",

@@ -154,6 +154,11 @@
         "reconnect": "Đăng nhập lại",
         "addSlot": "Thêm tài khoản",
         "addSlotOnWeb": "Hãy thêm tài khoản từ {host}",
+        "keepSlots": {
+            "title": "{count, plural, other {Giữ # slot của bạn?}}",
+            "body": "{count, plural, other {Slot không còn kết thúc vào {date}: tính phí trở lại kể từ ngày đó, trên {host}.}}",
+            "confirm": "Giữ và kết nối"
+        },
         "subscribe": "Chọn gói",
         "askAdmin": "Quản trị viên sẽ kết nối các tài khoản",
         "askAdminToBuy": "Nhờ quản trị viên thêm tài khoản",

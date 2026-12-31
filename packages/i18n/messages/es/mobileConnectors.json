@@ -154,6 +154,11 @@
         "reconnect": "Iniciar sesión de nuevo",
         "addSlot": "Añadir una cuenta",
         "addSlotOnWeb": "Añade una cuenta desde {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {¿Conservar tu espacio?} many {¿Conservar tus # espacios?} other {¿Conservar tus # espacios?}}",
+            "body": "{count, plural, one {Ya no termina el {date}: a partir de entonces se vuelve a cobrar en {host}.} many {Ya no terminan el {date}: a partir de entonces se vuelven a cobrar en {host}.} other {Ya no terminan el {date}: a partir de entonces se vuelven a cobrar en {host}.}}",
+            "confirm": "Conservar y conectar"
+        },
         "subscribe": "Elegir un plan",
         "askAdmin": "Un admin conecta las cuentas",
         "askAdminToBuy": "Pide a un admin que añada una cuenta",

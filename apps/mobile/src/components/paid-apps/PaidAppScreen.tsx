@@ -1,11 +1,12 @@
 import { appNeedsSlot, FOREMAN_AGENT_ID, TRIAL_DAYS, type BoardAgent, type PaidAppConnection, type PaidAppLinkCode } from '@rerun/contracts'
+import { formatDate } from '@rerun/i18n/format'
 import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ScrollView, View } from 'react-native'
+import { Alert, ScrollView, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import {
     addCoworkerToSlack,
@@ -389,6 +390,7 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, reading, readF
     const t = useTranslations('mobileConnectors.paidApp')
     const { billing, failed: billingFailed } = useStoreBilling()
     const canBuy = useCan('workspace.billing')
+    const locale = useLocale()
     const next = nextStep(view)
     const lendable = agentId ? lendableAccounts(view) : view.connections
     const own = agentId && isCoworkerApp(view.app) ? coworkerConnectionOf(view, agentId) : null
@@ -403,6 +405,17 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, reading, readF
             { label: t('disconnect'), run: () => onDisconnect(connection) },
         ]
         showActionSheet({ title: connection.label ?? view.name, options: [...choices.map(choice => choice.label), t('cancel')], cancelButtonIndex: choices.length, destructiveButtonIndex: choices.length - 1 }, index => choices[index]?.run())
+    }
+
+    // Slots set to end are billed again once an account fills one: agreed to first, as on the web.
+    const connect = () => {
+        const { resumes } = view
+        if (!resumes) return onConnect()
+        const date = formatDate(resumes.endsAt, locale, { month: 'long', day: 'numeric' })
+        Alert.alert(t('keepSlots.title', { count: resumes.slots }), t('keepSlots.body', { count: resumes.slots, date, host: webHost }), [
+            { text: t('cancel'), style: 'cancel' },
+            { text: t('keepSlots.confirm'), onPress: onConnect },
+        ])
     }
 
     const action = (() => {
@@ -437,7 +450,7 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, reading, readF
                 })
             return <Button label={t('telegram.give')} size="lg" symbol="plus" onPress={pick} disabled={busy !== null} />
         }
-        return <Button label={view.app === 'slack' ? t('slack.setUp') : t('connect')} size="lg" symbol="plus" onPress={onConnect} disabled={busy !== null} />
+        return <Button label={view.app === 'slack' ? t('slack.setUp') : t('connect')} size="lg" symbol="plus" onPress={connect} disabled={busy !== null} />
     })()
     const trial = next === 'connect' ? (view.allowance === 'subscriber_trial' ? t('trial', { days: TRIAL_DAYS }) : view.allowance === 'workspace_trial_slot' ? t('inTrial') : null) : null
 

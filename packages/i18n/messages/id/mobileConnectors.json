@@ -154,6 +154,11 @@
         "reconnect": "Masuk lagi",
         "addSlot": "Tambah akun",
         "addSlotOnWeb": "Tambah akun di {host}",
+        "keepSlots": {
+            "title": "{count, plural, other {Pertahankan # slot Anda?}}",
+            "body": "{count, plural, other {Slot tidak lagi berakhir pada {date}: ditagih lagi mulai saat itu, di {host}.}}",
+            "confirm": "Pertahankan dan hubungkan"
+        },
         "subscribe": "Pilih paket",
         "askAdmin": "Admin yang menghubungkan akun",
         "askAdminToBuy": "Minta admin menambah akun",

@@ -154,6 +154,11 @@
         "reconnect": "Erneut anmelden",
         "addSlot": "Konto hinzufügen",
         "addSlotOnWeb": "Konto über {host} hinzufügen",
+        "keepSlots": {
+            "title": "{count, plural, one {Deinen Platz behalten?} other {Deine # Plätze behalten?}}",
+            "body": "{count, plural, one {Er endet nicht mehr am {date}: ab dann wird er wieder auf {host} abgerechnet.} other {Sie enden nicht mehr am {date}: ab dann werden sie wieder auf {host} abgerechnet.}}",
+            "confirm": "Behalten und verbinden"
+        },
         "subscribe": "Tarif wählen",
         "askAdmin": "Ein Admin verbindet die Konten",
         "askAdminToBuy": "Bitte einen Admin, ein Konto hinzuzufügen",

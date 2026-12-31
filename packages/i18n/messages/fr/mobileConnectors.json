@@ -154,6 +154,11 @@
         "reconnect": "Se reconnecter",
         "addSlot": "Ajouter un compte",
         "addSlotOnWeb": "Ajoutez un compte depuis {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Garder votre emplacement ?} many {Garder vos # emplacements ?} other {Garder vos # emplacements ?}}",
+            "body": "{count, plural, one {Il ne prend plus fin le {date} : il est de nouveau facturé à partir de cette date, sur {host}.} many {Ils ne prennent plus fin le {date} : ils sont de nouveau facturés à partir de cette date, sur {host}.} other {Ils ne prennent plus fin le {date} : ils sont de nouveau facturés à partir de cette date, sur {host}.}}",
+            "confirm": "Garder et connecter"
+        },
         "subscribe": "Choisir un plan",
         "askAdmin": "Un admin connecte les comptes",
         "askAdminToBuy": "Demandez à un admin d’ajouter un compte",

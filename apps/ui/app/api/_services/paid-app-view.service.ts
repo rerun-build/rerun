@@ -33,6 +33,7 @@ export async function getPaidAppView(ctx: WorkspaceContext, slug: AppSlug): Prom
         paused: overview.paused,
         allowance: overview.allowance,
         trialEndsAt: overview.subscriberTrialEndsAt,
+        resumes: overview.resumes && overview.slotsEndAt ? { slots: overview.resumes.slots, endsAt: overview.slotsEndAt } : null,
         canConnect: contextCan(ctx, 'apps.paid'),
         connections: overview.connections.flatMap(connection =>
             connection.status === 'deleted' ? [] : [{ id: connection.id, label: connection.label, status: connection.status, agents: connection.agents.map(agent => ({ ...agent, id: addressOf(agent.id) })) }],

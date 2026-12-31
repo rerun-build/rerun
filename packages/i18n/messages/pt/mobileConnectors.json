@@ -154,6 +154,11 @@
         "reconnect": "Entrar novamente",
         "addSlot": "Adicionar uma conta",
         "addSlotOnWeb": "Adicione uma conta em {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Manter sua vaga?} many {Manter suas # vagas?} other {Manter suas # vagas?}}",
+            "body": "{count, plural, one {Ela não termina mais em {date}: volta a ser cobrada a partir dessa data, em {host}.} many {Elas não terminam mais em {date}: voltam a ser cobradas a partir dessa data, em {host}.} other {Elas não terminam mais em {date}: voltam a ser cobradas a partir dessa data, em {host}.}}",
+            "confirm": "Manter e conectar"
+        },
         "subscribe": "Escolher um plano",
         "askAdmin": "Um administrador conecta as contas",
         "askAdminToBuy": "Peça uma conta a um administrador",

@@ -154,6 +154,11 @@
         "reconnect": "重新登入",
         "addSlot": "新增帳號",
         "addSlotOnWeb": "請從 {host} 新增帳號",
+        "keepSlots": {
+            "title": "{count, plural, other {要保留您的 # 個名額嗎？}}",
+            "body": "{count, plural, other {不會再於 {date} 到期：自該日起在 {host} 上重新計費。}}",
+            "confirm": "保留並連結"
+        },
         "subscribe": "選擇方案",
         "askAdmin": "由管理員連結帳號",
         "askAdminToBuy": "請管理員新增帳號",

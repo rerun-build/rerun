@@ -154,6 +154,11 @@
         "reconnect": "Zaloguj ponownie",
         "addSlot": "Dodaj konto",
         "addSlotOnWeb": "Dodaj konto na {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Zachować miejsce?} few {Zachować # miejsca?} many {Zachować # miejsc?} other {Zachować # miejsca?}}",
+            "body": "{count, plural, one {Nie wygaśnie już {date}: od tego dnia opłata jest znów naliczana na {host}.} few {Nie wygasną już {date}: od tego dnia opłata jest znów naliczana na {host}.} many {Nie wygasną już {date}: od tego dnia opłata jest znów naliczana na {host}.} other {Nie wygasną już {date}: od tego dnia opłata jest znów naliczana na {host}.}}",
+            "confirm": "Zachowaj i połącz"
+        },
         "subscribe": "Wybierz plan",
         "askAdmin": "Konta łączy administrator",
         "askAdminToBuy": "Poproś administratora o nowe konto",

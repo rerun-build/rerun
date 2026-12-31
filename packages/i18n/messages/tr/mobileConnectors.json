@@ -154,6 +154,11 @@
         "reconnect": "Yeniden giriş yapın",
         "addSlot": "Hesap ekleyin",
         "addSlotOnWeb": "{host} üzerinden hesap ekleyin",
+        "keepSlots": {
+            "title": "{count, plural, one {Yeriniz kalsın mı?} other {# yeriniz kalsın mı?}}",
+            "body": "{count, plural, one {Artık {date} tarihinde bitmiyor: o tarihten itibaren {host} üzerinden yeniden ücretlendirilir.} other {Artık {date} tarihinde bitmiyorlar: o tarihten itibaren {host} üzerinden yeniden ücretlendirilir.}}",
+            "confirm": "Tut ve bağla"
+        },
         "subscribe": "Plan seçin",
         "askAdmin": "Hesapları bir yönetici bağlar",
         "askAdminToBuy": "Bir yöneticiden hesap eklemesini isteyin",

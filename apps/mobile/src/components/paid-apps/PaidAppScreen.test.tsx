@@ -1,6 +1,7 @@
 import type { PaidAppView, StoreBilling } from '@rerun/contracts'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { router } from 'expo-router'
+import { Alert } from 'react-native'
 
 import { checkPaidAppSignIn, lendPaidAppAccount, linkWhatsapp, readPaidApp, signInToLinkedin } from '@/api/paid-apps'
 import { showActionSheet } from '@/components/ui/system-dialogs'
@@ -149,6 +150,22 @@ describe('a paid app on the phone', () => {
         await screen.findByText('Ada Lovelace connected')
         expect(checkPaidAppSignIn).toHaveBeenCalledWith(CALLER, 'linkedin', 'c1', '123456')
         expect(lendPaidAppAccount).toHaveBeenCalledWith(CALLER, 'linkedin', 'a1', 'c1')
+    })
+
+    it('asks before slots set to end are billed again, and connects once it is agreed to', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+        jest.mocked(readPaidApp).mockResolvedValue(view({ resumes: { slots: 2, endsAt: '2027-01-03T12:00:00Z' } }))
+        await render(<PaidAppScreen app="linkedin" agentId={null} icon={null} onClose={jest.fn()} />)
+
+        await fireEvent.press(await screen.findByLabelText('Connect an account'))
+        expect(alert).toHaveBeenCalledWith('Keep your 2 slots?', 'They no longer end on January 3: billed again from then on, on rerun.build.', expect.any(Array))
+        expect(screen.queryByLabelText('Email')).toBeNull()
+
+        const buttons = alert.mock.calls[0][2] ?? []
+        expect(buttons.map(button => button.text)).toEqual(['Cancel', 'Keep and connect'])
+        await act(async () => buttons[1].onPress?.())
+        expect(await screen.findByLabelText('Email')).toBeTruthy()
+        alert.mockRestore()
     })
 
     it('links a WhatsApp number with the pairing code it shows', async () => {

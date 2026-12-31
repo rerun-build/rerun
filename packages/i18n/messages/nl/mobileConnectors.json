@@ -154,6 +154,11 @@
         "reconnect": "Opnieuw inloggen",
         "addSlot": "Account toevoegen",
         "addSlotOnWeb": "Voeg een account toe via {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Je plek houden?} other {Je # plekken houden?}}",
+            "body": "{count, plural, one {Hij eindigt niet meer op {date}: vanaf dan weer in rekening gebracht op {host}.} other {Ze eindigen niet meer op {date}: vanaf dan weer in rekening gebracht op {host}.}}",
+            "confirm": "Houden en koppelen"
+        },
         "subscribe": "Kies een abonnement",
         "askAdmin": "Een beheerder koppelt de accounts",
         "askAdminToBuy": "Vraag een beheerder om een account",

@@ -154,6 +154,11 @@
         "reconnect": "Sign in again",
         "addSlot": "Add an account",
         "addSlotOnWeb": "Add an account on {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Keep your slot?} other {Keep your # slots?}}",
+            "body": "{count, plural, one {It no longer ends on {date}: billed again from then on, on {host}.} other {They no longer end on {date}: billed again from then on, on {host}.}}",
+            "confirm": "Keep and connect"
+        },
         "subscribe": "Choose a plan",
         "askAdmin": "An admin connects the accounts",
         "askAdminToBuy": "Ask an admin to add an account",
@@ -263,6 +268,8 @@
     },
     "_context": {
         "paidApp.askAdminToBuy": "Every paid account slot of the app is used, and this person may connect accounts but not pay for a new slot. Shown instead of the Add an account button.",
+        "paidApp.keepSlots.title": "Confirmation shown when an account is connected while the customer's slots (one slot holds one account) are set to end: they stay, and so does their monthly charge. {count} is how many slots stay.",
+        "paidApp.keepSlots.body": "\"It\" and \"they\" are the slots. {date} is the day they were going to end, {host} the web address of the Rerun server, where they are billed.",
         "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts.",
         "naming.work": "A suggested name for a connected account, such as a work Gmail. One short word.",
         "naming.personal": "A suggested name for a connected account, such as a personal Gmail. One short word.",

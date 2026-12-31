@@ -154,6 +154,11 @@
         "reconnect": "Přihlásit se znovu",
         "addSlot": "Přidat účet",
         "addSlotOnWeb": "Přidat účet na {host}",
+        "keepSlots": {
+            "title": "{count, plural, one {Ponechat slot?} few {Ponechat # sloty?} many {Ponechat # slotu?} other {Ponechat # slotů?}}",
+            "body": "{count, plural, one {{date} už neskončí: od té doby se znovu účtuje na {host}.} few {{date} už neskončí: od té doby se znovu účtují na {host}.} many {{date} už neskončí: od té doby se znovu účtují na {host}.} other {{date} už neskončí: od té doby se znovu účtují na {host}.}}",
+            "confirm": "Ponechat a připojit"
+        },
         "subscribe": "Vybrat tarif",
         "askAdmin": "Účty připojuje správce",
         "askAdminToBuy": "Požádej správce o přidání účtu",

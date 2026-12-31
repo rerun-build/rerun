@@ -113,6 +113,13 @@ describe('a paid app on the phone', { timeout: 30_000 }, () => {
         expect(view).toMatchObject({ app: 'linkedin', allowance: 'buy_slot', canConnect: true, slack: null, connections: [{ id: CONNECTION, status: 'connected', agents: [{ id: COWORKER }] }] })
     })
 
+    it('reads the slots set to end that the next account puts back on the bill', async () => {
+        apps.getAppsOverview.mockResolvedValue(overview({ allowance: 'free_slot', lifetime: true, slotsEndAt: '2027-01-03T12:00:00.000Z', resumes: { slots: 2, priceCents: 1800 } }))
+        const { GET } = await import('@/app/api/v1/apps/[app]/route')
+        const view = (await expectContract(mobileApi.getPaidApp, await callRoute(GET, mobileApi.getPaidApp, { params: { app: 'linkedin' } }))) as PaidAppView
+        expect(view.resumes).toEqual({ slots: 2, endsAt: '2027-01-03T12:00:00.000Z' })
+    })
+
     it('calls the Chief of Staff by the address the phone reaches it by', async () => {
         const base = overview()
         apps.getAppsOverview.mockResolvedValue(overview({ connections: [{ ...base.connections[0], agents: [{ id: COWORKER, name: 'Rerun Socials' }, { id: CHIEF_OF_STAFF, name: 'Chief of Staff' }] }] }))
