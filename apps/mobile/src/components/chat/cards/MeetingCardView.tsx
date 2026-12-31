@@ -1,7 +1,7 @@
 import { isMeetingOngoing, isMeetingPlanned, isMeetingSettled, MEETING_PROVIDER_NAMES, meetingOfStarted, meetingStepTone, type MachineSize, type Meeting, type MeetingProvider, type MeetingStepTone, type StartedMeeting } from '@rerun/contracts'
 import { formatDuration, messageTime } from '@rerun/i18n/format'
 import { Image } from 'expo-image'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Alert, Linking, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 import { useLocale, useTranslations } from 'use-intl'
@@ -151,25 +151,20 @@ export function MeetingCardView({ started }: { started: StartedMeeting }) {
     const [gone, setGone] = useState(false)
     const [busy, setBusy] = useState(false)
 
-    // A meeting the hub no longer finds (the coworker was deleted, its engine replaced) is not read again.
-    const read = useCallback(async () => {
-        if (!caller) return
-        try {
-            setMeeting(await fetchMeeting(caller, started.agentId, started.meetingId))
-        } catch (error) {
-            if (error instanceof ApiError && error.status === 404) setGone(true)
-        }
-    }, [caller, started.agentId, started.meetingId])
-
     const shown = meeting ?? meetingOfStarted(started)
     const settled = gone || (meeting !== null && isMeetingSettled(meeting))
     const pollMs = isMeetingPlanned(started, shown) ? PLANNED_POLL_MS : POLL_MS
     useEffect(() => {
-        if (settled) return
+        if (settled || !caller) return
+        // A meeting the hub no longer finds (the coworker was deleted, its engine replaced) is not read again.
+        const read = () =>
+            fetchMeeting(caller, started.agentId, started.meetingId).then(setMeeting, (error: unknown) => {
+                if (error instanceof ApiError && error.status === 404) setGone(true)
+            })
         void read()
         const timer = setInterval(() => void read(), pollMs)
         return () => clearInterval(timer)
-    }, [read, settled, pollMs])
+    }, [caller, started.agentId, started.meetingId, settled, pollMs])
 
     const act = async (action: 'leave' | 'retry') => {
         if (!caller) return

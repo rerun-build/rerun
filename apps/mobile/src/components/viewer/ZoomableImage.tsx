@@ -36,12 +36,12 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
 
     useEffect(() => {
         if (active) return
-        scale.value = 1
-        savedScale.value = 1
-        x.value = 0
-        y.value = 0
-        savedX.value = 0
-        savedY.value = 0
+        scale.set(1)
+        savedScale.set(1)
+        x.set(0)
+        y.set(0)
+        savedX.set(0)
+        savedY.set(0)
     }, [active, scale, savedScale, x, y, savedX, savedY])
 
     const clampTranslation = (value: number, size: number, zoom: number) => {
@@ -57,17 +57,17 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
 
     const pinch = Gesture.Pinch()
         .onUpdate(event => {
-            scale.value = Math.min(MAX_SCALE, Math.max(1, savedScale.value * event.scale))
+            scale.set(Math.min(MAX_SCALE, Math.max(1, savedScale.get() * event.scale)))
         })
         .onEnd(() => {
-            savedScale.value = scale.value
-            if (scale.value <= 1.01) {
-                x.value = withTiming(0)
-                y.value = withTiming(0)
-                savedX.value = 0
-                savedY.value = 0
+            savedScale.set(scale.get())
+            if (scale.get() <= 1.01) {
+                x.set(withTiming(0))
+                y.set(withTiming(0))
+                savedX.set(0)
+                savedY.set(0)
             }
-            settle(scale.value)
+            settle(scale.get())
         })
 
     // Zoomed in, a drag moves the photo; at its own size, a vertical drag takes it away.
@@ -75,25 +75,25 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
         .activeOffsetY([-12, 12])
         .failOffsetX([-24, 24])
         .onUpdate(event => {
-            if (savedScale.value > 1.01) {
-                x.value = clampTranslation(savedX.value + event.translationX, width, scale.value)
-                y.value = clampTranslation(savedY.value + event.translationY, height, scale.value)
+            if (savedScale.get() > 1.01) {
+                x.set(clampTranslation(savedX.get() + event.translationX, width, scale.get()))
+                y.set(clampTranslation(savedY.get() + event.translationY, height, scale.get()))
                 return
             }
-            dismissY.value = Math.max(0, event.translationY)
-            runOnJS(onDrag)(Math.min(1, dismissY.value / (DISMISS_DISTANCE * 2)))
+            dismissY.set(Math.max(0, event.translationY))
+            runOnJS(onDrag)(Math.min(1, dismissY.get() / (DISMISS_DISTANCE * 2)))
         })
         .onEnd(() => {
-            if (savedScale.value > 1.01) {
-                savedX.value = x.value
-                savedY.value = y.value
+            if (savedScale.get() > 1.01) {
+                savedX.set(x.get())
+                savedY.set(y.get())
                 return
             }
-            if (dismissY.value > DISMISS_DISTANCE) {
+            if (dismissY.get() > DISMISS_DISTANCE) {
                 runOnJS(onDismiss)()
                 return
             }
-            dismissY.value = withSpring(0)
+            dismissY.set(withSpring(0))
             runOnJS(onDrag)(0)
         })
 
@@ -101,36 +101,36 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
     const zoomedPan = Gesture.Pan()
         .manualActivation(true)
         .onTouchesMove((_, manager) => {
-            if (savedScale.value > 1.01) manager.activate()
+            if (savedScale.get() > 1.01) manager.activate()
             else manager.fail()
         })
         .onUpdate(event => {
-            x.value = clampTranslation(savedX.value + event.translationX, width, scale.value)
-            y.value = clampTranslation(savedY.value + event.translationY, height, scale.value)
+            x.set(clampTranslation(savedX.get() + event.translationX, width, scale.get()))
+            y.set(clampTranslation(savedY.get() + event.translationY, height, scale.get()))
         })
         .onEnd(() => {
-            savedX.value = x.value
-            savedY.value = y.value
+            savedX.set(x.get())
+            savedY.set(y.get())
         })
 
     const doubleTap = Gesture.Tap()
         .numberOfTaps(2)
         .onEnd(event => {
-            const zoomIn = savedScale.value <= 1.01
+            const zoomIn = savedScale.get() <= 1.01
             const next = zoomIn ? DOUBLE_TAP_SCALE : 1
             const targetX = zoomIn ? clampTranslation((width / 2 - event.x) * (next - 1), width, next) : 0
             const targetY = zoomIn ? clampTranslation((height / 2 - event.y) * (next - 1), height, next) : 0
-            scale.value = withTiming(next)
-            x.value = withTiming(targetX)
-            y.value = withTiming(targetY)
-            savedScale.value = next
-            savedX.value = targetX
-            savedY.value = targetY
+            scale.set(withTiming(next))
+            x.set(withTiming(targetX))
+            y.set(withTiming(targetY))
+            savedScale.set(next)
+            savedX.set(targetX)
+            savedY.set(targetY)
             settle(next)
         })
 
     const style = useAnimatedStyle(() => ({
-        transform: [{ translateX: x.value }, { translateY: y.value + dismissY.value }, { scale: scale.value * (1 - Math.min(0.25, dismissY.value / 1600)) }],
+        transform: [{ translateX: x.get() }, { translateY: y.get() + dismissY.get() }, { scale: scale.get() * (1 - Math.min(0.25, dismissY.get() / 1600)) }],
     }))
 
     return (

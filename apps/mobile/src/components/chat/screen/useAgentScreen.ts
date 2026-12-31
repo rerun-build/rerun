@@ -68,6 +68,12 @@ export function useAgentScreen(agentId: string, enabled: boolean): AgentScreen {
     }, [accessToken, workspaceId])
     const signedIn = accessToken !== null && workspaceId !== null
     const [attempt, setAttempt] = useState(0)
+    // Enabled again, the screen starts from a connection never seen: the last one's socket is gone.
+    const [wasEnabled, setWasEnabled] = useState(enabled)
+    if (enabled !== wasEnabled) {
+        setWasEnabled(enabled)
+        if (!enabled) setAttempt(count => count + 1)
+    }
     const key = enabled && signedIn ? `${agentId}#${attempt}` : null
     const [connection, setConnection] = useState<Connection>({ key: null, status: 'loading', uri: null })
     const current = connection.key === key ? connection : { key, status: 'loading' as const, uri: null }
@@ -90,11 +96,8 @@ export function useAgentScreen(agentId: string, enabled: boolean): AgentScreen {
         }
     }, [agentId, key, frames])
 
-    // Enabled again, the screen starts from a connection never seen: the last one's socket is gone.
     useEffect(() => {
-        if (enabled) return
-        reconnects.current = 0
-        setAttempt(count => count + 1)
+        if (!enabled) reconnects.current = 0
     }, [enabled])
 
     const onMessage = useCallback(

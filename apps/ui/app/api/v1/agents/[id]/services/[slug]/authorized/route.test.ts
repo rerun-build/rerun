@@ -39,7 +39,8 @@ describe('POST /api/v1/agents/[id]/services/[slug]/authorized', () => {
 
         expect(res.status).toBe(204)
         expect(claimSignIn).toHaveBeenCalledWith('row-1', { agentId: 'agent-1', workspaceId: 7, userId: 'user-1' })
-        expect(putMcpToken).toHaveBeenCalledWith({ baseUrl: 'https://engine.test', apiKey: null }, 'engine-agent', 'acme', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', tokenEndpoint: 'https://acme.test/token', clientId: 'client-1', clientSecret: 'secret-1' }))
+        expect(putMcpToken).toHaveBeenCalledWith({ baseUrl: 'https://engine.test', apiKey: null }, 'engine-agent', 'acme', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', tokenEndpoint: 'https://acme.test/token', clientId: 'client-1', hubRefresh: true }))
+        expect(JSON.stringify(putMcpToken.mock.calls)).not.toContain('secret-1')
         expect(markManagedAuthorized).toHaveBeenCalledWith('agent-1', 'acme', 'me@acme.test', ACTOR)
     })
 

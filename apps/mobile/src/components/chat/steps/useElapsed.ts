@@ -6,13 +6,18 @@ import { useEffect, useRef, useState } from 'react'
 // done when it mounted, so a transcript read later shows no stray timer.
 export function useElapsed(active: boolean): number | undefined {
     const [seconds, setSeconds] = useState<number | undefined>(undefined)
+    const [wasActive, setWasActive] = useState(false)
     const startRef = useRef<number | null>(null)
+
+    if (active !== wasActive) {
+        setWasActive(active)
+        if (active) setSeconds(0)
+    }
 
     useEffect(() => {
         if (active) {
             const start = Date.now()
             startRef.current = start
-            setSeconds(0)
             const id = setInterval(() => setSeconds(elapsedSince(start)), 100)
             return () => clearInterval(id)
         }

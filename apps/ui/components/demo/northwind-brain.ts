@@ -26,6 +26,7 @@ import {
     type BrainProposalEdits,
 } from '@/app/api/_actions/brain.actions'
 import type { BootParts } from '@/app/api/bootstrap/parts'
+import { isAdminMembership } from '@/lib/auth/role-permissions'
 import { brainSlugify } from '@/lib/brain/labels'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 import type { BrainPageDetail } from '@/lib/engine/client'
@@ -424,7 +425,7 @@ export const BRAIN_BOOT = {
     brainPage: slug => pageOf(slug ?? ''),
     brainProposalList: openProposals,
     brainProposals: () => openProposals().length,
-    brainAccess: () => ({ members: TEAMMATES.map(({ userId, name, role }) => ({ id: userId, name, photo: null, reaches: 'all', readsAll: role === 'admin' })) }),
+    brainAccess: () => ({ members: TEAMMATES.map(({ userId, name, role }) => ({ id: userId, name, photo: null, reaches: 'all', readsAll: isAdminMembership({ role }) })) }),
 } satisfies Partial<{ [K in keyof BootParts]: (id: string | null) => BootParts[K] }>
 
 export const BRAIN_ACTIONS: DemoBackend['actions'] = [

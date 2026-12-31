@@ -23,7 +23,9 @@ vi.mock('@/hooks/useInboxPeek', () => ({ useInboxPeek: () => ({ peek: peeked.pee
 
 const { CoworkerGlanceCard } = await import('./CoworkerGlance')
 
-const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
+// One clock for the whole file: two cards of the same age keep the order they are given in.
+const NOW = Date.now()
+const minutesAgo = (minutes: number) => new Date(NOW - minutes * 60_000).toISOString()
 const item = (patch: Partial<InboxItem>): InboxItem => ({ id: 'session-1', agentId: 'scout', agentName: 'Scout', engineSessionId: null, status: 'awaiting_approval', title: 'Q4 prospects', message: 'Send the intro email?', updatedAt: minutesAgo(3), ...patch }) as InboxItem
 const ready = (pending: { kind: string; input: Record<string, unknown> }): InboxPeek => ({ state: 'ready', sessionId: 'session-1', peek: { pending: { toolCallId: 'call-1', ...pending }, ask: '', before: null, proposal: null } as never })
 
