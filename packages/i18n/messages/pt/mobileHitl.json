@@ -159,7 +159,7 @@
         "alwaysAllow": "Sempre permitir",
         "approveOnce": "Aprovar desta vez",
         "addCredits": "Adicionar créditos",
-        "alwaysAllowFailed": "Não foi possível ativar \"Gastar sem perguntar\". Esta aprovação continua valendo, até a estimativa."
+        "alwaysAllowFailed": "Não foi possível salvar \"Sempre permitir\". Esta aprovação continua valendo, até a estimativa."
     },
     "computer": {
         "runOn": "Executar em #{computer}",

@@ -680,7 +680,7 @@
         "emptyDescription": "이 동료에게 메시지 보내기",
         "runStoppedResponding": "실행이 응답하지 않아요. 다른 메시지를 보내려면 중지하세요.",
         "continueWhereLeftOff": "멈춘 곳부터 이어서 해 줘요.",
-        "alwaysAllowFailed": "\"묻지 않고 지출\"을 켤 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
+        "alwaysAllowFailed": "\"항상 허용\"을 저장할 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} 파일은 너무 커서 첨부할 수 없어요.} =2 {{names} 파일은 너무 커서 첨부할 수 없어요.} other {{names} 외 {more}개 파일은 너무 커서 첨부할 수 없어요.}}",

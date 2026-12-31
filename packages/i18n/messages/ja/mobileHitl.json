@@ -159,7 +159,7 @@
         "alwaysAllow": "常に許可",
         "approveOnce": "今回のみ承認",
         "addCredits": "クレジットを追加",
-        "alwaysAllowFailed": "「確認なしで支出」をオンにできませんでした。この承認は見積もりの範囲内で有効です。"
+        "alwaysAllowFailed": "「常に許可」を保存できませんでした。この承認は見積もりの範囲内で有効です。"
     },
     "computer": {
         "runOn": "#{computer}で実行",

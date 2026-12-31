@@ -85,7 +85,7 @@ const NO_APPROVAL =
     'Not run, nothing was billed: this tool spends the workspace Rerun credit and the user has not approved it. Call request_spend with what the user gets and every paid call you plan for this task, and end your turn. Call the tool again once the user approved. That card is the normal path, not a detour: do not fall back to web_search for this data.'
 
 const NO_ONE_TO_APPROVE =
-    'Not run, nothing was billed: this tool spends the workspace Rerun credit and nobody here can approve it. Tell the user to switch on Request approval for you, or to switch on Spend without asking.'
+    'Not run, nothing was billed: this tool spends the workspace Rerun credit and nobody here can approve it. Tell the user to switch on Approvals for you, or to switch off Ask before spending.'
 
 // Read once per run: messages only reach the database when a run settles, so what the history says
 // cannot change while this run makes its paid calls. The user's reply is still on its way to the

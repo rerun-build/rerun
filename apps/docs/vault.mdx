@@ -256,7 +256,7 @@ Every app account and MCP server of the Vault has **Ask before posting**, under 
 Tools that only read go through without a card: those the server marks as read-only, and those named after reading (`list`, `get`, `search`…). Any other tool waits, including one whose name tells nothing.
 
 - It holds in the chat, in [scheduled tasks and triggers](/agents/automations), and for every coworker that gets the entry. A run started while you are away pauses on the card until you answer (see [While you are away](/agents/human-in-the-loop#while-you-are-away)).
-- The coworker needs **Request approval** in its [capabilities](/agents/configure#capabilities). Without it, the call is refused and the coworker tells you to switch it on, or to turn **Ask before posting** off.
+- The coworker needs **Approvals** in its [capabilities](/agents/configure#capabilities). Without it, the call is refused and the coworker tells you to switch it on, or to turn **Ask before posting** off.
 - It is off by default, except on X, which asks from the start.
 - It covers the tools of the entry's MCP servers only. What a coworker does in its browser, in its shell or with an app it reaches without MCP (a key used in a script, for instance) is not held back.
 

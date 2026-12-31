@@ -159,7 +159,7 @@
         "alwaysAllow": "Vždy povolit",
         "approveOnce": "Schválit jednou",
         "addCredits": "Přidat kredity",
-        "alwaysAllowFailed": "Nepodařilo se zapnout „Utrácet bez ptaní“. Toto schválení pořád platí, do výše odhadu."
+        "alwaysAllowFailed": "Nepodařilo se uložit „Vždy povolit“. Toto schválení platí dál, až do výše odhadu."
     },
     "computer": {
         "runOn": "Spustit na #{computer}",

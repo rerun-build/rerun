@@ -680,7 +680,7 @@
         "emptyDescription": "Sende diesem Coworker eine Nachricht",
         "runStoppedResponding": "Die Ausführung reagiert nicht mehr. Stoppe sie, um eine weitere Nachricht zu senden.",
         "continueWhereLeftOff": "Mach da weiter, wo du aufgehört hast.",
-        "alwaysAllowFailed": "„Ohne Nachfrage ausgeben“ konnte nicht aktiviert werden. Diese Freigabe gilt weiter, bis zu ihrer Schätzung."
+        "alwaysAllowFailed": "„Immer erlauben“ konnte nicht gespeichert werden. Diese Freigabe gilt weiter, bis zu ihrer Schätzung."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} ist zu groß zum Anhängen.} =2 {{names} sind zu groß zum Anhängen.} other {{names} und {more} weitere sind zu groß zum Anhängen.}}",

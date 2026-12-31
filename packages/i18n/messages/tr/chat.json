@@ -680,7 +680,7 @@
         "emptyDescription": "Bu coworker'a bir mesaj gönderin",
         "runStoppedResponding": "Çalıştırma yanıt vermeyi bıraktı. Başka bir mesaj göndermek için onu durdurun.",
         "continueWhereLeftOff": "Kaldığınız yerden devam edin.",
-        "alwaysAllowFailed": "\"Sormadan harca\" açılamadı. Bu onay, tahmini tutara kadar geçerli olmaya devam ediyor."
+        "alwaysAllowFailed": "\"Her zaman izin ver\" kaydedilemedi. Bu onay, tahmini tutara kadar geçerli kalır."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} eklenemeyecek kadar büyük.} =2 {{names} eklenemeyecek kadar büyük.} other {{names} ve {more} dosya daha eklenemeyecek kadar büyük.}}",

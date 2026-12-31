@@ -680,7 +680,7 @@
         "emptyDescription": "Invia un messaggio a questo coworker",
         "runStoppedResponding": "L'esecuzione non risponde più. Fermala per inviare un altro messaggio.",
         "continueWhereLeftOff": "Continua da dove eri rimasto.",
-        "alwaysAllowFailed": "Impossibile attivare \"Spendi senza chiedere\". Questa approvazione resta valida, fino alla sua stima."
+        "alwaysAllowFailed": "Impossibile salvare \"Consenti sempre\". Questa approvazione resta valida, fino alla sua stima."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} è troppo grande per essere allegato.} =2 {{names} sono troppo grandi per essere allegati.} other {{names} e altri {more} sono troppo grandi per essere allegati.}}",

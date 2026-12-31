@@ -159,7 +159,7 @@
         "alwaysAllow": "始终允许",
         "approveOnce": "仅批准一次",
         "addCredits": "充值积分",
-        "alwaysAllowFailed": "无法开启“无需询问即可支出”。本次批准仍然有效，上限为预估金额。"
+        "alwaysAllowFailed": "无法保存“始终允许”。本次批准仍然有效，上限为预估金额。"
     },
     "computer": {
         "runOn": "在 #{computer} 上运行",

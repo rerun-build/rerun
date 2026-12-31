@@ -680,7 +680,7 @@
         "emptyDescription": "Envoyez un message à ce coworker",
         "runStoppedResponding": "L'exécution ne répond plus. Arrêtez-la pour envoyer un autre message.",
         "continueWhereLeftOff": "Reprends là où tu t'es arrêté.",
-        "alwaysAllowFailed": "Impossible d'activer « Dépenser sans demander ». Cette validation reste valable, dans la limite de son estimation."
+        "alwaysAllowFailed": "Impossible d'enregistrer « Toujours autoriser ». Validation maintenue, jusqu'à son estimation."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} est trop volumineux pour être joint.} =2 {{names} sont trop volumineux pour être joints.} other {{names} et {more} autres sont trop volumineux pour être joints.}}",

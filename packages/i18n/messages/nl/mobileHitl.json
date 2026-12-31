@@ -159,7 +159,7 @@
         "alwaysAllow": "Altijd toestaan",
         "approveOnce": "Eenmalig goedkeuren",
         "addCredits": "Credits toevoegen",
-        "alwaysAllowFailed": "Kan \"Uitgeven zonder te vragen\" niet aanzetten. Deze goedkeuring blijft gelden, tot aan de schatting."
+        "alwaysAllowFailed": "Kon \"Altijd toestaan\" niet opslaan. Deze goedkeuring blijft gelden, tot de schatting."
     },
     "computer": {
         "runOn": "Uitvoeren op #{computer}",

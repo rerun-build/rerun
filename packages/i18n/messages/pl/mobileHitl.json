@@ -159,7 +159,7 @@
         "alwaysAllow": "Zawsze zezwalaj",
         "approveOnce": "Zatwierdź raz",
         "addCredits": "Dodaj kredyty",
-        "alwaysAllowFailed": "Nie udało się włączyć „Wydawaj bez pytania”. Ta zgoda nadal obowiązuje, do wysokości szacunku."
+        "alwaysAllowFailed": "Nie udało się zapisać „Zawsze zezwalaj”. To zatwierdzenie nadal obowiązuje, do kwoty z szacunku."
     },
     "computer": {
         "runOn": "Uruchom na #{computer}",

@@ -145,7 +145,7 @@ function outsideAllowedSites(allowedSites: readonly string[], url: string): stri
     if (allowedSites.length === 0 || !isHttpUrl(url) || isOnTheMachine(url)) return null
     const { hostname } = new URL(url)
     if (siteAllows(allowedSites, hostname)) return null
-    return `${hostname} is not one of the sites this coworker may open (${allowedSites.join(', ')}). Ask the person who manages it to add ${hostname} in Settings > Capabilities > Use a browser.`
+    return `${hostname} is not one of the sites this coworker may open (${allowedSites.join(', ')}). Ask the person who manages it to add ${hostname} in Settings > Capabilities > Browser.`
 }
 
 const refusedVisit = (reason: string): HostAttempt => ({ text: `Navigation refused: ${reason}`, failed: false })

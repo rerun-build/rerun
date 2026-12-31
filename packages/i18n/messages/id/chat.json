@@ -680,7 +680,7 @@
         "emptyDescription": "Kirim pesan ke coworker ini",
         "runStoppedResponding": "Eksekusi berhenti merespons. Hentikan untuk mengirim pesan lain.",
         "continueWhereLeftOff": "Lanjutkan dari bagian terakhir.",
-        "alwaysAllowFailed": "Tidak dapat mengaktifkan \"Belanja tanpa bertanya\". Persetujuan ini tetap berlaku, hingga sebesar perkiraannya."
+        "alwaysAllowFailed": "Tidak dapat menyimpan \"Selalu izinkan\". Persetujuan ini tetap berlaku, hingga sebesar perkiraannya."
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} terlalu besar untuk dilampirkan.} =2 {{names} terlalu besar untuk dilampirkan.} other {{names} dan {more} lainnya terlalu besar untuk dilampirkan.}}",

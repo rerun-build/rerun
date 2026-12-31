@@ -680,7 +680,7 @@
         "emptyDescription": "Hantar mesej kepada coworker ini",
         "runStoppedResponding": "Pelaksanaan tidak lagi memberi respons. Hentikan untuk menghantar mesej lain.",
         "continueWhereLeftOff": "Sambung dari tempat anda berhenti.",
-        "alwaysAllowFailed": "Tidak dapat menghidupkan \"Belanja tanpa bertanya\". Kelulusan ini masih sah, sehingga anggarannya."
+        "alwaysAllowFailed": "Tidak dapat menyimpan \"Sentiasa benarkan\". Kelulusan ini masih sah, sehingga anggarannya."
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} terlalu besar untuk dilampirkan.} =2 {{names} terlalu besar untuk dilampirkan.} other {{names} dan {more} lagi terlalu besar untuk dilampirkan.}}",

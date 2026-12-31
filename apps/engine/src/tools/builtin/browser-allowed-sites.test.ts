@@ -100,7 +100,7 @@ const { HostBreaker } = await import('../host-breaker.js')
 const { browserTools, publicRequestsOnly } = await import('./browser.js')
 
 const SITES = ['yorby.ai']
-const REFUSAL = 'robinreach.com is not one of the sites this coworker may open (yorby.ai). Ask the person who manages it to add robinreach.com in Settings > Capabilities > Use a browser.'
+const REFUSAL = 'robinreach.com is not one of the sites this coworker may open (yorby.ai). Ask the person who manages it to add robinreach.com in Settings > Capabilities > Browser.'
 
 function ctxHeldTo(browserAllowedSites: string[]): RunContext {
     return { agent: { id: 'held-agent', config: { tools: { browser: true }, kind: 'user', browserAllowedSites } }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as unknown as RunContext

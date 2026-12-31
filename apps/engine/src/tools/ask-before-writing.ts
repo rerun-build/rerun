@@ -84,7 +84,7 @@ function held(fields: { detail?: string; instruction: string }): McpCallResult {
 
 function refusal(ctx: RunContext, server: string, tool: string, detail: string): McpCallResult {
     if (!ctx.agent.config.tools.requestApproval) {
-        return held({ instruction: productText(`Not run: the user asked to approve what you write through "${server}", and nobody here can approve it. Tell the user to switch on Request approval for you, or to switch off Ask before posting on this app in the Vault.`) })
+        return held({ instruction: productText(`Not run: the user asked to approve what you write through "${server}", and nobody here can approve it. Tell the user to switch on Approvals for you, or to switch off Ask before posting on this app in the Vault.`) })
     }
     return held({
         detail,

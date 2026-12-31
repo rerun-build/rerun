@@ -159,7 +159,7 @@
         "alwaysAllow": "Toujours autoriser",
         "approveOnce": "Valider cette fois",
         "addCredits": "Ajouter des crédits",
-        "alwaysAllowFailed": "Impossible d'activer « Dépenser sans demander ». Cette validation reste valable, dans la limite de son estimation."
+        "alwaysAllowFailed": "Impossible d'enregistrer « Toujours autoriser ». Validation maintenue, jusqu'à son estimation."
     },
     "computer": {
         "runOn": "Lancer sur #{computer}",

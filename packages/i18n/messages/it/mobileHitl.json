@@ -159,7 +159,7 @@
         "alwaysAllow": "Consenti sempre",
         "approveOnce": "Approva una volta",
         "addCredits": "Aggiungi crediti",
-        "alwaysAllowFailed": "Impossibile attivare \"Spendi senza chiedere\". Questa approvazione resta valida, fino alla sua stima."
+        "alwaysAllowFailed": "Impossibile salvare \"Consenti sempre\". Questa approvazione resta valida, fino alla sua stima."
     },
     "computer": {
         "runOn": "Esegui su #{computer}",

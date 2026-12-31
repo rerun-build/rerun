@@ -159,7 +159,7 @@
         "alwaysAllow": "一律允許",
         "approveOnce": "核准一次",
         "addCredits": "加值點數",
-        "alwaysAllowFailed": "無法開啟「無需詢問即可花費」。此次核准仍有效，上限為預估金額。"
+        "alwaysAllowFailed": "無法儲存「一律允許」。此次核准仍有效，上限為預估金額。"
     },
     "computer": {
         "runOn": "在 #{computer} 上執行",

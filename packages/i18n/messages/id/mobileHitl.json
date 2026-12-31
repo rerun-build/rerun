@@ -159,7 +159,7 @@
         "alwaysAllow": "Selalu izinkan",
         "approveOnce": "Setujui sekali",
         "addCredits": "Tambah kredit",
-        "alwaysAllowFailed": "Tidak dapat mengaktifkan \"Belanja tanpa bertanya\". Persetujuan ini tetap berlaku, hingga perkiraannya."
+        "alwaysAllowFailed": "Tidak dapat menyimpan \"Selalu izinkan\". Persetujuan ini tetap berlaku, hingga sebesar perkiraannya."
     },
     "computer": {
         "runOn": "Jalankan di #{computer}",

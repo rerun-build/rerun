@@ -159,7 +159,7 @@
         "alwaysAllow": "Sentiasa benarkan",
         "approveOnce": "Luluskan sekali",
         "addCredits": "Tambah kredit",
-        "alwaysAllowFailed": "Tidak dapat menghidupkan \"Belanja tanpa bertanya\". Kelulusan ini masih sah, sehingga anggarannya."
+        "alwaysAllowFailed": "Tidak dapat menyimpan \"Sentiasa benarkan\". Kelulusan ini masih sah, sehingga anggarannya."
     },
     "computer": {
         "runOn": "Jalankan di #{computer}",

@@ -263,47 +263,47 @@
         "harness": {
             "capabilities": {
                 "filesystem": {
-                    "label": "Read & write files",
+                    "label": "Files",
                     "blurb": "Work with files in its workspace"
                 },
                 "shell": {
-                    "label": "Run commands",
+                    "label": "Commands",
                     "blurb": "Execute commands in its Box"
                 },
                 "web": {
-                    "label": "Browse the web",
+                    "label": "Web search",
                     "blurb": "Search and read web pages"
                 },
                 "memory": {
-                    "label": "Remember things",
+                    "label": "Memory",
                     "blurb": "Save and recall information"
                 },
                 "db": {
-                    "label": "Access data",
+                    "label": "Database",
                     "blurb": "Query its database"
                 },
                 "skills": {
-                    "label": "Use skills",
+                    "label": "Skills",
                     "blurb": "Run installed skills"
                 },
                 "self": {
-                    "label": "Improve itself",
+                    "label": "Self-improvement",
                     "blurb": "Adjust its own setup"
                 },
                 "schedule": {
-                    "label": "Schedule tasks",
+                    "label": "Schedules",
                     "blurb": "Plan work for later"
                 },
                 "callAgent": {
-                    "label": "Work with other coworkers",
+                    "label": "Teamwork",
                     "blurb": "Delegate to teammates"
                 },
                 "askUser": {
-                    "label": "Ask you questions",
+                    "label": "Questions",
                     "blurb": "Pause to ask with answer options"
                 },
                 "requestApproval": {
-                    "label": "Request approval",
+                    "label": "Approvals",
                     "blurb": "Pause for your go-ahead"
                 }
             }

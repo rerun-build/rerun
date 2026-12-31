@@ -159,7 +159,7 @@
         "alwaysAllow": "Permiteți mereu",
         "approveOnce": "Aprobați o dată",
         "addCredits": "Adăugați credite",
-        "alwaysAllowFailed": "Nu s-a putut activa „Spend without asking”. Această aprobare rămâne valabilă, până la estimarea ei."
+        "alwaysAllowFailed": "„Permiteți mereu” nu a putut fi salvat. Această aprobare rămâne valabilă, în limita estimării."
     },
     "computer": {
         "runOn": "Rulare pe #{computer}",

@@ -680,7 +680,7 @@
         "emptyDescription": "Gửi tin nhắn cho coworker này",
         "runStoppedResponding": "Lượt chạy đã ngừng phản hồi. Hãy dừng nó để gửi tin nhắn khác.",
         "continueWhereLeftOff": "Hãy tiếp tục từ chỗ bạn đã dừng.",
-        "alwaysAllowFailed": "Không bật được \"Chi tiêu không cần hỏi\". Yêu cầu duyệt này vẫn có hiệu lực, trong giới hạn ước tính."
+        "alwaysAllowFailed": "Không lưu được \"Luôn cho phép\". Lần duyệt này vẫn có hiệu lực, trong giới hạn ước tính."
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} quá lớn để đính kèm.} =2 {{names} quá lớn để đính kèm.} other {{names} và {more} tệp khác quá lớn để đính kèm.}}",

@@ -116,7 +116,7 @@ describe('checkSpendConsent', () => {
         const consent = await checkSpendConsent(ctx(false, false))
         expect(consent.granted).toBe(false)
         expect(!consent.granted && consent.reason).not.toContain('request_spend')
-        expect(!consent.granted && consent.reason).toContain('Request approval')
+        expect(!consent.granted && consent.reason).toContain('switch on Approvals')
     })
 
     it('grants an approved spend until it runs past its estimate, then asks again', async () => {

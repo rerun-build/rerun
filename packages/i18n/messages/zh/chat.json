@@ -680,7 +680,7 @@
         "emptyDescription": "给此同事发送一条消息",
         "runStoppedResponding": "此次运行已停止响应。请先停止它再发送新消息。",
         "continueWhereLeftOff": "从上次中断的地方继续。",
-        "alwaysAllowFailed": "无法开启“无需询问即可支出”。此次批准仍然有效，以其预估金额为上限。"
+        "alwaysAllowFailed": "无法保存“始终允许”。此次批准仍然有效，以其预估金额为上限。"
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} 太大，无法附加。} =2 {{names} 太大，无法附加。} other {{names} 及其他 {more} 个文件太大，无法附加。}}",

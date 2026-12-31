@@ -66,7 +66,7 @@ describe('paid data section', () => {
 
     it('names the settings that unlock paid data where nobody can approve a spend', async () => {
         const prompt = await buildSystemPrompt(agentWith({ paidData: true, requestApproval: false }), { source: 'chat' })
-        expect(prompt).toContain('switch on Request approval for you, or to switch on Spend without asking')
+        expect(prompt).toContain('switch on Approvals for you, or to switch off Ask before spending')
         expect(prompt).not.toContain('request_spend')
     })
 

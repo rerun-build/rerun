@@ -680,7 +680,7 @@
         "emptyDescription": "Wyślij wiadomość do tego coworkera",
         "runStoppedResponding": "Uruchomienie przestało odpowiadać. Zatrzymaj je, aby wysłać kolejną wiadomość.",
         "continueWhereLeftOff": "Kontynuuj od miejsca przerwania.",
-        "alwaysAllowFailed": "Nie udało się włączyć „Wydawaj bez pytania”. To zatwierdzenie nadal obowiązuje, do kwoty z szacunku."
+        "alwaysAllowFailed": "Nie udało się zapisać „Zawsze zezwalaj”. To zatwierdzenie nadal obowiązuje, do kwoty z szacunku."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {Plik {names} jest za duży, aby go załączyć.} =2 {Pliki {names} są za duże, aby je załączyć.} few {{names} i jeszcze {more} to za duże pliki, aby je załączyć.} many {{names} i jeszcze {more} to za duże pliki, aby je załączyć.} other {{names} i jeszcze {more} to za duże pliki, aby je załączyć.}}",

@@ -159,7 +159,7 @@
         "alwaysAllow": "Immer erlauben",
         "approveOnce": "Einmal freigeben",
         "addCredits": "Credits hinzufügen",
-        "alwaysAllowFailed": "„Ohne Nachfrage ausgeben“ konnte nicht aktiviert werden. Diese Freigabe gilt weiter, bis zu ihrer Schätzung."
+        "alwaysAllowFailed": "„Immer erlauben“ konnte nicht gespeichert werden. Diese Freigabe gilt weiter, bis zu ihrer Schätzung."
     },
     "computer": {
         "runOn": "Auf #{computer} ausführen",

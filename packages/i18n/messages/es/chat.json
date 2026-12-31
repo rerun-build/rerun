@@ -680,7 +680,7 @@
         "emptyDescription": "Envía un mensaje a este coworker",
         "runStoppedResponding": "La ejecución dejó de responder. Detenla para enviar otro mensaje.",
         "continueWhereLeftOff": "Sigue donde lo dejaste.",
-        "alwaysAllowFailed": "No se pudo activar «Gastar sin preguntar». Esta aprobación sigue vigente, hasta su estimación."
+        "alwaysAllowFailed": "No se pudo guardar «Permitir siempre». Esta aprobación sigue vigente, hasta su estimación."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} es demasiado grande para adjuntarlo.} =2 {{names} son demasiado grandes para adjuntarlos.} other {{names} y {more} más son demasiado grandes para adjuntarlos.}}",

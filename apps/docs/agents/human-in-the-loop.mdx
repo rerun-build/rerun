@@ -55,7 +55,7 @@ A coworker asks one thing at a time, batching everything into a single card, so 
 
 ## Who approves
 
-By default, whoever is in the conversation answers the coworker's approvals. To have one member approve everything a coworker asks, for instance the workspace owner while an assistant does the chatting, pick that member in **Approved by**, under **Request approval** in the coworker's [capabilities](/agents/configure#who-approves). Then:
+By default, whoever is in the conversation answers the coworker's approvals. To have one member approve everything a coworker asks, for instance the workspace owner while an assistant does the chatting, pick that member in **Approved by**, behind the gear of **Approvals** in the coworker's [capabilities](/agents/configure#who-approves). Then:
 
 - The coworker addresses every approval card to that member, and says in the chat who has to approve.
 - The card reaches that member alone: their **Needs you**, toast, push notification and email. Nobody else is notified.
@@ -64,9 +64,9 @@ By default, whoever is in the conversation answers the coworker's approvals. To 
 
 If the member leaves the workspace or no longer reaches the coworker's Box, the setting is cleared as soon as the conversation is opened or answered, and the card goes back to whoever is in the conversation. Questions, credentials and the other pauses still go to the person in the chat.
 
-**Always allow** on a spend approval switches on **Spend without asking** for that coworker: it stops asking before paid data, which lets its scheduled runs and delegated tasks spend while you are away. Turn it back off in **Settings** > **Capabilities**.
+**Always allow** on a spend approval switches off **Ask before spending** for that coworker: it stops asking before paid data, which lets its scheduled runs and delegated tasks spend while you are away. Turn it back on in **Settings** > **Capabilities**, behind the gear of **Leads, data & media**.
 
-Each pause comes from a [capability](/agents/configure#capabilities): **Ask you questions**, **Request approval**, **SuggestService**, **Ask for a credential**, **Improve itself** for the MCP sign-in, **Use a browser** for the takeover, **Use linked computers** for a computer access or a computer to link, and **Leads, data & media** with **Request approval** for the spend. Turn the capability off and the coworker cannot pause that way. The request to the Rerun team is not a capability: every coworker and the Chief of Staff have it on Rerun Cloud, and a self-hosted install, with no team at the other end, never shows it. Nor is the request for your health data: it only comes up in a conversation you write to from the mobile app.
+Each pause comes from a [capability](/agents/configure#capabilities): **Questions**, **Approvals**, **App suggestions**, **Credentials**, **Self-improvement** for the MCP sign-in, **Browser** for the takeover, **Linked computers** for a computer access or a computer to link, and **Leads, data & media** with **Approvals** for the spend. Turn the capability off and the coworker cannot pause that way. The request to the Rerun team is not a capability: every coworker and the Chief of Staff have it on Rerun Cloud, and a self-hosted install, with no team at the other end, never shows it. Nor is the request for your health data: it only comes up in a conversation you write to from the mobile app.
 
 ## The secret guarantee
 
@@ -84,7 +84,7 @@ The coworker learns which variable name was filled and nothing else. It then ref
 
 Separate from the pauses, a coworker can tell you something and keep working. Those arrive as notifications rather than cards.
 
-A notification is one of these kinds: `info`, something to look at, sent by the coworker's **Notify** capability; `done` and `error`, when a run finishes or fails; and `question`, `approval` and `connector`, raised by the pauses above.
+A notification is one of these kinds: `info`, something to look at, sent by the coworker's **Notifications** capability; `done` and `error`, when a run finishes or fails; and `question`, `approval` and `connector`, raised by the pauses above.
 
 Everything waiting for you is collected in the coworker's **Conversations**, under **Needs you**, and in **Needs you**, the workspace inbox: the line at the top of the [Classic view](/concepts#classic-view)'s list, or the pill in the board's corner. A request answered in one place leaves the others on its own: answer it in the conversation, in another tab or from your phone, or let a teammate answer it, and it leaves the inbox, without a reload. A request is answered once: answering it again from a coworker's conversation, on the web or on your phone, that still showed it sends nothing, and the conversation shows the answer already given and what followed.
 

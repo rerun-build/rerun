@@ -159,7 +159,7 @@
         "alwaysAllow": "Luôn cho phép",
         "approveOnce": "Duyệt một lần",
         "addCredits": "Nạp credit",
-        "alwaysAllowFailed": "Không thể bật \"Spend without asking\". Yêu cầu duyệt này vẫn có hiệu lực, tối đa theo mức ước tính."
+        "alwaysAllowFailed": "Không lưu được \"Luôn cho phép\". Lần duyệt này vẫn có hiệu lực, trong giới hạn ước tính."
     },
     "computer": {
         "runOn": "Chạy trên #{computer}",

@@ -680,7 +680,7 @@
         "emptyDescription": "傳送訊息給這位同事",
         "runStoppedResponding": "執行已停止回應。請停止它以傳送其他訊息。",
         "continueWhereLeftOff": "從你剛才中斷的地方繼續。",
-        "alwaysAllowFailed": "無法開啟「無需詢問即可花費」。這次核准在預估範圍內仍然有效。"
+        "alwaysAllowFailed": "無法儲存「一律允許」。這次核准在預估範圍內仍然有效。"
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} 檔案過大，無法附加。} =2 {{names} 檔案過大，無法附加。} other {{names} 和其他 {more} 個檔案過大，無法附加。}}",

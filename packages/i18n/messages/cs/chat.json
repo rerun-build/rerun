@@ -680,7 +680,7 @@
         "emptyDescription": "Pošli tomuto kolegovi zprávu",
         "runStoppedResponding": "Běh přestal odpovídat. Zastav ho, ať můžeš poslat další zprávu.",
         "continueWhereLeftOff": "Pokračuj tam, kde byla práce přerušená.",
-        "alwaysAllowFailed": "Nepodařilo se zapnout „Utrácet bez ptaní“. Toto schválení platí dál, až do výše odhadu."
+        "alwaysAllowFailed": "Nepodařilo se uložit „Vždy povolit“. Toto schválení platí dál, až do výše odhadu."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names}: soubor je na přiložení příliš velký.} =2 {{names}: soubory jsou na přiložení příliš velké.} few {{names} a ještě {more}: soubory jsou na přiložení příliš velké.} many {{names} a ještě {more}: soubory jsou na přiložení příliš velké.} other {{names} a ještě {more}: soubory jsou na přiložení příliš velké.}}",

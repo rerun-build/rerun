@@ -164,7 +164,7 @@
         "receipts.spend": "Title of the receipt of a spend card: what the user decided about buying paid data.",
         "spend.addCredits": "Button: opens the website to buy more credits.",
         "spend.alwaysAllow": "Button: approve this spend and let this coworker spend credits on paid data without asking again.",
-        "spend.alwaysAllowFailed": "\"Spend without asking\" is the name of the setting in the coworker's Tools tab.",
+        "spend.alwaysAllowFailed": "\"Always allow\" is the button they clicked (see spend.alwaysAllow).",
         "spend.approveOnce": "Button: approve this one spend only.",
         "spend.creditsShort": "The workspace lacks credits for this spend. {amount} is what it has left, already formatted. Adding credits happens on the website.",
         "spend.creditsUnit": "The unit after a credit amount, e.g. \"~141 credits\". Credits are the Rerun credit the workspace pays with.",
@@ -180,7 +180,7 @@
         "alwaysAllow": "Always allow",
         "approveOnce": "Approve once",
         "addCredits": "Add credits",
-        "alwaysAllowFailed": "Could not switch on \"Spend without asking\". This approval still stands, up to its estimate."
+        "alwaysAllowFailed": "Could not save \"Always allow\". This approval still stands, up to its estimate."
     },
     "computer": {
         "runOn": "Run on #{computer}",

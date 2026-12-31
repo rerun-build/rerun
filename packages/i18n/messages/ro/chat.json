@@ -680,7 +680,7 @@
         "emptyDescription": "Trimiteți un mesaj acestui coworker",
         "runStoppedResponding": "Rularea nu mai răspunde. Opriți-o pentru a trimite alt mesaj.",
         "continueWhereLeftOff": "Continuați de unde ați rămas.",
-        "alwaysAllowFailed": "„Cheltuiți fără a întreba” nu a putut fi activat. Această aprobare rămâne valabilă, în limita estimării."
+        "alwaysAllowFailed": "„Permiteți mereu” nu a putut fi salvat. Această aprobare rămâne valabilă, în limita estimării."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} este prea mare pentru a fi atașat.} =2 {{names} sunt prea mari pentru a fi atașate.} few {{names} și încă {more} sunt prea mari pentru a fi atașate.} other {{names} și încă {more} sunt prea mari pentru a fi atașate.}}",

@@ -159,7 +159,7 @@
         "alwaysAllow": "항상 허용",
         "approveOnce": "한 번 승인",
         "addCredits": "크레딧 추가",
-        "alwaysAllowFailed": "\"묻지 않고 지출\"을 켤 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
+        "alwaysAllowFailed": "\"항상 허용\"을 저장할 수 없어요. 이번 승인은 예상 금액까지 그대로 유효해요."
     },
     "computer": {
         "runOn": "#{computer}에서 실행",

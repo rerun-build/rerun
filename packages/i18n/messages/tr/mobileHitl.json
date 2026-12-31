@@ -159,7 +159,7 @@
         "alwaysAllow": "Her zaman izin ver",
         "approveOnce": "Bir kez onayla",
         "addCredits": "Kredi ekle",
-        "alwaysAllowFailed": "\"Sormadan harca\" açılamadı. Bu onay, tahmini tutara kadar geçerli kalır."
+        "alwaysAllowFailed": "\"Her zaman izin ver\" kaydedilemedi. Bu onay, tahmini tutara kadar geçerli kalır."
     },
     "computer": {
         "runOn": "#{computer} üzerinde çalıştır",

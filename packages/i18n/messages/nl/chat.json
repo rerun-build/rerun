@@ -680,7 +680,7 @@
         "emptyDescription": "Stuur deze coworker een bericht",
         "runStoppedResponding": "De run reageert niet meer. Stop hem om nog een bericht te versturen.",
         "continueWhereLeftOff": "Ga verder waar je gebleven was.",
-        "alwaysAllowFailed": "Kon \"Uitgeven zonder te vragen\" niet aanzetten. Deze goedkeuring blijft gelden, tot de schatting."
+        "alwaysAllowFailed": "Kon \"Altijd toestaan\" niet opslaan. Deze goedkeuring blijft gelden, tot de schatting."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} is te groot om bij te voegen.} =2 {{names} zijn te groot om bij te voegen.} other {{names} en nog {more} zijn te groot om bij te voegen.}}",

@@ -1611,11 +1611,11 @@
                 "tiles": {
                     "pause": {
                         "title": "Turn approvals off for one",
-                        "line": "No approvals for this one? Switch off Request approval."
+                        "line": "No approvals for this one? Switch off Approvals."
                     },
                     "spend": {
                         "title": "Let it spend without asking",
-                        "line": "Click Always allow on a spend, and Spend without asking turns on."
+                        "line": "Click Always allow on a spend, and Ask before spending turns off."
                     },
                     "wait": {
                         "title": "Scheduled work waits for you",

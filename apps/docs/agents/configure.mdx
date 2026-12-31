@@ -304,64 +304,64 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 
 ## Capabilities
 
-**Settings** > **Capabilities** lists the families of tools the coworker can use, all switched on by default except **Create other coworkers**. Turn off what it has no business doing, one by one or with a [preset](#presets). Changes apply on the next run. Hover the info icon of a card to see the tools it includes.
+**Settings** > **Capabilities** lists the families of tools the coworker can use, all switched on by default except **New coworkers**. They are grouped by theme, and one that spends money or can do damage says so in orange while it is on. Turn off what it has no business doing, one by one or with a [preset](#presets). Changes apply on the next run. Hover the info icon of a line to see the tools it includes, and click its gear to set it further: the gear shows on **Browser**, **Leads, data & media**, **Skills**, **Self-improvement** and **Approvals** while they are on.
 
-| On screen | Key | What it allows |
-| --- | --- | --- |
-| **Read & write files** | `filesystem` | Read, write, edit and search files in its own folder. An image it opens (PNG, JPEG, GIF, WebP) reaches its model as the image itself, when that model sees images |
-| **Shared files** | `shared` | The same, on the folder every coworker of the workspace shares |
-| **Run commands** | `shell` | Run bash commands in its folder, behind a denylist of destructive commands |
-| **Browse the web** | `web` | Search the web, fetch pages, download files |
-| **Remember things** | `memory` | Write durable facts and recall them later |
-| **Access data** | `db` | Its own private SQLite database |
-| **Access shared data** | `sharedDb` | The database shared by every coworker of the workspace |
-| **Use the company brain** | `brain` | Search and read the [Brain](/brain), and propose changes you review before anything is saved |
-| **Use skills** | `skills` | Read and use its skills. With **Create and edit skills** on, it also creates, edits, shares and deletes them, and proposes a new one for you to approve. See [Skills it only reads](#skills-it-only-reads) |
-| **Schedule tasks** | `schedule` | Give itself recurring or one-off tasks |
-| **React to webhooks** | `trigger` | Give itself public webhook URLs |
-| **Delegate** | `delegate` | Hand self-contained subtasks to throwaway sub-coworkers, up to four running at a time. They work in its folder, on its own files |
-| **Work with other coworkers** | `callAgent` | Message another coworker of the workspace by its handle. It is told who is calling. A chain of calls stops at 5 coworkers, the first caller included, and a coworker called may answer the one that called it once but never call back a coworker already in the chain, so two coworkers cannot keep calling each other. The caller gets back the run it started on the coworker it called, to follow with [`get_run`](/api/tools/runs#get_run). A call may name the model the coworker runs it on, and its effort, and cut its [backups](#backups): write it in the instructions, for example *Call @writer with Grok 4.7, without backups*. A model no AI provider of the workspace serves is refused, never swapped for the coworker's own. The coworker's own conversations keep its model and backups, and so does the rest of a call once someone answers a card it stopped on |
-| **See other coworkers** | `team` | Read the other coworkers' status, scheduled tasks, triggers and recent runs. It cannot change anything |
-| **Create other coworkers** | `createAgent` | Create new coworkers in any Box of the workspace, with a name, a role and instructions; in its own Box when it names none. A coworker it creates gets the capabilities it has, except this one, and runs on the workspace default model. Unless you asked for the coworker in the conversation, it asks for your approval first; with **Request approval** off, it only creates the coworkers you ask for. Off by default, and off on a copy installed from a template or a share link. The Chief of Staff always has it |
-| **See its AI providers** | `aiProviders` | See the provider and model it runs on, the other connections of the workspace, and what is left on each. It cannot change anything |
-| **Use a browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
-| **Vision** | `vision` | Ask a separate model to describe an image in its folder. For a model that cannot see images itself |
-| **Use its computer** | `computer` | See and drive its own screen: click, type and scroll in its browser, its files and its terminal. See [Its computer](#its-computer) |
-| **Use linked computers** | `remoteComputers` | Run commands, use files and start long jobs on the computers people linked from the desktop app, with their yes. On by default. See [Computers](/computers) |
-| **Notify** | `notify` | Ask you to look at something without pausing |
-| **Hub** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
-| **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
-| **Sound** | `sound` | Make sound effects, ambiences, instrumental music and voices with OpenAI Sound. For a coworker on a ChatGPT subscription only, on a paid plan: each generation counts against the plan, and it makes no songs nor singing. Each file lands in its folder under `sound/` and plays in the chat. Greyed out on any other provider |
-| **Show cards in chat** | `cards` | Drop a preview of one of its tables or files in the conversation |
-| **Suggest replies** | `quickReplies` | End a message with up to three short replies you send in one click |
-| **Ask you questions** | `askUser` | Ask you a question and pause until you answer |
-| **Request approval** | `requestApproval` | Ask for your approval before a consequential action |
-| **SuggestService** | `suggestService` | Ask you to set up an app it needs |
-| **Ask for a credential** | `requestSecret` | Ask you for an API key through a masked form |
-| **Improve itself** | `self` | See [Self-improvement](#self-improvement) |
+| Theme | On screen | Key | What it allows |
+| --- | --- | --- | --- |
+| Files & data | **Files** | `filesystem` | Read, write, edit and search files in its own folder. An image it opens (PNG, JPEG, GIF, WebP) reaches its model as the image itself, when that model sees images |
+| Files & data | **Shared files** | `shared` | The same, on the folder every coworker of the workspace shares |
+| Files & data | **Database** | `db` | Its own private SQLite database |
+| Files & data | **Shared database** | `sharedDb` | The database shared by every coworker of the workspace |
+| Web & apps | **Web search** | `web` | Search the web, fetch pages, download files |
+| Web & apps | **Browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
+| Web & apps | **Apps & publishing** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
+| Web & apps | **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
+| Computers | **Commands** | `shell` | Run bash commands in its folder, behind a denylist of destructive commands |
+| Computers | **Its computer** | `computer` | See and drive its own screen: click, type and scroll in its browser, its files and its terminal. See [Its computer](#its-computer) |
+| Computers | **Linked computers** | `remoteComputers` | Run commands, use files and start long jobs on the computers people linked from the desktop app, with their yes. On by default. See [Computers](/computers) |
+| Automation | **Schedules** | `schedule` | Give itself recurring or one-off tasks |
+| Automation | **Webhooks** | `trigger` | Give itself public webhook URLs |
+| Team | **Teamwork** | `callAgent` | Message another coworker of the workspace by its handle. It is told who is calling. A chain of calls stops at 5 coworkers, the first caller included, and a coworker called may answer the one that called it once but never call back a coworker already in the chain, so two coworkers cannot keep calling each other. The caller gets back the run it started on the coworker it called, to follow with [`get_run`](/api/tools/runs#get_run). A call may name the model the coworker runs it on, and its effort, and cut its [backups](#backups): write it in the instructions, for example *Call @writer with Grok 4.7, without backups*. A model no AI provider of the workspace serves is refused, never swapped for the coworker's own. The coworker's own conversations keep its model and backups, and so does the rest of a call once someone answers a card it stopped on |
+| Team | **Team activity** | `team` | Read the other coworkers' status, scheduled tasks, triggers and recent runs. It cannot change anything |
+| Team | **Helpers** | `delegate` | Hand self-contained subtasks to throwaway sub-coworkers, up to four running at a time. They work in its folder, on its own files |
+| Team | **New coworkers** | `createAgent` | Create new coworkers in any Box of the workspace, with a name, a role and instructions; in its own Box when it names none. A coworker it creates gets the capabilities it has, except this one, and runs on the workspace default model. Unless you asked for the coworker in the conversation, it asks for your approval first; with **Approvals** off, it only creates the coworkers you ask for. Off by default, and off on a copy installed from a template or a share link. The Chief of Staff always has it |
+| Knowledge | **Memory** | `memory` | Write durable facts and recall them later |
+| Knowledge | **Company Brain** | `brain` | Search and read the [Brain](/brain), and propose changes you review before anything is saved |
+| Knowledge | **Skills** | `skills` | Read and use its skills. With **Create and edit skills** on, it also creates, edits, shares and deletes them, and proposes a new one for you to approve. See [Skills it only reads](#skills-it-only-reads) |
+| Knowledge | **Self-improvement** | `self` | See [Self-improvement](#self-improvement) |
+| Media | **Images** | `vision` | Ask a separate model to describe an image in its folder. For a model that cannot see images itself |
+| Media | **Sound** | `sound` | Make sound effects, ambiences, instrumental music and voices with OpenAI Sound. For a coworker on a ChatGPT subscription only, on a paid plan: each generation counts against the plan, and it makes no songs nor singing. Each file lands in its folder under `sound/` and plays in the chat. Greyed out on any other provider |
+| In the chat | **Questions** | `askUser` | Ask you a question and pause until you answer |
+| In the chat | **Approvals** | `requestApproval` | Ask for your approval before a consequential action |
+| In the chat | **Credentials** | `requestSecret` | Ask you for an API key through a masked form |
+| In the chat | **Notifications** | `notify` | Ask you to look at something without pausing |
+| In the chat | **App suggestions** | `suggestService` | Ask you to set up an app it needs |
+| In the chat | **Cards** | `cards` | Drop a preview of one of its tables or files in the conversation |
+| In the chat | **Suggested replies** | `quickReplies` | End a message with up to three short replies you send in one click |
+| In the chat | **AI usage** | `aiProviders` | See the provider and model it runs on, the other connections of the workspace, and what is left on each. It cannot change anything |
 
 See [Human in the loop](/agents/human-in-the-loop) for the families that pause the run.
 
 ### Skills it only reads
 
-**Create and edit skills**, under **Use skills**, is on by default. Switch it off and the coworker still reads its skills and their reference files, and follows them, but cannot create, edit, import, share, join from the Brain, propose or delete one: its skill tools refuse, and the coworker tells you it is switched off in **Capabilities**. With **Run commands** on, it still reaches the files of its machine: for a limit that holds there too, switch **Run commands** off or choose **Read only**. You still edit its skills yourself in its **Skills** tab. It works under **Read only** too, and needs a machine up to date: an older one offers it with its next update.
+**Create and edit skills**, behind the gear of **Skills**, is on by default. Switch it off and the coworker still reads its skills and their reference files, and follows them, but cannot create, edit, import, share, join from the Brain, propose or delete one: its skill tools refuse, and the coworker tells you it is switched off in **Capabilities**. With **Commands** on, it still reaches the files of its machine: for a limit that holds there too, switch **Commands** off or choose **Read only**. You still edit its skills yourself in its **Skills** tab. It works under **Read only** too, and needs a machine up to date: an older one offers it with its next update.
 
 Ask the coworker what it may do and it reads back its capabilities as they stand: each one on or off, **Read only**, and for skills whether it reads only or also writes.
 
 ### Presets
 
-**Preset**, at the top of **Capabilities**, sets every switch at once. The switches stay yours: change one by hand and the preset reads **Custom**.
+**Preset**, at the top of **Capabilities**, sets every switch at once. The switches stay yours: change one by hand, or a setting behind a gear, and the preset reads **Custom**. Choosing **Full access** or **Chat only** puts the settings of the capabilities it leaves on back to their default: any site, cookies kept, banners accepted, spending asked first, skills written, self-improvement complete. **Read only** leaves them as you set them, and **Approved by** never counts.
 
 | Preset | What the coworker does |
 | --- | --- |
-| **Full access** | Every capability on: it reads, writes, runs and acts for you. **Create other coworkers** stays as you set it |
+| **Full access** | Every capability on: it reads, writes, runs and acts for you. **New coworkers** stays as you set it |
 | **Read only** | Reads files, the web and its apps. Writes, sends and runs nothing |
 | **Chat only** | Answers in the conversation with its memory, skills and the Brain. No files, web or commands |
 
 **Read only** is held by the coworker's machine, not by its instructions:
 
-- **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub**, **Sound** and **Improve itself** are off, and stay off even if a switch says otherwise.
-- **Read & write files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
+- **Commands**, **Its computer**, **Linked computers**, **Shared database**, **Schedules**, **Webhooks**, **Teamwork**, **New coworkers**, **Helpers**, **Leads, data & media**, **Apps & publishing**, **Sound** and **Self-improvement** are off, and stay off even if a switch says otherwise.
+- **Files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
 - Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
 - Turning on one of the capabilities it turns off leaves **Read only**: the others stay off until you switch them on.
 
@@ -371,38 +371,38 @@ The Chief of Staff has no **Read only**: it runs the workspace, so it keeps its 
 
 A coworker in **Read only** or **Chat only** shows it on its card. **Chat only** leaves its apps as they are: manage them in its **Apps** tab. **Read only** needs a machine up to date: an older one offers it with its next update.
 
-When a coworker or the Chief of Staff looks at an image (with **Vision**, a screenshot of its **Browser** once taken, or an image file it reads), its step in the chat shows a small thumbnail of that image in place of the tool's icon, on the web, the desktop app and the mobile app. Click or tap it to open the image full screen. If the file is gone or cannot be read, the step shows the tool's icon instead. The thumbnail shows the file as it is now: if the coworker writes another image at the same path later, the earlier steps show the newer one.
+When a coworker or the Chief of Staff looks at an image (with **Images**, a screenshot of its **Browser** once taken, or an image file it reads), its step in the chat shows a small thumbnail of that image in place of the tool's icon, on the web, the desktop app and the mobile app. Click or tap it to open the image full screen. If the file is gone or cannot be read, the step shows the tool's icon instead. The thumbnail shows the file as it is now: if the coworker writes another image at the same path later, the earlier steps show the newer one.
 
 A coworker that calls the same tool in a loop is held back for the rest of the minute. Each minute, a workspace makes at most 300 web searches, and each coworker at most 600 calls to the hub's tools, 1,200 for the whole workspace: past them, the call fails and says how many seconds to wait. A workspace also gets at most 120 page reads a minute through the hub, the second try for a site that refused the machine itself: past them, the page keeps the answer the site gave the machine.
 
 ### Allowed sites
 
-Under **Use a browser**, **Allowed sites** keeps the coworker's browser on the sites you name. **Any site**, the default, changes nothing. Pick **Only these sites** and add each site, `yorby.ai` for example: a link you paste is kept as its site, and each site includes its subdomains (`yorby.ai` opens `app.yorby.ai`, never `evilyorby.ai`).
+Behind the gear of **Browser**, **Allowed sites** keeps the coworker's browser on the sites you name. **Any site**, the default, changes nothing. Pick **Only these sites** and add each site, `yorby.ai` for example: a link you paste is kept as its site, and each site includes its subdomains (`yorby.ai` opens `app.yorby.ai`, never `evilyorby.ai`).
 
 Any other site is refused, whether the coworker asks for it, follows a link, is redirected there or a page opens it in a new tab. The coworker is told which sites it may open, and a refused page says why, to the coworker and on its screen when you are watching. What an allowed site loads from elsewhere (scripts, images, an embedded video) still loads, and the apps the coworker runs on its own machine (`127.0.0.1`, `localhost`) still open.
 
 - A site that signs you in through another one, Google or a company login for example, needs that site in the list too (`accounts.google.com`).
-- The list holds the browser only: **Browse the web** (reading pages and downloading files) and **Run commands** are not held to it. Turn them off as well to keep the coworker on its sites.
+- The list holds the browser only: **Web search** (reading pages and downloading files) and **Commands** are not held to it. Turn them off as well to keep the coworker on its sites.
 - A browser already open on its screen keeps the list it opened with until it closes.
 
 ### Cookie banners
 
-By default, the coworker's browser accepts a cookie banner for you before it reads the page, and keeps its cookies and sign-ins from one visit to the next. Two switches under **Use a browser** change that, for a privacy audit or to see a site as a first visitor does:
+By default, the coworker's browser accepts a cookie banner for you before it reads the page, and keeps its cookies and sign-ins from one visit to the next. Two switches behind the gear of **Browser**, both on by default, control that. Switch them off for a privacy audit or to see a site as a first visitor does:
 
-- **Keep cookie banners** leaves a consent banner on the page and accepts nothing: the banner shows on the coworker's screenshots, and no consent cookie is set unless someone clicks it.
-- **Start each visit without cookies** opens every page without the cookies and sign-ins the browser keeps. The coworker's own cookies and sign-ins stay as they are for the visits that do not start this way. Such a visit opens in a browser of its own, never in the one already on the coworker's screen.
+- **Accept cookie banners** off leaves a consent banner on the page and accepts nothing: the banner shows on the coworker's screenshots, and no consent cookie is set unless someone clicks it.
+- **Stay signed in** off opens every page without the cookies and sign-ins the browser keeps. The coworker's own cookies and sign-ins stay as they are for the visits that do not start this way. Such a visit opens in a browser of its own, never in the one already on the coworker's screen.
 
-The coworker can also ask for either one on a single visit, whatever the switches say, when your request calls for it ("open this site as a first visitor would").
+The coworker can also do either one on a single visit, whatever the switches say, when your request calls for it ("open this site as a first visitor would").
 
 ### Who approves
 
-When **Request approval** is on and at least two members reach the coworker's Box, the card unfolds **Approved by**: **Person in the chat** (the default) or one member, the owner marked **Owner**. With a member picked, every approval of the coworker goes to that member alone, and only their answer resumes the run. See [Who approves](/agents/human-in-the-loop#who-approves). A coworker whose conversations are each member's own, like the Chief of Staff, does not offer it.
+When **Approvals** is on and at least two members reach the coworker's Box, its gear opens **Approved by**: **Person in the chat** (the default) or one member, the owner marked **Owner**. With a member picked, every approval of the coworker goes to that member alone, and only their answer resumes the run. See [Who approves](/agents/human-in-the-loop#who-approves). A coworker whose conversations are each member's own, like the Chief of Staff, does not offer it.
 
 ### Paid data
 
-On Rerun Cloud, **Leads, data & media** lets a coworker find prospects with their work emails, phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit. Each call is paid from your [Rerun credits](/billing#rerun-credits). A self-hosted install does not sell paid data, so the card does not show there.
+On Rerun Cloud, **Leads, data & media** lets a coworker find prospects with their work emails, phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit. Each call is paid from your [Rerun credits](/billing#rerun-credits). A self-hosted install does not sell paid data, so the line does not show there.
 
-The same card lets a coworker make media on request, with no Pika or fal.ai account:
+The same capability lets a coworker make media on request, with no Pika or fal.ai account:
 
 | What | Model | Length | Billed |
 | --- | --- | --- | --- |
@@ -416,11 +416,11 @@ Before it makes anything, the coworker asks what the request leaves open: the fo
 
 A coworker with [LinkedIn Pro](/agents/apps#paid-apps) reads LinkedIn with your account first, at no credit. It buys LinkedIn data only for what your account cannot read, or offers it as the safer way once your account is past its recommended daily pace of reading, and tells you why.
 
-Before it spends, the coworker asks you to approve an estimated cost. Switch on **Spend without asking** under the card, or click **Always allow** on a spend approval, to skip that step so scheduled runs and delegated tasks can use paid data while you are away.
+Before it spends, the coworker asks you to approve an estimated cost. Switch off **Ask before spending**, behind the gear of **Leads, data & media**, or click **Always allow** on a spend approval, to skip that step so scheduled runs and delegated tasks can use paid data while you are away.
 
 ## Self-improvement
 
-**Improve itself** is worth a deliberate decision. When it is on, three switches appear under it:
+**Self-improvement** is worth a deliberate decision. When it is on, its gear opens three switches:
 
 | Switch | Key | What it allows |
 | --- | --- | --- |

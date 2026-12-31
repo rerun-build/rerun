@@ -680,7 +680,7 @@
         "emptyDescription": "このコワーカーにメッセージを送信",
         "runStoppedResponding": "実行が応答しなくなりました。別のメッセージを送るには停止してください。",
         "continueWhereLeftOff": "中断したところから続けてください。",
-        "alwaysAllowFailed": "「確認なしで支出」をオンにできませんでした。今回の承認は見積もりの範囲内で引き続き有効です。"
+        "alwaysAllowFailed": "「常に許可」を保存できませんでした。今回の承認は見積もりの範囲内で引き続き有効です。"
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names}は大きすぎて添付できません。} =2 {{names}は大きすぎて添付できません。} other {{names}ほか{more}件は大きすぎて添付できません。}}",

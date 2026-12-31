@@ -111,7 +111,7 @@
         "webhookRun.label": "Divider in the conversation where an incoming webhook started a run.",
         "webhookRun.promptTitle": "{name} is the webhook's slug.",
         "agentChat.continueWhereLeftOff": "Message sent to the coworker in the user's name when they resume a run that was cut off. The user speaking to the coworker.",
-        "agentChat.alwaysAllowFailed": "Toast after the user picked \"Always allow\" on a paid data spend card and saving that setting failed. \"Spend without asking\" is the name of the setting in the coworker's Tools tab.",
+        "agentChat.alwaysAllowFailed": "Toast after the user picked \"Always allow\" on a paid data spend card and saving that setting failed. \"Always allow\" is the button they clicked (see spend.alwaysAllow).",
         "hitlCue.spend": "Pill at the bottom of the chat when the coworker waits for the user to approve spending credits on paid data further up the conversation.",
         "spend.addCredits": "Button shown instead of the approve buttons when the workspace has not enough credits: opens the purchase of more credits.",
         "spend.alwaysAllow": "Button: approve this spend and let this coworker spend credits on paid data without asking again.",
@@ -822,7 +822,7 @@
         "emptyDescription": "Send a message to this coworker",
         "runStoppedResponding": "The run stopped responding. Stop it to send another message.",
         "continueWhereLeftOff": "Continue where you left off.",
-        "alwaysAllowFailed": "Could not switch on \"Spend without asking\". This approval still stands, up to its estimate."
+        "alwaysAllowFailed": "Could not save \"Always allow\". This approval still stands, up to its estimate."
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} is too large to attach.} =2 {{names} are too large to attach.} other {{names} and {more} more are too large to attach.}}",
