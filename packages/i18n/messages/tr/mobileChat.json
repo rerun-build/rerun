@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, one {# kişi} other {# kişi}}{mine, select, true {, siz dahil} other {}}",
         "names": {
             "thumbsUp": "Beğeni",
+            "thumbsDown": "Beğenmeme",
             "heart": "Kalp",
             "laugh": "Gülme",
             "surprise": "Şaşkınlık",

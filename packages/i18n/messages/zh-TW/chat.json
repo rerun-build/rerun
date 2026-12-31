@@ -897,6 +897,7 @@
         "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
         "names": {
             "thumbsUp": "讚",
+            "thumbsDown": "倒讚",
             "heart": "愛心",
             "laugh": "大笑",
             "surprise": "驚訝",

@@ -46,11 +46,11 @@ afterEach(() => {
     vi.unstubAllGlobals()
 })
 
-function show({ reactions = true, onAction = vi.fn(), ...availability }: Partial<MessageActionAvailability> & { reactions?: boolean; onAction?: (action: MessageAction) => void } = {}) {
+function show({ reactions = true, onAction = vi.fn(), onReact = vi.fn(), ...availability }: Partial<MessageActionAvailability> & { reactions?: boolean; onAction?: (action: MessageAction) => void; onReact?: (emoji: string) => void } = {}) {
     act(() =>
         root.render(
             <div data-message-id="m1">
-                <MessageSelectionBar items={messageActionItems({ isUser: false, ...availability })} isUser={false} onAction={onAction} reactions={reactions ? { chips: [], onReact: () => {} } : undefined} />
+                <MessageSelectionBar items={messageActionItems({ isUser: false, ...availability })} isUser={false} onAction={onAction} reactions={reactions ? { chips: [], onReact } : undefined} />
             </div>
         )
     )
@@ -70,9 +70,16 @@ describe('MessageSelectionBar', () => {
     it('puts the reactions on their own row, above the actions', () => {
         show()
         const [reactions, actions] = Array.from(bar().children)
-        expect(reactions.querySelectorAll('button')).toHaveLength(8)
+        expect(reactions.querySelectorAll('button')).toHaveLength(9)
         expect(actions).toBe(row())
         expect(Array.from(actions.querySelectorAll('button'), button => button.getAttribute('aria-label'))).toEqual(['Regenerate', 'Copy', 'Link', 'Fork', 'Delete'])
+    })
+
+    it('reacts with a thumbs down', () => {
+        const onReact = vi.fn()
+        show({ onReact })
+        act(() => bar().querySelector<HTMLButtonElement>('button[aria-label="Thumbs down"]')!.click())
+        expect(onReact.mock.calls).toEqual([['👎']])
     })
 
     it('has the actions alone in a conversation without reactions, and folds from that height', () => {

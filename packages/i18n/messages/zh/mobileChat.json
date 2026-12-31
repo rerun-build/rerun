@@ -552,6 +552,7 @@
         "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
         "names": {
             "thumbsUp": "点赞",
+            "thumbsDown": "点踩",
             "heart": "爱心",
             "laugh": "大笑",
             "surprise": "惊讶",

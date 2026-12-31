@@ -897,6 +897,7 @@
         "chip": "{emoji}、{count, plural, other {# 人}}{mine, select, true {（自分を含む）} other {}}",
         "names": {
             "thumbsUp": "いいね",
+            "thumbsDown": "よくないね",
             "heart": "ハート",
             "laugh": "笑い",
             "surprise": "驚き",

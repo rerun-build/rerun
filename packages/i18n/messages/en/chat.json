@@ -1039,6 +1039,7 @@
         "chip": "{emoji}, {count, plural, one {# person} other {# people}}{mine, select, true {, you included} other {}}",
         "names": {
             "thumbsUp": "Thumbs up",
+            "thumbsDown": "Thumbs down",
             "heart": "Heart",
             "laugh": "Laugh",
             "surprise": "Surprise",

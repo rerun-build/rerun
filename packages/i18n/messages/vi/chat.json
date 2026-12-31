@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, other {# người}}{mine, select, true {, gồm cả bạn} other {}}",
         "names": {
             "thumbsUp": "Thích",
+            "thumbsDown": "Không thích",
             "heart": "Trái tim",
             "laugh": "Cười",
             "surprise": "Ngạc nhiên",

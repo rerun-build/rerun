@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, one {# човек} other {# души}}{mine, select, true {, включително ти} other {}}",
         "names": {
             "thumbsUp": "Палец нагоре",
+            "thumbsDown": "Палец надолу",
             "heart": "Сърце",
             "laugh": "Смях",
             "surprise": "Изненада",

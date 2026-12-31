@@ -897,6 +897,7 @@
         "chip": "{emoji}، {count, plural, zero {#} one {شخص} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}{mine, select, true {، وأنت} other {}}",
         "names": {
             "thumbsUp": "إعجاب",
+            "thumbsDown": "عدم إعجاب",
             "heart": "قلب",
             "laugh": "ضحك",
             "surprise": "دهشة",

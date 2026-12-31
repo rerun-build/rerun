@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, one {אדם אחד} two {# אנשים} other {# אנשים}}{mine, select, true {, כולל אותך} other {}}",
         "names": {
             "thumbsUp": "לייק",
+            "thumbsDown": "דיסלייק",
             "heart": "לב",
             "laugh": "צחוק",
             "surprise": "הפתעה",

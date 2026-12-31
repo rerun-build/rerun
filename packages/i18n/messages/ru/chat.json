@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}{mine, select, true {, включая вас} other {}}",
         "names": {
             "thumbsUp": "Большой палец вверх",
+            "thumbsDown": "Большой палец вниз",
             "heart": "Сердце",
             "laugh": "Смех",
             "surprise": "Удивление",

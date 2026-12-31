@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, one {# persona} other {# persone}}{mine, select, true {, anche tu} other {}}",
         "names": {
             "thumbsUp": "Pollice in su",
+            "thumbsDown": "Pollice in giù",
             "heart": "Cuore",
             "laugh": "Risata",
             "surprise": "Sorpresa",

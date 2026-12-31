@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, other {# orang}}{mine, select, true {, termasuk anda} other {}}",
         "names": {
             "thumbsUp": "Ibu jari ke atas",
+            "thumbsDown": "Ibu jari ke bawah",
             "heart": "Hati",
             "laugh": "Ketawa",
             "surprise": "Terkejut",

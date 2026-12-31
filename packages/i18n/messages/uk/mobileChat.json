@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, one {# людина} few {# людини} many {# людей} other {# людини}}{mine, select, true {, разом із вами} other {}}",
         "names": {
             "thumbsUp": "Великий палець угору",
+            "thumbsDown": "Великий палець униз",
             "heart": "Серце",
             "laugh": "Сміх",
             "surprise": "Подив",

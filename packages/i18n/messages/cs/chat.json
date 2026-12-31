@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}{mine, select, true {, včetně tebe} other {}}",
         "names": {
             "thumbsUp": "Palec nahoru",
+            "thumbsDown": "Palec dolů",
             "heart": "Srdce",
             "laugh": "Smích",
             "surprise": "Překvapení",

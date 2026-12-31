@@ -34,7 +34,7 @@ export function MessageReactionChips({ chips, isUser, onToggle }: { chips: reado
     )
 }
 
-// The eight quick reactions, in the bar under a selected message.
+// The quick reactions, in the bar under a selected message.
 export function QuickReactions({ chips, onReact }: { chips: readonly ReactionChip[]; onReact: (emoji: string) => void }) {
     const t = useTranslations('chat.reactions')
     return (

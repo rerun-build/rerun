@@ -897,6 +897,7 @@
         "chip": "{emoji}, {count, plural, one {# лице} other {# лица}}{mine, select, true {, меѓу нив и ти} other {}}",
         "names": {
             "thumbsUp": "Палец горе",
+            "thumbsDown": "Палец долу",
             "heart": "Срце",
             "laugh": "Смеа",
             "surprise": "Изненадување",

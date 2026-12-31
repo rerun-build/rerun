@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, one {# personne} many {# de personnes} other {# personnes}}{mine, select, true {, vous compris} other {}}",
         "names": {
             "thumbsUp": "Pouce levé",
+            "thumbsDown": "Pouce baissé",
             "heart": "Cœur",
             "laugh": "Rire",
             "surprise": "Surprise",

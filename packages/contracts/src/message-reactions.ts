@@ -6,6 +6,7 @@ import { STICKER_EMOJI_PATTERN } from './coworker-look.js'
 // The reactions a message bar offers first, in its order: the app and the web name each by its key.
 export const QUICK_REACTIONS = [
     { emoji: '👍', key: 'thumbsUp' },
+    { emoji: '👎', key: 'thumbsDown' },
     { emoji: '❤️', key: 'heart' },
     { emoji: '😂', key: 'laugh' },
     { emoji: '😮', key: 'surprise' },

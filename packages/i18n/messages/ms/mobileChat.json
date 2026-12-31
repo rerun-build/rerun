@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, other {# orang}}{mine, select, true {, termasuk anda} other {}}",
         "names": {
             "thumbsUp": "Suka",
+            "thumbsDown": "Tidak suka",
             "heart": "Hati",
             "laugh": "Ketawa",
             "surprise": "Terkejut",

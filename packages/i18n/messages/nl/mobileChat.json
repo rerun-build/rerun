@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, one {# persoon} other {# personen}}{mine, select, true {, jij ook} other {}}",
         "names": {
             "thumbsUp": "Duim omhoog",
+            "thumbsDown": "Duim omlaag",
             "heart": "Hart",
             "laugh": "Lachen",
             "surprise": "Verrassing",

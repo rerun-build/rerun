@@ -552,6 +552,7 @@
         "chip": "{emoji}, {count, plural, other {# orang}}{mine, select, true {, termasuk Anda} other {}}",
         "names": {
             "thumbsUp": "Jempol",
+            "thumbsDown": "Jempol ke bawah",
             "heart": "Hati",
             "laugh": "Tertawa",
             "surprise": "Terkejut",
