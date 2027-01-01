@@ -13,3 +13,14 @@ export const keyScript = (keysym: number, code: string) => `window.rerunDesktop 
 
 // Asks the viewer page for small JPEG copies of the screen, `width` pixels wide, or stops them.
 export const mirrorScript = (width: number | null) => `window.rerunDesktop && window.rerunDesktop.mirror && window.rerunDesktop.mirror(${width !== null}, ${width ?? 0}); true;`
+
+// What the viewer page tells the app. `reached` comes with `disconnected`: false when the screen never
+// came, so asking again would only wait as long again. An older hub leaves it out.
+export function messageOf(data: string): { type?: unknown; uri?: unknown; reached?: unknown } {
+    try {
+        const parsed: unknown = JSON.parse(data)
+        return typeof parsed === 'object' && parsed !== null ? parsed : {}
+    } catch {
+        return {}
+    }
+}

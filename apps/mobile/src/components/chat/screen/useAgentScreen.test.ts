@@ -12,7 +12,7 @@ jest.mock('@/auth/AuthProvider', () => {
 })
 
 const CALLER = { accessToken: 't', workspaceId: 7 }
-const said = (type: string) => ({ nativeEvent: { data: JSON.stringify({ type }) } }) as WebViewMessageEvent
+const said = (type: string, reached?: boolean) => ({ nativeEvent: { data: JSON.stringify({ type, reached }) } }) as WebViewMessageEvent
 
 const watch = async (enabled: boolean) => renderHook((props: { enabled: boolean }) => useAgentScreen('a1', props.enabled), { initialProps: { enabled } })
 
@@ -47,6 +47,16 @@ describe('useAgentScreen', () => {
         await rerender({ enabled: true })
         expect(openDesktop).toHaveBeenCalledTimes(2)
         expect(result.current).toMatchObject({ status: 'loading', uri: expect.stringContaining('screen%2F2') })
+    })
+
+    it('gives up at once on a screen that never came, and reopens one that was lost', async () => {
+        const { result } = await watch(true)
+        await act(async () => result.current.onMessage(said('disconnected', true)))
+        expect(openDesktop).toHaveBeenCalledTimes(2)
+
+        await act(async () => result.current.onMessage(said('disconnected', false)))
+        expect(result.current).toMatchObject({ status: 'error', uri: null })
+        expect(openDesktop).toHaveBeenCalledTimes(2)
     })
 
     it('gives up after three dropped sockets, and counts them again once enabled again', async () => {

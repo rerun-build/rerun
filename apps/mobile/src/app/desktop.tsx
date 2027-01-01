@@ -16,7 +16,7 @@ import { PillButton } from '@/components/ui/PillButton'
 import { environment } from '@/config/environment'
 import { handBack } from '@/desktop/hand-back'
 import { takePendingDesktopOpen } from '@/desktop/pending-open'
-import { keyScript, typeScript, viewerUrl } from '@/desktop/viewer'
+import { keyScript, messageOf, typeScript, viewerUrl } from '@/desktop/viewer'
 import * as Haptics from '@/lib/haptics'
 import { useKeyboardHeight } from '@/lib/keyboard-height'
 import { fonts, radius, spacing } from '@/theme/tokens'
@@ -25,15 +25,6 @@ const SCREEN_BACKGROUND = '#000000'
 const MAX_RECONNECTS = 3
 
 type Connection = { state: 'connecting' } | { state: 'open'; uri: string } | { state: 'failed'; reason: 'unreachable' | 'dropping'; message?: string }
-
-function messageTypeOf(data: string): string | null {
-    try {
-        const parsed: unknown = JSON.parse(data)
-        return typeof parsed === 'object' && parsed !== null && 'type' in parsed && typeof parsed.type === 'string' ? parsed.type : null
-    } catch {
-        return null
-    }
-}
 
 function KeyButton({ label, onPress }: { label: string; onPress: () => void }) {
     return (
@@ -95,9 +86,13 @@ export default function Desktop() {
 
     // A dropped socket is reopened with a fresh ticket, a few times, before saying so.
     const onMessage = (event: WebViewMessageEvent) => {
-        const type = messageTypeOf(event.nativeEvent.data)
+        const { type, reached } = messageOf(event.nativeEvent.data)
         if (type === 'connected') reconnects.current = 0
         if (type !== 'disconnected') return
+        if (reached === false) {
+            setConnection({ state: 'failed', reason: 'unreachable' })
+            return
+        }
         reconnects.current += 1
         if (reconnects.current > MAX_RECONNECTS) setConnection({ state: 'failed', reason: 'dropping' })
         else reconnect()

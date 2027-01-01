@@ -4,7 +4,7 @@ import type { WebView, WebViewMessageEvent } from 'react-native-webview'
 import type { Caller } from '@/api/client'
 import { openDesktop } from '@/api/desktop'
 import { useAuth } from '@/auth/AuthProvider'
-import { mirrorScript, viewerUrl } from '@/desktop/viewer'
+import { messageOf, mirrorScript, viewerUrl } from '@/desktop/viewer'
 
 const MAX_RECONNECTS = 3
 const MIRROR_WIDTH = 480
@@ -28,15 +28,6 @@ function createFrames() {
             return () => listeners.delete(listener)
         },
         current: () => frame,
-    }
-}
-
-function messageOf(data: string): { type?: unknown; uri?: unknown } {
-    try {
-        const parsed: unknown = JSON.parse(data)
-        return typeof parsed === 'object' && parsed !== null ? parsed : {}
-    } catch {
-        return {}
     }
 }
 
@@ -114,6 +105,10 @@ export function useAgentScreen(agentId: string, enabled: boolean): AgentScreen {
                 return
             }
             if (message.type !== 'disconnected') return
+            if (message.reached === false) {
+                setConnection(state => ({ ...state, status: 'error', uri: null }))
+                return
+            }
             reconnects.current += 1
             if (reconnects.current > MAX_RECONNECTS) setConnection(state => ({ ...state, status: 'disconnected', uri: null }))
             else setAttempt(count => count + 1)
