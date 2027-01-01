@@ -74,6 +74,24 @@ describe('slack-pro-daily', () => {
         expect(report?.cleanup).toEqual({ removed: [], failed: ['stale'] })
     })
 
+    it.each([
+        ['the workspaces whose token it renews', 'workspace_apps', 'the Slack workspaces were not read: offline'],
+        ['the coworkers it checks', 'app_connections', 'the Slack coworkers were not read: offline'],
+    ])('fails when it cannot read %s, rather than reporting nothing to do', async (_name, unreadable, message) => {
+        withServiceRole(fakeSupabase(table => (table === unreadable ? { data: null, error: { message: 'offline' } } : { data: [] })))
+        await expect(runDaily()).rejects.toThrow(message)
+    })
+
+    it.each([
+        ['deleted', 'the Slack apps left behind were not read: offline'],
+        ['connecting', 'the Slack additions nobody allowed were not read: offline'],
+    ])('removes nothing when the %s rows cannot be read', async (status, message) => {
+        withServiceRole(fakeSupabase((_table, calls) => (calls.some(call => call.method === 'eq' && call.args[1] === status) ? { data: null, error: { message: 'offline' } } : { data: [] })))
+        await expect(runDaily()).rejects.toThrow(message)
+        expect(unbindConnection).not.toHaveBeenCalled()
+        expect(removeSlackApp).not.toHaveBeenCalled()
+    })
+
     it('purges the Slack deliveries older than a day, and only those of Slack', async () => {
         const db = database()
         await runDaily()

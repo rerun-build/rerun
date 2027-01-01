@@ -19,13 +19,18 @@ vi.mock('next-intl', async () => {
     }
     return { useLocale: () => 'en', useTranslations: translatorOf }
 })
-vi.mock('@/app/api/_actions/vault.actions', () => ({ attachVaultEntryAction: vi.fn(), markVaultEntryAuthorizedAction: vi.fn(), vaultCatalogAction: async () => ({ ok: true, result: [] }) }))
+vi.mock('@/app/api/_actions/vault.actions', () => ({ attachVaultEntryAction: vi.fn(), markVaultEntryAuthorizedAction: (id: string) => markAuthorized(id), vaultCatalogAction: async () => ({ ok: true, result: [] }) }))
 vi.mock('@/app/api/_actions/chat.actions', () => ({}))
 vi.mock('@/components/brand/BrandProvider', () => ({ useBrand: () => ({}) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/components/services/sign-in-popup', () => ({ openPendingSignInPopup: () => popup, redirectPendingSignInPopup: () => popup }))
 
+vi.mock('sonner', () => ({ toast: { error: (message: string) => toasts.push(message), success: () => {} } }))
+
 const { VaultEntryDetail } = await import('./VaultEntryDetail')
+
+const markAuthorized = vi.fn<(id: string) => Promise<{ ok: boolean; code?: string }>>()
+const toasts: string[] = []
 
 // A browser hands back the same window while the one of the refused sign-in is still open.
 const popup = { closed: false, close: () => {} } as Window
@@ -75,14 +80,18 @@ async function clickSignIn() {
     await settle()
 }
 
-async function refuse(type: string) {
-    await act(async () => void window.dispatchEvent(new MessageEvent('message', { origin: window.location.origin, data: { type, code: 'authorizationFailed' } })))
+async function report(data: object) {
+    await act(async () => void window.dispatchEvent(new MessageEvent('message', { origin: window.location.origin, data })))
     await settle()
 }
+
+const refuse = (type: string) => report({ type, code: 'authorizationFailed' })
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     requests = []
+    toasts.length = 0
+    markAuthorized.mockReset().mockResolvedValue({ ok: true })
     vi.stubGlobal('fetch', async (input: string) => {
         requests.push(String(input))
         return Response.json({ authorizationUrl: 'https://auth.acme.test/authorize', metadata: {}, clientInfo: null })
@@ -113,5 +122,27 @@ describe('signing in again after a refused sign-in', () => {
 
         await clickSignIn()
         expect(started()).toBe(2)
+    })
+})
+
+describe('the end of an MCP sign-in', () => {
+    const entry = signedOut({ oauth: { serverName: 'acme', url: MCP_URL } } as Partial<VaultEntryView>)
+
+    it('says nothing once the entry is signed in', async () => {
+        await act(async () => root.render(createElement(Page, { entry })))
+        await clickSignIn()
+        await report({ type: 'mcp-oauth-success', serverName: 'acme' })
+        expect(markAuthorized).toHaveBeenCalledWith('item-1')
+        expect(toasts).toEqual([])
+    })
+
+    it('says why the entry was not signed in, and offers the sign-in again', async () => {
+        markAuthorized.mockResolvedValue({ ok: false, code: 'engineUnreachable' })
+        await act(async () => root.render(createElement(Page, { entry })))
+        await clickSignIn()
+        await report({ type: 'mcp-oauth-success', serverName: 'acme' })
+        expect(toasts).toHaveLength(1)
+        await clickSignIn()
+        expect(requests.filter(url => url === '/api/mcp/oauth/start')).toHaveLength(2)
     })
 })

@@ -18,7 +18,8 @@ import type { SessionStatus } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
 import { selectHasEntries, useChangelogStore } from '@/stores/changelog.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useMentionsStore, type WaitingMention } from '@/stores/mentions.store'
+import type { WaitingMention } from '@/lib/notifications/mention'
+import { useMentionsStore } from '@/stores/mentions.store'
 import { useSystemMessagesStore } from '@/stores/system-messages.store'
 
 // A `done` row is one finished conversation, or every unseen run of one scheduled task, so it

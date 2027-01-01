@@ -16,7 +16,7 @@ import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import type { InboxItem } from '@/hooks/useInboxItems'
-import type { WaitingMention } from '@/stores/mentions.store'
+import type { WaitingMention } from '@/lib/notifications/mention'
 
 import { markInboxItemsRead, openFromNumber, openInboxItem, showForemanConversation } from './open-inbox-item'
 

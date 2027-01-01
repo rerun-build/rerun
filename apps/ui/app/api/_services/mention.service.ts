@@ -12,8 +12,8 @@ import type { Database } from '@/app/api/database.types'
 import { pushNotification } from '@rerun/cloud/email'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { getSessionMessages } from '@/lib/engine/client'
-import { MEMBER_MENTIONED_EVENT, mentionMetadataOf, type MentionMetadata } from '@/lib/notifications/mention'
-import { recipientReason, type NotificationRecipients } from '@/lib/notifications/routing'
+import { MEMBER_MENTIONED_EVENT, mentionMetadataOf, selectWaitingMentions, type MentionMetadata } from '@/lib/notifications/mention'
+import type { NotificationRecipients } from '@/lib/notifications/routing'
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -213,28 +213,23 @@ export async function markMentionsRead(userId: string, workspaceId: number, whic
     if (error) console.error('[mention] failed to mark the mentions read', error)
 }
 
-const MENTIONS_LISTED = 50
-
 // The caller's mentions not read yet, newest first, as the app's inbox lists them. Read as the caller:
 // the rows of a coworker whose Box is closed to them never come back.
 export async function listInboxMentions(ctx: WorkspaceContext): Promise<InboxMention[]> {
-    const { data, error } = await selectMany(ctx.supabase, 'notifications', ['id', 'agent_id', 'message', 'metadata', 'recipients', 'created_at'] as const, { workspace_id: ctx.workspace.id, event: MEMBER_MENTIONED_EVENT, read_at: { isNull: true }, recipients: { contains: { [ctx.userId]: 'mentioned' } } }, { column: 'created_at', ascending: false }, MENTIONS_LISTED)
+    const { data, error } = await selectWaitingMentions(ctx.supabase, ctx.workspace.id, ctx.userId)
     if (error) throw error
-    const mine = (data ?? []).flatMap(row => {
-        const metadata = mentionMetadataOf(row.metadata)
-        return metadata && row.agent_id && recipientReason(row.recipients, ctx.userId) === 'mentioned' ? [{ row, agentId: row.agent_id, metadata }] : []
-    })
-    const identities = await resolveMemberIdentities(createServiceRoleClient(), [...new Set(mine.map(({ metadata }) => metadata.authorId))])
-    return mine.map(({ row, agentId, metadata }) => ({
-        id: row.id,
-        conversationId: metadata.conversationId,
+    const mentions = data ?? []
+    const identities = await resolveMemberIdentities(createServiceRoleClient(), [...new Set(mentions.map(mention => mention.authorId))])
+    return mentions.map(({ id, conversationId, agentId, agentName, authorId, authorName, boxName, message, messageId, createdAt }) => ({
+        id,
+        conversationId,
         agentId,
-        agentName: metadata.agentName,
-        authorName: metadata.authorName,
-        authorAvatarUrl: identities.get(metadata.authorId)?.avatarUrl ?? null,
-        boxName: metadata.boxName,
-        message: row.message,
-        messageId: metadata.messageId,
-        createdAt: row.created_at,
+        agentName,
+        authorName,
+        authorAvatarUrl: identities.get(authorId)?.avatarUrl ?? null,
+        boxName,
+        message,
+        messageId,
+        createdAt,
     }))
 }

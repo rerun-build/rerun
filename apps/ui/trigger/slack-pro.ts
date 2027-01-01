@@ -21,9 +21,10 @@ const DELIVERY_RETENTION_MS = 24 * 60 * 60_000
 export const slackQueue = queue({ name: 'slack-pro', concurrencyLimit: 2 })
 
 async function rotateTokens(supabase: Client): Promise<{ rotated: number; dead: number[]; failed: number[] }> {
-    const { data: apps } = await selectAll(supabase, 'workspace_apps', ['workspace_id'] as const, { app_slug: SLACK_APP_SLUG, provider_credentials: { notNull: true } })
+    const { data: apps, error } = await selectAll(supabase, 'workspace_apps', ['workspace_id'] as const, { app_slug: SLACK_APP_SLUG, provider_credentials: { notNull: true } })
+    if (error) throw new Error(`the Slack workspaces were not read: ${error.message}`)
     const report = { rotated: 0, dead: [] as number[], failed: [] as number[] }
-    for (const { workspace_id: workspaceId } of apps ?? []) {
+    for (const { workspace_id: workspaceId } of apps) {
         try {
             await freshConfigToken(supabase, workspaceId, Date.now, ALWAYS_ROTATE_MS)
             report.rotated++
@@ -39,9 +40,10 @@ async function rotateTokens(supabase: Client): Promise<{ rotated: number; dead: 
 // A bot token Slack no longer takes means the app was uninstalled or its token revoked without an
 // event reaching us: the coworker waits for someone to allow it again.
 async function checkBots(supabase: Client): Promise<string[]> {
-    const { data: connections } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'provider_credentials'] as const, { app_slug: SLACK_APP_SLUG, status: 'connected' })
+    const { data: connections, error } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'provider_credentials'] as const, { app_slug: SLACK_APP_SLUG, status: 'connected' })
+    if (error) throw new Error(`the Slack coworkers were not read: ${error.message}`)
     const signedOut: string[] = []
-    for (const connection of connections ?? []) {
+    for (const connection of connections) {
         let botToken: string | undefined
         try {
             botToken = openAppSecrets(connection.provider_credentials)?.botToken
@@ -66,15 +68,17 @@ async function checkBots(supabase: Client): Promise<string[]> {
 // allowed within a day.
 async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]; failed: string[] }> {
     const cutoff = new Date(now.getTime() - UNAUTHORIZED_GRACE_MS).toISOString()
-    const [{ data: leftovers }, { data: stale }] = await Promise.all([
+    const [leftovers, stale] = await Promise.all([
         selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'provider_account_id', 'provider_credentials'] as const, { app_slug: SLACK_APP_SLUG, status: 'deleted', provider_credentials: { notNull: true } }),
         selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'provider_account_id', 'provider_credentials', 'label'] as const, { app_slug: SLACK_APP_SLUG, status: 'connecting', created_at: { lt: cutoff } }),
     ])
+    if (leftovers.error) throw new Error(`the Slack apps left behind were not read: ${leftovers.error.message}`)
+    if (stale.error) throw new Error(`the Slack additions nobody allowed were not read: ${stale.error.message}`)
     const report = { removed: [] as string[], failed: [] as string[] }
     // An addition nobody allowed gives its slot back first: its app leaves Slack below, or with the
     // leftovers of a later run when no configuration token is there to delete it now.
-    const released: NonNullable<typeof stale> = []
-    for (const row of stale ?? []) {
+    const released: NonNullable<typeof stale.data> = []
+    for (const row of stale.data ?? []) {
         try {
             await unbindConnection(supabase, row.workspace_id, row.id, 'slack')
             await updateConnection(supabase, row.id, { status: 'deleted', pause_reason: 'never_allowed' })
@@ -84,7 +88,7 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
             logger.warn('slack pro: an addition nobody allowed keeps its slot', { connection: row.id, error: errorMessage(err) })
         }
     }
-    for (const row of [...(leftovers ?? []), ...released]) {
+    for (const row of [...leftovers.data, ...released]) {
         try {
             await removeSlackApp(supabase, row)
             report.removed.push(row.id)

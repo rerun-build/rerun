@@ -47,9 +47,10 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (!accessToken || !workspaceId) return
         let cancelled = false
-        fetchInboxMentions({ accessToken, workspaceId })
-            .then(list => !cancelled && setMentions({ workspaceId, list }))
-            .catch(() => {})
+        bestEffort(
+            fetchInboxMentions({ accessToken, workspaceId }).then(list => !cancelled && setMentions({ workspaceId, list })),
+            'mobile.inbox.mentions'
+        )
         bestEffort(
             fetchSystemMessages({ accessToken, workspaceId }).then(list => !cancelled && setSystemMessages({ workspaceId, list })),
             'mobile.inbox.system-messages'

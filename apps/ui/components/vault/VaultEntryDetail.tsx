@@ -319,6 +319,7 @@ type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canA
 
 function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTestChange }: SignInSectionProps) {
     const t = useTranslations('vault')
+    const errorText = useErrorText()
     const service = useEntryService(entry)
 
     // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
@@ -354,7 +355,8 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                 pendingLink={signIn?.link}
                 askCoworker={askCoworker}
                 onAuthorized={async () => {
-                    await markVaultEntryAuthorizedAction(entry.id)
+                    const marked = await markVaultEntryAuthorizedAction(entry.id)
+                    if (!marked.ok) toast.error(errorText(marked))
                     onSignIn(null)
                     await onChanged()
                 }}

@@ -26,9 +26,10 @@ type BotReport = { signedOut: string[]; webhooksReset: string[]; failed: string[
  * elsewhere (the same token used by another tool, or the hub's address changed) is pointed back.
  */
 async function checkBots(supabase: Client): Promise<BotReport> {
-    const { data: connections } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'provider_credentials', 'provider_webhook_secret'] as const, { app_slug: TELEGRAM_APP_SLUG, status: ['connected', 'paused'] })
+    const { data: connections, error } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'provider_credentials', 'provider_webhook_secret'] as const, { app_slug: TELEGRAM_APP_SLUG, status: ['connected', 'paused'] })
+    if (error) throw new Error(`the Telegram bots were not read: ${error.message}`)
     const report: BotReport = { signedOut: [], webhooksReset: [], failed: [] }
-    for (const connection of connections ?? []) {
+    for (const connection of connections) {
         let token: string | null
         try {
             token = openBotToken(connection.provider_credentials)
@@ -61,13 +62,15 @@ async function checkBots(supabase: Client): Promise<BotReport> {
 // Webhooks still set behind a row that is gone (a removal that failed), and setups that never finished.
 async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]; failed: string[] }> {
     const cutoff = new Date(now.getTime() - UNFINISHED_GRACE_MS).toISOString()
-    const [{ data: leftovers }, { data: stale }] = await Promise.all([
+    const [leftovers, stale] = await Promise.all([
         selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'provider_credentials'] as const, { app_slug: TELEGRAM_APP_SLUG, status: 'deleted', provider_credentials: { notNull: true } }),
         selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'provider_credentials'] as const, { app_slug: TELEGRAM_APP_SLUG, status: 'connecting', created_at: { lt: cutoff } }),
     ])
+    if (leftovers.error) throw new Error(`the Telegram bots left behind were not read: ${leftovers.error.message}`)
+    if (stale.error) throw new Error(`the unfinished Telegram setups were not read: ${stale.error.message}`)
     const report = { removed: [] as string[], failed: [] as string[] }
-    const released: NonNullable<typeof stale> = []
-    for (const row of stale ?? []) {
+    const released: NonNullable<typeof stale.data> = []
+    for (const row of stale.data ?? []) {
         try {
             await unbindConnection(supabase, row.workspace_id, row.id, TELEGRAM_APP_SLUG)
             await updateConnection(supabase, row.id, { status: 'deleted', pause_reason: 'never_finished' })
@@ -77,7 +80,7 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
             logger.warn('telegram pro: an unfinished setup keeps its slot', { connection: row.id, error: errorMessage(err) })
         }
     }
-    for (const row of [...(leftovers ?? []), ...released]) {
+    for (const row of [...leftovers.data, ...released]) {
         try {
             await removeTelegramBot(supabase, row)
             report.removed.push(row.id)

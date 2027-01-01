@@ -3,7 +3,7 @@ import type { SystemMessage } from '@rerun/contracts'
 import type { NotificationKind } from '@/lib/engine/types'
 import type { RunAlertFiring } from '@/lib/notifications/run-alerts'
 import type { LostVaultEntry } from '@/lib/vault/alert'
-import type { WaitingMention } from '@/stores/mentions.store'
+import type { WaitingMention } from '@/lib/notifications/mention'
 
 /** The session status a notification leaves behind, which is what puts a row in the hub. A `done` leaves none: it is announced to whoever it reached, then gone. */
 export const ANNOUNCED_STATUS: Partial<Record<NotificationKind, string>> = {
