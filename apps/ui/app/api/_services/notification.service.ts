@@ -11,7 +11,7 @@ import { BANNER_WARM_INLINE_MS, alertBanner, buildUnsubscribeUrl, emailPortrait,
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
-import { seedSessionTitle } from '@/lib/chat/session-title'
+import { isEngineCallTitle, seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { offerRoutineAfterRun } from '@/app/api/_services/routine-offer.service'
@@ -245,11 +245,14 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
 }
 
 // Every call of a conversation carries on one thread of the coworker called (RER-1645): it is named
-// after that conversation rather than after its first request. A General has no name of its own to give.
+// after that conversation rather than after its first request. A General has no name of its own to give,
+// nor has a thread still named after the call that opened it: its `from <caller>` is the previous coworker
+// of the chain, not the one calling now (RER-2088).
 async function callerConversationTitle(supabase: ServiceRoleClient, callerId: string, payload: NotificationPayload): Promise<string | null> {
     if (!payload.originSessionId) return null
-    const { data } = await selectMaybeSingle(supabase, 'sessions', ['title', 'kind'] as const, { agent_id: callerId, engine_session_id: payload.originSessionId })
-    return data?.kind === 'thread' ? data.title : null
+    const { data } = await selectMaybeSingle(supabase, 'sessions', ['title', 'kind', 'source'] as const, { agent_id: callerId, engine_session_id: payload.originSessionId })
+    if (data?.kind !== 'thread') return null
+    return data.source === 'agent' && isEngineCallTitle(data.title) ? null : data.title
 }
 
 // A session the engine opened on its own for the Chief of Staff is a routine of its own, or a

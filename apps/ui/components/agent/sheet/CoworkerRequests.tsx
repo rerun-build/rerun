@@ -4,9 +4,8 @@ import { useTranslations } from 'next-intl'
 
 import type { ThreadRow } from '@rerun/contracts'
 import { ThreadBranchRow, useOriginAgentName, type ThreadPeekOwner } from '@/components/agent/sheet/ThreadBranch'
+import { isEngineCallTitle } from '@/lib/chat/session-title'
 import { UsersIcon } from '@/lib/icons'
-
-const ENGINE_CALL_TITLE = /^from [^:\n]+: /
 
 /**
  * What General shows of the thread another coworker keeps with this one: every call one of its
@@ -17,9 +16,9 @@ export function CoworkerRequests({ thread, onOpen, owner }: { thread: ThreadRow;
     const t = useTranslations('agent.coworkerRequests')
     const tOpener = useTranslations('agent.threadBranch.opener')
     const originAgentName = useOriginAgentName(thread)
-    // A thread called from a General, or on a new subject, keeps the engine's name, `from <caller>: <request>`,
-    // where the caller is its engine name (`nora`): the name is not said twice.
-    const namedByEngine = originAgentName !== null && ENGINE_CALL_TITLE.test(thread.title)
+    // A thread called from a General, or on a new subject, keeps the engine's name, which already says who
+    // called: the name is not said twice.
+    const namedByEngine = originAgentName !== null && isEngineCallTitle(thread.title)
     const askedBy = !originAgentName ? tOpener('askedByUnknown') : namedByEngine ? tOpener('askedBy', { name: originAgentName }) : t('askedBy', { name: originAgentName, title: thread.title })
     return (
         <div className="flex w-full flex-col gap-2" data-thread-row={thread.id}>

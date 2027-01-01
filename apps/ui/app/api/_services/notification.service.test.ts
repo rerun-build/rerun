@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { seedSessionTitle } from '@/lib/chat/session-title'
+
 const mocks = vi.hoisted(() => ({ selectMaybeSingle: vi.fn(), selectMaybeSingleWithJoins: vi.fn(), selectMany: vi.fn(), authenticateEngineToken: vi.fn(), openForemanRoutineThread: vi.fn(), openCheckinThread: vi.fn(), ensureForemanAgentRow: vi.fn() }))
 
 vi.mock('next/server', () => ({ after: vi.fn() }))
@@ -129,9 +131,10 @@ describe('recordNotification for the Chief of Staff', () => {
 // RER-1645: every call of one conversation carries on the same thread of the coworker called.
 describe('the thread a coworker opens on another one', () => {
     const called = { event: 'agent.session.created', kind: 'info', agentId: 'engine-sam', sessionId: 'engine-call', message: 'Called by Nora', title: 'from Nora: find out whether stand B14 needs power', source: 'agent', originAgentId: 'engine-nora', originSessionId: 'engine-lyon', timestamp: '2026-12-28T09:00:00.000Z' }
-    const rows = (caller: { title: string; kind: string } | null) => {
+    const sam = { id: 'row-sam', name: 'Sam', space_id: null, kind: 'agent' }
+    const rows = (caller: { title: string; kind: string; source?: string } | null, callee = sam) => {
         mocks.selectMaybeSingle.mockReset()
-        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { id: 'row-sam', name: 'Sam', space_id: null, kind: 'agent' }, error: null })
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: callee, error: null })
         mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { id: 'row-nora' }, error: null })
         mocks.selectMaybeSingle.mockResolvedValueOnce({ data: caller, error: null })
     }
@@ -157,5 +160,36 @@ describe('the thread a coworker opens on another one', () => {
         rows(null)
         await recordNotification('token', { ...called, originSessionId: undefined } as never)
         expect(vi.mocked(ensureSessionRow).mock.calls[1][2]).toBe('from Nora: find out whether stand B14 needs power')
+    })
+
+    // RER-2088: Lea called Nora, who calls Sam from that thread.
+    it('names the coworker who called, not the one who called them', async () => {
+        const { ensureSessionRow } = await import('./chat.service')
+        rows({ title: 'from Lea: prepare the Lyon stand', kind: 'thread', source: 'agent' })
+        await recordNotification('token', called as never)
+        expect(vi.mocked(ensureSessionRow).mock.calls[0][2]).toBe('from Nora: find out whether stand B14 needs power')
+    })
+
+    it.each([44, 60])('still does when the title kept of the call stops inside a name of %i characters', async length => {
+        const { ensureSessionRow } = await import('./chat.service')
+        rows({ title: seedSessionTitle(`from ${'l'.repeat(length)}: prepare the Lyon stand`), kind: 'thread', source: 'agent' })
+        await recordNotification('token', called as never)
+        expect(vi.mocked(ensureSessionRow).mock.calls[0][2]).toBe('from Nora: find out whether stand B14 needs power')
+    })
+
+    it('hands down the subject a called thread itself took from a conversation', async () => {
+        const { ensureSessionRow } = await import('./chat.service')
+        rows({ title: 'Lyon trade show launch', kind: 'thread', source: 'agent' })
+        await recordNotification('token', called as never)
+        expect(vi.mocked(ensureSessionRow).mock.calls[0][2]).toBe('Lyon trade show launch')
+    })
+
+    it('names the coworker who called the Chief of Staff at the end of a chain', async () => {
+        mocks.ensureForemanAgentRow.mockReset().mockResolvedValue('row-cos')
+        mocks.openForemanRoutineThread.mockReset()
+        rows({ title: 'from Lea: prepare the Lyon stand', kind: 'thread', source: 'agent' }, { id: 'row-cos', name: 'Chief of Staff', space_id: null, kind: 'foreman' })
+        await recordNotification('token', { ...called, agentId: 'foreman' } as never)
+        expect(mocks.selectMaybeSingle.mock.calls[2][3]).toEqual({ agent_id: 'row-nora', engine_session_id: 'engine-lyon' })
+        expect(mocks.openForemanRoutineThread).toHaveBeenCalledWith(7, 'engine-call', 'from Nora: find out whether stand B14 needs power', undefined, 'agent')
     })
 })
