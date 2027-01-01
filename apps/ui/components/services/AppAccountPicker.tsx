@@ -10,6 +10,7 @@ import { AppAccountCard } from '@/components/services/AppAccountCard'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
+import { openPaidApp } from '@/components/apps/open-paid-app'
 import { appInfo } from '@/lib/apps/catalog'
 import type { WakeEvent as LinkedinWakeEvent } from '@/lib/apps/linkedin/wake-events'
 import { isCoworkerAppSlug, type AgentAppAccount, type AppSlug, type AppsOverview, type CoworkerAppSlug } from '@/lib/apps/types'
@@ -31,6 +32,7 @@ const WAKE_ROWS: Record<AppSlug, { event: WakeEvent; icon: typeof MessageSquareI
     ],
     whatsapp: [{ event: 'message_received', icon: MessageSquareIcon, timing: 'rightAway' }],
     slack: [],
+    teams: [],
     telegram: [],
 }
 
@@ -158,17 +160,22 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
     )
 }
 
-// A coworker in Slack or Telegram has no account to pick: it is its own app or bot there, added from
-// Slack or Telegram.
+const OWN_APP = {
+    slack: { about: 'slackOwnApp', open: 'slackOpen' },
+    teams: { about: 'teamsOwnApp', open: 'teamsOpen' },
+    telegram: { about: 'telegramOwnApp', open: 'telegramOpen' },
+} as const satisfies Record<CoworkerAppSlug, { about: string; open: string }>
+
+// A coworker in Slack, Teams or Telegram has no account to pick: it is its own app or bot there, added from
+// the app's own settings.
 function CoworkerOwnAppPicker({ slug, title }: { slug: CoworkerAppSlug; title: string }) {
     const t = useTranslations('services.appAccount')
-    const openApp = usePaidAppsStore(s => s.openApp)
     return (
         <div className="space-y-3">
             <p className="text-sm font-medium">{title}</p>
-            <p className="text-xs text-pretty text-muted-foreground">{slug === 'telegram' ? t('telegramOwnApp') : t('slackOwnApp')}</p>
-            <Button size="sm" onClick={() => openApp(slug)}>
-                {slug === 'telegram' ? t('telegramOpen') : t('slackOpen')}
+            <p className="text-xs text-pretty text-muted-foreground">{t(OWN_APP[slug].about)}</p>
+            <Button size="sm" onClick={() => openPaidApp(slug)}>
+                {t(OWN_APP[slug].open)}
             </Button>
         </div>
     )
@@ -184,7 +191,6 @@ function LinkupAccountPicker({ slug, title, agentId, onAuthorized }: { slug: App
     const errorText = useErrorText()
     const enabled = usePaidAppEnabled(slug)
     const revision = usePaidAppsStore(s => s.revision)
-    const openApp = usePaidAppsStore(s => s.openApp)
     const [overview, setOverview] = useState<AppsOverview | null>(null)
     const [held, setHeld] = useState<AgentAppAccount[]>([])
     const [pending, setPending] = useState<string | null>(null)
@@ -237,5 +243,5 @@ function LinkupAccountPicker({ slug, title, agentId, onAuthorized }: { slug: App
 
     const changeWake = (connectionId: string, events: string[]) => run('wake', () => setAgentWakeEventsAction(slug, agentId, connectionId, events))
 
-    return <AppAccountPickerView slug={slug} title={title} overview={overview} held={held} pending={pending} error={error} onToggle={toggle} onConnectNew={() => openApp(slug)} onWakeChange={changeWake} onDone={onAuthorized} />
+    return <AppAccountPickerView slug={slug} title={title} overview={overview} held={held} pending={pending} error={error} onToggle={toggle} onConnectNew={() => openPaidApp(slug)} onWakeChange={changeWake} onDone={onAuthorized} />
 }

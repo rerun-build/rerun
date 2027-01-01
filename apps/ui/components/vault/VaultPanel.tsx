@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
 
+import { openPaidApp } from '@/components/apps/open-paid-app'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Icon } from '@/components/ui/icon'
 import { PanelSteps } from '@/components/ui/panel-steps'
@@ -31,7 +32,6 @@ import type { VaultUsage } from './VaultCoworkerFaces'
 import { customEntryIcon, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
-import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { renameVaultEntryAction } from '@/app/api/_actions/vault.actions'
 import { VaultAppsAside, type VaultSection } from './VaultAppsAside'
 import { catalogAppMatches, ConnectedGrid, NoMatch, VaultCategoryApps, VaultDiscover, VaultSearchApps, type VaultListItem } from './VaultAppsPage'
@@ -172,7 +172,6 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
         else if (app && !app.paidApp && listing.canAdd) setPage(setUp(app))
         else if (app) setQuery(app.name)
     }
-    const openPaidApp = usePaidAppsStore(s => s.openApp)
     // A paid app connects in its own window: the account it adds opens here once the Vault lists it.
     const [awaitingPaid, setAwaitingPaid] = useState<{ slug: AppSlug; known: string[] } | null>(null)
     const landedPaid = awaitingPaid ? paid.find(account => account.slug === awaitingPaid.slug && !awaitingPaid.known.includes(account.connectionId)) : undefined

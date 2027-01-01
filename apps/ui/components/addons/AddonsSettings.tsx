@@ -16,7 +16,8 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { AddonActionsProvider } from './addon-actions'
 import { AddonsPage } from './AddonsPage'
 import { AddonStep, type AddonStepOpen } from './AddonSteps'
-import { useAddons, useSlackChannels } from './useAddons'
+import { TeamsAddon } from './TeamsAddon'
+import { useAddonChannels, useAddons } from './useAddons'
 
 // Under this width the list of add-ons has no room beside the one being set.
 const COMPACT = '(max-width: 1023.98px)'
@@ -30,7 +31,7 @@ function useOwnDomain(): boolean {
     return allowed && !!workspace && !whiteLabel && coworkerDomainOffer(workspace) !== 'none'
 }
 
-/** Settings › Add-ons on the hub: the seven add-ons, and the screens one of them opens. */
+/** Settings › Add-ons on the hub: the add-ons, and the screens one of them opens. */
 export function AddonsSettings() {
     const { addons, refusal, reload, onChange } = useAddons()
     const open = useSettingsStore(s => s.landing.addon ?? null)
@@ -40,7 +41,7 @@ export function AddonsSettings() {
     const [step, setStep] = useState<AddonStepOpen | null>(null)
 
     const shown = open ?? (compact ? null : addons?.[0]?.slug)
-    useSlackChannels(shown)
+    useAddonChannels(shown)
 
     if (!addons) return refusal ? <ReadError error={new RefusalError(refusal)} onRetry={reload} className="mx-4 mt-2" /> : <AddonsSkeleton compact={compact} />
 
@@ -56,7 +57,7 @@ export function AddonsSettings() {
 
     return (
         <AddonActionsProvider openNumber={(accountId, screen) => setStep({ kind: screen, accountId })} openCoworker={coworkerId => setStep({ kind: 'mail', coworkerId })} openDomain={ownDomain ? () => setStep({ kind: 'domain' }) : undefined}>
-            {step ? <AddonStep step={step} addons={addons} onBack={closeStep} onLeave={leaveStep} /> : <AddonsPage addons={addons} open={open} onOpen={setAddon} onChange={onChange} compact={compact} />}
+            {step ? <AddonStep step={step} addons={addons} onBack={closeStep} onLeave={leaveStep} /> : <AddonsPage addons={addons} open={open} onOpen={setAddon} onChange={onChange} compact={compact} renderDetail={addon => addon.slug === 'teams' && <TeamsAddon addon={addon} onChange={onChange} />} />}
         </AddonActionsProvider>
     )
 }

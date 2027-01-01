@@ -51,8 +51,24 @@ export function ReconnectButton({ addon, account }: { addon: AddonView; account:
     )
 }
 
+export function AccountMenu({ name, action = 'disconnect', disabled, onSelect }: { name: string; action?: 'disconnect' | 'openInVault'; disabled?: boolean; onSelect: () => void }) {
+    const { t } = useAddonText()
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button size="icon-sm" variant="ghost" className="text-muted-foreground" disabled={disabled} aria-label={t('connection.options', { name })}>
+                    <EllipsisIcon />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={onSelect}>{t(`connection.${action}`)}</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
+
 function AccountRow({ addon, account }: { addon: AddonView; account: AddonAccount }) {
-    const { t, accountName } = useAddonText()
+    const { accountName } = useAddonText()
     const { disconnect } = useAddonActions()
     const locked = addon.locked?.connection || account.locked
     const name = accountName(addon, account)
@@ -64,18 +80,7 @@ function AccountRow({ addon, account }: { addon: AddonView; account: AddonAccoun
                 <>
                     <AccountStatus status={account.status} />
                     {account.status === 'signedOut' && <ReconnectButton addon={addon} account={account} />}
-                    {!locked && (
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button size="icon-sm" variant="ghost" className="text-muted-foreground" aria-label={t('connection.options', { name })}>
-                                    <EllipsisIcon />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <DropdownMenuItem onSelect={() => disconnect(addon, account)}>{t(addon.slug === 'x' ? 'connection.openInVault' : 'connection.disconnect')}</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    )}
+                    {!locked && <AccountMenu name={name} action={addon.slug === 'x' ? 'openInVault' : 'disconnect'} onSelect={() => disconnect(addon, account)} />}
                 </>
             }
         />

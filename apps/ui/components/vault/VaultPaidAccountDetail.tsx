@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { RowChevron } from '@/components/addons/AddonConnection'
 import { AddonIcon } from '@/components/addons/AddonIcon'
 import { openAddon } from '@/components/addons/open-addon'
+import { openPaidApp } from '@/components/apps/open-paid-app'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -30,14 +31,13 @@ type Props = { account: VaultPaidAccount; listing: VaultListing; onBack: () => v
 // The right of the header on a paid account: its status, and Reconnect when it is signed out.
 export function VaultPaidAccountActions({ account, listing }: { account: VaultPaidAccount; listing: VaultListing }) {
     const t = useTranslations('vault')
-    const openApp = usePaidAppsStore(s => s.openApp)
     const adminOnly = listing.isAdmin ? undefined : t('reasons.adminOnly')
     return (
         <>
             <PaidAccountStatusBadge account={account} />
             {account.status === 'needs_reconnect' && (
                 <TooltipDisabledReason reason={adminOnly} className="shrink-0">
-                    <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openApp(account.slug, { reconnectId: account.connectionId })}>
+                    <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openPaidApp(account.slug, { reconnectId: account.connectionId })}>
                         {t('detail.reconnect')}
                     </Button>
                 </TooltipDisabledReason>

@@ -29,6 +29,8 @@ export const ROUTE_MESSAGES = {
     // The window an app is connected in, before and after the provider's page.
     appSignIn: ['services.signInPopup'],
     hostUnavailable: ['managed'],
+    // Where a Teams admin lands from the link they were sent, without an account here.
+    teamsConnect: ['auth.teamsConnect'],
     // An organization's help center, opened by anyone.
     helpCenter: ['publicPages', 'brain.editor.diagram'],
     // An organization's changelog, opened by anyone.

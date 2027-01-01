@@ -16,7 +16,7 @@ import { useServiceSetupDriver } from '@/components/services/service-setup-drive
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
 import { PanelSteps } from '@/components/ui/panel-steps'
-import { isAppSlug, type AppSlug } from '@rerun/cloud/apps'
+import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { ArrowLeftIcon, CheckCircle2Icon, ExternalLinkIcon, Loader2Icon } from '@/lib/icons'
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'

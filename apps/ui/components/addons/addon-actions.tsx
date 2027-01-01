@@ -5,11 +5,12 @@ import { createContext, useContext, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
+import { openPaidApp } from '@/components/apps/open-paid-app'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { openCreditSoldApp } from '@/components/vault/useCreditSoldApps'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
-import { isAppSlug, isCoworkerAppSlug, type AppSlug } from '@/lib/apps/types'
+import { isAppSlug, isCoworkerAppSlug, type AppSlug, type CoworkerAppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -48,13 +49,12 @@ function openInVault(entryId: string) {
 type Leaving = { slug: AppSlug; connectionId: string; name: string }
 
 export function AddonActionsProvider({ children, ...steps }: AddonSteps & { children: ReactNode }) {
-    const openApp = usePaidAppsStore(s => s.openApp)
     const [leaving, setLeaving] = useState<Leaving | null>(null)
 
     const actions: AddonActions = {
         ...steps,
-        connect: addon => (isAppSlug(addon.slug) ? openApp(addon.slug, { intro: true }) : openCreditSoldApp(addon.slug)),
-        reconnect: (addon, account) => (isAppSlug(addon.slug) ? openApp(addon.slug, { reconnectId: account.id }) : openInVault(account.id)),
+        connect: addon => (isAppSlug(addon.slug) ? openPaidApp(addon.slug, { intro: true }) : openCreditSoldApp(addon.slug)),
+        reconnect: (addon, account) => (isAppSlug(addon.slug) ? openPaidApp(addon.slug, { reconnectId: account.id }) : openInVault(account.id)),
         disconnect: (addon, account) => (isAppSlug(addon.slug) ? setLeaving({ slug: addon.slug, connectionId: account.id, name: account.name ?? appInfo(addon.slug).name }) : openInVault(account.id)),
     }
 
@@ -65,6 +65,12 @@ export function AddonActionsProvider({ children, ...steps }: AddonSteps & { chil
         </AddonActionsContext>
     )
 }
+
+const DISCONNECT_DESCRIPTION = {
+    slack: 'disconnectDescriptionSlack',
+    teams: 'disconnectDescriptionTeams',
+    telegram: 'disconnectDescriptionTelegram',
+} as const satisfies Record<CoworkerAppSlug, string>
 
 function DisconnectDialog({ leaving, onClose }: { leaving: Leaving; onClose: () => void }) {
     const t = useTranslations('apps.accounts')
@@ -88,7 +94,7 @@ function DisconnectDialog({ leaving, onClose }: { leaving: Leaving; onClose: () 
             open
             onOpenChange={next => !next && !pending && onClose()}
             title={t('disconnectTitle', { name })}
-            description={isCoworkerAppSlug(slug) ? t(slug === 'slack' ? 'disconnectDescriptionSlack' : 'disconnectDescriptionTelegram') : tVault('disconnectDescription', { provider: appInfo(slug).providerLabel })}
+            description={isCoworkerAppSlug(slug) ? t(DISCONNECT_DESCRIPTION[slug]) : tVault('disconnectDescription', { provider: appInfo(slug).providerLabel })}
             confirmLabel={t('disconnect')}
             confirmVariant="destructive"
             pending={pending}

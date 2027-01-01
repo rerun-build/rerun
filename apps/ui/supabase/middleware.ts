@@ -11,6 +11,7 @@ import { internalPath } from '@/lib/auth/internal-path'
 import { callerUserAgent } from '@/lib/auth/two-step/devices'
 import { asksSecondStep, awaitsSecondStep, hasTwoStep, sessionLevel, tokenHasTwoStep, TWO_STEP_PATH } from '@/lib/auth/two-step/gate'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { TEAMS_CONNECT_PATH, TEAMS_OAUTH_PATH } from '@/lib/apps/teams/setup'
 import { requestHost, requestOrigin, requestProtocol } from '@/lib/request-host'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
 import { MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH } from '@/lib/mcp/connect'
@@ -33,11 +34,11 @@ import { after, NextResponse, type NextRequest } from 'next/server'
 // mobile APIs) never gets here.
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
 // organization's address sends here, like the one the phone opens, has no session on this one (RER-1663).
-const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/mobile', '/api/oauth/claim', '/api/oauth/managed', '/api/oauth/composio/callback', '/api/mcp/oauth', '/api/mcp/account/oauth']
+const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/mobile', '/api/oauth/claim', '/api/oauth/managed', '/api/oauth/composio/callback', '/api/mcp/oauth', '/api/mcp/account/oauth', TEAMS_OAUTH_PATH]
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
 // desktop app's, and the consents an MCP client (Claude, ChatGPT) asks for, on a workspace or an organization.
 const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH]
-const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/get-app', '/unsubscribe', routes.helpCenter, routes.changelog, MOBILE_APP_PATH, REFERRAL_PATH]
+const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/get-app', TEAMS_CONNECT_PATH, '/unsubscribe', routes.helpCenter, routes.changelog, MOBILE_APP_PATH, REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {
     return PUBLIC_PATHS.some(path => pathname === path || pathname.startsWith(`${path}/`))

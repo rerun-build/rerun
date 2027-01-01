@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { withEvent, type AddonView } from '@/components/addons/addon'
 
-vi.mock('@/app/api/_actions/addons.actions', () => ({ readAddonsAction: vi.fn(), readMachineAddonsAction: vi.fn(), readSlackChannelsAction: vi.fn(), saveAddonAction: vi.fn() }))
+vi.mock('@/app/api/_actions/addons.actions', () => ({ readAddonsAction: vi.fn(), readMachineAddonsAction: vi.fn(), readSlackChannelsAction: vi.fn(), readTeamsChannelsAction: vi.fn(), saveAddonAction: vi.fn() }))
 vi.mock('@/app/api/_actions/coworker-email.actions', () => ({ saveWorkspaceInboundMailAction: vi.fn() }))
 
 const WORKSPACE = 7
@@ -84,8 +84,8 @@ describe('the channels of Slack', () => {
         vi.mocked(readSlackChannelsAction).mockResolvedValueOnce(ok([CHANNEL])).mockRejectedValueOnce(new Error('down'))
         const store = await freshStore()
         await store.getState().load(WORKSPACE)
-        await store.getState().loadChannels()
-        await store.getState().loadChannels()
+        await store.getState().loadChannels('slack')
+        await store.getState().loadChannels('slack')
         expect(placesOf(store.getState().addons)).toEqual([CHANNEL])
     })
 })

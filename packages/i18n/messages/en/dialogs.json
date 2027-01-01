@@ -1061,6 +1061,22 @@
             "done": "Done"
         }
     },
+    "teams": {
+        "signIn": "Continue with Microsoft",
+        "signInAgain": "Sign in again",
+        "account": "Your Microsoft 365",
+        "once": "A Teams admin signs in once.",
+        "adminLink": "Copy a link for your admin",
+        "waitingAdmin": "Waiting for your admin",
+        "waitingAdminHint": "This page follows on its own once they accept.",
+        "expired": "Sign in again to add or rename coworkers. Those already in Teams keep working.",
+        "signInFirst": "Sign in with Microsoft first",
+        "coworkers": "Coworkers",
+        "wakes": "Wakes up on",
+        "adding": "Adding…",
+        "inTeams": "In Teams",
+        "disconnectDescription": "{count, plural, one {# coworker leaves} other {# coworkers leave}} Teams for everyone, right away."
+    },
     "deleteWorkspace": {
         "title": "Delete {name}?",
         "description": "This cannot be undone.",

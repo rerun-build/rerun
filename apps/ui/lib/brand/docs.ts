@@ -6,9 +6,10 @@ import type { Brand } from '@rerun/contracts'
 // The pages of Rerun's documentation that hold for the clients of an organization too. A page that is
 // not named here (billing, self-hosting, Rerun's own apps and sign-up) never
 // reaches them, and neither does one written tomorrow until someone puts it here. The Chief of Staff's
-// page reaches only a workspace its organization gave one.
+// page reaches only a workspace its organization gave one, and the page of coworkers in Teams none at all.
 const SHARED_PAGES = ['/agents/', '/api/', '/brain', '/concepts', '/teams', '/vault', '/templates/install']
 const CHIEF_OF_STAFF_PAGE = '/chief-of-staff'
+const TEAMS_PAGE = '/agents/teams'
 
 // Whether the workspace the documentation is read for has its Chief of Staff. `mobileApp`: read in the
 // phone app itself, which may then be named.
@@ -16,7 +17,7 @@ export type DocsReader = { chiefOfStaff: boolean; mobileApp?: boolean }
 
 export function isSharedDocsPage(url: string, { chiefOfStaff }: DocsReader): boolean {
     const path = URL.canParse(url) ? new URL(url).pathname : url
-    return (chiefOfStaff && path === CHIEF_OF_STAFF_PAGE) || SHARED_PAGES.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page))
+    return (chiefOfStaff && path === CHIEF_OF_STAFF_PAGE) || (path !== TEAMS_PAGE && SHARED_PAGES.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page)))
 }
 
 // What an organization sells, and what Rerun does for its own customers alone: never said to its clients.
@@ -25,9 +26,13 @@ const RERUN_ONLY = [
     /\b(?:free trial|trial|paid plan|checkout|invoices? (?:of|for) your|subscription is over|active subscription|AppSumo|lifetime plan|enterprise plan|PRO\*{0,2} badge|paid apps?|sold by the account)\b/i,
     /\bplan(?:'s)? (?:quotas?|limits?)\b|\bneeds an active plan\b|\b(?:Pro|Rerun|your) plan\b|\*\*Subscribe\*\*/i,
     /\(\/billing|\(\/self-host|self-host/i,
+    /\(\/agents\/teams\)/,
     /\bdesktop app\b|linked computers?|\bApp Store\b|\bGoogle Play\b/i,
 ]
 const MOBILE_APP = /\b(?:mobile|iphone|android) app\b/i
+
+// Teams among the apps a coworker joins: the list goes on without it.
+const TEAMS_IN_LIST = /, (?:\[Microsoft Teams\]\(\/agents\/teams\)|(?:Microsoft )?Teams)(?=,? (?:and|or|nor) |, )/g
 
 // The assistant a workspace has only once its organization gave it.
 const CHIEF_OF_STAFF = /\bChief of Staff\b/i
@@ -100,7 +105,8 @@ function namesRerun(text: string, brand: Brand): boolean {
 const isRerunOnly = (text: string, { chiefOfStaff, mobileApp }: DocsReader): boolean =>
     RERUN_ONLY.some(pattern => pattern.test(text)) || (!mobileApp && MOBILE_APP.test(text)) || (!chiefOfStaff && CHIEF_OF_STAFF.test(text))
 
-function rewritePart(part: string, brand: Brand, reader: DocsReader): string {
+function rewritePart(source: string, brand: Brand, reader: DocsReader): string {
+    const part = source.replace(TEAMS_IN_LIST, '')
     if (!part.trim() || isRerunOnly(part, reader)) return ''
     const rewritten = rewriteProse(redirectContacts(rewriteLinks(part, brand), brand), brand)
     return namesRerun(rewritten, brand) ? '' : rewritten

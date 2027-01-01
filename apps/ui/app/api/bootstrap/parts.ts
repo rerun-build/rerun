@@ -1,4 +1,4 @@
-import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction } from '@/app/api/_actions/addons.actions'
+import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, readTeamsChannelsAction } from '@/app/api/_actions/addons.actions'
 import { getAgentContextAction, getAgentDetailAction, listAgentTablesAction, listAgentVariablesAction, listMemoriesAction } from '@/app/api/_actions/agent.actions'
 import { getAgentBackupsSupportAction } from '@/app/api/_actions/agent-backups.actions'
 import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
@@ -6,7 +6,7 @@ import { getAgentRoutesSupportAction } from '@/app/api/_actions/agent-routes.act
 import { listAgentRoutinesAction, listTaskOutcomesAction, listTriggersAction, listWorkspaceRoutinesAction } from '@/app/api/_actions/agent-routines.actions'
 import { listAgentSharesAction } from '@/app/api/_actions/agent-share.actions'
 import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
-import { getSenderRoutingAction, getWhatsappChatsAction } from '@/app/api/_actions/apps.actions'
+import { getSenderRoutingAction, getTeamsSetupAction, getWhatsappChatsAction } from '@/app/api/_actions/apps.actions'
 import { countBrainProposalsAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction } from '@/app/api/_actions/brain.actions'
 import { loadCapabilitiesAction } from '@/app/api/_actions/capabilities.actions'
 import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
@@ -79,6 +79,8 @@ const BOOT_PARTS = {
     addons: () => readAddonsAction(),
     machineAddons: () => readMachineAddonsAction(),
     slackChannels: () => readSlackChannelsAction(),
+    teamsChannels: () => readTeamsChannelsAction(),
+    teamsSetup: () => getTeamsSetupAction(),
     whatsappRouting: (connectionId: string) => getSenderRoutingAction(connectionId),
     whatsappChats: (connectionId: string) => getWhatsappChatsAction(connectionId),
     memberInstructions: () => loadMemberInstructionsAction(),

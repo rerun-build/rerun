@@ -9,7 +9,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { AddonActionsProvider } from './addon-actions'
 import type { AddonMember, AddonSlug } from './addon'
 import { CoworkerAddonDetail } from './AddonDetail'
-import { useSlackChannels, type useAddons } from './useAddons'
+import { useAddonChannels, type useAddons } from './useAddons'
 import { useAddonText } from './useAddonText'
 
 type CoworkerAddonScreenProps = { source: ReturnType<typeof useAddons>; slug: AddonSlug; coworker: AddonMember; onBack: () => void; children?: ReactNode }
@@ -18,7 +18,7 @@ type CoworkerAddonScreenProps = { source: ReturnType<typeof useAddons>; slug: Ad
 export function CoworkerAddonScreen({ source, slug, coworker, onBack, children }: CoworkerAddonScreenProps) {
     const { t } = useAddonText()
     const [mail, setMail] = useState(false)
-    useSlackChannels(slug)
+    useAddonChannels(slug)
     const addon = source.addons?.find(item => item.slug === slug)
     if (!addon) return null
 

@@ -58,6 +58,14 @@ describe('a passage of the documentation under a brand', () => {
         expect(rewriteDocs('Open the desktop app.', NORDLYS, { ...WITH_CHIEF, mobileApp: true })).toBe('')
     })
 
+    it('leaves coworkers in Teams out, which no organization is offered, and keeps the other apps', () => {
+        expect(said('It joins neither [Slack](/agents/slack), [Microsoft Teams](/agents/teams) nor [Telegram](/agents/telegram).')).toBe('It joins neither Slack nor Telegram.')
+        expect(said('A LinkedIn message, a Slack, Teams or Telegram mention.')).toBe('A LinkedIn message, a Slack or Telegram mention.')
+        expect(said('It joins Slack. [Microsoft Teams](/agents/teams) puts it in your Teams.')).toBe('It joins Slack.')
+        expect(isSharedDocsPage('https://docs.rerun.build/agents/teams', WITH_CHIEF)).toBe(false)
+        expect(isSharedDocsPage('https://docs.rerun.build/agents/slack', WITH_CHIEF)).toBe(true)
+    })
+
     it('tells a renaming from a loss', () => {
         expect(losesInRewrite('Rerun reads your Drive. It is quick.', NORDLYS, WITH_CHIEF)).toBe(false)
         expect(losesInRewrite('It reads your Drive. Pro costs $29 a month.', NORDLYS, WITH_CHIEF)).toBe(true)
@@ -99,6 +107,12 @@ describe('the documentation as it is today', () => {
         const text = said(source)
         expect(text.replace(/nordlys\.rerun\.work/g, '').match(/.{0,40}(?:rerun|discord|chief of staff|\$\d).{0,40}/gi) ?? []).toEqual([])
         expect(text.length).toBeGreaterThan(source.length / 3)
+    })
+
+    // The meetings page names the provider of a call, not a place a coworker joins.
+    it.each(shared.map(page => page.file).filter(file => file !== 'agents/meetings.mdx'))('%s offers no coworker in Teams', file => {
+        const source = readFileSync(path.join(DOCS, file), 'utf8').replace(/^---[\s\S]*?^---/m, '')
+        expect(said(source, NORDLYS, WITH_CHIEF).match(/.{0,40}(?:Microsoft Teams|Slack, Teams|in Teams|your Teams).{0,40}/g) ?? []).toEqual([])
     })
 
     it("tells a workspace with a Chief of Staff about it, without a word of Rerun", () => {

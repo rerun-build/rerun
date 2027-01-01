@@ -1,6 +1,6 @@
 'use server'
 
-import { CURRENCIES, FOREMAN_AGENT_ID, SLOT_APP_SLUGS, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema, type Currency, type SlotAppSlug } from '@rerun/contracts'
+import { CURRENCIES, FOREMAN_AGENT_ID, SLOT_APP_SLUGS, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema, type Currency, type SlotAppSlug, type TeamsSetup } from '@rerun/contracts'
 import { z } from 'zod'
 import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
 import { assertPaidAppOffered } from '@/app/api/_services/paid-app-view.service'
@@ -27,6 +27,7 @@ import { MAX_ALLOWED_CHATS, MAX_KEYWORD_LENGTH, MAX_KEYWORDS, MESSAGE_TYPES, typ
 import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
+import { addCoworkerToTeams, disconnectTeams, getTeamsSetup } from '@/app/api/_services/teams-apps.service'
 import { addCoworkerToTelegram, type AddToTelegramOutcome } from '@/app/api/_services/telegram-apps.service'
 import { disconnectPaidAppAccount } from '@/app/api/_services/paid-app-disconnect.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
@@ -168,6 +169,24 @@ export async function connectSlackWorkspaceAction(pasted: string): Promise<Resul
 
 export async function addCoworkerToSlackAction(agentId: string): Promise<Result<AddToSlackOutcome>> {
     return runWithPaidApps('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
+}
+
+// --- Microsoft Teams ---
+
+// Its links open Microsoft's sign-in for the workspace, so they go to those who may use it.
+export async function getTeamsSetupAction(): Promise<Result<TeamsSetup>> {
+    return runWithPaidApps('teams', 'loadAppsFailed', getTeamsSetup)
+}
+
+export async function disconnectTeamsAction(): Promise<Result<null>> {
+    return runWithPaidApps('teams', 'disconnectAccountFailed', async () => {
+        await disconnectTeams()
+        return null
+    })
+}
+
+export async function addCoworkerToTeamsAction(agentId: string): Promise<Result<{ connectionId: string }>> {
+    return runWithPaidApps('teams', 'connectionFailedRetry', () => addCoworkerToTeams(id.parse(agentId)))
 }
 
 // --- Telegram ---

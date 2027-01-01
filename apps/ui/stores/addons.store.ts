@@ -2,11 +2,17 @@ import { create } from 'zustand'
 
 import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
-import { byAddonOrder, type AddonPlace, type AddonView } from '@/components/addons/addon'
+import { byAddonOrder, type AddonPlace, type AddonSlug, type AddonView } from '@/components/addons/addon'
 import type { Refusal } from '@/hooks/useErrorText'
 import { addonChanges, type AddonChanges } from '@/lib/addons/saves'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+
+// The add-ons whose channels are asked of the provider, beside the rest.
+const CHANNEL_PARTS = { slack: 'slackChannels', teams: 'teamsChannels' } as const satisfies Partial<Record<AddonSlug, string>>
+type ChannelAddon = keyof typeof CHANNEL_PARTS
+
+export const hasChannels = (slug: AddonSlug | null | undefined): slug is ChannelAddon => !!slug && slug in CHANNEL_PARTS
 
 // The add-ons of the workspace, read once and shared by Settings › Add-ons and the coworkers' own
 // panels: a switch moved in one shows moved in the other.
@@ -17,7 +23,7 @@ type AddonsState = {
     load: (workspaceId: number) => Promise<void>
     // What the hub holds, without waking the machine: enough for the logos of the workspace menu.
     glance: (workspaceId: number) => Promise<void>
-    loadChannels: () => Promise<void>
+    loadChannels: (slug: ChannelAddon) => Promise<void>
     // Shown at once, saved behind. Answers with the refusal when the hub turned it down, the add-on
     // then being back as it was.
     change: (next: AddonView) => Promise<Refusal | null>
@@ -51,13 +57,14 @@ const unreachable = (): Refusal => ({})
 export const useAddonsStore = create<AddonsState>((set, get) => {
     const replace = (view: AddonView) => set(state => ({ addons: state.addons?.map(addon => (addon.slug === view.slug ? view : addon)) ?? null }))
 
-    const withChannels = (addons: AddonView[], channels: AddonPlace[] | undefined) => addons.map(addon => (addon.slug === 'slack' && channels ? { ...addon, places: channels } : addon))
+    const placesOf = (addons: AddonView[] | null, slug: AddonSlug) => addons?.find(addon => addon.slug === slug)?.places
+    const withPlaces = (addon: AddonView, places: AddonPlace[] | undefined) => (places ? { ...addon, places } : addon)
 
-    // What only the machine knows, and the channels only Slack does, stay as last read.
+    // What only the machine knows, and the channels only Slack and Teams do, stay as last read.
     const show = (read: AddonView[]) => {
         const known = get().addons ?? []
         const kept = (view: AddonView) => (view.machine === 'loading' ? (known.find(addon => addon.slug === view.slug) ?? view) : view)
-        set({ addons: withChannels(read.map(kept), known.find(addon => addon.slug === 'slack')?.places), refusal: null })
+        set({ addons: read.map(kept).map(addon => (hasChannels(addon.slug) ? withPlaces(addon, placesOf(known, addon.slug)) : addon)), refusal: null })
     }
 
     return {
@@ -100,11 +107,11 @@ export const useAddonsStore = create<AddonsState>((set, get) => {
             if (read?.ok && asked === version && waiting === 0 && get().workspaceId === workspaceId) show(read.value)
         },
 
-        loadChannels: async () => {
+        loadChannels: async slug => {
             const { workspaceId } = get()
-            const read = await readBootPart('slackChannels').catch(() => null)
+            const read = await readBootPart(CHANNEL_PARTS[slug]).catch(() => null)
             if (get().workspaceId !== workspaceId) return
-            set(state => ({ addons: state.addons && withChannels(state.addons, read?.ok ? read.value : (state.addons.find(addon => addon.slug === 'slack')?.places ?? [])) }))
+            set(state => ({ addons: state.addons?.map(addon => (addon.slug === slug ? withPlaces(addon, read?.ok ? read.value : (addon.places ?? [])) : addon)) ?? null }))
         },
 
         change: async next => {

@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { GLIDE, MOTION } from '@rerun/ui/motion'
 import { Glide, StatusDot } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
+import type { ReactNode } from 'react'
 import type { AddonChange, AddonSlug, AddonView } from './addon'
 import { RowChevron } from './AddonConnection'
 import { AddonDetail } from './AddonDetail'
@@ -23,6 +24,8 @@ type AddonsPageProps = {
     onChange: AddonChange
     // A phone has no room for the list beside the add-on.
     compact?: boolean
+    // An add-on set up in the page itself draws its own detail.
+    renderDetail?: (addon: AddonView) => ReactNode
 }
 
 type ListProps = { addons: AddonView[]; onOpen: (slug: AddonSlug) => void }
@@ -91,7 +94,7 @@ function AddonRail({ addons, open, onOpen }: ListProps & { open: AddonSlug }) {
     )
 }
 
-function SplitPage({ addons, open, onOpen, onChange }: AddonsPageProps) {
+function SplitPage({ addons, open, onOpen, onChange, renderDetail }: AddonsPageProps) {
     const { name, cost } = useAddonText()
     const addon = addons.find(item => item.slug === open) ?? addons[0]
     return (
@@ -104,25 +107,25 @@ function SplitPage({ addons, open, onOpen, onChange }: AddonsPageProps) {
                         <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{name(addon)}</h2>
                         <span className="text-xs text-muted-foreground">{cost(addon.cost)}</span>
                     </header>
-                    <AddonDetail addon={addon} onChange={onChange} />
+                    {renderDetail?.(addon) || <AddonDetail addon={addon} onChange={onChange} />}
                 </motion.div>
             </AnimatePresence>
         </div>
     )
 }
 
-function DrillPage({ addons, open, onOpen, onChange }: AddonsPageProps) {
+function DrillPage({ addons, open, onOpen, onChange, renderDetail }: AddonsPageProps) {
     const { name, summary } = useAddonText()
     const addon = addons.find(item => item.slug === open)
     useSettingsSubPage(addon ? { key: `addon:${addon.slug}`, icon: <AddonIcon slug={addon.slug} on={addon.connected} />, title: name(addon), description: addon.connected ? summary(addon) : undefined, onBack: () => onOpen(null) } : null)
     return (
         <PanelSteps stepKey={addon?.slug ?? 'list'} depth={addon ? 1 : 0}>
-            <div className="px-4 pt-2 pb-8">{addon ? <AddonDetail addon={addon} onChange={onChange} /> : <AddonRows addons={addons} onOpen={onOpen} />}</div>
+            <div className="px-4 pt-2 pb-8">{addon ? (renderDetail?.(addon) || <AddonDetail addon={addon} onChange={onChange} />) : <AddonRows addons={addons} onOpen={onOpen} />}</div>
         </PanelSteps>
     )
 }
 
-/** Settings › Add-ons: the seven add-ons with what is connected, for whom and at what cost, beside the one being set. */
+/** Settings › Add-ons: the add-ons with what is connected, for whom and at what cost, beside the one being set. */
 export function AddonsPage(props: AddonsPageProps) {
     const { t } = useAddonText()
     if (props.addons.length === 0) return <EmptyState icon={PuzzleIcon} title={t('empty')} />

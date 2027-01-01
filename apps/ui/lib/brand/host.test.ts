@@ -82,7 +82,7 @@ describe('the addresses', () => {
 })
 
 describe('what only Rerun’s address has', () => {
-    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/welcome', '/render/lab', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/webhooks/slacker', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
+    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/welcome', '/render/lab', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/webhooks/slacker', '/api/webhooks/teams/conn-1', '/teams-connect', '/api/apps/teams/oauth/callback', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
         expect(isRerunOnlyPath(path)).toBe(true)
     })
 

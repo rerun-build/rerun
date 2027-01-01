@@ -12,7 +12,7 @@ const accountId = z.string().min(1).max(128)
 export const addonSaveSchema = z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('member'), addon: z.enum(ADDONS_LENT), coworkerId, accountId, on: z.boolean() }),
     z.object({ kind: z.literal('events'), addon: z.enum(PAID_APP_SLUGS), coworkerId, accountId, events: z.array(addonEventKeySchema).max(10) }),
-    z.object({ kind: z.literal('places'), coworkerId, accountId, places: z.array(z.string().min(1).max(64)).max(500).nullable() }),
+    z.object({ kind: z.literal('places'), coworkerId, accountId, places: z.array(z.string().min(1).max(200)).max(500).nullable() }),
     z.object({ kind: z.literal('mail'), coworkerId, level: z.enum(['on', 'off', 'open', 'strict']) }),
     z.object({ kind: z.literal('askBeforePosting'), addon: z.enum(ADDONS_LENT), accountId, on: z.boolean() }),
     z.object({ kind: z.literal('calls'), coworkerId, on: z.boolean() }),

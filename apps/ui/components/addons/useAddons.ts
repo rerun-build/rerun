@@ -4,7 +4,7 @@ import { useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { useAddonsStore } from '@/stores/addons.store'
+import { hasChannels, useAddonsStore } from '@/stores/addons.store'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -39,12 +39,13 @@ export function useAddons({ onSaved }: { onSaved?: () => void } = {}) {
     return { addons: shown ? addons : null, refusal: shown ? refusal : null, reload, onChange }
 }
 
-/** The channels of the Slack apps, asked of Slack each time its page opens or one of its accounts changes. */
-export function useSlackChannels(open: AddonSlug | null | undefined) {
-    const slack = useAddonsStore(s => s.addons?.find(addon => addon.slug === 'slack'))
+/** The channels of Slack or Teams, asked of it each time its page opens or one of its accounts changes. */
+export function useAddonChannels(open: AddonSlug | null | undefined) {
+    const slug = hasChannels(open) ? open : null
+    const addon = useAddonsStore(s => s.addons?.find(item => item.slug === slug))
     const loadChannels = useAddonsStore(s => s.loadChannels)
-    const accounts = open === 'slack' && slack?.connected ? slack.accounts.map(account => `${account.id}:${account.status}`).join() : null
+    const accounts = addon?.connected ? addon.accounts.map(account => `${account.id}:${account.status}`).join() : null
     useEffect(() => {
-        if (accounts !== null) void loadChannels()
-    }, [accounts, loadChannels])
+        if (slug && accounts !== null) void loadChannels(slug)
+    }, [slug, accounts, loadChannels])
 }
