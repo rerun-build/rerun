@@ -49,6 +49,7 @@ const engine = vi.hoisted(() => ({
     listSkillSummaries: vi.fn<Engine['listSkillSummaries']>(),
     cancelSubRun: vi.fn<Engine['cancelSubRun']>(),
     supportsDesktop: vi.fn<Engine['supportsDesktop']>(),
+    supportsTaughtTasks: vi.fn<Engine['supportsTaughtTasks']>(),
     supportsModelRoutes: vi.fn<Engine['supportsModelRoutes']>(),
     startDesktop: vi.fn<Engine['startDesktop']>(),
     startTakeover: vi.fn<Engine['startTakeover']>(),
@@ -237,6 +238,7 @@ export function resetCoworkerContract() {
     engine.supportsScheduleRename.mockResolvedValue(true)
     engine.supportsScheduleWeeks.mockResolvedValue(true)
     engine.supportsDesktop.mockResolvedValue(true)
+    engine.supportsTaughtTasks.mockResolvedValue(true)
     engine.supportsModelRoutes.mockResolvedValue(true)
     engine.supportsThreadFolders.mockResolvedValue(true)
     engine.listThreadFolders.mockResolvedValue([])

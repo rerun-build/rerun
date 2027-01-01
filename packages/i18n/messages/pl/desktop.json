@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Pokaż zadanie",
+        "runMessage": "Uruchom „{name}”",
+        "showTaskHint": "Zrób to raz, potem zrobi to {name}",
+        "watching": "{name} patrzy i się uczy",
+        "stop": "Zatrzymaj",
+        "discard": "Odrzuć",
+        "start": "Wykonaj zadanie raz",
+        "steps": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+        "question": "Co zmienia się za każdym razem?",
+        "pick": "Wskaż, co się zmienia",
+        "name": "Nazwa zadania",
+        "save": "Zapisz zadanie",
+        "again": "Pokaż ponownie",
+        "open": "Otwórz",
+        "click": "Kliknięcie",
+        "notKept": "Nie zapisano",
+        "nothing": "Brak kroków",
+        "run": "Uruchom",
+        "changes": "Zmienia się: {fields}",
+        "always": "Zawsze to samo",
+        "delete": "Usuń zadanie",
+        "deleteConfirm": "Usunąć „{name}”?",
+        "deleteDescription": "Rutyny z tym zadaniem zawiodą.",
+        "task": "Zadanie",
+        "tasks": "Pokazane zadania",
+        "taskInstead": "Uruchom zamiast tego pokazane zadanie",
+        "signIn": "Zaloguj się"
     }
 }

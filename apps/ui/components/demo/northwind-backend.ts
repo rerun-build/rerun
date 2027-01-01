@@ -217,6 +217,8 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentVault: () => null,
     workspaceRoutines: () => ({ routines: [], canRename: false }),
     foremanCheckins: () => null,
+    taughtTasks: () => null,
+    teaching: () => null,
     agentShares: () => ({ ok: true, shares: [] }),
     memberInstructions: () => null,
     ...ADDON_PARTS,
@@ -244,6 +246,8 @@ const READS: { [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K>
     agentFileHead: () => '',
     agentTableRows: () => ({ columns: [], rows: [], total: 0 }),
     memoryRecall: () => [],
+    taughtTask: () => null,
+    taughtRun: () => null,
     catalogPage: () => [],
     catalogSearch: () => [],
 }

@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { agentAddress, agentKindOfEngineId, approvalApproverId, isRecord, agentKindPolicy, FOREMAN_AGENT_ID, isScheduledSource, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
+import { agentAddress, agentKindOfEngineId, approvalApproverId, isRecord, agentKindPolicy, FOREMAN_AGENT_ID, isScheduledSource, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook, type SessionStatus } from '@rerun/contracts'
 
 import { memberActor } from '@/app/api/_auth/access'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
@@ -225,6 +225,10 @@ async function reportChatRun(workspaceId: number, agentId: string, notification:
     }
 }
 
+// A conversation a person opened on the machine without asking a model (a task shown) has no run whose end
+// would put it to rest.
+const openedStatus = (payload: NotificationPayload): SessionStatus => (payload.source === 'dashboard' ? 'idle' : 'working')
+
 // A session the dashboard never opened: a schedule, a trigger, or one agent calling another. It has
 // to exist before the run reports anything, because a run that stops on a HITL call carries its
 // `awaiting_*` state through this row alone. Same write as the one the hub makes when it starts a
@@ -234,7 +238,7 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
     try {
         const { data: origin } = payload.originAgentId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, engine_agent_id: payload.originAgentId }) : { data: null }
         const title = (origin ? await callerConversationTitle(supabase, origin.id, payload) : null) ?? payload.title ?? 'Scheduled run'
-        const rowId = await ensureSessionRow(agentId, payload.sessionId, title, { status: 'working', source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
+        const rowId = await ensureSessionRow(agentId, payload.sessionId, title, { status: openedStatus(payload), source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
         // A coworker called on a member's behalf works for them: what it stops on reaches them, followed or not.
         const authorId = typeof payload.metadata?.authorId === 'string' ? payload.metadata.authorId : null
         const author = rowId && authorId ? await memberActor(workspaceId, authorId) : null
@@ -267,7 +271,7 @@ async function openForemanSession(engine: { workspaceId: number }, payload: Noti
     const supabase = createServiceRoleClient()
     const { data: caller } = payload.originAgentId && payload.originSessionId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: engine.workspaceId, engine_agent_id: payload.originAgentId }) : { data: null }
     const title = (caller ? await callerConversationTitle(supabase, caller.id, payload) : null) ?? payload.title ?? 'Scheduled run'
-    await openForemanRoutineThread(engine.workspaceId, payload.sessionId, title, author ? { userId: authorId, status: 'working' } : undefined, (payload.source ?? 'schedule') as SessionSource)
+    await openForemanRoutineThread(engine.workspaceId, payload.sessionId, title, author ? { userId: authorId, status: openedStatus(payload) } : undefined, (payload.source ?? 'schedule') as SessionSource)
 }
 
 // The coworker the engine speaks for. The Chief of Staff's row is written with its workspace, and
@@ -310,6 +314,17 @@ export async function markRunInConversation(workspaceId: number, engineAgentId: 
     if (error) console.error('[notification] failed to mark the conversation of a routine run', error)
     if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
     return (updated ?? []).length > 0
+}
+
+// Something was written in a conversation without a run: its row moves, which is what the open chats and the
+// lists listen to.
+export async function touchConversation(workspaceId: number, engineAgentId: string, engineSessionId: string): Promise<void> {
+    const supabase = createServiceRoleClient()
+    const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
+    if (!agent) return
+    const { data: touched, error } = await supabase.from('sessions').update<SessionUpdate>({ updated_at: new Date().toISOString() }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId).select('id')
+    if (error) console.error('[notification] failed to touch a conversation written without a run', error)
+    if (agent.kind === 'foreman') for (const row of touched ?? []) await copyToShippedForemanRow(row.id)
 }
 
 async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: string; kind: AgentKind } | null, notification: StoredNotification): Promise<void> {

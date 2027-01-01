@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "タスクを見せる",
+        "runMessage": "「{name}」を実行",
+        "showTaskHint": "一度やれば、次は{name}が実行",
+        "watching": "{name}が見て学んでいます",
+        "stop": "停止",
+        "discard": "破棄",
+        "start": "タスクを一度実行してください",
+        "steps": "{count, plural, other {#ステップ}}",
+        "question": "毎回変わるのは？",
+        "pick": "毎回変わる項目を押してください",
+        "name": "タスク名",
+        "save": "タスクを保存",
+        "again": "もう一度見せる",
+        "open": "開く",
+        "click": "クリック",
+        "notKept": "保存されません",
+        "nothing": "ステップがありません",
+        "run": "実行",
+        "changes": "変わる項目：{fields}",
+        "always": "毎回同じ",
+        "delete": "タスクを削除",
+        "deleteConfirm": "「{name}」を削除しますか？",
+        "deleteDescription": "このタスクを実行するルーティンは失敗します。",
+        "task": "タスク",
+        "tasks": "見せたタスク",
+        "taskInstead": "代わりに見せたタスクを実行",
+        "signIn": "ログイン"
     }
 }

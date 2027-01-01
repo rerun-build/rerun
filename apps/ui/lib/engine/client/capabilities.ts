@@ -63,6 +63,8 @@ import {
     ENGINE_CAPABILITY_SESSION_ARCHIVE,
     ENGINE_CAPABILITY_THREAD_FOLDERS,
     ENGINE_CAPABILITY_SIDE_QUESTION,
+    ENGINE_CAPABILITY_TASK_ROUTINES,
+    ENGINE_CAPABILITY_TAUGHT_TASKS,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_VAULT_API,
     ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS,
@@ -123,6 +125,10 @@ const CAPABILITY_CHECKS = {
     supportsForemanCoworker: ENGINE_CAPABILITY_FOREMAN_COWORKER,
     supportsForemanAgent: ENGINE_CAPABILITY_FOREMAN_AGENT,
     supportsDesktop: ENGINE_CAPABILITY_DESKTOP,
+    // A person may show a coworker a task on its screen: an older box has nowhere to keep it.
+    supportsTaughtTasks: ENGINE_CAPABILITY_TAUGHT_TASKS,
+    // A routine may run one of them: an older box would run the command kept beside it, which only fails.
+    supportsTaskRoutines: ENGINE_CAPABILITY_TASK_ROUTINES,
     supportsOpencode: ENGINE_CAPABILITY_OPENCODE,
     supportsGrok: ENGINE_CAPABILITY_GROK,
     supportsAntigravity: ENGINE_CAPABILITY_ANTIGRAVITY,
@@ -231,6 +237,8 @@ export const {
     supportsForemanCoworker,
     supportsForemanAgent,
     supportsDesktop,
+    supportsTaughtTasks,
+    supportsTaskRoutines,
     supportsOpencode,
     supportsGrok,
     supportsAntigravity,

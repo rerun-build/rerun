@@ -37,5 +37,34 @@
             "delete": "Apagar",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Mostrar uma tarefa",
+        "runMessage": "Executar \"{name}\"",
+        "showTaskHint": "Faça uma vez, {name} faz as próximas",
+        "watching": "{name} está observando e aprendendo",
+        "stop": "Parar",
+        "discard": "Descartar",
+        "start": "Faça a tarefa uma vez",
+        "steps": "{count, plural, one {# etapa} many {# etapas} other {# etapas}}",
+        "question": "O que muda a cada vez?",
+        "pick": "Clique no que muda a cada vez",
+        "name": "Nome da tarefa",
+        "save": "Salvar tarefa",
+        "again": "Mostrar de novo",
+        "open": "Abrir",
+        "click": "Clique",
+        "notKept": "Não guardado",
+        "nothing": "Nenhuma etapa vista",
+        "run": "Executar",
+        "changes": "Muda: {fields}",
+        "always": "Sempre igual",
+        "delete": "Excluir tarefa",
+        "deleteConfirm": "Excluir “{name}”?",
+        "deleteDescription": "As rotinas que a executam vão falhar.",
+        "task": "Tarefa",
+        "tasks": "Tarefas mostradas",
+        "taskInstead": "Executar uma tarefa mostrada",
+        "signIn": "Entrar"
     }
 }

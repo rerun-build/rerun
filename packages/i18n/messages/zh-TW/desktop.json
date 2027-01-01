@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "示範任務",
+        "runMessage": "執行「{name}」",
+        "showTaskHint": "您做一次，下次由{name}來做",
+        "watching": "{name}正在觀看學習",
+        "stop": "停止",
+        "discard": "捨棄",
+        "start": "把任務做一遍",
+        "steps": "{count, plural, other {# 個步驟}}",
+        "question": "每次有什麼不同？",
+        "pick": "點按每次會變的內容",
+        "name": "任務名稱",
+        "save": "儲存任務",
+        "again": "重新示範",
+        "open": "開啟",
+        "click": "點擊",
+        "notKept": "未保留",
+        "nothing": "未看到任何步驟",
+        "run": "執行",
+        "changes": "變動項目：{fields}",
+        "always": "每次都相同",
+        "delete": "刪除任務",
+        "deleteConfirm": "要刪除「{name}」嗎？",
+        "deleteDescription": "執行它的例行工作將會失敗。",
+        "task": "任務",
+        "tasks": "示範過的任務",
+        "taskInstead": "改為執行您示範過的任務",
+        "signIn": "登入"
     }
 }

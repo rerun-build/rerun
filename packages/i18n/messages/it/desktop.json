@@ -37,5 +37,34 @@
             "delete": "Cancella",
             "return": "Invio"
         }
+    },
+    "teach": {
+        "showTask": "Mostra un’attività",
+        "runMessage": "Esegui \"{name}\"",
+        "showTaskHint": "Falla una volta, poi ci pensa {name}",
+        "watching": "{name} osserva e impara",
+        "stop": "Stop",
+        "discard": "Scarta",
+        "start": "Esegui l’attività una volta",
+        "steps": "{count, plural, one {# passaggio} many {# passaggi} other {# passaggi}}",
+        "question": "Cosa cambia ogni volta?",
+        "pick": "Premi ciò che cambia ogni volta",
+        "name": "Nome dell’attività",
+        "save": "Salva attività",
+        "again": "Mostra di nuovo",
+        "open": "Apri",
+        "click": "Clic",
+        "notKept": "Non salvato",
+        "nothing": "Nessun passaggio",
+        "run": "Esegui",
+        "changes": "Cambia: {fields}",
+        "always": "Sempre uguale",
+        "delete": "Elimina attività",
+        "deleteConfirm": "Eliminare “{name}”?",
+        "deleteDescription": "Le routine che la eseguono falliranno.",
+        "task": "Attività",
+        "tasks": "Attività mostrate",
+        "taskInstead": "Esegui invece un’attività mostrata",
+        "signIn": "Accedi"
     }
 }

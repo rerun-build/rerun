@@ -71,6 +71,22 @@ describe('POST /api/webhooks/engine, notifications', () => {
         expect(db.writes('session_participants')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ session_id: 'session-row-1', user_id: 'user-1' }) })])
     })
 
+    it('leaves at rest a conversation a person opened without a run', async () => {
+        await POST(request(notification({ event: 'agent.session.created', source: 'dashboard', title: 'Create event' })))
+
+        expect(ensureSessionRow).toHaveBeenCalledWith('agent-own', 'engine-session', 'Create event', expect.objectContaining({ status: 'idle', source: 'dashboard' }))
+    })
+
+    it('moves the row of a conversation written without a run, and stores no notification', async () => {
+        const response = await POST(request(notification({ event: 'agent.session.written' })))
+
+        expect(response.status).toBe(202)
+        const [touch] = db.writes('sessions')
+        expect(Object.keys(touch!.payload as object)).toEqual(['updated_at'])
+        expect(eqValue(touch!.filters, 'engine_session_id')).toBe('engine-session')
+        expect(db.writes('notifications')).toEqual([])
+    })
+
     it('makes nobody outside the workspace a participant of a conversation a call opens', async () => {
         vi.mocked(ensureSessionRow).mockResolvedValueOnce('session-row-1')
 

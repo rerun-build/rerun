@@ -29,6 +29,8 @@ export {
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,
+    supportsTaughtTasks,
+    supportsTaskRoutines,
     supportsFolderZip,
     supportsPublishedFiles,
     supportsForemanAgent,
@@ -171,6 +173,7 @@ export { forgetHealthData, readHealthSharing, sendHealthDays, setHealthSharing }
 export { clearForemanCheckins, getForemanCheckins, readMemberInstructions, runForemanCheckin, saveMemberInstructions } from './client/foreman'
 
 export { finishTakeover, openDesktopApp, startDesktop, startTakeover } from './client/desktop'
+export { deleteTaughtTask, discardTeaching, listTaughtTasks, readTaughtRun, readTaughtTask, readTeaching, runTaughtTask, saveTaughtTask, startTeaching, stopTeaching } from './client/taught-tasks'
 
 export { createSkill, decideSkillProposal, deleteSkill, fetchSkillArchive, getSkill, importSkill, listSkillProposals, listSkills, listSkillSummaries, skillFilesBase, updateSkill } from './client/skills'
 export type { ImportSkillOptions } from './client/skills'

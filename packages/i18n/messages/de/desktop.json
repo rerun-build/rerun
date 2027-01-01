@@ -37,5 +37,34 @@
             "delete": "Löschen",
             "return": "Eingabe"
         }
+    },
+    "teach": {
+        "showTask": "Aufgabe zeigen",
+        "runMessage": "„{name}“ ausführen",
+        "showTaskHint": "Einmal selbst, dann macht es {name}",
+        "watching": "{name} schaut zu und lernt",
+        "stop": "Stopp",
+        "discard": "Verwerfen",
+        "start": "Mach die Aufgabe einmal",
+        "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
+        "question": "Was ändert sich jedes Mal?",
+        "pick": "Drück auf das, was sich jedes Mal ändert",
+        "name": "Name der Aufgabe",
+        "save": "Aufgabe speichern",
+        "again": "Erneut zeigen",
+        "open": "Öffnen",
+        "click": "Klicken",
+        "notKept": "Nicht gespeichert",
+        "nothing": "Kein Schritt erkannt",
+        "run": "Ausführen",
+        "changes": "Ändert sich: {fields}",
+        "always": "Immer gleich",
+        "delete": "Aufgabe löschen",
+        "deleteConfirm": "„{name}“ löschen?",
+        "deleteDescription": "Routinen, die sie ausführen, schlagen fehl.",
+        "task": "Aufgabe",
+        "tasks": "Gezeigte Aufgaben",
+        "taskInstead": "Lieber gezeigte Aufgabe ausführen",
+        "signIn": "Anmelden"
     }
 }

@@ -37,5 +37,34 @@
             "delete": "حذف",
             "return": "إدخال"
         }
+    },
+    "teach": {
+        "showTask": "عرض مهمة",
+        "runMessage": "تشغيل \"{name}\"",
+        "showTaskHint": "نفّذها مرة، ثم يتولاها {name}",
+        "watching": "{name} يشاهد ويتعلّم",
+        "stop": "إيقاف",
+        "discard": "تجاهل",
+        "start": "نفّذ المهمة مرة واحدة",
+        "steps": "{count, plural, zero {# خطوة} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}",
+        "question": "ما الذي يتغير كل مرة؟",
+        "pick": "اضغط على ما يتغير كل مرة",
+        "name": "اسم المهمة",
+        "save": "حفظ المهمة",
+        "again": "عرض مجددًا",
+        "open": "فتح",
+        "click": "نقرة",
+        "notKept": "لم يُحفظ",
+        "nothing": "لم تُرصد أي خطوة",
+        "run": "تشغيل",
+        "changes": "يتغير: {fields}",
+        "always": "دائمًا نفسها",
+        "delete": "حذف المهمة",
+        "deleteConfirm": "هل تريد حذف \"{name}\"؟",
+        "deleteDescription": "ستفشل الروتينات التي تشغّلها.",
+        "task": "المهمة",
+        "tasks": "المهام المعروضة",
+        "taskInstead": "شغّل بدلًا من ذلك مهمة عرضتها",
+        "signIn": "تسجيل الدخول"
     }
 }

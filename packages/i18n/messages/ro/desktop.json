@@ -37,5 +37,34 @@
             "delete": "Ștergere",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Arătați o sarcină",
+        "runMessage": "Rulează „{name}”",
+        "showTaskHint": "O faceți o dată, apoi o face {name}",
+        "watching": "{name} privește și învață",
+        "stop": "Opriți",
+        "discard": "Renunțați",
+        "start": "Faceți sarcina o dată",
+        "steps": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+        "question": "Ce se schimbă de fiecare dată?",
+        "pick": "Apăsați ce se schimbă de fiecare dată",
+        "name": "Numele sarcinii",
+        "save": "Salvați sarcina",
+        "again": "Arătați din nou",
+        "open": "Deschideți",
+        "click": "Clic",
+        "notKept": "Nepăstrat",
+        "nothing": "Niciun pas observat",
+        "run": "Rulați",
+        "changes": "Se schimbă: {fields}",
+        "always": "Mereu la fel",
+        "delete": "Ștergeți sarcina",
+        "deleteConfirm": "Ștergeți „{name}”?",
+        "deleteDescription": "Rutinele care o rulează vor eșua.",
+        "task": "Sarcină",
+        "tasks": "Sarcini arătate",
+        "taskInstead": "Rulați în schimb o sarcină arătată",
+        "signIn": "Conectare"
     }
 }

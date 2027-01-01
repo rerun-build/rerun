@@ -37,5 +37,34 @@
             "delete": "Padam",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "Tunjukkan tugas",
+        "runMessage": "Jalankan \"{name}\"",
+        "showTaskHint": "Buat sekali, selepas ini {name} pula",
+        "watching": "{name} sedang memerhati dan belajar",
+        "stop": "Hentikan",
+        "discard": "Buang",
+        "start": "Buat tugas itu sekali",
+        "steps": "{count, plural, other {# langkah}}",
+        "question": "Apa yang berubah setiap kali?",
+        "pick": "Tekan yang berubah setiap kali",
+        "name": "Nama tugas",
+        "save": "Simpan tugas",
+        "again": "Tunjuk lagi",
+        "open": "Buka",
+        "click": "Klik",
+        "notKept": "Tidak disimpan",
+        "nothing": "Tiada langkah dilihat",
+        "run": "Jalankan",
+        "changes": "Berubah: {fields}",
+        "always": "Sentiasa sama",
+        "delete": "Padam tugas",
+        "deleteConfirm": "Padam “{name}”?",
+        "deleteDescription": "Rutin yang menjalankannya akan gagal.",
+        "task": "Tugas",
+        "tasks": "Tugas yang ditunjukkan",
+        "taskInstead": "Jalankan tugas yang anda tunjukkan",
+        "signIn": "Log masuk"
     }
 }

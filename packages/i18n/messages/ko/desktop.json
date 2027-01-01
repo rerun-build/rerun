@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "작업 보여주기",
+        "runMessage": "\"{name}\" 실행",
+        "showTaskHint": "한 번만 하면 다음은 {name} 차례예요",
+        "watching": "{name}: 지켜보며 배우는 중",
+        "stop": "중지",
+        "discard": "삭제",
+        "start": "작업을 한 번 해 보세요",
+        "steps": "{count, plural, other {#단계}}",
+        "question": "매번 무엇이 바뀌나요?",
+        "pick": "매번 바뀌는 항목을 누르세요",
+        "name": "작업 이름",
+        "save": "작업 저장",
+        "again": "다시 보여주기",
+        "open": "열기",
+        "click": "클릭",
+        "notKept": "저장 안 함",
+        "nothing": "확인된 단계 없음",
+        "run": "실행",
+        "changes": "바뀌는 항목: {fields}",
+        "always": "항상 동일",
+        "delete": "작업 삭제",
+        "deleteConfirm": "“{name}” 삭제할까요?",
+        "deleteDescription": "이 작업을 실행하는 루틴은 실패해요.",
+        "task": "작업",
+        "tasks": "보여준 작업",
+        "taskInstead": "대신 보여준 작업 실행",
+        "signIn": "로그인"
     }
 }

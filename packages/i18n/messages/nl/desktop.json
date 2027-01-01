@@ -37,5 +37,34 @@
             "delete": "Backspace",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Taak voordoen",
+        "runMessage": "Voer \"{name}\" uit",
+        "showTaskHint": "Doe het één keer, daarna doet {name} het",
+        "watching": "{name} kijkt mee en leert",
+        "stop": "Stoppen",
+        "discard": "Verwijderen",
+        "start": "Doe de taak één keer",
+        "steps": "{count, plural, one {# stap} other {# stappen}}",
+        "question": "Wat verandert er elke keer?",
+        "pick": "Klik op wat elke keer verandert",
+        "name": "Taaknaam",
+        "save": "Taak opslaan",
+        "again": "Opnieuw voordoen",
+        "open": "Openen",
+        "click": "Klik",
+        "notKept": "Niet bewaard",
+        "nothing": "Geen stap gezien",
+        "run": "Uitvoeren",
+        "changes": "Verandert: {fields}",
+        "always": "Altijd hetzelfde",
+        "delete": "Taak verwijderen",
+        "deleteConfirm": "“{name}” verwijderen?",
+        "deleteDescription": "Routines die hem uitvoeren, mislukken.",
+        "task": "Taak",
+        "tasks": "Voorgedane taken",
+        "taskInstead": "Liever een voorgedane taak uitvoeren",
+        "signIn": "Inloggen"
     }
 }

@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "Làm mẫu tác vụ",
+        "runMessage": "Chạy \"{name}\"",
+        "showTaskHint": "Bạn làm một lần, lần sau {name} làm",
+        "watching": "{name} đang xem và học",
+        "stop": "Dừng",
+        "discard": "Bỏ",
+        "start": "Làm tác vụ một lần",
+        "steps": "{count, plural, other {# bước}}",
+        "question": "Lần nào cũng thay đổi gì?",
+        "pick": "Nhấn vào phần thay đổi mỗi lần",
+        "name": "Tên tác vụ",
+        "save": "Lưu tác vụ",
+        "again": "Làm mẫu lại",
+        "open": "Mở",
+        "click": "Nhấp",
+        "notKept": "Không lưu",
+        "nothing": "Chưa thấy bước nào",
+        "run": "Chạy",
+        "changes": "Thay đổi: {fields}",
+        "always": "Luôn giống nhau",
+        "delete": "Xóa tác vụ",
+        "deleteConfirm": "Xóa “{name}”?",
+        "deleteDescription": "Tác vụ định kỳ dùng nó sẽ lỗi.",
+        "task": "Tác vụ",
+        "tasks": "Tác vụ đã làm mẫu",
+        "taskInstead": "Thay vào đó, chạy tác vụ bạn đã làm mẫu",
+        "signIn": "Đăng nhập"
     }
 }

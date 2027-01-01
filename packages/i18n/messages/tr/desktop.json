@@ -37,5 +37,34 @@
             "delete": "Sil",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Görev göster",
+        "runMessage": "Çalıştır: {name}",
+        "showTaskHint": "Bir kez siz yapın, sonrasında {name} yapar",
+        "watching": "{name} izliyor ve öğreniyor",
+        "stop": "Durdur",
+        "discard": "Sil",
+        "start": "Görevi bir kez yapın",
+        "steps": "{count, plural, one {# adım} other {# adım}}",
+        "question": "Her seferinde ne değişiyor?",
+        "pick": "Her seferinde değişene basın",
+        "name": "Görev adı",
+        "save": "Görevi kaydet",
+        "again": "Tekrar göster",
+        "open": "Aç",
+        "click": "Tıklama",
+        "notKept": "Saklanmadı",
+        "nothing": "Adım görülmedi",
+        "run": "Çalıştır",
+        "changes": "Değişenler: {fields}",
+        "always": "Her zaman aynı",
+        "delete": "Görevi sil",
+        "deleteConfirm": "“{name}” silinsin mi?",
+        "deleteDescription": "Onu kullanan rutinler çalışmaz.",
+        "task": "Görev",
+        "tasks": "Gösterilen görevler",
+        "taskInstead": "Gösterdiğiniz görevi çalıştırın",
+        "signIn": "Giriş yap"
     }
 }

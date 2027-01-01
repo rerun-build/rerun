@@ -11,7 +11,17 @@
         "typing.send": "Button sending the text of that field to the coworker's computer.",
         "typing.keys.tab": "Keyboard key Tab, sent to the coworker's computer.",
         "typing.keys.delete": "Keyboard key Backspace (deletes the character before the cursor), sent to the coworker's computer.",
-        "typing.keys.return": "Keyboard key Return / Enter, sent to the coworker's computer."
+        "typing.keys.return": "Keyboard key Return / Enter, sent to the coworker's computer.",
+        "teach.watching": "Banner while the person does a task once in the coworker's browser. {name} is the coworker's name.",
+        "teach.question": "Title over the recorded steps: the person picks the values that will be different each time the task runs (a name, a date).",
+        "teach.pick": "Instruction over the recorded steps: the person presses a value to say it will be different each time.",
+        "teach.notKept": "In place of a password or a card number typed during the recording: it is never recorded.",
+        "teach.showTask": "Button: the person does a task once in the coworker's browser while it watches, so it can do it again alone.",
+        "teach.start": "Title over the empty list of steps while the coworker watches: the person is asked to do the task on the screen.",
+        "teach.again": "Button: the person shows the same task once more, because the site changed or a step was wrong.",
+        "teach.always": "Under a task whose values never change from one run to the next.",
+        "teach.tasks": "Title of a list: the tasks a person showed this coworker.",
+        "teach.taskInstead": "Link in a routine's editor, under its instructions: the routine runs a task the person showed instead."
     },
     "session": {
         "title": "{name}’s desktop",
@@ -51,5 +61,34 @@
             "delete": "Delete",
             "return": "Return"
         }
+    },
+    "teach": {
+        "showTask": "Show a task",
+        "runMessage": "Run \"{name}\"",
+        "showTaskHint": "Do it once, {name} does it next",
+        "watching": "{name} is watching and learning",
+        "stop": "Stop",
+        "discard": "Discard",
+        "start": "Do the task once",
+        "steps": "{count, plural, one {# step} other {# steps}}",
+        "question": "What changes each time?",
+        "pick": "Press what changes each time",
+        "name": "Task name",
+        "save": "Save task",
+        "again": "Show again",
+        "open": "Open",
+        "click": "Click",
+        "notKept": "Not kept",
+        "nothing": "No step seen",
+        "run": "Run",
+        "changes": "Changes: {fields}",
+        "always": "Always the same",
+        "delete": "Delete task",
+        "deleteConfirm": "Delete “{name}”?",
+        "deleteDescription": "Routines that run it will fail.",
+        "task": "Task",
+        "tasks": "Tasks shown",
+        "taskInstead": "Run a task you showed instead",
+        "signIn": "Sign in"
     }
 }

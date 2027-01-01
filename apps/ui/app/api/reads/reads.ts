@@ -5,10 +5,12 @@ import { readAgentTableRowsAction, recallMemoriesAction } from '@/app/api/_actio
 import { listRowFilesAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction } from '@/app/api/_actions/data-views.actions'
 import { listFilesAction, readFileAction, readFileHeadAction } from '@/app/api/_actions/file.actions'
 import { listCatalogServicesAction, searchServicesAction } from '@/app/api/_actions/services.actions'
+import { readTaughtRunAction, readTaughtTaskAction } from '@/app/api/_actions/taught-tasks.actions'
 import { readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
 import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
 
 const agentId = z.string().min(1).max(64)
+const taskSlug = z.string().min(1).max(200)
 const table = z.string().min(1)
 const path = z.string()
 const scope = z.discriminatedUnion('kind', [z.object({ kind: z.literal('agent'), agentId }), z.object({ kind: z.literal('shared') })])
@@ -39,6 +41,8 @@ export const HUB_READS = {
     tableSources: read(z.tuple([scope, sourceRows]), readTableSourcesAction),
     rowFiles: read(z.tuple([scope, table, z.union([z.number(), z.string()])]), listRowFilesAction),
     memoryRecall: read(z.tuple([agentId, z.string().min(1)]), (id, query) => recallMemoriesAction(id, query)),
+    taughtTask: read(z.tuple([agentId, taskSlug]), readTaughtTaskAction),
+    taughtRun: read(z.tuple([agentId, taskSlug, z.string().min(1).max(200)]), readTaughtRunAction),
     catalogPage: read(z.tuple([catalogPage]), listCatalogServicesAction),
     catalogSearch: read(z.tuple([agentId, z.string()]), (id, query) => searchServicesAction(id, query)),
 } satisfies Record<string, HubRead>

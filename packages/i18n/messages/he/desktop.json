@@ -37,5 +37,34 @@
             "delete": "מחיקה",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "להדגים משימה",
+        "runMessage": "להריץ את \"{name}\"",
+        "showTaskHint": "עושים פעם אחת, ובהמשך {name} עושה",
+        "watching": "{name} צופה ולומד",
+        "stop": "לעצור",
+        "discard": "למחוק",
+        "start": "בצע את המשימה פעם אחת",
+        "steps": "{count, plural, one {צעד אחד} two {שני צעדים} other {# צעדים}}",
+        "question": "מה משתנה בכל פעם?",
+        "pick": "לחץ על מה שמשתנה בכל פעם",
+        "name": "שם המשימה",
+        "save": "לשמור משימה",
+        "again": "להדגים שוב",
+        "open": "לפתוח",
+        "click": "לחיצה",
+        "notKept": "לא נשמר",
+        "nothing": "לא זוהו צעדים",
+        "run": "להריץ",
+        "changes": "משתנה: {fields}",
+        "always": "תמיד אותו דבר",
+        "delete": "למחוק משימה",
+        "deleteConfirm": "למחוק את \"{name}\"?",
+        "deleteDescription": "שגרות שמריצות אותה ייכשלו.",
+        "task": "משימה",
+        "tasks": "משימות שהודגמו",
+        "taskInstead": "להריץ במקום זאת משימה שהדגמת",
+        "signIn": "להתחבר"
     }
 }

@@ -37,5 +37,34 @@
             "delete": "Delete",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Ukázat úkol",
+        "runMessage": "Spustit „{name}“",
+        "showTaskHint": "Udělej to jednou, příště to udělá {name}",
+        "watching": "{name} se dívá a učí se",
+        "stop": "Zastavit",
+        "discard": "Zahodit",
+        "start": "Udělej úkol jednou",
+        "steps": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}",
+        "question": "Co se pokaždé mění?",
+        "pick": "Stiskni, co se pokaždé mění",
+        "name": "Název úkolu",
+        "save": "Uložit úkol",
+        "again": "Ukázat znovu",
+        "open": "Otevřít",
+        "click": "Kliknutí",
+        "notKept": "Neukládá se",
+        "nothing": "Žádný krok nezaznamenán",
+        "run": "Spustit",
+        "changes": "Mění se: {fields}",
+        "always": "Vždy stejné",
+        "delete": "Smazat úkol",
+        "deleteConfirm": "Smazat „{name}“?",
+        "deleteDescription": "Rutiny, které ho spouštějí, selžou.",
+        "task": "Úkol",
+        "tasks": "Ukázané úkoly",
+        "taskInstead": "Spustit místo toho ukázaný úkol",
+        "signIn": "Přihlásit se"
     }
 }

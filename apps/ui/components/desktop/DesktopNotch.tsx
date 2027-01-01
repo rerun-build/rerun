@@ -3,10 +3,11 @@
 import type { DesktopApp } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
+import { NotchShell } from '@/components/desktop/NotchShell'
 import { Button } from '@/components/ui/button'
 import { DialogClose } from '@/components/ui/dialog'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
-import { ClipboardPasteIcon, FolderIcon, GlobeIcon, TerminalIcon, XIcon } from '@/lib/icons'
+import { ClipboardPasteIcon, FolderIcon, GlobeIcon, GraduationCapIcon, TerminalIcon, XIcon } from '@/lib/icons'
 
 type DesktopNotchProps = {
     // False when the screen has a dock of its own: only what it cannot do stays here.
@@ -20,21 +21,20 @@ type DesktopNotchProps = {
     onOpenApp: (app: DesktopApp) => void
     onToggleBrowser: () => void
     onPaste: () => void
+    // Records what the person does in the browser, for the coworker to do it again.
+    onShowTask?: () => void
     onDone?: () => void
 }
 
-const SHOULDER = 'absolute top-0 size-3'
-
 // Everything the app adds to an agent's screen, hung from the top edge of its dialog so nothing
 // else covers the screen. Render it inside a positioned box, within the dialog it closes.
-export function DesktopNotch({ launchers, browsing, browserLockedReason, disabled, takeoverReason, onOpenApp, onToggleBrowser, onPaste, onDone }: DesktopNotchProps) {
+export function DesktopNotch({ launchers, browsing, browserLockedReason, disabled, takeoverReason, onOpenApp, onToggleBrowser, onPaste, onShowTask, onDone }: DesktopNotchProps) {
     const t = useTranslations('desktop.notch')
+    const tTeach = useTranslations('desktop.teach')
     const browserLabel = browsing ? t('closeBrowser') : t('browser')
 
     return (
-        <div className="absolute top-0 left-1/2 z-10 flex max-w-[calc(100%-3rem)] -translate-x-1/2 items-center gap-1 rounded-b-xl bg-popover px-1.5 pt-0.5 pb-1.5 text-popover-foreground">
-            <span aria-hidden className={`${SHOULDER} end-full bg-[radial-gradient(circle_at_0_100%,transparent_calc(0.75rem-0.5px),var(--popover)_0.75rem)]`} />
-            <span aria-hidden className={`${SHOULDER} start-full bg-[radial-gradient(circle_at_100%_100%,transparent_calc(0.75rem-0.5px),var(--popover)_0.75rem)]`} />
+        <NotchShell>
             {takeoverReason && <p className="max-w-64 truncate px-1.5 text-xs font-medium">{takeoverReason}</p>}
             {launchers && (
                 <>
@@ -62,6 +62,12 @@ export function DesktopNotch({ launchers, browsing, browserLockedReason, disable
                     <ClipboardPasteIcon className="size-4" />
                 </Button>
             </TooltipLabeled>
+            {onShowTask && (
+                <Button size="sm" variant="ghost" disabled={disabled} onClick={onShowTask}>
+                    <GraduationCapIcon className="size-4" />
+                    {tTeach('showTask')}
+                </Button>
+            )}
             {onDone && (
                 <Button size="sm" disabled={disabled} onClick={onDone}>
                     {t('done')}
@@ -72,6 +78,6 @@ export function DesktopNotch({ launchers, browsing, browserLockedReason, disable
                     <XIcon className="size-4" />
                 </Button>
             </DialogClose>
-        </div>
+        </NotchShell>
     )
 }

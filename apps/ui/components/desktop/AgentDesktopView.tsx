@@ -9,15 +9,23 @@ import { toast } from 'sonner'
 
 import { finishTakeoverAction, launchDesktopAppAction, startTakeoverAction } from '@/app/api/_actions/desktop.actions'
 import { DesktopNotch } from '@/components/desktop/DesktopNotch'
+import { NotchShell } from '@/components/desktop/NotchShell'
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
 import { DesktopTypingBar } from '@/components/desktop/DesktopTypingBar'
 import { DesktopViewer, type DesktopViewerHandle } from '@/components/desktop/DesktopViewer'
+import { TeachNotch } from '@/components/teach/TeachNotch'
+import { TeachStage } from '@/components/teach/TeachStage'
+import { TeachStepsColumn } from '@/components/teach/TeachStepsColumn'
+import { useTeachReview } from '@/components/teach/useTeachReview'
+import { useTeachSession } from '@/components/teach/useTeachSession'
 import { DesktopDialog } from '@/components/dialogs/DesktopDialog'
 import { Button } from '@/components/ui/button'
+import { DialogClose } from '@/components/ui/dialog'
 import { EmptyState } from '@/components/ui/empty-state'
 import { openDesktop } from '@/lib/desktop/open-desktop'
-import { MonitorIcon } from '@/lib/icons'
+import { MonitorIcon, XIcon } from '@/lib/icons'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useCanShowTask } from '@/hooks/useTaughtTasks'
 import { useBoardStore } from '@/stores/board.store'
 import { useDesktopStore, type TakeoverTarget } from '@/stores/desktop.store'
 
@@ -61,15 +69,21 @@ export function AgentDesktopView() {
             title={takeover ? takeover.reason : agentName ? t('title', { name: agentName }) : t('titleFallback')}
             description={takeover ? t('takeoverDescription') : t('description')}
         >
-            {agentId && <DesktopSession key={`${agentId}:${takeover?.callId ?? 'desktop'}`} agentId={agentId} takeover={takeover} />}
+            {agentId && <DesktopSession key={`${agentId}:${takeover?.callId ?? 'desktop'}`} agentId={agentId} agentName={agentName ?? t('titleFallback')} takeover={takeover} />}
         </DesktopDialog>
     )
 }
 
-function DesktopSession({ agentId, takeover }: { agentId: string; takeover: TakeoverTarget | null }) {
+function DesktopSession({ agentId, agentName, takeover }: { agentId: string; agentName: string; takeover: TakeoverTarget | null }) {
     const t = useTranslations('desktop')
     const errorText = useErrorText()
     const handBack = useDesktopStore(s => s.handBack)
+    const close = useDesktopStore(s => s.close)
+    // Read once: what the view was opened for.
+    const [teachRequest] = useState(() => useDesktopStore.getState().teach)
+    const canTeach = useCanShowTask(takeover ? null : agentId)
+    const { teaching, seconds, start, stop, discard } = useTeachSession(agentId, { sessionId: teachRequest?.sessionId })
+    const { save, saving, ...review } = useTeachReview(agentId, teaching.phase === 'review' ? teaching.task : null)
     const [screen, setScreen] = useState<Screen>({ status: 'loading' })
     const [busy, setBusy] = useState(false)
     const [browsing, setBrowsing] = useState(false)
@@ -141,25 +155,74 @@ function DesktopSession({ agentId, takeover }: { agentId: string; takeover: Take
     const onDisconnect = useCallback(() => setScreen({ status: 'disconnected' }), [])
     const live = screen.status === 'live'
 
-    return (
-        <div className="relative flex min-h-0 flex-1 flex-col bg-muted/40">
+    // The machine hands the browser it had opened from the notch over to the recording, and closes it after.
+    const showTask = async (again?: string) => {
+        if (!(await start({ again }))) return
+        browsingRef.current = false
+        setBrowsing(false)
+    }
+
+    const askedToTeach = useRef(!!teachRequest)
+    useEffect(() => {
+        if (!live || !askedToTeach.current) return
+        askedToTeach.current = false
+        void start({ again: teachRequest?.again })
+    }, [live, start, teachRequest])
+
+    const recording = teaching.phase === 'recording' || teaching.phase === 'ending'
+    const reviewing = teaching.phase === 'review'
+
+    const screenView = (
+        <>
             {screen.status === 'loading' && <DesktopScreenLoader label={t('screen.connecting')} />}
             {screen.status === 'live' && <DesktopViewer ref={viewerRef} socketUrl={screen.socketUrl} onDisconnect={onDisconnect} />}
             {screen.status === 'error' && <EmptyState icon={MonitorIcon} title={t('screen.unavailable')} description={errorText(screen.refusal)} action={<RetryButton onClick={() => void reconnect()} label={t('session.tryAgain')} />} />}
             {screen.status === 'disconnected' && <EmptyState icon={MonitorIcon} title={t('screen.wentAway')} description={t('session.disconnectedDescription')} action={<RetryButton onClick={() => void reconnect()} label={t('session.reconnect')} />} />}
-            {touch && live && <DesktopTypingBar disabled={busy} onType={text => viewerRef.current?.type(text)} onKey={(keysym, code) => viewerRef.current?.key(keysym, code)} />}
-            <DesktopNotch
-                launchers={screen.status === 'live' && !screen.dock}
-                browsing={browsing}
-                browserLockedReason={takeover ? t('session.takeoverHoldsBrowser') : undefined}
-                disabled={!live || busy}
-                takeoverReason={takeover?.reason}
-                onOpenApp={openApp}
-                onToggleBrowser={() => void toggleBrowser()}
-                onPaste={() => void paste()}
-                onDone={takeover ? () => void done() : undefined}
-            />
-        </div>
+            {touch && live && !reviewing && <DesktopTypingBar disabled={busy} onType={text => viewerRef.current?.type(text)} onKey={(keysym, code) => viewerRef.current?.key(keysym, code)} />}
+        </>
+    )
+
+    const notch = recording ? (
+        <TeachNotch coworker={{ id: agentId, name: agentName }} seconds={seconds} disabled={teaching.phase === 'ending'} onStop={() => void stop()} onDiscard={() => void discard()} />
+    ) : reviewing ? (
+        <NotchShell>
+            <DialogClose asChild>
+                <Button aria-label={t('notch.close')} size="icon-sm" variant="ghost">
+                    <XIcon className="size-4" />
+                </Button>
+            </DialogClose>
+        </NotchShell>
+    ) : (
+        <DesktopNotch
+            launchers={screen.status === 'live' && !screen.dock}
+            browsing={browsing}
+            browserLockedReason={takeover ? t('session.takeoverHoldsBrowser') : undefined}
+            disabled={!live || busy || teaching.phase === 'starting'}
+            takeoverReason={takeover?.reason}
+            onOpenApp={openApp}
+            onToggleBrowser={() => void toggleBrowser()}
+            onPaste={() => void paste()}
+            onShowTask={canTeach ? () => void showTask() : undefined}
+            onDone={takeover ? () => void done() : undefined}
+        />
+    )
+
+    const saveAndLeave = async () => {
+        if (await save()) close()
+    }
+    const steps = 'steps' in teaching ? teaching.steps : review.steps
+
+    return (
+        <TeachStage
+            screen={screenView}
+            recording={recording}
+            notch={notch}
+            aside={
+                (recording || reviewing) && (
+                    <TeachStepsColumn {...review} steps={steps} recording={recording} saving={saving} onSave={() => void saveAndLeave()} onAgain={() => void showTask(teaching.phase === 'review' ? (teaching.task?.slug ?? teaching.again) : undefined)} />
+                )
+            }
+        />
     )
 }
 

@@ -22,6 +22,7 @@ import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listLinkedMacsAction, listMacChatsAction } from '@/app/api/_actions/messages-trigger.actions'
 import { fetchSessionActiveRun, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { listTaughtTasksAction, readTeachingAction } from '@/app/api/_actions/taught-tasks.actions'
 import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
@@ -52,6 +53,8 @@ const BOOT_PARTS = {
     agentThreads: (agentId: string) => listAgentThreadsAction(agentId),
     agentArchived: (agentId: string) => listArchivedAgentSessionsAction(agentId),
     agentSkills: (agentId: string) => listSkillSummariesAction(agentId),
+    taughtTasks: (agentId: string) => listTaughtTasksAction(agentId),
+    teaching: (agentId: string) => readTeachingAction(agentId),
     agentContext: (agentId: string) => getAgentContextAction(agentId),
     agentConnectors: (agentId: string) => listAgentConnectorsAction(agentId),
     agentDetail: (agentId: string) => getAgentDetailAction(agentId),

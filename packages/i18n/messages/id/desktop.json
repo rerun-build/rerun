@@ -37,5 +37,34 @@
             "delete": "Hapus",
             "return": "Enter"
         }
+    },
+    "teach": {
+        "showTask": "Tunjukkan tugas",
+        "runMessage": "Jalankan \"{name}\"",
+        "showTaskHint": "Lakukan sekali, berikutnya giliran {name}",
+        "watching": "{name} sedang mengamati dan belajar",
+        "stop": "Hentikan",
+        "discard": "Buang",
+        "start": "Lakukan tugasnya sekali",
+        "steps": "{count, plural, other {# langkah}}",
+        "question": "Apa yang berubah setiap kali?",
+        "pick": "Tekan yang berubah setiap kali",
+        "name": "Nama tugas",
+        "save": "Simpan tugas",
+        "again": "Tunjukkan lagi",
+        "open": "Buka",
+        "click": "Klik",
+        "notKept": "Tidak disimpan",
+        "nothing": "Belum ada langkah",
+        "run": "Jalankan",
+        "changes": "Berubah: {fields}",
+        "always": "Selalu sama",
+        "delete": "Hapus tugas",
+        "deleteConfirm": "Hapus “{name}”?",
+        "deleteDescription": "Tugas rutin yang menjalankannya akan gagal.",
+        "task": "Tugas",
+        "tasks": "Tugas yang ditunjukkan",
+        "taskInstead": "Jalankan tugas yang Anda tunjukkan saja",
+        "signIn": "Masuk"
     }
 }

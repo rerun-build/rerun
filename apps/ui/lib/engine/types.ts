@@ -218,6 +218,10 @@ export const notificationPayloadSchema = z.object({
 })
 export type NotificationPayload = z.infer<typeof notificationPayloadSchema>
 
+// Something was added to a conversation with no run behind it (a task shown, a task run from its button):
+// news for nobody, but the chats that show it read it again.
+export const engineSessionWrittenSchema = z.object({ event: z.literal('agent.session.written'), agentId: z.string().min(1), sessionId: z.string().min(1) })
+
 // A box telling the hub that something was just created on it. It is news for nobody, so it stays
 // out of the notification payload (and its required agent: a connection has none). A schedule or a
 // trigger written during a chat names its author in `metadata.authorId`.

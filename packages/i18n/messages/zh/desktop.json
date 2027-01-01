@@ -37,5 +37,34 @@
             "delete": "删除",
             "return": "回车"
         }
+    },
+    "teach": {
+        "showTask": "演示任务",
+        "runMessage": "运行“{name}”",
+        "showTaskHint": "您做一次，下次由{name}来做",
+        "watching": "{name}正在观看学习",
+        "stop": "停止",
+        "discard": "丢弃",
+        "start": "把任务做一遍",
+        "steps": "{count, plural, other {# 步}}",
+        "question": "每次有什么不同？",
+        "pick": "点按每次会变的内容",
+        "name": "任务名称",
+        "save": "保存任务",
+        "again": "重新演示",
+        "open": "打开",
+        "click": "点击",
+        "notKept": "未保留",
+        "nothing": "未看到任何步骤",
+        "run": "运行",
+        "changes": "变化项：{fields}",
+        "always": "始终相同",
+        "delete": "删除任务",
+        "deleteConfirm": "删除“{name}”？",
+        "deleteDescription": "运行它的例行任务将失败。",
+        "task": "任务",
+        "tasks": "演示过的任务",
+        "taskInstead": "改为运行您演示过的任务",
+        "signIn": "登录"
     }
 }
