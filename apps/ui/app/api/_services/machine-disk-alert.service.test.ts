@@ -1,4 +1,4 @@
-import { readMachine } from '@rerun/cloud/engines'
+import { readMachineDisks } from '@rerun/cloud/engines'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { adminsToAlert, resolveAlert, sendAlert } from '@/app/api/_services/admin-alert.service'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -6,7 +6,7 @@ import { sendMachineDiskEmail } from '@/app/api/_services/email.service'
 import { emitWebhookEvent } from '@/lib/webhooks/emit'
 import { alertMachineDisk, diskAlertKey, diskTierKey, planDiskEmail, planDiskWebhooks, sweepMachineDisks, type DiskEmailState } from './machine-disk-alert.service'
 
-vi.mock('@rerun/cloud/engines', () => ({ readMachine: vi.fn() }))
+vi.mock('@rerun/cloud/engines', () => ({ readMachineDisks: vi.fn() }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: vi.fn(async () => {}), stateDedupKey: (stateKey: string, type: string) => `state:${stateKey}:${type}:1` }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMaybeSingle: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.build' })) }))
@@ -117,19 +117,30 @@ describe('sweepMachineDisks', () => {
     const incidents = (rows: { source_key: string; opened_at: string; resolved_at: string | null }[]) => rows
 
     it('reads every claimed machine and mails only the one past 90 %', async () => {
-        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'engine_pool' ? [{ claimed_by_workspace_id: 7 }, { claimed_by_workspace_id: 8 }, { claimed_by_workspace_id: 9 }, { claimed_by_workspace_id: 7 }] : [], error: null })) as never)
+        vi.mocked(selectAll).mockResolvedValue({ data: [], error: null } as never)
         vi.mocked(selectMaybeSingle).mockResolvedValue({ data: PRO, error: null } as never)
-        vi.mocked(readMachine).mockImplementation(async id => (id === 7 ? machine(19) : id === 8 ? machine(4) : null))
+        vi.mocked(readMachineDisks).mockResolvedValue(new Map([[7, machine(19)], [8, machine(4)]]))
         expect(await sweepMachineDisks(supabase, NOW)).toEqual({ checked: 2, emailed: [7] })
         expect(sendMachineDiskEmail).toHaveBeenCalledOnce()
         expect(selectMaybeSingle).toHaveBeenCalledOnce()
+        expect(readMachineDisks).toHaveBeenCalledOnce()
+    })
+
+    it('neither closes nor sends anything for a machine whose disk is unknown', async () => {
+        const open = incidents([{ source_key: diskAlertKey(7), opened_at: NOW.toISOString(), resolved_at: null }])
+        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'notification_incidents' ? open : [], error: null })) as never)
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: PRO, error: null } as never)
+        vi.mocked(readMachineDisks).mockResolvedValue(new Map([[7, machine(null)]]))
+        expect(await sweepMachineDisks(supabase, NOW)).toEqual({ checked: 1, emailed: [] })
+        expect(resolveAlert).not.toHaveBeenCalled()
+        expect(emitted()).toEqual([])
     })
 
     it('mails again only 30 days after the last email, even once its alert was closed', async () => {
         const closedLastWeek = incidents([{ source_key: diskAlertKey(7), opened_at: new Date(NOW.getTime() - 7 * DAY).toISOString(), resolved_at: new Date(NOW.getTime() - 5 * DAY).toISOString() }])
-        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'engine_pool' ? [{ claimed_by_workspace_id: 7 }] : table === 'notification_incidents' ? closedLastWeek : [], error: null })) as never)
+        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'notification_incidents' ? closedLastWeek : [], error: null })) as never)
         vi.mocked(selectMaybeSingle).mockResolvedValue({ data: PRO, error: null } as never)
-        vi.mocked(readMachine).mockResolvedValue(machine(19))
+        vi.mocked(readMachineDisks).mockResolvedValue(new Map([[7, machine(19)]]))
         expect(await sweepMachineDisks(supabase, NOW)).toEqual({ checked: 1, emailed: [] })
         expect(sendMachineDiskEmail).not.toHaveBeenCalled()
     })
@@ -139,9 +150,9 @@ describe('sweepMachineDisks', () => {
             { source_key: diskAlertKey(7), opened_at: NOW.toISOString(), resolved_at: null },
             { source_key: diskTierKey(7, 95), opened_at: NOW.toISOString(), resolved_at: null },
         ])
-        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'engine_pool' ? [{ claimed_by_workspace_id: 7 }] : table === 'notification_incidents' ? open : [], error: null })) as never)
+        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'notification_incidents' ? open : [], error: null })) as never)
         vi.mocked(selectMaybeSingle).mockResolvedValue({ data: PRO, error: null } as never)
-        vi.mocked(readMachine).mockResolvedValue(machine(3))
+        vi.mocked(readMachineDisks).mockResolvedValue(new Map([[7, machine(3)]]))
         expect(await sweepMachineDisks(supabase, NOW)).toEqual({ checked: 1, emailed: [] })
         expect(vi.mocked(resolveAlert).mock.calls.map(call => call[1])).toEqual(['workspace:7:disk:95', 'workspace:7:disk:90'])
     })
@@ -152,9 +163,9 @@ describe('sweepMachineDisks', () => {
             { workspace_id: 7, type: 'machine.recovered', dedup_key: 'state:disk-80:machine.recovered:2' },
             { workspace_id: 7, type: 'machine.alert', dedup_key: 'state:disk-80:machine.alert:3' },
         ]
-        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'engine_pool' ? [{ claimed_by_workspace_id: 7 }] : table === 'webhook_events' ? events : [], error: null })) as never)
+        vi.mocked(selectAll).mockImplementation((async (_client: unknown, table: string) => ({ data: table === 'webhook_events' ? events : [], error: null })) as never)
         vi.mocked(selectMaybeSingle).mockResolvedValue({ data: PRO, error: null } as never)
-        vi.mocked(readMachine).mockResolvedValue(machine(3))
+        vi.mocked(readMachineDisks).mockResolvedValue(new Map([[7, machine(3)]]))
         await sweepMachineDisks(supabase, NOW)
         expect(emitted()).toEqual([{ type: 'machine.recovered', tier: 80, options: { waitForFirstAttempt: true } }])
         expect(resolveAlert).not.toHaveBeenCalled()

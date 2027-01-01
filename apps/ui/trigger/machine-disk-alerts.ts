@@ -4,10 +4,10 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 const machineDiskQueue = queue({ name: 'machine-disk-alerts', concurrencyLimit: 1 })
 
-// The machines report their disk every minute; a disk takes hours to fill, half an hour late is soon enough.
+// The machines report their disk every minute; a disk takes hours to fill, an hour late is soon enough.
 export const machineDiskAlerts = schedules.task({
     id: 'machine-disk-alerts',
-    cron: '*/30 * * * *',
+    cron: '19 * * * *',
     queue: machineDiskQueue,
     maxDuration: 600,
     // The next sweep is the retry.

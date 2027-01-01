@@ -2,7 +2,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { addonPriceCents, currencyOf, formatAmount, machinePriceCents, MACHINE_SIZES, PAID_MACHINE_SIZES, STORAGE_PACK_GIB, type BillingInterval, type MachineReading } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
-import { readMachine } from '@rerun/cloud/engines'
+import { readMachineDisks } from '@rerun/cloud/engines'
 
 import type { Database } from '@/app/api/database.types'
 import { adminsToAlert, resolveAlert, sendAlert, type AdminAlert } from '@/app/api/_services/admin-alert.service'
@@ -165,18 +165,12 @@ async function diskEmailStates(supabase: Client): Promise<Map<number, DiskEmailS
 const NO_EMAIL_YET: DiskEmailState = { open: false, lastEmailAt: null, legacyOpen: [] }
 
 // Every claimed machine, from the disk it last reported. A self-hosted install has no reading
-// (readMachine), so nothing is ever sent there.
+// (readMachineDisks), so nothing is ever sent there.
 export async function sweepMachineDisks(supabase: Client, now = new Date()): Promise<DiskSweep> {
-    const { data: boxes, error } = await selectAll(supabase, 'engine_pool', ['claimed_by_workspace_id'] as const, { status: 'claimed', claimed_by_workspace_id: { notNull: true } })
-    if (error) throw new Error(error.message)
-    const [emailStates, toldWebhooks] = await Promise.all([diskEmailStates(supabase), diskAlertsToldToWebhooks(supabase)])
-    const workspaceIds = [...new Set(boxes.map(box => box.claimed_by_workspace_id).filter((id): id is number => id !== null))]
-    const sweep: DiskSweep = { checked: 0, emailed: [] }
-    for (const workspaceId of workspaceIds) {
+    const [machines, emailStates, toldWebhooks] = await Promise.all([readMachineDisks(), diskEmailStates(supabase), diskAlertsToldToWebhooks(supabase)])
+    const sweep: DiskSweep = { checked: machines.size, emailed: [] }
+    for (const [workspaceId, machine] of machines) {
         try {
-            const machine = await readMachine(workspaceId)
-            if (!machine) continue
-            sweep.checked += 1
             const emailState = emailStates.get(workspaceId) ?? NO_EMAIL_YET
             const quiet = machine.usedDiskGib === null || (machine.usedDiskGib / machine.diskGib) * 100 < DISK_WEBHOOK_TIERS[0] - REARM_POINTS
             if (quiet && !emailState.open && !emailState.legacyOpen.length && !DISK_WEBHOOK_TIERS.some(tier => toldWebhooks.has(diskTierKey(workspaceId, tier)))) continue

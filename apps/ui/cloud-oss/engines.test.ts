@@ -5,7 +5,7 @@ import { withServiceRole } from '@/test/service-role'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
-const { applyMachineSize, claimPoolEngine, desktopRelayBase, readMachine } = await import('./engines')
+const { applyMachineSize, claimPoolEngine, desktopRelayBase, readMachine, readMachineDisks } = await import('./engines')
 
 let db: FakeSupabase
 let claimed: unknown
@@ -63,6 +63,7 @@ describe('desktopRelayBase', () => {
 describe('the machine sizes', () => {
     it('are not sold on a self-hosted install: nothing to read, nothing to resize', async () => {
         await expect(readMachine(4)).resolves.toBeNull()
+        await expect(readMachineDisks()).resolves.toEqual(new Map())
         await expect(applyMachineSize(4)).resolves.toBeUndefined()
         expect(db.calls).toEqual([])
     })

@@ -81,6 +81,10 @@ export async function readMachine(_workspaceId: number): Promise<MachineReading 
     return null
 }
 
+export async function readMachineDisks(): Promise<Map<number, MachineReading>> {
+    return new Map()
+}
+
 export async function applyMachineSize(_workspaceId: number): Promise<void> {}
 
 // A self-hosted server runs as many calls as it has room for: no limit set here.
