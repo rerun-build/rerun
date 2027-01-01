@@ -280,8 +280,8 @@
             "heart": "안정 시",
             "workouts": "7일"
         },
-        "disclosure": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 동료가 코칭할 수 있게 해요. 허용한 동료는 자신의 AI 모델로 데이터를 읽고, 워크스페이스의 누구나 동료에게 물어볼 수 있어요.",
-        "disclosureTo": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 {coworker}에게 코칭을 받을 수 있게 해요. {coworker}에서 AI 모델로 데이터를 읽고, 워크스페이스의 누구나 물어볼 수 있어요.",
+        "disclosure": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 동료가 코칭할 수 있게 해요. 허용한 동료는 OpenAI, Anthropic, Google 같은 AI 제공업체로 데이터를 보내고, 워크스페이스의 누구나 동료에게 물어볼 수 있어요.",
+        "disclosureTo": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 {coworker}에게 코칭을 받을 수 있게 해요. {coworker}에서 OpenAI, Anthropic, Google 같은 AI 제공업체로 데이터를 보내고, 워크스페이스의 누구나 물어볼 수 있어요.",
         "privacy": "개인정보 처리방침",
         "connected": "{source} 공유 중",
         "synced": "{unit, select, now {방금 동기화됨} minutes {{count, plural, other {#분 전에 동기화됨}}} hours {{count, plural, other {#시간 전에 동기화됨}}} other {{count, plural, other {#일 전에 동기화됨}}}}",

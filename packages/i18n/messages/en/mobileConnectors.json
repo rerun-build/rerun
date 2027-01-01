@@ -289,8 +289,8 @@
             "heart": "At rest",
             "workouts": "7 days"
         },
-        "disclosure": "{brand} sends this to your workspace, even when the app is closed, so your coworkers can coach you. The ones you allow read it with their AI model, and anyone in the workspace can ask them about it.",
-        "disclosureTo": "{brand} sends this to your workspace, even when the app is closed, so {coworker} can coach you. {coworker} reads it with an AI model, and anyone in the workspace can ask about it.",
+        "disclosure": "{brand} sends this to your workspace, even when the app is closed, so your coworkers can coach you. The ones you allow send it to their AI provider, such as OpenAI, Anthropic or Google, and anyone in the workspace can ask them about it.",
+        "disclosureTo": "{brand} sends this to your workspace, even when the app is closed, so {coworker} can coach you. {coworker} sends it to its AI provider, such as OpenAI, Anthropic or Google, and anyone in the workspace can ask about it.",
         "privacy": "Privacy Policy",
         "connected": "{source} is shared",
         "synced": "{unit, select, now {Synced just now} minutes {{count, plural, one {Synced # min ago} other {Synced # min ago}}} hours {{count, plural, one {Synced # hour ago} other {Synced # hours ago}}} other {{count, plural, one {Synced # day ago} other {Synced # days ago}}}}",

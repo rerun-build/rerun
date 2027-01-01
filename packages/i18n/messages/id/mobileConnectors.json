@@ -280,8 +280,8 @@
             "heart": "Saat istirahat",
             "workouts": "7 hari"
         },
-        "disclosure": "{brand} mengirim data ini ke workspace Anda, meski aplikasi ditutup, agar coworker bisa membimbing Anda. Coworker yang Anda izinkan membacanya dengan model AI mereka, dan siapa pun di workspace bisa menanyakannya kepada mereka.",
-        "disclosureTo": "{brand} mengirim data ini ke workspace Anda, meski aplikasi ditutup, agar {coworker} bisa membimbing Anda. {coworker} membacanya dengan model AI, dan siapa pun di workspace bisa menanyakannya.",
+        "disclosure": "{brand} mengirim data ini ke workspace Anda, meski aplikasi ditutup, agar coworker bisa membimbing Anda. Coworker yang Anda izinkan mengirimnya ke penyedia AI mereka, seperti OpenAI, Anthropic, atau Google, dan siapa pun di workspace bisa menanyakannya kepada mereka.",
+        "disclosureTo": "{brand} mengirim data ini ke workspace Anda, meski aplikasi ditutup, agar {coworker} bisa membimbing Anda. {coworker} mengirimnya ke penyedia AI-nya, seperti OpenAI, Anthropic, atau Google, dan siapa pun di workspace bisa menanyakannya.",
         "privacy": "Kebijakan privasi",
         "connected": "{source} dibagikan",
         "synced": "{unit, select, now {Baru saja disinkronkan} minutes {{count, plural, other {Disinkronkan # mnt lalu}}} hours {{count, plural, other {Disinkronkan # jam lalu}}} other {{count, plural, other {Disinkronkan # hari lalu}}}}",

@@ -20,7 +20,7 @@ describe('HealthSheet', () => {
         const on = handlers()
         await render(<HealthSheet sharing={OFF} {...on} />)
         expect(screen.getByText(SOURCE)).toBeTruthy()
-        expect(screen.getByText(/even when the app is closed.*AI model.*anyone in the workspace/)).toBeTruthy()
+        expect(screen.getByText(/even when the app is closed.*AI provider, such as OpenAI.*anyone in the workspace/)).toBeTruthy()
         await fireEvent.press(screen.getByRole('button', { name: 'Continue' }))
         expect(on.onContinue).toHaveBeenCalled()
         expect(screen.queryByText('Stop sharing')).toBeNull()

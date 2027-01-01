@@ -280,8 +280,8 @@
             "heart": "靜止",
             "workouts": "7 天"
         },
-        "disclosure": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓您的同事為您提供指導。您允許的同事會用其 AI 模型讀取，工作區中的任何人都可以向他們詢問。",
-        "disclosureTo": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓 {coworker} 為您提供指導。{coworker} 會用 AI 模型讀取，工作區中的任何人都可以詢問。",
+        "disclosure": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓您的同事為您提供指導。您允許的同事會將其傳送給各自的 AI 供應商（如 OpenAI、Anthropic 或 Google），工作區中的任何人都可以向他們詢問。",
+        "disclosureTo": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓 {coworker} 為您提供指導。{coworker} 會將其傳送給其 AI 供應商（如 OpenAI、Anthropic 或 Google），工作區中的任何人都可以詢問。",
         "privacy": "隱私權政策",
         "connected": "{source} 已分享",
         "synced": "{unit, select, now {剛剛同步} minutes {{count, plural, other {# 分鐘前同步}}} hours {{count, plural, other {# 小時前同步}}} other {{count, plural, other {# 天前同步}}}}",

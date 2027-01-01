@@ -280,8 +280,8 @@
             "heart": "安静時",
             "workouts": "7日間"
         },
-        "disclosure": "コワーカーがアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。許可したコワーカーは自分のAIモデルでデータを読み取り、ワークスペースの誰でもその内容を質問できます。",
-        "disclosureTo": "{coworker}がアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。{coworker}はAIモデルでデータを読み取り、ワークスペースの誰でもその内容を質問できます。",
+        "disclosure": "コワーカーがアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。許可したコワーカーはデータをOpenAI、Anthropic、GoogleなどのAIプロバイダーに送信し、ワークスペースの誰でもその内容を質問できます。",
+        "disclosureTo": "{coworker}がアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。{coworker}はデータをOpenAI、Anthropic、GoogleなどのAIプロバイダーに送信し、ワークスペースの誰でもその内容を質問できます。",
         "privacy": "プライバシーポリシー",
         "connected": "{source}を共有中",
         "synced": "{unit, select, now {たった今同期しました} minutes {{count, plural, other {#分前に同期}}} hours {{count, plural, other {#時間前に同期}}} other {{count, plural, other {#日前に同期}}}}",

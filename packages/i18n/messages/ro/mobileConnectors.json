@@ -280,8 +280,8 @@
             "heart": "În repaus",
             "workouts": "7 zile"
         },
-        "disclosure": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca toți coworkerii dumneavoastră să vă poată îndruma. Cei cărora le permiteți le citesc cu modelul lor AI și oricine din spațiul de lucru îi poate întreba despre ele.",
-        "disclosureTo": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca {coworker} să vă poată îndruma. {coworker} le citește cu un model AI și oricine din spațiul de lucru poate întreba despre ele.",
+        "disclosure": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca toți coworkerii dumneavoastră să vă poată îndruma. Cei cărora le permiteți le trimit furnizorului lor AI, precum OpenAI, Anthropic sau Google, și oricine din spațiul de lucru îi poate întreba despre ele.",
+        "disclosureTo": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca {coworker} să vă poată îndruma. {coworker} le trimite furnizorului său AI, precum OpenAI, Anthropic sau Google, și oricine din spațiul de lucru poate întreba despre ele.",
         "privacy": "Confidențialitate",
         "connected": "{source} este partajat",
         "synced": "{unit, select, now {Sincronizat chiar acum} minutes {{count, plural, one {Sincronizat acum # min} few {Sincronizat acum # min} other {Sincronizat acum # min}}} hours {{count, plural, one {Sincronizat acum # oră} few {Sincronizat acum # ore} other {Sincronizat acum # de ore}}} other {{count, plural, one {Sincronizat acum # zi} few {Sincronizat acum # zile} other {Sincronizat acum # de zile}}}}",

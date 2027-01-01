@@ -280,8 +280,8 @@
             "heart": "In rust",
             "workouts": "7 dagen"
         },
-        "disclosure": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat je coworkers je kunnen coachen. Wie je toestaat, leest het met het eigen AI-model, en iedereen in de workspace kan ernaar vragen.",
-        "disclosureTo": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat {coworker} je kan coachen. {coworker} leest het met een AI-model, en iedereen in de workspace kan ernaar vragen.",
+        "disclosure": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat je coworkers je kunnen coachen. Wie je toestaat, stuurt het naar de eigen AI-provider, zoals OpenAI, Anthropic of Google, en iedereen in de workspace kan ernaar vragen.",
+        "disclosureTo": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat {coworker} je kan coachen. {coworker} stuurt het naar de eigen AI-provider, zoals OpenAI, Anthropic of Google, en iedereen in de workspace kan ernaar vragen.",
         "privacy": "Privacybeleid",
         "connected": "{source} wordt gedeeld",
         "synced": "{unit, select, now {Zojuist gesynchroniseerd} minutes {{count, plural, one {# min geleden gesynchroniseerd} other {# min geleden gesynchroniseerd}}} hours {{count, plural, one {# uur geleden gesynchroniseerd} other {# uur geleden gesynchroniseerd}}} other {{count, plural, one {# dag geleden gesynchroniseerd} other {# dagen geleden gesynchroniseerd}}}}",

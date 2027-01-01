@@ -280,8 +280,8 @@
             "heart": "Em repouso",
             "workouts": "7 dias"
         },
-        "disclosure": "{brand} envia isso ao seu workspace, mesmo com o app fechado, para que seus coworkers possam orientar você. Os que você permitir leem com o modelo de IA deles, e qualquer pessoa do workspace pode perguntar a eles sobre isso.",
-        "disclosureTo": "{brand} envia isso ao seu workspace, mesmo com o app fechado, para que {coworker} possa orientar você. {coworker} lê com um modelo de IA, e qualquer pessoa do workspace pode perguntar sobre isso.",
+        "disclosure": "{brand} envia isso ao seu workspace, mesmo com o app fechado, para que seus coworkers possam orientar você. Os que você permitir enviam isso ao provedor de IA deles, como OpenAI, Anthropic ou Google, e qualquer pessoa do workspace pode perguntar a eles sobre isso.",
+        "disclosureTo": "{brand} envia isso ao seu workspace, mesmo com o app fechado, para que {coworker} possa orientar você. {coworker} envia isso ao seu provedor de IA, como OpenAI, Anthropic ou Google, e qualquer pessoa do workspace pode perguntar sobre isso.",
         "privacy": "Política de Privacidade",
         "connected": "{source} está compartilhado",
         "synced": "{unit, select, now {Sincronizado agora mesmo} minutes {{count, plural, one {Sincronizado há # min} other {Sincronizado há # min}}} hours {{count, plural, one {Sincronizado há # hora} other {Sincronizado há # horas}}} other {{count, plural, one {Sincronizado há # dia} other {Sincronizado há # dias}}}}",

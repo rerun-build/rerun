@@ -280,8 +280,8 @@
             "heart": "Dinlenirken",
             "workouts": "7 gün"
         },
-        "disclosure": "{brand}, coworker'larınız size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. İzin verdikleriniz bunları yapay zeka modelleriyle okur ve çalışma alanındaki herkes onlara bu konuda soru sorabilir.",
-        "disclosureTo": "{brand}, {coworker} size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. {coworker} bunları bir yapay zeka modeliyle okur ve çalışma alanındaki herkes bu konuda soru sorabilir.",
+        "disclosure": "{brand}, coworker'larınız size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. İzin verdikleriniz bunları OpenAI, Anthropic veya Google gibi yapay zeka sağlayıcılarına gönderir ve çalışma alanındaki herkes onlara bu konuda soru sorabilir.",
+        "disclosureTo": "{brand}, {coworker} size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. {coworker} bunları OpenAI, Anthropic veya Google gibi bir yapay zeka sağlayıcısına gönderir ve çalışma alanındaki herkes bu konuda soru sorabilir.",
         "privacy": "Gizlilik Politikası",
         "connected": "{source} paylaşılıyor",
         "synced": "{unit, select, now {Az önce eşitlendi} minutes {{count, plural, one {# dk önce eşitlendi} other {# dk önce eşitlendi}}} hours {{count, plural, one {# saat önce eşitlendi} other {# saat önce eşitlendi}}} other {{count, plural, one {# gün önce eşitlendi} other {# gün önce eşitlendi}}}}",

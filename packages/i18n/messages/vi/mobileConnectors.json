@@ -280,8 +280,8 @@
             "heart": "Khi nghỉ",
             "workouts": "7 ngày"
         },
-        "disclosure": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để các coworker có thể hướng dẫn bạn. Những coworker bạn cho phép sẽ đọc bằng model AI của họ, và mọi người trong workspace đều có thể hỏi họ về dữ liệu này.",
-        "disclosureTo": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để {coworker} có thể hướng dẫn bạn. {coworker} đọc bằng một model AI, và mọi người trong workspace đều có thể hỏi về dữ liệu này.",
+        "disclosure": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để các coworker có thể hướng dẫn bạn. Những coworker bạn cho phép sẽ gửi dữ liệu đến nhà cung cấp AI của họ, như OpenAI, Anthropic hoặc Google, và mọi người trong workspace đều có thể hỏi họ về dữ liệu này.",
+        "disclosureTo": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để {coworker} có thể hướng dẫn bạn. {coworker} gửi dữ liệu đến nhà cung cấp AI của mình, như OpenAI, Anthropic hoặc Google, và mọi người trong workspace đều có thể hỏi về dữ liệu này.",
         "privacy": "Chính sách quyền riêng tư",
         "connected": "Đang chia sẻ {source}",
         "synced": "{unit, select, now {Vừa đồng bộ} minutes {{count, plural, other {Đồng bộ # phút trước}}} hours {{count, plural, other {Đồng bộ # giờ trước}}} other {{count, plural, other {Đồng bộ # ngày trước}}}}",

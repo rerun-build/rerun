@@ -280,8 +280,8 @@
             "heart": "Ketika rehat",
             "workouts": "7 hari"
         },
-        "disclosure": "{brand} menghantarnya ke ruang kerja anda, walaupun aplikasi ditutup, supaya coworker boleh membimbing anda. Yang anda benarkan membacanya dengan model AI mereka, dan sesiapa dalam ruang kerja boleh bertanya tentangnya.",
-        "disclosureTo": "{brand} menghantarnya ke ruang kerja anda, walaupun aplikasi ditutup, supaya {coworker} boleh membimbing anda. {coworker} membacanya dengan model AI, dan sesiapa dalam ruang kerja boleh bertanya tentangnya.",
+        "disclosure": "{brand} menghantarnya ke ruang kerja anda, walaupun aplikasi ditutup, supaya coworker boleh membimbing anda. Yang anda benarkan menghantarnya kepada penyedia AI mereka, seperti OpenAI, Anthropic atau Google, dan sesiapa dalam ruang kerja boleh bertanya tentangnya.",
+        "disclosureTo": "{brand} menghantarnya ke ruang kerja anda, walaupun aplikasi ditutup, supaya {coworker} boleh membimbing anda. {coworker} menghantarnya kepada penyedia AI mereka, seperti OpenAI, Anthropic atau Google, dan sesiapa dalam ruang kerja boleh bertanya tentangnya.",
         "privacy": "Dasar Privasi",
         "connected": "{source} dikongsi",
         "synced": "{unit, select, now {Baru disegerakkan} minutes {{count, plural, other {Disegerakkan # min lalu}}} hours {{count, plural, other {Disegerakkan # jam lalu}}} other {{count, plural, other {Disegerakkan # hari lalu}}}}",

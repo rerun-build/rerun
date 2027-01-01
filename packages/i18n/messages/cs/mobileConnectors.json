@@ -280,8 +280,8 @@
             "heart": "V klidu",
             "workouts": "7 dní"
         },
-        "disclosure": "{brand} tato data posílá do tvého pracovního prostoru, i když je aplikace zavřená, aby tě kolegové mohli koučovat. Ti, kterým to povolíš, je čtou svým modelem AI a kdokoli v prostoru se jich na ně může zeptat.",
-        "disclosureTo": "{brand} tato data posílá do tvého pracovního prostoru, i když je aplikace zavřená, aby tě {coworker} mohl koučovat. {coworker} je čte modelem AI a zeptat se na ně může kdokoli v prostoru.",
+        "disclosure": "{brand} tato data posílá do tvého pracovního prostoru, i když je aplikace zavřená, aby tě kolegové mohli koučovat. Ti, kterým to povolíš, je posílají svému poskytovateli AI, například OpenAI, Anthropic nebo Google, a kdokoli v prostoru se jich na ně může zeptat.",
+        "disclosureTo": "{brand} tato data posílá do tvého pracovního prostoru, i když je aplikace zavřená, aby tě {coworker} mohl koučovat. {coworker} je posílá svému poskytovateli AI, například OpenAI, Anthropic nebo Google, a zeptat se na ně může kdokoli v prostoru.",
         "privacy": "Zásady ochrany soukromí",
         "connected": "{source}: sdílení zapnuto",
         "synced": "{unit, select, now {Právě synchronizováno} minutes {{count, plural, one {Synchronizováno před # min} other {Synchronizováno před # min}}} hours {{count, plural, one {Synchronizováno před # hodinou} few {Synchronizováno před # hodinami} many {Synchronizováno před # hodiny} other {Synchronizováno před # hodinami}}} other {{count, plural, one {Synchronizováno před # dnem} few {Synchronizováno před # dny} many {Synchronizováno před # dne} other {Synchronizováno před # dny}}}}",
