@@ -1,4 +1,4 @@
-import { engineToolsDenied } from '@rerun/contracts'
+import { TASK_RUN_TOOL, engineToolsDenied } from '@rerun/contracts'
 import { asSchema, jsonSchema, type Tool, type ToolSet } from 'ai'
 import { filesystemTools } from './builtin/filesystem.js'
 import { sharedTools } from './builtin/shared.js'
@@ -23,6 +23,7 @@ import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
 import { pageFieldTools } from './builtin/page-fields.js'
+import { listTaughtTasks } from '../taught-tasks/store.js'
 import { visionTools } from './builtin/vision.js'
 import { computerTools, runOffersComputer } from './builtin/computer.js'
 import { endRunScreenSessions } from '../remote/screen-sessions.js'
@@ -236,6 +237,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.skills && config.skillWriting && config.selfImprovement.enabled) add('skills', skillProposeTool(ctx))
     if (config.selfImprovement.enabled) add('self', selfTools(ctx))
     if (!tools.request_mcp_sign_in && offersVaultSignIn(ctx.agent, { inChat: !ctx.unattended && !ctx.called })) Object.assign(tools, mcpSignInTool(ctx))
+    const shownTasks = offersTakeover(config) ? await listTaughtTasks(ctx.agent.id) : []
     if (cfg.schedule) add('schedule', routineTools(ctx))
     if (cfg.trigger && boxHasTriggers()) add('trigger', triggerTools(ctx))
     if (cfg.delegate) add('delegate', delegateTools(ctx, await delegationRoutes(ctx.agent)))
@@ -249,8 +251,13 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))
     if (cfg.browser) add('browser', browserTools(ctx))
     if (offersTakeover(config)) add('browser', requestTakeoverTool(ctx))
-    const pageFields = offersTakeover(config) ? pageFieldTools(ctx) : null
-    if (pageFields) add('browser', pageFields.tools)
+    const pageFields = offersTakeover(config) ? pageFieldTools(ctx, shownTasks) : null
+    if (pageFields) {
+        // The prompt lists the tasks of a coworker that has some: their tool is sent, never searched for.
+        const { [TASK_RUN_TOOL]: taskRun, ...onPage } = pageFields.tools
+        add('browser', onPage)
+        if (taskRun) tools[TASK_RUN_TOOL] = taskRun
+    }
     if (cfg.vision) add('vision', visionTools(ctx))
     const computer = runOffersComputer(config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
     if (computer) add('computer', computer.tools)

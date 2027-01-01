@@ -32,6 +32,7 @@ import { sharedDatabaseSection } from './sections/shared-database.js'
 import { showingFilesSection } from './sections/showing-files.js'
 import { soundSection } from './sections/sound.js'
 import { skillsSection } from './sections/skills.js'
+import { taughtTasksSection } from './sections/taught-tasks.js'
 import { teamRequestsSection } from './sections/team-requests.js'
 import { toolsOnDemandSection } from './sections/tools-on-demand.js'
 import { turnOrderSection } from './sections/turn-order.js'
@@ -65,11 +66,11 @@ type PromptLayout = { stable: PromptSection[]; volatile: PromptSection[] }
 const PROMPT_LAYOUT: Record<PromptKind, PromptLayout> = {
     coworker: {
         stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, capabilitiesOffSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, grokSearchSection, computerSection, soundSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
-        volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
+        volatile: [skillsSection, taughtTasksSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
     },
     foreman: {
         stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, untrustedContentSection, serviceCatalogSection, paidDataSection, grokSearchSection, computerSection, soundSection, showingFilesSection, askingTheUserSection, quickRepliesSection, teamRequestsSection, turnOrderSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
-        volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, linkedComputersSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, currentTimeSection],
+        volatile: [skillsSection, taughtTasksSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, linkedComputersSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, currentTimeSection],
     },
     checkin: {
         stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, operatingNotesSection, untrustedContentSection, quickRepliesSection, verbositySection, memberInstructionsSection],

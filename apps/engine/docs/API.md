@@ -131,6 +131,7 @@ version the folder is at against the one this build takes it to.
   its versions and a join lock, see [Versions of a skill of the Brain](#versions-of-a-skill-of-the-brain)), `brain.export` (`GET /brain/export`, the ZIP of the pages, see [`GET /brain/export`](#get-brainexport)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
   its card connects the apps to, the hub's id that `get_team_status` gives), `agent.backups` (an agent's
   config keeps its own `backups`, see [`PATCH /agents/:id`](#patch-agentsid)), and `desktop`
+  with `desktop.tasks` (a person can show the agent a task, see [Tasks shown](#tasks-shown))
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -304,6 +305,44 @@ not. A ticket without a mode drives. The engine asks the hub (`POST /api/engines
 person in the ticket may see that screen, as it opens and every minute after, and closes the socket when
 they may not, or when the hub has not answered for ten minutes. A ticket without a `person` opens nothing
 under a hub that answers that question. A bad ticket answers `401`, any other upgrade path `404`.
+
+### Tasks shown
+
+A person does a task once in the agent's own browser, and the engine runs it again step by step, with no
+model. Present when `/health` lists `desktop.tasks`. A task is one file, `taught-tasks/<slug>.json`:
+
+```json
+{
+  "slug": "new-event", "name": "New event",
+  "saved": {
+    "steps": [
+      { "id": "s1", "kind": "open", "target": "calendar.example.com", "url": "https://calendar.example.com/" },
+      { "id": "s2", "kind": "fill", "target": "Title", "value": "Weekly review" },
+      { "id": "s3", "kind": "click", "target": "Create" }
+    ],
+    "changing": ["s2"]
+  },
+  "draft": null, "createdAt": "...", "updatedAt": "..."
+}
+```
+
+`saved` is what runs, `draft` what was shown and waits to be gone through: a task shown again runs as it was
+until then. `changing` lists the steps whose value is given at each run. A step is `open`, `click`, `fill`,
+`choose`, `check` or `secret`; `signIn` marks those skipped while the agent is still signed in. A `secret` step
+says a password or a card number was typed, never what it was. A task holds up to 300 steps.
+
+- `POST /agents/:id/teach`: opens the agent's browser and records. Body `{ "url"?, "again"?, "card": { "message", "sessionId"?, "author"? } }`: `again` is the slug of a task shown again, `card` where the card of a new task is written (a new session without `sessionId`), under the words of `message`. `201 { "teaching": { "startedAt", "steps" } }`; asked again, it joins the recording going on. `409` while the agent uses its screen.
+- `GET /agents/:id/teach`: `{ "teaching": { "startedAt", "steps" } | null }`, the steps as they are done.
+- `POST /agents/:id/teach/stop`: ends it and keeps a draft: `{ "task": {...} | null }`, `null` when nothing was done. It ends the same way by itself a minute after the last viewer left, when the browser closes, or at 300 steps.
+- `DELETE /agents/:id/teach`: ends it and keeps nothing.
+- `GET /agents/:id/taught-tasks`: `{ "tasks": [...] }`. `GET /agents/:id/taught-tasks/:slug`: one task, `404` if unknown.
+- `PUT /agents/:id/taught-tasks/:slug`: body `{ "name", "changing": ["s2"] }`. Saves the draft when there is one, else the task as it stands, and returns it. The slug does not change.
+- `DELETE /agents/:id/taught-tasks/:slug`: `{ "ok": true }`. A schedule that runs it fails from then on.
+- `POST /agents/:id/taught-tasks/:slug/run`: body `{ "values": { "Title": "Offsite" }, "card": {...} }`, a value for every field that changes, by its name (a second field of the same name is `Title (2)`). `202 { "sessionId", "toolCallId" }`. `400` for a missing or unknown value, `403` when the agent may not act in its browser, `409` with `"code": "screen_busy"` while its screen is in use. The outcome is written in the session as a `task_run` call once it is over.
+- `GET /agents/:id/taught-tasks/:slug/runs/:toolCallId`: `{ "steps": [...], "done": false }` while it runs and for five minutes after, then `404`.
+
+A run stops at the first step the page does not allow. An export takes the saved tasks along, with the
+values that change and those typed to sign in emptied; a draft stays behind.
 
 ## Linked computers
 
@@ -2644,7 +2683,8 @@ Events (`src/runtime/notify.ts`):
 - `agent.message.completed`: an interactive run finished, failed or was stopped, or a coworker called through `call_agent` answered.
 - `agent.schedule.completed`: a scheduled run finished, failed or was stopped.
 - `agent.trigger.completed`: a webhook-triggered run finished, failed or was stopped.
-- `agent.session.created`: a session was opened by a schedule, a trigger or another coworker. One opened by `call_agent` also carries `originSessionId`, the caller's conversation, except a session opened by `new_thread`, which keeps its own title; a later call that carries on that session sends no new one.
+- `agent.session.created`: a session was opened by a schedule, a trigger, another coworker, or a person who showed or ran a task (`source: "dashboard"`, no run behind it). One opened by `call_agent` also carries `originSessionId`, the caller's conversation, except a session opened by `new_thread`, which keeps its own title; a later call that carries on that session sends no new one.
+- `agent.session.written`: a card was added to a session with no run behind it (a task shown, a task run from its button): the app reads the conversation again.
 - `agent.notification`: the agent needs the user: it called `notify_user`, a human-in-the-loop tool paused the run, or it proposed a skill.
 - `agent.schedule.created` · `agent.trigger.created`: an automation now exists, whoever made it.
 - `box.connection.connected`: a connection got its credential. `message` is its provider (`claude`, `openai`…): the app takes the conversations a refusal of that provider stopped out of **To handle**.

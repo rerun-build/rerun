@@ -58,6 +58,7 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'browser_navigate',
     'browser_read_fields',
     'browser_fill',
+    'task_run',
     'vision_analyze',
     'ask_user',
     'request_approval',

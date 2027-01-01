@@ -10,6 +10,7 @@ import { paidDataOffered } from '../../paid-data/price.js'
 import { mayAskForHealth, offersTeamRequests, personOf, runsUnattended, type RunTrigger } from '../../runtime/context.js'
 import { buildScheduleIndex } from '../../schedules/index.js'
 import { buildSkillIndex } from '../../skills/index.js'
+import { buildTaughtTaskIndex } from '../../taught-tasks/index.js'
 import { runOffersComputer } from '../../tools/builtin/computer.js'
 import { offersTakeover } from '../../tools/builtin/hitl.js'
 import { buildMcpIndex } from '../../tools/mcp-index.js'
@@ -51,6 +52,7 @@ export type PromptContext = Omit<PromptRun, 'heldBack'> & {
     teamRequests: boolean
     healthAsk: boolean
     skillIndex: string
+    taughtTaskIndex: string
     scheduleIndex: string
     triggerIndex: string
     memoryIndex: string
@@ -86,8 +88,9 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
     const brainRead = tools.brain && readsBrain
     const read = <T>(sectionName: string, wanted: boolean, work: () => Promise<T>, fallback: T): Promise<T> => (wanted ? readOrLeaveOut(sectionName, agent.id, work(), fallback) : Promise.resolve(fallback))
 
-    const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
+    const [skillIndex, taughtTaskIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
         read('skills', tools.skills, () => buildSkillIndex(agent.id, { offersBrain: agent.config.skillWriting }), ''),
+        read('taught_tasks', !checkin && offersTakeover(config) && !config.readOnly, () => buildTaughtTaskIndex(agent.id), ''),
         read('scheduled_tasks', tools.schedule && boxHasRoutines(), () => buildScheduleIndex(agent.id), ''),
         read('webhook_triggers', !checkin && tools.trigger && boxHasTriggers(), () => buildTriggerIndex(agent.id), ''),
         read('memory_index', tools.memory, () => buildMemoryIndex(agent.id), ''),
@@ -121,6 +124,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         teamRequests: conversational && offersTeamRequests(trigger),
         healthAsk: conversational && mayAskForHealth(trigger),
         skillIndex,
+        taughtTaskIndex,
         scheduleIndex,
         triggerIndex,
         memoryIndex,
