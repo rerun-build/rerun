@@ -49,7 +49,10 @@ vi.mock('@novnc/novnc/lib/rfb', () => ({
             noVnc.sent.push({ keysym, code, down })
         }
         focus() {}
-        disconnect() {}
+        // The real one says so too when it is cut before the screen ever came.
+        disconnect() {
+            this.dispatchEvent(new CustomEvent('disconnect'))
+        }
     },
 }))
 
@@ -78,11 +81,11 @@ const screenOf = () => noVnc.canvas!.parentElement!
 let root: Root
 let container: HTMLDivElement
 
-async function render(viewOnly = false, ref?: Ref<DesktopViewerHandle>) {
+async function render(viewOnly = false, ref?: Ref<DesktopViewerHandle>, onDisconnect: (reached: boolean) => void = () => {}) {
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
-    act(() => root.render(createElement(DesktopViewer, { socketUrl: 'wss://hub.test/desktop', onDisconnect: () => {}, viewOnly, ref })))
+    act(() => root.render(createElement(DesktopViewer, { socketUrl: 'wss://hub.test/desktop', onDisconnect, viewOnly, ref })))
     await act(async () => {
         await vi.dynamicImportSettled()
     })
@@ -111,6 +114,7 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    vi.useRealTimers()
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
 })
@@ -380,5 +384,44 @@ describe('DesktopViewer clipboard', () => {
         await render(true)
         copy()
         expect(writeText).not.toHaveBeenCalled()
+    })
+})
+
+// A machine that took the connection and never sent the screen left "Connecting to the screen..." up
+// for as long as the window stayed open, with no error and nothing to click (RER-2111).
+describe('DesktopViewer on a screen that never comes', () => {
+    const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms))
+    const says = (event: 'connect' | 'disconnect') => act(() => void noVnc.rfb!.dispatchEvent(new CustomEvent(event)))
+
+    async function open() {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+        const onDisconnect = vi.fn()
+        await render(false, undefined, onDisconnect)
+        return onDisconnect
+    }
+
+    it('gives up after 20 s and says the screen was never reached', async () => {
+        const onDisconnect = await open()
+        wait(19_000)
+        expect(onDisconnect).not.toHaveBeenCalled()
+        wait(1_000)
+        expect(onDisconnect.mock.calls).toEqual([[false]])
+    })
+
+    it('leaves a screen that came alone, and tells its loss apart', async () => {
+        const onDisconnect = await open()
+        wait(19_000)
+        says('connect')
+        wait(60_000)
+        expect(onDisconnect).not.toHaveBeenCalled()
+        says('disconnect')
+        expect(onDisconnect.mock.calls).toEqual([[true]])
+    })
+
+    it('says nothing once it was left', async () => {
+        const onDisconnect = await open()
+        act(() => root.render(null))
+        wait(60_000)
+        expect(onDisconnect).not.toHaveBeenCalled()
     })
 })

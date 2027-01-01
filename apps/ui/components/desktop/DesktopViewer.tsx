@@ -10,6 +10,11 @@ import { DEFAULT_SCREEN_ASPECT, panView, SCREEN_VIEW_AT_REST, screenPlacement, z
 import { isApplePlatform } from '@/lib/platform'
 import { cn } from '@/lib/utils'
 
+// How long the screen may take to come once its socket is asked for. A machine that takes the connection
+// and sends nothing ends neither in noVNC's `connect` nor in its `disconnect`. Past the 10 s the machine
+// gives the hub to say whether this person may see it.
+const CONNECT_LIMIT_MS = 20_000
+
 const GESTURE_EVENTS = ['gesturestart', 'gesturemove', 'gestureend'] as const
 
 // What noVNC's GestureHandler puts on the events it dispatches on its canvas.
@@ -74,7 +79,8 @@ export type DesktopViewerHandle = {
 
 type DesktopViewerProps = {
     socketUrl: string
-    onDisconnect: () => void
+    // `reached`: the screen had come, and was lost. False when it never did.
+    onDisconnect: (reached: boolean) => void
     // A screen to watch: nothing typed or clicked reaches the machine, and the pointer goes through
     // to whatever holds the viewer.
     viewOnly?: boolean
@@ -177,6 +183,7 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
         const screen = screenRef.current
         if (!screen) return
         let cancelled = false
+        let connectTimer: ReturnType<typeof setTimeout> | undefined
         void import('@novnc/novnc/lib/rfb').then(({ default: Client }) => {
             if (cancelled) return
             const rfb = new Client(screen, socketUrl)
@@ -184,7 +191,11 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
             rfb.viewOnly = viewOnly
             rfb.focusOnClick = !viewOnly
             rfb.background = 'transparent'
+            let reached = false
+            connectTimer = setTimeout(() => rfb.disconnect(), CONNECT_LIMIT_MS)
             rfb.addEventListener('connect', () => {
+                reached = true
+                clearTimeout(connectTimer)
                 setConnected(true)
                 setView(SCREEN_VIEW_AT_REST)
                 const canvas = screen.querySelector('canvas')
@@ -193,10 +204,11 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
             })
             rfb.addEventListener('disconnect', () => {
                 if (rfbRef.current !== rfb) return
+                clearTimeout(connectTimer)
                 rfbRef.current = null
                 setConnected(false)
                 onCanvasRef.current?.(null)
-                onDisconnectRef.current()
+                onDisconnectRef.current(reached)
             })
             // What is copied on the screen comes to this computer's clipboard, so a Ctrl+V on the screen,
             // which now pastes this computer's, still pastes it.
@@ -205,6 +217,7 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
         })
         return () => {
             cancelled = true
+            clearTimeout(connectTimer)
             const rfb = rfbRef.current
             rfbRef.current = null
             rfb?.disconnect()

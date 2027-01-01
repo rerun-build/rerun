@@ -152,7 +152,7 @@ function DesktopSession({ agentId, agentName, takeover }: { agentId: string; age
         handBack(takeover.callId, { url: result.url, open: result.open })
     }
 
-    const onDisconnect = useCallback(() => setScreen({ status: 'disconnected' }), [])
+    const onDisconnect = useCallback((reached: boolean) => setScreen(reached ? { status: 'disconnected' } : { status: 'error', refusal: { code: 'desktopUnreachable' } }), [])
     const live = screen.status === 'live'
 
     // The machine hands the browser it had opened from the notch over to the recording, and closes it after.

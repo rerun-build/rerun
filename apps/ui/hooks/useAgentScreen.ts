@@ -6,7 +6,7 @@ export type AgentScreen = { status: 'loading' } | { status: 'live'; socketUrl: s
 
 // A connection to watch an agent's screen, opened on mount. Its ticket only lives a minute, so
 // watching again means mounting again.
-export function useAgentScreen(agentId: string): { screen: AgentScreen; onDisconnect: () => void } {
+export function useAgentScreen(agentId: string): { screen: AgentScreen; onDisconnect: (reached: boolean) => void } {
     const [screen, setScreen] = useState<AgentScreen>({ status: 'loading' })
 
     useEffect(() => {
@@ -17,7 +17,7 @@ export function useAgentScreen(agentId: string): { screen: AgentScreen; onDiscon
         return () => opening.abort()
     }, [agentId])
 
-    const onDisconnect = useCallback(() => setScreen({ status: 'disconnected' }), [])
+    const onDisconnect = useCallback((reached: boolean) => setScreen({ status: reached ? 'disconnected' : 'error' }), [])
 
     return { screen, onDisconnect }
 }

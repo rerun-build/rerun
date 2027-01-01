@@ -72,7 +72,8 @@ export default function DesktopView() {
         return () => clearInterval(timer)
     }, [mirrorWidth])
 
-    const tell = (type: 'connected' | 'disconnected') => window.ReactNativeWebView?.postMessage(JSON.stringify({ type }))
+    // `reached` is a field and not a type of its own: a build that does not know it still hears `disconnected`.
+    const tell = (message: { type: 'connected' } | { type: 'disconnected'; reached: boolean }) => window.ReactNativeWebView?.postMessage(JSON.stringify(message))
 
     if (!target) return <div className="h-dvh bg-black" />
     return (
@@ -81,10 +82,10 @@ export default function DesktopView() {
                 ref={viewer}
                 socketUrl={target.socketUrl}
                 viewOnly={target.viewOnly}
-                onDisconnect={() => tell('disconnected')}
+                onDisconnect={reached => tell({ type: 'disconnected', reached })}
                 onCanvas={canvas => {
                     canvasRef.current = canvas
-                    if (canvas) tell('connected')
+                    if (canvas) tell({ type: 'connected' })
                 }}
                 className="bg-black"
             />

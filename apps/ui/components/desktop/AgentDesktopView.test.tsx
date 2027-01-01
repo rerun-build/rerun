@@ -22,7 +22,9 @@ vi.mock('@novnc/novnc/lib/rfb', () => ({
             noVnc.keys.push([keysym, code])
         }
         focus() {}
-        disconnect() {}
+        disconnect() {
+            this.dispatchEvent(new CustomEvent('disconnect'))
+        }
     },
 }))
 
@@ -32,7 +34,9 @@ vi.mock('@/app/api/_actions/desktop.actions', () => ({
     launchDesktopAppAction: async () => ({ ok: true }),
 }))
 
-vi.mock('@/lib/desktop/open-desktop', () => ({ openDesktop: async () => ({ ok: true, socketUrl: 'wss://hub.test/desktop', dock: true }) }))
+const hub = vi.hoisted(() => ({ opened: 0 }))
+
+vi.mock('@/lib/desktop/open-desktop', () => ({ openDesktop: async () => ({ ok: true, socketUrl: `wss://hub.test/desktop?ticket=${++hub.opened}`, dock: true }) }))
 
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 
@@ -103,6 +107,7 @@ afterEach(() => {
     })
     container.remove()
     document.body.innerHTML = ''
+    vi.useRealTimers()
     vi.unstubAllGlobals()
 })
 
@@ -146,5 +151,23 @@ describe('AgentDesktopView with a mouse', () => {
 
         expect(document.querySelector('canvas')).not.toBeNull()
         expect(field()).toBeNull()
+    })
+})
+
+describe('AgentDesktopView on a machine that never sends its screen', () => {
+    it('says the screen is not available, and asks for it again on Try again', async () => {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+        pointer(false)
+        await openScreen()
+        const before = hub.opened
+
+        act(() => void vi.advanceTimersByTime(20_000))
+        expect(document.body.textContent).toContain('The screen is not available')
+        expect(document.body.textContent).not.toContain('The screen went away')
+
+        press('Try again')
+        await act(async () => {})
+        expect(hub.opened).toBe(before + 1)
+        expect(document.body.textContent).not.toContain('The screen is not available')
     })
 })

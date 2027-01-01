@@ -38,7 +38,7 @@ export function AgentComputerThumbnail({ agentId, working, disabledReason, onOpe
         return () => opening.abort()
     }, [agentId, disabledReason, errorText])
 
-    const onDisconnect = useCallback(() => setScreen({ status: 'unavailable', reason: t('wentAway') }), [t])
+    const onDisconnect = useCallback((reached: boolean) => setScreen({ status: 'unavailable', reason: reached ? t('wentAway') : errorText({ code: 'desktopUnreachable' }) }), [t, errorText])
     const live = screen.status === 'live'
 
     return (
