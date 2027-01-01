@@ -22,6 +22,7 @@ const engine = vi.hoisted(() => ({
     getSessionMessages: vi.fn<typeof import('@/lib/engine/client').getSessionMessages>(),
     getSessionMessagePage: vi.fn<typeof import('@/lib/engine/client').getSessionMessagePage>(),
     listRuns: vi.fn<typeof import('@/lib/engine/client').listRuns>(),
+    getRun: vi.fn<typeof import('@/lib/engine/client').getRun>(),
     getRunSteps: vi.fn<typeof import('@/lib/engine/client').getRunSteps>(),
     cancelRun: vi.fn<typeof import('@/lib/engine/client').cancelRun>(),
     listSkillProposals: vi.fn<typeof import('@/lib/engine/client').listSkillProposals>(),
@@ -269,6 +270,7 @@ export function resetConversationsContract() {
     engine.getSessionMessages.mockResolvedValue(transcript)
     engine.getSessionMessagePage.mockImplementation(async (_conn, _agent, _session, query) => pageOfMessages(transcript, query))
     engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done' }), run({ id: 'run-2', status: 'running', startedAt: '2026-11-19T08:38:00.000Z', finishedAt: null })])
+    engine.getRun.mockResolvedValue(run({ id: 'run-2', status: 'running', stepCount: 0 }))
     engine.getRunSteps.mockResolvedValue([])
     engine.cancelRun.mockResolvedValue()
     engine.listSkillProposals.mockResolvedValue([proposal])

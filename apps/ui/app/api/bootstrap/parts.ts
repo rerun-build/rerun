@@ -21,7 +21,7 @@ import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.ac
 import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listLinkedMacsAction, listMacChatsAction } from '@/app/api/_actions/messages-trigger.actions'
-import { fetchSessionActiveRun, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { fetchSessionActiveRun, fetchSessionRunState, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import { listTaughtTasksAction, readTeachingAction } from '@/app/api/_actions/taught-tasks.actions'
 import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
@@ -50,6 +50,7 @@ const BOOT_PARTS = {
     foremanFiles: () => foremanEngineFilesAction(),
     foremanCoworker: () => foremanCoworkerAction(),
     sessionActiveRun: (sessionId: string) => fetchSessionActiveRun(sessionId),
+    sessionRunState: (sessionId: string) => fetchSessionRunState(sessionId),
     agentThreads: (agentId: string) => listAgentThreadsAction(agentId),
     agentArchived: (agentId: string) => listArchivedAgentSessionsAction(agentId),
     agentSkills: (agentId: string) => listSkillSummariesAction(agentId),

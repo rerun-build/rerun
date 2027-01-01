@@ -5,11 +5,11 @@ import type { Database } from '@/app/api/database.types'
 import type { SessionStatus } from '@/lib/board/types'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { parseTriggerTarget } from '@/lib/triggers/trigger-path'
-import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
+import { decideSkillProposal, EngineRequestError, getRun, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, isScheduledSource, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, isScheduledSource, permissionBoxLevel, runUnderWay, type ActiveRun, type AgentKind, type PermissionKey, type SessionKind, type Usage, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -425,21 +425,25 @@ export function readSessionUsage(conn: EngineConnection, engineAgentId: string, 
         .catch(() => null)
 }
 
+async function readSessionRuns(sessionId: string) {
+    const ctx = await getSessionEngineContext(sessionId)
+    if (!ctx?.engineSessionId) return null
+    return { ...(await listSessionRuns(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)), conn: ctx.conn, engineAgentId: ctx.engineAgentId }
+}
+
 export async function findSessionActiveRun(sessionId: string): Promise<string | null> {
-    return (await findSessionRunState(sessionId)).runId
+    const runs = await readSessionRuns(sessionId).catch(() => null)
+    return runs?.running?.id ?? null
 }
 
 // The run in flight, or else the error the newest run stopped on: what the app replays on opening a
 // conversation that failed while nobody had it open.
-export async function findSessionRunState(sessionId: string): Promise<{ runId: string | null; lastError: string | null }> {
-    try {
-        const ctx = await getSessionEngineContext(sessionId)
-        if (!ctx || !ctx.engineSessionId) return { runId: null, lastError: null }
-        const { running, latest } = await listSessionRuns(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)
-        return { runId: running?.id ?? null, lastError: running ? null : lastRunError(latest) }
-    } catch {
-        return { runId: null, lastError: null }
-    }
+export async function findSessionRunState(sessionId: string): Promise<ActiveRun> {
+    const runs = await readSessionRuns(sessionId).catch(() => null)
+    const running = runs?.running
+    if (!running) return { runId: null, lastError: lastRunError(runs?.latest) }
+    const underWay = runUnderWay(running) || runUnderWay(await getRun(runs.conn, runs.engineAgentId, running.id).catch(() => null))
+    return { runId: running.id, lastError: null, startedAt: running.startedAt, underWay }
 }
 
 // Which of these sessions the engine confirms has no run in flight: one listing of the running runs

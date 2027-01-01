@@ -133,7 +133,17 @@ describe('a conversation in the mobile app', () => {
     describe('the run', () => {
         it('names the run still going in the conversation', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/active-run/route')
-            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: 'run-2', lastError: null })
+            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: 'run-2', lastError: null, startedAt: '2026-11-19T08:38:00.000Z', underWay: true })
+        })
+
+        it.each([
+            ['has made no call yet', 0, false],
+            ['made a call before its first step ended', 1, true],
+        ])('says whether a run is under way when it %s', async (_name, toolCallCount, underWay) => {
+            engine.listRuns.mockResolvedValue([run({ id: 'run-2', status: 'running', stepCount: 0 })])
+            engine.getRun.mockResolvedValue({ ...run({ id: 'run-2', status: 'running', stepCount: 0 }), toolCallCount })
+            const { GET } = await import('@/app/api/v1/conversations/[id]/active-run/route')
+            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toMatchObject({ runId: 'run-2', underWay })
         })
 
         it('answers null when nothing runs', async () => {

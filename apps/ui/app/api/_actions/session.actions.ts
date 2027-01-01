@@ -2,10 +2,10 @@
 
 import { z } from 'zod'
 
-import { CONVERSATION_BULK_MAX, conversationTargetSchema, FOREMAN_AGENT_ID, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget, conversationPinInputSchema, type ConversationPinInput } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, conversationTargetSchema, FOREMAN_AGENT_ID, reportBestEffortFailure, THREAD_PAGE_SIZE, type ActiveRun, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget, conversationPinInputSchema, type ConversationPinInput } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
+import { clearSessionAlert, findIdleSessions, findSessionActiveRun, findSessionRunState, runHeldSessionMessage } from '@/app/api/_services/chat.service'
 import { ApiError } from '@/lib/api-error'
 import { cancelRunAction } from '@/app/api/_actions/agent.actions'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -196,6 +196,10 @@ export async function findIdleSessionsAction(sessionIds: string[]): Promise<stri
 // run started by a schedule or a trigger has no run id anywhere in Supabase.
 export async function fetchSessionActiveRun(sessionId: string): Promise<string | null> {
     return findSessionActiveRun(sessionId)
+}
+
+export async function fetchSessionRunState(sessionId: string): Promise<ActiveRun> {
+    return findSessionRunState(sessionId)
 }
 
 // False when a run of the conversation was not confirmed stopped: it may still be running. The run the

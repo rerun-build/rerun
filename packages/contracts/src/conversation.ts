@@ -410,6 +410,7 @@ export type Inbox = z.infer<typeof inboxSchema>
 export const TRANSCRIPT_UPDATED_AT_HEADER = 'x-conversation-updated-at'
 
 // `lastError`: what the newest run stopped on, null while one runs or when it did not fail; absent
-// from a hub older than it.
-export const activeRunSchema = z.object({ runId: z.string().nullable(), lastError: z.string().nullable().optional() })
+// from a hub older than it. `startedAt`: when the run named began, on the clock that dates the messages.
+// `underWay`: it is past its preparation (`runUnderWay`).
+export const activeRunSchema = z.object({ runId: z.string().nullable(), lastError: z.string().nullable().optional(), startedAt: z.string().optional(), underWay: z.boolean().optional() })
 export type ActiveRun = z.infer<typeof activeRunSchema>

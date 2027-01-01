@@ -203,6 +203,7 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentDetail: () => null,
     agentVariables: () => null,
     sessionActiveRun: () => null,
+    sessionRunState: () => ({ runId: null }),
     agentRoutesSupport: () => false,
     agentBackupsSupport: () => false,
     agentEmail: id => emailOf(id ?? ''),

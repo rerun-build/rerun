@@ -22161,6 +22161,12 @@
                                         "runId": {
                                             "nullable": true,
                                             "type": "string"
+                                        },
+                                        "startedAt": {
+                                            "type": "string"
+                                        },
+                                        "underWay": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
