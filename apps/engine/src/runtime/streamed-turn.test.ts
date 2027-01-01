@@ -83,6 +83,23 @@ describe('streamedTurn', () => {
         expect(turn.messages()).toEqual([{ role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'delegate', input: {} }] }])
     })
 
+    it('says what the turn is in the middle of', () => {
+        const turn = streamedTurn()
+        expect(turn.doing()).toEqual({ phase: 'thinking' })
+        turn.add({ type: 'text-delta', id: 'a', text: 'Let me look.' })
+        expect(turn.doing()).toEqual({ phase: 'writing' })
+        turn.add({ type: 'tool-call', toolCallId: 'c1', toolName: 'mcp__rerun__web_search', input: { query: 'pricing' }, providerExecuted: true })
+        turn.add({ type: 'tool-call', toolCallId: 'c2', toolName: 'fs_read', input: { path: 'private/notes.md' } })
+        expect(turn.doing()).toEqual({ phase: 'tool', tool: 'fs_read' })
+        turn.add({ type: 'tool-result', toolCallId: 'c2', toolName: 'fs_read', input: {}, output: 'text' })
+        expect(turn.doing()).toEqual({ phase: 'tool', tool: 'web_search' })
+        turn.add({ type: 'tool-result', toolCallId: 'c1', toolName: 'mcp__rerun__web_search', input: {}, output: 'text', providerExecuted: true })
+        expect(turn.doing()).toEqual({ phase: 'thinking' })
+        turn.add({ type: 'tool-call', toolCallId: 'c3', toolName: 'fs_list', input: {} })
+        turn.stepFinished([])
+        expect(turn.doing()).toEqual({ phase: 'thinking' })
+    })
+
     it('takes the finished steps from the SDK and only rebuilds the step still running', () => {
         const turn = streamedTurn()
         turn.add({ type: 'text-delta', id: 'a', text: 'step one, as streamed' })

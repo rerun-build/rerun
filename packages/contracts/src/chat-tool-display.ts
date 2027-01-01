@@ -54,14 +54,19 @@ const REMOTE_TOOLS = new Set(['remote_exec', 'request_computer_access', 'remote_
 
 const SCREEN_ACTIONS = new Set(['look', 'click', 'double_click', 'right_click', 'move', 'drag', 'type', 'key', 'scroll', 'done'])
 
+// `ffmpeg` out of `/usr/bin/ffmpeg -i …`, empty while the call is still streaming its input.
+function programOf(input: unknown): string {
+    const { command, commands } = (input ?? {}) as { command?: unknown; commands?: unknown }
+    const first = typeof command === 'string' ? command : Array.isArray(commands) && typeof commands[0] === 'string' ? commands[0] : ''
+    return first.trim().split(/\s+/)[0]?.replace(/^["']|["']$/g, '').split(/[\\/]/).pop() ?? ''
+}
+
 // `#studio-pc` and `ffmpeg` out of `{ computer: "#Studio-PC", command: "/usr/bin/ffmpeg -i …" }`, and
 // the action of a step on its screen, with stand-ins while the call is still streaming its input.
 function remoteValues(toolName: string, input: unknown): Record<string, string> {
-    const { computer, command, commands, action } = (input ?? {}) as { computer?: unknown; command?: unknown; commands?: unknown; action?: unknown }
+    const { computer, action } = (input ?? {}) as { computer?: unknown; action?: unknown }
     const handle = typeof computer === 'string' ? computer.trim().replace(/^#/, '').toLowerCase() : ''
-    const first = typeof command === 'string' ? command : Array.isArray(commands) && typeof commands[0] === 'string' ? commands[0] : ''
-    const program = first.trim().split(/\s+/)[0]?.replace(/^["']|["']$/g, '').split(/[\\/]/).pop() ?? ''
-    const values = { computer: handle || 'computer', program: program || 'none' }
+    const values = { computer: handle || 'computer', program: programOf(input) || 'none' }
     if (toolName === 'remote_mac_app') {
         const app = typeof action === 'string' ? action.split('.')[0] : ''
         return { ...values, app: MAC_APPS.includes(app as MacApp) ? app! : 'other' }
@@ -129,6 +134,21 @@ export function ranToolName(toolName: string, input: unknown): string {
     if (typeof ran !== 'string' || !ran) return toolName
     const head = toolName.slice(0, -call.length)
     return head + bareToolName(ran, trimEndMatching(head.replace(/^mcp__/, ''), /_/))
+}
+
+const LABEL_VALUE_MAX = 80
+
+// The few values of a call its label and its gesture read, and nothing else of it: what may leave the
+// machine to say what a coworker is doing.
+export function labelInputOf(toolName: string, input: unknown): Record<string, string> | undefined {
+    const args = argsOf(input)
+    if (!args) return undefined
+    const read: Record<string, unknown> = {}
+    if (toolName === PAID_DATA_TOOL) read.capability = args.capability
+    else if (REMOTE_TOOLS.has(toolName)) Object.assign(read, { computer: args.computer, command: programOf(args), action: args.action })
+    else if (ranToolName(toolName, args) !== toolName) read.tool = args.tool
+    const kept = Object.entries(read).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1] !== '' && entry[1].length <= LABEL_VALUE_MAX)
+    return kept.length > 0 ? Object.fromEntries(kept) : undefined
 }
 
 export function agentIdOf(input: unknown): string | undefined {

@@ -1,3 +1,4 @@
+import { doingOfTool, type RunDoing } from '@rerun/contracts'
 import type { AssistantContent, ModelMessage, TextStreamPart, ToolResultPart, ToolSet } from 'ai'
 
 type AssistantPart = Exclude<AssistantContent, string>[number]
@@ -71,6 +72,13 @@ export function streamedTurn() {
             toolResults = []
             answers.clear()
             openDelta = null
+        },
+        // What it is in the middle of: the last tool still without its result, else what it says or thinks.
+        doing(): RunDoing {
+            const returned = new Set([...assistant, ...toolResults].flatMap(part => (part.type === 'tool-result' ? [part.toolCallId] : [])))
+            const running = assistant.findLast(part => part.type === 'tool-call' && !returned.has(part.toolCallId))
+            if (running?.type === 'tool-call') return doingOfTool(running.toolName, running.input)
+            return { phase: openDelta?.type === 'text' ? 'writing' : 'thinking' }
         },
         messages(): ModelMessage[] {
             const current: ModelMessage[] = []

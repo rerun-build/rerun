@@ -4,7 +4,7 @@ import { listRunSteps, listToolCalls, toolCallProgress } from '../../db/repos/te
 import { collectAssistantText } from '../../db/repos/messages.js'
 import { getSession } from '../../db/repos/sessions.js'
 import { resumeStreamResponse } from '../../runtime/stream.js'
-import { abortRun } from '../../runtime/run-control.js'
+import { abortRun, liveRunsOf } from '../../runtime/run-control.js'
 import { abortSubRun } from '../../tools/builtin/sub-run-watch.js'
 import { emitRunTerminal, triggerFromRun } from '../../runtime/run-events.js'
 
@@ -80,6 +80,10 @@ runRoutes.get('/', async c => {
     const triggerSlug = c.req.query('triggerSlug') || undefined
     return c.json({ runs: await listRunsByAgent(agentId, { limit, sessionId, status, triggerSlug }) })
 })
+
+// What each conversation at work is doing right now, read from the runs in memory. Before `/:rid`, which
+// would take `live` for a run.
+runRoutes.get('/live', c => c.json({ runs: liveRunsOf(c.req.param('id')!) }))
 
 runRoutes.get('/:rid/steps', async c => {
     const agentId = c.req.param('id')!

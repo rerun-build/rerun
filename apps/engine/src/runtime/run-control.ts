@@ -1,9 +1,10 @@
+import type { LiveRun, RunDoing } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { logger } from '../lib/logger.js'
 
 // `chain`: the coworkers whose calls started the run (see `CalledBy`), so deleting one stops it too.
 // `detached`: its command runs beside the engine and outlives it (script-units.ts).
-type RunHandle = { controller: AbortController; agentId: string; script: boolean; detached: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
+type RunHandle = { controller: AbortController; agentId: string; script: boolean; detached: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[]; doing?: () => RunDoing }
 
 const controllers = new Map<string, RunHandle>()
 
@@ -112,6 +113,19 @@ export function liveTurnOf(sessionId: string): ModelMessage[] {
     const runId = sessionClaims.get(sessionId)?.runId
     const progress = runId ? controllers.get(runId)?.progress : undefined
     return progress?.() ?? []
+}
+
+// What the run is in the middle of, for the lists that show its conversation at work.
+export function setRunDoing(runId: string, doing: () => RunDoing): void {
+    const handle = controllers.get(runId)
+    if (handle) handle.doing = doing
+}
+
+export function liveRunsOf(agentId: string): LiveRun[] {
+    return [...sessionClaims].flatMap(([sessionId, { runId }]) => {
+        const handle = controllers.get(runId)
+        return handle?.agentId === agentId && handle.doing ? [{ sessionId, doing: handle.doing() }] : []
+    })
 }
 
 export function unregisterRunAbort(runId: string): void {

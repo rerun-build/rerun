@@ -38,7 +38,7 @@ import { readsOnlyFor, runsReadOnly, type PartialResult, type RunTrigger, type S
 import { workOomKills } from './resources/monitor.js'
 import { streamedTurn } from './streamed-turn.js'
 import { toolLoopGuard } from './tool-loop.js'
-import { registerRunAbort, setRunCancel, setRunProgress } from './run-control.js'
+import { registerRunAbort, setRunCancel, setRunDoing, setRunProgress } from './run-control.js'
 import { repairToolCall } from './tool-repair.js'
 import { acrossScreenStretches } from './screen-stretches.js'
 import { stepWithScreenshots } from './screenshots.js'
@@ -207,6 +207,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const skillProposals: SkillProposalNotice[] = []
     const streamed = streamedTurn()
     setRunProgress(run.id, () => streamed.messages())
+    setRunDoing(run.id, () => streamed.doing())
     const oomKillsAtStart = workOomKills()
 
     // The end of a run writes what the user will read back and what says the run is over: a write

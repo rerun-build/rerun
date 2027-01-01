@@ -2431,6 +2431,21 @@ them out: it only holds the agent's own turns.
 { "runs": [ { "id": "...", "agentId": "abc...", "sessionId": "...", "status": "done", "stepCount": 4, "usageJson": "{\"inputTokens\":1200,\"outputTokens\":340}", "provider": "anthropic", "model": "claude-sonnet-4-6", "triggerSource": "schedule", "triggerSlug": "daily-digest", "costMicros": 1830, "inputTokens": 1200, "outputTokens": 340, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 1540, "cacheWriteTokens": 0, "startedAt": "...", "finishedAt": "...", "error": null } ] }
 ```
 
+### `GET /agents/:id/runs/live`
+
+What each conversation of the agent at work is doing right now, read from the runs in memory:
+
+```json
+{ "runs": [ { "sessionId": "...", "doing": { "phase": "tool", "tool": "remote_exec", "input": { "computer": "#studio", "command": "ffmpeg" } } } ] }
+```
+
+`doing.phase` is `thinking`, `writing` or `tool`. A `tool` phase names the `tool` still running, the last one
+called when several are, and a question put to the person reads as `thinking`. `input` holds only the short
+values that name the tool on screen (the computer and the program of a command, the capability of a
+`paid_data` call, the tool an app runs from its directory), and is left out when there is none: never a whole
+command, a path or a query. A script's run and a run that is still starting are left out; `{ "runs": [] }`
+when nothing runs.
+
 ### `GET /agents/:id/runs/:rid`
 
 One run plus its final assistant `output` (the text produced during the run, from the session

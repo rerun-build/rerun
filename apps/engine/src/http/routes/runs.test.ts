@@ -27,7 +27,7 @@ const { getRun, startRun } = await import('../../db/repos/runs.js')
 const { appendMessage } = await import('../../db/repos/messages.js')
 const { insertRunStep, insertToolCall } = await import('../../db/repos/telemetry.js')
 const { getSystemDb } = await import('../../db/systemDb.js')
-const { registerRunAbort, setRunCancel, unregisterRunAbort, activeRunCount } = await import('../../runtime/run-control.js')
+const { registerRunAbort, claimSession, releaseSession, setRunCancel, setRunDoing, unregisterRunAbort, activeRunCount } = await import('../../runtime/run-control.js')
 const { registerRun } = await import('../../runtime/stream.js')
 const { registerSubRunStop } = await import('../../tools/builtin/sub-run-watch.js')
 
@@ -71,6 +71,29 @@ beforeAll(async () => {
 
 beforeEach(() => {
     sent.length = 0
+})
+
+describe('GET /agents/:id/runs/live', () => {
+    it("lists what the agent's conversations at work are doing, and no other agent's", async () => {
+        registerRunAbort('live-mine', id)
+        claimSession('sess-mine', 'live-mine')
+        setRunDoing('live-mine', () => ({ phase: 'tool', tool: 'web_search' }))
+        registerRunAbort('live-silent', id)
+        claimSession('sess-silent', 'live-silent')
+        registerRunAbort('live-other', 'someone-else')
+        claimSession('sess-other', 'live-other')
+        setRunDoing('live-other', () => ({ phase: 'writing' }))
+
+        const res = await api('/runs/live')
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ runs: [{ sessionId: 'sess-mine', doing: { phase: 'tool', tool: 'web_search' } }] })
+
+        for (const run of ['live-mine', 'live-silent', 'live-other']) {
+            unregisterRunAbort(run)
+            releaseSession(run)
+        }
+        expect(await (await api('/runs/live')).json()).toEqual({ runs: [] })
+    })
 })
 
 describe('GET /agents/:id/usage', () => {
