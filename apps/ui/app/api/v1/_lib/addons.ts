@@ -1,4 +1,4 @@
-import { ADDON_EVENTS, addonSlugSchema, isLentAddon, type AddonSlug, type AddonSummary, type SetAddonCoworkerInput, type SetAddonEventsInput } from '@rerun/contracts'
+import { ADDON_EVENTS, addonSlugSchema, FOREMAN_AGENT_ID, isLentAddon, type AddonSlug, type AddonSummary, type SetAddonCoworkerInput, type SetAddonEventsInput } from '@rerun/contracts'
 
 import { ApiError } from '@/app/api/v1/_lib/api-route'
 import { agentRef } from '@/app/api/v1/_lib/paid-app'
@@ -16,6 +16,12 @@ function addonOf(slug: string): AddonSlug {
     return parsed.data
 }
 
+// An account is lent to anyone; Teams takes the coworkers, never the Chief of Staff.
+function joinable(slug: AddonSlug, team: AddonView['team']): AddonView['team'] {
+    if (slug === 'teams') return team.filter(member => member.id !== FOREMAN_AGENT_ID)
+    return isLentAddon(slug) ? team : []
+}
+
 /** What the phone shows of an add-on: its rules stay on the web, and a monthly amount is the store's to say. */
 export function addonSummary({ slug, connected, machine, accounts, everyCoworker, coworkers, team, rules, cost }: AddonView): AddonSummary {
     return {
@@ -25,7 +31,7 @@ export function addonSummary({ slug, connected, machine, accounts, everyCoworker
         accounts: accounts.map(({ id, name, status }) => ({ id, name, status })),
         everyCoworker: !!everyCoworker,
         coworkers: coworkers.map(({ id, name, locked, accountId, detail, events, unreached }) => ({ id, name, locked: !!locked, accountId: accountId ?? null, detail: detail ?? null, events, unreached: !!unreached })),
-        team: isLentAddon(slug) ? team.map(({ id, name, locked }) => ({ id, name, locked: !!locked })) : [],
+        team: joinable(slug, team).map(({ id, name, locked }) => ({ id, name, locked: !!locked })),
         receivesMail: rules.receivesMail ?? null,
         cost: cost && { kind: cost.kind, rates: cost.kind === 'credits' ? cost.rates : [] },
     }

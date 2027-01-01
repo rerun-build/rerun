@@ -116,9 +116,11 @@ export function isLegacyCreditPackPriceId(priceId?: string | null): boolean {
 }
 
 // Slack and Telegram come with every plan now. A subscription that still carries one of their slots
-// keeps reading as a plan until the item is removed, and its past invoices still name the app.
+// keeps reading as a plan until the item is removed, and its past invoices still name the app. Teams was
+// never sold by the slot.
 const LEGACY_APP_SLOT_ENV_NAMES: Record<CoworkerAppSlug, readonly string[]> = {
     slack: ['STRIPE_PRICE_SLACK_SLOT', 'STRIPE_PRICE_SLACK_SLOT_YEARLY'],
+    teams: [],
     telegram: ['STRIPE_PRICE_TELEGRAM_SLOT', 'STRIPE_PRICE_TELEGRAM_SLOT_YEARLY'],
 }
 

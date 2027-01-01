@@ -83,3 +83,15 @@ export function FacebookIcon({ className }: { className?: string }) {
         </svg>
     )
 }
+
+export function TeamsIcon({ className, label }: { className?: string; label?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" className={className} fill="currentColor" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+            {label && <title>{label}</title>}
+            <circle cx="13.4" cy="3.7" r="2.7" />
+            <circle cx="20.4" cy="5.3" r="1.9" />
+            <path d="M14.6 8h3.9a.9.9 0 0 1 .9.9v6.4a5.6 5.6 0 0 1-9.9 3.6h2.7a2.4 2.4 0 0 0 2.4-2.4zM20.8 8h1.8a.9.9 0 0 1 .9.9v5a3.3 3.3 0 0 1-3.5 3.3c.5-.8.8-1.7.8-2.7z" />
+            <path fillRule="evenodd" d="M2 6.7h10a1.2 1.2 0 0 1 1.2 1.2v9a1.2 1.2 0 0 1-1.2 1.2H2a1.2 1.2 0 0 1-1.2-1.2v-9A1.2 1.2 0 0 1 2 6.7zM4.2 9.2v1.6h2v5h1.7v-5h2V9.2z" />
+        </svg>
+    )
+}

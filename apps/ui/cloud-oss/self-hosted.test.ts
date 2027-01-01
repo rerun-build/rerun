@@ -42,7 +42,7 @@ describe('the self-hosted side of @rerun/cloud', () => {
     })
 })
 
-describe('Slack and Telegram on a self-hosted install', () => {
+describe('Slack, Teams and Telegram on a self-hosted install', () => {
     afterEach(() => {
         vi.unstubAllEnvs()
         vi.resetModules()
@@ -58,6 +58,13 @@ describe('Slack and Telegram on a self-hosted install', () => {
         expect(APP_SLUGS).toEqual(apps)
         expect(isAppSlug('slack')).toBe(apps.length > 0)
         expect(isAppSlug('linkedin')).toBe(false)
+    })
+
+    it('offers Teams once the install has its own Microsoft side', async () => {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://rerun.example.com')
+        for (const name of ['CLIENT_ID', 'CLIENT_SECRET', 'TENANT_ID', 'SUBSCRIPTION_ID', 'RESOURCE_GROUP']) vi.stubEnv(`RERUN_TEAMS_${name}`, 'set')
+        vi.resetModules()
+        expect((await import('./apps')).APP_SLUGS).toEqual(['slack', 'teams', 'telegram'])
     })
 })
 

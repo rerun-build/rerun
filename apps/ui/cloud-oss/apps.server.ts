@@ -4,7 +4,7 @@ import { APP_SLUGS, type AppSlug } from './apps'
 
 export { syncAppConnector, unbindAgent } from '@/lib/apps/bindings'
 
-// Slack and Telegram, for every workspace of an install they can call back.
+// Slack, Teams and Telegram, for every workspace of an install they can call back.
 export async function paidAppFlag(slug: AppSlug): Promise<boolean> {
     return APP_SLUGS.includes(slug)
 }

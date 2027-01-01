@@ -507,6 +507,11 @@ export interface AnalyticsEventMap extends WhiteLabelEvents {
     // there, before anyone allowed it.
     app_slack_token_saved: { replaced: boolean }
     app_slack_coworker_added: Record<string, never>
+    // Teams: the organization's admin signed in with Microsoft, the organization was disconnected with the
+    // coworkers it still had, and a coworker published in its catalogue.
+    app_teams_signed_in: { again: boolean }
+    app_teams_signed_out: { coworkers: number }
+    app_teams_coworker_added: Record<string, never>
     app_trial_converted: { app: string; outcome: 'charged' | 'declined' | 'nothing_to_charge' }
     // An account that just went past its recommended pace for an action: how often, and on what.
     app_quota_hit: { app: string; action: string }

@@ -1,7 +1,8 @@
 import { parseServiceRegistryKey } from '@rerun/contracts'
 
 import { AppError } from '@/lib/i18n/action-error'
-import { isPreRegistered, trimSlash } from '@/lib/mcp-oauth'
+import { isPreRegistered } from '@/lib/mcp-oauth'
+import { trimSlash } from '@/lib/net/trim-slash'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { serviceManifestSchema } from './manifest'

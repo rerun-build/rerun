@@ -47,6 +47,7 @@ export function managedAskMore(t: AppsTranslator, manager: string): string {
 
 export function disconnectDescriptionKey({ slug, managed, lifetime }: Pick<AppsOverview, 'slug' | 'managed' | 'lifetime'>) {
     if (slug === 'slack') return 'accounts.disconnectDescriptionSlack'
+    if (slug === 'teams') return 'accounts.disconnectDescriptionTeams'
     if (slug === 'telegram') return 'accounts.disconnectDescriptionTelegram'
     if (managed) return 'managed.disconnectDescription'
     return lifetime ? 'accounts.disconnectDescriptionLifetime' : 'accounts.disconnectDescription'

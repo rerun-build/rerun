@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, type MachineStorageView, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult, type StoragePlace } from '@rerun/contracts'
+import { type AddonSlug, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, type MachineStorageView, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, type RoutineView, serializeServiceSetupResult, type StoragePlace } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -153,9 +153,22 @@ function clientConnectsPaidApps(req: Request): boolean {
 // Unset, no build of that platform gets it.
 const FIRST_TELEGRAM_PRO_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_TELEGRAM_PRO_BUILD', android: 'MOBILE_ANDROID_TELEGRAM_PRO_BUILD' }
 
+// Teams came later still, in the paid apps as in the add-ons: an older build fails its whole Vault catalog, its
+// whole Add-ons page or a coworker's whole list of routines on a slug it does not know.
+const FIRST_TEAMS_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_TEAMS_BUILD', android: 'MOBILE_ANDROID_TEAMS_BUILD' }
+
 export function clientConnectsPaidApp(req: Request, app: PaidAppSlug): boolean {
     if (!clientConnectsPaidApps(req)) return false
+    if (app === 'teams') return clientAtOrPast(req, FIRST_TEAMS_BUILD_ENV)
     return app !== 'telegram' || clientAtOrPast(req, FIRST_TELEGRAM_PRO_BUILD_ENV)
+}
+
+export function clientReadsAddon(req: Request, addon: AddonSlug): boolean {
+    return addon !== 'teams' || clientAtOrPast(req, FIRST_TEAMS_BUILD_ENV)
+}
+
+export function routineForClient<Routine extends RoutineView>(req: Request, routine: Routine): Routine {
+    return routine.addon && !clientReadsAddon(req, routine.addon) ? { ...routine, addon: null } : routine
 }
 
 // A build reads the folders a OneDrive account is held to only since the one each variable names: an

@@ -827,6 +827,7 @@ update public.services set replaced_by = 'slack-pro' where slug = 'slack';
 update public.services set replaced_by = 'telegram-pro' where slug = 'telegram';
 update public.services set icon = (select icon from public.services where slug = 'slack') where slug = 'slack-pro' and icon is null;
 update public.services set icon = (select icon from public.services where slug = 'telegram') where slug = 'telegram-pro' and icon is null;
+update public.services set icon = (select icon from public.services where slug = 'microsoft-teams') where slug = 'teams-pro' and icon is null;
 
 -- Every file the app stores goes through the service role, so the buckets carry no policy.
 insert into storage.buckets (id, name, public) values

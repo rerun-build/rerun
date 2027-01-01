@@ -14,6 +14,9 @@ import { WHATSAPP_SCOPES, WHATSAPP_TOOLS } from './whatsapp/tools'
 import { deleteSlackApp } from './slack/connections'
 import * as slackQuotas from './slack/quotas'
 import { SLACK_SCOPES, SLACK_TOOLS } from './slack/tools'
+import { deleteTeamsBot } from './teams/connections'
+import * as teamsQuotas from './teams/quotas'
+import { TEAMS_SCOPES, TEAMS_TOOLS } from './teams/tools'
 import { deleteTelegramBot } from './telegram/connections'
 import * as telegramQuotas from './telegram/quotas'
 import { TELEGRAM_SCOPES, TELEGRAM_TOOLS } from './telegram/tools'
@@ -39,7 +42,7 @@ type PaidApp = AppInfo & {
     // failure stops it.
     deleteProviderAccount: (accountId: string) => Promise<void>
     // While the workspace is frozen: Linkup bills every day an account stays, so it is deleted and
-    // reconnected after the restore; a coworker's Slack app or Telegram bot costs nothing and is only
+    // reconnected after the restore; a coworker's Slack app, Teams bot or Telegram bot costs nothing and is only
     // paused.
     keepsAccountWhileFrozen: boolean
 }
@@ -74,11 +77,15 @@ export type LinkupApp = PaidApp & {
 // workspace's configuration token, woken by a DM or a mention (lib/apps/slack).
 type SlackApp = PaidApp & { provider: 'slack' }
 
+// A coworker of its own in the customer's Microsoft Teams: one bot per coworker, run from Rerun's Azure and
+// published in the organization's catalogue, woken by a message or a mention (lib/apps/teams).
+type TeamsApp = PaidApp & { provider: 'teams' }
+
 // A coworker of its own on Telegram: one bot per coworker, made by the person with @BotFather, woken
 // by a message written to it (lib/apps/telegram).
 type TelegramApp = PaidApp & { provider: 'telegram' }
 
-export type AppDefinition = LinkupApp | SlackApp | TelegramApp
+export type AppDefinition = LinkupApp | SlackApp | TeamsApp | TelegramApp
 
 const APPS: Record<AppSlug, AppDefinition> = {
     linkedin: {
@@ -132,6 +139,17 @@ const APPS: Record<AppSlug, AppDefinition> = {
         quotaNotice: slackQuotas.quotaNotice,
         quotaPace: slackQuotas.quotaPace,
         deleteProviderAccount: deleteSlackApp,
+        keepsAccountWhileFrozen: true,
+    },
+    teams: {
+        ...APP_INFO.teams,
+        provider: 'teams',
+        tools: TEAMS_TOOLS,
+        scopes: TEAMS_SCOPES,
+        quotaClaim: teamsQuotas.quotaClaim,
+        quotaNotice: teamsQuotas.quotaNotice,
+        quotaPace: teamsQuotas.quotaPace,
+        deleteProviderAccount: deleteTeamsBot,
         keepsAccountWhileFrozen: true,
     },
     telegram: {

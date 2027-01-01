@@ -1,4 +1,5 @@
 import { hitlKindOf, pendingApprovals, pendingQuestions, pendingSpend } from '@rerun/contracts'
+import { clip } from '@/lib/apps/channel-conversation'
 import type { InlineKeyboard } from './client'
 import { markdownToTelegramHtml } from './html'
 
@@ -15,10 +16,6 @@ export type PendingQuestion = { conversationId: string; toolCallId: string; opti
 export type TelegramCard = { html: string; keyboard?: InlineKeyboard; question?: Omit<PendingQuestion, 'conversationId'> }
 
 type CardInput = { toolName: string; toolCallId: string; input: Record<string, unknown>; summary: string; conversationUrl: string; brandName: string }
-
-function clip(text: string, max: number): string {
-    return text.length <= max ? text : `${text.slice(0, max - 1)}…`
-}
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 

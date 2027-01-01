@@ -41,9 +41,9 @@ const email: AddonView = {
 }
 const meetings: AddonView = { slug: 'meetings', connected: true, machine: 'off', accounts: [], everyCoworker: true, coworkers: [], team: [], rules: {}, cost: { kind: 'included' } }
 
-const read = async (part: 'hub' | 'machine') => {
+const read = async (part: 'hub' | 'machine', client?: string) => {
     const { GET } = await import('@/app/api/v1/addons/route')
-    const answer = await expectContract(mobileApi.getAddons, await callRoute(GET, mobileApi.getAddons, { query: { part } }))
+    const answer = await expectContract(mobileApi.getAddons, await callRoute(GET, mobileApi.getAddons, { query: { part }, client }))
     return (answer as { addons: AddonSummary[] }).addons
 }
 
@@ -78,6 +78,14 @@ describe('the add-ons on the phone', { timeout: 30_000 }, () => {
         reads.readAddons.mockResolvedValue([{ ...linkedin, cost: null }])
         expect(await read('machine')).toMatchObject([{ slug: 'x', cost: { kind: 'credits', rates } }])
         expect(await read('hub')).toMatchObject([{ slug: 'linkedin', cost: null }])
+    })
+
+    it('shows Teams to the builds that know it, with the coworkers who may join and not the Chief of Staff', async () => {
+        vi.stubEnv('MOBILE_IOS_TEAMS_BUILD', '150')
+        reads.readAddons.mockResolvedValue([email, { slug: 'teams', connected: false, accounts: [], coworkers: [], team: linkedin.team, rules: {}, cost: { kind: 'free' } }])
+        expect((await read('hub', 'ios/1.6.0 (149)')).map(addon => addon.slug)).toEqual(['email'])
+        expect((await read('hub', 'ios/1.6.0 (150)'))[1]).toMatchObject({ slug: 'teams', team: [{ id: NORA, name: 'Nora' }] })
+        vi.unstubAllEnvs()
     })
 
     it('reads apart what only the machine knows', async () => {

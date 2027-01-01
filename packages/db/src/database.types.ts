@@ -542,10 +542,12 @@ export type Database = {
           chat_id: string
           connection_id: string
           created_at: string
+          directory_id: string | null
           kind: string
           last_message_at: string
           left_at: string | null
           pending_question: Json | null
+          service_url: string | null
           title: string
           topic_id: number
           topic_title: string | null
@@ -555,10 +557,12 @@ export type Database = {
           chat_id: string
           connection_id: string
           created_at?: string
+          directory_id?: string | null
           kind: string
           last_message_at?: string
           left_at?: string | null
           pending_question?: Json | null
+          service_url?: string | null
           title: string
           topic_id?: number
           topic_title?: string | null
@@ -568,10 +572,12 @@ export type Database = {
           chat_id?: string
           connection_id?: string
           created_at?: string
+          directory_id?: string | null
           kind?: string
           last_message_at?: string
           left_at?: string | null
           pending_question?: Json | null
+          service_url?: string | null
           title?: string
           topic_id?: number
           topic_title?: string | null

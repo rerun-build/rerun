@@ -68,7 +68,7 @@ async function expectAnswered(actions: Action[]) {
 
 // The settings of a coworker, read through `/api/bootstrap`.
 const COWORKER_PARTS = ['agentDetail:lead', 'agentCapabilities:lead', 'agentVariables:lead', 'agentRoutesSupport:lead', 'agentBackupsSupport:lead', 'agentShares', 'memberInstructions']
-const ADDON_PARTS = ['addons', 'machineAddons', 'slackChannels']
+const ADDON_PARTS = ['addons', 'machineAddons', 'slackChannels', 'teamsChannels', 'teamsSetup']
 
 describe('the settings of the Northwind demo', () => {
     it.each(Object.entries(READ_ON_OPEN))('answers what %s reads as it opens', async (_place, actions) => expectAnswered(actions))

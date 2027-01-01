@@ -5,6 +5,7 @@ import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-emai
 import { withCoworker, withMember, type AddonView } from '@/components/addons/addon'
 import type { BootParts } from '@/app/api/bootstrap/parts'
 import type { AddonSave } from '@/lib/addons/saves'
+import { isAppSlug, isCoworkerAppSlug } from '@/lib/apps/types'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 
 import { AGENTS } from './northwind'
@@ -38,6 +39,7 @@ let onTheHub: AddonView[] = [
         cost: { kind: 'included' },
     },
     { slug: 'slack', connected: false, accounts: [], coworkers: [], team: TEAM, rules: {}, cost: { kind: 'free' } },
+    { slug: 'teams', connected: false, accounts: [], coworkers: [], team: TEAM, rules: {}, cost: { kind: 'free' } },
     { slug: 'telegram', connected: false, accounts: [], coworkers: [], team: TEAM, rules: {}, cost: { kind: 'free' } },
 ]
 
@@ -53,7 +55,7 @@ function withSave(addon: AddonView, save: AddonSave): AddonView {
         const mail = save.level === 'open' || save.level === 'strict' ? { mail: save.level } : {}
         return withCoworker(addon, { id: save.coworkerId }, { events: save.level === 'off' ? [] : ['mail'], ...mail })
     }
-    if (save.kind === 'places') return addon.slug === 'slack' || addon.slug === 'telegram' ? withCoworker(addon, { id: save.coworkerId, accountId: save.accountId }, { places: save.places }) : addon
+    if (save.kind === 'places') return isAppSlug(addon.slug) && isCoworkerAppSlug(addon.slug) ? withCoworker(addon, { id: save.coworkerId, accountId: save.accountId }, { places: save.places }) : addon
     if (addon.slug !== save.addon) return addon
     if (save.kind === 'askBeforePosting') return { ...addon, rules: { ...addon.rules, askBeforePosting: save.on } }
     if (save.kind === 'events') return withCoworker(addon, { id: save.coworkerId, accountId: save.accountId }, { events: save.events })
@@ -67,10 +69,12 @@ function withoutAccount(addon: AddonView, accountId: string): AddonView {
     return { ...addon, accounts, connected: accounts.length > 0, coworkers: addon.coworkers.filter(coworker => coworker.accountId !== accountId) }
 }
 
-export const ADDON_PARTS: { [K in 'addons' | 'machineAddons' | 'slackChannels' | 'whatsappRouting' | 'whatsappChats']: () => BootParts[K] } = {
+export const ADDON_PARTS: { [K in 'addons' | 'machineAddons' | 'slackChannels' | 'teamsChannels' | 'teamsSetup' | 'whatsappRouting' | 'whatsappChats']: () => BootParts[K] } = {
     addons: () => ({ ok: true, value: onTheHub }),
     machineAddons: () => ({ ok: true, value: onTheMachine }),
     slackChannels: () => ({ ok: true, value: [] }),
+    teamsChannels: () => ({ ok: true, value: [] }),
+    teamsSetup: () => ({ ok: true, value: { status: 'new', organization: null, adminLink: '', signInUrl: '' } }),
     whatsappRouting: () => ({ ok: true, value: { connectionId: '', label: null, senders: [], unlisted: { kind: 'everyone' }, coworkers: [], access: {} } }),
     whatsappChats: () => ({ ok: true, value: [] }),
 }

@@ -1,7 +1,7 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { COS, CREATED, GENERAL, SCOUT, STRANGER, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, schedules, scoutDetail, state } from './coworker-contract.harness'
 import { DEFAULT_ROLE_PERMISSIONS, FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { EngineRequestError } from '@/lib/engine/client'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
@@ -197,6 +197,21 @@ describe('a coworker in the mobile app', () => {
             const { GET } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
             const res = await callRoute(GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' } })
             expect(await expectContract(mobileApi.getAgentRoutine, res)).toMatchObject({ kind: 'trigger', cron: null, body: 'Qualify the lead in the payload.', addon: null })
+        })
+
+        it('names Teams as the owner of a trigger only to the builds that know it', async () => {
+            vi.stubEnv('MOBILE_IOS_TEAMS_BUILD', '150')
+            state.rows.app_connection_agents = [{ agent_id: SCOUT, connection_id: 'cnx-teams', app_slug: 'teams', wake_on_events: ['dm'], trigger_slug: 'new-lead', trigger_token: 'tok_9f8e7d' }]
+            const list = await import('@/app/api/v1/agents/[id]/routines/route')
+            const one = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const ownerFor = async (client: string) => {
+                const { routines } = (await expectContract(mobileApi.listAgentRoutines, await callRoute(list.GET, mobileApi.listAgentRoutines, { params: { id: SCOUT }, client }))) as { routines: { slug: string; addon: string | null }[] }
+                const routine = (await expectContract(mobileApi.getAgentRoutine, await callRoute(one.GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' }, client }))) as { addon: string | null }
+                return [routines.find(({ slug }) => slug === 'new-lead')?.addon, routine.addon]
+            }
+            expect(await ownerFor('ios/1.6.0 (149)')).toEqual([null, null])
+            expect(await ownerFor('ios/1.6.0 (150)')).toEqual(['teams', 'teams'])
+            vi.unstubAllEnvs()
         })
 
         it('answers a routine the engine does not have as missing', async () => {

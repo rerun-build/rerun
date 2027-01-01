@@ -24,6 +24,7 @@
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
         "accounts.summary.telegramIn": "Under a coworker's name in the Telegram list: {username} is its bot's Telegram username (without @), {count} how many Telegram chats the bot is in.",
         "accounts.disconnectDescriptionSlack": "Confirmation shown before taking an AI coworker out of the customer's Slack.",
+        "accounts.disconnectDescriptionTeams": "Confirmation shown before taking an AI coworker out of Microsoft Teams.",
         "accounts.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram.",
         "offer.workspaceTrial.headline": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
         "accounts.freeSlotHint.workspaceTrial": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\")."
@@ -104,6 +105,7 @@
             "linkedin": "Your coworkers prospect from your LinkedIn account. They write, connect and follow up for you.",
             "whatsapp": "Your coworkers answer from your WhatsApp number. They read the conversation, reply and follow up for you.",
             "slack": "Your coworkers join your Slack under their own name. Anyone can mention them or send them a DM.",
+            "teams": "Write to a coworker in Teams, or mention it in a channel. It answers under its own name.",
             "telegram": "Each coworker answers from its own Telegram bot, in private or in your groups."
         },
         "capabilities": {
@@ -193,6 +195,7 @@
         "giveBackDescription": "It is no longer billed from your next renewal, and stays usable until then.",
         "openBot": "Open @{username} in Telegram",
         "disconnectDescriptionSlack": "It leaves your Slack right away.",
+        "disconnectDescriptionTeams": "It leaves Teams for everyone, right away.",
         "disconnectDescriptionTelegram": "Its bot stops answering right away."
     },
     "success": {

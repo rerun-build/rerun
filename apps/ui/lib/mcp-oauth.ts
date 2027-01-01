@@ -25,6 +25,7 @@
 import { AppError } from '@/lib/i18n/action-error'
 import { DEFAULT_PROTOCOL_VERSION } from '@/lib/mcp/hub-rpc'
 import { assertPublicUrl, fetchPublic, hostReach } from '@/lib/net/public-fetch'
+import { trimSlash } from '@/lib/net/trim-slash'
 import { withQuery } from '@/lib/net/with-query'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
@@ -32,8 +33,6 @@ import { requestOrigin } from '@/lib/request-host'
 import { RERUN_BRAND, signTokenRequest, type TokenAuthMethod, type VaultOAuth } from '@rerun/contracts'
 import { isIP } from 'node:net'
 import { discardBody } from '@/lib/net/discard-body'
-
-export const trimSlash = (s: string) => s.replace(/(?<!\/)\/+$/, '')
 
 export const OAUTH_COOKIE_PREFIX = 'mcp_oauth_'
 export const OAUTH_COOKIE_PATH = '/api/mcp/oauth'

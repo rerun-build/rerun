@@ -95,7 +95,7 @@ export async function buddyIconSvg(agentId: string, look?: BuddyLook): Promise<s
     return resolveColorMixes(resolveVariables(svg))
 }
 
-export async function buddyIconPng(agentId: string, look?: BuddyLook): Promise<Buffer> {
+export async function buddyIconPng(agentId: string, look?: BuddyLook, size = ICON_SIZE): Promise<Buffer> {
     const { default: sharp } = await import('sharp')
-    return sharp(Buffer.from(await buddyIconSvg(agentId, look))).png().toBuffer()
+    return sharp(Buffer.from(await buddyIconSvg(agentId, look))).resize(size, size).png().toBuffer()
 }

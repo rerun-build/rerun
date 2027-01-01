@@ -8,6 +8,7 @@ import { markNeedsReconnect, updateConnection } from '@/lib/apps/connections'
 import { runDailySteps } from '@/lib/apps/daily-steps'
 import { getMe, getWebhookInfo, isDeadToken, setWebhook } from '@/lib/apps/telegram/client'
 import { TELEGRAM_APP_SLUG, openBotToken, removeTelegramBot, telegramWebhookUrl } from '@/lib/apps/telegram/connections'
+import { purgeOldDeliveries } from '@/lib/apps/webhook-deliveries'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 
@@ -15,8 +16,6 @@ type Client = SupabaseClient<Database>
 
 // A bot whose setup stopped half way (the hub restarted between the row and the webhook) holds a slot.
 export const UNFINISHED_GRACE_MS = 24 * 60 * 60_000
-// Telegram retries an update for a day at most: a claim older than that guards nothing.
-const DELIVERY_RETENTION_MS = 24 * 60 * 60_000
 
 export const telegramQueue = queue({ name: 'telegram-pro', concurrencyLimit: 2 })
 
@@ -93,13 +92,6 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
     return report
 }
 
-async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
-    const cutoff = new Date(now.getTime() - DELIVERY_RETENTION_MS).toISOString()
-    const { count, error } = await supabase.from('app_webhook_events').delete({ count: 'exact' }).eq('app_slug', TELEGRAM_APP_SLUG).lt('received_at', cutoff)
-    if (error) throw new Error(error.message)
-    return count ?? 0
-}
-
 export async function telegramProDailyRun() {
     const supabase = createServiceRoleClient()
     const now = new Date()
@@ -107,7 +99,7 @@ export async function telegramProDailyRun() {
         bots: () => checkBots(supabase),
         cleanup: () => cleanUp(supabase, now),
         purgedDeliveries: () =>
-            purgeDeliveries(supabase, now).catch(err => {
+            purgeOldDeliveries(supabase, TELEGRAM_APP_SLUG, now).catch(err => {
                 logger.warn('telegram pro: the old deliveries were not purged', { error: errorMessage(err) })
                 return 0
             }),

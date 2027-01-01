@@ -22,6 +22,7 @@ export const APP_INFO: Record<AppSlug, AppInfo> = {
     linkedin: { slug: 'linkedin', name: 'LinkedIn Pro', providerLabel: 'LinkedIn', serviceSlug: PAID_APP_SERVICE_SLUGS.linkedin, serverName: 'linkedin_pro', brandSlug: 'linkedin', bandColors: ['#06264a', '#0a4f96', '#1d7fdc', '#0a3d73'] },
     whatsapp: { slug: 'whatsapp', name: 'WhatsApp Pro', providerLabel: 'WhatsApp', serviceSlug: PAID_APP_SERVICE_SLUGS.whatsapp, serverName: 'whatsapp_pro', brandSlug: 'whatsapp', bandColors: ['#032b22', '#0b6b4f', '#1fae5f', '#0a4f3c'] },
     slack: { slug: 'slack', name: 'Slack', providerLabel: 'Slack', serviceSlug: PAID_APP_SERVICE_SLUGS.slack, serverName: 'slack_pro', brandSlug: 'slack', bandColors: ['#200822', '#4a154b', '#8a3a8c', '#3a103c'] },
+    teams: { slug: 'teams', name: 'Microsoft Teams', providerLabel: 'Microsoft Teams', serviceSlug: PAID_APP_SERVICE_SLUGS.teams, serverName: 'teams_pro', brandSlug: 'microsoft-teams', bandColors: ['#1b1c4b', '#33357f', '#5b5fc7', '#26286a'] },
     // A coworker's own bot, woken by a message written to it.
     telegram: { slug: 'telegram', name: 'Telegram', providerLabel: 'Telegram', serviceSlug: PAID_APP_SERVICE_SLUGS.telegram, serverName: 'telegram_pro', brandSlug: 'telegram', bandColors: ['#0a3558', '#13649e', '#1f86c9', '#0e4c7a'] },
 }

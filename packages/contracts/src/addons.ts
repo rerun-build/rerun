@@ -3,11 +3,11 @@ import { z } from 'zod'
 // The advanced connectors of a workspace: an account, a number, an address or a bot of its own, with its
 // own settings, and most of the time events that wake a coworker. The web app, the mobile app and the
 // hub read this one description.
-export const ADDON_SLUGS = ['linkedin', 'whatsapp', 'email', 'meetings', 'slack', 'telegram', 'x'] as const
+export const ADDON_SLUGS = ['linkedin', 'whatsapp', 'email', 'meetings', 'slack', 'teams', 'telegram', 'x'] as const
 export const addonSlugSchema = z.enum(ADDON_SLUGS)
 export type AddonSlug = z.infer<typeof addonSlugSchema>
 
-export const ADDON_NAMES: Record<AddonSlug, string> = { linkedin: 'LinkedIn Pro', whatsapp: 'WhatsApp Pro', email: 'Email', meetings: 'Meetings', slack: 'Slack', telegram: 'Telegram', x: 'X' }
+export const ADDON_NAMES: Record<AddonSlug, string> = { linkedin: 'LinkedIn Pro', whatsapp: 'WhatsApp Pro', email: 'Email', meetings: 'Meetings', slack: 'Slack', teams: 'Microsoft Teams', telegram: 'Telegram', x: 'X' }
 
 // What is paid in credits, one rate each: only X.
 export const ADDON_RATE_KEYS = ['post', 'postWithLink', 'dm', 'dmRead', 'postRead', 'userRead'] as const
@@ -24,6 +24,7 @@ export const ADDON_EVENTS: Record<AddonSlug, readonly AddonEventKey[]> = {
     email: ['mail'],
     meetings: ['meetingInvite'],
     slack: ['dm', 'mention', 'thread'],
+    teams: ['dm', 'mention', 'thread'],
     telegram: ['dm', 'mention', 'reply', 'command'],
     x: [],
 }
@@ -71,7 +72,7 @@ export const addonSummarySchema = z.object({
     // Those using it, once per account they hold. `detail` is the coworker's own address; `unreached` says
     // it is switched off, so a meeting invitation never comes.
     coworkers: z.array(addonTeamMemberSchema.extend({ accountId: z.string().nullable(), detail: z.string().nullable(), events: z.array(addonEventKeySchema), unreached: z.boolean() })),
-    // The coworkers an account may be given to. Empty where that is not how it works.
+    // The coworkers an account may be given to, or that may be put in Teams. Empty where that is not how it works.
     team: z.array(addonTeamMemberSchema),
     // Email only: whether the workspace receives any mail.
     receivesMail: z.boolean().nullable(),

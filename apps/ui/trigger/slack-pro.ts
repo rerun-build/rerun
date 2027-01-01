@@ -9,6 +9,7 @@ import { unbindConnection } from '@/lib/apps/bindings'
 import { authTest, isDeadToken } from '@/lib/apps/slack/client'
 import { ALWAYS_ROTATE_MS, SLACK_APP_SLUG, SlackConfigTokenMissing, freshConfigToken } from '@/lib/apps/slack/config-token'
 import { openAppSecrets, removeSlackApp } from '@/lib/apps/slack/connections'
+import { purgeOldDeliveries } from '@/lib/apps/webhook-deliveries'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 
@@ -16,8 +17,6 @@ type Client = SupabaseClient<Database>
 
 // A coworker added to Slack whose app nobody allowed within a day is taken back out: it holds a slot.
 export const UNAUTHORIZED_GRACE_MS = 24 * 60 * 60_000
-// Slack redelivers an event for an hour at most: a claim older than a day guards nothing.
-const DELIVERY_RETENTION_MS = 24 * 60 * 60_000
 
 export const slackQueue = queue({ name: 'slack-pro', concurrencyLimit: 2 })
 
@@ -101,13 +100,6 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
     return report
 }
 
-async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
-    const cutoff = new Date(now.getTime() - DELIVERY_RETENTION_MS).toISOString()
-    const { count, error } = await supabase.from('app_webhook_events').delete({ count: 'exact' }).eq('app_slug', SLACK_APP_SLUG).lt('received_at', cutoff)
-    if (error) throw new Error(error.message)
-    return count ?? 0
-}
-
 export async function slackProDailyRun() {
     const supabase = createServiceRoleClient()
     const now = new Date()
@@ -116,7 +108,7 @@ export async function slackProDailyRun() {
         signedOut: () => checkBots(supabase),
         cleanup: () => cleanUp(supabase, now),
         purgedDeliveries: () =>
-            purgeDeliveries(supabase, now).catch(err => {
+            purgeOldDeliveries(supabase, SLACK_APP_SLUG, now).catch(err => {
                 logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
                 return 0
             }),

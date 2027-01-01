@@ -1,4 +1,4 @@
-import { reportBestEffortFailure } from '@rerun/contracts'
+import { DAY_MS, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import type { AppSlug } from '@/lib/apps/types'
@@ -51,6 +51,14 @@ export async function claimDeliveryOnce(supabase: Client, eventId: string, slug:
 export async function markDeliveryProcessed(supabase: Client, eventId: string): Promise<void> {
     const { error } = await supabase.from('app_webhook_events').update<WebhookEventUpdate>({ processed_at: new Date().toISOString() }).eq('event_id', eventId)
     if (error) reportBestEffortFailure(error, 'webhook delivery not stamped', { eventId })
+}
+
+// Slack redelivers for an hour, Teams for minutes, Telegram for a day at most: an older claim guards nothing.
+export async function purgeOldDeliveries(supabase: Client, slug: AppSlug, now: Date): Promise<number> {
+    const cutoff = new Date(now.getTime() - DAY_MS).toISOString()
+    const { count, error } = await supabase.from('app_webhook_events').delete({ count: 'exact' }).eq('app_slug', slug).lt('received_at', cutoff)
+    if (error) throw new Error(error.message)
+    return count ?? 0
 }
 
 // Unreleased, the provider's retry of this delivery is dropped as a duplicate.

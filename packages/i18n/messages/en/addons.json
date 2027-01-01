@@ -22,6 +22,7 @@
         "email": "Email",
         "meetings": "Meetings",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -31,6 +32,7 @@
         "email": "An address for each coworker",
         "meetings": "Coworkers join your calls",
         "slack": "Coworkers join your Slack",
+        "teams": "Coworkers join your Teams",
         "telegram": "A Telegram bot for each coworker",
         "x": "Post on X"
     },

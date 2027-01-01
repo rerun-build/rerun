@@ -1,3 +1,4 @@
+import { clip } from '@/lib/apps/channel-conversation'
 import { markdownToMrkdwn } from './mrkdwn'
 
 // The Home tab of a coworker's app in Slack: who it is, how to give it work, the last conversations
@@ -6,10 +7,6 @@ import { markdownToMrkdwn } from './mrkdwn'
 export type HomeConversation = { title: string; updatedAt: string }
 
 const RECENT_MAX = 5
-
-function clip(text: string, max: number): string {
-    return text.length <= max ? text : `${text.slice(0, max - 1)}…`
-}
 
 export function homeView({ name, role, botUserId, brandName, recent, coworkerUrl }: { name: string; role: string | null; botUserId: string | null; brandName: string; recent: HomeConversation[]; coworkerUrl: string }) {
     const mention = botUserId ? `<@${botUserId}>` : `@${name}`

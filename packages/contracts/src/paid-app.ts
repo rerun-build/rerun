@@ -2,9 +2,9 @@ import { z } from 'zod'
 
 import { hubErrorSchema } from './hub-endpoint.js'
 
-// The apps whose accounts the workspace holds itself (LinkedIn Pro, WhatsApp Pro, Slack, Telegram), lent
+// The apps whose accounts the workspace holds itself (LinkedIn Pro, WhatsApp Pro, Slack, Microsoft Teams, Telegram), lent
 // to the coworkers that act with them.
-export const PAID_APP_SLUGS = ['linkedin', 'whatsapp', 'slack', 'telegram'] as const
+export const PAID_APP_SLUGS = ['linkedin', 'whatsapp', 'slack', 'teams', 'telegram'] as const
 export const paidAppSlugSchema = z.enum(PAID_APP_SLUGS)
 export type PaidAppSlug = z.infer<typeof paidAppSlugSchema>
 
@@ -18,7 +18,7 @@ export function appNeedsSlot(slug: PaidAppSlug): slug is SlotAppSlug {
 }
 
 // The catalogue row a coworker installs each paid app from.
-export const PAID_APP_SERVICE_SLUGS: Record<PaidAppSlug, string> = { linkedin: 'linkedin-pro', whatsapp: 'whatsapp-pro', slack: 'slack-pro', telegram: 'telegram-pro' }
+export const PAID_APP_SERVICE_SLUGS: Record<PaidAppSlug, string> = { linkedin: 'linkedin-pro', whatsapp: 'whatsapp-pro', slack: 'slack-pro', teams: 'teams-pro', telegram: 'telegram-pro' }
 
 export function paidAppOfService(serviceSlug: string): PaidAppSlug | null {
     return PAID_APP_SLUGS.find(app => PAID_APP_SERVICE_SLUGS[app] === serviceSlug) ?? null
@@ -131,6 +131,12 @@ export const slackWorkspaceSchema = z.object({ teamId: z.string() })
 
 // The coworker's own app, created in the customer's Slack: the page that allows it in.
 export const slackCoworkerAddedSchema = z.object({ connectionId: z.string(), authorizeUrl: z.string() })
+
+// The customer's Microsoft 365: one sign-in of its Teams admin, then coworkers come and go. `adminLink` is the
+// page sent to that admin when somebody else sets it up, `signInUrl` goes to Microsoft for whoever asked.
+export const teamsSetupSchema = z.object({ status: z.enum(['new', 'connected', 'expired']), organization: z.string().nullable(), adminLink: z.string(), signInUrl: z.string() })
+export type TeamsSetup = z.infer<typeof teamsSetupSchema>
+export const teamsCoworkerAddedSchema = z.object({ connectionId: z.string() })
 
 // Telegram: the token @BotFather gave for the coworker's bot, alone or with the whole message around it, as on the web.
 export const telegramBotRequestSchema = z.object({ token: z.string().trim().min(1).max(4000) })

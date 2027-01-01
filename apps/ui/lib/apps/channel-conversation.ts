@@ -1,4 +1,4 @@
-// What a chat app (Slack, Telegram) shares about the conversation a message lands in, and what the
+// What a chat app (Slack, Teams, Telegram) shares about the conversation a message lands in, and what the
 // coworker says back when it cannot take the message. Pure.
 
 // A chat with no thread of its own (a DM, a Telegram chat) picks up where it stopped unless it went
@@ -7,6 +7,15 @@ const CONVERSATION_GAP_MS = 2 * 60 * 60_000
 
 export function continuesConversation(lastMessageAt: string | null, now: Date): boolean {
     return !!lastMessageAt && now.getTime() - new Date(lastMessageAt).getTime() < CONVERSATION_GAP_MS
+}
+
+export function clip(text: string, max: number): string {
+    return text.length <= max ? text : `${text.slice(0, max - 1)}…`
+}
+
+// A value written in an attribute of the tag that frames a message from outside: it can close neither.
+export function frameAttribute(value: string): string {
+    return value.replace(/["<>&\n\r]/g, ' ').slice(0, 200)
 }
 
 export function conversationTitle(text: string, fallback: string): string {

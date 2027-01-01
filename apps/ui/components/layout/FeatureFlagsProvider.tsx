@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo, type PropsWithChildren } from 'react'
-import { APP_SLUGS, type AppSlug } from '@rerun/cloud/apps'
+import { APP_SLUGS, type AppSlug } from '@/lib/apps/types'
 
 export type FeatureFlags = { apps: Partial<Record<AppSlug, boolean>> }
 

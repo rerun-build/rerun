@@ -1,4 +1,5 @@
 import { hitlKindOf, pendingApprovals, pendingQuestions, pendingSpend } from '@rerun/contracts'
+import { clip } from '@/lib/apps/channel-conversation'
 import { markdownToMrkdwn } from './mrkdwn'
 
 // A card the coworker raises in a conversation started in Slack, as Slack Block Kit: what can be
@@ -31,10 +32,6 @@ export function decodeCardAction(value: string | undefined): CardAction | null {
     } catch {
         return null
     }
-}
-
-function clip(text: string, max: number): string {
-    return text.length <= max ? text : `${text.slice(0, max - 1)}…`
 }
 
 const section = (text: string) => ({ type: 'section', text: { type: 'mrkdwn', text: clip(text, 2900) } })

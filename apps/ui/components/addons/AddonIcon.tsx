@@ -3,7 +3,7 @@
 import { Icon } from '@/components/ui/icon'
 import { CameraIcon, MailIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { LinkedInIcon, SlackIcon, TelegramIcon, WhatsAppIcon, XIcon } from '@rerun/ui/experts'
+import { LinkedInIcon, SlackIcon, TeamsIcon, TelegramIcon, WhatsAppIcon, XIcon } from '@rerun/ui/experts'
 import type { ComponentType } from 'react'
 import type { AddonSlug } from './addon'
 
@@ -15,6 +15,7 @@ const LOOKS: Record<AddonSlug, Look> = {
     email: { glyph: MailIcon, own: true },
     meetings: { glyph: CameraIcon, own: true },
     slack: { glyph: SlackIcon, color: '#4a154b' },
+    teams: { glyph: TeamsIcon, color: '#5b5fc7' },
     telegram: { glyph: TelegramIcon, color: '#229ed9' },
     x: { glyph: XIcon, color: '#000000' },
 }

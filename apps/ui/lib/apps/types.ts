@@ -20,9 +20,9 @@ export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin'] as const satisfie
 
 export type OrganizationAppSlug = (typeof ORGANIZATION_APP_SLUGS)[number]
 
-// The apps whose account is one coworker's own rather than lent to several: a Slack app or a Telegram
-// bot under the coworker's name, which goes when the coworker goes.
-export const COWORKER_APP_SLUGS = ['slack', 'telegram'] as const satisfies readonly AppSlug[]
+// The apps whose account is one coworker's own rather than lent to several: a Slack app, a Teams
+// app or a Telegram bot under the coworker's name, which goes when the coworker goes.
+export const COWORKER_APP_SLUGS = ['slack', 'teams', 'telegram'] as const satisfies readonly AppSlug[]
 
 export type CoworkerAppSlug = (typeof COWORKER_APP_SLUGS)[number]
 
@@ -48,7 +48,7 @@ export const SLACK_COWORKER_PARAM = 'slack_coworker'
 // paused included: the slot is what they come back into.
 export const SLOT_HOLDING_STATUSES: readonly AppConnectionStatus[] = ['connecting', 'connected', 'needs_reconnect', 'paused']
 
-// What handling a message of a coworker's Slack app or Telegram bot needs of its connection.
+// What handling a message of a coworker's Slack app, Teams bot or Telegram bot needs of its connection.
 export const CHANNEL_CONNECTION_COLUMNS = ['id', 'workspace_id', 'label', 'status', 'pause_reason', 'provider_account_id', 'provider_member_id', 'provider_credentials'] as const
 
 export const APP_CONNECTION_COLUMNS = [
