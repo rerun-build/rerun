@@ -469,7 +469,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     return (
         <PanelSteps stepKey="list" depth={0}>
             <div className="flex h-full flex-col">
-                <div className="border-b border-border p-3">
+                <div className="px-3 pt-2 pb-1">
                     <CatalogSearchBar filters={filters} onFilters={setFilters} premium={premiumOffered}>
                         <Input value={query} placeholder={t('searchPlaceholder')} className="h-8 text-sm" onChange={e => setQuery(e.target.value)} />
                     </CatalogSearchBar>

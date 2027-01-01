@@ -26,6 +26,7 @@ import { ShareDialog } from '@/components/published/ShareDialog'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { openPublishedHref } from '@/lib/published/links'
 import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
+import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -222,7 +223,7 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                                 <p className="text-sm font-medium text-primary">{t('dropToUpload')}</p>
                             </div>
                         )}
-                        <div className="flex items-center gap-1 px-3 py-2 border-b border-border text-xs overflow-x-auto">
+                        <div className="flex items-center gap-1 px-3 pt-2 pb-1 text-xs overflow-x-auto">
                             <button onClick={goHome} className="shrink-0 p-1 rounded hover:bg-accent/50 transition-colors text-muted-foreground hover:text-foreground">
                                 <HomeIcon className="size-3.5" />
                             </button>
@@ -252,16 +253,16 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                             <div className={`flex min-h-0 flex-1 flex-col transition-opacity duration-200 ${busy ? 'opacity-60 pointer-events-none' : ''}`}>
                                 {error ? <ReadError className="m-3 w-auto" error={error} onRetry={retry} /> : null}
                                 {loading ? (
-                                    <div className="flex-1 overflow-y-auto">
+                                    <ScrollFade className="min-h-0 flex-1">
                                         <SkeletonFileGrid tiles={10} />
-                                    </div>
+                                    </ScrollFade>
                                 ) : entries.length === 0 ? (
                                     error ? null : <FilesEmptyState
                                         description={t('emptyDescription')}
                                         onGoUp={currentPath ? goUp : undefined}
                                     />
                                 ) : (
-                                    <div className="flex-1 overflow-y-auto">
+                                    <ScrollFade className="min-h-0 flex-1">
                                         <FileGrid
                                             entries={entries}
                                             currentPath={currentPath}
@@ -279,7 +280,7 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                                             onPublish={publish ? handlePublish : undefined}
                                             onUnpublish={publish ? handleUnpublish : undefined}
                                         />
-                                    </div>
+                                    </ScrollFade>
                                 )}
                             </div>
                         </PanelSteps>

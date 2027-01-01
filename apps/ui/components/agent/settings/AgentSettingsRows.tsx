@@ -2,7 +2,7 @@
 
 import { EditableName } from '@/components/ui/editable-name'
 import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
-import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { AlignLeftIcon, BellIcon, FileTextIcon, PencilIcon, PowerIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
@@ -62,7 +62,7 @@ export function AgentSettingsRows(props: AgentSettingsProps) {
                     </PanelEditorBody>
                 </PanelEditorShell>
             ) : (
-                <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-3">
+                <PanelScroller className="flex flex-col gap-5">
                     {notice}
                     <PanelSection label={t('groups.identity')}>
                         <PanelList>
@@ -107,7 +107,7 @@ export function AgentSettingsRows(props: AgentSettingsProps) {
                         />
                     )}
                     {bar}
-                </div>
+                </PanelScroller>
             )}
             {editor?.dialog}
         </PanelSteps>

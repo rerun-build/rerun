@@ -14,7 +14,7 @@ export type SidePanelSwitcherTab<T extends string> = {
 export function SidePanelTabSwitcher<T extends string>({ tabs, value, onChange, label }: { tabs: SidePanelSwitcherTab<T>[]; value: T; onChange: (id: T) => void; label?: string }) {
     if (tabs.length < 2) return null
     return (
-        <div className="border-b border-border px-3 py-2">
+        <div className="px-3 pt-2 pb-1">
             <Segmented
                 label={label}
                 value={value}

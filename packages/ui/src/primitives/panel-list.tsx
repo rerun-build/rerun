@@ -4,9 +4,15 @@ import type { KeyboardEvent, ReactNode } from 'react'
 import { cn } from '../cn'
 import { PANEL_CARD, PanelLayoutContext } from './panel-row'
 import { readingSign } from './reading-direction'
+import { ScrollFade } from './scroll-fade'
 
+// `className` lays out the content, which fills the scroller at least: a screen can centre itself in it.
 export function PanelScroller({ children, className }: { children: ReactNode; className?: string }) {
-    return <div className={cn('min-h-0 flex-1 overflow-y-auto p-3', className)}>{children}</div>
+    return (
+        <ScrollFade className="flex min-h-0 flex-1 flex-col" contentClassName={cn('shrink-0 grow p-3', className)}>
+            {children}
+        </ScrollFade>
+    )
 }
 
 // One grey block: its `PanelRow`s and `PanelToggle`s are its lines, a hairline between two of them.
@@ -85,7 +91,7 @@ type PanelListHeaderProps = { children?: ReactNode; className?: string } & ({ co
 
 export function PanelListHeader({ count, noun, countLabel, children, className }: PanelListHeaderProps) {
     return (
-        <div className={cn('flex items-center justify-between gap-2 border-b border-border px-3 py-2', className)}>
+        <div className={cn('flex items-center justify-between gap-2 px-3 pt-2 pb-1', className)}>
             {countLabel !== undefined ? (
                 <p className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">{countLabel}</p>
             ) : (

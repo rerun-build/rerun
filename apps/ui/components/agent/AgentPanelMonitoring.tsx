@@ -4,6 +4,7 @@ import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { readAgentMonitoringAction } from '@/app/api/_actions/agent.actions'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { EmptyState } from '@/components/ui/empty-state'
+import { PanelScroller } from '@/components/ui/panel-list'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { StatsChartType, StatsDataset, StatsGroupBy, StatsMetric, StatsTimeRange, UsageTimeRange } from '@rerun/contracts'
 import type { EngineStatsPoint, EngineUsageBucket } from '@/lib/engine/types'
@@ -88,7 +89,7 @@ export function AgentPanelMonitoring({ agentId }: { agentId: string }) {
 
     return (
         <div className="flex h-full flex-col">
-            <div className="flex items-center justify-end gap-1 border-b border-border px-3 py-2">
+            <div className="flex items-center justify-end gap-1 px-3 pt-2 pb-1">
                 {RANGES.map(r => (
                     <button
                         key={r}
@@ -111,7 +112,7 @@ export function AgentPanelMonitoring({ agentId }: { agentId: string }) {
                     description={t('empty.description')}
                 />
             ) : (
-                <div className="min-h-0 flex-1 overflow-y-auto p-3">
+                <PanelScroller>
                     <div className="grid grid-cols-2 gap-3">
                         {KPI_SPECS.map(spec => (
                             <MonitorCard key={spec.key} className="h-32" title={t(`charts.${spec.key}`)} icon={spec.icon}>
@@ -142,7 +143,7 @@ export function AgentPanelMonitoring({ agentId }: { agentId: string }) {
                             </MonitorCard>
                         ))}
                     </div>
-                </div>
+                </PanelScroller>
             )}
 
             <Dialog open={!!expanded} onOpenChange={open => !open && setExpandedKey(null)}>
@@ -157,7 +158,7 @@ export function AgentPanelMonitoring({ agentId }: { agentId: string }) {
 
 function MonitoringSkeleton() {
     return (
-        <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        <PanelScroller>
             <div className="grid grid-cols-2 gap-3">
                 {Array.from({ length: 4 }).map((_, i) => (
                     <Skeleton key={i} className="h-32" />
@@ -168,6 +169,6 @@ function MonitoringSkeleton() {
                     <Skeleton key={i} className="h-56" />
                 ))}
             </div>
-        </div>
+        </PanelScroller>
     )
 }

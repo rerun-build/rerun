@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PanelList } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -40,7 +40,7 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3">
+            <PanelScroller>
                 <PanelList>
                 {!files
                     ? Array.from({ length: SKELETON_ROWS }, (_, index) => <PublishedRowSkeleton key={index} />)
@@ -73,7 +73,7 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
                           />
                       ))}
                 </PanelList>
-            </div>
+            </PanelScroller>
             <ShareDialog open={sharing !== null} onOpenChange={open => !open && setSharing(null)} slug={sharing?.slug ?? null} initial={sharing} onChanged={replace} onUnpublished={remove} />
         </div>
     )
