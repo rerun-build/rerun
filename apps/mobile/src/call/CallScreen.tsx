@@ -64,7 +64,8 @@ function HangUp({ label, onPress }: { label: string; onPress: () => void }) {
 function Captions({ state }: { state: CallState }) {
     const theme = useTheme()
     const speaking = state.phase === 'speaking' && state.saying
-    const text = speaking ? state.saying : state.phase === 'listening' ? state.heard : ''
+    // The caller's words stay up while the coworker thinks: they are the sign it heard them right.
+    const text = speaking ? state.saying : state.phase === 'listening' || state.phase === 'thinking' ? state.heard : ''
     if (!text) return null
     const words = text.split(' ')
     const lit = speaking ? state.spokenWords : words.length

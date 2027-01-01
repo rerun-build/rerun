@@ -7,20 +7,29 @@ import { pickRecordingFormat, RECORDING_BITS_PER_SECOND, type RecordingFormat } 
 
 // How often the microphone is read, and the level (0 to 1) above which someone is talking.
 const SAMPLE_MS = 50
+// The most sound an analyser keeps, 0.7 s at 48 kHz: a word said while the page stood still is read after.
+const KEPT_SAMPLES = 32_768
 const VOICE_LEVEL = 0.12
-// A voice shorter than this is a click or a breath, never a sentence.
-const MIN_VOICE_MS = 300
+// A voice shorter than this is a click or a key. A brisk "Oui" or "Stop" lasts 150 to 250 ms.
+const MIN_VOICE_MS = 120
 // While nobody talks, the recording starts over this often, so a sentence keeps only a little of the
 // silence before it and never loses its first syllable to the time a recorder takes to start.
 const IDLE_RESTART_MS = 4000
 
-export type Utterance = { blob: Blob; format: string }
+// `startedAt`: when its voice was first heard.
+export type Utterance = { blob: Blob; format: string; startedAt: number }
 
 // What the microphone hears, for a call: how loud it is all along, and each thing said once a silence
 // ends it, as a recording to transcribe.
 export type TurnRecorderEvents = { onLevel: (level: number) => void; onUtterance: (utterance: Utterance) => void }
 
 type Take = { recorder: MediaRecorder; chunks: Blob[]; startedAt: number }
+
+function loudness(samples: Uint8Array): number {
+    let sum = 0
+    for (const sample of samples) sum += ((sample - 128) / 128) ** 2
+    return Math.min(1, Math.sqrt(sum / samples.length) * 4)
+}
 
 export class TurnRecorder {
     private stream: MediaStream | null = null
@@ -57,14 +66,21 @@ export class TurnRecorder {
         }
         this.context = new AudioContext()
         const analyser = this.context.createAnalyser()
-        analyser.fftSize = 512
+        analyser.fftSize = KEPT_SAMPLES
         this.context.createMediaStreamSource(this.stream).connect(analyser)
-        const samples = new Uint8Array(analyser.fftSize)
+        const samples = new Uint8Array(KEPT_SAMPLES)
+        const perRead = Math.round((this.context.sampleRate * SAMPLE_MS) / 1000)
+        let readAt = Date.now()
         this.sampler = setInterval(() => {
+            const now = Date.now()
+            const reads = Math.min(Math.floor(KEPT_SAMPLES / perRead), Math.max(1, Math.round((now - readAt) / SAMPLE_MS)))
+            readAt = now
             analyser.getByteTimeDomainData(samples)
-            let sum = 0
-            for (const sample of samples) sum += ((sample - 128) / 128) ** 2
-            this.onSample(Math.min(1, Math.sqrt(sum / samples.length) * 4))
+            for (let ago = reads - 1; ago >= 0; ago--) {
+                const end = KEPT_SAMPLES - ago * perRead
+                this.onSample(loudness(samples.subarray(end - perRead, end)), now - ago * SAMPLE_MS)
+            }
+            this.restartIdleTake(now)
         }, SAMPLE_MS)
         this.newTake()
         return true
@@ -103,24 +119,27 @@ export class TurnRecorder {
         this.stream = null
     }
 
-    private onSample(level: number): void {
+    private onSample(level: number, now: number): void {
         if (this.paused || this.disposed) return
         this.events.onLevel(level)
-        const now = Date.now()
         if (level >= VOICE_LEVEL) {
             this.voiceSince ??= now
             this.lastVoiceAt = now
             if (now - this.voiceSince >= MIN_VOICE_MS) this.heard = true
         } else if (!this.heard) this.voiceSince = null
         const take = this.take
-        if (!take) return
-        if (this.heard && (now - this.lastVoiceAt >= TURN_SILENCE_MS || now - take.startedAt >= MAX_RECORDING_MS)) return this.endUtterance()
-        if (!this.heard && this.voiceSince === null && now - take.startedAt >= IDLE_RESTART_MS) this.newTake()
+        if (take && this.heard && (now - this.lastVoiceAt >= TURN_SILENCE_MS || now - take.startedAt >= MAX_RECORDING_MS)) this.endUtterance()
+    }
+
+    // Only once everything read is known to be silence: it may hold a word the recording still has to keep.
+    private restartIdleTake(now: number): void {
+        if (this.take && !this.heard && this.voiceSince === null && now - this.take.startedAt >= IDLE_RESTART_MS) this.newTake()
     }
 
     private endUtterance(): void {
         const take = this.take
         const format = this.format
+        const startedAt = this.voiceSince ?? this.lastVoiceAt
         this.heard = false
         this.voiceSince = null
         this.take = null
@@ -128,7 +147,7 @@ export class TurnRecorder {
         if (!take || !format) return
         take.recorder.onstop = () => {
             const blob = new Blob(take.chunks, { type: format.mimeType })
-            if (blob.size > 0 && !this.disposed) this.events.onUtterance({ blob, format: format.transcriptionFormat })
+            if (blob.size > 0 && !this.disposed) this.events.onUtterance({ blob, format: format.transcriptionFormat, startedAt })
         }
         take.recorder.stop()
     }

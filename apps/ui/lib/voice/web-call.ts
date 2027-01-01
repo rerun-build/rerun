@@ -1,6 +1,6 @@
 'use client'
 
-import { CALL_PICK_UP_MARKER, cutsIn, medianReplyMs, MIN_TURN_WORDS, replyText, replyTo, speakablePieces, spokenText, spokenWordsOf, takeSentences, type TurnWait } from '@rerun/contracts'
+import { CALL_PICK_UP_MARKER, cutsIn, isHesitation, medianReplyMs, replyText, replyTo, speakablePieces, speaksOver, spokenText, takeSentences, type TurnWait } from '@rerun/contracts'
 
 import type { SpeechEvents } from './speech-player'
 import type { TurnRecorderEvents, Utterance } from './turn-recorder'
@@ -45,6 +45,10 @@ export class WebCallSession {
     private recorder: ReturnType<WebCallDeps['recorder']> | null = null
     private turn: Turn | null = null
     private turnCount = PICK_UP_TURN
+    // What the caller said over the greeting, their first turn once it is over.
+    private overGreeting: { heard: string; endedAt: number } | null = null
+    // When the greeting ended and what it said: its end may still come back through the speakers after it.
+    private greeted = { at: 0, said: '' }
     private live = false
     private readonly waits: TurnWait[] = []
     private startedAt = Date.now()
@@ -103,8 +107,10 @@ export class WebCallSession {
 
     setMuted(muted: boolean): void {
         this.set({ muted })
-        if (muted) this.recorder?.pause()
-        else this.recorder?.resume()
+        if (muted) {
+            this.overGreeting = null
+            this.recorder?.pause()
+        } else this.recorder?.resume()
     }
 
     onStream(messages: readonly StreamMessage[], busy: boolean, error: Error | undefined): void {
@@ -173,7 +179,11 @@ export class WebCallSession {
     private listenOnceSaid(turn: Turn): void {
         if (!turn.streamDone || !turn.line.idle || turn.settled) return
         turn.settled = true
-        this.listen()
+        if (turn.n !== PICK_UP_TURN) return this.listen()
+        this.greeted = { at: Date.now(), said: turn.line.said }
+        if (this.overGreeting) return this.takeTurn(this.overGreeting.heard, this.overGreeting.endedAt)
+        // Someone still talking over the end of the greeting is heard to the end of their sentence.
+        this.set({ phase: 'listening', saying: '', spokenWords: 0, level: 0, heard: '' })
     }
 
     // The turn stops where it is: its voice goes quiet and its run is stopped.
@@ -212,13 +222,26 @@ export class WebCallSession {
             return
         }
         if (!this.live) return
+        const begunOverGreeting = utterance.startedAt < this.greeted.at
+        if (turn?.n === PICK_UP_TURN && (!turn.settled || begunOverGreeting)) {
+            if (this.turn !== turn) return
+            const kept = speaksOver(heard, turn.line.said)
+            if (turn.settled) return kept ? this.takeTurn(heard, endedAt) : this.set({ phase: 'listening' })
+            if (kept && !this.state.muted) this.overGreeting = { heard: [this.overGreeting?.heard, heard].filter(Boolean).join(' '), endedAt }
+            return
+        }
         if (cuttingIn) {
             // Only words of the caller stop the answer, never its own voice coming back from the speakers.
-            if (this.turn !== turn || !turn || turn.settled || turn.n === PICK_UP_TURN || !cutsIn(heard, turn.line.said)) return
+            if (this.turn !== turn || !turn || turn.settled || !cutsIn(heard, begunOverGreeting ? `${this.greeted.said} ${turn.line.said}` : turn.line.said)) return
             this.stopTurn(turn)
-        } else if (spokenWordsOf(heard).length < MIN_TURN_WORDS) {
+        } else if (isHesitation(heard)) {
             return this.set({ phase: 'listening' })
         }
+        this.takeTurn(heard, endedAt)
+    }
+
+    private takeTurn(heard: string, endedAt: number): void {
+        this.overGreeting = null
         this.turnCount += 1
         this.set({ heard, problem: null })
         this.beginTurn(heard, endedAt)

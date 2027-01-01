@@ -1,4 +1,4 @@
-import { CALL_PICK_UP_MARKER, cutsIn, EARLY_SILENCE_MS, lastActivityAt, lettersOf, medianReplyMs, MIN_TURN_WORDS, replyText, replyTo, sendsEarly, silenceAfter, speakablePieces, spokenText, spokenWordsOf, takeSentences, VOICE_LEVEL, type TurnWait } from '@rerun/contracts'
+import { CALL_PICK_UP_MARKER, cutsIn, EARLY_SILENCE_MS, isHesitation, lastActivityAt, lettersOf, medianReplyMs, replyText, replyTo, sendsEarly, silenceAfter, speakablePieces, speaksOver, spokenText, takeSentences, VOICE_LEVEL, type TurnWait } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { setAudioModeAsync } from 'expo-audio'
 
@@ -25,6 +25,8 @@ export type CallLinks = { send: (text: string) => void; stop: () => void; speech
 // A short spoken acknowledgement when the first sentence of the answer is not there yet.
 const ACK_DELAY_MS = 600
 const PICK_UP_TURN = 0
+// Words of the greeting heard this soon after it are its own voice coming back: nobody answers that fast.
+const GREETING_ECHO_MS = 800
 
 // `after`: the last message of the conversation when the turn left. Its answer comes past it.
 type Turn = { n: number; heard: string; sent: string; after: string | undefined; speechEndAt: number; line: Line; held: boolean; sawBusy: boolean; streamDone: boolean; settled: boolean; offset: number; firstSentence: boolean; heardAt: number | null }
@@ -41,6 +43,12 @@ export class CallSession {
     private turnCount = PICK_UP_TURN
     private lastMessageId: string | undefined
     private heardLetters = ''
+    // What the caller said over the greeting, and the letters heard then that are left out: what was said
+    // while it rang, which the greeting answers, and the greeting itself coming back.
+    private overGreeting = ''
+    private leftOutLetters = ''
+    // Set when the microphone stayed open past the greeting: when it ended, and what it said.
+    private greeted = { at: 0, said: '' }
     private lastWordAt = 0
     private lastVoiceAt = 0
     private silenceTimer: ReturnType<typeof setTimeout> | null = null
@@ -53,7 +61,7 @@ export class CallSession {
 
     constructor(private readonly deps: CallDeps) {
         this.speaker = new Speaker(deps.lang, (text, previous) => this.links.speech(text, previous))
-        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'ringing' && this.state.phase !== 'blocked')
+        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'blocked')
     }
 
     subscribe = (listener: () => void) => {
@@ -88,6 +96,8 @@ export class CallSession {
         if (!this.live) return
         await Promise.all([this.speaker.prepare(this.deps.acks), setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true }).catch(() => {})])
         if (!this.live) return
+        // Open before the greeting, as it is before every answer, to hear what is said over it.
+        this.listener.resume()
         // The coworker picks up before the caller says anything: the ringing covers the cold start of
         // its CLI, and the first real question lands on a warm one.
         this.beginTurn('', CALL_PICK_UP_MARKER, Date.now(), false)
@@ -226,6 +236,8 @@ export class CallSession {
     private listenOnceSaid(turn: Turn): void {
         if (!turn.streamDone || !turn.line.idle || turn.held || turn.settled) return
         this.settle(turn)
+        if (this.overGreeting) return this.takeFloor(this.overGreeting)
+        if (turn.n === PICK_UP_TURN && !this.leftOutLetters) return this.listenOn(turn)
         this.listen()
     }
 
@@ -256,9 +268,19 @@ export class CallSession {
         this.listener.restart()
     }
 
+    // Nothing was heard over the greeting so far, but a word said at its very end may still be on its way
+    // from the recognizer: the microphone stays open for it.
+    private listenOn(greeting: Turn): void {
+        this.greeted = { at: Date.now(), said: greeting.line.said }
+        this.levelListener?.(0)
+        this.set({ phase: 'listening', saying: '', spokenWords: 0, tool: null })
+        this.listener.resume()
+    }
+
     private forgetHeard(): void {
         this.clearTimers()
         this.heardLetters = ''
+        this.overGreeting = ''
         this.set({ heard: '' })
     }
 
@@ -276,8 +298,10 @@ export class CallSession {
     private onTranscript = (transcript: string): void => {
         const letters = lettersOf(transcript)
         if (!letters || this.state.muted) return
+        if (this.turn?.n === PICK_UP_TURN && !this.turn.settled) return this.hearOverGreeting(this.turn, transcript, letters)
         if (this.answering()) return this.cutIn(transcript)
         if (this.state.phase !== 'listening') return
+        if (Date.now() - this.greeted.at < GREETING_ECHO_MS && this.isGreetingBack(transcript, this.greeted.said)) return this.listen()
         this.set({ heard: transcript, problem: null })
         if (letters !== this.heardLetters) {
             this.heardLetters = letters
@@ -334,15 +358,37 @@ export class CallSession {
         this.turnCount -= 1
     }
 
+    // The greeting goes to its end: what is said over it is kept for then. What was said while it rang is
+    // left out, the greeting being the answer to it.
+    private hearOverGreeting(greeting: Turn, transcript: string, letters: string): void {
+        if (greeting.heardAt === null || this.isGreetingBack(transcript, greeting.line.said)) {
+            this.leftOutLetters = letters
+            return
+        }
+        if (letters === this.leftOutLetters || letters === lettersOf(this.overGreeting) || isHesitation(transcript, this.deps.hanging)) return
+        this.overGreeting = transcript
+        this.lastWordAt = Date.now()
+    }
+
+    private isGreetingBack(transcript: string, said: string): boolean {
+        return !isHesitation(transcript, this.deps.hanging) && !speaksOver(transcript, said, this.deps.hanging)
+    }
+
     // Words heard while the coworker works or talks: it stops, and they start the caller's next turn.
     private cutIn(transcript: string): void {
         const turn = this.turn
-        if (!turn || turn.settled || turn.n === PICK_UP_TURN || !cutsIn(transcript, turn.line.said)) return
+        if (!turn || turn.settled || !cutsIn(transcript, turn.line.said)) return
         this.stopTurn(turn)
-        this.clearTimers()
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {})
-        this.heardLetters = lettersOf(transcript)
         this.lastWordAt = Date.now()
+        this.takeFloor(transcript)
+    }
+
+    // The caller's turn starts on words already heard: the microphone stays open on them.
+    private takeFloor(transcript: string): void {
+        this.clearTimers()
+        this.overGreeting = ''
+        this.heardLetters = lettersOf(transcript)
         this.set({ phase: 'listening', saying: '', spokenWords: 0, tool: null, heard: transcript, problem: null })
         this.scheduleSilence()
     }
@@ -351,7 +397,7 @@ export class CallSession {
         this.clearTimers()
         const heard = this.state.heard.trim()
         if (this.state.phase !== 'listening' || !heard) return
-        if (spokenWordsOf(heard).length < MIN_TURN_WORDS && !this.heldTurn()) return this.listen()
+        if (isHesitation(heard, this.deps.hanging) && !this.heldTurn()) return this.listen()
         this.heardLetters = ''
         this.levelListener?.(0)
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {})

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { cutsIn, HANGING_SILENCE_MS, lastActivityAt, lettersOf, medianReplyMs, QUESTION_SILENCE_MS, replyText, replyTo, sendsEarly, silenceAfter, TURN_SILENCE_MS, VOICE_HOLD_MAX_MS } from './call-turns.js'
+import { cutsIn, HANGING_SILENCE_MS, isHesitation, lastActivityAt, lettersOf, medianReplyMs, QUESTION_SILENCE_MS, replyText, replyTo, sendsEarly, silenceAfter, speaksOver, TURN_SILENCE_MS, VOICE_HOLD_MAX_MS } from './call-turns.js'
 
 const hanging = new Set(['et', 'euh', 'parce', 'que', 'and', 'uh', 'because'])
 
@@ -16,7 +16,21 @@ describe('the end of a turn', () => {
         expect(silenceAfter('Alors euh', hanging)).toBe(HANGING_SILENCE_MS)
     })
 
-    it('never ends on a single word, a cough the recognizer read as speech', () => {
+    it('takes a lone word as a turn, after the whole silence', () => {
+        for (const word of ['Oui.', 'Non', 'Stop', 'Linear', 'demain', 'Eu.', '对', 'Да']) {
+            expect(isHesitation(word, hanging)).toBe(false)
+            expect(silenceAfter(word, hanging)).toBe(TURN_SILENCE_MS)
+            expect(sendsEarly(word, hanging)).toBe(false)
+        }
+        expect(silenceAfter('Allô ?', hanging)).toBe(QUESTION_SILENCE_MS)
+        expect(sendsEarly('Allô ?', hanging)).toBe(false)
+    })
+
+    it('never ends on a hesitation, with or without the words of the language', () => {
+        for (const sound of ['Hmm', 'mm', 'Euh…', 'uh', 'um', 'ähm', 'Ah', '嗯', '...', '']) expect(isHesitation(sound)).toBe(true)
+        expect(isHesitation('et')).toBe(false)
+        expect(isHesitation('et', hanging)).toBe(true)
+        expect(isHesitation('Mm-hmm')).toBe(false)
         expect(silenceAfter('Hmm', hanging)).toBe(HANGING_SILENCE_MS)
         expect(sendsEarly('Hmm', hanging)).toBe(false)
     })
@@ -63,6 +77,16 @@ describe('cutting in', () => {
 
     it('stops for words of the caller mixed with a few of the answer', () => {
         expect(cutsIn('no no I meant the other Sarah', said)).toBe(true)
+    })
+})
+
+describe('talking over the greeting', () => {
+    it('keeps a lone word, not a hesitation nor the greeting coming back', () => {
+        const said = ' Hello Sam, what do you need?'
+        expect(speaksOver('Linear', said)).toBe(true)
+        expect(speaksOver('Can you hear me?', said)).toBe(true)
+        expect(speaksOver('Hmm', said)).toBe(false)
+        expect(speaksOver('what do you need', said)).toBe(false)
     })
 })
 

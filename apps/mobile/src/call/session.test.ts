@@ -6,7 +6,7 @@ import type { LineEvents } from './speaker'
 import { CallSession } from './session'
 
 // The microphone and the voice are the phone's: they are replaced by fakes the test speaks through.
-const mic: { events: ListenerEvents | null; restarts: number; paused: number } = { events: null, restarts: 0, paused: 0 }
+const mic: { events: ListenerEvents | null; opened: number; restarts: number; paused: number } = { events: null, opened: 0, restarts: 0, paused: 0 }
 type FakeLine = { held: boolean; said: string; sentences: string[]; closed: boolean; events: LineEvents; idle: boolean }
 const lines: FakeLine[] = []
 
@@ -16,7 +16,9 @@ jest.mock('./listener', () => ({
             mic.events = events
         }
         start = async () => true
-        resume = () => {}
+        resume = () => {
+            mic.opened += 1
+        }
         restart = () => {
             mic.restarts += 1
         }
@@ -94,6 +96,7 @@ async function pickedUp() {
 beforeEach(() => {
     jest.useFakeTimers()
     lines.length = 0
+    mic.opened = 0
     mic.restarts = 0
     mic.paused = 0
 })
@@ -146,7 +149,78 @@ describe('a call', () => {
         expect(session.getSnapshot().phase).toBe('thinking')
     })
 
-    it('never ends a turn on a single word', async () => {
+    it('sends a lone word once the caller has been silent, never early', async () => {
+        const { session, send } = await pickedUp()
+        mic.events!.onTranscript('Oui.')
+        jest.advanceTimersByTime(1200)
+        expect(send).toHaveBeenCalledTimes(1)
+        jest.advanceTimersByTime(200)
+        expect(send).toHaveBeenLastCalledWith('Oui.')
+        expect(session.getSnapshot()).toMatchObject({ phase: 'thinking', heard: 'Oui.' })
+    })
+
+    it('hears the caller over the greeting, and answers them once it is over', async () => {
+        const { session, send } = newCall()
+        await session.start()
+        expect(mic.opened).toBe(1)
+        mic.events!.onTranscript('Allô')
+        session.onStream([user(CALL_PICK_UP_MARKER), answer('Hello, Scout here.')], true, undefined)
+        const line = lines.at(-1)!
+        line.events.onSaying('Hello, Scout here.')
+        mic.events!.onTranscript('Allô can you hear me')
+        expect(line.closed).toBe(false)
+        session.onStream([user(CALL_PICK_UP_MARKER), answer('Hello, Scout here.')], false, undefined)
+        line.sentences.length = 0
+        line.events.onIdle()
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', heard: 'Allô can you hear me' })
+        expect(mic.restarts).toBe(0)
+        jest.advanceTimersByTime(1400)
+        expect(send).toHaveBeenLastCalledWith('Allô can you hear me')
+        expect(send).toHaveBeenCalledTimes(2)
+    })
+
+    it('leaves out what was said while it rang, and the greeting coming back', async () => {
+        const { session, send } = newCall()
+        await session.start()
+        mic.events!.onTranscript('Allô')
+        session.onStream([user(CALL_PICK_UP_MARKER), answer('Hello, Scout here.')], true, undefined)
+        const line = lines.at(-1)!
+        line.events.onSaying('Hello, Scout here.')
+        mic.events!.onTranscript('Allô.')
+        mic.events!.onTranscript('Hello Scout here')
+        session.onStream([user(CALL_PICK_UP_MARKER), answer('Hello, Scout here.')], false, undefined)
+        line.sentences.length = 0
+        line.events.onIdle()
+        jest.advanceTimersByTime(5000)
+        expect(send).toHaveBeenCalledTimes(1)
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', heard: '' })
+        expect(mic.restarts).toBe(1)
+    })
+
+    it('hears a word said at the very end of the greeting, that the recognizer only gives after it', async () => {
+        const { session, send } = await pickedUp()
+        expect(mic.restarts).toBe(0)
+        jest.advanceTimersByTime(300)
+        mic.events!.onTranscript('Allô')
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', heard: 'Allô' })
+        jest.advanceTimersByTime(1400)
+        expect(send).toHaveBeenLastCalledWith('Allô')
+    })
+
+    it('leaves out the end of the greeting coming back just after it, not the same words said later', async () => {
+        const { session, send } = await pickedUp()
+        jest.advanceTimersByTime(300)
+        mic.events!.onTranscript('Hello')
+        expect(session.getSnapshot().heard).toBe('')
+        expect(mic.restarts).toBe(1)
+        jest.advanceTimersByTime(1000)
+        mic.events!.onTranscript('Hello')
+        jest.advanceTimersByTime(1400)
+        expect(send).toHaveBeenLastCalledWith('Hello')
+        expect(send).toHaveBeenCalledTimes(2)
+    })
+
+    it('never ends a turn on a hesitation', async () => {
         const { session, send } = await pickedUp()
         mic.events!.onTranscript('Hmm')
         jest.advanceTimersByTime(5000)
