@@ -19,8 +19,9 @@ export type CallState = { phase: CallPhase; heard: string; saying: string; spoke
 export type CallDeps = { lang: string; hanging: ReadonlySet<string>; acks: readonly string[] }
 
 // What the call reaches out to, handed again on every render of its screen: `send` and `stop` drive
-// its conversation, `speech` is where a sentence is read out loud (null: the phone's own voice).
-export type CallLinks = { send: (text: string) => void; stop: () => void; speech: SpeakerSource }
+// its conversation, `speech` is where a sentence is read out loud (null: the phone's own voice), `names`
+// are the ones the microphone should expect.
+export type CallLinks = { send: (text: string) => void; stop: () => void; speech: SpeakerSource; names: readonly string[] }
 
 // A short spoken acknowledgement when the first sentence of the answer is not there yet.
 const ACK_DELAY_MS = 600
@@ -57,11 +58,11 @@ export class CallSession {
     private levelListener: ((level: number) => void) | null = null
     private readonly waits: TurnWait[] = []
     private startedAt = Date.now()
-    private links: CallLinks = { send: () => {}, stop: () => {}, speech: () => null }
+    private links: CallLinks = { send: () => {}, stop: () => {}, speech: () => null, names: [] }
 
     constructor(private readonly deps: CallDeps) {
         this.speaker = new Speaker(deps.lang, (text, previous) => this.links.speech(text, previous))
-        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'blocked')
+        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'blocked', () => this.links.names)
     }
 
     subscribe = (listener: () => void) => {

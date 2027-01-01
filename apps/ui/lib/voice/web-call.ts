@@ -20,7 +20,7 @@ type StreamMessage = Parameters<typeof replyText>[0] & { role: string }
 // the microphone, the transcription and the voice.
 export type WebCallDeps = {
     recorder: (events: TurnRecorderEvents) => { start: () => Promise<boolean>; pause: () => void; resume: () => void; forget: () => void; dispose: () => void }
-    transcribe: (utterance: Utterance) => Promise<string>
+    transcribe: (utterance: Utterance, names: readonly string[]) => Promise<string>
     line: (events: SpeechEvents) => { say: (sentence: string) => void; close: () => void; readonly idle: boolean; readonly said: string }
 }
 
@@ -29,6 +29,8 @@ export type WebCallConversation = {
     // False when the conversation could not take the message yet (a reply still ends): sent again once free.
     send: (text: string) => boolean
     stop: () => void
+    // The ones the transcription should expect, read at each thing said.
+    names: () => readonly string[]
 }
 
 type Line = ReturnType<WebCallDeps['line']>
@@ -216,7 +218,7 @@ export class WebCallSession {
         if (!cuttingIn) this.set({ phase: 'thinking', level: 0 })
         let heard: string
         try {
-            heard = (await this.deps.transcribe(utterance)).trim()
+            heard = (await this.deps.transcribe(utterance, this.conversation?.names() ?? [])).trim()
         } catch {
             if (!cuttingIn && this.live) this.set({ problem: 'transcriptionFailed', phase: 'listening' })
             return

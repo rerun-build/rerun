@@ -18,5 +18,14 @@ export function isCallPickUp(text: string): boolean {
     return text.trim() === CALL_PICK_UP_MARKER
 }
 
+// What the call's recognizer is told to expect: the product and the coworker's apps, whose names it takes for
+// everyday words ("Linear"). Never a person nor a coworker: the web's transcription writes first names right on
+// its own, and wrong once they are in its list ("Kaori" becomes "Khaori"), and the phone's gains nothing from
+// them. Bounded, since a recognizer takes a short list.
+const MAX_CALL_NAMES = 50
+export function callNames(brand: string, apps: readonly string[]): string[] {
+    return [...new Set([brand, ...apps].map(name => name.trim()).filter(Boolean))].slice(0, MAX_CALL_NAMES)
+}
+
 // The name of the conversation a call opens, stored in English like every title the hub writes.
 export const CALL_SESSION_TITLE = 'Call'

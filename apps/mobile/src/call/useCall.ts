@@ -14,6 +14,7 @@ import { track } from '@/lib/analytics'
 import { readCallPrefs } from './call-prefs'
 import { endCallPresence, showCallPresence, startCallAudio, stopCallAudio } from './call-presence'
 import { CallSession } from './session'
+import { useCallNames } from './useCallNames'
 
 // The tag the recognizer hears the app's language in: the phone's own variant of it when it has one
 // ("fr-CA" for a phone in Quebec), else the language alone.
@@ -47,6 +48,7 @@ export function useCall(agentId: string, name: string, sessionId: string | null)
         return { ...base, sendBody: (current: string | null, text: string) => ({ ...base.sendBody(current, text), queued: true, call: { id: callId, thinking: 'off' as const, language: locale } }) }
     })
     const chat = useCoworkerChat({ endpoints, initialSessionId: sessionId, keepStreamInBackground: true, onRefused: () => session.refused() })
+    const names = useCallNames(agentId)
     const hubVoice = started?.speech && voice ? voice : null
 
     useEffect(() => {
@@ -54,6 +56,7 @@ export function useCall(agentId: string, name: string, sessionId: string | null)
             send: text => void chat.send(text),
             stop: () => void chat.stop(),
             speech: (text, previous) => (caller && started && hubVoice ? speechSource(caller, started, hubVoice, locale, text, previous, 'call') : null),
+            names,
         })
     })
 

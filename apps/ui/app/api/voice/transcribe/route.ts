@@ -1,5 +1,5 @@
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { transcribeAudio } from '@/lib/ai/transcribe'
+import { transcribeAudio, transcribeCallTurn } from '@/lib/ai/transcribe'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { refusal, refusalOf } from '@/lib/i18n/action-error'
 import { TRANSCRIPTION_FORMATS } from '@/lib/voice/recording'
@@ -18,7 +18,10 @@ export async function POST(request: Request) {
         return Response.json({ error: 'Unauthorized', code: 'notAuthenticated' }, { status: 401 })
     }
 
-    const format = new URL(request.url).searchParams.get('format') ?? ''
+    const { searchParams } = new URL(request.url)
+    const format = searchParams.get('format') ?? ''
+    // Only a call names the words to expect.
+    const names = searchParams.getAll('name')
     if (!TRANSCRIPTION_FORMATS.has(format)) {
         return Response.json(refusal('unsupportedAudioFormat'), { status: 400 })
     }
@@ -28,7 +31,8 @@ export async function POST(request: Request) {
     if (audio.byteLength > MAX_AUDIO_BYTES) return Response.json(refusal('recordingTooLarge'), { status: 413 })
 
     try {
-        return Response.json({ text: await transcribeAudio(audio, format, undefined, await workspaceAiRegion(workspaceId)) })
+        const region = await workspaceAiRegion(workspaceId)
+        return Response.json({ text: names.length ? await transcribeCallTurn(audio, format, names, region) : await transcribeAudio(audio, format, undefined, region) })
     } catch (err) {
         return Response.json(refusalOf(err, 'transcriptionFailed'), { status: 502 })
     }

@@ -26,6 +26,8 @@ export class Listener {
         private readonly lang: string,
         private readonly events: ListenerEvents,
         private readonly wanted: () => boolean,
+        // Read each time the recognizer opens: the names it should expect to hear.
+        private readonly names: () => readonly string[],
     ) {}
 
     async start(): Promise<boolean> {
@@ -51,6 +53,7 @@ export class Listener {
             continuous: true,
             maxAlternatives: 1,
             addsPunctuation: true,
+            contextualStrings: [...this.names()],
             requiresOnDeviceRecognition: this.onDevice,
             volumeChangeEventOptions: { enabled: true, intervalMillis: MIC_LEVEL_MS },
             // Voice processing takes the coworker's voice out of the microphone, so the caller can talk

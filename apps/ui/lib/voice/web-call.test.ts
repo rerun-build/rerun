@@ -35,6 +35,7 @@ let mic: TurnRecorderEvents
 let lines: FakeLine[]
 let sent: string[]
 let transcripts: string[]
+let expected: readonly string[]
 let micAllowed: boolean
 const stop = vi.fn()
 let accepts = true
@@ -45,7 +46,10 @@ function session() {
             mic = events
             return { start: async () => micAllowed, pause: () => {}, resume: () => {}, forget: () => {}, dispose: () => {} }
         },
-        transcribe: async () => transcripts.shift() ?? '',
+        transcribe: async (_utterance, names) => {
+            expected = names
+            return transcripts.shift() ?? ''
+        },
         line: events => {
             const line = new FakeLine(events)
             lines.push(line)
@@ -62,6 +66,7 @@ const conversation: WebCallConversation = {
         return true
     },
     stop,
+    names: () => ['Scout', 'Linear'],
 }
 
 const user = (text: string): Message => ({ role: 'user', parts: [{ type: 'text', text }] })
@@ -141,6 +146,7 @@ describe('a call of the web app', () => {
         mic.onUtterance(utterance)
         await flush()
         expect(sent.at(-1)).toBe('Oui.')
+        expect(expected).toEqual(['Scout', 'Linear'])
         expect(call.getSnapshot()).toMatchObject({ phase: 'thinking', heard: 'Oui.' })
     })
 

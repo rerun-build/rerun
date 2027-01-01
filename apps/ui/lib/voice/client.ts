@@ -29,8 +29,10 @@ export async function uploadVoiceRecording({ target, dir, name, blob }: { target
     return path
 }
 
-export async function transcribeVoiceRecording(blob: Blob, format: string): Promise<string> {
-    const res = await fetch(`/api/voice/transcribe?format=${encodeURIComponent(format)}`, {
+/** `names`: on a call, the product's and the apps', for the transcription to spell them right. */
+export async function transcribeVoiceRecording(blob: Blob, format: string, names: readonly string[] = []): Promise<string> {
+    const query = new URLSearchParams([['format', format], ...names.map(name => ['name', name])])
+    const res = await fetch(`/api/voice/transcribe?${query}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/octet-stream' },
         body: blob,

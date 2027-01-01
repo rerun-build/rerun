@@ -6,14 +6,15 @@ import type { LineEvents } from './speaker'
 import { CallSession } from './session'
 
 // The microphone and the voice are the phone's: they are replaced by fakes the test speaks through.
-const mic: { events: ListenerEvents | null; opened: number; restarts: number; paused: number } = { events: null, opened: 0, restarts: 0, paused: 0 }
+const mic: { events: ListenerEvents | null; opened: number; restarts: number; paused: number; names: () => readonly string[] } = { events: null, opened: 0, restarts: 0, paused: 0, names: () => [] }
 type FakeLine = { held: boolean; said: string; sentences: string[]; closed: boolean; events: LineEvents; idle: boolean }
 const lines: FakeLine[] = []
 
 jest.mock('./listener', () => ({
     Listener: class {
-        constructor(_lang: string, events: ListenerEvents) {
+        constructor(_lang: string, events: ListenerEvents, _wanted: () => boolean, names: () => readonly string[]) {
             mic.events = events
+            mic.names = names
         }
         start = async () => true
         resume = () => {
@@ -69,7 +70,7 @@ function newCall() {
     const send = jest.fn()
     const stop = jest.fn()
     const session = new CallSession({ lang: 'en-US', hanging, acks: [] })
-    session.connect({ send, stop, speech: () => null })
+    session.connect({ send, stop, speech: () => null, names: ['Scout', 'Linear'] })
     return { session, send, stop }
 }
 
@@ -218,6 +219,11 @@ describe('a call', () => {
         jest.advanceTimersByTime(1400)
         expect(send).toHaveBeenLastCalledWith('Hello')
         expect(send).toHaveBeenCalledTimes(2)
+    })
+
+    it('tells the microphone the names it should expect', () => {
+        newCall()
+        expect(mic.names()).toEqual(['Scout', 'Linear'])
     })
 
     it('never ends a turn on a hesitation', async () => {

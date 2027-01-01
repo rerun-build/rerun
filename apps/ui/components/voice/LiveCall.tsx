@@ -16,6 +16,7 @@ import { WebCallSession, type WebCallProblem } from '@/lib/voice/web-call'
 
 import type { CallViewState } from './call-parts'
 import { CallView } from './CallView'
+import { useCallNames } from './useCallNames'
 
 type LiveCallProps = {
     agentId: string
@@ -52,6 +53,11 @@ export function LiveCall({ agentId, name, callId, messages, busy, error, send, s
     useEffect(() => {
         links.current = { send, stop, onEnd, onReveal }
     })
+    const expected = useCallNames(agentId)
+    const names = useRef(expected)
+    useEffect(() => {
+        names.current = expected
+    }, [expected])
     const claim = useRef<CallClaim | null>(null)
     const shown = useRef({ onScreen, name })
     useEffect(() => {
@@ -63,7 +69,7 @@ export function LiveCall({ agentId, name, callId, messages, busy, error, send, s
         const voice: { current: SpeechVoice } = { current: { voice: null, lang: locale, reason: 'call' } }
         const session = new WebCallSession({
             recorder: events => new TurnRecorder(readMicrophone(), events),
-            transcribe: ({ blob, format }) => transcribeVoiceRecording(blob, format),
+            transcribe: ({ blob, format }, names) => transcribeVoiceRecording(blob, format, names),
             line: events => new SpeechLine(voice.current, events),
         })
         return { session, voice }
@@ -91,7 +97,7 @@ export function LiveCall({ agentId, name, callId, messages, busy, error, send, s
             .then(started => {
                 if (!live) return
                 call.voice.current = { voice: started?.speech ? callVoiceFor(locale, null) : null, lang: locale, reason: 'call', token: started?.token ?? null }
-                void session.start({ send: text => links.current.send({ text }, { body: { call: turn } }), stop: () => links.current.stop() })
+                void session.start({ send: text => links.current.send({ text }, { body: { call: turn } }), stop: () => links.current.stop(), names: () => names.current })
             })
         return () => {
             live = false
