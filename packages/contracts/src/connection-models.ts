@@ -33,9 +33,9 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
         'claude-haiku-4-5-20251001',
     ],
     // Claude Code's own picker, id for id. `[1m]` is how the CLI names the 1M-context variant of a
-    // model whose default window is smaller; Fable, Opus 5/5.5/5.6, Sonnet 5.5/5.6 and Haiku 5.5 are
-    // 1M natively and take no suffix. The latest Sonnet leads: on Opus, coworkers and their
-    // sub-coworkers spent a Pro plan's 5-hour limit in minutes (RER-988). Opus stays one pick away.
+    // model: only Opus 4.6 and Sonnet 4.6 still need it, the other `[1m]` ids stay for the connections
+    // that carry them (`CLAUDE_NATIVE_1M` in `models.ts`). The latest Sonnet leads: on Opus, coworkers and
+    // their sub-coworkers spent a Pro plan's 5-hour limit in minutes (RER-988). Opus stays one pick away.
     claude: [
         'claude-sonnet-5-6',
         'claude-opus-5-6',

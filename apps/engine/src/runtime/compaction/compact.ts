@@ -302,18 +302,20 @@ function holdsOnlyReasoning(message: ModelMessage): boolean {
     return Array.isArray(message.content) && message.content.every(part => part.type === 'reasoning')
 }
 
+type MeasuredContext = { tokens: number; window?: number }
+
 // What the previous run of the session last sent, as its model counted it: the context gauge of a
 // CLI, the last step of an API run. It holds what the estimate can miss (images, a model it was
 // never calibrated on). A summary saved after that run leaves it stale, and a CLI step adds up
-// every call of its turn, so neither is taken.
-async function measuredContextTokens(ctx: RunContext, run: ListedRun | undefined, checkpointCreatedAt: string | undefined): Promise<number> {
-    if (!run?.finishedAt || run.model !== ctx.model) return 0
-    if (checkpointCreatedAt && checkpointCreatedAt > run.finishedAt) return 0
+// every call of its turn, so neither is taken. `window` is the one a CLI gave that run, on its plan.
+async function measuredContext(ctx: RunContext, run: ListedRun | undefined, checkpointCreatedAt: string | undefined): Promise<MeasuredContext> {
+    if (!run?.finishedAt || run.model !== ctx.model) return { tokens: 0 }
+    if (checkpointCreatedAt && checkpointCreatedAt > run.finishedAt) return { tokens: 0 }
     const gauge = run.usageJson ? (JSON.parse(run.usageJson) as { context?: ContextOccupancy }).context : undefined
-    if (gauge) return gauge.usedTokens
-    if (run.provider && CLI_PROVIDERS.has(run.provider as Provider)) return 0
+    if (gauge) return { tokens: gauge.usedTokens, window: run.provider === ctx.provider ? gauge.maxTokens : undefined }
+    if (run.provider && CLI_PROVIDERS.has(run.provider as Provider)) return { tokens: 0 }
     const step = await lastConversationStep(ctx.agent.id, run.id)
-    return (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0)
+    return { tokens: (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0) }
 }
 
 // How long a provider keeps a conversation in its cache: an hour (`agents/caching.ts`).
@@ -366,13 +368,14 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
     const exists = (path: string) => existsSync(join(workspaceDir(agentId), path))
     const { messages: working, lastTurnChars } = withSavedResultsAsPointers(whole, { exists, keepLastTurn })
 
-    const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
+    // An idle conversation is measured on the run that just ended: the one a turn starting would leave aside.
+    const previous = await latestFinishedRun(agentId, ctx.sessionId, idle ? undefined : ctx.runId).catch(() => undefined)
+    const lastSent = await measuredContext(ctx, previous, cp?.createdAt).catch((): MeasuredContext => ({ tokens: 0 }))
+    const contextWindow = Math.min(runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection), lastSent.window ?? Infinity)
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
-    // An idle conversation is measured on the run that just ended: the one a turn starting would leave aside.
-    const previous = await latestFinishedRun(agentId, ctx.sessionId, idle ? undefined : ctx.runId).catch(() => undefined)
-    const measured = (await measuredContextTokens(ctx, previous, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
+    const measured = lastSent.tokens - Math.ceil(lastTurnChars / charsPerToken)
     const estimated = estimateTokens(working, system, toolChars, charsPerToken)
     const trigger = idle ? Math.max(threshold * COMPACTION_IDLE_THRESHOLD_SHARE, COMPACTION_IDLE_MIN_TOKENS) : threshold
     if (Math.max(measured, estimated) < trigger) return working

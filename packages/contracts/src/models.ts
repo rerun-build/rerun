@@ -53,7 +53,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     fable: 1_000_000,
     opus: 1_000_000,
     sonnet: 1_000_000,
-    haiku: 200_000,
+    haiku: 1_000_000,
     'gpt-6.3-astra': 922_000,
     'gpt-6.2-astra': 922_000,
     'gpt-6.2-sol': 922_000,
@@ -140,6 +140,27 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     ...Object.fromEntries(Object.entries(KIMI_MODELS).map(([id, model]) => [kimiModelId(id), model.window])),
 }
 
+// The models Claude Code serves their million tokens without the `[1m]` suffix, and the aliases that
+// resolve to them (`modelUsage.contextWindow` of client 2.1.355, read 2027-01-01).
+const CLAUDE_NATIVE_1M: ReadonlySet<string> = new Set([
+    'claude-fable-5-2',
+    'claude-fable-5-1',
+    'claude-fable-5',
+    'claude-opus-5-6',
+    'claude-opus-5-5',
+    'claude-opus-5',
+    'claude-opus-4-8',
+    'claude-opus-4-7',
+    'claude-sonnet-5-6',
+    'claude-sonnet-5-5',
+    'claude-sonnet-5',
+    'claude-haiku-5-5',
+    'fable',
+    'opus',
+    'sonnet',
+    'haiku',
+])
+
 // A CLI provider does not serve the model's own window: it serves whatever its client allows on
 // the signed-in plan, which is far smaller. Codex caps every model it serves at 272k and fills
 // only 95% of it, whatever the model's API limit. Read from `context_window` in its own
@@ -147,9 +168,8 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
 // gap is what decides whether compaction runs, and a window declared 4x too large means it never
 // does, so a session grows until the CLI stops answering with no error to show for it.
 //
-// Claude serves 200k on a subscription whatever the model's API window, and 1M only on the ids
-// that ask for it. The engine switches the CLI's own compaction off (one compaction, Rerun's), so
-// this budget is the only thing that keeps a session inside the window.
+// Claude serves 1M on a subscription to its recent models and to the `[1m]` ids, 200k to the others.
+// A model this build does not know counts for 200k until it is listed in `CLAUDE_NATIVE_1M`.
 //
 // The Grok subscription serves 256k of the 500k its models take (`context_window` of its
 // `/v1/models`, read 2026-11-26), the larger one only to a client that asks for it.
@@ -162,7 +182,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
 // so a session compacts before Kimi refuses it ("exceeded model token limit") or compacts it on its own.
 const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     codex: () => 272_000,
-    claude: id => (id.endsWith('[1m]') ? 1_000_000 : 200_000),
+    claude: id => (id.endsWith('[1m]') || CLAUDE_NATIVE_1M.has(id) ? 1_000_000 : 200_000),
     grok: () => 256_000,
     antigravity: () => 500_000,
     kimi: () => 240_000,

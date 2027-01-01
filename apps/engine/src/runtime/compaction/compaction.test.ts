@@ -3,7 +3,7 @@ import { createAnthropic } from '@ai-sdk/anthropic'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
 import { generateText, type LanguageModel, type ModelMessage } from 'ai'
-import { UNKNOWN_MODEL_CONTEXT_WINDOW, modelContextWindow } from '@rerun/contracts'
+import { DEFAULT_CONNECTION_MODELS, UNKNOWN_MODEL_CONTEXT_WINDOW, modelContextWindow } from '@rerun/contracts'
 import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens } from './estimate.js'
 import { tailStartIndex } from './split.js'
@@ -56,6 +56,13 @@ describe('compactionThreshold', () => {
         expect(COMPACTION_CLI_MAX_TRIGGER_TOKENS).toBe(200_000)
     })
 
+    // A model added to the picker without its window would be summarised at 150K without a word (RER-2116).
+    it('compacts every Claude model of the picker at 200K, but those a plan serves 200K', () => {
+        const servedAt200K = ['claude-sonnet-4-6', 'claude-haiku-4-5']
+        const compactedEarlier = DEFAULT_CONNECTION_MODELS.claude.filter(model => compactionThreshold(runContextWindow(model, 'claude'), 'claude', model) < COMPACTION_CLI_MAX_TRIGGER_TOKENS)
+        expect(compactedEarlier).toEqual(servedAt200K)
+    })
+
     // Kimi serves 256K on the tiers below Pro and cannot say which tier an account is on: every Kimi
     // model runs in Rerun's 240K window, compacted well before Kimi refuses it ("exceeded model token limit").
     it('compacts a Kimi model under the smallest window a Kimi tier serves', () => {
@@ -79,7 +86,7 @@ describe('compactionThreshold', () => {
         expect(compactionThreshold(922_000, 'rerun', 'rerun-max')).toBe(90_000)
         expect(compactionThreshold(1_000_000, 'openrouter', 'anthropic/claude-haiku-5.5')).toBe(90_000)
         expect(compactionThreshold(1_000_000, 'anthropic', 'claude-haiku-5-5')).toBe(90_000)
-        expect(compactionThreshold(200_000, 'claude', 'claude-haiku-5-5')).toBe(150_000)
+        expect(compactionThreshold(1_000_000, 'claude', 'claude-haiku-5-5')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(1_000_000, 'openrouter', 'anthropic/claude-sonnet-5.5')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
         // A box provisioned before the alias names the id it had then: the hub serves it as Balanced.
         expect(compactionThreshold(922_000, 'rerun', 'qwen/qwen3.7-max')).toBe(90_000)
@@ -422,11 +429,14 @@ describe('modelContextWindow', () => {
         expect(modelContextWindow('gpt-5.6-sol', 'openai')).toBe(872_000)
     })
 
-    it('caps claude to what a subscription serves, since the engine owns its compaction', () => {
-        expect(modelContextWindow('claude-opus-5', 'claude')).toBe(200_000)
-        expect(modelContextWindow('claude-opus-5', 'anthropic')).toBe(1_000_000)
-        expect(modelContextWindow('claude-opus-5-5', 'claude')).toBe(200_000)
-        expect(modelContextWindow('claude-opus-5-5', 'anthropic')).toBe(1_000_000)
+    it('gives a claude model the window a subscription serves it, the cautious one when it is unknown', () => {
+        expect(modelContextWindow('claude-opus-5-6', 'claude')).toBe(1_000_000)
+        expect(modelContextWindow('opus', 'claude')).toBe(1_000_000)
+        expect(modelContextWindow('haiku', 'claude')).toBe(1_000_000)
+        expect(modelContextWindow('claude-sonnet-4-6', 'claude')).toBe(200_000)
+        expect(modelContextWindow('claude-sonnet-4-6', 'anthropic')).toBe(1_000_000)
+        expect(modelContextWindow('claude-haiku-4-5', 'claude')).toBe(200_000)
+        expect(modelContextWindow('claude-nova-9', 'claude')).toBe(200_000)
     })
 
     it('keeps the 1M window on the claude ids that ask for it', () => {

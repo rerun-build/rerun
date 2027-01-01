@@ -133,6 +133,21 @@ describe('prepareRunHistory', () => {
         expect(state.saved).toHaveLength(0)
     })
 
+    // RER-2116: Claude Code serves Opus 5.6 a million tokens without the `[1m]` suffix, and Rerun took it for 200K.
+    it.each([
+        { model: 'claude-opus-5-6', usedTokens: 160_000, maxTokens: 1_000_000, summaries: 0 },
+        { model: 'claude-opus-5-6', usedTokens: 201_000, maxTokens: 1_000_000, summaries: 1 },
+        { model: 'claude-opus-5-6', usedTokens: 160_000, maxTokens: 200_000, summaries: 1 },
+        { model: 'claude-sonnet-4-6', usedTokens: 160_000, maxTokens: 1_000_000, summaries: 1 },
+    ])('on a Claude plan, writes $summaries summary of a conversation of $usedTokens tokens out of $maxTokens on $model', async ({ model, usedTokens, maxTokens, summaries }) => {
+        state.rows = Array.from({ length: 13 }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', `${i}`.padEnd(CHUNK, '.')))
+        state.lastRun = { id: 'run-1', model, provider: 'claude', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ context: { usedTokens, maxTokens } }) }
+
+        await prepareRunHistory(context(model, { provider: 'claude' }).ctx, 'system')
+
+        expect(state.saved).toHaveLength(summaries)
+    })
+
     // RER-954, a Codex coworker of a customer (04/12/2026): a resumed thread replays its whole history and
     // ignores the summary, so five summaries were paid while its context kept climbing to 446K.
     describe('a Codex thread', () => {
