@@ -839,7 +839,6 @@ insert into storage.buckets (id, name, public) values
 ('expert-photos', 'expert-photos', true),
 ('landing-media', 'landing-media', true),
 ('organization-icons', 'organization-icons', true),
-('published', 'published', false),
 ('service-icons', 'service-icons', true),
 ('template-media', 'template-media', true),
 ('user-avatars', 'user-avatars', true),

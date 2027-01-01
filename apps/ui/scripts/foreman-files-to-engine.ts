@@ -1,13 +1,10 @@
 import { pathToFileURL } from 'node:url'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
-import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Database } from '@/app/api/database.types'
-import { buildBaseUrl } from '../lib/engine/base-url'
 import { EngineRequestError } from '../lib/engine/client/errors'
 import { agentFilesBase, listFiles, uploadFileStream } from '../lib/engine/client/files'
 import type { EngineConnection } from '../lib/engine/types'
 import { createServiceRoleClient } from '../supabase/serviceRole'
-import { selectMany } from '../supabase/supabase-helpers'
+import { bucketExists, deleteBucket, listBucket, machinesOf, type BucketObject, type Supabase } from './storage-to-engine'
 
 // Moves the files people attached to Chief of Staff conversations out of the `foreman-files` Storage
 // bucket, into the Chief of Staff's folder on each workspace's machine, then drops the bucket (RER-1804).
@@ -24,11 +21,7 @@ import { selectMany } from '../supabase/supabase-helpers'
 // are not on any machine either. Re-runnable: a file already on the machine is not written again.
 
 const BUCKET = 'foreman-files'
-const REMOVE_BATCH = 100
 
-type Supabase = SupabaseClient<Database>
-
-export type BucketObject = { key: string; size: number }
 export type ForemanFile = BucketObject & { workspaceId: number; dir: string; name: string }
 
 // `<workspace>/<member>/<conversation>/<path>`: the path is where the conversation's marker points,
@@ -60,38 +53,6 @@ export function purgeAllowed(steps: readonly MigrationStep[]): boolean {
 
 function filePath(file: Pick<ForemanFile, 'dir' | 'name'>): string {
     return file.dir ? `${file.dir}/${file.name}` : file.name
-}
-
-async function listBucket(supabase: Supabase, prefix = ''): Promise<BucketObject[]> {
-    const objects: BucketObject[] = []
-    for (let offset = 0; ; offset += 1000) {
-        const { data, error } = await supabase.storage.from(BUCKET).list(prefix, { limit: 1000, offset })
-        if (error) throw new Error(`Cannot list ${BUCKET}/${prefix}: ${error.message}`)
-        for (const entry of data) {
-            const key = prefix ? `${prefix}/${entry.name}` : entry.name
-            // A folder of Storage is a prefix, listed with no id.
-            if (entry.id === null) objects.push(...(await listBucket(supabase, key)))
-            else objects.push({ key, size: Number(entry.metadata?.size ?? 0) })
-        }
-        if (data.length < 1000) return objects
-    }
-}
-
-// The engine docker compose starts is recorded at its name on the Docker network, which the host this
-// script runs on does not resolve: it reaches that engine on the port compose publishes instead.
-export function reachableEngineUrl(host: string, env: Record<string, string | undefined>): string {
-    const baseUrl = buildBaseUrl(host)
-    const composeEngine = buildBaseUrl(env.RERUN_ENGINE_URL?.trim() || 'http://engine:3000')
-    return baseUrl === composeEngine ? `http://localhost:${env.RERUN_ENGINE_PORT?.trim() || 3001}` : baseUrl
-}
-
-async function machinesOf(supabase: Supabase, workspaceIds: number[]): Promise<Map<number, EngineConnection>> {
-    if (workspaceIds.length === 0) return new Map()
-    const { data, error } = await selectMany(supabase, 'engine_pool', ['claimed_by_workspace_id', 'engine_host', 'engine_api_key'] as const, { claimed_by_workspace_id: workspaceIds })
-    if (error) throw new Error(`Cannot read engine_pool: ${error.message}`)
-    return new Map(
-        (data ?? []).flatMap(row => (row.claimed_by_workspace_id && row.engine_host ? [[row.claimed_by_workspace_id, { baseUrl: reachableEngineUrl(row.engine_host, process.env), apiKey: row.engine_api_key, workspaceId: row.claimed_by_workspace_id }] as const] : [])),
-    )
 }
 
 const FOLDER = agentFilesBase(FOREMAN_AGENT_ID)
@@ -136,19 +97,17 @@ async function main(args: string[]): Promise<void> {
     const apply = purge || args.includes('--apply')
     const supabase = createServiceRoleClient()
 
-    const { data: bucket, error: bucketError } = await supabase.storage.getBucket(BUCKET)
-    if (!bucket) {
-        if (bucketError && !/not found/i.test(bucketError.message)) throw new Error(`Cannot read the ${BUCKET} bucket: ${bucketError.message}`)
+    if (!(await bucketExists(supabase, BUCKET))) {
         console.log(`No ${BUCKET} bucket here: nothing to move.`)
         return
     }
 
-    const objects = await listBucket(supabase)
+    const objects = await listBucket(supabase, BUCKET)
     const unreadable = objects.filter(object => !parseBucketKey(object))
     const files = objects.flatMap(object => parseBucketKey(object) ?? [])
     const byWorkspace = Map.groupBy(files, file => file.workspaceId)
-    const machines = await machinesOf(supabase, [...byWorkspace.keys()])
-    console.log(`${files.length} files in ${byWorkspace.size} workspaces, ${machines.size} of them with a machine.`)
+    const machines = await machinesOf(supabase)
+    console.log(`${files.length} files in ${byWorkspace.size} workspaces, ${[...byWorkspace.keys()].filter(id => machines.has(id)).length} of them with a machine.`)
     for (const object of unreadable) console.warn(`  not a conversation's file, left aside: ${object.key}`)
 
     const steps: MigrationStep[] = []
@@ -175,14 +134,8 @@ async function main(args: string[]): Promise<void> {
         process.exitCode = 1
         return
     }
-    const keys = objects.map(object => object.key)
-    for (let start = 0; start < keys.length; start += REMOVE_BATCH) {
-        const { error } = await supabase.storage.from(BUCKET).remove(keys.slice(start, start + REMOVE_BATCH))
-        if (error) throw new Error(`Cannot empty ${BUCKET}: ${error.message}`)
-    }
-    const { error } = await supabase.storage.deleteBucket(BUCKET)
-    if (error) throw new Error(`Cannot delete ${BUCKET}: ${error.message}`)
-    console.log(`Removed ${keys.length} files and the ${BUCKET} bucket.`)
+    await deleteBucket(supabase, BUCKET, objects)
+    console.log(`Removed ${objects.length} files and the ${BUCKET} bucket.`)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

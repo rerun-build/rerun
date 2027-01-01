@@ -317,6 +317,17 @@ cd apps/ui
 
 `--purge` deletes nothing until every file of a workspace with a server is on that server. The files of a workspace with no server go with the bucket.
 
+Up to the same date, published files were kept in a `published` Storage bucket. They now live on the workspace's server, and the links published before keep opening from the bucket until you bring them along. Once the engine runs the new version, run in this order:
+
+```bash
+cd apps/ui
+../engine/node_modules/.bin/tsx --env-file=../../.env scripts/published-to-engine.ts           # what it would do, and how much room it takes
+../engine/node_modules/.bin/tsx --env-file=../../.env scripts/published-to-engine.ts --apply   # copy, then serve each link from its server
+../engine/node_modules/.bin/tsx --env-file=../../.env scripts/published-to-engine.ts --purge   # delete the bucket
+```
+
+`--purge` refuses until every link of a workspace with a server is on that server. The links of a workspace with no server stop opening, until their file is published again.
+
 <Note>
   The values starting with `NEXT_PUBLIC_` are baked into the app when it is built. So is `ADMIN_EMAILS`. After changing one, rebuild with `docker compose up -d --build`. Other values only need `docker compose up -d`.
 </Note>
