@@ -1,9 +1,10 @@
 'use client'
 
+import { PendingFileThumb } from '@/components/chat/PendingFileThumb'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { UploadItem } from '@/hooks/useFileUploads'
 import { formatBytes } from '@/lib/files/format'
-import { FileIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
+import { RefreshCwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { FileUIPart } from 'ai'
 import { useLocale, useTranslations } from 'next-intl'
@@ -56,20 +57,13 @@ function Thumb({ item, tilt, onRemove, onRetry }: { item: StackedAttachment; til
     const fileName = file.filename ?? t('fileFallback')
     const failed = upload?.status === 'error'
     const pending = !failed && upload?.status !== 'done'
-    const isImage = file.mediaType?.startsWith('image/') && file.url
 
     return (
         <Tooltip>
             <TooltipTrigger asChild>
                 <div className={cn('group/thumb relative -ms-2 size-8 shrink-0 transition-[rotate] duration-200 first:ms-0 hover:z-10 hover:rotate-0', tilt)}>
-                    <div className={cn('relative size-full overflow-hidden rounded-md border border-foreground/15 bg-muted shadow-md shadow-black/30', failed && 'border-destructive/70')}>
-                        {isImage ? (
-                            <img src={file.url} alt={file.filename ?? ''} className="size-full object-cover" />
-                        ) : (
-                            <span className="flex size-full items-center justify-center text-muted-foreground">
-                                <FileIcon className="size-3.5" />
-                            </span>
-                        )}
+                    <div className={cn('relative size-full overflow-hidden rounded-md border border-foreground/15 bg-muted text-muted-foreground shadow-md shadow-black/30', failed && 'border-destructive/70')}>
+                        <PendingFileThumb file={file} iconClassName="size-3.5" />
 
                         {pending && (
                             <span className="absolute inset-0 bg-background/50">

@@ -43,12 +43,12 @@ function toFilePart(file: File): AttachedFile['file'] {
         type: 'file',
         filename: file.name,
         mediaType: file.type,
-        url: file.type.startsWith('image/') ? URL.createObjectURL(file) : '',
+        url: URL.createObjectURL(file),
     }
 }
 
 function revokePreview(entry: AttachedFile) {
-    if (entry.file.url) URL.revokeObjectURL(entry.file.url)
+    URL.revokeObjectURL(entry.file.url)
 }
 
 export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES, questions, onSend, onCancel, disabled, inline, skippable, textareaRef, textareaProps }: QuestionFormProps) {

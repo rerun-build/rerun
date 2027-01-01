@@ -1,9 +1,10 @@
 'use client'
 
+import { PendingFileThumb } from '@/components/chat/PendingFileThumb'
 import { Progress } from '@/components/ui/progress'
 import type { UploadItem } from '@/hooks/useFileUploads'
 import { formatBytes, formatEta } from '@/lib/files/format'
-import { FileIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
+import { RefreshCwIcon, XIcon } from '@/lib/icons'
 import { GlassStatus } from '@rerun/ui/primitives'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { FileUIPart } from 'ai'
@@ -26,7 +27,6 @@ function progressLine(upload: UploadItem, t: ReturnType<typeof useTranslations<'
 export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAttachmentChipProps) {
     const t = useTranslations('chat.attachments')
     const locale = useLocale()
-    const isImage = file.mediaType?.startsWith('image/')
     const failed = upload?.status === 'error'
     const pending = upload != null && upload.status !== 'done' && upload.status !== 'error'
 
@@ -35,13 +35,9 @@ export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAtta
             {/* The success badge sits on the thumbnail's corner: in so short a chip, one more column pushes the
                 file name and the status line reads worse. */}
             <span className="relative shrink-0">
-                {isImage && file.url ? (
-                    <img src={file.url} alt={file.filename ?? ''} className="size-9 rounded-sm object-cover" />
-                ) : (
-                    <span className="flex size-9 items-center justify-center rounded-sm bg-muted text-muted-foreground">
-                        <FileIcon className="size-4" />
-                    </span>
-                )}
+                <span className="relative block size-9 overflow-hidden rounded-sm bg-muted text-muted-foreground ring-1 ring-foreground/10">
+                    <PendingFileThumb file={file} />
+                </span>
                 {upload?.status === 'done' && (
                     <span className="absolute -end-1 -top-1 rounded-full bg-background">
                         <GlassStatus />
