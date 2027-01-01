@@ -28,4 +28,43 @@ describe('secureStorage', () => {
         await secureStorage.removeItem('session')
         expect(mockStore.size).toBe(0)
     })
+
+    it('reads a session an older build kept, then writes the next one beside it', async () => {
+        mockStore.set('session', '2')
+        mockStore.set('session.0', 'old ')
+        mockStore.set('session.1', 'build')
+        expect(await secureStorage.getItem('session')).toBe('old build')
+
+        await secureStorage.setItem('session', 'n'.repeat(4000))
+        expect(await secureStorage.getItem('session')).toBe('n'.repeat(4000))
+        expect([...mockStore.keys()].sort()).toEqual(['session', 'session.b.0', 'session.b.1', 'session.b.2'])
+    })
+
+    it('keeps one copy only, however many times it is written', async () => {
+        for (const length of [4000, 1000, 6000, 10]) {
+            await secureStorage.setItem('session', 'x'.repeat(length))
+            expect(await secureStorage.getItem('session')).toBe('x'.repeat(length))
+            expect(mockStore.size).toBe(1 + Math.ceil(length / 1800))
+        }
+    })
+
+    it('answers a read asked during a write with the whole new value', async () => {
+        await secureStorage.setItem('session', 'a'.repeat(4000))
+        const write = secureStorage.setItem('session', 'b'.repeat(4000))
+        expect(await secureStorage.getItem('session')).toBe('b'.repeat(4000))
+        await write
+    })
+
+    it('keeps the last of two writes asked at once', async () => {
+        await Promise.all([secureStorage.setItem('session', 'a'.repeat(4000)), secureStorage.setItem('session', 'b'.repeat(2000))])
+        expect(await secureStorage.getItem('session')).toBe('b'.repeat(2000))
+    })
+
+    it('leaves nothing of a write that was cut short once removed', async () => {
+        await secureStorage.setItem('session', 'a'.repeat(4000))
+        mockStore.set('session.b.0', 'half')
+        mockStore.set('session.b.1', 'written')
+        await secureStorage.removeItem('session')
+        expect(mockStore.size).toBe(0)
+    })
 })
