@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { forwardMeetingTranscription } from '@/lib/meetings/transcription'
 import { transcribeAudio, transcribeCallTurn } from './transcribe'
 
 const NAMES = ['Executive Assistant', 'Linear', 'Folk', 'HubSpot']
 const audio = new Uint8Array([1])
+const HOSTS = { order: ['groq', 'deepinfra'], ignore: ['primeintellect'], allow_fallbacks: true }
 const upstream = vi.fn()
 
 function hears(text: string, avg_logprob = -0.3) {
@@ -24,11 +26,12 @@ afterEach(() => {
 })
 
 describe('what is said on a call', () => {
-    it('is transcribed with the names to expect, whichever provider answers', async () => {
+    it('is transcribed with the names to expect, which groq alone is given', async () => {
         const prompt = 'Executive Assistant, Linear, Folk, HubSpot'
         hears(' Ouvre Linear')
         expect(await transcribeCallTurn(audio, 'webm', NAMES, 'global')).toBe('Ouvre Linear')
-        expect(sent()).toMatchObject({ response_format: 'verbose_json', provider: { order: ['groq', 'primeintellect'], allow_fallbacks: true, options: { groq: { prompt }, primeintellect: { prompt } } } })
+        expect(sent()).toMatchObject({ response_format: 'verbose_json', provider: { ...HOSTS, options: { groq: { prompt } } } })
+        expect(Object.keys(sent().provider.options)).toEqual(['groq'])
         expect(sent()).not.toHaveProperty('names')
     })
 
@@ -72,6 +75,61 @@ describe('a voice message', () => {
     it('is transcribed as before', async () => {
         hears(' you', -1.2)
         expect(await transcribeAudio(audio, 'webm')).toBe('you')
-        expect(sent()).toEqual({ input_audio: { data: 'AQ==', format: 'webm' }, model: 'openai/whisper-large-v3-turbo', provider: { order: ['groq'], allow_fallbacks: true } })
+        expect(sent()).toEqual({ input_audio: { data: 'AQ==', format: 'webm' }, model: 'openai/whisper-large-v3-turbo', provider: HOSTS })
+    })
+})
+
+type Routing = { order?: string[]; ignore?: string[]; allow_fallbacks?: boolean }
+
+const WHISPER_HOSTS = ['groq', 'primeintellect', 'deepinfra']
+
+let saturatedHosts: string[] = []
+
+// OpenRouter while some hosts are saturated: it moves on from a 429, but a host's 400 is its final answer.
+function saturatedOpenRouter(_url: string, init: RequestInit): Promise<Response> {
+    const { order = [], ignore = [], allow_fallbacks = true }: Routing = JSON.parse(String(init.body)).provider ?? {}
+    const others = allow_fallbacks ? WHISPER_HOSTS.filter(host => !order.includes(host)) : []
+    const host = [...order, ...others].find(candidate => !saturatedHosts.includes(candidate) && !ignore.includes(candidate))
+    if (!host) return Promise.resolve(new Response('busy', { status: 429 }))
+    if (host === 'primeintellect') return Promise.resolve(Response.json({ error: { message: 'Invalid transcription request (audio).', code: 400 } }, { status: 400 }))
+    return Promise.resolve(Response.json({ text: ` Heard by ${host}. ` }))
+}
+
+describe('transcription while groq is saturated', () => {
+    const openRouter = vi.fn(saturatedOpenRouter)
+
+    beforeEach(() => {
+        saturatedHosts = ['groq']
+        vi.stubEnv('OPENROUTER_API_KEY', 'hub-key')
+        vi.stubGlobal('fetch', openRouter)
+        openRouter.mockClear()
+    })
+
+    afterEach(() => {
+        vi.unstubAllEnvs()
+        vi.unstubAllGlobals()
+    })
+
+    it('still hears a voice message of the desktop app', async () => {
+        expect(await transcribeAudio(new Uint8Array([1, 2, 3]), 'm4a')).toBe('Heard by deepinfra.')
+    })
+
+    it('never falls back on the host that refuses its recording, even with deepinfra saturated too', async () => {
+        saturatedHosts = ['groq', 'deepinfra']
+        await expect(transcribeAudio(new Uint8Array([1, 2, 3]), 'm4a')).rejects.toMatchObject({ code: 'transcriptionFailedBecause', params: { status: 429 } })
+    })
+
+    it('still hears what is said on a call', async () => {
+        expect(await transcribeCallTurn(new Uint8Array([1, 2, 3]), 'm4a', NAMES, 'global')).toBe('Heard by deepinfra.')
+    })
+
+    it('still hears a meeting', async () => {
+        const { response } = await forwardMeetingTranscription('hub-key', { input_audio: { data: 'UklGRg==', format: 'wav' } }, 'global')
+        expect(await response.json()).toMatchObject({ text: expect.stringContaining('deepinfra') })
+    })
+
+    it('leaves the choice of the host to OpenRouter on the Europe route', async () => {
+        await transcribeAudio(new Uint8Array([1, 2, 3]), 'm4a', undefined, 'eu').catch(() => undefined)
+        expect(JSON.parse(String(openRouter.mock.calls[0][1].body))).not.toHaveProperty('provider')
     })
 })

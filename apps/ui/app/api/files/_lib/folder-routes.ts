@@ -1,4 +1,4 @@
-import { LEGACY_UPLOAD_MAX_BYTES, MAX_UPLOAD_FILE_BYTES, readCapped } from '@rerun/contracts'
+import { LEGACY_UPLOAD_MAX_BYTES, MAX_UPLOAD_FILE_BYTES, readCapped, reportBestEffortFailure } from '@rerun/contracts'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
@@ -48,8 +48,10 @@ export async function uploadToFolder(req: Request, url: URL): Promise<Response> 
     }
     if (!req.body) return Response.json({ error: 'Expected the file bytes as the request body' }, { status: 400 })
 
+    let workspaceId: number | undefined
     try {
         const { conn, base } = await resolveUploadTarget(agentId, shared)
+        workspaceId = conn.workspaceId
 
         if (!(await engine.supportsStreamedUploads(conn))) {
             return await uploadThroughLegacyRoute(conn, base, { dir, name, size, req }, t)
@@ -68,7 +70,9 @@ export async function uploadToFolder(req: Request, url: URL): Promise<Response> 
             throw err
         }
     } catch (err) {
-        return uploadErrorResponse(err, name, t)
+        const response = uploadErrorResponse(err, name, t)
+        if (response.status === 502) reportBestEffortFailure(err, 'file not uploaded', { workspaceId, agentId, bytes: size })
+        return response
     }
 }
 

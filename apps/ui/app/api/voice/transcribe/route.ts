@@ -1,3 +1,5 @@
+import { reportBestEffortFailure } from '@rerun/contracts'
+
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { transcribeAudio, transcribeCallTurn } from '@/lib/ai/transcribe'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
         const region = await workspaceAiRegion(workspaceId)
         return Response.json({ text: names.length ? await transcribeCallTurn(audio, format, names, region) : await transcribeAudio(audio, format, undefined, region) })
     } catch (err) {
+        reportBestEffortFailure(err, 'voice message not transcribed', { workspaceId, format, bytes: audio.byteLength })
         return Response.json(refusalOf(err, 'transcriptionFailed'), { status: 502 })
     }
 }

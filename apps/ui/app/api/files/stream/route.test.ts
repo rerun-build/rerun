@@ -1,28 +1,33 @@
-import { LEGACY_UPLOAD_MAX_BYTES } from '@rerun/contracts'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { LEGACY_UPLOAD_MAX_BYTES, setBestEffortReporter } from '@rerun/contracts'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { FIFTY_MB, OVERSIZED_CHUNK_BYTES, oversizedRequest } from '@/test/oversized-body'
 
 const requirePermission = vi.hoisted(() => vi.fn())
-const engine = vi.hoisted(() => ({ streamed: false, uploaded: [] as File[] }))
+const engine = vi.hoisted(() => ({ streamed: false, uploaded: [] as File[], uploadFileStream: vi.fn() }))
 
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {} }))
 vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: vi.fn() }))
-vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k' }) }))
+vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k', workspaceId: 7 }) }))
 vi.mock('@/lib/engine/client', () => ({
     EngineUploadError: class EngineUploadError extends Error {
-        status = 500
+        status: number
+        constructor(status: number, body: string) {
+            super(body)
+            this.status = status
+        }
     },
     supportsStreamedUploads: async () => engine.streamed,
     forgetEngineCapabilities: vi.fn(),
-    uploadFileStream: vi.fn(),
+    uploadFileStream: engine.uploadFileStream,
     uploadFile: async (_conn: unknown, _base: string, file: File) => {
         engine.uploaded.push(file)
     },
 }))
 
 const { POST } = await import('./route')
+const { EngineUploadError } = await import('@/lib/engine/client')
 
 beforeEach(() => {
     engine.streamed = false
@@ -49,5 +54,33 @@ describe('POST /api/files/stream to a machine without the streamed route', () =>
         expect(requirePermission).toHaveBeenCalledWith('brain.edit')
         expect(await response.json()).toEqual({ path: 'reports/q3.csv', bytes: 8 })
         expect(engine.uploaded.map(file => file.name)).toEqual(['q3.csv'])
+    })
+})
+
+describe('POST /api/files/stream that fails', () => {
+    const report = vi.fn()
+    const sendVoiceAudio = () => POST(new Request('http://hub/api/files/stream?scope=shared&name=secret-voice.m4a&size=3', { method: 'POST', body: 'abc' }))
+
+    beforeEach(() => {
+        engine.streamed = true
+        report.mockClear()
+        setBestEffortReporter(report)
+    })
+
+    afterEach(() => setBestEffortReporter(null))
+
+    it('reports a machine that did not take the file, without its name', async () => {
+        const unreachable = new TypeError('fetch failed')
+        engine.uploadFileStream.mockRejectedValue(unreachable)
+
+        expect((await sendVoiceAudio()).status).toBe(502)
+        expect(report).toHaveBeenCalledExactlyOnceWith(unreachable, 'file not uploaded', { workspaceId: 7, agentId: null, bytes: 3 })
+    })
+
+    it('reports nothing when the machine is full, which the person is told', async () => {
+        engine.uploadFileStream.mockRejectedValue(new EngineUploadError(507, 'The machine is full.'))
+
+        expect((await sendVoiceAudio()).status).toBe(507)
+        expect(report).not.toHaveBeenCalled()
     })
 })
