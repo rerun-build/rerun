@@ -7,9 +7,8 @@ import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
 import { deleteVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { compileIntoVault } from '@/lib/vault/install'
 import { AppError } from '@/lib/i18n/action-error'
-import { type RegistryEntry, removeRegistryEntry, upsertRegistryEntry } from '@/lib/services/registry'
+import { removeRegistryEntry, upsertRegistryEntry } from '@/lib/services/registry'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
-import { syncAppConnector } from '@rerun/cloud/apps.server'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { searchDocs } from '@/lib/foreman/search-docs'
@@ -18,7 +17,7 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { dispatchHubTool } from './hub-dispatch.service'
 import { NoEngineError } from './no-engine-error'
 import { listCatalogServices } from './service-catalog.service'
-import { markComposioAuthorized, markServiceAuthorized, resetServiceConnection } from './service-sign-in.service'
+import { markServiceAuthorized, resetServiceConnection } from './service-sign-in.service'
 import { getServiceDetails, installService, installedFromRegistry, listInstalledServices, searchServices, uninstallService } from './services.service'
 
 const brands = vi.hoisted(() => new Map<number, string | null>())
@@ -468,28 +467,6 @@ describe('uninstallService', () => {
     })
 })
 
-describe('resetServiceConnection', () => {
-    const app = { appSlug: 'whatsapp', serverName: 'whatsapp_pro' }
-
-    it('keeps a paid app as it is while its coworker still holds accounts, its connector brought in line with them', async () => {
-        useRegistry({ services: { 'whatsapp-pro': entry({ status: 'needs_auth', app }) } })
-        vi.mocked(syncAppConnector).mockResolvedValue(2)
-
-        await expect(resetServiceConnection('agent', 'whatsapp-pro')).resolves.toEqual({ mode: 'auth', app })
-        expect(vi.mocked(syncAppConnector).mock.calls.at(-1)?.slice(1)).toEqual(['agent', 'whatsapp'])
-        expect(upsertRegistryEntry).not.toHaveBeenCalled()
-    })
-
-    it('sends a coworker with no account back to the picker', async () => {
-        useRegistry({ services: { 'whatsapp-pro': entry({ status: 'active', app: { ...app, accountLabel: 'Shop' } }) } })
-        vi.mocked(syncAppConnector).mockResolvedValue(0)
-
-        await expect(resetServiceConnection('agent', 'whatsapp-pro')).resolves.toEqual({ mode: 'auth', app })
-        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ status: 'needs_auth', app })
-        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3].app).not.toHaveProperty('accountLabel')
-    })
-})
-
 // A member who only uses the Box still sees the coworker's apps, and changes none of them.
 describe('access level', () => {
     const MEMBER = { kind: 'user', userId: 'user-1', workspaceId: 7, role: 'member', boxScope: 'all' } as const
@@ -539,63 +516,5 @@ describe('search_docs', () => {
     it('refuses a search without a query', async () => {
         await expect(dispatchHubTool('agent', 'search_docs', {}, 7)).rejects.toThrow('query')
         expect(searchDocs).not.toHaveBeenCalled()
-    })
-})
-
-describe('markComposioAuthorized', () => {
-    const gmailEntry = (over: Partial<RegistryEntry> = {}) => entry({ status: 'needs_auth', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_old', accountLabel: 'a@example.com' }, label: 'a@example.com', ...over })
-
-    it('names the account after the email its sign-in read', async () => {
-        useRegistry({ services: { gmail: gmailEntry() } })
-        await markComposioAuthorized('agent', 'gmail', 'ca_new', 'b@example.com')
-
-        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ status: 'active', label: 'b@example.com', composio: { connectedAccountId: 'ca_new', accountLabel: 'b@example.com' } })
-    })
-
-    it('drops the email of the account it replaced when the new one cannot be named', async () => {
-        useRegistry({ services: { gmail: gmailEntry() } })
-        await markComposioAuthorized('agent', 'gmail', 'ca_new')
-
-        const written = vi.mocked(upsertRegistryEntry).mock.calls[0][3]
-        expect(written).not.toHaveProperty('label')
-        expect(written.composio).not.toHaveProperty('accountLabel')
-        expect(patchVaultItem).not.toHaveBeenCalled()
-    })
-
-    it('clears it on the Vault entry the coworker borrows, which a registry write cannot', async () => {
-        useRegistry({ services: { gmail: gmailEntry({ vaultItemId: 'item-1' }) } })
-        await markComposioAuthorized('agent', 'gmail', 'ca_new')
-
-        expect(patchVaultItem).toHaveBeenCalledWith({}, 'item-1', { label: null })
-    })
-
-    it('keeps a numbered name when the new account cannot be named', async () => {
-        useRegistry({ services: { 'gmail@k3x9ab': gmailEntry({ label: 'Gmail 2', composio: { toolkit: 'gmail', serverName: 'gmail-k3x9ab' } }) } })
-        await markComposioAuthorized('agent', 'gmail@k3x9ab', 'ca_new')
-
-        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ label: 'Gmail 2' })
-        expect(patchVaultItem).not.toHaveBeenCalled()
-    })
-})
-
-// The web's MCP sign-in marks an app active once its token is on the box. A Composio or managed app is
-// marked by what verified its own account: its registry entry is a file the coworker can write, so an
-// MCP sign-in of the same key never makes it act.
-describe('markServiceAuthorized', () => {
-    it('activates an MCP app waiting for its sign-in', async () => {
-        useRegistry({ services: { notion: entry({ status: 'needs_auth' }) } })
-        await markServiceAuthorized('agent', 'notion')
-
-        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ status: 'active' })
-    })
-
-    it.each([
-        ['Composio', { composio: { toolkit: 'gmail', serverName: 'gmail' } }],
-        ['managed', { managed: { provider: 'typeform', serverName: 'typeform' } }],
-    ])('leaves a %s app as it is', async (_kind, over) => {
-        useRegistry({ services: { app: entry({ status: 'needs_auth', ...(over as Partial<RegistryEntry>) }) } })
-        await markServiceAuthorized('agent', 'app')
-
-        expect(upsertRegistryEntry).not.toHaveBeenCalled()
     })
 })

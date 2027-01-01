@@ -5,9 +5,8 @@ import Svg, { Path } from 'react-native-svg'
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 
-// The marks of the web (packages/ui/src/beams/provider-icons.tsx), from the same paths.
-// Rerun is the app icon, Claude, Anthropic and Google
-// keep their brand colours, OpenAI, OpenRouter, OpenCode, xAI and Moonshot follow the text colour so they read in both
+// The marks of the web (packages/ui/src/beams/provider-icons.tsx), from the same paths. Rerun is the app icon,
+// Claude, Anthropic and Google keep their brand colours, the others follow the text colour so they read in both
 // themes. The subscription wears the Claude burst, the API keeps the Anthropic wordmark.
 const APP_ICON = require('../../../assets/images/icon.png')
 // iOS's continuous corner, the share of the side the app icon's own rounding takes.

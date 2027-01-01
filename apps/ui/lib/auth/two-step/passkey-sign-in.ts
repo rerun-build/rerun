@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { errorMessage } from '@rerun/contracts'
+import { errorMessage, isUuid } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { openSessionFor, type OpenedSession } from '@/lib/auth/open-session'
 import { claimAttempt } from '@/lib/rate-limit/attempts'
@@ -18,8 +18,6 @@ import { readTwoStep, writeTwoStep } from './store'
 const CHALLENGE_TTL_MS = 5 * 60 * 1000
 // Longer than the challenge lives, so the record that it was spent outlasts it.
 const SPENT_WINDOW_SECONDS = CHALLENGE_TTL_MS / 1000 + 60
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // The challenge carries its own expiry, sealed by the hub: nothing is written when it is asked for, so
 // the browser can ask for one on every visit of the sign-in page.
@@ -50,7 +48,7 @@ export async function passkeyAloneOptions(): Promise<PublicKeyCredentialRequestO
 function accountOfHandle(userHandle: string | undefined): string | null {
     if (!userHandle) return null
     const userId = Buffer.from(userHandle, 'base64url').toString('utf8')
-    return UUID_PATTERN.test(userId) ? userId : null
+    return isUuid(userId) ? userId : null
 }
 
 export type PasskeyAloneSignIn = { ok: true; session: OpenedSession } | { ok: false; reason: 'refused' | 'too_many' }

@@ -4,8 +4,8 @@ import { type RegistryEntry, type ServiceRegistry, readRegistry } from '@/lib/se
 import { type SupabaseResolver, fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
-// What every test of services.service stands on: the mocked engine, Vault, registry and paid apps, and a
-// fake Supabase that serves the catalog below. Imported before ./services.service, so its mocks apply to it.
+// What every test of services.service and service-sign-in.service stands on: the mocked engine, Vault, registry and paid apps, and a
+// fake Supabase that serves the catalog below. Imported before the service, so its mocks apply to it.
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))

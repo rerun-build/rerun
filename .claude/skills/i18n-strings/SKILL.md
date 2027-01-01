@@ -28,7 +28,8 @@ picked up by `pnpm i18n:translate`, which regenerates `messages/<locale>/index.t
 - The key names the role of the string (`composer.placeholder`), never its words.
 - A whole sentence is one key. Never `t('a') + name + t('b')`: the word order changes between languages.
 - Rich text uses tags: `"Read the <link>docs</link>"` with `t.rich('key', { link: chunks => <a>{chunks}</a> })`.
-- `_context` explains an ambiguous string to the translator (a button vs a title, what a variable holds).
+- `_context` explains an ambiguous string to the translator (a button vs a title, what a variable holds). Its path names
+  one string, or a group (`composer`) when it holds for all of its strings.
 - No em dash, ever, in any language.
 
 ## 3. Use it
