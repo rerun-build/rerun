@@ -296,17 +296,13 @@
     },
     "credit": {
         "title": "Kredi",
-        "reserve": "Rezervde",
         "add": "Kredi ekle",
-        "takeBack": "Geri al",
         "reserveEmpty": "Rezerv boş",
         "workspaceEmpty": "Bu çalışma alanında kredi kalmadı",
-        "nothingToTakeBack": "Hiçbir çalışma alanında kredi kalmadı",
-        "noWorkspace": "Önce bir çalışma alanı oluşturun",
         "history": "Geçmiş",
         "loadMore": "Daha fazla göster",
         "kinds": {
-            "purchase": "Satın alınan kredi",
+            "purchase": "Satın alınan krediler",
             "adjustment": "Düzeltme",
             "allocation": "Eklendi: {workspace}",
             "take_back": "Geri alındı: {workspace}"
@@ -314,14 +310,10 @@
         "deletedWorkspace": "silinmiş bir çalışma alanı",
         "reversed": "Gerçekleşmedi",
         "reversal": "Rezerve döndü",
-        "empty": {
-            "title": "Henüz hareket yok",
-            "description": "Satın aldığınız, aktardığınız ve geri aldığınız kredi burada görünür."
-        },
         "dialog": {
             "allocateTitle": "Kredi ekle",
             "allocateDescription": "Rezervinizden bir çalışma alanına.",
-            "takeBackTitle": "Kredi geri al",
+            "takeBackTitle": "Kredileri geri al",
             "takeBackDescription": "Bir çalışma alanından rezervinize.",
             "workspace": "Çalışma alanı",
             "workspacePlaceholder": "Bir çalışma alanı seçin",
@@ -332,7 +324,7 @@
             "tooMuchReserve": "Rezervinizde {count, plural, one {# kredi} other {# kredi}} var",
             "tooMuchWorkspace": "En fazla {count, plural, one {# kredi} other {# kredi}} geri alınabilir",
             "allocate": "{count, plural, =0 {Kredi ekle} one {# kredi ekle} other {# kredi ekle}}",
-            "takeBack": "{count, plural, =0 {Kredi geri al} one {# kredi geri al} other {# kredi geri al}}"
+            "takeBack": "{count, plural, =0 {Kredileri geri al} one {# krediyi geri al} other {# krediyi geri al}}"
         },
         "tookLess": "{count, plural, =0 {Geri alınacak kredi kalmamıştı} one {Geri alınacak yalnızca # kredi kalmıştı} other {Geri alınacak yalnızca # kredi kalmıştı}}",
         "withClients": "Müşterilerde",
@@ -342,40 +334,167 @@
         "amountLabel": "Eklenecek kredi",
         "more": "Daha fazla",
         "columns": {
-            "workspace": "Çalışma alanı",
-            "lasts": "Süre",
+            "workspace": "Müşteri",
             "has": "Mevcut",
             "give": "Aktar",
-            "then": "Sonra"
+            "then": "Sonra",
+            "movement": "Hareket",
+            "by": "Yapan",
+            "note": "Not",
+            "date": "Tarih"
         },
-        "hasAndLasts": "{amount}, {runway}",
-        "give": "{name} için kredi",
-        "giveAll": "{count, plural, one {# kredi aktar} other {# kredi aktar}}",
+        "give": "Krediler: {name}",
+        "giveAll": "{count, plural, =0 {Kredi ver} one {# kredi ver} other {# kredi ver}}",
         "clear": "Temizle",
         "tooMuch": "Rezervi aşıyor",
         "notGiven": "{count, plural, one {# çalışma alanı kredisini alamadı} other {# çalışma alanı kredisini alamadı}}",
         "buy": {
-            "action": "Kredi satın al",
-            "title": "Kredi satın al",
-            "description": "Rezervinize gider, sonra siz dağıtırsınız.",
+            "action": "Kredi satın alın",
+            "title": "Kredi satın alın",
+            "description": "Rezervinize eklenir, sonra siz dağıtırsınız.",
             "credits": "{count, plural, one {# kredi} other {# kredi}}",
             "other": "Diğer",
             "from": "{price} ve üzeri",
             "amountLabel": "Dolar cinsinden tutar",
             "goesToReserve": "Rezervinize gider",
-            "dueToday": "Bugün ödenecek, vergi hariç",
-            "footnote": "Tek seferlik ödeme. Kredinin süresi dolmaz.",
+            "dueToday": "Bugün ödenecek, vergiler hariç",
+            "footnote": "Bir kez ödenir. Krediler süresiz geçerlidir.",
             "cancel": "İptal",
             "pay": "Stripe’ta {price} öde",
             "atLeast": "En az {price}",
             "atMost": "En fazla {price}",
             "emptyTitle": "Rezerviniz boş",
-            "emptyBody": "Kredi satın alın, sonra çalışma alanlarınıza verin.",
-            "first": "Önce kredi satın alın",
-            "forWorkspace": "Rezerviniz boş. {workspace} için kredi vermek üzere kredi satın alın.",
-            "addedTitle": "Kredi rezervinize eklendi",
-            "addedBody": "{count, plural, one {# kredi vermeye hazır.} other {# kredi vermeye hazır.}}"
-        }
+            "emptyBody": "Kredi satın alın, sonra müşterilerinize verin.",
+            "forWorkspace": "Rezerviniz boş. Kredi vermek için satın alın: {workspace}.",
+            "addedTitle": "Krediler rezervinize eklendi",
+            "addedBody": "{count, plural, one {# kredi vermeye hazır.} other {# kredi vermeye hazır.}}",
+            "emptyFor": "{name}: coworker'lar duraklatıldı. Kredi satın alıp kredi verin."
+        },
+        "details": "Ayrıntıları gör",
+        "takeBackCredits": "Kredileri geri al",
+        "moreFor": "Diğer seçenekler: {name}",
+        "gauge": "Kredilerin yeteceği süre: {name}",
+        "search": "Müşteri bul",
+        "noMatch": "“{query}” ile eşleşen müşteri yok.",
+        "noneHere": "Burada müşteri yok.",
+        "notReady": "Canlıya geçince kredi ekleyin.",
+        "historyLine": "Alınan, verilen, geri alınan.",
+        "info": "{credits} kredi = {price}, vergiler hariç. Bir kez ödenir, süresiz geçerlidir. Seçtiğiniz müşterilere verin, kullanmadıklarını geri alın. Kendi yapay zekalarında veya sizin OpenRouter anahtarınızda müşteriler bunları Rerun yapay zekası dışındaki her şeyde harcar.",
+        "lead": {
+            "empty": "Kredi satın alın, müşterilerinize verin. Süresiz geçerlidir.",
+            "plan": "Rerun kredisi planınız başladığında açılır.",
+            "trial": "Rerun kredisi planınız başladığında açılır: {date}.",
+            "reserveEmpty": "Rezerviniz boş. Müşterilerinize yükleme için kredi satın alın.",
+            "unspent": "Müşterileriniz henüz kredi harcamadı.",
+            "long": "Bugünkü kullanımla rezerviniz aylarca yeter.",
+            "lasts": "{days, plural, =0 {Bugünkü kullanımla rezerviniz bir günden az yeter.} one {Bugünkü kullanımla rezerviniz yaklaşık # gün yeter.} other {Bugünkü kullanımla rezerviniz yaklaşık # gün yeter.}}"
+        },
+        "plan": {
+            "title": "Rerun kredisi planınız başladığında açılır.",
+            "until": "O zamana kadar test müşteriniz kendi Claude veya ChatGPT hesabıyla ya da OpenRouter anahtarınızla çalışır.",
+            "firstClient": "Ücretsiz denemeniz ilk müşterinizle başlar.",
+            "action": "Planımı şimdi başlat"
+        },
+        "filters": {
+            "label": "Müşterileri filtrele",
+            "all": "Tümü",
+            "needs": "Kredi gerekiyor",
+            "funded": "Kredisi yeterli",
+            "ownAi": "Kendi yapay zekası"
+        },
+        "line": {
+            "ownAi": "Kendi yapay zekasıyla çalışıyor · kredi verilmedi",
+            "ownAiSpent": "Kendi yapay zekasıyla çalışıyor · kredi kalmadı",
+            "unspent": "{count, plural, one {{amount} kredi · Henüz harcama yok} other {{amount} kredi · Henüz harcama yok}}",
+            "low": "{count, plural, one {{amount} kredi} other {{amount} kredi}} · {days, plural, =0 {Bir gün içinde biter} one {# gün içinde biter} other {# gün içinde biter}}",
+            "lasts": "{count, plural, one {{amount} kredi} other {{amount} kredi}} · {days, plural, one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}",
+            "long": "{count, plural, one {{amount} kredi · Aylarca yeter} other {{amount} kredi · Aylarca yeter}}"
+        },
+        "several": {
+            "action": "Birkaç müşteriye ver",
+            "title": "Birkaç müşteriye kredi ver",
+            "description": "Rezervinizden, tek seferde."
+        },
+        "firstClient": {
+            "title": "İlk müşterinizi kurun",
+            "line": "Bir müşteri çalışma alanı kurun ve markanız altında görün.",
+            "action": "Test müşterisi oluştur",
+            "trial": "Bu aşamada kart isteriz ve {days, plural, one {# gün} other {# gün}} boyunca ücret almayız.",
+            "ghostReserve": "Rezerviniz",
+            "ghostClient": "İlk müşteriniz",
+            "ghostLine": "Kredileri ve ne kadar yeteceği burada görünür."
+        },
+        "trial": {
+            "title": "Krediler planınızla başlar",
+            "line": "O zamana kadar {name} coworker'ları kendi Claude veya ChatGPT hesabıyla ya da sizin OpenRouter anahtarınızla çalışır.",
+            "steps": {
+                "buy": "Rezervinize {price} fiyatından başlayan krediler satın alın, vergiler hariç. Süresiz geçerlidir.",
+                "give": "Seçtiğiniz müşterilere verin.",
+                "spend": "Coworker'ları bunları Rerun'un yapay zeka ve veri araçlarında harcar."
+            },
+            "wait": "Ya da bekleyin: {date} tarihinde açılır."
+        },
+        "uses": {
+            "title": "Krediler nelere harcanır",
+            "lead": "Her araca ayrı abonelik yerine tek bakiye.",
+            "ai": {
+                "title": "Rerun yapay zekası",
+                "line": "Müşterilerinizin coworker'ları için Hızlı, Dengeli veya Akıllı. API anahtarı kurmaya gerek yok.",
+                "fast": "Hızlı",
+                "balanced": "Dengeli",
+                "smart": "Akıllı"
+            },
+            "leads": {
+                "title": "Lead ve veri",
+                "line": "Potansiyel müşteri, iş e-postası ve telefon bulun. Elinizdeki kişi ve şirketleri zenginleştirin.",
+                "peopleSearch": "Kişi arama",
+                "personProfiles": "Kişi profilleri",
+                "workEmails": "İş e-postaları",
+                "emailVerification": "E-posta doğrulama",
+                "phoneNumbers": "Telefon numaraları",
+                "companySearch": "Şirket arama",
+                "companyProfiles": "Şirket profilleri",
+                "lookalikes": "Benzer şirketler",
+                "jobs": "İş ilanları"
+            },
+            "seo": {
+                "title": "Google ve SEO",
+                "line": "Sıralama, Haritalar, anahtar kelime, backlink.",
+                "results": "Google sonuçları",
+                "maps": "Google Maps",
+                "localRankings": "Yerel sıralamalar",
+                "news": "Google News",
+                "volume": "Anahtar kelime hacmi",
+                "ideas": "Anahtar kelime fikirleri",
+                "trends": "Google Trends",
+                "backlinks": "Geri bağlantılar",
+                "authority": "Alan adı otoritesi"
+            },
+            "social": {
+                "title": "Sosyal medya verileri",
+                "line": "Instagram'dan LinkedIn'e kadar herkese açık her hesabın gönderileri, yorumları ve profilleri.",
+                "profiles": "Profiller",
+                "posts": "Gönderiler",
+                "comments": "Yorumlar",
+                "search": "Hesap arama"
+            },
+            "media": {
+                "title": "Görseller ve video",
+                "line": "İsteğe göre üretilen görseller, video klipler ve müzik.",
+                "images": "Görseller",
+                "edits": "Görsel düzenleme",
+                "clips": "Video klipler",
+                "sound": "Sesli klipler",
+                "music": "Film müzikleri"
+            }
+        },
+        "badge": {
+            "out": "Kredi tükendi",
+            "low": "Kredi az",
+            "funded": "Kredisi yeterli",
+            "ownAi": "Kendi yapay zekası"
+        },
+        "reserve": "Rezervde"
     },
     "team": {
         "title": "Ekip",
@@ -686,13 +805,6 @@
         "signIn": "Katılmak için {email} ile giriş yapın veya hesap oluşturun.",
         "expired": "Bu davetin süresi doldu. Ekibin bir sahibinden yeni bir davet göndermesini isteyin.",
         "failed": "Ekibe katılınamadı"
-    },
-    "runway": {
-        "empty": "Tükendi",
-        "unused": "Kullanılmadı",
-        "days": "{days, plural, one {# gün} other {# gün}}",
-        "long": "99+ gün",
-        "ownAi": "Kendi yapay zekâsı"
     },
     "alerts": {
         "outOfCredit": "Kredi tükendi, coworker'lar duraklatıldı",

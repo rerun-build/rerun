@@ -296,13 +296,9 @@
     },
     "credit": {
         "title": "Credit",
-        "reserve": "Dự trữ",
         "add": "Thêm credit",
-        "takeBack": "Thu hồi",
         "reserveEmpty": "Khoản dự trữ đã hết",
-        "workspaceEmpty": "Workspace này không còn credit",
-        "nothingToTakeBack": "Không workspace nào còn credit",
-        "noWorkspace": "Hãy tạo một workspace trước",
+        "workspaceEmpty": "Workspace này đã hết credit",
         "history": "Lịch sử",
         "loadMore": "Xem thêm",
         "kinds": {
@@ -314,10 +310,6 @@
         "deletedWorkspace": "một workspace đã xóa",
         "reversed": "Không thành công",
         "reversal": "Đã về lại khoản dự trữ",
-        "empty": {
-            "title": "Chưa có biến động nào",
-            "description": "Credit bạn mua, cấp và thu hồi sẽ hiện ở đây."
-        },
         "dialog": {
             "allocateTitle": "Thêm credit",
             "allocateDescription": "Từ khoản dự trữ của bạn sang một workspace.",
@@ -339,43 +331,170 @@
         "inReserve": "{amount} dự trữ",
         "leftInReserve": "Còn {amount} dự trữ",
         "becomes": "→ {amount}",
-        "amountLabel": "Credit cần thêm",
+        "amountLabel": "Số credit cần thêm",
         "more": "Thêm",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Dùng được",
+            "workspace": "Khách hàng",
             "has": "Hiện có",
             "give": "Cấp",
-            "then": "Sau đó"
+            "then": "Sau đó",
+            "movement": "Giao dịch",
+            "by": "Do",
+            "note": "Ghi chú",
+            "date": "Ngày"
         },
-        "hasAndLasts": "{amount}, {runway}",
         "give": "Credit cho {name}",
-        "giveAll": "{count, plural, other {Cấp # credit}}",
+        "giveAll": "{count, plural, =0 {Cấp credit} other {Cấp # credit}}",
         "clear": "Xóa",
         "tooMuch": "Nhiều hơn khoản dự trữ",
         "notGiven": "{count, plural, other {# workspace chưa nhận được credit}}",
         "buy": {
             "action": "Mua credit",
             "title": "Mua credit",
-            "description": "Credit vào khoản dự trữ của bạn, rồi bạn phân phát.",
+            "description": "Credit vào khoản dự trữ, rồi bạn phân phát.",
             "credits": "{count, plural, other {# credit}}",
             "other": "Khác",
             "from": "Từ {price}",
             "amountLabel": "Số tiền bằng đô la",
             "goesToReserve": "Vào khoản dự trữ của bạn",
-            "dueToday": "Thanh toán hôm nay, chưa gồm thuế",
-            "footnote": "Thanh toán một lần. Credit không bao giờ hết hạn.",
+            "dueToday": "Trả hôm nay, chưa gồm thuế",
+            "footnote": "Trả một lần. Credit không hết hạn.",
             "cancel": "Hủy",
             "pay": "Thanh toán {price} qua Stripe",
             "atLeast": "Tối thiểu {price}",
             "atMost": "Tối đa {price}",
             "emptyTitle": "Khoản dự trữ của bạn đã hết",
-            "emptyBody": "Hãy mua credit, rồi cấp cho các workspace của bạn.",
-            "first": "Hãy mua credit trước",
-            "forWorkspace": "Khoản dự trữ của bạn đã hết. Hãy mua credit để cấp cho {workspace}.",
-            "addedTitle": "Đã thêm credit vào khoản dự trữ của bạn",
-            "addedBody": "{count, plural, other {# credit đã sẵn sàng để cấp.}}"
-        }
+            "emptyBody": "Mua credit, rồi cấp cho khách hàng.",
+            "forWorkspace": "Khoản dự trữ đã hết. Mua credit để cấp cho {workspace}.",
+            "addedTitle": "Đã thêm credit vào khoản dự trữ",
+            "addedBody": "{count, plural, other {# credit đã sẵn sàng để cấp.}}",
+            "emptyFor": "Coworker của {name} đang tạm dừng. Mua credit rồi cấp cho họ."
+        },
+        "details": "Xem chi tiết",
+        "takeBackCredits": "Thu hồi credit",
+        "moreFor": "Thêm cho {name}",
+        "gauge": "Credit của {name} còn dùng được bao lâu",
+        "search": "Tìm khách hàng",
+        "noMatch": "Không có khách hàng nào khớp “{query}”.",
+        "noneHere": "Không có khách hàng nào.",
+        "notReady": "Thêm credit khi đã hoạt động.",
+        "historyLine": "Credit bạn mua, cấp và thu hồi.",
+        "info": "{credits} credit = {price}, chưa gồm thuế. Trả một lần, không hết hạn. Cấp cho khách hàng bạn chọn và thu hồi phần chưa dùng. Với AI riêng hoặc khóa OpenRouter của bạn, khách hàng dùng credit cho mọi thứ trừ AI của Rerun.",
+        "lead": {
+            "empty": "Mua credit rồi cấp cho khách hàng. Credit không hết hạn.",
+            "plan": "Credit Rerun mở khi gói của bạn bắt đầu.",
+            "trial": "Credit Rerun mở khi gói của bạn bắt đầu, vào {date}.",
+            "reserveEmpty": "Khoản dự trữ đã hết. Mua credit để nạp cho khách hàng.",
+            "unspent": "Khách hàng của bạn chưa dùng credit nào.",
+            "long": "Với mức dùng hiện tại, khoản dự trữ đủ nhiều tháng.",
+            "lasts": "{days, plural, =0 {Với mức dùng hiện tại, khoản dự trữ không đủ một ngày.} other {Với mức dùng hiện tại, khoản dự trữ đủ khoảng # ngày.}}"
+        },
+        "plan": {
+            "title": "Credit Rerun mở khi gói của bạn bắt đầu.",
+            "until": "Cho đến lúc đó, khách hàng thử nghiệm chạy bằng Claude hoặc ChatGPT của họ, hoặc khóa OpenRouter của bạn.",
+            "firstClient": "Bản dùng thử miễn phí bắt đầu cùng khách hàng đầu tiên.",
+            "action": "Bắt đầu gói ngay"
+        },
+        "filters": {
+            "label": "Lọc khách hàng",
+            "all": "Tất cả",
+            "needs": "Cần credit",
+            "funded": "Đủ credit",
+            "ownAi": "AI riêng"
+        },
+        "line": {
+            "ownAi": "Chạy bằng AI riêng · chưa cấp credit",
+            "ownAiSpent": "Chạy bằng AI riêng · hết credit",
+            "unspent": "{count, plural, other {{amount} credit · Chưa dùng}}",
+            "low": "{count, plural, other {{amount} credit}} · {days, plural, =0 {Hết trong một ngày} other {Hết sau # ngày}}",
+            "lasts": "{count, plural, other {{amount} credit}} · {days, plural, other {Còn khoảng # ngày}}",
+            "long": "{count, plural, other {{amount} credit · Đủ nhiều tháng}}"
+        },
+        "several": {
+            "action": "Cấp cho nhiều khách hàng",
+            "title": "Cấp credit cho nhiều khách hàng",
+            "description": "Từ khoản dự trữ, một lần."
+        },
+        "firstClient": {
+            "title": "Thiết lập khách hàng đầu tiên",
+            "line": "Thiết lập một workspace khách hàng và xem nó dưới thương hiệu của bạn.",
+            "action": "Tạo khách hàng thử nghiệm",
+            "trial": "Lúc đó chúng tôi hỏi thẻ và không tính phí trong {days, plural, other {# ngày}}.",
+            "ghostReserve": "Khoản dự trữ của bạn",
+            "ghostClient": "Khách hàng đầu tiên của bạn",
+            "ghostLine": "Credit và thời gian còn dùng được hiện ở đây."
+        },
+        "trial": {
+            "title": "Credit bắt đầu cùng gói của bạn",
+            "line": "Cho đến lúc đó, coworker của {name} chạy bằng Claude hoặc ChatGPT của họ, hoặc khóa OpenRouter của bạn.",
+            "steps": {
+                "buy": "Mua credit cho khoản dự trữ, từ {price}, chưa gồm thuế. Credit không hết hạn.",
+                "give": "Cấp cho khách hàng bạn chọn.",
+                "spend": "Coworker của họ dùng credit cho AI và công cụ dữ liệu của Rerun."
+            },
+            "wait": "Hoặc chờ: credit mở vào {date}."
+        },
+        "uses": {
+            "title": "Credit dùng để trả cho gì",
+            "lead": "Một số dư thay vì đăng ký từng công cụ.",
+            "ai": {
+                "title": "AI của Rerun",
+                "line": "Fast, Balanced hoặc Smart cho coworker của khách hàng. Không cần thiết lập khóa API.",
+                "fast": "Fast",
+                "balanced": "Balanced",
+                "smart": "Smart"
+            },
+            "leads": {
+                "title": "Lead và làm giàu",
+                "line": "Tìm khách hàng tiềm năng, email công việc và số điện thoại. Bổ sung thông tin cho liên hệ và công ty bạn có.",
+                "peopleSearch": "Tìm người",
+                "personProfiles": "Hồ sơ cá nhân",
+                "workEmails": "Email công việc",
+                "emailVerification": "Xác minh email",
+                "phoneNumbers": "Số điện thoại",
+                "companySearch": "Tìm công ty",
+                "companyProfiles": "Hồ sơ công ty",
+                "lookalikes": "Công ty tương tự",
+                "jobs": "Tin tuyển dụng"
+            },
+            "seo": {
+                "title": "Google và SEO",
+                "line": "Thứ hạng, tìm kiếm trên Maps, từ khóa và backlink.",
+                "results": "Kết quả Google",
+                "maps": "Google Maps",
+                "localRankings": "Thứ hạng địa phương",
+                "news": "Google News",
+                "volume": "Lượng tìm kiếm từ khóa",
+                "ideas": "Ý tưởng từ khóa",
+                "trends": "Google Trends",
+                "backlinks": "Backlink",
+                "authority": "Độ uy tín tên miền"
+            },
+            "social": {
+                "title": "Dữ liệu mạng xã hội",
+                "line": "Bài đăng, bình luận và hồ sơ của mọi tài khoản công khai, từ Instagram đến LinkedIn.",
+                "profiles": "Hồ sơ",
+                "posts": "Bài đăng",
+                "comments": "Bình luận",
+                "search": "Tìm tài khoản"
+            },
+            "media": {
+                "title": "Hình ảnh và video",
+                "line": "Hình ảnh, video ngắn và nhạc làm theo yêu cầu.",
+                "images": "Hình ảnh",
+                "edits": "Chỉnh sửa ảnh",
+                "clips": "Video ngắn",
+                "sound": "Video có âm thanh",
+                "music": "Nhạc nền"
+            }
+        },
+        "badge": {
+            "out": "Hết credit",
+            "low": "Sắp hết credit",
+            "funded": "Đủ credit",
+            "ownAi": "AI riêng"
+        },
+        "reserve": "Dự trữ"
     },
     "team": {
         "title": "Nhóm",
@@ -686,13 +805,6 @@
         "signIn": "Hãy đăng nhập hoặc tạo tài khoản bằng {email} để tham gia.",
         "expired": "Lời mời này đã hết hạn. Hãy nhờ chủ sở hữu đội gửi lời mời mới.",
         "failed": "Không thể tham gia đội"
-    },
-    "runway": {
-        "empty": "Hết",
-        "unused": "Chưa dùng",
-        "days": "{days, plural, other {# ngày}}",
-        "long": "99+ ngày",
-        "ownAi": "AI riêng"
     },
     "alerts": {
         "outOfCredit": "Hết credit, coworker đang tạm dừng",

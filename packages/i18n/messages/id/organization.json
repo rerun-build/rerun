@@ -296,13 +296,9 @@
     },
     "credit": {
         "title": "Kredit",
-        "reserve": "Di cadangan",
         "add": "Tambah kredit",
-        "takeBack": "Tarik kembali",
         "reserveEmpty": "Cadangan kosong",
-        "workspaceEmpty": "Kredit workspace ini habis",
-        "nothingToTakeBack": "Semua workspace habis",
-        "noWorkspace": "Buat workspace dulu",
+        "workspaceEmpty": "Kredit workspace ini sudah habis",
         "history": "Riwayat",
         "loadMore": "Selengkapnya",
         "kinds": {
@@ -314,14 +310,10 @@
         "deletedWorkspace": "workspace yang dihapus",
         "reversed": "Tidak berhasil",
         "reversal": "Kembali ke cadangan",
-        "empty": {
-            "title": "Belum ada pergerakan",
-            "description": "Kredit yang dibeli, diberikan, dan ditarik muncul di sini."
-        },
         "dialog": {
             "allocateTitle": "Tambah kredit",
             "allocateDescription": "Dari cadangan ke workspace.",
-            "takeBackTitle": "Tarik kembali kredit",
+            "takeBackTitle": "Tarik kredit",
             "takeBackDescription": "Dari workspace ke cadangan.",
             "workspace": "Workspace",
             "workspacePlaceholder": "Pilih workspace",
@@ -334,7 +326,7 @@
             "allocate": "Tambah {count, plural, =0 {kredit} other {# kredit}}",
             "takeBack": "Tarik {count, plural, =0 {kredit} other {# kredit}}"
         },
-        "tookLess": "{count, plural, =0 {Tidak ada kredit untuk ditarik} other {Hanya # kredit yang bisa ditarik}}",
+        "tookLess": "{count, plural, =0 {Tidak ada kredit tersisa untuk ditarik} =1 {Hanya # kredit tersisa untuk ditarik} other {Hanya # kredit tersisa untuk ditarik}}",
         "withClients": "Di klien",
         "inReserve": "{amount} di cadangan",
         "leftInReserve": "{amount} tersisa di cadangan",
@@ -342,40 +334,167 @@
         "amountLabel": "Kredit yang ditambahkan",
         "more": "Lainnya",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Cukup untuk",
+            "workspace": "Klien",
             "has": "Punya",
             "give": "Beri",
-            "then": "Lalu"
+            "then": "Lalu",
+            "movement": "Pergerakan",
+            "by": "Oleh",
+            "note": "Catatan",
+            "date": "Tanggal"
         },
-        "hasAndLasts": "{amount}, {runway}",
         "give": "Kredit untuk {name}",
-        "giveAll": "{count, plural, other {Beri # kredit}}",
+        "giveAll": "{count, plural, =0 {Beri kredit} other {Beri # kredit}}",
         "clear": "Kosongkan",
         "tooMuch": "Melebihi cadangan",
         "notGiven": "{count, plural, other {# workspace tidak menerima kreditnya}}",
         "buy": {
             "action": "Beli kredit",
             "title": "Beli kredit",
-            "description": "Masuk ke cadangan, lalu Anda bagikan.",
+            "description": "Kredit masuk ke cadangan Anda, lalu Anda bagikan.",
             "credits": "{count, plural, other {# kredit}}",
             "other": "Lainnya",
             "from": "Mulai {price}",
             "amountLabel": "Jumlah dalam dolar",
             "goesToReserve": "Masuk ke cadangan",
-            "dueToday": "Tagihan hari ini, sebelum pajak",
-            "footnote": "Bayar sekali. Kredit tidak kedaluwarsa.",
+            "dueToday": "Bayar hari ini, sblm pajak",
+            "footnote": "Sekali bayar, tak kedaluwarsa.",
             "cancel": "Batal",
             "pay": "Bayar {price} di Stripe",
             "atLeast": "Minimal {price}",
             "atMost": "Maksimal {price}",
             "emptyTitle": "Cadangan Anda kosong",
-            "emptyBody": "Beli kredit, lalu bagikan ke workspace.",
-            "first": "Beli kredit dulu",
-            "forWorkspace": "Cadangan kosong. Beli kredit untuk diberikan ke {workspace}.",
-            "addedTitle": "Kredit masuk ke cadangan",
-            "addedBody": "{count, plural, other {# kredit siap diberikan.}}"
-        }
+            "emptyBody": "Beli kredit, lalu berikan ke klien.",
+            "forWorkspace": "Cadangan Anda kosong. Beli kredit untuk memberikannya ke {workspace}.",
+            "addedTitle": "Kredit masuk ke cadangan Anda",
+            "addedBody": "{count, plural, other {# kredit siap diberikan.}}",
+            "emptyFor": "Coworker {name} dijeda. Beli kredit, lalu berikan."
+        },
+        "details": "Lihat detail",
+        "takeBackCredits": "Tarik kredit",
+        "moreFor": "Lainnya untuk {name}",
+        "gauge": "Berapa lama kredit {name} bertahan",
+        "search": "Cari klien",
+        "noMatch": "Tak ada klien “{query}”.",
+        "noneHere": "Tidak ada klien di sini.",
+        "notReady": "Tambah kredit setelah aktif.",
+        "historyLine": "Kredit yang Anda beli, berikan, dan tarik.",
+        "info": "{credits} kredit = {price}, belum termasuk pajak. Sekali bayar, tidak pernah kedaluwarsa. Berikan ke klien pilihan Anda dan tarik yang tidak terpakai. Dengan AI mereka sendiri atau kunci OpenRouter Anda, klien memakainya untuk semua hal kecuali AI Rerun.",
+        "lead": {
+            "empty": "Beli kredit, lalu berikan ke klien. Tidak pernah kedaluwarsa.",
+            "plan": "Kredit Rerun terbuka saat paket Anda dimulai.",
+            "trial": "Kredit Rerun terbuka saat paket Anda dimulai, pada {date}.",
+            "reserveEmpty": "Cadangan Anda kosong. Beli kredit untuk mengisi klien.",
+            "unspent": "Klien Anda belum memakai kredit.",
+            "long": "Cadangan cukup berbulan-bulan.",
+            "lasts": "{days, plural, =0 {Cadangan Anda cukup kurang dari sehari dengan pemakaian saat ini.} other {Cadangan Anda cukup sekitar # hari dengan pemakaian saat ini.}}"
+        },
+        "plan": {
+            "title": "Kredit Rerun terbuka saat paket Anda dimulai.",
+            "until": "Sampai saat itu, klien uji coba berjalan dengan Claude atau ChatGPT-nya sendiri, atau kunci OpenRouter Anda.",
+            "firstClient": "Uji coba gratis dimulai dengan klien pertama.",
+            "action": "Mulai paket sekarang"
+        },
+        "filters": {
+            "label": "Filter klien",
+            "all": "Semua",
+            "needs": "Perlu kredit",
+            "funded": "Kredit cukup",
+            "ownAi": "AI sendiri"
+        },
+        "line": {
+            "ownAi": "Berjalan di AI mereka sendiri · belum diberi kredit",
+            "ownAiSpent": "Berjalan di AI mereka sendiri · kredit habis",
+            "unspent": "{count, plural, other {{amount} kredit · Belum ada yang terpakai}}",
+            "low": "{count, plural, other {{amount} kredit}} · {days, plural, =0 {Habis dalam sehari} other {Habis dalam # hari}}",
+            "lasts": "{count, plural, other {{amount} kredit}} · {days, plural, other {Sekitar # hari lagi}}",
+            "long": "{count, plural, other {{amount} kredit · Cukup berbulan-bulan}}"
+        },
+        "several": {
+            "action": "Beri ke beberapa klien",
+            "title": "Beri kredit ke beberapa klien",
+            "description": "Dari cadangan Anda, sekaligus."
+        },
+        "firstClient": {
+            "title": "Siapkan klien pertama Anda",
+            "line": "Siapkan satu workspace klien dan lihat dengan merek Anda.",
+            "action": "Buat klien uji coba",
+            "trial": "Kami minta kartu saat itu, dan tidak menagih apa pun selama {days, plural, other {# hari}}.",
+            "ghostReserve": "Cadangan Anda",
+            "ghostClient": "Klien pertama Anda",
+            "ghostLine": "Kreditnya dan berapa lama bertahan tampil di sini."
+        },
+        "trial": {
+            "title": "Kredit dimulai bersama paket Anda",
+            "line": "Sampai saat itu, coworker {name} berjalan dengan Claude atau ChatGPT sendiri, atau kunci OpenRouter Anda.",
+            "steps": {
+                "buy": "Beli kredit untuk cadangan, mulai {price}, belum termasuk pajak. Tidak pernah kedaluwarsa.",
+                "give": "Berikan ke klien pilihan Anda.",
+                "spend": "Coworker mereka memakainya untuk AI dan alat data Rerun."
+            },
+            "wait": "Atau tunggu: terbuka pada {date}."
+        },
+        "uses": {
+            "title": "Kegunaan kredit",
+            "lead": "Satu saldo, bukan langganan tiap alat.",
+            "ai": {
+                "title": "AI Rerun",
+                "line": "Cepat, Seimbang, atau Pintar, untuk coworker klien Anda. Tanpa kunci API.",
+                "fast": "Cepat",
+                "balanced": "Seimbang",
+                "smart": "Pintar"
+            },
+            "leads": {
+                "title": "Prospek dan pengayaan data",
+                "line": "Cari prospek, email dan telepon kerja. Perkaya kontak dan perusahaan yang Anda punya.",
+                "peopleSearch": "Pencarian orang",
+                "personProfiles": "Profil orang",
+                "workEmails": "Email kerja",
+                "emailVerification": "Verifikasi email",
+                "phoneNumbers": "Nomor telepon",
+                "companySearch": "Pencarian perusahaan",
+                "companyProfiles": "Profil perusahaan",
+                "lookalikes": "Perusahaan serupa",
+                "jobs": "Lowongan kerja"
+            },
+            "seo": {
+                "title": "Google dan SEO",
+                "line": "Peringkat, pencarian Maps, kata kunci, dan backlink.",
+                "results": "Hasil Google",
+                "maps": "Google Maps",
+                "localRankings": "Peringkat lokal",
+                "news": "Google News",
+                "volume": "Volume kata kunci",
+                "ideas": "Ide kata kunci",
+                "trends": "Google Trends",
+                "backlinks": "Backlink",
+                "authority": "Otoritas domain"
+            },
+            "social": {
+                "title": "Data sosial",
+                "line": "Postingan, komentar, dan profil akun publik mana pun, dari Instagram hingga LinkedIn.",
+                "profiles": "Profil",
+                "posts": "Postingan",
+                "comments": "Komentar",
+                "search": "Pencarian akun"
+            },
+            "media": {
+                "title": "Gambar dan video",
+                "line": "Visual, klip video, dan musik, dibuat sesuai pesanan.",
+                "images": "Gambar",
+                "edits": "Edit gambar",
+                "clips": "Klip video",
+                "sound": "Klip bersuara",
+                "music": "Musik latar"
+            }
+        },
+        "badge": {
+            "out": "Kredit habis",
+            "low": "Kredit menipis",
+            "funded": "Kredit cukup",
+            "ownAi": "AI sendiri"
+        },
+        "reserve": "Di cadangan"
     },
     "team": {
         "title": "Tim",
@@ -686,13 +805,6 @@
         "signIn": "Masuk atau buat akun dengan {email} untuk bergabung.",
         "expired": "Undangan ini kedaluwarsa. Minta pemilik tim mengirim yang baru.",
         "failed": "Tidak dapat bergabung dengan tim"
-    },
-    "runway": {
-        "empty": "Habis",
-        "unused": "Belum dipakai",
-        "days": "{days, plural, other {# hari}}",
-        "long": "99+ hari",
-        "ownAi": "AI sendiri"
     },
     "alerts": {
         "outOfCredit": "Kredit habis, coworker dijeda",

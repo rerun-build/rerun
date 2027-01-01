@@ -295,18 +295,14 @@
         "restoring": "Przywracanie: {name}. Wróci za kilka minut."
     },
     "credit": {
-        "title": "Środki",
-        "reserve": "W rezerwie",
-        "add": "Dodaj środki",
-        "takeBack": "Wycofaj",
+        "title": "Kredyty",
+        "add": "Dodaj kredyty",
         "reserveEmpty": "Rezerwa jest pusta",
-        "workspaceEmpty": "Ten workspace nie ma już środków",
-        "nothingToTakeBack": "Żaden workspace nie ma środków",
-        "noWorkspace": "Najpierw utwórz workspace",
+        "workspaceEmpty": "Ten workspace nie ma już kredytów",
         "history": "Historia",
         "loadMore": "Pokaż więcej",
         "kinds": {
-            "purchase": "Zakup środków",
+            "purchase": "Kupione kredyty",
             "adjustment": "Korekta",
             "allocation": "Dodano do: {workspace}",
             "take_back": "Wycofano z: {workspace}"
@@ -314,14 +310,10 @@
         "deletedWorkspace": "usuniętego workspace",
         "reversed": "Nie zrealizowano",
         "reversal": "Z powrotem w rezerwie",
-        "empty": {
-            "title": "Brak operacji",
-            "description": "Tu widać zakupy, przekazania i zwroty."
-        },
         "dialog": {
-            "allocateTitle": "Dodaj środki",
+            "allocateTitle": "Dodaj kredyty",
             "allocateDescription": "Z twojej rezerwy do workspace.",
-            "takeBackTitle": "Wycofaj środki",
+            "takeBackTitle": "Odbierz kredyty",
             "takeBackDescription": "Z workspace do twojej rezerwy.",
             "workspace": "Workspace",
             "workspacePlaceholder": "Wybierz workspace",
@@ -331,51 +323,178 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "{count, plural, one {W rezerwie jest # kredyt} few {W rezerwie są # kredyty} many {W rezerwie jest # kredytów} other {W rezerwie jest # kredytu}}",
             "tooMuchWorkspace": "{count, plural, one {Do wycofania: # kredyt} few {Do wycofania: # kredyty} many {Do wycofania: # kredytów} other {Do wycofania: # kredytu}}",
-            "allocate": "Dodaj {count, plural, =0 {środki} one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
-            "takeBack": "Wycofaj {count, plural, =0 {środki} one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}"
+            "allocate": "Dodaj {count, plural, =0 {kredyty} one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+            "takeBack": "Odbierz {count, plural, =0 {kredyty} one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}"
         },
-        "tookLess": "{count, plural, =0 {Nie było już środków do wycofania} one {Do wycofania został tylko # kredyt} few {Do wycofania zostały tylko # kredyty} many {Do wycofania zostało tylko # kredytów} other {Do wycofania zostało tylko # kredytu}}",
+        "tookLess": "{count, plural, =0 {Nie było kredytów do odebrania} one {Do odebrania był tylko # kredyt} few {Do odebrania były tylko # kredyty} many {Do odebrania było tylko # kredytów} other {Do odebrania było tylko # kredytu}}",
         "withClients": "U klientów",
         "inReserve": "W rezerwie: {amount}",
         "leftInReserve": "W rezerwie zostaje: {amount}",
         "becomes": "→ {amount}",
-        "amountLabel": "Środki do dodania",
+        "amountLabel": "Kredyty do dodania",
         "more": "Więcej",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Starczy na",
+            "workspace": "Klient",
             "has": "Ma",
             "give": "Przekaż",
-            "then": "Potem"
+            "then": "Potem",
+            "movement": "Ruch",
+            "by": "Kto",
+            "note": "Notatka",
+            "date": "Data"
         },
-        "hasAndLasts": "{amount}, {runway}",
-        "give": "Środki dla: {name}",
-        "giveAll": "{count, plural, one {Przekaż # kredyt} few {Przekaż # kredyty} many {Przekaż # kredytów} other {Przekaż # kredytu}}",
+        "give": "Kredyty: {name}",
+        "giveAll": "{count, plural, =0 {Przyznaj kredyty} one {Przyznaj # kredyt} few {Przyznaj # kredyty} many {Przyznaj # kredytów} other {Przyznaj # kredytu}}",
         "clear": "Wyczyść",
         "tooMuch": "Więcej niż w rezerwie",
-        "notGiven": "{count, plural, one {# workspace nie dostał środków} few {# workspace’y nie dostały środków} many {# workspace’ów nie dostało środków} other {# workspace’u nie dostało środków}}",
+        "notGiven": "{count, plural, one {# workspace nie dostał kredytów} few {# workspace’y nie dostały kredytów} many {# workspace’ów nie dostało kredytów} other {# workspace nie dostało kredytów}}",
         "buy": {
-            "action": "Kup środki",
-            "title": "Kup środki",
-            "description": "Trafiają do twojej rezerwy, a potem je rozdzielasz.",
+            "action": "Kup kredyty",
+            "title": "Kup kredyty",
+            "description": "Trafiają do rezerwy, a potem je rozdajesz.",
             "credits": "{count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
             "other": "Inna",
             "from": "Od {price}",
             "amountLabel": "Kwota w dolarach",
             "goesToReserve": "Trafi do twojej rezerwy",
-            "dueToday": "Do zapłaty dziś, bez podatku",
-            "footnote": "Płatność jednorazowa. Środki nie wygasają.",
+            "dueToday": "Do zapłaty dziś, bez podatków",
+            "footnote": "Płatność jednorazowa. Kredyty nie wygasają.",
             "cancel": "Anuluj",
             "pay": "Zapłać {price} w Stripe",
             "atLeast": "Co najmniej {price}",
             "atMost": "Najwyżej {price}",
             "emptyTitle": "Twoja rezerwa jest pusta",
-            "emptyBody": "Kup środki, a potem przekaż je swoim workspace’om.",
-            "first": "Najpierw kup środki",
-            "forWorkspace": "Twoja rezerwa jest pusta. Kup środki, aby przekazać je do: {workspace}.",
-            "addedTitle": "Dodano środki do rezerwy",
-            "addedBody": "{count, plural, one {# kredyt czeka na przekazanie.} few {# kredyty czekają na przekazanie.} many {# kredytów czeka na przekazanie.} other {# kredytu czeka na przekazanie.}}"
-        }
+            "emptyBody": "Kup kredyty i przyznaj je klientom.",
+            "forWorkspace": "Rezerwa jest pusta. Kup kredyty, aby je przyznać: {workspace}.",
+            "addedTitle": "Dodano kredyty do rezerwy",
+            "addedBody": "{count, plural, one {# kredyt czeka na przekazanie.} few {# kredyty czekają na przekazanie.} many {# kredytów czeka na przekazanie.} other {# kredytu czeka na przekazanie.}}",
+            "emptyFor": "{name}: coworkerzy są wstrzymani. Kup kredyty i przyznaj je."
+        },
+        "details": "Zobacz szczegóły",
+        "takeBackCredits": "Odbierz kredyty",
+        "moreFor": "Więcej opcji: {name}",
+        "gauge": "Na jak długo starczą kredyty: {name}",
+        "search": "Znajdź klienta",
+        "noMatch": "Żaden klient nie pasuje do „{query}”.",
+        "noneHere": "Brak klientów.",
+        "notReady": "Kredyty dodasz po uruchomieniu.",
+        "historyLine": "Kredyty, które kupujesz, przyznajesz i odbierasz.",
+        "info": "{credits} kredytów = {price}, bez podatków. Płatność jednorazowa, nie wygasają. Przyznaj je wybranym klientom i odbierz niewykorzystane. Na własnym AI lub twoim kluczu OpenRouter klienci wydają je na wszystko poza AI od Rerun.",
+        "lead": {
+            "empty": "Kup kredyty i przyznaj je klientom. Nie wygasają.",
+            "plan": "Kredyty Rerun ruszają z twoim planem.",
+            "trial": "Kredyty Rerun ruszają z twoim planem, {date}.",
+            "reserveEmpty": "Rezerwa jest pusta. Kup kredyty, aby doładować klientów.",
+            "unspent": "Klienci nie wydali jeszcze żadnych kredytów.",
+            "long": "Przy obecnym zużyciu rezerwa starczy na miesiące.",
+            "lasts": "{days, plural, =0 {Przy obecnym zużyciu rezerwa starczy na mniej niż dzień.} one {Przy obecnym zużyciu rezerwa starczy na około # dzień.} few {Przy obecnym zużyciu rezerwa starczy na około # dni.} many {Przy obecnym zużyciu rezerwa starczy na około # dni.} other {Przy obecnym zużyciu rezerwa starczy na około # dnia.}}"
+        },
+        "plan": {
+            "title": "Kredyty Rerun ruszają z twoim planem.",
+            "until": "Do tego czasu klient testowy działa na własnym Claude lub ChatGPT albo na twoim kluczu OpenRouter.",
+            "firstClient": "Okres próbny rusza z pierwszym klientem.",
+            "action": "Uruchom plan teraz"
+        },
+        "filters": {
+            "label": "Filtruj klientów",
+            "all": "Wszystkie",
+            "needs": "Potrzebują kredytów",
+            "funded": "Dość kredytów",
+            "ownAi": "Własne AI"
+        },
+        "line": {
+            "ownAi": "Na własnym AI · nie przyznano kredytów",
+            "ownAiSpent": "Na własnym AI · brak kredytów",
+            "unspent": "{count, plural, one {{amount} kredyt · Jeszcze nic nie wydano} few {{amount} kredyty · Jeszcze nic nie wydano} many {{amount} kredytów · Jeszcze nic nie wydano} other {{amount} kredytu · Jeszcze nic nie wydano}}",
+            "low": "{count, plural, one {{amount} kredyt} few {{amount} kredyty} many {{amount} kredytów} other {{amount} kredytu}} · {days, plural, =0 {Skończą się w ciągu dnia} one {Skończą się za # dzień} few {Skończą się za # dni} many {Skończą się za # dni} other {Skończą się za # dnia}}",
+            "lasts": "{count, plural, one {{amount} kredyt} few {{amount} kredyty} many {{amount} kredytów} other {{amount} kredytu}} · {days, plural, one {Został około # dzień} few {Zostały około # dni} many {Zostało około # dni} other {Zostało około # dnia}}",
+            "long": "{count, plural, one {{amount} kredyt · Starczy na miesiące} few {{amount} kredyty · Starczą na miesiące} many {{amount} kredytów · Starczy na miesiące} other {{amount} kredytu · Starczy na miesiące}}"
+        },
+        "several": {
+            "action": "Przyznaj kilku klientom",
+            "title": "Przyznaj kredyty kilku klientom",
+            "description": "Z rezerwy, za jednym razem."
+        },
+        "firstClient": {
+            "title": "Skonfiguruj pierwszego klienta",
+            "line": "Skonfiguruj jeden workspace klienta i zobacz go pod swoją marką.",
+            "action": "Utwórz klienta testowego",
+            "trial": "Wtedy poprosimy o kartę i nic nie pobierzemy przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+            "ghostReserve": "Twoja rezerwa",
+            "ghostClient": "Twój pierwszy klient",
+            "ghostLine": "Tu zobaczysz kredyty i na ile starczą."
+        },
+        "trial": {
+            "title": "Kredyty ruszają z planem",
+            "line": "Do tego czasu coworkerzy w {name} działają na własnym Claude lub ChatGPT albo na twoim kluczu OpenRouter.",
+            "steps": {
+                "buy": "Kup kredyty do rezerwy, od {price}, bez podatków. Nie wygasają.",
+                "give": "Przyznaj je wybranym klientom.",
+                "spend": "Ich coworkerzy wydają je na AI i narzędzia danych od Rerun."
+            },
+            "wait": "Albo poczekaj: ruszą {date}."
+        },
+        "uses": {
+            "title": "Na co idą kredyty",
+            "lead": "Jedno saldo zamiast subskrypcji każdego narzędzia.",
+            "ai": {
+                "title": "AI od Rerun",
+                "line": "Szybki, Wyważone lub Sprytny dla coworkerów klientów. Bez klucza API.",
+                "fast": "Szybki",
+                "balanced": "Wyważone",
+                "smart": "Sprytny"
+            },
+            "leads": {
+                "title": "Leady i wzbogacanie danych",
+                "line": "Szukaj potencjalnych klientów, e-maili służbowych i telefonów. Wzbogacaj swoje kontakty i firmy.",
+                "peopleSearch": "Wyszukiwanie osób",
+                "personProfiles": "Profile osób",
+                "workEmails": "E-maile służbowe",
+                "emailVerification": "Weryfikacja e-maili",
+                "phoneNumbers": "Numery telefonów",
+                "companySearch": "Wyszukiwanie firm",
+                "companyProfiles": "Profile firm",
+                "lookalikes": "Podobne firmy",
+                "jobs": "Oferty pracy"
+            },
+            "seo": {
+                "title": "Google i SEO",
+                "line": "Pozycje, wyszukiwania w Mapach, słowa kluczowe i linki zwrotne.",
+                "results": "Wyniki Google",
+                "maps": "Google Maps",
+                "localRankings": "Pozycje lokalne",
+                "news": "Google News",
+                "volume": "Wolumen słów kluczowych",
+                "ideas": "Pomysły na słowa kluczowe",
+                "trends": "Google Trends",
+                "backlinks": "Linki zwrotne",
+                "authority": "Autorytet domeny"
+            },
+            "social": {
+                "title": "Dane z social mediów",
+                "line": "Posty, komentarze i profile dowolnego publicznego konta, od Instagrama po LinkedIn.",
+                "profiles": "Profile",
+                "posts": "Posty",
+                "comments": "Komentarze",
+                "search": "Wyszukiwanie kont"
+            },
+            "media": {
+                "title": "Obrazy i wideo",
+                "line": "Grafiki, klipy i muzyka na zamówienie.",
+                "images": "Obrazy",
+                "edits": "Edycja obrazów",
+                "clips": "Klipy wideo",
+                "sound": "Klipy z dźwiękiem",
+                "music": "Ścieżki dźwiękowe"
+            }
+        },
+        "badge": {
+            "out": "Brak kredytów",
+            "low": "Mało kredytów",
+            "funded": "Dość kredytów",
+            "ownAi": "Własne AI"
+        },
+        "reserve": "W rezerwie"
     },
     "team": {
         "title": "Zespół",
@@ -686,13 +805,6 @@
         "signIn": "Zaloguj się lub załóż konto na adres {email}, aby dołączyć.",
         "expired": "To zaproszenie wygasło. Poproś właściciela zespołu o nowe.",
         "failed": "Nie udało się dołączyć do zespołu"
-    },
-    "runway": {
-        "empty": "Puste",
-        "unused": "Niewykorzystane",
-        "days": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
-        "long": "99+ dni",
-        "ownAi": "Własne AI"
     },
     "alerts": {
         "outOfCredit": "Brak kredytów, coworkerzy wstrzymani",

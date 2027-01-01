@@ -296,13 +296,9 @@
     },
     "credit": {
         "title": "Guthaben",
-        "reserve": "In Reserve",
         "add": "Guthaben hinzufügen",
-        "takeBack": "Zurückholen",
         "reserveEmpty": "Die Reserve ist leer",
         "workspaceEmpty": "Dieser Workspace hat kein Guthaben mehr",
-        "nothingToTakeBack": "Kein Workspace hat noch Guthaben",
-        "noWorkspace": "Lege zuerst einen Workspace an",
         "history": "Verlauf",
         "loadMore": "Mehr anzeigen",
         "kinds": {
@@ -314,10 +310,6 @@
         "deletedWorkspace": "einem gelöschten Workspace",
         "reversed": "Nicht durchgeführt",
         "reversal": "Zurück in der Reserve",
-        "empty": {
-            "title": "Noch keine Bewegung",
-            "description": "Guthaben, das du kaufst, vergibst und zurückholst, erscheint hier."
-        },
         "dialog": {
             "allocateTitle": "Guthaben hinzufügen",
             "allocateDescription": "Aus deiner Reserve an einen Workspace.",
@@ -334,48 +326,175 @@
             "allocate": "{count, plural, =0 {Guthaben} one {# Credit} other {# Credits}} hinzufügen",
             "takeBack": "{count, plural, =0 {Guthaben} one {# Credit} other {# Credits}} zurückholen"
         },
-        "tookLess": "{count, plural, =0 {Es war kein Guthaben mehr übrig} one {Nur # Credit war noch übrig} other {Nur # Credits waren noch übrig}}",
+        "tookLess": "{count, plural, =0 {Es gab keine Credits mehr zum Zurückholen} one {Nur # Credit war noch zum Zurückholen da} other {Nur # Credits waren noch zum Zurückholen da}}",
         "withClients": "Bei Kunden",
         "inReserve": "{amount} in Reserve",
         "leftInReserve": "Noch {amount} in Reserve",
         "becomes": "→ {amount}",
-        "amountLabel": "Hinzuzufügendes Guthaben",
+        "amountLabel": "Credits zum Hinzufügen",
         "more": "Mehr",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Reicht",
+            "workspace": "Kunde",
             "has": "Hat",
             "give": "Geben",
-            "then": "Danach"
+            "then": "Danach",
+            "movement": "Bewegung",
+            "by": "Von",
+            "note": "Notiz",
+            "date": "Datum"
         },
-        "hasAndLasts": "{amount}, {runway}",
         "give": "Guthaben für {name}",
-        "giveAll": "{count, plural, one {# Credit geben} other {# Credits geben}}",
+        "giveAll": "{count, plural, =0 {Guthaben geben} one {# Credit geben} other {# Credits geben}}",
         "clear": "Leeren",
         "tooMuch": "Mehr als die Reserve",
-        "notGiven": "{count, plural, one {# Workspace hat sein Guthaben nicht bekommen} other {# Workspaces haben ihr Guthaben nicht bekommen}}",
+        "notGiven": "{count, plural, one {# Workspace hat sein Guthaben nicht erhalten} other {# Workspaces haben ihr Guthaben nicht erhalten}}",
         "buy": {
             "action": "Guthaben kaufen",
             "title": "Guthaben kaufen",
-            "description": "Es landet in deiner Reserve, dann verteilst du es.",
+            "description": "Es geht in deine Reserve, dann verteilst du es.",
             "credits": "{count, plural, one {# Credit} other {# Credits}}",
             "other": "Anderer Betrag",
             "from": "Ab {price}",
             "amountLabel": "Betrag in Dollar",
             "goesToReserve": "Geht in deine Reserve",
-            "dueToday": "Heute fällig, zzgl. Steuern",
+            "dueToday": "Heute fällig, ohne Steuern",
             "footnote": "Einmal bezahlt. Guthaben verfällt nie.",
             "cancel": "Abbrechen",
             "pay": "{price} bei Stripe bezahlen",
             "atLeast": "Mindestens {price}",
             "atMost": "Höchstens {price}",
             "emptyTitle": "Deine Reserve ist leer",
-            "emptyBody": "Kauf Guthaben und gib es dann deinen Workspaces.",
-            "first": "Kauf zuerst Guthaben",
+            "emptyBody": "Kauf Guthaben und gib es dann deinen Kunden.",
             "forWorkspace": "Deine Reserve ist leer. Kauf Guthaben, um {workspace} etwas zu geben.",
-            "addedTitle": "Guthaben zu deiner Reserve hinzugefügt",
-            "addedBody": "{count, plural, one {# Credit ist bereit zum Verteilen.} other {# Credits sind bereit zum Verteilen.}}"
-        }
+            "addedTitle": "Guthaben in deine Reserve gelegt",
+            "addedBody": "{count, plural, one {# Credit ist bereit zum Verteilen.} other {# Credits sind bereit zum Verteilen.}}",
+            "emptyFor": "Die Coworker von {name} sind pausiert. Kauf Guthaben und gib ihm etwas davon."
+        },
+        "details": "Details ansehen",
+        "takeBackCredits": "Guthaben zurückholen",
+        "moreFor": "Mehr zu {name}",
+        "gauge": "Wie lange das Guthaben von {name} reicht",
+        "search": "Kunden suchen",
+        "noMatch": "Kein Kunde passt zu „{query}“.",
+        "noneHere": "Kein Kunde hier.",
+        "notReady": "Guthaben hinzufügen, sobald er live ist.",
+        "historyLine": "Guthaben, das du kaufst, gibst und zurückholst.",
+        "info": "{credits} Credits = {price}, ohne Steuern. Einmal bezahlt, verfallen sie nie. Gib sie den Kunden, die du wählst, und hol zurück, was sie nicht nutzen. Mit eigener KI oder deinem OpenRouter-Schlüssel geben Kunden sie für alles aus außer für die KI von Rerun.",
+        "lead": {
+            "empty": "Kauf Guthaben und gib es dann deinen Kunden. Es verfällt nie.",
+            "plan": "Rerun-Credits gibt es, sobald dein Tarif startet.",
+            "trial": "Rerun-Credits gibt es, sobald dein Tarif startet, am {date}.",
+            "reserveEmpty": "Deine Reserve ist leer. Kauf Guthaben, um deine Kunden aufzuladen.",
+            "unspent": "Deine Kunden haben noch kein Guthaben verbraucht.",
+            "long": "Deine Reserve reicht beim heutigen Verbrauch monatelang.",
+            "lasts": "{days, plural, =0 {Deine Reserve reicht beim heutigen Verbrauch weniger als einen Tag.} one {Deine Reserve reicht beim heutigen Verbrauch etwa # Tag.} other {Deine Reserve reicht beim heutigen Verbrauch etwa # Tage.}}"
+        },
+        "plan": {
+            "title": "Rerun-Credits gibt es, sobald dein Tarif startet.",
+            "until": "Bis dahin läuft dein Testkunde mit eigenem Claude oder ChatGPT oder mit deinem OpenRouter-Schlüssel.",
+            "firstClient": "Dein kostenloser Test beginnt mit deinem ersten Kunden.",
+            "action": "Tarif jetzt starten"
+        },
+        "filters": {
+            "label": "Kunden filtern",
+            "all": "Alle",
+            "needs": "Braucht Guthaben",
+            "funded": "Genug Guthaben",
+            "ownAi": "Eigene KI"
+        },
+        "line": {
+            "ownAi": "Läuft mit eigener KI · kein Guthaben vergeben",
+            "ownAiSpent": "Läuft mit eigener KI · kein Guthaben mehr",
+            "unspent": "{count, plural, one {{amount} Credit · Noch nichts verbraucht} other {{amount} Credits · Noch nichts verbraucht}}",
+            "low": "{count, plural, one {{amount} Credit} other {{amount} Credits}} · {days, plural, =0 {Reicht keinen Tag mehr} one {Reicht noch # Tag} other {Reicht noch # Tage}}",
+            "lasts": "{count, plural, one {{amount} Credit} other {{amount} Credits}} · {days, plural, one {Noch etwa # Tag} other {Noch etwa # Tage}}",
+            "long": "{count, plural, one {{amount} Credit · Reicht monatelang} other {{amount} Credits · Reicht monatelang}}"
+        },
+        "several": {
+            "action": "Mehreren Kunden geben",
+            "title": "Mehreren Kunden Guthaben geben",
+            "description": "Aus deiner Reserve, in einem Rutsch."
+        },
+        "firstClient": {
+            "title": "Richte deinen ersten Kunden ein",
+            "line": "Richte einen Kunden-Workspace ein und sieh ihn unter deiner Marke.",
+            "action": "Testkunden erstellen",
+            "trial": "Dann fragen wir nach einer Karte und buchen {days, plural, one {# Tag} other {# Tage}} lang nichts ab.",
+            "ghostReserve": "Deine Reserve",
+            "ghostClient": "Dein erster Kunde",
+            "ghostLine": "Sein Guthaben und wie lange es reicht erscheinen hier."
+        },
+        "trial": {
+            "title": "Guthaben startet mit deinem Tarif",
+            "line": "Bis dahin laufen die Coworker von {name} mit eigenem Claude oder ChatGPT oder mit deinem OpenRouter-Schlüssel.",
+            "steps": {
+                "buy": "Kauf Guthaben für deine Reserve, ab {price}, ohne Steuern. Es verfällt nie.",
+                "give": "Gib es den Kunden, die du wählst.",
+                "spend": "Ihre Coworker geben es für die KI und die Daten-Tools von Rerun aus."
+            },
+            "wait": "Oder warte bis {date}."
+        },
+        "uses": {
+            "title": "Wofür Guthaben bezahlt",
+            "lead": "Ein Guthaben statt eines Abos für jedes Tool.",
+            "ai": {
+                "title": "KI von Rerun",
+                "line": "Schnell, Ausgewogen oder Clever, für die Coworker deiner Kunden. Kein API-Schlüssel nötig.",
+                "fast": "Schnell",
+                "balanced": "Ausgewogen",
+                "smart": "Clever"
+            },
+            "leads": {
+                "title": "Leads und Anreicherung",
+                "line": "Finde Interessenten, geschäftliche E-Mails und Telefonnummern. Reichere deine Kontakte und Firmen an.",
+                "peopleSearch": "Personensuche",
+                "personProfiles": "Personenprofile",
+                "workEmails": "Geschäftliche E-Mails",
+                "emailVerification": "E-Mail-Prüfung",
+                "phoneNumbers": "Telefonnummern",
+                "companySearch": "Firmensuche",
+                "companyProfiles": "Firmenprofile",
+                "lookalikes": "Ähnliche Firmen",
+                "jobs": "Stellenanzeigen"
+            },
+            "seo": {
+                "title": "Google und SEO",
+                "line": "Rankings, Maps-Suchen, Keywords und Backlinks.",
+                "results": "Google-Ergebnisse",
+                "maps": "Google Maps",
+                "localRankings": "Lokale Rankings",
+                "news": "Google News",
+                "volume": "Keyword-Volumen",
+                "ideas": "Keyword-Ideen",
+                "trends": "Google Trends",
+                "backlinks": "Backlinks",
+                "authority": "Domain-Autorität"
+            },
+            "social": {
+                "title": "Social-Media-Daten",
+                "line": "Beiträge, Kommentare und Profile jedes öffentlichen Kontos, von Instagram bis LinkedIn.",
+                "profiles": "Profile",
+                "posts": "Beiträge",
+                "comments": "Kommentare",
+                "search": "Kontosuche"
+            },
+            "media": {
+                "title": "Bilder und Video",
+                "line": "Grafiken, Videoclips und Musik auf Bestellung.",
+                "images": "Bilder",
+                "edits": "Bildbearbeitung",
+                "clips": "Videoclips",
+                "sound": "Clips mit Ton",
+                "music": "Soundtracks"
+            }
+        },
+        "badge": {
+            "out": "Kein Guthaben mehr",
+            "low": "Wenig Guthaben",
+            "funded": "Genug Guthaben",
+            "ownAi": "Eigene KI"
+        },
+        "reserve": "In Reserve"
     },
     "team": {
         "title": "Team",
@@ -686,13 +805,6 @@
         "signIn": "Melde dich mit {email} an oder erstelle damit dein Konto, um beizutreten.",
         "expired": "Diese Einladung ist abgelaufen. Bitte einen Inhaber des Teams um eine neue.",
         "failed": "Beitritt zum Team nicht möglich"
-    },
-    "runway": {
-        "empty": "Leer",
-        "unused": "Ungenutzt",
-        "days": "{days, plural, one {# Tag} other {# Tage}}",
-        "long": "99+ Tage",
-        "ownAi": "Eigene KI"
     },
     "alerts": {
         "outOfCredit": "Kein Guthaben, Coworker sind pausiert",

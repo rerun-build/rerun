@@ -296,17 +296,13 @@
     },
     "credit": {
         "title": "クレジット",
-        "reserve": "予備",
         "add": "クレジットを追加",
-        "takeBack": "回収",
         "reserveEmpty": "予備は空です",
-        "workspaceEmpty": "このワークスペースにはクレジットが残っていません",
-        "nothingToTakeBack": "クレジットが残っているワークスペースはありません",
-        "noWorkspace": "先にワークスペースを作成してください",
+        "workspaceEmpty": "このワークスペースのクレジットはありません",
         "history": "履歴",
         "loadMore": "さらに表示",
         "kinds": {
-            "purchase": "クレジット購入",
+            "purchase": "購入したクレジット",
             "adjustment": "調整",
             "allocation": "{workspace}に追加",
             "take_back": "{workspace}から回収"
@@ -314,10 +310,6 @@
         "deletedWorkspace": "削除されたワークスペース",
         "reversed": "処理されませんでした",
         "reversal": "予備に戻りました",
-        "empty": {
-            "title": "まだ動きはありません",
-            "description": "購入、付与、回収したクレジットがここに表示されます。"
-        },
         "dialog": {
             "allocateTitle": "クレジットを追加",
             "allocateDescription": "予備からワークスペースへ。",
@@ -334,7 +326,7 @@
             "allocate": "{count, plural, =0 {クレジットを追加} other {#クレジットを追加}}",
             "takeBack": "{count, plural, =0 {クレジットを回収} other {#クレジットを回収}}"
         },
-        "tookLess": "{count, plural, =0 {回収できるクレジットは残っていませんでした} other {回収できたのは#クレジットだけでした}}",
+        "tookLess": "{count, plural, =0 {回収できるクレジットはありませんでした} other {回収できたのは#クレジットのみです}}",
         "withClients": "クライアント保有分",
         "inReserve": "予備：{amount}",
         "leftInReserve": "予備の残り：{amount}",
@@ -342,40 +334,167 @@
         "amountLabel": "追加するクレジット",
         "more": "その他",
         "columns": {
-            "workspace": "ワークスペース",
-            "lasts": "持続期間",
+            "workspace": "クライアント",
             "has": "保有",
             "give": "付与",
-            "then": "付与後"
+            "then": "付与後",
+            "movement": "内容",
+            "by": "実行者",
+            "note": "メモ",
+            "date": "日付"
         },
-        "hasAndLasts": "{amount}、{runway}",
         "give": "{name}へのクレジット",
-        "giveAll": "{count, plural, other {#クレジットを付与}}",
+        "giveAll": "{count, plural, =0 {クレジットを付与} other {#クレジットを付与}}",
         "clear": "クリア",
         "tooMuch": "予備を超えています",
-        "notGiven": "{count, plural, other {#件のワークスペースにクレジットを付与できませんでした}}",
+        "notGiven": "{count, plural, other {#件のワークスペースがクレジットを受け取れませんでした}}",
         "buy": {
             "action": "クレジットを購入",
             "title": "クレジットを購入",
-            "description": "予備に追加され、そこから配分します。",
+            "description": "予備に入り、そこから配分します。",
             "credits": "{count, plural, other {#クレジット}}",
             "other": "その他",
             "from": "{price}から",
             "amountLabel": "金額（ドル）",
             "goesToReserve": "予備に追加",
-            "dueToday": "本日のお支払い（税抜）",
-            "footnote": "1回限りのお支払いです。クレジットに有効期限はありません。",
+            "dueToday": "本日のお支払い（税別）",
+            "footnote": "一括払い。クレジットに有効期限はありません。",
             "cancel": "キャンセル",
             "pay": "Stripeで{price}を支払う",
             "atLeast": "{price}以上",
             "atMost": "{price}以下",
             "emptyTitle": "予備は空です",
-            "emptyBody": "クレジットを購入して、ワークスペースに付与しましょう。",
-            "first": "先にクレジットを購入",
-            "forWorkspace": "予備は空です。{workspace}に付与するクレジットを購入してください。",
+            "emptyBody": "クレジットを購入して、クライアントに付与します。",
+            "forWorkspace": "予備は空です。クレジットを購入して{workspace}に付与してください。",
             "addedTitle": "クレジットを予備に追加しました",
-            "addedBody": "{count, plural, other {#クレジットを付与できます。}}"
-        }
+            "addedBody": "{count, plural, other {#クレジットを付与できます。}}",
+            "emptyFor": "{name}のコワーカーは一時停止中です。クレジットを購入して付与してください。"
+        },
+        "details": "詳細を見る",
+        "takeBackCredits": "クレジットを回収",
+        "moreFor": "{name}のその他の操作",
+        "gauge": "{name}のクレジットの残り期間",
+        "search": "クライアントを検索",
+        "noMatch": "「{query}」に一致するクライアントはありません。",
+        "noneHere": "クライアントはありません。",
+        "notReady": "稼働後にクレジットを追加してください。",
+        "historyLine": "購入、付与、回収したクレジット。",
+        "info": "{credits}クレジット = {price}（税別）。一括払いで有効期限はありません。選んだクライアントに付与し、未使用分は回収できます。クライアント自身のAIやOpenRouterキーを使う場合、クレジットはRerunのAI以外のすべてに使えます。",
+        "lead": {
+            "empty": "クレジットを購入してクライアントに付与します。有効期限はありません。",
+            "plan": "Rerunクレジットはプラン開始時に使えるようになります。",
+            "trial": "Rerunクレジットはプランが始まる{date}から使えます。",
+            "reserveEmpty": "予備は空です。クレジットを購入してクライアントに補充してください。",
+            "unspent": "クライアントはまだクレジットを使っていません。",
+            "long": "現在の使用量なら、予備は数か月持ちます。",
+            "lasts": "{days, plural, =0 {現在の使用量では、予備は1日未満です。} other {現在の使用量では、予備は約#日持ちます。}}"
+        },
+        "plan": {
+            "title": "Rerunクレジットはプラン開始時に使えるようになります。",
+            "until": "それまで、テストクライアントは自身のClaudeかChatGPT、またはOpenRouterキーで実行します。",
+            "firstClient": "無料トライアルは最初のクライアントから始まります。",
+            "action": "今すぐプランを開始"
+        },
+        "filters": {
+            "label": "クライアントを絞り込む",
+            "all": "すべて",
+            "needs": "クレジットが必要",
+            "funded": "クレジット十分",
+            "ownAi": "自社AI"
+        },
+        "line": {
+            "ownAi": "自社のAIで実行 · クレジット未付与",
+            "ownAiSpent": "自社のAIで実行 · クレジット残なし",
+            "unspent": "{count, plural, other {{amount}クレジット · 未使用}}",
+            "low": "{count, plural, other {{amount}クレジット}} · {days, plural, =0 {1日以内になくなります} other {#日でなくなります}}",
+            "lasts": "{count, plural, other {{amount}クレジット}} · {days, plural, other {残り約#日}}",
+            "long": "{count, plural, other {{amount}クレジット · 数か月分}}"
+        },
+        "several": {
+            "action": "複数のクライアントに付与",
+            "title": "複数のクライアントにクレジットを付与",
+            "description": "予備からまとめて付与します。"
+        },
+        "firstClient": {
+            "title": "最初のクライアントを設定",
+            "line": "クライアントワークスペースを1件設定して、自社ブランドでの表示を確認します。",
+            "action": "テストクライアントを作成",
+            "trial": "その際にカードを登録いただきますが、{days, plural, other {#日間}}は請求されません。",
+            "ghostReserve": "予備",
+            "ghostClient": "最初のクライアント",
+            "ghostLine": "クレジットと残り期間がここに表示されます。"
+        },
+        "trial": {
+            "title": "クレジットはプランと同時に開始",
+            "line": "それまで、{name}のコワーカーは自身のClaudeかChatGPT、またはOpenRouterキーで実行します。",
+            "steps": {
+                "buy": "予備用にクレジットを{price}（税別）から購入。有効期限はありません。",
+                "give": "選んだクライアントに付与します。",
+                "spend": "コワーカーはRerunのAIとデータツールに使います。"
+            },
+            "wait": "または待つ：{date}に使えるようになります。"
+        },
+        "uses": {
+            "title": "クレジットの使い道",
+            "lead": "ツールごとの契約ではなく、1つの残高で。",
+            "ai": {
+                "title": "RerunのAI",
+                "line": "クライアントのコワーカー向けの高速、バランス、高性能。APIキーの設定は不要です。",
+                "fast": "高速",
+                "balanced": "バランス",
+                "smart": "高性能"
+            },
+            "leads": {
+                "title": "リードと情報補完",
+                "line": "見込み客、仕事用メール、電話番号を検索し、手持ちの連絡先と企業情報を補完します。",
+                "peopleSearch": "人物検索",
+                "personProfiles": "人物プロフィール",
+                "workEmails": "仕事用メール",
+                "emailVerification": "メール検証",
+                "phoneNumbers": "電話番号",
+                "companySearch": "企業検索",
+                "companyProfiles": "企業プロフィール",
+                "lookalikes": "類似企業",
+                "jobs": "求人情報"
+            },
+            "seo": {
+                "title": "GoogleとSEO",
+                "line": "順位、マップ検索、キーワード、被リンク。",
+                "results": "Google検索結果",
+                "maps": "Googleマップ",
+                "localRankings": "地域順位",
+                "news": "Googleニュース",
+                "volume": "検索ボリューム",
+                "ideas": "キーワード候補",
+                "trends": "Googleトレンド",
+                "backlinks": "被リンク",
+                "authority": "ドメインオーソリティ"
+            },
+            "social": {
+                "title": "ソーシャルデータ",
+                "line": "InstagramからLinkedInまで、公開アカウントの投稿、コメント、プロフィール。",
+                "profiles": "プロフィール",
+                "posts": "投稿",
+                "comments": "コメント",
+                "search": "アカウント検索"
+            },
+            "media": {
+                "title": "画像と動画",
+                "line": "画像、動画クリップ、音楽を注文に応じて作成します。",
+                "images": "画像",
+                "edits": "画像編集",
+                "clips": "動画クリップ",
+                "sound": "音声付きクリップ",
+                "music": "サウンドトラック"
+            }
+        },
+        "badge": {
+            "out": "クレジット切れ",
+            "low": "クレジット残りわずか",
+            "funded": "クレジット十分",
+            "ownAi": "自社AI"
+        },
+        "reserve": "予備"
     },
     "team": {
         "title": "チーム",
@@ -686,13 +805,6 @@
         "signIn": "参加するには、{email}でサインインするかアカウントを作成してください。",
         "expired": "この招待は期限切れです。チームのオーナーに新しい招待を依頼してください。",
         "failed": "チームに参加できませんでした"
-    },
-    "runway": {
-        "empty": "なし",
-        "unused": "未使用",
-        "days": "{days, plural, other {#日}}",
-        "long": "99日以上",
-        "ownAi": "独自のAI"
     },
     "alerts": {
         "outOfCredit": "クレジット切れ、コワーカーは一時停止中",

@@ -296,13 +296,9 @@
     },
     "credit": {
         "title": "Crédito",
-        "reserve": "Em reserva",
         "add": "Adicionar crédito",
-        "takeBack": "Recuperar",
         "reserveEmpty": "A reserva está vazia",
         "workspaceEmpty": "Este workspace não tem mais crédito",
-        "nothingToTakeBack": "Nenhum workspace tem crédito",
-        "noWorkspace": "Crie um workspace primeiro",
         "history": "Histórico",
         "loadMore": "Ver mais",
         "kinds": {
@@ -314,10 +310,6 @@
         "deletedWorkspace": "um workspace excluído",
         "reversed": "Não foi concluído",
         "reversal": "De volta à reserva",
-        "empty": {
-            "title": "Nenhum movimento ainda",
-            "description": "O crédito que você compra, dá e recupera aparece aqui."
-        },
         "dialog": {
             "allocateTitle": "Adicionar crédito",
             "allocateDescription": "Da sua reserva para um workspace.",
@@ -334,30 +326,32 @@
             "allocate": "Adicionar {count, plural, =0 {crédito} one {# crédito} other {# créditos}}",
             "takeBack": "Recuperar {count, plural, =0 {crédito} one {# crédito} other {# créditos}}"
         },
-        "tookLess": "{count, plural, =0 {Não havia crédito para retirar} one {Só havia # crédito para retirar} other {Só havia # créditos para retirar}}",
+        "tookLess": "{count, plural, =0 {Não restava crédito para recuperar} one {Só restava # crédito para recuperar} other {Só restavam # créditos para recuperar}}",
         "withClients": "Com clientes",
         "inReserve": "{amount} em reserva",
         "leftInReserve": "Ainda {amount} em reserva",
         "becomes": "→ {amount}",
-        "amountLabel": "Crédito a adicionar",
+        "amountLabel": "Créditos a adicionar",
         "more": "Mais",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Dura",
+            "workspace": "Cliente",
             "has": "Tem",
             "give": "Dar",
-            "then": "Depois"
+            "then": "Depois",
+            "movement": "Movimento",
+            "by": "Por",
+            "note": "Nota",
+            "date": "Data"
         },
-        "hasAndLasts": "{amount}, {runway}",
         "give": "Crédito para {name}",
-        "giveAll": "{count, plural, one {Dar # crédito} other {Dar # créditos}}",
+        "giveAll": "{count, plural, =0 {Dar crédito} one {Dar # crédito} other {Dar # créditos}}",
         "clear": "Limpar",
         "tooMuch": "Mais que a reserva",
         "notGiven": "{count, plural, one {# workspace não recebeu o crédito} other {# workspaces não receberam o crédito}}",
         "buy": {
             "action": "Comprar crédito",
             "title": "Comprar crédito",
-            "description": "Vai para sua reserva, depois você distribui.",
+            "description": "Ele vai para sua reserva e depois você distribui.",
             "credits": "{count, plural, one {# crédito} other {# créditos}}",
             "other": "Outro",
             "from": "A partir de {price}",
@@ -370,12 +364,137 @@
             "atLeast": "Pelo menos {price}",
             "atMost": "No máximo {price}",
             "emptyTitle": "Sua reserva está vazia",
-            "emptyBody": "Compre crédito e depois dê aos seus workspaces.",
-            "first": "Compre crédito primeiro",
+            "emptyBody": "Compre crédito e depois dê aos seus clientes.",
             "forWorkspace": "Sua reserva está vazia. Compre crédito para dar a {workspace}.",
             "addedTitle": "Crédito adicionado à sua reserva",
-            "addedBody": "{count, plural, one {# crédito pronto para dar.} other {# créditos prontos para dar.}}"
-        }
+            "addedBody": "{count, plural, one {# crédito pronto para dar.} other {# créditos prontos para dar.}}",
+            "emptyFor": "Os coworkers de {name} estão pausados. Compre crédito e dê um pouco a ele."
+        },
+        "details": "Ver detalhes",
+        "takeBackCredits": "Recuperar crédito",
+        "moreFor": "Mais para {name}",
+        "gauge": "Quanto dura o crédito de {name}",
+        "search": "Buscar um cliente",
+        "noMatch": "Nenhum cliente corresponde a “{query}”.",
+        "noneHere": "Nenhum cliente aqui.",
+        "notReady": "Adicione crédito quando estiver no ar.",
+        "historyLine": "O crédito que você compra, dá e recupera.",
+        "info": "{credits} créditos = {price}, sem impostos. Pago uma vez, nunca expira. Dê aos clientes que você escolher e recupere o que eles não usarem. Na IA própria ou na sua chave OpenRouter, os clientes o gastam em tudo, menos na IA da Rerun.",
+        "lead": {
+            "empty": "Compre crédito e depois dê aos seus clientes. Ele nunca expira.",
+            "plan": "O crédito Rerun abre quando seu plano começar.",
+            "trial": "O crédito Rerun abre quando seu plano começar, em {date}.",
+            "reserveEmpty": "Sua reserva está vazia. Compre crédito para recarregar seus clientes.",
+            "unspent": "Seus clientes ainda não gastaram crédito.",
+            "long": "No ritmo de hoje, sua reserva dura meses.",
+            "lasts": "{days, plural, =0 {No ritmo de hoje, sua reserva dura menos de um dia.} one {No ritmo de hoje, sua reserva dura cerca de # dia.} other {No ritmo de hoje, sua reserva dura cerca de # dias.}}"
+        },
+        "plan": {
+            "title": "O crédito Rerun abre quando seu plano começar.",
+            "until": "Até lá, seu cliente de teste roda no próprio Claude ou ChatGPT, ou na sua chave OpenRouter.",
+            "firstClient": "Seu teste grátis começa com seu primeiro cliente.",
+            "action": "Começar meu plano agora"
+        },
+        "filters": {
+            "label": "Filtrar clientes",
+            "all": "Todos",
+            "needs": "Precisa de crédito",
+            "funded": "Crédito suficiente",
+            "ownAi": "IA própria"
+        },
+        "line": {
+            "ownAi": "Roda na IA do próprio cliente · sem crédito dado",
+            "ownAiSpent": "Roda na IA do próprio cliente · sem crédito restante",
+            "unspent": "{count, plural, one {{amount} crédito · Nada gasto ainda} other {{amount} créditos · Nada gasto ainda}}",
+            "low": "{count, plural, one {{amount} crédito} other {{amount} créditos}} · {days, plural, =0 {Acaba em menos de um dia} one {Acaba em # dia} other {Acaba em # dias}}",
+            "lasts": "{count, plural, one {{amount} crédito} other {{amount} créditos}} · {days, plural, one {Cerca de # dia restante} other {Cerca de # dias restantes}}",
+            "long": "{count, plural, one {{amount} crédito · Dura meses} other {{amount} créditos · Dura meses}}"
+        },
+        "several": {
+            "action": "Dar a vários clientes",
+            "title": "Dar crédito a vários clientes",
+            "description": "Da sua reserva, de uma vez só."
+        },
+        "firstClient": {
+            "title": "Configure seu primeiro cliente",
+            "line": "Configure um workspace de cliente e veja-o com a sua marca.",
+            "action": "Criar cliente de teste",
+            "trial": "Pedimos um cartão nessa hora e não cobramos nada por {days, plural, one {# dia} other {# dias}}.",
+            "ghostReserve": "Sua reserva",
+            "ghostClient": "Seu primeiro cliente",
+            "ghostLine": "O crédito dele e quanto vai durar aparecem aqui."
+        },
+        "trial": {
+            "title": "O crédito começa com seu plano",
+            "line": "Até lá, os coworkers de {name} rodam no próprio Claude ou ChatGPT, ou na sua chave OpenRouter.",
+            "steps": {
+                "buy": "Compre crédito para sua reserva, a partir de {price}, sem impostos. Ele nunca expira.",
+                "give": "Dê aos clientes que você escolher.",
+                "spend": "Os coworkers deles o gastam na IA e nas ferramentas de dados da Rerun."
+            },
+            "wait": "Ou espere: ele abre em {date}."
+        },
+        "uses": {
+            "title": "O que o crédito paga",
+            "lead": "Um único saldo em vez de uma assinatura para cada ferramenta.",
+            "ai": {
+                "title": "A IA da Rerun",
+                "line": "Rápido, Equilibrado ou Inteligente, para os coworkers dos clientes. Sem chave de API para configurar.",
+                "fast": "Rápido",
+                "balanced": "Equilibrado",
+                "smart": "Inteligente"
+            },
+            "leads": {
+                "title": "Leads e enriquecimento",
+                "line": "Encontre prospects, e-mails profissionais e telefones. Enriqueça os contatos e empresas que você já tem.",
+                "peopleSearch": "Busca de pessoas",
+                "personProfiles": "Perfis de pessoas",
+                "workEmails": "E-mails profissionais",
+                "emailVerification": "Verificação de e-mail",
+                "phoneNumbers": "Números de telefone",
+                "companySearch": "Busca de empresas",
+                "companyProfiles": "Perfis de empresas",
+                "lookalikes": "Empresas semelhantes",
+                "jobs": "Vagas de emprego"
+            },
+            "seo": {
+                "title": "Google e SEO",
+                "line": "Posições, buscas no Maps, palavras-chave e backlinks.",
+                "results": "Resultados do Google",
+                "maps": "Google Maps",
+                "localRankings": "Posições locais",
+                "news": "Google Notícias",
+                "volume": "Volume de palavras-chave",
+                "ideas": "Ideias de palavras-chave",
+                "trends": "Google Trends",
+                "backlinks": "Backlinks",
+                "authority": "Autoridade de domínio"
+            },
+            "social": {
+                "title": "Dados sociais",
+                "line": "Posts, comentários e perfis de qualquer conta pública, do Instagram ao LinkedIn.",
+                "profiles": "Perfis",
+                "posts": "Posts",
+                "comments": "Comentários",
+                "search": "Busca de contas"
+            },
+            "media": {
+                "title": "Imagens e vídeo",
+                "line": "Visuais, clipes de vídeo e música sob medida.",
+                "images": "Imagens",
+                "edits": "Edições de imagem",
+                "clips": "Clipes de vídeo",
+                "sound": "Clipes com som",
+                "music": "Trilhas sonoras"
+            }
+        },
+        "badge": {
+            "out": "Sem crédito",
+            "low": "Pouco crédito",
+            "funded": "Crédito suficiente",
+            "ownAi": "IA própria"
+        },
+        "reserve": "Em reserva"
     },
     "team": {
         "title": "Equipe",
@@ -686,13 +805,6 @@
         "signIn": "Entre ou crie sua conta com {email} para participar.",
         "expired": "Este convite expirou. Peça a um proprietário da equipe para enviar um novo.",
         "failed": "Não foi possível entrar na equipe"
-    },
-    "runway": {
-        "empty": "Esgotado",
-        "unused": "Sem uso",
-        "days": "{days, plural, one {# dia} other {# dias}}",
-        "long": "99+ dias",
-        "ownAi": "IA própria"
     },
     "alerts": {
         "outOfCredit": "Sem crédito, coworkers pausados",

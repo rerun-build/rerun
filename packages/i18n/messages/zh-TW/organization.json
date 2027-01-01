@@ -296,17 +296,13 @@
     },
     "credit": {
         "title": "點數",
-        "reserve": "儲備中",
         "add": "新增點數",
-        "takeBack": "收回",
         "reserveEmpty": "儲備已用完",
-        "workspaceEmpty": "這個工作區已沒有點數",
-        "nothingToTakeBack": "沒有任何工作區還有點數",
-        "noWorkspace": "請先建立工作區",
+        "workspaceEmpty": "此工作區已沒有點數",
         "history": "紀錄",
         "loadMore": "顯示更多",
         "kinds": {
-            "purchase": "購買點數",
+            "purchase": "已購點數",
             "adjustment": "調整",
             "allocation": "已新增至 {workspace}",
             "take_back": "已從 {workspace} 收回"
@@ -314,10 +310,6 @@
         "deletedWorkspace": "已刪除的工作區",
         "reversed": "未成功",
         "reversal": "已退回儲備",
-        "empty": {
-            "title": "尚無異動",
-            "description": "您購買、分配和收回的點數會顯示在這裡。"
-        },
         "dialog": {
             "allocateTitle": "新增點數",
             "allocateDescription": "從您的儲備撥給工作區。",
@@ -331,10 +323,10 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "{count, plural, other {您的儲備有 # 點}}",
             "tooMuchWorkspace": "{count, plural, other {可收回的點數剩 # 點}}",
-            "allocate": "{count, plural, =0 {新增點數} other {新增 # 點}}",
-            "takeBack": "{count, plural, =0 {收回點數} other {收回 # 點}}"
+            "allocate": "新增{count, plural, =0 {點數} other { # 點}}",
+            "takeBack": "收回{count, plural, =0 {點數} other { # 點}}"
         },
-        "tookLess": "{count, plural, =0 {沒有可收回的點數} other {只剩 # 點可收回}}",
+        "tookLess": "{count, plural, =0 {沒有可收回的點數} other {僅可收回 # 點}}",
         "withClients": "在客戶手中",
         "inReserve": "儲備中 {amount}",
         "leftInReserve": "儲備剩餘 {amount}",
@@ -342,22 +334,24 @@
         "amountLabel": "要新增的點數",
         "more": "更多",
         "columns": {
-            "workspace": "工作區",
-            "lasts": "可用時間",
+            "workspace": "客戶",
             "has": "現有",
             "give": "分配",
-            "then": "之後"
+            "then": "之後",
+            "movement": "異動",
+            "by": "操作人",
+            "note": "備註",
+            "date": "日期"
         },
-        "hasAndLasts": "{amount}，{runway}",
-        "give": "{name} 的點數",
-        "giveAll": "{count, plural, other {分配 # 點}}",
+        "give": "給 {name} 的點數",
+        "giveAll": "{count, plural, =0 {發放點數} other {發放 # 點}}",
         "clear": "清除",
         "tooMuch": "超過儲備",
         "notGiven": "{count, plural, other {# 個工作區未收到點數}}",
         "buy": {
             "action": "購買點數",
             "title": "購買點數",
-            "description": "點數會先進入您的儲備，再由您分配。",
+            "description": "點數進入您的儲備，之後由您分配。",
             "credits": "{count, plural, other {# 點}}",
             "other": "其他",
             "from": "{price} 起",
@@ -370,12 +364,137 @@
             "atLeast": "至少 {price}",
             "atMost": "最多 {price}",
             "emptyTitle": "您的儲備已用完",
-            "emptyBody": "購買點數，再分配給您的工作區。",
-            "first": "請先購買點數",
-            "forWorkspace": "您的儲備已用完。購買點數後即可分配給 {workspace}。",
+            "emptyBody": "購買點數，然後分配給您的客戶。",
+            "forWorkspace": "您的儲備已空。購買點數即可分給 {workspace}。",
             "addedTitle": "點數已加入您的儲備",
-            "addedBody": "{count, plural, other {# 點可供分配。}}"
-        }
+            "addedBody": "{count, plural, other {# 點可供分配。}}",
+            "emptyFor": "{name} 的同事已暫停。購買點數後分給它。"
+        },
+        "details": "查看詳情",
+        "takeBackCredits": "收回點數",
+        "moreFor": "{name} 的更多操作",
+        "gauge": "{name} 的點數還能用多久",
+        "search": "尋找客戶",
+        "noMatch": "沒有符合「{query}」的客戶。",
+        "noneHere": "這裡沒有客戶。",
+        "notReady": "上線後再新增點數。",
+        "historyLine": "您購買、發放和收回的點數。",
+        "info": "{credits} 點 = {price}（未稅）。一次付清，永不過期。發給您選擇的客戶，未用完的可收回。使用自己的 AI 或您的 OpenRouter 金鑰時，客戶可將點數用於 Rerun AI 以外的一切。",
+        "lead": {
+            "empty": "購買點數，然後分配給您的客戶。點數永不過期。",
+            "plan": "方案開始後即可使用 Rerun 點數。",
+            "trial": "方案於 {date} 開始後即可使用 Rerun 點數。",
+            "reserveEmpty": "您的儲備已空。購買點數為客戶加值。",
+            "unspent": "您的客戶尚未使用任何點數。",
+            "long": "依目前用量，您的儲備可用數月。",
+            "lasts": "{days, plural, =0 {依目前用量，您的儲備不到一天。} other {依目前用量，您的儲備約可用 # 天。}}"
+        },
+        "plan": {
+            "title": "方案開始後即可使用 Rerun 點數。",
+            "until": "在此之前，您的測試客戶使用自己的 Claude 或 ChatGPT，或您的 OpenRouter 金鑰。",
+            "firstClient": "免費試用從您的第一位客戶開始。",
+            "action": "立即開始方案"
+        },
+        "filters": {
+            "label": "篩選客戶",
+            "all": "全部",
+            "needs": "需要點數",
+            "funded": "點數充足",
+            "ownAi": "自備 AI"
+        },
+        "line": {
+            "ownAi": "使用自己的 AI · 未發放點數",
+            "ownAiSpent": "使用自己的 AI · 點數已用完",
+            "unspent": "{count, plural, other {{amount} 點 · 尚未使用}}",
+            "low": "{count, plural, other {{amount} 點}} · {days, plural, =0 {一天內用完} other {# 天後用完}}",
+            "lasts": "{count, plural, other {{amount} 點}} · {days, plural, other {約剩 # 天}}",
+            "long": "{count, plural, other {{amount} 點 · 可用數月}}"
+        },
+        "several": {
+            "action": "分給多位客戶",
+            "title": "向多位客戶分配點數",
+            "description": "從儲備一次完成。"
+        },
+        "firstClient": {
+            "title": "設定您的第一位客戶",
+            "line": "設定一個客戶工作區，查看您品牌下的效果。",
+            "action": "建立測試客戶",
+            "trial": "屆時我們會請您提供卡片，{days, plural, other {# 天}}內不收費。",
+            "ghostReserve": "您的儲備",
+            "ghostClient": "您的第一位客戶",
+            "ghostLine": "其點數及可用時間會顯示在這裡。"
+        },
+        "trial": {
+            "title": "點數隨方案開始",
+            "line": "在此之前，{name} 的同事使用自己的 Claude 或 ChatGPT，或您的 OpenRouter 金鑰。",
+            "steps": {
+                "buy": "為儲備購買點數，{price} 起（未稅）。永不過期。",
+                "give": "分給您選擇的客戶。",
+                "spend": "他們的同事將點數用於 Rerun 的 AI 和資料工具。"
+            },
+            "wait": "或等待：{date} 開放。"
+        },
+        "uses": {
+            "title": "點數可用於什麼",
+            "lead": "一個餘額，取代各工具的訂閱。",
+            "ai": {
+                "title": "Rerun 的 AI",
+                "line": "供客戶同事使用的快速、均衡或智慧模型。無需設定 API 金鑰。",
+                "fast": "快速",
+                "balanced": "均衡",
+                "smart": "智慧"
+            },
+            "leads": {
+                "title": "潛在客戶與資料補全",
+                "line": "尋找潛在客戶、公司信箱和電話。補全現有聯絡人和公司資料。",
+                "peopleSearch": "人員搜尋",
+                "personProfiles": "個人檔案",
+                "workEmails": "公司信箱",
+                "emailVerification": "信箱驗證",
+                "phoneNumbers": "電話號碼",
+                "companySearch": "公司搜尋",
+                "companyProfiles": "公司檔案",
+                "lookalikes": "相似公司",
+                "jobs": "職缺列表"
+            },
+            "seo": {
+                "title": "Google 與 SEO",
+                "line": "排名、地圖搜尋、關鍵字和反向連結。",
+                "results": "Google 搜尋結果",
+                "maps": "Google 地圖",
+                "localRankings": "在地排名",
+                "news": "Google 新聞",
+                "volume": "關鍵字搜尋量",
+                "ideas": "關鍵字建議",
+                "trends": "Google 搜尋趨勢",
+                "backlinks": "反向連結",
+                "authority": "網域權威度"
+            },
+            "social": {
+                "title": "社群資料",
+                "line": "任何公開帳號的貼文、留言和檔案，從 Instagram 到 LinkedIn。",
+                "profiles": "檔案",
+                "posts": "貼文",
+                "comments": "留言",
+                "search": "帳號搜尋"
+            },
+            "media": {
+                "title": "圖片與影片",
+                "line": "依需求製作視覺圖、影片片段和音樂。",
+                "images": "圖片",
+                "edits": "圖片編輯",
+                "clips": "影片片段",
+                "sound": "有聲片段",
+                "music": "配樂"
+            }
+        },
+        "badge": {
+            "out": "點數已用完",
+            "low": "點數不足",
+            "funded": "點數充足",
+            "ownAi": "自備 AI"
+        },
+        "reserve": "儲備中"
     },
     "team": {
         "title": "團隊",
@@ -686,13 +805,6 @@
         "signIn": "請使用 {email} 登入或建立帳號以加入。",
         "expired": "這份邀請已過期。請聯絡團隊的擁有者重新寄送。",
         "failed": "無法加入團隊"
-    },
-    "runway": {
-        "empty": "已用完",
-        "unused": "未使用",
-        "days": "{days, plural, other {# 天}}",
-        "long": "99 天以上",
-        "ownAi": "自有 AI"
     },
     "alerts": {
         "outOfCredit": "點數已用完，同事已暫停",

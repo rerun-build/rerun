@@ -28,18 +28,20 @@ type Pack = (typeof ORGANIZATION_CREDIT_PACKS_USD)[number] | 'other'
 // `dollars` counts the credit, whatever the currency it is paid in.
 export type BuyCredit = (dollars: number, currency: Currency) => Promise<ConsoleResult>
 
-export function BuyCreditDialog({ open, onOpenChange, onBuy }: { open: boolean; onOpenChange: (open: boolean) => void; onBuy: BuyCredit }) {
+type BuyCreditDialogProps = { open: boolean; onOpenChange: (open: boolean) => void; onBuy: BuyCredit; description?: string }
+
+export function BuyCreditDialog({ open, onOpenChange, onBuy, description }: BuyCreditDialogProps) {
     const dialog = useHeldDialog(onOpenChange)
     return (
         <Dialog open={open} onOpenChange={dialog.onOpenChange}>
             <DialogContent onOpenAutoFocus={event => event.preventDefault()} className="sm:max-w-lg">
-                {open && <BuyCreditForm onBuy={onBuy} hold={dialog.hold} onClose={dialog.close} />}
+                {open && <BuyCreditForm onBuy={onBuy} description={description} hold={dialog.hold} onClose={dialog.close} />}
             </DialogContent>
         </Dialog>
     )
 }
 
-function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold; onClose: () => void }) {
+function BuyCreditForm({ onBuy, description, hold, onClose }: { onBuy: BuyCredit; description?: string; hold: Hold; onClose: () => void }) {
     const t = useTranslations('organization.credit.buy')
     const locale = useLocale()
     const errorText = useErrorText()
@@ -68,7 +70,7 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
 
     return (
         <>
-            <DialogHeaderBar icon={CoinsIcon} title={t('title')} description={t('description')} />
+            <DialogHeaderBar icon={CoinsIcon} title={t('title')} description={description ?? t('description')} />
             <PriceLine locked={sending} />
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {ORGANIZATION_CREDIT_PACKS_USD.map(price => (

@@ -296,13 +296,9 @@
     },
     "credit": {
         "title": "크레딧",
-        "reserve": "보유분",
         "add": "크레딧 추가",
-        "takeBack": "회수",
         "reserveEmpty": "보유분이 비어 있어요",
         "workspaceEmpty": "이 워크스페이스에 남은 크레딧이 없어요",
-        "nothingToTakeBack": "크레딧이 남은 워크스페이스가 없어요",
-        "noWorkspace": "먼저 워크스페이스를 만드세요",
         "history": "내역",
         "loadMore": "더 보기",
         "kinds": {
@@ -314,10 +310,6 @@
         "deletedWorkspace": "삭제된 워크스페이스",
         "reversed": "처리되지 않음",
         "reversal": "보유분으로 돌아옴",
-        "empty": {
-            "title": "아직 내역이 없어요",
-            "description": "구매하고, 주고, 회수한 크레딧이 여기에 표시돼요."
-        },
         "dialog": {
             "allocateTitle": "크레딧 추가",
             "allocateDescription": "보유분에서 워크스페이스로.",
@@ -331,8 +323,8 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "보유분: {count, plural, other {# 크레딧}}",
             "tooMuchWorkspace": "{count, plural, other {회수 가능: # 크레딧}}",
-            "allocate": "{count, plural, =0 {크레딧 추가} other {# 크레딧 추가}}",
-            "takeBack": "{count, plural, =0 {크레딧 회수} other {# 크레딧 회수}}"
+            "allocate": "{count, plural, =0 {크레딧} other {# 크레딧}} 추가",
+            "takeBack": "{count, plural, =0 {크레딧} other {# 크레딧}} 회수"
         },
         "tookLess": "{count, plural, =0 {회수할 크레딧이 남아 있지 않았어요} other {# 크레딧만 회수할 수 있었어요}}",
         "withClients": "고객 보유",
@@ -342,40 +334,167 @@
         "amountLabel": "추가할 크레딧",
         "more": "더 보기",
         "columns": {
-            "workspace": "워크스페이스",
-            "lasts": "남은 기간",
+            "workspace": "고객",
             "has": "보유",
             "give": "지급",
-            "then": "지급 후"
+            "then": "지급 후",
+            "movement": "내역",
+            "by": "처리자",
+            "note": "메모",
+            "date": "날짜"
         },
-        "hasAndLasts": "{amount}, {runway}",
         "give": "{name} 크레딧",
-        "giveAll": "{count, plural, other {# 크레딧 지급}}",
+        "giveAll": "{count, plural, =0 {크레딧 지급} other {# 크레딧 지급}}",
         "clear": "지우기",
         "tooMuch": "보유분보다 많아요",
-        "notGiven": "{count, plural, other {워크스페이스 #개가 크레딧을 받지 못했어요}}",
+        "notGiven": "{count, plural, other {워크스페이스 #개에 크레딧이 지급되지 않았어요}}",
         "buy": {
             "action": "크레딧 구매",
             "title": "크레딧 구매",
-            "description": "보유분에 먼저 들어가고, 그다음 직접 나눠 줘요.",
+            "description": "보유분에 추가된 뒤 직접 나눠 줘요.",
             "credits": "{count, plural, other {# 크레딧}}",
             "other": "기타",
             "from": "{price}부터",
             "amountLabel": "금액(달러)",
             "goesToReserve": "보유분에 추가",
-            "dueToday": "오늘 결제 금액, 세금 별도",
-            "footnote": "한 번만 결제해요. 크레딧은 만료되지 않아요.",
+            "dueToday": "오늘 결제액, 세금 별도",
+            "footnote": "한 번만 결제. 크레딧은 만료되지 않아요.",
             "cancel": "취소",
             "pay": "Stripe에서 {price} 결제",
             "atLeast": "최소 {price}",
             "atMost": "최대 {price}",
             "emptyTitle": "보유분이 비어 있어요",
-            "emptyBody": "크레딧을 구매한 다음 워크스페이스에 나눠 주세요.",
-            "first": "먼저 크레딧을 구매하세요",
+            "emptyBody": "크레딧을 구매해 고객에게 지급하세요.",
             "forWorkspace": "보유분이 비어 있어요. {workspace}에 주려면 크레딧을 구매하세요.",
             "addedTitle": "보유분에 크레딧이 추가됐어요",
-            "addedBody": "{count, plural, other {크레딧 #개를 나눠 줄 수 있어요.}}"
-        }
+            "addedBody": "{count, plural, other {크레딧 #개를 나눠 줄 수 있어요.}}",
+            "emptyFor": "{name}의 동료가 일시 중지됐어요. 크레딧을 구매해 지급하세요."
+        },
+        "details": "상세 보기",
+        "takeBackCredits": "크레딧 회수",
+        "moreFor": "{name} 더보기",
+        "gauge": "{name} 크레딧 사용 가능 기간",
+        "search": "고객 찾기",
+        "noMatch": "“{query}”와 일치하는 고객이 없어요.",
+        "noneHere": "해당 고객이 없어요.",
+        "notReady": "운영이 시작되면 크레딧을 추가하세요.",
+        "historyLine": "구매, 지급, 회수한 크레딧이에요.",
+        "info": "{credits} 크레딧 = {price}(세금 별도). 한 번만 결제하며 만료되지 않아요. 원하는 고객에게 지급하고 쓰지 않은 크레딧은 회수하세요. 자체 AI나 내 OpenRouter 키를 쓰는 고객은 Rerun AI를 제외한 모든 곳에 크레딧을 써요.",
+        "lead": {
+            "empty": "크레딧을 구매해 고객에게 지급하세요. 만료되지 않아요.",
+            "plan": "Rerun 크레딧은 요금제가 시작되면 열려요.",
+            "trial": "Rerun 크레딧은 요금제가 시작되는 {date}에 열려요.",
+            "reserveEmpty": "보유분이 비어 있어요. 고객에게 충전해 주려면 크레딧을 구매하세요.",
+            "unspent": "고객이 아직 크레딧을 사용하지 않았어요.",
+            "long": "지금 사용량이면 보유분이 몇 달 가요.",
+            "lasts": "{days, plural, =0 {지금 사용량이면 보유분이 하루도 안 가요.} other {지금 사용량이면 보유분이 약 #일 가요.}}"
+        },
+        "plan": {
+            "title": "Rerun 크레딧은 요금제가 시작되면 열려요.",
+            "until": "그때까지 테스트 고객은 자체 Claude나 ChatGPT, 또는 내 OpenRouter 키로 실행돼요.",
+            "firstClient": "무료 체험은 첫 고객부터 시작돼요.",
+            "action": "지금 요금제 시작"
+        },
+        "filters": {
+            "label": "고객 필터",
+            "all": "전체",
+            "needs": "크레딧 필요",
+            "funded": "크레딧 충분",
+            "ownAi": "자체 AI"
+        },
+        "line": {
+            "ownAi": "자체 AI로 실행 · 지급한 크레딧 없음",
+            "ownAiSpent": "자체 AI로 실행 · 남은 크레딧 없음",
+            "unspent": "{count, plural, other {{amount} 크레딧 · 아직 사용 없음}}",
+            "low": "{count, plural, other {{amount} 크레딧}} · {days, plural, =0 {하루 안에 소진} other {#일 뒤 소진}}",
+            "lasts": "{count, plural, other {{amount} 크레딧}} · {days, plural, other {약 #일 남음}}",
+            "long": "{count, plural, other {{amount} 크레딧 · 몇 달 사용 가능}}"
+        },
+        "several": {
+            "action": "여러 고객에게 지급",
+            "title": "여러 고객에게 크레딧 지급",
+            "description": "보유분에서 한 번에 지급해요."
+        },
+        "firstClient": {
+            "title": "첫 고객 설정하기",
+            "line": "고객 워크스페이스 하나를 설정하고 내 브랜드로 확인하세요.",
+            "action": "테스트 고객 만들기",
+            "trial": "그때 카드를 요청하며, {days, plural, other {#일}} 동안은 청구되지 않아요.",
+            "ghostReserve": "내 보유분",
+            "ghostClient": "첫 고객",
+            "ghostLine": "크레딧과 사용 가능 기간이 여기에 표시돼요."
+        },
+        "trial": {
+            "title": "크레딧은 요금제와 함께 시작돼요",
+            "line": "그때까지 {name}의 동료는 자체 Claude나 ChatGPT, 또는 내 OpenRouter 키로 실행돼요.",
+            "steps": {
+                "buy": "보유분에 넣을 크레딧을 {price}부터 구매하세요(세금 별도). 만료되지 않아요.",
+                "give": "원하는 고객에게 지급하세요.",
+                "spend": "고객의 동료가 Rerun AI와 데이터 도구에 사용해요."
+            },
+            "wait": "또는 기다리세요: {date}에 열려요."
+        },
+        "uses": {
+            "title": "크레딧으로 결제되는 항목",
+            "lead": "도구마다 구독하는 대신 잔액 하나로.",
+            "ai": {
+                "title": "Rerun AI",
+                "line": "고객의 동료를 위한 Fast, Balanced, Smart. API 키 설정이 필요 없어요.",
+                "fast": "Fast",
+                "balanced": "Balanced",
+                "smart": "Smart"
+            },
+            "leads": {
+                "title": "리드 및 정보 보강",
+                "line": "잠재 고객, 업무용 이메일, 전화번호를 찾고 보유한 연락처와 회사 정보를 보강하세요.",
+                "peopleSearch": "인물 검색",
+                "personProfiles": "인물 프로필",
+                "workEmails": "업무용 이메일",
+                "emailVerification": "이메일 검증",
+                "phoneNumbers": "전화번호",
+                "companySearch": "회사 검색",
+                "companyProfiles": "회사 프로필",
+                "lookalikes": "유사 회사",
+                "jobs": "채용 공고"
+            },
+            "seo": {
+                "title": "Google 및 SEO",
+                "line": "검색 순위, 지도 검색, 키워드, 백링크.",
+                "results": "Google 검색 결과",
+                "maps": "Google 지도",
+                "localRankings": "지역 순위",
+                "news": "Google 뉴스",
+                "volume": "키워드 검색량",
+                "ideas": "키워드 아이디어",
+                "trends": "Google 트렌드",
+                "backlinks": "백링크",
+                "authority": "도메인 권위"
+            },
+            "social": {
+                "title": "소셜 데이터",
+                "line": "Instagram부터 LinkedIn까지, 모든 공개 계정의 게시물, 댓글, 프로필.",
+                "profiles": "프로필",
+                "posts": "게시물",
+                "comments": "댓글",
+                "search": "계정 검색"
+            },
+            "media": {
+                "title": "이미지 및 동영상",
+                "line": "맞춤 제작 비주얼, 동영상 클립, 음악.",
+                "images": "이미지",
+                "edits": "이미지 편집",
+                "clips": "동영상 클립",
+                "sound": "사운드 포함 클립",
+                "music": "배경 음악"
+            }
+        },
+        "badge": {
+            "out": "크레딧 소진",
+            "low": "크레딧 부족",
+            "funded": "크레딧 충분",
+            "ownAi": "자체 AI"
+        },
+        "reserve": "보유분"
     },
     "team": {
         "title": "팀",
@@ -686,13 +805,6 @@
         "signIn": "참여하려면 {email} 계정으로 로그인하거나 계정을 만드세요.",
         "expired": "초대가 만료되었어요. 팀 소유자에게 새 초대를 요청하세요.",
         "failed": "팀에 참여하지 못했어요"
-    },
-    "runway": {
-        "empty": "없음",
-        "unused": "사용 안 함",
-        "days": "{days, plural, other {#일}}",
-        "long": "99일 이상",
-        "ownAi": "자체 AI"
     },
     "alerts": {
         "outOfCredit": "크레딧 소진, 동료가 일시 중지됐어요",

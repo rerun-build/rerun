@@ -2,10 +2,9 @@
 
 import { creditTone, type CreditTone } from '@rerun/contracts'
 import { Appear, FILL } from '@rerun/ui/motion'
-import { Badge } from '@rerun/ui/primitives'
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
@@ -13,9 +12,10 @@ import { buttonVariants } from '@/components/ui/button'
 import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { offsetToMenuEdge } from '@/components/layout/workspace-menu/menu-surface'
 import { formatCredits } from '@/ee/lib/billing/plans'
-import { BookOpenIcon, BotIcon, CoinsIcon, DatabaseIcon, InfoIcon, PlusIcon } from '@/lib/icons'
-import { docsUrl } from '@/lib/site'
+import { BookOpenIcon, InfoIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+
+import { CREDITS_DOCS, CreditsSummary } from './CreditsSummary'
 
 // `!` because the menu item forces its children to the accent colour on focus, which would wash the warning out.
 const TONE_TEXT: Record<CreditTone, string> = { ok: 'text-foreground', low: 'text-warning!', critical: 'text-destructive!', out: 'text-destructive!' }
@@ -28,50 +28,20 @@ const PRIMARY_ROW = cn(buttonVariants({ size: 'sm' }), 'w-full justify-center fo
 // The "i" ends on the label's last letter in any language: it sits on an invisible copy of the label.
 const INFO_BUTTON = 'pointer-events-auto relative -my-1 ms-0.5 flex size-6 justify-center rounded-full p-0 text-muted-foreground focus:text-foreground data-[state=open]:text-foreground [&_svg]:size-3.5'
 
-function CostRow({ icon, label, detail }: { icon: ReactNode; label: string; detail?: string }) {
+// Its docs link is a row of the menu, so the keyboard reaches it.
+function MenuCreditsExplainer() {
     const t = useTranslations('billing.layout.meter.info')
     return (
-        <div className="flex items-center gap-2.5 px-1.5 py-1.5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-popover-raised text-muted-foreground shadow-(--shadow-popover-raised) [&_svg]:size-3.5">{icon}</span>
-            <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs font-medium text-foreground">{label}</span>
-                {detail && <span className="block text-[11px] text-muted-foreground">{detail}</span>}
-            </span>
-            <Badge size="xs" tone="neutral">
-                {t('spends')}
-            </Badge>
-        </div>
-    )
-}
-
-// What credits pay for, and nothing about what they do not: the brand's own AI and the paid data. The AI
-// names no model: which one answers changes with the task and with each deploy.
-function CreditsExplainer() {
-    const t = useTranslations('billing.layout.meter.info')
-    return (
-        <div className="flex flex-col gap-3 p-1.5">
-            <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-text [&_svg]:size-4">
-                    <CoinsIcon />
-                </span>
-                <span className="min-w-0">
-                    <span className="block text-sm font-medium text-foreground">{t('title')}</span>
-                    <span className="block text-xs text-muted-foreground">{t('subtitle')}</span>
-                </span>
-            </div>
-            <div className="flex flex-col rounded-lg bg-popover-sunken p-1">
-                <CostRow icon={<BotIcon />} label={t('ownAi')} detail={t('bestModel')} />
-                <CostRow icon={<DatabaseIcon />} label={t('paidData')} detail={t('paidDataDetail')} />
-            </div>
+        <CreditsSummary className="p-1.5">
             <RerunOnly>
                 <DropdownMenuItem asChild data-glide="off" className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full justify-center focus:bg-muted')}>
-                    <a href={docsUrl('/billing#rerun-credits')} target="_blank" rel="noopener noreferrer">
+                    <a href={CREDITS_DOCS} target="_blank" rel="noopener noreferrer">
                         <BookOpenIcon />
                         {t('docs')}
                     </a>
                 </DropdownMenuItem>
             </RerunOnly>
-        </div>
+        </CreditsSummary>
     )
 }
 
@@ -133,7 +103,7 @@ export function CreditMeter({ usedMicros, wholeMicros, trial, onOpen, onAdd, man
                                 <InfoIcon />
                             </DropdownMenuSubTrigger>
                             <DropdownMenuSubContent sideOffset={panelOffset} className="w-80">
-                                <CreditsExplainer />
+                                <MenuCreditsExplainer />
                             </DropdownMenuSubContent>
                         </DropdownMenuSub>
                     )}
@@ -168,7 +138,7 @@ export function CreditMeter({ usedMicros, wholeMicros, trial, onOpen, onAdd, man
                 <Appear preset="collapse" show={unfolded} initial={false}>
                     <div className="px-1 pt-1">
                         <div className="rounded-[10px] bg-popover-raised shadow-(--shadow-popover-raised)">
-                            <CreditsExplainer />
+                            <MenuCreditsExplainer />
                         </div>
                     </div>
                 </Appear>

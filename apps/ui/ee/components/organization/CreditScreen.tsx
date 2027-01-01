@@ -1,12 +1,15 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
+import { creditsFromMicros, type Currency } from '@rerun/contracts'
+
 import { allocateOrganizationCreditAction, loadOrganizationCreditAction, takeBackOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import type { OrganizationCredit } from '@/ee/services/organization-credit.service'
 
 import { attempt } from './attempt'
 import { mergeCreditHistory } from './console-data'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
-import { CreditView } from './CreditView'
+import { CreditView } from './credit/CreditView'
 import type { ConsoleRefusal, CreditTransfer } from './types'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
@@ -15,7 +18,8 @@ import { useTakeBackNotice } from './useTakeBackNotice'
 
 export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
     const block = useWriteBlock()
-    const { workspaces, reserveMicros, reload: reloadConsole } = useConsole()
+    const planBlock = useWriteBlock('owner')
+    const { workspaces, reserveMicros, brand, planNotStarted, billingNotice, reload: reloadConsole } = useConsole()
     const { data, update, reload } = useConsoleData(initial, loadOrganizationCreditAction, { merge: mergeCreditHistory })
     const { submit } = useConsoleChange(() => Promise.all([reload(), reloadConsole()]))
     const history = useConsoleChange<'more'>(async () => {})
@@ -31,7 +35,10 @@ export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
 
     const takeBack = async (transfer: CreditTransfer) => {
         const result = await submit(() => takeBackOrganizationCreditAction(transfer))
-        if (result.ok) noticeTakeBack(transfer, result.micros)
+        if (!result.ok) return result
+        const taken = creditsFromMicros(result.micros)
+        track('console_credits_taken_back', { credits: taken, took_less: taken < transfer.credits })
+        noticeTakeBack(transfer, result.micros)
         return result
     }
 
@@ -45,8 +52,36 @@ export function CreditScreen({ initial }: { initial: OrganizationCredit }) {
             }
             return refusals.size < transfers.length ? { ok: true as const } : [...refusals.values()][0]
         })
+        const moved = transfers.filter(({ workspaceId }) => !refusals.has(workspaceId))
+        track('console_credits_given', { clients: moved.length, credits: moved.reduce((sum, { credits }) => sum + credits, 0), refused: refusals.size })
         return refusals
     }
 
-    return <CreditView reserveMicros={reserveMicros} workspaces={workspaces} movements={data.movements} hasMore={data.nextBeforeSeq !== null} loadingMore={history.pending === 'more'} block={block} onLoadMore={loadMore} onGive={give} onTakeBack={takeBack} onBuy={buy} />
+    // Credits open with the plan: during its free trial, or before it, an organization buys none.
+    const canBuy = !planNotStarted && billingNotice?.status !== 'trialing'
+    const checkout =
+        buy &&
+        ((dollars: number, currency: Currency) => {
+            track('console_credits_checkout_started', { dollars })
+            return buy(dollars, currency)
+        })
+
+    return (
+        <CreditView
+            reserveMicros={reserveMicros}
+            workspaces={workspaces}
+            movements={data.movements}
+            hasMore={data.nextBeforeSeq !== null}
+            loadingMore={history.pending === 'more'}
+            color={brand.color}
+            block={block}
+            planBlock={planBlock}
+            canBuy={canBuy}
+            trialEndsAt={billingNotice?.status === 'trialing' ? billingNotice.date : null}
+            onLoadMore={loadMore}
+            onGive={give}
+            onTakeBack={takeBack}
+            onBuy={checkout}
+        />
+    )
 }

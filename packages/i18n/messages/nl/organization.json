@@ -295,18 +295,14 @@
         "restoring": "{name} wordt hersteld. Hij is over een paar minuten terug."
     },
     "credit": {
-        "title": "Tegoed",
-        "reserve": "In reserve",
-        "add": "Tegoed toevoegen",
-        "takeBack": "Terugnemen",
+        "title": "Credits",
+        "add": "Credits toevoegen",
         "reserveEmpty": "De reserve is leeg",
-        "workspaceEmpty": "Deze workspace heeft geen tegoed meer",
-        "nothingToTakeBack": "Geen enkele workspace heeft nog tegoed",
-        "noWorkspace": "Maak eerst een workspace",
+        "workspaceEmpty": "Deze workspace heeft geen credits meer",
         "history": "Geschiedenis",
         "loadMore": "Meer tonen",
         "kinds": {
-            "purchase": "Tegoed gekocht",
+            "purchase": "Credits gekocht",
             "adjustment": "Correctie",
             "allocation": "Toegevoegd aan {workspace}",
             "take_back": "Teruggenomen van {workspace}"
@@ -314,14 +310,10 @@
         "deletedWorkspace": "een verwijderde workspace",
         "reversed": "Niet doorgegaan",
         "reversal": "Terug in de reserve",
-        "empty": {
-            "title": "Nog geen bewegingen",
-            "description": "Tegoed dat je koopt, geeft en terugneemt, verschijnt hier."
-        },
         "dialog": {
-            "allocateTitle": "Tegoed toevoegen",
+            "allocateTitle": "Credits toevoegen",
             "allocateDescription": "Van je reserve naar een workspace.",
-            "takeBackTitle": "Tegoed terugnemen",
+            "takeBackTitle": "Credits terugnemen",
             "takeBackDescription": "Van een workspace naar je reserve.",
             "workspace": "Workspace",
             "workspacePlaceholder": "Kies een workspace",
@@ -331,51 +323,178 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "Je reserve bevat {count, plural, one {# credit} other {# credits}}",
             "tooMuchWorkspace": "{count, plural, one {# credit} other {# credits}} over om terug te nemen",
-            "allocate": "{count, plural, =0 {Tegoed toevoegen} one {# credit toevoegen} other {# credits toevoegen}}",
-            "takeBack": "{count, plural, =0 {Tegoed terugnemen} one {# credit terugnemen} other {# credits terugnemen}}"
+            "allocate": "{count, plural, =0 {Credits} one {# credit} other {# credits}} toevoegen",
+            "takeBack": "{count, plural, =0 {Credits} one {# credit} other {# credits}} terugnemen"
         },
-        "tookLess": "{count, plural, =0 {Er was geen tegoed meer om terug te nemen} one {Er was nog maar # credit om terug te nemen} other {Er waren nog maar # credits om terug te nemen}}",
+        "tookLess": "{count, plural, =0 {Er waren geen credits meer om terug te nemen} one {Er was nog maar # credit om terug te nemen} other {Er waren nog maar # credits om terug te nemen}}",
         "withClients": "Bij klanten",
         "inReserve": "{amount} in reserve",
         "leftInReserve": "{amount} over in reserve",
         "becomes": "→ {amount}",
-        "amountLabel": "Toe te voegen tegoed",
+        "amountLabel": "Toe te voegen credits",
         "more": "Meer",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Duurt",
+            "workspace": "Klant",
             "has": "Heeft",
             "give": "Geven",
-            "then": "Daarna"
+            "then": "Daarna",
+            "movement": "Mutatie",
+            "by": "Door",
+            "note": "Notitie",
+            "date": "Datum"
         },
-        "hasAndLasts": "{amount}, {runway}",
-        "give": "Tegoed voor {name}",
-        "giveAll": "{count, plural, one {# credit geven} other {# credits geven}}",
+        "give": "Credits voor {name}",
+        "giveAll": "{count, plural, =0 {Credits geven} one {# credit geven} other {# credits geven}}",
         "clear": "Wissen",
         "tooMuch": "Meer dan de reserve",
-        "notGiven": "{count, plural, one {# workspace heeft het tegoed niet gekregen} other {# workspaces hebben het tegoed niet gekregen}}",
+        "notGiven": "{count, plural, one {# workspace heeft zijn credits niet gekregen} other {# workspaces hebben hun credits niet gekregen}}",
         "buy": {
-            "action": "Tegoed kopen",
-            "title": "Tegoed kopen",
-            "description": "Het gaat naar je reserve, daarna verdeel je het.",
+            "action": "Credits kopen",
+            "title": "Credits kopen",
+            "description": "Ze gaan naar je reserve, daarna deel je ze uit.",
             "credits": "{count, plural, one {# credit} other {# credits}}",
             "other": "Ander bedrag",
             "from": "Vanaf {price}",
             "amountLabel": "Bedrag in dollars",
             "goesToReserve": "Gaat naar je reserve",
-            "dueToday": "Vandaag te betalen, excl. btw",
-            "footnote": "Eenmalig betaald. Tegoed verloopt nooit.",
+            "dueToday": "Vandaag te betalen, exclusief btw",
+            "footnote": "Eenmalig betaald. Credits verlopen nooit.",
             "cancel": "Annuleren",
             "pay": "{price} betalen via Stripe",
             "atLeast": "Minimaal {price}",
             "atMost": "Maximaal {price}",
             "emptyTitle": "Je reserve is leeg",
-            "emptyBody": "Koop tegoed en geef het daarna aan je workspaces.",
-            "first": "Koop eerst tegoed",
-            "forWorkspace": "Je reserve is leeg. Koop tegoed om {workspace} iets te geven.",
-            "addedTitle": "Tegoed toegevoegd aan je reserve",
-            "addedBody": "{count, plural, one {# credit staat klaar om te geven.} other {# credits staan klaar om te geven.}}"
-        }
+            "emptyBody": "Koop credits en geef ze dan aan je klanten.",
+            "forWorkspace": "Je reserve is leeg. Koop credits om {workspace} iets te geven.",
+            "addedTitle": "Credits aan je reserve toegevoegd",
+            "addedBody": "{count, plural, one {# credit staat klaar om te geven.} other {# credits staan klaar om te geven.}}",
+            "emptyFor": "De coworkers van {name} zijn gepauzeerd. Koop credits en geef er dan wat."
+        },
+        "details": "Details bekijken",
+        "takeBackCredits": "Credits terugnemen",
+        "moreFor": "Meer voor {name}",
+        "gauge": "Hoe lang de credits van {name} meegaan",
+        "search": "Klant zoeken",
+        "noMatch": "Geen klant komt overeen met “{query}”.",
+        "noneHere": "Geen klant hier.",
+        "notReady": "Voeg credits toe zodra hij live is.",
+        "historyLine": "Credits die je koopt, geeft en terugneemt.",
+        "info": "{credits} credits = {price}, exclusief btw. Eenmalig betaald, ze verlopen nooit. Geef ze aan de klanten die je kiest en neem terug wat ze niet gebruiken. Met eigen AI of je OpenRouter-sleutel geven klanten ze uit aan alles behalve de AI van Rerun.",
+        "lead": {
+            "empty": "Koop credits en geef ze dan aan je klanten. Ze verlopen nooit.",
+            "plan": "Rerun-credits komen beschikbaar als je abonnement start.",
+            "trial": "Rerun-credits komen beschikbaar als je abonnement start, op {date}.",
+            "reserveEmpty": "Je reserve is leeg. Koop credits om je klanten aan te vullen.",
+            "unspent": "Je klanten hebben nog geen credits gebruikt.",
+            "long": "Je reserve gaat bij het verbruik van vandaag maanden mee.",
+            "lasts": "{days, plural, =0 {Je reserve gaat bij het verbruik van vandaag minder dan een dag mee.} one {Je reserve gaat bij het verbruik van vandaag ongeveer # dag mee.} other {Je reserve gaat bij het verbruik van vandaag ongeveer # dagen mee.}}"
+        },
+        "plan": {
+            "title": "Rerun-credits komen beschikbaar als je abonnement start.",
+            "until": "Tot dan draait je testklant op zijn eigen Claude of ChatGPT, of op je OpenRouter-sleutel.",
+            "firstClient": "Je gratis proefperiode begint met je eerste klant.",
+            "action": "Mijn abonnement nu starten"
+        },
+        "filters": {
+            "label": "Klanten filteren",
+            "all": "Alle",
+            "needs": "Credits nodig",
+            "funded": "Genoeg credits",
+            "ownAi": "Eigen AI"
+        },
+        "line": {
+            "ownAi": "Draait op eigen AI · geen credits gegeven",
+            "ownAiSpent": "Draait op eigen AI · geen credits meer",
+            "unspent": "{count, plural, one {{amount} credit · Nog niets gebruikt} other {{amount} credits · Nog niets gebruikt}}",
+            "low": "{count, plural, one {{amount} credit} other {{amount} credits}} · {days, plural, =0 {Binnen een dag op} one {Over # dag op} other {Over # dagen op}}",
+            "lasts": "{count, plural, one {{amount} credit} other {{amount} credits}} · {days, plural, one {Nog ongeveer # dag} other {Nog ongeveer # dagen}}",
+            "long": "{count, plural, one {{amount} credit · Gaat maanden mee} other {{amount} credits · Gaat maanden mee}}"
+        },
+        "several": {
+            "action": "Aan meerdere klanten geven",
+            "title": "Credits aan meerdere klanten geven",
+            "description": "Vanuit je reserve, in één keer."
+        },
+        "firstClient": {
+            "title": "Stel je eerste klant in",
+            "line": "Stel één klantworkspace in en bekijk hem onder jouw merk.",
+            "action": "Testklant aanmaken",
+            "trial": "We vragen dan om een kaart en schrijven {days, plural, one {# dag} other {# dagen}} niets af.",
+            "ghostReserve": "Je reserve",
+            "ghostClient": "Je eerste klant",
+            "ghostLine": "De credits en hoe lang ze meegaan verschijnen hier."
+        },
+        "trial": {
+            "title": "Credits starten met je abonnement",
+            "line": "Tot dan draaien de coworkers van {name} op hun eigen Claude of ChatGPT, of op je OpenRouter-sleutel.",
+            "steps": {
+                "buy": "Koop credits voor je reserve, vanaf {price}, exclusief btw. Ze verlopen nooit.",
+                "give": "Geef ze aan de klanten die je kiest.",
+                "spend": "Hun coworkers geven ze uit aan de AI en datatools van Rerun."
+            },
+            "wait": "Of wacht: ze komen beschikbaar op {date}."
+        },
+        "uses": {
+            "title": "Waar credits voor zijn",
+            "lead": "Eén tegoed in plaats van een abonnement per tool.",
+            "ai": {
+                "title": "AI van Rerun",
+                "line": "Snel, Gebalanceerd of Slim, voor de coworkers van je klanten. Geen API-sleutel nodig.",
+                "fast": "Snel",
+                "balanced": "Gebalanceerd",
+                "smart": "Slim"
+            },
+            "leads": {
+                "title": "Leads en verrijking",
+                "line": "Vind prospects, zakelijke e-mails en telefoonnummers. Verrijk je contacten en bedrijven.",
+                "peopleSearch": "Mensen zoeken",
+                "personProfiles": "Persoonsprofielen",
+                "workEmails": "Zakelijke e-mails",
+                "emailVerification": "E-mailverificatie",
+                "phoneNumbers": "Telefoonnummers",
+                "companySearch": "Bedrijven zoeken",
+                "companyProfiles": "Bedrijfsprofielen",
+                "lookalikes": "Vergelijkbare bedrijven",
+                "jobs": "Vacatures"
+            },
+            "seo": {
+                "title": "Google en SEO",
+                "line": "Rankings, Maps-zoekopdrachten, zoekwoorden en backlinks.",
+                "results": "Google-resultaten",
+                "maps": "Google Maps",
+                "localRankings": "Lokale rankings",
+                "news": "Google Nieuws",
+                "volume": "Zoekvolume",
+                "ideas": "Zoekwoordideeën",
+                "trends": "Google Trends",
+                "backlinks": "Backlinks",
+                "authority": "Domeinautoriteit"
+            },
+            "social": {
+                "title": "Socialmediadata",
+                "line": "Posts, reacties en profielen van elk openbaar account, van Instagram tot LinkedIn.",
+                "profiles": "Profielen",
+                "posts": "Posts",
+                "comments": "Reacties",
+                "search": "Accounts zoeken"
+            },
+            "media": {
+                "title": "Afbeeldingen en video",
+                "line": "Visuals, videoclips en muziek op bestelling.",
+                "images": "Afbeeldingen",
+                "edits": "Beeldbewerkingen",
+                "clips": "Videoclips",
+                "sound": "Clips met geluid",
+                "music": "Soundtracks"
+            }
+        },
+        "badge": {
+            "out": "Geen credits meer",
+            "low": "Weinig credits",
+            "funded": "Genoeg credits",
+            "ownAi": "Eigen AI"
+        },
+        "reserve": "In reserve"
     },
     "team": {
         "title": "Team",
@@ -686,13 +805,6 @@
         "signIn": "Log in of maak je account aan met {email} om lid te worden.",
         "expired": "Deze uitnodiging is verlopen. Vraag een eigenaar van het team om een nieuwe te sturen.",
         "failed": "Kan niet lid worden van het team"
-    },
-    "runway": {
-        "empty": "Leeg",
-        "unused": "Ongebruikt",
-        "days": "{days, plural, one {# dag} other {# dagen}}",
-        "long": "99+ dagen",
-        "ownAi": "Eigen AI"
     },
     "alerts": {
         "outOfCredit": "Geen credits meer, coworkers zijn gepauzeerd",

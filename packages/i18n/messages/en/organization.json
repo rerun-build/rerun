@@ -467,18 +467,14 @@
         "restoring": "Restoring {name}. It’s back in a few minutes."
     },
     "credit": {
-        "title": "Credit",
-        "reserve": "In reserve",
-        "add": "Add credit",
-        "takeBack": "Take back",
+        "title": "Credits",
+        "add": "Add credits",
         "reserveEmpty": "The reserve is empty",
-        "workspaceEmpty": "This workspace has no credit left",
-        "nothingToTakeBack": "No workspace has credit left",
-        "noWorkspace": "Create a workspace first",
+        "workspaceEmpty": "This workspace has no credits left",
         "history": "History",
         "loadMore": "Show more",
         "kinds": {
-            "purchase": "Credit bought",
+            "purchase": "Credits bought",
             "adjustment": "Adjustment",
             "allocation": "Added to {workspace}",
             "take_back": "Taken back from {workspace}"
@@ -486,14 +482,10 @@
         "deletedWorkspace": "a deleted workspace",
         "reversed": "Did not go through",
         "reversal": "Back in the reserve",
-        "empty": {
-            "title": "No movement yet",
-            "description": "Credit you buy, give and take back shows here."
-        },
         "dialog": {
-            "allocateTitle": "Add credit",
+            "allocateTitle": "Add credits",
             "allocateDescription": "From your reserve to a workspace.",
-            "takeBackTitle": "Take credit back",
+            "takeBackTitle": "Take credits back",
             "takeBackDescription": "From a workspace to your reserve.",
             "workspace": "Workspace",
             "workspacePlaceholder": "Pick a workspace",
@@ -503,51 +495,178 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "Your reserve holds {count, plural, one {# credit} other {# credits}}",
             "tooMuchWorkspace": "{count, plural, one {# credit} other {# credits}} left to take back",
-            "allocate": "Add {count, plural, =0 {credit} one {# credit} other {# credits}}",
-            "takeBack": "Take back {count, plural, =0 {credit} one {# credit} other {# credits}}"
+            "allocate": "Add {count, plural, =0 {credits} one {# credit} other {# credits}}",
+            "takeBack": "Take back {count, plural, =0 {credits} one {# credit} other {# credits}}"
         },
-        "tookLess": "{count, plural, =0 {No credit was left to take back} one {Only # credit was left to take back} other {Only # credits were left to take back}}",
+        "tookLess": "{count, plural, =0 {No credits were left to take back} one {Only # credit was left to take back} other {Only # credits were left to take back}}",
         "withClients": "With clients",
         "inReserve": "{amount} in reserve",
         "leftInReserve": "{amount} left in reserve",
         "becomes": "→ {amount}",
-        "amountLabel": "Credit to add",
+        "amountLabel": "Credits to add",
         "more": "More",
         "columns": {
-            "workspace": "Workspace",
-            "lasts": "Lasts",
+            "workspace": "Client",
             "has": "Has",
             "give": "Give",
-            "then": "Then"
+            "then": "Then",
+            "movement": "Movement",
+            "by": "By",
+            "note": "Note",
+            "date": "Date"
         },
-        "hasAndLasts": "{amount}, {runway}",
-        "give": "Credit for {name}",
-        "giveAll": "{count, plural, one {Give # credit} other {Give # credits}}",
+        "give": "Credits for {name}",
+        "giveAll": "{count, plural, =0 {Give credits} one {Give # credit} other {Give # credits}}",
         "clear": "Clear",
         "tooMuch": "More than the reserve",
-        "notGiven": "{count, plural, one {# workspace did not get its credit} other {# workspaces did not get their credit}}",
+        "notGiven": "{count, plural, one {# workspace did not get its credits} other {# workspaces did not get their credits}}",
         "buy": {
-            "action": "Buy credit",
-            "title": "Buy credit",
-            "description": "It goes to your reserve, then you hand it out.",
+            "action": "Buy credits",
+            "title": "Buy credits",
+            "description": "They go to your reserve, then you hand them out.",
             "credits": "{count, plural, one {# credit} other {# credits}}",
             "other": "Other",
             "from": "From {price}",
             "amountLabel": "Amount in dollars",
             "goesToReserve": "Goes to your reserve",
-            "dueToday": "Due today, before tax",
-            "footnote": "Paid once. Credit never expires.",
+            "dueToday": "Due today, taxes excluded",
+            "footnote": "Paid once. Credits never expire.",
             "cancel": "Cancel",
             "pay": "Pay {price} on Stripe",
             "atLeast": "At least {price}",
             "atMost": "At most {price}",
             "emptyTitle": "Your reserve is empty",
-            "emptyBody": "Buy credit, then give it to your workspaces.",
-            "first": "Buy credit first",
-            "forWorkspace": "Your reserve is empty. Buy credit to give some to {workspace}.",
-            "addedTitle": "Credit added to your reserve",
-            "addedBody": "{count, plural, one {# credit is ready to give.} other {# credits are ready to give.}}"
-        }
+            "emptyBody": "Buy credits, then give them to your clients.",
+            "forWorkspace": "Your reserve is empty. Buy credits to give some to {workspace}.",
+            "addedTitle": "Credits added to your reserve",
+            "addedBody": "{count, plural, one {# credit is ready to give.} other {# credits are ready to give.}}",
+            "emptyFor": "{name}’s coworkers are paused. Buy credits, then give it some."
+        },
+        "details": "See details",
+        "takeBackCredits": "Take back credits",
+        "moreFor": "More for {name}",
+        "gauge": "How long the credits of {name} last",
+        "search": "Find a client",
+        "noMatch": "No client matches “{query}”.",
+        "noneHere": "No client here.",
+        "notReady": "Add credits once it is live.",
+        "historyLine": "Credits you buy, give and take back.",
+        "info": "{credits} credits = {price}, taxes excluded. Paid once, they never expire. Give them to the clients you choose and take back what they don’t use. On their own AI or your OpenRouter key, clients spend them on everything but Rerun’s AI.",
+        "lead": {
+            "empty": "Buy credits, then give them to your clients. They never expire.",
+            "plan": "Rerun credits open when your plan starts.",
+            "trial": "Rerun credits open when your plan starts, on {date}.",
+            "reserveEmpty": "Your reserve is empty. Buy credits to top up your clients.",
+            "unspent": "Your clients haven’t spent any credits yet.",
+            "long": "Your reserve lasts months at today’s use.",
+            "lasts": "{days, plural, =0 {Your reserve lasts less than a day at today’s use.} one {Your reserve lasts about # day at today’s use.} other {Your reserve lasts about # days at today’s use.}}"
+        },
+        "plan": {
+            "title": "Rerun credits open when your plan starts.",
+            "until": "Until then, your test client runs on its own Claude or ChatGPT, or your OpenRouter key.",
+            "firstClient": "Your free trial starts with your first client.",
+            "action": "Start my plan now"
+        },
+        "filters": {
+            "label": "Filter clients",
+            "all": "All",
+            "needs": "Needs credits",
+            "funded": "Enough credits",
+            "ownAi": "Own AI"
+        },
+        "line": {
+            "ownAi": "Runs on their own AI · no credits given",
+            "ownAiSpent": "Runs on their own AI · no credits left",
+            "unspent": "{count, plural, one {{amount} credit · Nothing spent yet} other {{amount} credits · Nothing spent yet}}",
+            "low": "{count, plural, one {{amount} credit} other {{amount} credits}} · {days, plural, =0 {Runs out within a day} one {Runs out in # day} other {Runs out in # days}}",
+            "lasts": "{count, plural, one {{amount} credit} other {{amount} credits}} · {days, plural, one {About # day left} other {About # days left}}",
+            "long": "{count, plural, one {{amount} credit · Lasts months} other {{amount} credits · Lasts months}}"
+        },
+        "several": {
+            "action": "Give to several clients",
+            "title": "Give credits to several clients",
+            "description": "From your reserve, in one go."
+        },
+        "firstClient": {
+            "title": "Set up your first client",
+            "line": "Set up one client workspace and see it under your brand.",
+            "action": "Create test client",
+            "trial": "We ask for a card then, and charge nothing for {days, plural, one {# day} other {# days}}.",
+            "ghostReserve": "Your reserve",
+            "ghostClient": "Your first client",
+            "ghostLine": "Its credits and how long they last show here."
+        },
+        "trial": {
+            "title": "Credits start with your plan",
+            "line": "Until then, {name}’s coworkers run on their own Claude or ChatGPT, or on your OpenRouter key.",
+            "steps": {
+                "buy": "Buy credits for your reserve, from {price}, taxes excluded. They never expire.",
+                "give": "Give them to the clients you choose.",
+                "spend": "Their coworkers spend them on Rerun’s AI and data tools."
+            },
+            "wait": "Or wait: they open on {date}."
+        },
+        "uses": {
+            "title": "What credits pay for",
+            "lead": "One balance instead of a subscription to each tool.",
+            "ai": {
+                "title": "Rerun’s AI",
+                "line": "Fast, Balanced or Smart, for your clients’ coworkers. No API key to set up.",
+                "fast": "Fast",
+                "balanced": "Balanced",
+                "smart": "Smart"
+            },
+            "leads": {
+                "title": "Leads and enrichment",
+                "line": "Find prospects, work emails and phones. Enrich the contacts and companies you have.",
+                "peopleSearch": "People search",
+                "personProfiles": "Person profiles",
+                "workEmails": "Work emails",
+                "emailVerification": "Email verification",
+                "phoneNumbers": "Phone numbers",
+                "companySearch": "Company search",
+                "companyProfiles": "Company profiles",
+                "lookalikes": "Lookalike companies",
+                "jobs": "Job listings"
+            },
+            "seo": {
+                "title": "Google and SEO",
+                "line": "Rankings, Maps searches, keywords and backlinks.",
+                "results": "Google results",
+                "maps": "Google Maps",
+                "localRankings": "Local rankings",
+                "news": "Google News",
+                "volume": "Keyword volume",
+                "ideas": "Keyword ideas",
+                "trends": "Google Trends",
+                "backlinks": "Backlinks",
+                "authority": "Domain authority"
+            },
+            "social": {
+                "title": "Social data",
+                "line": "Posts, comments and profiles of any public account, from Instagram to LinkedIn.",
+                "profiles": "Profiles",
+                "posts": "Posts",
+                "comments": "Comments",
+                "search": "Account search"
+            },
+            "media": {
+                "title": "Images and video",
+                "line": "Visuals, video clips and music, made to order.",
+                "images": "Images",
+                "edits": "Image edits",
+                "clips": "Video clips",
+                "sound": "Clips with sound",
+                "music": "Soundtracks"
+            }
+        },
+        "badge": {
+            "out": "Out of credits",
+            "low": "Low credits",
+            "funded": "Enough credits",
+            "ownAi": "Own AI"
+        },
+        "reserve": "In reserve"
     },
     "team": {
         "title": "Team",
@@ -858,13 +977,6 @@
         "signIn": "Sign in or create your account with {email} to join it.",
         "expired": "This invitation has expired. Ask an owner of the team to send a new one.",
         "failed": "Could not join the team"
-    },
-    "runway": {
-        "empty": "Empty",
-        "unused": "Unused",
-        "days": "{days, plural, one {# day} other {# days}}",
-        "long": "99+ days",
-        "ownAi": "Own AI"
     },
     "alerts": {
         "outOfCredit": "Out of credits, coworkers are paused",

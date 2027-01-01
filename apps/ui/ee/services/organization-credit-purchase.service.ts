@@ -10,11 +10,13 @@ import type { Database } from '@/app/api/database.types'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { ORGANIZATION_CREDIT_PURCHASE_CONSENT } from '@/ee/lib/billing/consent'
 import { saleCurrency } from '@/ee/lib/billing/currency'
+import { REFUND_SETTLED } from '@/ee/lib/billing/organization-payments'
 import { TAX_BEHAVIOR } from '@/ee/lib/billing/plans'
 import { creditPackOncePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { CONSOLE_HOME, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
 import { requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { findOrganizationPurchase, purchaseOrganizationCredit, refundOrganizationPurchase } from '@/ee/services/organization-credit.service'
+import { isPlanNotStarted } from '@/ee/lib/billing/white-label'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { requestOrigin } from '@/lib/request-host'
@@ -87,6 +89,7 @@ async function consolePageOf(ctx: OrganizationContext, workspaceId: number | und
 }
 
 export async function createOrganizationCreditCheckout(ctx: OrganizationContext, { dollars, workspaceId, currency: picked }: { dollars: number; workspaceId?: number; currency?: Currency }): Promise<string> {
+    if (isPlanNotStarted(ctx.organization)) throw new AppError('organizationPlanNotStarted')
     assertOrganizationCreditDollars(dollars)
     const page = await consolePageOf(ctx, workspaceId)
     const [customerId, product] = await Promise.all([ensureOrganizationStripeCustomer(ctx), creditProductId()])
@@ -119,7 +122,7 @@ export async function createOrganizationCreditCheckout(ctx: OrganizationContext,
 
 type PurchaseMetadata = { organizationId: string; userId: string | null; dollars: number }
 
-function readPurchaseMetadata(metadata: Stripe.Metadata | null | undefined): PurchaseMetadata | null {
+export function readPurchaseMetadata(metadata: Stripe.Metadata | null | undefined): PurchaseMetadata | null {
     if (metadata?.kind !== ORGANIZATION_CREDIT_PURCHASE_KIND || !metadata.organization_id) return null
     const dollars = Number(metadata.dollars)
     if (!Number.isInteger(dollars) || dollars <= 0) return null
@@ -159,8 +162,6 @@ export async function recordOrganizationCreditCheckoutSession(session: Stripe.Ch
     })
     return credits
 }
-
-const REFUND_SETTLED = new Set<Stripe.Refund['status']>(['succeeded', 'pending'])
 
 // `charge.refunded`: each refund takes its share back once, keyed on its own id, so a second partial
 // refund and any replay of the event add up to what was refunded.

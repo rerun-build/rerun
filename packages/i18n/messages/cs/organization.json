@@ -295,18 +295,14 @@
         "restoring": "Obnovuje se: {name}. Za pár minut bude zpět."
     },
     "credit": {
-        "title": "Kredit",
-        "reserve": "V rezervě",
-        "add": "Přidat kredit",
-        "takeBack": "Vzít zpět",
+        "title": "Kredity",
+        "add": "Přidat kredity",
         "reserveEmpty": "Rezerva je prázdná",
-        "workspaceEmpty": "V tomto pracovním prostoru už nezbývá kredit",
-        "nothingToTakeBack": "Nikde nezbývá žádný kredit",
-        "noWorkspace": "Nejdřív vytvoř pracovní prostor",
+        "workspaceEmpty": "Tomuto pracovnímu prostoru došly kredity",
         "history": "Historie",
         "loadMore": "Zobrazit další",
         "kinds": {
-            "purchase": "Koupený kredit",
+            "purchase": "Koupené kredity",
             "adjustment": "Úprava",
             "allocation": "Přidáno do prostoru {workspace}",
             "take_back": "Vzato zpět z prostoru {workspace}"
@@ -314,14 +310,10 @@
         "deletedWorkspace": "smazaný pracovní prostor",
         "reversed": "Neprošlo",
         "reversal": "Zpět v rezervě",
-        "empty": {
-            "title": "Zatím žádný pohyb",
-            "description": "Tady se ukáže kredit, který koupíš, přidělíš a vezmeš zpět."
-        },
         "dialog": {
-            "allocateTitle": "Přidat kredit",
+            "allocateTitle": "Přidat kredity",
             "allocateDescription": "Z tvé rezervy do pracovního prostoru.",
-            "takeBackTitle": "Vzít kredit zpět",
+            "takeBackTitle": "Odebrat kredity",
             "takeBackDescription": "Z pracovního prostoru do tvé rezervy.",
             "workspace": "Pracovní prostor",
             "workspacePlaceholder": "Vyber pracovní prostor",
@@ -331,51 +323,178 @@
             "change": "{before} → {after}",
             "tooMuchReserve": "V tvé rezervě je {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
             "tooMuchWorkspace": "Zpět lze vzít už jen {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
-            "allocate": "Přidat {count, plural, =0 {kredit} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
-            "takeBack": "Vzít zpět {count, plural, =0 {kredit} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}"
+            "allocate": "Přidat {count, plural, =0 {kredity} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "takeBack": "Odebrat {count, plural, =0 {kredity} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}"
         },
-        "tookLess": "{count, plural, =0 {Nezbýval žádný kredit, který by šel vzít zpět} one {Zpět šel vzít jen # kredit} few {Zpět šly vzít jen # kredity} many {Zpět šlo vzít jen # kreditu} other {Zpět šlo vzít jen # kreditů}}",
+        "tookLess": "{count, plural, =0 {Nezbyly žádné kredity k odebrání} one {K odebrání zbýval jen # kredit} few {K odebrání zbývaly jen # kredity} many {K odebrání zbývalo jen # kreditu} other {K odebrání zbývalo jen # kreditů}}",
         "withClients": "U klientů",
         "inReserve": "{amount} v rezervě",
         "leftInReserve": "V rezervě zbývá {amount}",
         "becomes": "→ {amount}",
-        "amountLabel": "Kredit k přidání",
+        "amountLabel": "Kredity k přidání",
         "more": "Více",
         "columns": {
-            "workspace": "Pracovní prostor",
-            "lasts": "Vydrží",
+            "workspace": "Klient",
             "has": "Má",
             "give": "Přidělit",
-            "then": "Potom"
+            "then": "Potom",
+            "movement": "Pohyb",
+            "by": "Kdo",
+            "note": "Poznámka",
+            "date": "Datum"
         },
-        "hasAndLasts": "{amount}, {runway}",
-        "give": "Kredit pro {name}",
-        "giveAll": "{count, plural, one {Přidělit # kredit} few {Přidělit # kredity} many {Přidělit # kreditu} other {Přidělit # kreditů}}",
+        "give": "Kredity: {name}",
+        "giveAll": "{count, plural, =0 {Dát kredity} one {Dát # kredit} few {Dát # kredity} many {Dát # kreditu} other {Dát # kreditů}}",
         "clear": "Vymazat",
         "tooMuch": "Víc než je v rezervě",
-        "notGiven": "{count, plural, one {# pracovní prostor kredit nedostal} few {# pracovní prostory kredit nedostaly} many {# pracovního prostoru kredit nedostalo} other {# pracovních prostorů kredit nedostalo}}",
+        "notGiven": "{count, plural, one {# pracovní prostor nedostal kredity} few {# pracovní prostory nedostaly kredity} many {# pracovního prostoru nedostalo kredity} other {# pracovních prostorů nedostalo kredity}}",
         "buy": {
-            "action": "Koupit kredit",
-            "title": "Koupit kredit",
-            "description": "Uloží se do tvé rezervy a odtud ho rozdělíš.",
+            "action": "Koupit kredity",
+            "title": "Koupit kredity",
+            "description": "Přijdou do tvé rezervy a pak je rozdáš.",
             "credits": "{count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
             "other": "Jiná",
             "from": "Od {price}",
             "amountLabel": "Částka v dolarech",
             "goesToReserve": "Půjde do tvé rezervy",
-            "dueToday": "K úhradě dnes, bez daně",
-            "footnote": "Platí se jednou. Kredit nikdy nevyprší.",
+            "dueToday": "K úhradě dnes, bez daní",
+            "footnote": "Platí se jednou. Kredity nikdy nevyprší.",
             "cancel": "Zrušit",
             "pay": "Zaplatit {price} přes Stripe",
             "atLeast": "Nejméně {price}",
             "atMost": "Nejvýše {price}",
             "emptyTitle": "Tvoje rezerva je prázdná",
-            "emptyBody": "Kup kredit a přiděl ho svým pracovním prostorům.",
-            "first": "Nejdřív kup kredit",
-            "forWorkspace": "Tvoje rezerva je prázdná. Kup kredit a přiděl ho prostoru {workspace}.",
-            "addedTitle": "Kredit přidán do tvé rezervy",
-            "addedBody": "{count, plural, one {# kredit je připravený k přidělení.} few {# kredity jsou připravené k přidělení.} many {# kreditu je připraveno k přidělení.} other {# kreditů je připraveno k přidělení.}}"
-        }
+            "emptyBody": "Kup kredity a dej je klientům.",
+            "forWorkspace": "Rezerva je prázdná. Kup kredity, které pak dostane: {workspace}.",
+            "addedTitle": "Kredity přidány do rezervy",
+            "addedBody": "{count, plural, one {# kredit je připravený k přidělení.} few {# kredity jsou připravené k přidělení.} many {# kreditu je připraveno k přidělení.} other {# kreditů je připraveno k přidělení.}}",
+            "emptyFor": "{name}: kolegové jsou pozastavení. Kup kredity a přiděl je."
+        },
+        "details": "Zobrazit detaily",
+        "takeBackCredits": "Odebrat kredity",
+        "moreFor": "Další možnosti: {name}",
+        "gauge": "Jak dlouho vydrží kredity: {name}",
+        "search": "Najít klienta",
+        "noMatch": "Nic pro „{query}“.",
+        "noneHere": "Žádný klient.",
+        "notReady": "Kredity přidáš po spuštění.",
+        "historyLine": "Kredity, které kupuješ, dáváš a odebíráš.",
+        "info": "{credits} kreditů = {price}, bez daní. Platí se jednou a nikdy nevyprší. Dej je vybraným klientům a nevyužité si vezmi zpět. Na vlastní AI nebo tvém klíči OpenRouter je klienti utrácejí za vše kromě AI od Rerun.",
+        "lead": {
+            "empty": "Kup kredity a dej je klientům. Nikdy nevyprší.",
+            "plan": "Kredity Rerun se otevřou se spuštěním tarifu.",
+            "trial": "Kredity Rerun se otevřou se spuštěním tarifu, {date}.",
+            "reserveEmpty": "Rezerva je prázdná. Kup kredity a dobij klientům.",
+            "unspent": "Tvoji klienti zatím neutratili žádné kredity.",
+            "long": "Při dnešní spotřebě rezerva vydrží měsíce.",
+            "lasts": "{days, plural, =0 {Při dnešní spotřebě rezerva vydrží méně než den.} one {Při dnešní spotřebě rezerva vydrží asi # den.} few {Při dnešní spotřebě rezerva vydrží asi # dny.} many {Při dnešní spotřebě rezerva vydrží asi # dne.} other {Při dnešní spotřebě rezerva vydrží asi # dní.}}"
+        },
+        "plan": {
+            "title": "Kredity Rerun se otevřou se spuštěním tarifu.",
+            "until": "Do té doby testovací klient běží na vlastním Claude nebo ChatGPT, případně na tvém klíči OpenRouter.",
+            "firstClient": "Zkušební období začíná s prvním klientem.",
+            "action": "Spustit tarif hned"
+        },
+        "filters": {
+            "label": "Filtrovat klienty",
+            "all": "Vše",
+            "needs": "Potřebují kredity",
+            "funded": "Dost kreditů",
+            "ownAi": "Vlastní AI"
+        },
+        "line": {
+            "ownAi": "Běží na vlastní AI · žádné přidělené kredity",
+            "ownAiSpent": "Běží na vlastní AI · kredity došly",
+            "unspent": "{count, plural, one {{amount} kredit · Zatím nic neutraceno} few {{amount} kredity · Zatím nic neutraceno} many {{amount} kreditu · Zatím nic neutraceno} other {{amount} kreditů · Zatím nic neutraceno}}",
+            "low": "{count, plural, one {{amount} kredit} few {{amount} kredity} many {{amount} kreditu} other {{amount} kreditů}} · {days, plural, =0 {Dojdou do jednoho dne} one {Dojdou za # den} few {Dojdou za # dny} many {Dojdou za # dne} other {Dojdou za # dní}}",
+            "lasts": "{count, plural, one {{amount} kredit} few {{amount} kredity} many {{amount} kreditu} other {{amount} kreditů}} · {days, plural, one {Zbývá asi # den} few {Zbývají asi # dny} many {Zbývá asi # dne} other {Zbývá asi # dní}}",
+            "long": "{count, plural, one {{amount} kredit · Vydrží měsíce} few {{amount} kredity · Vydrží měsíce} many {{amount} kreditu · Vydrží měsíce} other {{amount} kreditů · Vydrží měsíce}}"
+        },
+        "several": {
+            "action": "Dát více klientům",
+            "title": "Dát kredity více klientům",
+            "description": "Z rezervy, naráz."
+        },
+        "firstClient": {
+            "title": "Nastav prvního klienta",
+            "line": "Nastav jeden pracovní prostor klienta a prohlédni si ho pod svou značkou.",
+            "action": "Vytvořit testovacího klienta",
+            "trial": "Tehdy požádáme o kartu a nic nestrhneme {days, plural, one {# den} few {# dny} many {# dne} other {# dní}}.",
+            "ghostReserve": "Tvoje rezerva",
+            "ghostClient": "Tvůj první klient",
+            "ghostLine": "Uvidíš tu jeho kredity a jak dlouho vydrží."
+        },
+        "trial": {
+            "title": "Kredity začínají s tarifem",
+            "line": "Do té doby kolegové klienta {name} běží na vlastním Claude nebo ChatGPT, případně na tvém klíči OpenRouter.",
+            "steps": {
+                "buy": "Kup kredity do rezervy od {price}, bez daní. Nikdy nevyprší.",
+                "give": "Dej je vybraným klientům.",
+                "spend": "Jejich kolegové je utrácejí za AI a datové nástroje Rerun."
+            },
+            "wait": "Nebo počkej: otevřou se {date}."
+        },
+        "uses": {
+            "title": "Za co se platí kredity",
+            "lead": "Jeden zůstatek místo předplatného pro každý nástroj.",
+            "ai": {
+                "title": "AI od Rerun",
+                "line": "Rychlý, Vyvážený nebo Chytrý pro kolegy klientů. Bez nastavování klíče API.",
+                "fast": "Rychlý",
+                "balanced": "Vyvážené",
+                "smart": "Chytrý"
+            },
+            "leads": {
+                "title": "Leady a obohacování",
+                "line": "Hledej potenciální zákazníky, pracovní e-maily a telefony. Obohacuj kontakty a firmy, které máš.",
+                "peopleSearch": "Hledání lidí",
+                "personProfiles": "Profily lidí",
+                "workEmails": "Pracovní e-maily",
+                "emailVerification": "Ověřování e-mailů",
+                "phoneNumbers": "Telefonní čísla",
+                "companySearch": "Hledání firem",
+                "companyProfiles": "Profily firem",
+                "lookalikes": "Podobné firmy",
+                "jobs": "Pracovní nabídky"
+            },
+            "seo": {
+                "title": "Google a SEO",
+                "line": "Pozice, hledání v Mapách, klíčová slova a zpětné odkazy.",
+                "results": "Výsledky Google",
+                "maps": "Google Maps",
+                "localRankings": "Lokální pozice",
+                "news": "Google News",
+                "volume": "Hledanost klíčových slov",
+                "ideas": "Nápady na klíčová slova",
+                "trends": "Google Trends",
+                "backlinks": "Zpětné odkazy",
+                "authority": "Autorita domény"
+            },
+            "social": {
+                "title": "Data ze sociálních sítí",
+                "line": "Příspěvky, komentáře a profily libovolného veřejného účtu, od Instagramu po LinkedIn.",
+                "profiles": "Profily",
+                "posts": "Příspěvky",
+                "comments": "Komentáře",
+                "search": "Hledání účtů"
+            },
+            "media": {
+                "title": "Obrázky a video",
+                "line": "Vizuály, videoklipy a hudba na zakázku.",
+                "images": "Obrázky",
+                "edits": "Úpravy obrázků",
+                "clips": "Videoklipy",
+                "sound": "Klipy se zvukem",
+                "music": "Zvukové stopy"
+            }
+        },
+        "badge": {
+            "out": "Kredity došly",
+            "low": "Málo kreditů",
+            "funded": "Dost kreditů",
+            "ownAi": "Vlastní AI"
+        },
+        "reserve": "V rezervě"
     },
     "team": {
         "title": "Tým",
@@ -686,13 +805,6 @@
         "signIn": "Pro připojení se přihlas nebo si vytvoř účet s {email}.",
         "expired": "Tahle pozvánka vypršela. Požádej vlastníka týmu o novou.",
         "failed": "Nepodařilo se připojit k týmu"
-    },
-    "runway": {
-        "empty": "Prázdný",
-        "unused": "Nevyužitý",
-        "days": "{days, plural, one {# den} few {# dny} many {# dne} other {# dní}}",
-        "long": "99+ dní",
-        "ownAi": "Vlastní AI"
     },
     "alerts": {
         "outOfCredit": "Kredity došly, kolegové jsou pozastavení",
