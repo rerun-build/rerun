@@ -169,6 +169,9 @@
         "markUnreadFailed": "未読にできませんでした。もう一度お試しください。"
     },
     "threadBranch": {
+        "working": "作業中",
+        "thinking": "考え中",
+        "writing": "書いています",
         "needs": "対応待ち",
         "error": "エラー",
         "opener": {

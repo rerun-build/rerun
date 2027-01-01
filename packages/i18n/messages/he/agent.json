@@ -169,6 +169,9 @@
         "markUnreadFailed": "לא הצלחנו לסמן כלא נקרא. כדאי לנסות שוב."
     },
     "threadBranch": {
+        "working": "עובד",
+        "thinking": "חושב",
+        "writing": "כותב",
         "needs": "מחכה לך",
         "error": "שגיאה",
         "opener": {

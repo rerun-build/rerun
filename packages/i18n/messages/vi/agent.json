@@ -169,6 +169,9 @@
         "markUnreadFailed": "Không đánh dấu được là chưa đọc. Hãy thử lại."
     },
     "threadBranch": {
+        "working": "Đang làm việc",
+        "thinking": "Đang suy nghĩ",
+        "writing": "Đang viết",
         "needs": "Cần bạn",
         "error": "Lỗi",
         "opener": {

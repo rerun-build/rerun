@@ -169,6 +169,9 @@
         "markUnreadFailed": "Tidak dapat menandai belum dibaca. Coba lagi."
     },
     "threadBranch": {
+        "working": "Bekerja",
+        "thinking": "Berpikir",
+        "writing": "Menulis",
         "needs": "Perlu Anda",
         "error": "Kesalahan",
         "opener": {

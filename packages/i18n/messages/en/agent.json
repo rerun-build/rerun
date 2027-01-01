@@ -290,6 +290,9 @@
         "markUnreadFailed": "Couldn't mark it as unread. Try again."
     },
     "threadBranch": {
+        "working": "Working",
+        "thinking": "Thinking",
+        "writing": "Writing",
         "needs": "Needs you",
         "error": "Error",
         "opener": {

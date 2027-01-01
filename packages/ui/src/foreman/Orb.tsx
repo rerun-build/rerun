@@ -1,7 +1,7 @@
 'use client'
 
 import { usePrefersReducedMotion } from '../motion'
-import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { cn } from '../cn'
 import { useFestive } from '../festive/festive'
@@ -30,6 +30,8 @@ const NOD_RATE = 7
 // While thinking the orb makes a full turn on itself, on entering the state and then every so often.
 const SPIN_SECONDS = 0.7
 const SPIN_EVERY = 5
+// How far apart two orbs of different phases start, in seconds of their own clock.
+const PHASE_SECONDS = 20
 // At rest and listening, the gaze and the rotation are slow: 15 and 30 frames per second are enough
 // for the eye, and every write redraws the whole glass orb (RER-537). The header orb listens as long
 // as the panel is open, which is all the time on the board.
@@ -73,6 +75,8 @@ export type OrbProps = {
     gaze?: RefObject<OrbGaze | null>
     /** Where the orb faces at rest: toward what it accompanies. */
     facing?: ForemanFacing
+    /** 0 to 1: where the orb starts in its movement, so several on screen never move together. */
+    phase?: number
     className?: string
 }
 
@@ -97,7 +101,7 @@ function ChiefOfStaffPortrait({ state = 'idle', size, onClick, label, paused = f
     )
 }
 
-function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, facing = 'left', className }: OrbProps) {
+function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, facing = 'left', phase = 0, className }: OrbProps) {
     const t = useKitTranslations()
     const reducedMotion = usePrefersReducedMotion()
     const rest = foremanFaceRest(facing)
@@ -111,7 +115,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
     const faceRef = useRef<SVGGElement>(null)
     const beardRef = useRef<SVGGElement>(null)
     const santa = useFestive()
-    const clockRef = useRef({ gaze: 0, lookX: 0, lookY: 0, turn: 0, nod: 0, yaw: rest.yaw, pitch: rest.pitch, spin: 1, spinSide: 1, nextSpin: 0, atRest: true })
+    const clockRef = useRef({ gaze: phase * PHASE_SECONDS, lookX: 0, lookY: 0, turn: phase * PHASE_SECONDS, nod: phase * PHASE_SECONDS, yaw: rest.yaw, pitch: rest.pitch, spin: 1, spinSide: 1, nextSpin: phase * SPIN_EVERY, atRest: true })
     // Offscreen nobody sees its gaze drift: the loop stops writing. It used to run as long as the
     // page lived (two SVG `transform`s per frame, six screens away).
     const onScreen = useOnScreen(ballRef)
@@ -255,7 +259,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
                 onClick && 'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 className
             )}
-            style={{ width: size, height: size }}
+            style={{ width: size, height: size, '--foreman-phase': phase } as CSSProperties}
         >
             <span ref={setBall} className="pointer-events-none absolute flex" style={{ left: inset, top: inset }}>
                 <ForemanBall material="glass" face="plate" eyes="round" scale={FOREMAN_BALL_FRAME.scale} size={size} state={state} animated={!paused} facing={facing} eyesRef={eyesRef} faceRef={faceRef} santa={santa} beardRef={beardRef} />

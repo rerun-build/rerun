@@ -169,6 +169,9 @@
         "markUnreadFailed": "تعذّر تحديدها كغير مقروءة. حاول مجددًا."
     },
     "threadBranch": {
+        "working": "يعمل",
+        "thinking": "يفكّر",
+        "writing": "جارٍ الكتابة",
         "needs": "تحتاجك",
         "error": "خطأ",
         "opener": {

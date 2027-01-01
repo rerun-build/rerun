@@ -169,6 +169,9 @@
         "markUnreadFailed": "Не отмечено. Попробуйте ещё раз."
     },
     "threadBranch": {
+        "working": "Работает",
+        "thinking": "Думает",
+        "writing": "Пишет",
         "needs": "Ждёт вас",
         "error": "Ошибка",
         "opener": {

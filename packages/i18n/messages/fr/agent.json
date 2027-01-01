@@ -169,6 +169,9 @@
         "markUnreadFailed": "Impossible de marquer comme non lu. Réessayez."
     },
     "threadBranch": {
+        "working": "Au travail",
+        "thinking": "Réflexion",
+        "writing": "Rédaction",
         "needs": "Pour vous",
         "error": "Erreur",
         "opener": {

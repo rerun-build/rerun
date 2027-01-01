@@ -21,6 +21,7 @@ import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
+import { useThreadActivities } from '@/hooks/useThreadActivities'
 import { LiveTaskRun, useLiveTaskRun } from '@/components/teach/LiveTaskRun'
 import { TaskConversationContext } from '@/components/teach/task-conversation'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -226,12 +227,13 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
     const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(messageTimes, routineRuns) : null), [messageTimes, routineRuns])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
+    const threadActivities = useThreadActivities(FOREMAN_AGENT_ID, threads, !orbPaused)
     // A thread opened while the conversation is on screen rises in where it lands, as in a coworker's General; the ones already there stay still.
     const [paintedAt] = useState(() => Date.now())
     const threadBranches = (rows: ThreadRow[] | undefined) =>
         rows?.map(thread => (
             <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
-                {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} /> : <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />}
+                {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} activity={threadActivities.get(thread.id)} onOpen={() => onOpenThread?.(thread.id)} /> : <ThreadBranch thread={thread} owner={threadOwner} activity={threadActivities.get(thread.id)} onOpen={() => onOpenThread?.(thread.id)} />}
             </Appear>
         ))
 

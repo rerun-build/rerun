@@ -405,7 +405,7 @@ html:not(.dark) .border-beam--arcs.border-beam--white { --beam-1: rgba(0, 0, 0, 
     aspect-ratio: 1;
     translate: -50% -50%;
     background: var(--beam-gradient);
-    animation: border-beam-turn var(--beam-dur, 6s) linear infinite;
+    animation: border-beam-turn var(--beam-dur, 6s) linear var(--beam-delay, 0s) infinite;
     /* A caller pauses the beam through the element style (OpenChatsTabs). */
     animation-play-state: inherit;
 }

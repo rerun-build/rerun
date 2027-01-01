@@ -29,11 +29,11 @@
 }
 
 [data-foreman-motion] .foreman-ball-body {
-    animation: foreman-ball-body var(--foreman-period) infinite;
+    animation: foreman-ball-body var(--foreman-period) calc(var(--foreman-phase, 0) * -1 * var(--foreman-period)) infinite;
 }
 
 [data-foreman-motion] .foreman-ball-shadow {
-    animation: foreman-ball-shadow var(--foreman-period) ease-in-out infinite;
+    animation: foreman-ball-shadow var(--foreman-period) ease-in-out calc(var(--foreman-phase, 0) * -1 * var(--foreman-period)) infinite;
 }
 
 [data-buddy-still] .foreman-buddy-sheen {

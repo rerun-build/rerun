@@ -41,13 +41,14 @@ type FrontBuddyProps = {
     alive?: boolean
     // What it is doing, played with its gaze, its body and what it holds. Its mood is then left aside.
     act?: BuddyAct
+    beat?: string
     cheers?: BuddyCheers
 }
 
 // The buddy turned to face you: the same block, colour, material and face as on the board, its
 // face wall square to the viewer and its top seen from a little above. A 2D transform of the iso
 // drawing cannot give this view, so it is drawn on its own.
-export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size, framing = 'view', alive = true, act, cheers }: FrontBuddyProps) {
+export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size, framing = 'view', alive = true, act, beat, cheers }: FrontBuddyProps) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const wornLook = useBuddyLookOf(agentId)
     const santaHat = useFestive()
@@ -168,7 +169,7 @@ export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size, fram
 
     if (act) {
         const ground = { y: (WALL_Y + WALL_H - view.y) / view.h, width: WALL_W / view.w }
-        return <BuddyStage agentId={agentId} size={size} act={played} shut={shut} ground={ground} block={drawing(block)} face={drawing(face(acted))} />
+        return <BuddyStage beat={beat} agentId={agentId} size={size} act={played} shut={shut} ground={ground} block={drawing(block)} face={drawing(face(acted))} />
     }
 
     const svg = drawing(

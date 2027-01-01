@@ -169,6 +169,9 @@
         "markUnreadFailed": "Nepodařilo se označit jako nepřečtené. Zkus to znovu."
     },
     "threadBranch": {
+        "working": "Pracuje",
+        "thinking": "Přemýšlí",
+        "writing": "Píše",
         "needs": "Čeká na tebe",
         "error": "Chyba",
         "opener": {

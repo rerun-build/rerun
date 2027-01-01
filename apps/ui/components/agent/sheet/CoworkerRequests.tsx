@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import type { ThreadRow } from '@rerun/contracts'
+import type { ThreadActivity, ThreadRow } from '@rerun/contracts'
 import { ThreadBranchRow, useOriginAgentName, type ThreadPeekOwner } from '@/components/agent/sheet/ThreadBranch'
 import { isEngineCallTitle } from '@/lib/chat/session-title'
 import { UsersIcon } from '@/lib/icons'
@@ -12,7 +12,7 @@ import { UsersIcon } from '@/lib/icons'
  * conversations sends carries on that single thread (RER-1645). The bubble names the caller and the
  * conversation it calls from, the row under it is the thread's, as `ThreadBranch` draws it.
  */
-export function CoworkerRequests({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
+export function CoworkerRequests({ thread, onOpen, owner, activity }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner; activity?: ThreadActivity }) {
     const t = useTranslations('agent.coworkerRequests')
     const tOpener = useTranslations('agent.threadBranch.opener')
     const originAgentName = useOriginAgentName(thread)
@@ -29,7 +29,7 @@ export function CoworkerRequests({ thread, onOpen, owner }: { thread: ThreadRow;
                 </span>
                 {thread.firstMessage && <span className="mt-0.5 line-clamp-2 pe-0.5 break-words">{thread.firstMessage}</span>}
             </div>
-            <ThreadBranchRow thread={thread} owner={owner} onOpen={onOpen} />
+            <ThreadBranchRow thread={thread} owner={owner} activity={activity} onOpen={onOpen} />
         </div>
     )
 }

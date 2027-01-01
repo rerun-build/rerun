@@ -249,6 +249,22 @@ describe('ThreadBranch in General', () => {
         expect(inbox.revisions.at(-1)).toBe('2026-11-17T10:06:00.000Z')
     })
 
+    it('says what the coworker is doing while the thread runs, and that it works until that is known', async () => {
+        render('working')
+        expect(row().closest('div')?.textContent).toContain('Working')
+        act(() => root.render(createElement(ThreadBranch, { thread: thread('working'), owner: OWNER, activity: { act: 'searching', label: 'Searching the web' }, onOpen: () => {} })))
+        expect(container.textContent).toContain('Searching the web')
+        expect(container.textContent).not.toContain('Working')
+    })
+
+    it('folds the card back into its row when the run ends, without remounting it', async () => {
+        render('working')
+        const card = row()
+        render('idle')
+        expect(row()).toBe(card)
+        expect(container.textContent).not.toContain('Working')
+    })
+
     it('stays a plain row without its coworker', async () => {
         const onOpen = vi.fn()
         render('awaiting_approval', onOpen, null)

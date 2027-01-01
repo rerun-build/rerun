@@ -169,6 +169,9 @@
         "markUnreadFailed": "Markieren fehlgeschlagen. Versuch es noch einmal."
     },
     "threadBranch": {
+        "working": "Arbeitet",
+        "thinking": "Denkt nach",
+        "writing": "Schreibt",
         "needs": "Braucht dich",
         "error": "Fehler",
         "opener": {

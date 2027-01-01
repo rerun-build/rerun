@@ -25,7 +25,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, shownTaskOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
+import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, shownTaskOf, type ConversationRoutine, type ThreadActivity, type ThreadRow } from '@rerun/contracts'
 import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
@@ -69,6 +69,8 @@ type TranscriptProps = {
     pinnedProposalIds: SkillProposals['pinnedIds']
     mentions: ComposerMention[]
     threads?: ThreadRow[]
+    // What the coworker is doing in the running ones, by thread id.
+    threadActivities?: ReadonlyMap<string, ThreadActivity>
     // The routines that carry on this conversation: their quiet and failed runs fold between the messages.
     routineRuns?: ConversationRoutine[]
     onOpenThread: (sessionId: string, title: string) => void
@@ -154,7 +156,7 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
     return wrap(message, <MessageView message={message} {...view} />)
 })
 
-const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, coworkerBelow, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
+const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, coworkerBelow, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, threadActivities, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     // The web draws a published file as its card, out of the steps.
     const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part) || !!conversationLinksOf(part) || !!shownTaskOf(part)), [messages])
@@ -177,10 +179,10 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
         (rows: ThreadRow[] | undefined) =>
             rows?.map(thread => (
                 <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
-                    {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} /> : <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />}
+                    {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} activity={threadActivities?.get(thread.id)} onOpen={() => onOpenThread(thread.id, thread.title)} /> : <ThreadBranch thread={thread} owner={threadOwner} activity={threadActivities?.get(thread.id)} onOpen={() => onOpenThread(thread.id, thread.title)} />}
                 </Appear>
             )),
-        [paintedAt, threadOwner, onOpenThread]
+        [paintedAt, threadOwner, threadActivities, onOpenThread]
     )
     const stopScreen = useCallback(() => (sessionId ? stopScreenControlAction(sessionId) : Promise.resolve(false)), [sessionId])
     const readCapture = useCallback((captureId: string) => (sessionId ? screenCaptureAction(sessionId, captureId) : Promise.resolve(null)), [sessionId])

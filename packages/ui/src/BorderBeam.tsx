@@ -15,6 +15,8 @@ export interface BorderBeamProps {
     width?: number
     /** Spin duration in seconds (animated only). Defaults to 6. */
     duration?: number
+    /** Where in its turn it starts (0 to 1), so neighbours never spin in unison. Defaults to 0. */
+    phase?: number
     /** Static start angle in degrees (used when not animated). Defaults to 220. */
     angle?: number
     /** Border radius. Defaults to 'inherit' (follows the parent). */
@@ -43,6 +45,7 @@ export function BorderBeam({
     glow = false,
     width = 1,
     duration = 6,
+    phase = 0,
     angle = 220,
     radius = 'inherit',
     outset = 0,
@@ -69,6 +72,7 @@ export function BorderBeam({
                     '--beam-w': `${width}px`,
                     '--beam-outset': `${outset}px`,
                     '--beam-dur': `${duration}s`,
+                    '--beam-delay': `${-phase * duration}s`,
                     // Static variants pin the gradient angle; animated ones start at 0deg
                     // and turn as a whole (`.border-beam--spin::before`).
                     ...(animated ? {} : { '--border-beam-angle': `${angle}deg` }),

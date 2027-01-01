@@ -169,6 +169,9 @@
         "markUnreadFailed": "Markeren als ongelezen mislukt. Probeer het opnieuw."
     },
     "threadBranch": {
+        "working": "Aan het werk",
+        "thinking": "Denkt na",
+        "writing": "Schrijft",
         "needs": "Wacht op jou",
         "error": "Fout",
         "opener": {

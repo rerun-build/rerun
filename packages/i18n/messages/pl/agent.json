@@ -169,6 +169,9 @@
         "markUnreadFailed": "Nie udało się oznaczyć. Ponów."
     },
     "threadBranch": {
+        "working": "Pracuje",
+        "thinking": "Myśli",
+        "writing": "Pisze",
         "needs": "Czeka na ciebie",
         "error": "Błąd",
         "opener": {

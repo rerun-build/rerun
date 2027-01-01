@@ -68,6 +68,7 @@ import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useApproverComposerGate } from '@/hooks/useApprovalApprover'
+import { useThreadActivities } from '@/hooks/useThreadActivities'
 import { cn } from '@/lib/utils'
 import { track } from '@rerun/analytics/client'
 import { isClaudePlanOffered } from '@rerun/cloud/billing'
@@ -368,6 +369,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
+    const threadActivities = useThreadActivities(agentId, threadFeed?.threads, onScreen)
     const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', onScreen, rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread, memberId: authorId ?? null })
     // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
@@ -485,6 +487,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                     pinnedProposalIds={skillProposals.pinnedIds}
                                     mentions={mentionTokens}
                                     threads={threadFeed?.threads}
+                                    threadActivities={threadActivities}
                                     onOpenThread={openThread}
                                     profileOf={profileOf}
                                     routineRuns={routineRuns}

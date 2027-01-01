@@ -169,6 +169,9 @@
         "markUnreadFailed": "Okunmadı olarak işaretlenemedi. Tekrar deneyin."
     },
     "threadBranch": {
+        "working": "Çalışıyor",
+        "thinking": "Düşünüyor",
+        "writing": "Yazıyor",
         "needs": "Sizi bekliyor",
         "error": "Hata",
         "opener": {

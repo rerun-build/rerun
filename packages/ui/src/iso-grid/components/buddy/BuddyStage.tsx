@@ -67,6 +67,8 @@ type BuddyStageProps = {
     agentId: string
     size: number
     act: BuddyAct
+    // What sets the beat it moves on: its own id, unless several of the same coworker are on screen.
+    beat?: string
     shut: boolean
     // Where the block stands in the square, as shares of it.
     ground: { y: number; width: number }
@@ -79,7 +81,7 @@ const PROP_MIN = 15
 
 // The buddy facing you, cut in the layers that move apart: its shadow, its block and its face. Each is an
 // HTML layer moved by a transform, so a material is painted once however long the coworker works.
-export function BuddyStage({ agentId, size, act, shut, ground, block, face }: BuddyStageProps) {
+export function BuddyStage({ agentId, beat = agentId, size, act, shut, ground, block, face }: BuddyStageProps) {
     const ref = useRef<HTMLSpanElement>(null)
     useBuddyBlinks()
     useActAttribute(ref, act)
@@ -96,9 +98,9 @@ export function BuddyStage({ agentId, size, act, shut, ground, block, face }: Bu
                     width: size,
                     height: size,
                     '--iso-buddy-body': 'var(--iso-buddy-mascot-body)',
-                    '--buddy-delay': `${(-hashUnit(agentId, 7) * 7.3).toFixed(2)}s`,
-                    '--buddy-blink-delay': `${(-hashUnit(agentId, 9) * 4.6).toFixed(2)}s`,
-                    '--buddy-act-delay': buddyActDelay(agentId),
+                    '--buddy-delay': `${(-hashUnit(beat, 7) * 7.3).toFixed(2)}s`,
+                    '--buddy-blink-delay': `${(-hashUnit(beat, 9) * 4.6).toFixed(2)}s`,
+                    '--buddy-act-delay': buddyActDelay(beat),
                 } as CSSProperties
             }
         >

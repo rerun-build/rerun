@@ -169,6 +169,9 @@
         "markUnreadFailed": "Marcarea ca necitit nu a reușit. Încercați din nou."
     },
     "threadBranch": {
+        "working": "Lucrează",
+        "thinking": "Se gândește",
+        "writing": "Scrie",
         "needs": "Vă așteaptă",
         "error": "Eroare",
         "opener": {

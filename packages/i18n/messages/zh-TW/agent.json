@@ -169,6 +169,9 @@
         "markUnreadFailed": "無法標示為未讀，請再試一次。"
     },
     "threadBranch": {
+        "working": "工作中",
+        "thinking": "思考中",
+        "writing": "撰寫中",
         "needs": "需要您處理",
         "error": "錯誤",
         "opener": {

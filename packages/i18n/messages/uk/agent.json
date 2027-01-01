@@ -169,6 +169,9 @@
         "markUnreadFailed": "Не вдалося позначити непрочитаним. Спробуйте ще раз."
     },
     "threadBranch": {
+        "working": "Працює",
+        "thinking": "Думає",
+        "writing": "Пише",
         "needs": "Чекає на вас",
         "error": "Помилка",
         "opener": {

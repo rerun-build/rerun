@@ -7,15 +7,16 @@ import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useState, type ReactNode, type Ref } from 'react'
 
-import { isScheduledSource, type ThreadRow } from '@rerun/contracts'
+import type { ThreadActivity, ThreadRow } from '@rerun/contracts'
 import { formatContact } from '@rerun/i18n/format'
+import { LIVE_CARD, LiveThread, ThreadSourceIcon } from '@/components/agent/sheet/LiveThread'
 import { StateDot } from '@/components/agent/sheet/OpenChatsTabs'
 import { isPeekBusy, PeekReceipt, PeekRequest, PeekSkeleton, useHeldRevision, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
-import { ArrowRight, CalendarClock, ChevronRightIcon, WebhookIcon } from '@/lib/icons'
+import { ArrowRight, ChevronRightIcon } from '@/lib/icons'
 import { shortRelativeTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
@@ -47,6 +48,8 @@ const THREAD_STRIPES_INK = 'color-mix(in oklab, var(--foreground) 6%, transparen
 const ROW = 'group relative flex h-8 items-center gap-2 overflow-hidden px-2.5 text-start text-sm [&>:not(:first-child)]:relative'
 
 const EXPANDED_MAX_WIDTH = 560
+// `h-8`.
+const ROW_HEIGHT = 32
 // The row's indent under the bubble, `ps-7`.
 const BRANCH_INDENT = 28
 // Stands for the request of a row that waits, until it is read.
@@ -61,8 +64,6 @@ const SHRINK_WIDTH: Transition = { duration: 0.28, ease: EASE, delay: 0.08 }
 const BODY_IN: Transition = { height: GROW, opacity: { duration: 0.22, ease: 'easeOut' } }
 const BODY_OUT: Transition = { height: { duration: 0.28, ease: EASE }, opacity: { duration: 0.16, ease: 'easeIn' } }
 const INSTANT: Transition = { duration: 0 }
-
-const isAutomated = (thread: ThreadRow) => isScheduledSource(thread.source)
 
 /** The coworker whose thread it is: given, a thread that waits on an answer unfolds into its request instead of opening its tab. */
 export type ThreadPeekOwner = { agentId: string; agentName: string }
@@ -83,7 +84,7 @@ function genericOpener(thread: ThreadRow, originAgentName: string | null, locale
  * click on it opens the thread in its tab. With its `owner`, a row that waits on an answer grows
  * into its request instead, see `ThreadPeek`.
  */
-export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
+export function ThreadBranch({ thread, onOpen, owner, activity }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner; activity?: ThreadActivity }) {
     const tOpener = useTranslations('agent.threadBranch.opener')
     const locale = useLocale()
     const originAgentName = useOriginAgentName(thread)
@@ -94,7 +95,7 @@ export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onO
             <div className={cn('w-fit max-w-full rounded-2xl rounded-es-md bg-muted px-3 py-1.5 text-xs text-foreground/80', !thread.firstMessage && 'text-muted-foreground italic')}>
                 <span className="line-clamp-2 pe-0.5 break-words">{opener}</span>
             </div>
-            <ThreadBranchRow thread={thread} owner={owner} onOpen={onOpen} />
+            <ThreadBranchRow thread={thread} owner={owner} activity={activity} onOpen={onOpen} />
         </div>
     )
 }
@@ -105,16 +106,17 @@ export function useOriginAgentName(thread: ThreadRow): string | null {
 }
 
 /** The row of a thread under its opener, joined to it by the curve: a button, or with its `owner` a row that waits on an answer grows into its request, see `ThreadPeek`. */
-export function ThreadBranchRow({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
+export function ThreadBranchRow({ thread, onOpen, owner, activity }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner; activity?: ThreadActivity }) {
     const state = threadStateOf(thread.status)
     const title = thread.automationName && thread.automationName !== thread.title ? thread.automationName : undefined
     const peekable = owner !== undefined && PEEK_STATUSES.has(thread.status)
-    // Only a row that waits on an answer, or did, carries the card: General hangs up to 200 threads,
-    // and the others stay a plain button. Never taken back, so the receipt is not cut by a remount.
-    const [peeked, setPeeked] = useState(peekable)
-    if (peekable && !peeked) setPeeked(true)
-    return owner && peeked ? (
-        <ThreadPeek thread={thread} state={state} peekable={peekable} owner={owner} title={title} onOpen={onOpen} />
+    // Only a row that runs or waits on an answer, or did, carries the card: General hangs up to 200 threads,
+    // and the others stay a plain button. Never taken back, so neither the receipt nor the fold is cut by a remount.
+    const carded = owner !== undefined && (peekable || state === 'live')
+    const [wasCarded, setWasCarded] = useState(carded)
+    if (carded && !wasCarded) setWasCarded(true)
+    return owner && wasCarded ? (
+        <ThreadPeek thread={thread} state={state} peekable={peekable} owner={owner} activity={activity} title={title} onOpen={onOpen} />
     ) : (
         <ThreadCurve state={state}>
             <button type="button" onClick={onOpen} title={title} className={cn(ROW, 'max-w-full rounded-lg border border-border transition-colors hover:border-foreground/20')}>
@@ -130,9 +132,9 @@ export function ThreadBranchRow({ thread, onOpen, owner }: { thread: ThreadRow; 
  * on a row that waits on an answer unfolds the request under it, the row folds it back, the footer
  * goes to the conversation. Once answered, the receipt shows for a moment, then it folds back to a
  * row without its badge. The request is read as soon as the row waits, so the click unfolds it in
- * one movement.
+ * one movement. While the thread runs, the same element is the card of `LiveThread`.
  */
-function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread: ThreadRow; state: ThreadState; peekable: boolean; owner: ThreadPeekOwner; title: string | undefined; onOpen: () => void }) {
+function ThreadPeek({ thread, state, peekable, owner, activity, title, onOpen }: { thread: ThreadRow; state: ThreadState; peekable: boolean; owner: ThreadPeekOwner; activity: ThreadActivity | undefined; title: string | undefined; onOpen: () => void }) {
     const t = useTranslations('notifications.inbox.peek')
     const reducedMotion = usePrefersReducedMotion()
     const [expanded, setExpanded] = useState(false)
@@ -172,7 +174,13 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
     const room = columnWidth === null ? null : columnWidth - BRANCH_INDENT
     const collapsedWidth = rowWidth === null ? null : Math.min(rowWidth + 2, room ?? Infinity)
     const openWidth = room === null ? null : Math.min(EXPANDED_MAX_WIDTH, room)
-    const width = open ? openWidth : collapsedWidth
+    const live = state === 'live' && !open
+    const liveWidth = room === null ? null : Math.min(LIVE_CARD.maxWidth, room)
+    const width = open ? openWidth : live ? liveWidth : collapsedWidth
+
+    // `initial={false}` takes the first width for one already on screen and never writes it: it is set here, once.
+    const [firstWidth, setFirstWidth] = useState<number | null>(null)
+    if (firstWidth === null && width !== null) setFirstWidth(width)
 
     const toggle = () => (peekable || open ? setExpanded(!open) : onOpen())
     const openConversation = () => {
@@ -182,15 +190,16 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
 
     return (
         <ThreadCurve columnRef={measureColumn} state={sent ? 'done' : state}>
-            <motion.div initial={false} animate={width === null ? undefined : { width }} transition={reducedMotion ? INSTANT : open ? GROW : SHRINK_WIDTH} className={cn('relative w-fit max-w-full overflow-hidden rounded-lg border transition-[background-color,border-color,box-shadow] duration-300', open ? 'border-foreground/15 bg-card shadow-sm' : 'border-border hover:border-foreground/20')}>
+            <motion.div initial={false} style={{ width: firstWidth ?? undefined }} animate={width === null ? undefined : { width }} transition={reducedMotion ? INSTANT : open || live ? GROW : SHRINK_WIDTH} className={cn('relative w-fit max-w-full overflow-hidden rounded-lg border transition-[background-color,border-color,box-shadow] duration-300', open ? 'border-foreground/15 bg-card shadow-sm' : live ? 'group border-transparent' : 'border-border hover:border-foreground/20')}>
                 {/* The row as it sits collapsed, on one line and never seen: its width is the one the element folds back to. */}
                 <div ref={measureRow} aria-hidden className={cn(ROW, 'invisible absolute top-0 start-0 w-max whitespace-nowrap')}>
                     <ThreadRowContent thread={thread} state={state} badged={!sent} open={false} stretch />
                 </div>
-                <button type="button" aria-expanded={peekable ? open : undefined} onClick={toggle} title={title} className={cn(ROW, 'w-full')}>
+                <motion.button type="button" initial={false} animate={{ height: live ? LIVE_CARD.height : ROW_HEIGHT }} transition={reducedMotion ? INSTANT : GROW} aria-expanded={peekable ? open : undefined} onClick={toggle} title={title} className={cn(ROW, 'w-full')}>
                     <RowStripes />
                     <ThreadRowContent thread={thread} state={state} badged={!sent} open={open} stretch />
-                </button>
+                </motion.button>
+                <AnimatePresence initial={false}>{live && <LiveThread key="live" thread={thread} agentId={owner.agentId} activity={activity} />}</AnimatePresence>
 
                 <AnimatePresence initial={false}>
                     {open && (
@@ -261,12 +270,11 @@ function RowStripes() {
 function ThreadRowContent({ thread, state, badged, open, stretch = false }: { thread: ThreadRow; state: ThreadState; badged: boolean; open: boolean; stretch?: boolean }) {
     const t = useTranslations('agent.threadBranch')
     const locale = useLocale()
-    const SourceIcon = thread.source === 'trigger' ? WebhookIcon : CalendarClock
     const badge = badged && (state === 'needs' || state === 'error') ? { label: t(state), tone: STATE_BADGE_TONE[state] } : null
     return (
         <>
             {state === 'live' && <StateDot state="live" />}
-            {isAutomated(thread) && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
+            <ThreadSourceIcon thread={thread} />
             <span className={cn('min-w-0 truncate font-medium', stretch && 'flex-1', thread.outcome === 'failed' && 'text-destructive', thread.outcome === 'nothing' && 'text-muted-foreground')}>{formatContact(thread.title, locale)}</span>
             {badge && (
                 <Badge size="xs" tone={badge.tone} glow={false} className="shrink-0">

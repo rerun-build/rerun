@@ -169,6 +169,9 @@
         "markUnreadFailed": "无法标为未读，请重试。"
     },
     "threadBranch": {
+        "working": "工作中",
+        "thinking": "思考中",
+        "writing": "正在撰写",
         "needs": "待您处理",
         "error": "错误",
         "opener": {

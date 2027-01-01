@@ -23,5 +23,5 @@ export function motionMock({ reducedMotion = true, isPresent, original }: Option
     const tags = new Map<string, ReturnType<typeof plain>>()
     const motion = new Proxy({}, { get: (_target, tag: string) => tags.get(tag) ?? tags.set(tag, plain(tag)).get(tag) })
     const passThrough = ({ children }: { children?: ReactNode }) => children
-    return { ...original, motion, AnimatePresence: passThrough, LayoutGroup: passThrough, useReducedMotion: () => reducedMotion, ...(isPresent ? { useIsPresent: isPresent } : {}) }
+    return { useInView: () => false, ...original, motion, AnimatePresence: passThrough, LayoutGroup: passThrough, useReducedMotion: () => reducedMotion, ...(isPresent ? { useIsPresent: isPresent } : {}) }
 }

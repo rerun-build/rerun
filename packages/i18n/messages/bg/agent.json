@@ -169,6 +169,9 @@
         "markUnreadFailed": "Не се отбеляза като непрочетено. Опитай пак."
     },
     "threadBranch": {
+        "working": "Работи",
+        "thinking": "Мисли",
+        "writing": "Пише",
         "needs": "Чака те",
         "error": "Грешка",
         "opener": {
