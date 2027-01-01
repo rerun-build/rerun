@@ -2,7 +2,7 @@ import { createServer as createHttpServer, type Server } from 'node:http'
 import { createServer as createTcpServer, type AddressInfo, type Socket } from 'node:net'
 import { vi } from 'vitest'
 
-const state = vi.hoisted(() => ({ vncPort: 0, drivers: [] as string[], driverInputs: 0, viewers: [] as string[], desktops: [] as string[], agents: ['a1'], desktopError: null as Error | null }))
+const state = vi.hoisted(() => ({ vncPort: 0, drivers: [] as string[], driverInputs: 0, viewers: [] as string[], desktops: [] as string[], agents: ['a1'], desktopError: null as Error | null, silent: false, logged: [] as [object, string][] }))
 
 vi.mock('./session.js', () => ({
     ensureDesktop: async (agentId: string) => {
@@ -33,7 +33,7 @@ vi.mock('./ticket.js', () => ({
     },
 }))
 vi.mock('../agents/loader.js', () => ({ agentExists: (id: string) => state.agents.includes(id) }))
-vi.mock('../lib/logger.js', () => ({ logger: { info() {}, warn() {} } }))
+vi.mock('../lib/logger.js', () => ({ logger: { info: (fields: object, msg: string) => state.logged.push([fields, msg]), warn() {} } }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { WebSocket } = await import('ws')
@@ -63,10 +63,12 @@ beforeEach(async () => {
     state.driverInputs = 0
     state.desktops.length = 0
     state.desktopError = null
+    state.silent = false
+    state.logged.length = 0
     vncSockets = []
     vnc = createTcpServer(socket => {
         vncSockets.push(socket)
-        socket.write('RFB 003.008\n')
+        if (!state.silent) socket.write('RFB 003.008\n')
         socket.on('data', chunk => socket.write(chunk))
     })
     state.vncPort = await listen(vnc)
@@ -136,6 +138,7 @@ describe('desktop bridge', () => {
         vncSockets[0]!.destroy()
         await closed
         expect(state.viewers).toEqual([])
+        expect(state.logged).toEqual([[expect.objectContaining({ closedBy: 'vnc' }), 'desktop viewer left before the screen came']])
     })
 
     const pointerEvent = Buffer.from([5, 1, 0, 10, 0, 20])
@@ -178,5 +181,32 @@ describe('desktop bridge', () => {
         expect(state.driverInputs).toBe(0)
         ws!.close()
         await vi.waitFor(() => expect(state.viewers).toEqual([]))
+    })
+
+    // The two ways a screen stays on "Connecting": the VNC server says nothing, or what it says never
+    // reaches the person. Nothing in the logs told them apart (RER-2111).
+    it('notes who left before the screen came, and whether the VNC server had spoken', async () => {
+        for (const silent of [true, false]) {
+            state.silent = silent
+            const { ws } = await open('/desktop/ws?ticket=for-a1')
+            await vi.waitFor(() => expect(state.viewers).toEqual(['a1']))
+            if (!silent) await new Promise(done => ws!.once('message', done))
+            ws!.close()
+            await vi.waitFor(() => expect(state.viewers).toEqual([]))
+        }
+        expect(state.logged).toEqual([
+            [{ agentId: 'a1', mode: 'drive', openMs: expect.any(Number), vncSpoke: false, closedBy: 'viewer' }, 'desktop viewer left before the screen came'],
+            [{ agentId: 'a1', mode: 'drive', openMs: expect.any(Number), vncSpoke: true, closedBy: 'viewer' }, 'desktop viewer left before the screen came'],
+        ])
+    })
+
+    it('notes nothing of a viewer who answered the VNC server', async () => {
+        const { ws } = await open('/desktop/ws?ticket=watch-a1')
+        const echoed = echoedBack(ws!, 1)
+        ws!.send(Buffer.from([1]))
+        await echoed
+        ws!.close()
+        await vi.waitFor(() => expect(state.viewers).toEqual([]))
+        expect(state.logged).toEqual([])
     })
 })

@@ -64,24 +64,33 @@ async function pipeToVnc(ws: WebSocket, ticket: DesktopTicket, checks: ScreenChe
     const driving = mode === 'drive'
     viewerJoined(agentId)
     if (driving) driverJoined(agentId)
+    const openedAt = Date.now()
+    let vncSpoke = false
+    let viewerSpoke = false
     let left = false
-    const leave = () => {
+    const leave = (closedBy: 'viewer' | 'vnc') => {
         if (left) return
         left = true
+        // The VNC server speaks first and the viewer answers: which of the two stayed silent says where it broke.
+        if (!viewerSpoke) logger.info({ agentId, mode, openMs: Date.now() - openedAt, vncSpoke, closedBy }, 'desktop viewer left before the screen came')
         viewerLeft(agentId)
         if (driving) driverLeft(agentId)
         vnc.destroy()
         ws.close()
     }
-    vnc.on('data', chunk => ws.send(chunk))
-    vnc.once('close', leave)
-    vnc.once('error', leave)
+    vnc.on('data', chunk => {
+        vncSpoke = true
+        ws.send(chunk)
+    })
+    vnc.once('close', () => leave('vnc'))
+    vnc.once('error', () => leave('vnc'))
     ws.on('message', data => {
+        viewerSpoke = true
         if (driving && isInput(data as Buffer)) driverActed(agentId)
         vnc.write(data as Buffer)
     })
-    ws.once('close', leave)
-    ws.once('error', leave)
+    ws.once('close', () => leave('viewer'))
+    ws.once('error', () => leave('viewer'))
 }
 
 // A browser reaches it directly, so nothing opens without a ticket. The screen it opens is the one of
