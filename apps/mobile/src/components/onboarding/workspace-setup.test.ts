@@ -10,7 +10,7 @@ const steps = (overrides: Partial<SetupSteps> = {}): jest.Mocked<SetupSteps> => 
     ...overrides,
 } as jest.Mocked<SetupSteps>)
 
-const FAST = { patienceMs: 50, pollMs: 1 }
+const FAST = { pollMs: 1 }
 const live = () => true
 
 describe('setUpWorkspace', () => {
@@ -48,7 +48,7 @@ describe('setUpWorkspace', () => {
 
     it('reads a machine that never answers as slow, without closing the onboarding', async () => {
         const run = steps({ engineAnswers: jest.fn().mockResolvedValue(false) })
-        expect(await setUpWorkspace(run, live, FAST)).toBe('slow')
+        expect(await setUpWorkspace(run, live, { ...FAST, patienceMs: 50 })).toBe('slow')
         expect(run.finish).not.toHaveBeenCalled()
     })
 
