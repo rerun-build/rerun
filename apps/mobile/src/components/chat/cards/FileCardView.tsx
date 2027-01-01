@@ -1,4 +1,4 @@
-import { isAudioFileName, type FileCard } from '@rerun/contracts'
+import { isAudioFileName, isVideoFileName, type FileCard } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { Pressable, View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'use-intl'
 import { rawFileUrl } from '@/api/files'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
+import { VideoThumb } from '@/components/chat/VideoThumb'
 import { isImageItem, openViewer, type ViewerItem } from '@/components/viewer/viewer-store'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
@@ -76,6 +77,8 @@ export function FileCardView({ card, agentId }: { card: FileCard; agentId: strin
                     <Pressable key={`${file.scope}:${file.path}`} onPress={() => openViewer(viewable, viewable.indexOf(items[index]))} accessibilityRole="button" accessibilityLabel={t('open', { name: file.name })} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderTopWidth: index > 0 ? 1 : 0, borderTopColor: theme.border, backgroundColor: pressed ? theme.muted : 'transparent' })}>
                         {isImageItem(items[index]) ? (
                             <AuthedImage url={items[index].url} style={{ width: 40, height: 40, borderRadius: radius.sm }} />
+                        ) : isVideoFileName(file.name) ? (
+                            <VideoThumb url={items[index].url} size={40} />
                         ) : (
                             <View style={{ width: 40, height: 40, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
                                 <Icon name="file-text" size={16} color={theme.mutedForeground} />

@@ -1,4 +1,4 @@
-import { plainQuoteOf, type MessageFeedbackRating, type MessageQuote } from '@rerun/contracts'
+import { isVideoFileName, plainQuoteOf, type MessageFeedbackRating, type MessageQuote } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Pressable, Share, View, type ViewStyle } from 'react-native'
@@ -22,6 +22,7 @@ import { Markdown } from './Markdown'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
 import { QuoteCard, SwipeToQuote } from './QuoteReply'
 import { splitIntoBubbles } from './markdown/blocks'
+import { VideoThumb } from './VideoThumb'
 
 const THUMB = 120
 
@@ -87,7 +88,7 @@ export function UserBubble({ text, media, owner = null, stamp, children, footer,
                     )}
                     {files.map((file, index) => (
                         <Pressable key={file.url} onPress={() => openViewer(files, index)} accessibilityRole="button" accessibilityLabel={t('open', { name: file.name })} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, maxWidth: '100%', paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: theme.border, backgroundColor: pressed ? theme.muted : theme.card })}>
-                            <Icon name="file-text" size={15} color={theme.mutedForeground} />
+                            {isVideoFileName(file.name) ? <VideoThumb url={file.url} size={40} /> : <Icon name="file-text" size={15} color={theme.mutedForeground} />}
                             <AppText variant="footnote" medium numberOfLines={1} style={{ flexShrink: 1 }}>
                                 {file.name}
                             </AppText>
