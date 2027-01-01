@@ -1,4 +1,4 @@
-import { markManagedAuthorized } from '@/app/api/_services/services.service'
+import { markManagedAuthorized } from '@/app/api/_services/service-sign-in.service'
 import { connectVaultManaged, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
@@ -24,7 +24,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
     return { getServerSession: session, getSessionWorkspace: session }
 })
 vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorkspaceConnection: vi.fn(), findWorkspaceEngine: vi.fn(), ...(await import('@/app/api/_services/no-engine-error')) }))
-vi.mock('@/app/api/_services/services.service', () => ({ markManagedAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({ markManagedAuthorized: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false), listRuns: vi.fn() }))
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultManaged: vi.fn(), vaultSignInContext: vi.fn() }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn(async (grant: { jti: string }) => `${grant.jti}.claim`) }))

@@ -10,7 +10,7 @@ vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(), ass
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultComposio: vi.fn(), connectVaultManaged: vi.fn(), discardAbandonedAccount: vi.fn(), discardVaultComposioAccount: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
-vi.mock('@/app/api/_services/services.service', () => ({ markServiceAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markComposioAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({ markServiceAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markComposioAuthorized: vi.fn() }))
 
 const { POST } = await import('./route')
 

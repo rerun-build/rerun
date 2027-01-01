@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { composioUserId } from '@/lib/composio/client'
 import { type RegistryEntry, readRegistry, removeRegistryEntry, upsertRegistryEntry } from '@/lib/services/registry'
-import { resetServiceConnection, uninstallService } from './services.service'
+import { resetServiceConnection } from './service-sign-in.service'
+import { uninstallService } from './services.service'
 
 // The registry of a coworker is a file its box can write, and the hub's Composio key acts for any user:
 // whatever account the file names, removing or resetting the app only revokes the coworker's own (RER-1996).

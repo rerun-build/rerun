@@ -25,7 +25,8 @@ vi.mock('@/lib/services/editions', () => ({ assertSignInOffered: async () => und
 vi.mock('@/app/api/_services/custom-mcp.service', () => ({
     getCustomMcpServer: async (_agentId: string, name: string) => ({ server: { name, displayName: 'Acme', transport: 'http', host: 'mcp.acme.test', icon: null, signInUrl: 'https://mcp.acme.test/mcp' }, status: 'needs_auth' }),
 }))
-vi.mock('@/app/api/_services/services.service', () => ({ getServiceDetails: vi.fn(), loadManifest: vi.fn(), markComposioAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markServiceAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({ markComposioAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markServiceAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/services.service', () => ({ getServiceDetails: vi.fn(), loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: async (agentId: string) => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: `engine-${agentId}` }) }))
 vi.mock('@/app/api/_services/vault.service', () => ({ readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id), vaultContext: async () => ({ actor: ACTOR, conn: { baseUrl: 'https://engine.test', apiKey: null }, coworkers: [], byEngineId: new Map() }), assertCanAdd: async () => undefined, markVaultEntryAuthorized: async () => undefined }))
 vi.mock('@/lib/engine/vault-client', () => ({

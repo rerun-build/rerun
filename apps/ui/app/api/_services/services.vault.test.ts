@@ -10,7 +10,8 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { assertCanChangeItem, canChangeItem, lendVaultEntry, recordVaultAccess, recordVaultAdded, seenVaultItems, vaultContext } from './vault.service'
 import { supportsVault } from '@/lib/engine/client'
-import { installService, resetServiceConnection, uninstallService } from './services.service'
+import { resetServiceConnection } from './service-sign-in.service'
+import { installService, uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async (agentId: string) => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: agentId === 'foreman' ? 'foreman' : 'engine-agent' })) }))

@@ -8,7 +8,7 @@ const markComposioAuthorized = vi.fn()
 vi.mock('@/lib/oauth/pending-grant', () => ({ claimSignIn: (...args: unknown[]) => claimSignIn(...args), SIGN_IN_EXPIRED: 'Sign-in expired, please retry', SignInClaimError: class SignInClaimError extends Error {} }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: (...args: unknown[]) => putMcpToken(...args), supportsVault: async () => false }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' }) }))
-vi.mock('@/app/api/_services/services.service', () => ({
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({
     markServiceAuthorized: (...args: unknown[]) => markServiceAuthorized(...args),
     markManagedAuthorized: (...args: unknown[]) => markManagedAuthorized(...args),
     markComposioAuthorized: (...args: unknown[]) => markComposioAuthorized(...args),

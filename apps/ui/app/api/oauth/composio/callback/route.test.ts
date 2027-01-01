@@ -1,7 +1,8 @@
 import { requireAgentWorkspaceId } from '@/app/api/_auth/access'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { AppError } from '@/lib/i18n/action-error'
-import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
+import { markComposioAuthorized } from '@/app/api/_services/service-sign-in.service'
+import { loadManifest } from '@/app/api/_services/services.service'
 import { ComposioApiError, type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from '@/lib/composio/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
@@ -21,7 +22,8 @@ vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ o
 vi.mock('next/headers', () => ({ cookies: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ requireAgentWorkspaceId: vi.fn(async () => 7), workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }) }))
-vi.mock('@/app/api/_services/services.service', () => ({ markComposioAuthorized: vi.fn(), loadManifest: vi.fn() }))
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({ markComposioAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(async (actor: unknown) => ({ actor })) }))
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ assertVaultComposioAccount: vi.fn(), connectVaultComposio: vi.fn(), discardVaultComposioAccount: vi.fn(), vaultSignInContext: vi.fn() }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ holdsParkedSignIn: vi.fn(async () => false), parkSignIn: vi.fn(async (grant: { jti: string }) => `${grant.jti}.claim`) }))

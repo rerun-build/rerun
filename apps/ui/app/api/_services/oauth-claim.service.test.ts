@@ -3,11 +3,11 @@ import { putMcpToken } from '@/lib/engine/client'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { markComposioAuthorized } from '@/app/api/_services/services.service'
+import { markComposioAuthorized } from '@/app/api/_services/service-sign-in.service'
 import { finishParkedSignIn } from './oauth-claim.service'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
-vi.mock('@/app/api/_services/services.service', () => ({ markComposioAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markServiceAuthorized: vi.fn() }))
+vi.mock('@/app/api/_services/service-sign-in.service', () => ({ markComposioAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markServiceAuthorized: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false) }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ claimSignIn: vi.fn(), SignInClaimError: class SignInClaimError extends Error {} }))

@@ -18,7 +18,8 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { dispatchHubTool } from './hub-dispatch.service'
 import { NoEngineError } from './no-engine-error'
 import { listCatalogServices } from './service-catalog.service'
-import { getServiceDetails, installService, installedFromRegistry, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
+import { markComposioAuthorized, markServiceAuthorized, resetServiceConnection } from './service-sign-in.service'
+import { getServiceDetails, installService, installedFromRegistry, listInstalledServices, searchServices, uninstallService } from './services.service'
 
 const brands = vi.hoisted(() => new Map<number, string | null>())
 vi.mock('@/lib/brand/workspace', async importOriginal => {

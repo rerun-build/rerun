@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 
 import { requireLightSessionActor, signerIdOf, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -12,20 +12,18 @@ import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { appOfService, onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import { isCoworkerAppSlug, type AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
-import { composioUserForKey, revokeComposioAccount } from '@/lib/vault/composio'
+import { composioUserForKey } from '@/lib/vault/composio'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { keptReads } from '@/lib/cache/kept-reads'
 import { listCatalogServices, searchCatalog } from './service-catalog.service'
 import { currentServiceSlug, hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { assertAppActivated, lockedSlugs, markLockedApps } from '@/lib/services/team-activation'
-import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem } from '@/lib/engine/vault-client'
-import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { decompileMigrationCopy } from '@/lib/vault/copies'
 import { emptyRetiredRegistrySignIns, emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
-import { assertCanChangeItem, canChangeItem, lendVaultEntry, readItem, recordVaultAccess, recordVaultAdded, rethrowConflict, seenVaultItems, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
+import { assertCanChangeItem, canChangeItem, lendVaultEntry, recordVaultAccess, recordVaultAdded, rethrowConflict, seenVaultItems, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
 import type { ConnectionTest } from '@/lib/services/connection-test'
@@ -49,7 +47,7 @@ import {
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
-import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ResetConnectionResult, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
+import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 
@@ -57,7 +55,7 @@ import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase
 // entries pointing at a provider we no longer serve. Dropping the target here makes the UI
 // fall back to its "no sign-in target" branch, which offers a reinstall instead of a Connect
 // button that could only ever fail.
-function liveManaged<T extends { provider: string }>(managed: T | undefined): T | undefined {
+export function liveManaged<T extends { provider: string }>(managed: T | undefined): T | undefined {
     return managed && getManagedProvider(managed.provider) ? managed : undefined
 }
 
@@ -171,7 +169,7 @@ export async function browseServices(agentId: string, page: { category?: string;
 
 // The row a paid app's account is bound to (app_connection_agents): a coworker's own, and the Chief
 // of Staff's, which the app calls by its address. Read once its caller passed the access check.
-async function appHolderOf(agentId: string, actor?: Actor): Promise<{ id: string; workspace_id: number } | null> {
+export async function appHolderOf(agentId: string, actor?: Actor): Promise<{ id: string; workspace_id: number } | null> {
     if (agentId === FOREMAN_AGENT_ID) {
         const workspaceId = (actor ?? (await requireLightSessionActor())).workspaceId
         return { id: await agentRowIdOf(agentId, workspaceId), workspace_id: workspaceId }
@@ -474,95 +472,6 @@ async function installTarget(agentId: string, manifest: ServiceManifest, slugOrK
     return { key: slugOrKey, instanceId, label: reg.services[slugOrKey]?.label ?? ordinalInstanceLabel(manifest.name, heldAccounts(reg, manifest.slug)) }
 }
 
-// Flip an OAuth service to active after the user completes the sign-in popup (the callback
-// route has already written the token to the engine token store). A managed or Composio sign-in is
-// recorded by what checked it, the callback or the claim, never by this flip.
-export async function markServiceAuthorized(agentId: string, key: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
-    const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (!entry || entry.managed || entry.composio) return
-    await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active' })
-    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
-}
-
-// Flip a managed service to active and record the connected account label, after the managed
-// OAuth callback wrote the token to the engine token store.
-export async function markManagedAuthorized(agentId: string, key: string, accountEmail?: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
-    const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (!entry) return
-    const managed = { provider: entry.managed?.provider ?? '', serverName: entry.managed?.serverName ?? '', ...(accountEmail ? { accountEmail } : {}) }
-    await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active', managed, ...(accountEmail ? { label: accountEmail } : {}) })
-    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
-}
-
-// Flip a Composio service to active once its connected account is verified ACTIVE. The
-// connectedAccountId is what uninstall/reconnect later delete at Composio to revoke access.
-export async function markComposioAuthorized(agentId: string, key: string, connectedAccountId: string, accountLabel?: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
-    const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (!entry) return
-    const composio = { toolkit: entry.composio?.toolkit ?? '', serverName: entry.composio?.serverName ?? '', connectedAccountId, ...(accountLabel ? { accountLabel } : {}), ...(entry.composio?.userId ? { userId: entry.composio.userId } : {}) }
-    const stale = staleAccountLabel(entry, accountLabel)
-    const { label: _former, ...unlabelled } = entry
-    await upsertRegistryEntry(conn, engineAgentId, key, { ...(stale ? unlabelled : entry), status: 'active', composio, ...(accountLabel ? { label: accountLabel } : {}) })
-    // A lent entry is patched through vaultPatchOf, which never clears a label.
-    if (stale && entry.vaultItemId) await patchVaultItem(conn, entry.vaultItemId, { label: null })
-    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
-}
-
-// Send a connected service back to its sign-in step without tearing down what the install
-// compiled: an expired or wrong-account token is the whole problem, so only the token goes and
-// the mcp servers / env keys / skills stay. A service with no sign-in (API key, stdio) has no
-// token to drop — it keeps working until the user actually submits new values, since
-// compileService is idempotent and the submit overwrites in place.
-export async function resetServiceConnection(agentId: string, key: string, actor?: Actor): Promise<ResetConnectionResult> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
-    const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (!entry) return { mode: 'config' }
-    // Before the token goes: an account refused a new sign-in keeps the one it has.
-    await assertAppActivated(conn.workspaceId, key)
-
-    // A paid app's account belongs to the workspace, so a reset only sends the coworker back to
-    // picking one: the account itself stays connected for the other coworkers. A coworker still
-    // bound keeps working while the picker is open, since closing it without a pick changes nothing.
-    if (entry.app?.serverName) {
-        const app = { appSlug: entry.app.appSlug, serverName: entry.app.serverName }
-        const accounts = isAppSlug(app.appSlug) ? await syncAppConnector(createServiceRoleClient(), (await appHolderOf(agentId, actor))?.id ?? agentId, app.appSlug) : 0
-        if (accounts === 0) await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'needs_auth', app })
-        return { mode: 'auth', app }
-    }
-
-    // A Composio connection has no engine token: resetting means deleting the connected
-    // account at Composio (best-effort) and sending the entry back to its sign-in step.
-    if (entry.composio?.serverName && entry.composio.toolkit) {
-        if (entry.composio.connectedAccountId) {
-            const { connectedAccountId } = entry.composio
-            await composioUserForKey(conn, conn.workspaceId, engineAgentId, agentId, key)
-                .then(expectedUser => revokeComposioAccount(conn.workspaceId, expectedUser, connectedAccountId))
-                .catch(err => {
-                    console.warn(`[composio] could not delete connected account ${connectedAccountId}:`, err instanceof Error ? err.message : err)
-                })
-        }
-        const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName, ...(entry.composio.userId ? { userId: entry.composio.userId } : {}) }
-        await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'needs_auth', composio })
-        return { mode: 'auth', composio }
-    }
-
-    // A legacy entry can carry a half-filled target: without a server name there is no token to
-    // clear, and without a url / provider the UI has no sign-in step to render.
-    const entryManaged = liveManaged(entry.managed)
-    const serverName = entry.oauth?.serverName ?? entryManaged?.serverName
-    if (!serverName || !(entry.oauth?.url || entryManaged?.provider)) return { mode: 'config', authMethodId: entry.authMethodId }
-
-    await deleteConnectorToken(conn, engineAgentId, serverName).catch(err => reportBestEffortFailure(err, 'connector token not deleted', { server: serverName }))
-    // provider/serverName are what markManagedAuthorized reads back after the new sign-in; only
-    // the account label is stale.
-    const managed = entryManaged ? { provider: entryManaged.provider, serverName: entryManaged.serverName } : undefined
-    await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'needs_auth', ...(managed ? { managed } : {}) })
-    return { mode: 'auth', oauth: entry.oauth, managed }
-}
-
 export async function listInstalledServices(agentId: string, actor?: Actor): Promise<{ services: InstalledService[] }> {
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
     return { services: await withHeldAccountsStatus(agentId, await installedFromRegistry(await emptyRetiredRegistrySignIns(conn, await readRegistry(conn, engineAgentId))), actor) }
@@ -654,7 +563,7 @@ export async function uninstallService(agentId: string, key: string, actor?: Act
     if (entry && conn.workspaceId) void recordUninstalled(conn.workspaceId, agentId, engineAgentId, key, detached, actor).catch(err => console.error('[audit] app removal not written to the audit log', err))
 }
 
-const appNameOf = async (key: string) => (await loadManifest(parseServiceRegistryKey(key).slug).catch(() => null))?.name ?? key
+export const appNameOf = async (key: string) => (await loadManifest(parseServiceRegistryKey(key).slug).catch(() => null))?.name ?? key
 
 // An app taken from a coworker leaves the Vault as it was for the others: who may use it changed.
 async function recordUninstalled(workspaceId: number, agentId: string, engineAgentId: string, key: string, detached: VaultItemSummary | null, actor: Actor | undefined) {
@@ -667,7 +576,7 @@ async function recordUninstalled(workspaceId: number, agentId: string, engineAge
 
 // An app a coworker can use from now on, connected from its panel, the API or its own run: a new
 // entry of the Vault, or one of the Vault it joins. `workTool`: something was typed for it, so it counts.
-function recordInstalled(agentId: string, app: string, actor: Actor | undefined, vault: VaultInstallTarget | null, item: VaultItemSummary | null, workTool = true) {
+export function recordInstalled(agentId: string, app: string, actor: Actor | undefined, vault: VaultInstallTarget | null, item: VaultItemSummary | null, workTool = true) {
     const by = auditByOfCaller(actor, { agentId })
     if (vault && item) {
         if (vault.joining) return recordVaultAccess(vault.ctx, { ...item, agentIds: item.agentIds.filter(id => id !== vault.engineAgentId) }, item, { engineAgentId: vault.engineAgentId }, by)
@@ -678,15 +587,4 @@ function recordInstalled(agentId: string, app: string, actor: Actor | undefined,
             if (conn.workspaceId) void recordAudit(conn.workspaceId, by, { action: 'vaultAppAdded', target: app, about: { agentId } })
         })
         .catch(err => console.error('[audit] app install not written to the audit log', err))
-}
-
-// The first sign-in of an app connected from a coworker's panel: the coworker can use it from now on.
-async function recordSignedIn(agentId: string, key: string, vaultItemId: string | undefined, actor: Actor | undefined) {
-    try {
-        if (!vaultItemId) return recordInstalled(agentId, await appNameOf(key), actor, null, null)
-        const ctx = await vaultContext(actor)
-        recordVaultAdded(ctx, await readItem(ctx, vaultItemId), auditByOfCaller(actor, { agentId }))
-    } catch (err) {
-        console.error('[audit] app sign-in not written to the audit log', err)
-    }
 }

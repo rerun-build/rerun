@@ -1,4 +1,5 @@
-import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
+import { markComposioAuthorized } from '@/app/api/_services/service-sign-in.service'
+import { loadManifest } from '@/app/api/_services/services.service'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
 import { assertConnectedAccount, connectedAccountName, discardForeignSignIn } from '@/lib/composio/connected-account'

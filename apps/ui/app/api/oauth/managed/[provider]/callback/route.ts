@@ -1,6 +1,6 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { appConnectNeed } from '@/app/api/_auth/permissions'
-import { markManagedAuthorized } from '@/app/api/_services/services.service'
+import { markManagedAuthorized } from '@/app/api/_services/service-sign-in.service'
 import { connectVaultManaged, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { putConnectorToken } from '@/lib/vault/tokens'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, decodeManagedContext, exchangeManagedCode, managedTokenBundle } from '@/lib/managed/oauth'
