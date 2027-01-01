@@ -3,6 +3,14 @@
         "title": "Bu bağlantı artık çalışmıyor",
         "subtitle": "Paylaşan kişi bağlantıyı kapattı."
     },
+    "waiting": {
+        "title": "Bu sayfa hazırlanıyor",
+        "subtitle": "Birazdan kendiliğinden açılacak."
+    },
+    "unavailable": {
+        "title": "Bu sayfa kullanılamıyor",
+        "subtitle": "Paylaşan kişiden sayfayı yeniden yayınlamasını isteyin."
+    },
     "unsubscribe": {
         "title": "E-posta tercihleri",
         "subtitle": "{brand}'ın size gönderdiği e-postaları güncelleyin. Hesaba giriş gerekmez.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Bulunamadı"
+        "notFound": "Bulunamadı",
+        "waiting": "Henüz hazır değil, birazdan tekrar deneyin"
     },
     "helpCenter": {
         "title": "Yardım merkezi",

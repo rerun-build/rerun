@@ -3,6 +3,14 @@
         "title": "Deze link werkt niet meer",
         "subtitle": "Degene die hem deelde, heeft hem uitgezet."
     },
+    "waiting": {
+        "title": "Deze pagina wordt klaargezet",
+        "subtitle": "Hij opent zo vanzelf."
+    },
+    "unavailable": {
+        "title": "Deze pagina is niet beschikbaar",
+        "subtitle": "Vraag degene die hem deelde om hem opnieuw te publiceren."
+    },
     "unsubscribe": {
         "title": "E-mailvoorkeuren",
         "subtitle": "Kies welke e-mails {brand} je stuurt. Inloggen is niet nodig.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Niet gevonden"
+        "notFound": "Niet gevonden",
+        "waiting": "Nog niet klaar, probeer het zo opnieuw"
     },
     "helpCenter": {
         "title": "Helpcentrum",

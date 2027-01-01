@@ -3,6 +3,14 @@
         "title": "Link ini tidak berlaku lagi",
         "subtitle": "Yang membagikannya sudah menonaktifkannya."
     },
+    "waiting": {
+        "title": "Halaman ini sedang disiapkan",
+        "subtitle": "Halaman akan terbuka sendiri sebentar lagi."
+    },
+    "unavailable": {
+        "title": "Halaman ini tidak tersedia",
+        "subtitle": "Minta yang membagikannya untuk menerbitkannya lagi."
+    },
     "unsubscribe": {
         "title": "Preferensi email",
         "subtitle": "Atur email yang dikirim {brand}. Tanpa perlu masuk akun.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Tidak ditemukan"
+        "notFound": "Tidak ditemukan",
+        "waiting": "Belum siap, coba lagi sebentar lagi"
     },
     "helpCenter": {
         "title": "Pusat bantuan",

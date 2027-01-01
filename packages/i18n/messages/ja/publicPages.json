@@ -3,6 +3,14 @@
         "title": "このリンクは無効になりました",
         "subtitle": "共有した人がリンクを無効にしました。"
     },
+    "waiting": {
+        "title": "ページを準備しています",
+        "subtitle": "まもなく自動的に開きます。"
+    },
+    "unavailable": {
+        "title": "このページは利用できません",
+        "subtitle": "共有した人に、もう一度公開するよう依頼してください。"
+    },
     "unsubscribe": {
         "title": "メールの設定",
         "subtitle": "{brand}から届くメールを変更できます。サインインは不要です。",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "見つかりません"
+        "notFound": "見つかりません",
+        "waiting": "まだ準備中です。しばらくしてからもう一度お試しください"
     },
     "helpCenter": {
         "title": "ヘルプセンター",

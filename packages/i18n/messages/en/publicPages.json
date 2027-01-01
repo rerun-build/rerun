@@ -9,11 +9,22 @@
         "gate.password.subtitle": "{workspace} is the name of the workspace that shared the page.",
         "gate.members.subtitle": "{workspace} is the name of the workspace whose members can open the page.",
         "publishedView.untitled": "Title of the link preview of a page a coworker published, when the page has no title of its own.",
-        "publishedSite.notFound": "Plain text body of the 404 answer of a published page or file that does not exist or may not be opened."
+        "publishedSite.notFound": "Plain text body of the 404 answer of a published page or file that does not exist or may not be opened.",
+        "waiting.title": "Shown in place of a published page while the machine that serves it restarts or wakes up (a few seconds to two minutes). The page reloads by itself.",
+        "unavailable.title": "Shown in place of a published page whose workspace is no longer active.",
+        "publishedSite.waiting": "Plain text body of the answer for a published file while the machine that serves it restarts."
     },
     "linkOff": {
         "title": "This link no longer works",
         "subtitle": "Whoever shared it turned it off."
+    },
+    "waiting": {
+        "title": "This page is getting ready",
+        "subtitle": "It opens by itself in a moment."
+    },
+    "unavailable": {
+        "title": "This page is not available",
+        "subtitle": "Ask whoever shared it to publish it again."
     },
     "unsubscribe": {
         "title": "Email preferences",
@@ -65,7 +76,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Not found"
+        "notFound": "Not found",
+        "waiting": "Not ready yet, try again in a moment"
     },
     "helpCenter": {
         "title": "Help center",

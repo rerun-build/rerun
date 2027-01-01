@@ -3,6 +3,14 @@
         "title": "Liên kết này không còn hoạt động",
         "subtitle": "Người chia sẻ đã tắt liên kết."
     },
+    "waiting": {
+        "title": "Trang này đang được chuẩn bị",
+        "subtitle": "Trang sẽ tự mở sau giây lát."
+    },
+    "unavailable": {
+        "title": "Trang này hiện không có",
+        "subtitle": "Hãy nhờ người chia sẻ đăng lại trang."
+    },
     "unsubscribe": {
         "title": "Tùy chọn email",
         "subtitle": "Cập nhật những email {brand} gửi cho bạn. Không cần đăng nhập tài khoản.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Không tìm thấy"
+        "notFound": "Không tìm thấy",
+        "waiting": "Chưa sẵn sàng, hãy thử lại sau giây lát"
     },
     "helpCenter": {
         "title": "Trung tâm trợ giúp",

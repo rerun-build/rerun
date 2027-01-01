@@ -1,4 +1,4 @@
-import { workspaceSearchResultSchema, type WorkspaceSearchResult } from '@rerun/contracts'
+import { publishedCopyResultSchema, workspaceSearchResultSchema, type PublishedCopy, type WorkspaceSearchResult } from '@rerun/contracts'
 
 import { engineFileContentSchema, engineFileEntriesListSchema, engineUploadResultSchema, type EngineConnection, type EngineFileContent, type EngineFileEntry } from '../types'
 import { EngineUploadError } from './errors'
@@ -7,6 +7,8 @@ import { authHeaders, buildHeaders, fetchEngine, refusedRequest, request } from 
 // The files of an agent live at /agents/:id/files, the folder shared by the workspace at /shared/files.
 export const agentFilesBase = (agentId: string) => `/agents/${encodeURIComponent(agentId)}/files`
 export const SHARED_FILES_BASE = '/shared/files'
+// What the agent published, as its links serve it: `<slug>/<version>/<index>` (`published.files`).
+export const agentPublishedBase = (agentId: string) => `/agents/${encodeURIComponent(agentId)}/published`
 
 // Past the fail-fast budget: the search reads every file of the machine, and the engine stops it at 1.5 s.
 const SEARCH_TIMEOUT_MS = 8_000
@@ -53,6 +55,12 @@ export async function uploadFile(conn: EngineConnection, base: string, file: Fil
     const qs = dir ? `?dir=${encodeURIComponent(dir)}` : ''
     const res = await fetchEngine(`${conn.baseUrl}${base}/raw${qs}`, { method: 'POST', headers: authHeaders(conn), body: form })
     if (!res.ok) throw await refusedRequest(res, 'POST', `${base}/raw`)
+}
+
+// The bytes stay on the machine: a new version of a link, copied from the agent's files. Answers the
+// size of each copy, in the order asked.
+export async function copyPublishedVersion(conn: EngineConnection, agentId: string, copy: PublishedCopy, signal: AbortSignal): Promise<number[]> {
+    return request(conn, `${agentPublishedBase(agentId)}/copy`, { method: 'POST', body: JSON.stringify(copy), signal }, d => publishedCopyResultSchema.parse(d).sizes)
 }
 
 export type StreamUploadInput = {

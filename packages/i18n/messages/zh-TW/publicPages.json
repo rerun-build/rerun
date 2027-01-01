@@ -3,6 +3,14 @@
         "title": "此連結已失效",
         "subtitle": "分享者已將它關閉。"
     },
+    "waiting": {
+        "title": "頁面準備中",
+        "subtitle": "稍後會自動開啟。"
+    },
+    "unavailable": {
+        "title": "無法使用此頁面",
+        "subtitle": "請分享者重新發布。"
+    },
     "unsubscribe": {
         "title": "電子郵件偏好設定",
         "subtitle": "調整 {brand} 寄給您的電子郵件。無需登入帳號。",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "找不到頁面"
+        "notFound": "找不到頁面",
+        "waiting": "尚未就緒，請稍後再試"
     },
     "helpCenter": {
         "title": "說明中心",

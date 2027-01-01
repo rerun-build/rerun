@@ -3,6 +3,14 @@
         "title": "Dieser Link funktioniert nicht mehr",
         "subtitle": "Wer ihn geteilt hat, hat ihn deaktiviert."
     },
+    "waiting": {
+        "title": "Diese Seite wird vorbereitet",
+        "subtitle": "Sie öffnet sich gleich von selbst."
+    },
+    "unavailable": {
+        "title": "Diese Seite ist nicht verfügbar",
+        "subtitle": "Bitte um eine erneute Veröffentlichung."
+    },
     "unsubscribe": {
         "title": "E-Mail-Einstellungen",
         "subtitle": "Lege fest, welche E-Mails {brand} dir schickt. Ohne Anmeldung.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Nicht gefunden"
+        "notFound": "Nicht gefunden",
+        "waiting": "Noch nicht bereit, versuche es gleich noch einmal"
     },
     "helpCenter": {
         "title": "Hilfe-Center",

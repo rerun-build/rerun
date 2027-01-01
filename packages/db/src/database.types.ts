@@ -3451,6 +3451,7 @@ export type Database = {
           id: string
           invited: string[]
           kind: string
+          last_visited_on: string | null
           password_hash: string | null
           public_url: string
           requested_access: string | null
@@ -3460,6 +3461,7 @@ export type Database = {
           source_scope: string
           space_id: string | null
           storage_key: string
+          stored_on: string
           thumbnail_key: string | null
           title: string | null
           updated_at: string
@@ -3476,6 +3478,7 @@ export type Database = {
           id?: string
           invited?: string[]
           kind?: string
+          last_visited_on?: string | null
           password_hash?: string | null
           public_url: string
           requested_access?: string | null
@@ -3485,6 +3488,7 @@ export type Database = {
           source_scope?: string
           space_id?: string | null
           storage_key: string
+          stored_on?: string
           thumbnail_key?: string | null
           title?: string | null
           updated_at?: string
@@ -3501,6 +3505,7 @@ export type Database = {
           id?: string
           invited?: string[]
           kind?: string
+          last_visited_on?: string | null
           password_hash?: string | null
           public_url?: string
           requested_access?: string | null
@@ -3510,6 +3515,7 @@ export type Database = {
           source_scope?: string
           space_id?: string | null
           storage_key?: string
+          stored_on?: string
           thumbnail_key?: string | null
           title?: string | null
           updated_at?: string

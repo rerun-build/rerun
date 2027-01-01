@@ -286,3 +286,18 @@ describe('a request the edge marks, on an organization’s address', () => {
         expect((await proxy(request('app.rerun.build', '/render/lab/x', edge))).status).toBe(404)
     })
 })
+
+// What the page of a link frames while the machine that holds its files is away, or gone.
+describe('the screens of a page out of reach', () => {
+    const PAGE = { slug: 'demo-k3m9', workspace_id: 7, access: 'public', kind: 'site', files: ['index.html'], content_type: 'text/html' }
+
+    it.each([['waiting', 503], ['unavailable', 404]])('/__rerun/%s is the gate, under %i', async (state, status) => {
+        mocks.loadPublished.mockResolvedValue(PAGE)
+        const response = await proxy(request('demo-k3m9.rerun.site', `/__rerun/${state}`))
+
+        expect(response.status).toBe(status)
+        const rewritten = new URL(response.headers.get('x-middleware-rewrite')!)
+        expect(rewritten.pathname).toBe('/published-gate/demo-k3m9')
+        expect(rewritten.searchParams.get('gate')).toBe(state)
+    })
+})

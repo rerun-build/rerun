@@ -3,6 +3,14 @@
         "title": "Tento odkaz už nefunguje",
         "subtitle": "Ten, kdo ho sdílel, ho vypnul."
     },
+    "waiting": {
+        "title": "Stránka se připravuje",
+        "subtitle": "Za chvíli se sama otevře."
+    },
+    "unavailable": {
+        "title": "Tato stránka není dostupná",
+        "subtitle": "Požádejte toho, kdo ji sdílel, aby ji znovu publikoval."
+    },
     "unsubscribe": {
         "title": "Nastavení e-mailů",
         "subtitle": "Uprav, které e-maily ti {brand} posílá. Bez přihlášení k účtu.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Nenalezeno"
+        "notFound": "Nenalezeno",
+        "waiting": "Ještě není připraveno, zkuste to za chvíli znovu"
     },
     "helpCenter": {
         "title": "Centrum nápovědy",

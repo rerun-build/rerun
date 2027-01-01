@@ -3,6 +3,14 @@
         "title": "此链接已失效",
         "subtitle": "分享者已关闭此链接。"
     },
+    "waiting": {
+        "title": "页面正在准备中",
+        "subtitle": "稍后会自动打开。"
+    },
+    "unavailable": {
+        "title": "此页面不可用",
+        "subtitle": "请让分享者重新发布。"
+    },
     "unsubscribe": {
         "title": "邮件偏好",
         "subtitle": "更新 {brand} 向您发送的邮件。无需登录账号。",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "未找到"
+        "notFound": "未找到",
+        "waiting": "尚未就绪，请稍后重试"
     },
     "helpCenter": {
         "title": "帮助中心",

@@ -3,6 +3,14 @@
         "title": "Ten link już nie działa",
         "subtitle": "Osoba, która go udostępniła, wyłączyła go."
     },
+    "waiting": {
+        "title": "Strona jest przygotowywana",
+        "subtitle": "Za chwilę otworzy się sama."
+    },
+    "unavailable": {
+        "title": "Ta strona jest niedostępna",
+        "subtitle": "Poproś autora o ponowną publikację."
+    },
     "unsubscribe": {
         "title": "Preferencje e-mail",
         "subtitle": "Wybierz, jakie e-maile wysyła ci {brand}. Bez logowania.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Nie znaleziono"
+        "notFound": "Nie znaleziono",
+        "waiting": "Jeszcze niegotowe, spróbuj ponownie za chwilę"
     },
     "helpCenter": {
         "title": "Centrum pomocy",

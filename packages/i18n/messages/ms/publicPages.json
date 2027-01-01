@@ -3,6 +3,14 @@
         "title": "Pautan ini tidak lagi berfungsi",
         "subtitle": "Orang yang berkongsinya telah mematikannya."
     },
+    "waiting": {
+        "title": "Halaman ini sedang disediakan",
+        "subtitle": "Halaman akan dibuka sendiri sebentar lagi."
+    },
+    "unavailable": {
+        "title": "Halaman ini tidak tersedia",
+        "subtitle": "Minta orang yang berkongsinya menerbitkannya semula."
+    },
     "unsubscribe": {
         "title": "Keutamaan e-mel",
         "subtitle": "Kemas kini e-mel yang {brand} hantar kepada anda. Tidak perlu log masuk akaun.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Tidak ditemui"
+        "notFound": "Tidak ditemui",
+        "waiting": "Belum sedia, cuba lagi sebentar lagi"
     },
     "helpCenter": {
         "title": "Pusat bantuan",

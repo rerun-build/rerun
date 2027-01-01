@@ -3,6 +3,14 @@
         "title": "더 이상 작동하지 않는 링크예요",
         "subtitle": "공유한 사람이 링크를 껐어요."
     },
+    "waiting": {
+        "title": "페이지를 준비하고 있어요",
+        "subtitle": "잠시 후 자동으로 열려요."
+    },
+    "unavailable": {
+        "title": "이 페이지를 볼 수 없어요",
+        "subtitle": "공유한 사람에게 다시 게시해 달라고 요청하세요."
+    },
     "unsubscribe": {
         "title": "이메일 수신 설정",
         "subtitle": "{brand}에서 받을 이메일을 바꾸세요. 로그인할 필요 없어요.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "찾을 수 없음"
+        "notFound": "찾을 수 없음",
+        "waiting": "아직 준비되지 않았어요. 잠시 후 다시 시도하세요"
     },
     "helpCenter": {
         "title": "도움말 센터",

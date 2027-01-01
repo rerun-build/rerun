@@ -11,11 +11,14 @@ import { MediaViewer } from '@/components/published/viewers/MediaViewer'
 import { PdfViewer } from '@/components/published/viewers/PdfViewer'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { loadPublished, loadWorkspaceBrand, mayOpenWithCookies, opensInViewer, previewImageUrl, type PublishedEntry } from '@/lib/published/gate'
+import { discardBody } from '@/lib/net/discard-body'
+import { WAITING_REFRESH_SECONDS } from '@/lib/published/respond'
+import { readForVisitor, type Unserved } from '@/lib/published/source'
+import { UnservedScreen } from '@/components/published/UnservedScreen'
 import { publishedOriginOf } from '@/lib/published/origin'
 import { publishedSlugOfHost } from '@/lib/brand/site'
 import { requestHost } from '@/lib/request-host'
 import { fileNameOf, isMarkdownDeck, viewerKindOf } from '@/lib/published/viewer-kind'
-import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { getTranslations } from 'next-intl/server'
@@ -40,10 +43,29 @@ const openableEntry = cache(async (slug: string): Promise<PublishedEntry | null>
     return (await mayOpenWithCookies(entry, requestHeaders.get('cookie'), secure)) ? entry : null
 })
 
-async function readText(entry: PublishedEntry, maxBytes: number): Promise<{ text: string; truncated: boolean } | null> {
-    const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(entry.storage_key)
-    if (!data) return null
-    return { text: await data.slice(0, maxBytes).text(), truncated: data.size > maxBytes }
+type OpenedText = { state: 'ok'; text: string; truncated: boolean }
+
+async function readText(entry: PublishedEntry, maxBytes: number): Promise<OpenedText | { state: Unserved }> {
+    const read = await readForVisitor(entry, entry.storage_key, `bytes=0-${maxBytes - 1}`)
+    if (read.state !== 'ok') return read
+    return { state: 'ok', text: await read.response.text(), truncated: entry.size > maxBytes }
+}
+
+// The other viewers fetch the file from the browser: asked for one byte here first, a machine that is
+// away shows the page that waits for it instead of a viewer that failed.
+async function reachFile(entry: PublishedEntry): Promise<{ state: 'ok' | Unserved }> {
+    const read = await readForVisitor(entry, entry.storage_key, 'bytes=0-0')
+    if (read.state === 'ok') discardBody(read.response)
+    return { state: read.state }
+}
+
+async function UnservedView({ entry, state }: { entry: PublishedEntry; state: Unserved }) {
+    return (
+        <>
+            {state === 'waiting' && <meta httpEquiv="refresh" content={String(WAITING_REFRESH_SECONDS)} />}
+            <UnservedScreen state={state} brand={await loadWorkspaceBrand(entry.workspace_id)} />
+        </>
+    )
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -78,11 +100,13 @@ export default async function PublishedViewPage({ params }: Props) {
 
     if (kind === 'markdown' || kind === 'csv') {
         const content = await readText(entry, kind === 'csv' ? MAX_CSV_BYTES : MAX_MARKDOWN_BYTES)
-        if (!content) return <DownloadCard slug={slug} name={name} size={entry.size} />
+        if (content.state !== 'ok') return <UnservedView entry={entry} state={content.state} />
         if (kind === 'csv') return <CsvViewer slug={slug} name={name} text={content.text} textTruncated={content.truncated} />
         if (isMarkdownDeck(entry.source_path, content.text)) return <MarkdownSlides slug={slug} name={entry.title ?? name} markdown={content.text} textTruncated={content.truncated} />
         return <MarkdownViewer slug={slug} name={name} markdown={content.text} textTruncated={content.truncated} updatedAt={entry.updated_at} />
     }
+    const { state } = await reachFile(entry)
+    if (state !== 'ok') return <UnservedView entry={entry} state={state} />
     if (kind === 'pdf') return <PdfViewer slug={slug} name={name} size={entry.size} />
     if (kind === 'image') return <ImageViewer slug={slug} name={name} />
     if (kind === 'video' || kind === 'audio') return <MediaViewer slug={slug} name={name} size={entry.size} kind={kind} />

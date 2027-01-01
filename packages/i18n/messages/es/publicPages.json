@@ -3,6 +3,14 @@
         "title": "Este enlace ya no funciona",
         "subtitle": "Quien lo compartió lo desactivó."
     },
+    "waiting": {
+        "title": "Esta página se está preparando",
+        "subtitle": "Se abrirá sola en un momento."
+    },
+    "unavailable": {
+        "title": "Esta página no está disponible",
+        "subtitle": "Pide a quien la compartió que la publique de nuevo."
+    },
     "unsubscribe": {
         "title": "Preferencias de email",
         "subtitle": "Elige qué emails te envía {brand}. No necesitas iniciar sesión.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "No encontrado"
+        "notFound": "No encontrado",
+        "waiting": "Aún no está listo, vuelve a intentarlo"
     },
     "helpCenter": {
         "title": "Centro de ayuda",

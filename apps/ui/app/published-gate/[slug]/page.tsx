@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { GateCodeField } from '@/components/published/GateCodeField'
 import { GateMessage, GateScreen, BrandTile, type GateBrand } from '@/components/published/GateScreen'
+import { UnservedScreen } from '@/components/published/UnservedScreen'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { GateInput } from '@/components/published/GateInput'
@@ -90,6 +91,9 @@ export default async function PublishedGatePage({ params, searchParams }: { para
     if (!entry || firstValue(search.gate) === 'gone') {
         return <GateScreen brand={brand} lock={null} mark={<BrandTile />} title={tPages('linkOff.title')} subtitle={tPages('linkOff.subtitle')} />
     }
+
+    const state = firstValue(search.gate)
+    if (state === 'waiting' || state === 'unavailable') return <UnservedScreen state={state} brand={brand} />
 
     const title = entry.title ?? tPages('publishedView.protectedTitle')
 

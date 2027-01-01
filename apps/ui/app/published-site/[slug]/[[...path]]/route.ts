@@ -1,7 +1,7 @@
 import { isWhiteLabel } from '@rerun/contracts'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { callerIp } from '@/lib/auth/caller-ip'
-import { isInlineSafeContentType, siteContentType, withUtf8Charset } from '@/lib/files/content-type'
+import { siteContentType, withUtf8Charset } from '@/lib/files/content-type'
 import { cookieTtlMs, openAccessTicket } from '@/lib/published/access-ticket'
 import { escapeHtml } from '@/lib/escape-html'
 import { injectBadge } from '@/lib/published/badge'
@@ -22,6 +22,7 @@ import {
     loadWorkspaceBrand,
     mayOpenWithCookies,
     previewImageUrl,
+    RESERVED_PREFIX,
     safeNextPath,
     type GateError,
     type PublishedEntry,
@@ -33,7 +34,8 @@ import { injectPreviewMeta } from '@/lib/published/meta'
 import { publishedOgImage } from '@/lib/published/og-image'
 import { verifyPassword } from '@/lib/published/password'
 import { resolveSitePath, siteObjectKey } from '@/lib/published/site-path'
-import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
+import { publishedNotFound, PUBLISHED_HEADERS, streamPublished, streamPublishedFile, unservedFile, WAITING_REFRESH_SECONDS } from '@/lib/published/respond'
+import { readForVisitor, readInPassing, type Unserved } from '@/lib/published/source'
 import { safeSharp } from '@/lib/images/safe-sharp'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -41,29 +43,14 @@ import { getTranslations } from 'next-intl/server'
 
 // What `<slug>.rerun.site` serves, reached only through the host rewrite in proxy.ts: the site's
 // files once the visitor may open the link, and the reserved `/__rerun/` paths (the gate's forms,
-// the raw file, the preview image). The bytes live in the private `published` bucket and only
-// ever leave it through here, after the same access check the proxy made.
+// the raw file, the preview image). The bytes live on the machine of the workspace
+// (lib/published/source.ts) and only ever leave it through here, after the same access check the
+// proxy made.
 export const dynamic = 'force-dynamic'
 
-const BASE_HEADERS = {
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'X-Robots-Tag': 'noindex',
-}
-
-const SIGNED_URL_TTL_SECONDS = 60
 const OG_CACHE_CONTROL = 'public, max-age=300'
 
 type Params = { params: Promise<{ slug: string; path?: string[] }> }
-
-async function notFound(): Promise<Response> {
-    const t = await getTranslations('publicPages.publishedSite')
-    return new Response(t('notFound'), { status: 404, headers: { ...BASE_HEADERS, 'Cache-Control': 'no-store' } })
-}
-
-function isStreamedMedia(contentType: string): boolean {
-    return contentType.startsWith('video/') || contentType.startsWith('audio/')
-}
 
 // The proxy only lets a page through on its own host (publishedHost), so the host asked is the page's.
 function originOf(request: Request): string {
@@ -72,7 +59,7 @@ function originOf(request: Request): string {
 }
 
 function seeOther(location: string, ...cookies: string[]): Response {
-    const headers = new Headers({ ...BASE_HEADERS, Location: location, 'Cache-Control': 'no-store' })
+    const headers = new Headers({ ...PUBLISHED_HEADERS, Location: location, 'Cache-Control': 'no-store' })
     for (const cookie of cookies) headers.append('Set-Cookie', cookie)
     return new Response(null, { status: 303, headers })
 }
@@ -90,36 +77,6 @@ function intoPage(request: Request, next: string, entry: PublishedEntry, grant: 
     return seeOther(new URL(next, originOf(request)).toString(), cookie)
 }
 
-async function signedUrl(key: string): Promise<string | null> {
-    const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).createSignedUrl(key, SIGNED_URL_TTL_SECONDS)
-    return data?.signedUrl ?? null
-}
-
-const RELAYED_MEDIA_HEADERS = ['Content-Length', 'Content-Range', 'Accept-Ranges'] as const
-
-// A player asks for byte ranges as it plays, seeks and resumes, sometimes minutes apart. Each range
-// comes through here and passes the access check again, then goes to Storage with a fresh signed
-// URL: a redirect would hand the player a URL that dies a minute later and freezes the playback.
-async function streamMedia(entry: PublishedEntry, request: Request, key: string, contentType: string): Promise<Response> {
-    const url = await signedUrl(key)
-    if (!url) return notFound()
-    const range = request.headers.get('range')
-    const upstream = await fetch(url, { headers: range ? { Range: range } : undefined })
-    if (!upstream.ok || !upstream.body) return upstream.status === 416 ? new Response(null, { status: 416, headers: BASE_HEADERS }) : notFound()
-
-    const headers = new Headers({
-        ...BASE_HEADERS,
-        'Content-Type': contentType,
-        'Accept-Ranges': 'bytes',
-        'Cache-Control': entry.access === 'public' ? 'public, max-age=300' : 'private, max-age=300',
-    })
-    for (const name of RELAYED_MEDIA_HEADERS) {
-        const value = upstream.headers.get(name)
-        if (value) headers.set(name, value)
-    }
-    return new Response(upstream.body, { status: upstream.status, headers })
-}
-
 async function previewMetaFor(entry: PublishedEntry, request: Request) {
     const [brand, { data: agent }, t] = await Promise.all([
         loadWorkspaceBrand(entry.workspace_id),
@@ -134,80 +91,67 @@ async function previewMetaFor(entry: PublishedEntry, request: Request) {
     }
 }
 
-// Passed on as Storage sends it: a file loaded whole for each request is memory the app's server
-// shares with everything else it runs, 200 MB at a time for the largest ones.
-async function streamObject(key: string, headers: Record<string, string>): Promise<Response> {
-    const { data: stream } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key).asStream()
-    if (!stream) return notFound()
-    return new Response(stream, { headers })
+// What a visitor sees in place of a page: the gate's screen for that state, in a frame, so the address
+// stays the page's own. While the machine is away the page asks again on its own, on a refresh rather
+// than a redirect for the reason `intoFramedPage` gives.
+async function unservedPage(entry: PublishedEntry, state: Unserved): Promise<Response> {
+    const waiting = state === 'waiting'
+    const headers = new Headers({ ...PUBLISHED_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+    if (waiting) headers.set('Retry-After', String(WAITING_REFRESH_SECONDS))
+    const framing = await frameAncestorsPolicy(entry)
+    if (framing) headers.set('Content-Security-Policy', framing)
+    const t = await getTranslations(waiting ? 'publicPages.waiting' : 'publicPages.unavailable')
+    const title = escapeHtml(t('title'))
+    const refresh = waiting ? `<meta http-equiv="refresh" content="${WAITING_REFRESH_SECONDS}">` : ''
+    const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${refresh}<title>${title}</title><style>iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style><iframe src="${RESERVED_PREFIX}${state}" title="${title}"></iframe>`
+    return new Response(page, { status: waiting ? 503 : 404, headers })
+}
+
+// A site's image or script is asked for by its page. Opened on its own, it is a page to its visitor.
+function opensAsPage(request: Request, html: boolean): boolean {
+    const destination = request.headers.get('sec-fetch-dest')
+    return destination ? ['document', 'iframe', 'frame'].includes(destination) : html
 }
 
 async function serveObject(entry: PublishedEntry, request: Request, key: string, contentType: string): Promise<Response> {
-    if (isStreamedMedia(contentType)) return streamMedia(entry, request, key, contentType)
+    if (!isHtmlContentType(contentType)) {
+        const answer = await streamPublished(entry, request, key, contentType)
+        if (!opensAsPage(request, false)) return answer
+        if (answer.status === 503) return unservedPage(entry, 'waiting')
+        return answer.status === 404 ? unservedPage(entry, 'unavailable') : answer
+    }
 
-    const html = isHtmlContentType(contentType)
-    // A page answers fresh every time: who may open it can change from one request to the next.
-    const cacheControl = html ? 'private, no-cache' : entry.access === 'public' ? 'public, max-age=300' : 'private, max-age=300'
-    const headers = { ...BASE_HEADERS, 'Content-Type': contentType, 'Cache-Control': cacheControl }
-    if (!html) return streamObject(key, headers)
-
+    const read = await readForVisitor(entry, key)
+    if (read.state !== 'ok') return opensAsPage(request, true) ? unservedPage(entry, read.state) : unservedFile(read.state)
     // A page is read whole: the badge, the data client and the preview are written into it.
-    const { data: blob } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key)
-    if (!blob) return notFound()
-    const source = await blob.text()
+    const source = await read.response.text()
     let page = isWhiteLabel(await workspaceBrand(entry.workspace_id)) ? source : injectBadge(source, entry.slug)
     if (parseDataGrants(entry.data_tables).length > 0) page = injectDataClient(page)
     if (entry.access === 'public') page = injectPreviewMeta(page, await previewMetaFor(entry, request))
-    return new Response(page, { headers })
+    // Fresh every time: who may open it can change from one request to the next.
+    return new Response(page, { headers: { ...PUBLISHED_HEADERS, 'Content-Type': contentType, 'Cache-Control': 'private, no-cache' } })
 }
 
 async function serveContent(entry: PublishedEntry, request: Request, path: string[]): Promise<Response> {
     if (entry.kind === 'site') {
         const files = entry.files ?? []
         const index = resolveSitePath(path, files)
-        if (index === null) return notFound()
+        if (index === null) return publishedNotFound()
         return serveObject(entry, request, siteObjectKey(entry.storage_key, index), siteContentType(files[index]))
     }
-    if (path.length > 0) return notFound()
+    if (path.length > 0) return publishedNotFound()
     return serveObject(entry, request, entry.storage_key, withUtf8Charset(entry.content_type))
 }
 
-function fileNameOf(path: string): string {
-    return path.split(/[\\/]/).pop() || 'file'
-}
-
-function contentDisposition(name: string): string {
-    const ascii = name.replace(/[^\x20-\x7e]|["\\]/g, '_')
-    return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(name)}`
-}
-
-// The viewer's own fetches (pdf.js above all) stay on this origin: a redirect to Storage would make
-// them cross-origin.
+// The viewer's own fetches (pdf.js above all) stay on this origin.
 async function serveRaw(entry: PublishedEntry, request: Request): Promise<Response> {
-    if (entry.kind === 'site') return notFound()
-    const name = fileNameOf(entry.source_path)
-    const download = new URL(request.url).searchParams.has('download')
-    const contentType = withUtf8Charset(entry.content_type)
-
-    if (!download && isStreamedMedia(contentType)) return streamMedia(entry, request, entry.storage_key, contentType)
-
-    // Served from the page's own origin, so a file a browser would run scripts in (HTML, SVG) only
-    // ever comes down as an attachment, never as a document of this host.
-    const attachment = download || !isInlineSafeContentType(contentType)
-    const headers: Record<string, string> = {
-        ...BASE_HEADERS,
-        'Content-Type': attachment ? 'application/octet-stream' : contentType,
-        'Cache-Control': entry.access === 'public' ? 'public, max-age=300' : 'private, max-age=300',
-    }
-    if (attachment) headers['Content-Disposition'] = contentDisposition(name)
-    return streamObject(entry.storage_key, headers)
+    if (entry.kind === 'site') return publishedNotFound()
+    return streamPublishedFile(entry, request, { download: new URL(request.url).searchParams.has('download') })
 }
 
-async function thumbnailDataUrl(key: string | null): Promise<string | null> {
-    if (!key) return null
-    const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key)
-    if (!data) return null
-    return `data:${data.type || 'image/png'};base64,${Buffer.from(await data.arrayBuffer()).toString('base64')}`
+async function thumbnailDataUrl(entry: PublishedEntry): Promise<string | null> {
+    const image = entry.thumbnail_key && (await readInPassing(entry, entry.thumbnail_key))
+    return image ? `data:image/png;base64,${image.toString('base64')}` : null
 }
 
 // Satori only draws raster images it can fetch: a workspace logo is re-encoded to PNG, and left out
@@ -230,7 +174,7 @@ async function serveOgImage(entry: PublishedEntry): Promise<Response> {
         loadWorkspaceBrand(entry.workspace_id),
         workspaceBrand(entry.workspace_id),
         selectMaybeSingle(createServiceRoleClient(), 'agents', ['name'] as const, { id: entry.agent_id }),
-        locked ? null : thumbnailDataUrl(entry.thumbnail_key),
+        locked ? null : thumbnailDataUrl(entry),
         getTranslations('publicPages.publishedView'),
     ])
     const image = await publishedOgImage({
@@ -254,7 +198,7 @@ async function serveOgImage(entry: PublishedEntry): Promise<Response> {
 // frames with tickets long run out.
 async function intoFramedPage(entry: PublishedEntry, request: Request, next: string, cookie: string | null): Promise<Response> {
     const location = new URL(next, originOf(request)).toString()
-    const headers = new Headers({ ...BASE_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+    const headers = new Headers({ ...PUBLISHED_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
     if (cookie) headers.append('Set-Cookie', cookie)
     const framing = await frameAncestorsPolicy(entry)
     if (framing) headers.set('Content-Security-Policy', framing)
@@ -336,31 +280,31 @@ async function mayOpenRequest(entry: PublishedEntry, request: Request): Promise<
 
 // Only a page or a site runs the script that reads its tables: any other file has no data to serve.
 async function answerData(entry: PublishedEntry, request: Request, path: string[]): Promise<Response> {
-    if (!rendersAsPage(entry.kind, entry.content_type) || !(await mayOpenRequest(entry, request))) return notFound()
+    if (!rendersAsPage(entry.kind, entry.content_type) || !(await mayOpenRequest(entry, request))) return publishedNotFound()
     return answerDataRequest(entry, request, path.slice(2), originOf(request))
 }
 
 export async function GET(request: Request, context: Params): Promise<Response> {
     const target = await resolve(request, context)
-    if (!target) return notFound()
+    if (!target) return publishedNotFound()
     const { entry, path } = target
     const action = reserved(path)
 
     if (action === 'logout') return seeOther(new URL('/', originOf(request)).toString(), ...clearAccessCookieHeaders(isSecureRequest(request)))
-    if (!entry) return notFound()
+    if (!entry) return publishedNotFound()
     if (action === 'og.png') return serveOgImage(entry)
     if (action === 'auth') return redeemTicket(entry, request)
 
     if (isDataPath(path)) return answerData(entry, request, path)
-    if (!(await mayOpenRequest(entry, request))) return notFound()
+    if (!(await mayOpenRequest(entry, request))) return publishedNotFound()
     if (action === 'raw') return serveRaw(entry, request)
-    if (action !== null) return notFound()
+    if (action !== null) return publishedNotFound()
     return serveContent(entry, request, path)
 }
 
 export async function POST(request: Request, context: Params): Promise<Response> {
     const target = await resolve(request, context)
-    if (!target?.entry) return notFound()
+    if (!target?.entry) return publishedNotFound()
     if (isDataPath(target.path)) return answerData(target.entry, request, target.path)
     switch (reserved(target.path)) {
         case 'password':
@@ -370,12 +314,12 @@ export async function POST(request: Request, context: Params): Promise<Response>
         case 'code/verify':
             return checkCode(target.entry, request)
         default:
-            return notFound()
+            return publishedNotFound()
     }
 }
 
 export async function PATCH(request: Request, context: Params): Promise<Response> {
     const target = await resolve(request, context)
-    if (!target?.entry || !isDataPath(target.path)) return notFound()
+    if (!target?.entry || !isDataPath(target.path)) return publishedNotFound()
     return answerData(target.entry, request, target.path)
 }

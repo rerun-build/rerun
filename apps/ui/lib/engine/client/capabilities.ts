@@ -11,6 +11,7 @@ import {
     ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
     ENGINE_CAPABILITY_APPROVER,
     ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
+    ENGINE_CAPABILITY_PUBLISHED_FILES,
     ENGINE_CAPABILITY_READ_ONLY,
     ENGINE_CAPABILITY_SKILL_WRITING,
     ENGINE_CAPABILITY_COWORKER_INTRO,
@@ -109,6 +110,7 @@ export function forgetEngineCapabilities(conn: EngineConnection): void {
 const CAPABILITY_CHECKS = {
     supportsStreamedUploads: ENGINE_CAPABILITY_FILES_STREAM,
     supportsFolderZip: ENGINE_CAPABILITY_FILES_ZIP,
+    supportsPublishedFiles: ENGINE_CAPABILITY_PUBLISHED_FILES,
     supportsMessageEdit: ENGINE_CAPABILITY_MESSAGE_EDIT,
     supportsMessageFork: ENGINE_CAPABILITY_MESSAGE_FORK,
     supportsMessageReactions: ENGINE_CAPABILITY_MESSAGE_REACTIONS,
@@ -217,6 +219,7 @@ function capabilityChecks<T extends Record<string, string>>(table: T): { [K in k
 export const {
     supportsStreamedUploads,
     supportsFolderZip,
+    supportsPublishedFiles,
     supportsMessageEdit,
     supportsMessageFork,
     supportsMessageReactions,

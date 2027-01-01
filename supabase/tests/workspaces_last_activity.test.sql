@@ -1,11 +1,11 @@
--- The last sign of life of a workspace (migration 20261231075554), which decides whether it may go to
+-- The last sign of life of a workspace (migration 20261231101733), which decides whether it may go to
 -- sleep: one workspace per kind of signal. Runs with `pnpm exec supabase test db` on the local stack;
 -- everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(19);
+select plan(20);
 
 insert into public.workspaces (id, icon_url, name, created_at) select id, '', 'Quiet', '2026-01-01T00:00:00Z' from generate_series(990401, 990410) id;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000a1101', 'last-activity@rerun.test');
@@ -34,6 +34,9 @@ insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end
 insert into public.agents (id, workspace_id, space_id, name, col, "row") values ('00000000-0000-0000-0000-0000000a1105', 990405, '00000000-0000-0000-0000-0000000a1125', 'Quiet coworker', 1, 1);
 insert into public.sessions (agent_id, engine_session_id, created_at, updated_at) values ('00000000-0000-0000-0000-0000000a1105', 'last-activity-test', '2026-05-02T00:00:00Z', '2026-05-02T00:00:00Z');
 select is(pg_temp.last_of(990405), '2026-05-02T00:00:00Z'::timestamptz, 'a conversation with a coworker, a routine included');
+
+insert into public.published_files (workspace_id, agent_id, slug, source_path, storage_key, content_type, size, public_url, last_visited_on) values (990405, '00000000-0000-0000-0000-0000000a1105', 'last-activity-test', 'page.html', 'last-activity-test/1/0', 'text/html', 1, '', '2026-05-02');
+select is(pg_temp.last_of(990405), '2026-05-03T00:00:00Z'::timestamptz, 'a day someone opened a page it published counts until its end');
 
 insert into public.foreman_conversations (user_id, workspace_id, created_at, updated_at) values ('00000000-0000-0000-0000-0000000a1101', 990406, '2026-05-03T00:00:00Z', '2026-05-03T00:00:00Z');
 select is(pg_temp.last_of(990406), '2026-05-03T00:00:00Z'::timestamptz, 'a conversation with the Chief of Staff');

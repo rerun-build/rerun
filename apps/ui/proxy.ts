@@ -17,6 +17,7 @@ import { isDemoPath } from '@/lib/demo/paths'
 import { appFramePolicy, demoFramePolicy } from '@/lib/frame-ancestors'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { hostSite } from '@/lib/brand/site'
+import type { Unserved } from '@/lib/published/source'
 import { PUBLISHED_SITE_ROUTE, publishedSiteOrigin } from '@/lib/published/host'
 import { pageOriginIn, publishHostsOf } from '@/lib/published/origin'
 import { requestHost, requestProtocol } from '@/lib/request-host'
@@ -75,6 +76,12 @@ function rewriteTo(request: NextRequest, pathname: string, params: Record<string
     return NextResponse.rewrite(url, status ? { status } : undefined)
 }
 
+// What the page of a link shows in its frame while its bytes are out of reach (`unservedPage`).
+const UNSERVED_SCREENS: Record<string, { gate: Unserved; status: number } | undefined> = {
+    [`${RESERVED_PREFIX}waiting`]: { gate: 'waiting', status: 503 },
+    [`${RESERVED_PREFIX}unavailable`]: { gate: 'unavailable', status: 404 },
+}
+
 // A published host answers before anything reads or writes a session: rerun.site never provisions
 // an anonymous user for every visitor of a shared link, and the only cookie it ever holds is the
 // one its own gate sets. The link decides what a path shows: the site's file, the viewer of a single
@@ -98,7 +105,8 @@ async function publishedHost(request: NextRequest, site: { slug: string; organiz
         if (site.organizationId && !onItsBase) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
         return NextResponse.redirect(`${canonical}${pathname}${search}`, site.ownDomain || hosts.own.has(slug) ? 307 : 308)
     }
-    if (pathname.startsWith(RESERVED_PREFIX)) return rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`)
+    const unserved = UNSERVED_SCREENS[pathname]
+    if (pathname.startsWith(RESERVED_PREFIX) && !(entry && unserved)) return rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`)
 
     if (pathname.startsWith('/_next/') && !(entry && siteFileExists(entry, pathname))) return NextResponse.next()
     if (!entry) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
@@ -108,6 +116,7 @@ async function publishedHost(request: NextRequest, site: { slug: string; organiz
         if (framing) response.headers.set('Content-Security-Policy', framing)
         return response
     }
+    if (unserved) return answer(rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: unserved.gate }, unserved.status))
     if (!(await mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request)))) {
         const next = new URL(request.nextUrl)
         next.searchParams.delete(GATE_ERROR_PARAM)

@@ -1,5 +1,5 @@
 import { publishedOriginOf } from '@/lib/published/origin'
-import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
+import { streamPublishedFile, WAITING_REFRESH_SECONDS } from '@/lib/published/respond'
 import { loadPublished } from '@/lib/published/gate'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -8,11 +8,9 @@ import { readSettledUser } from '@/lib/auth/two-step/gate'
 
 // The first links a coworker shared, before every link had its own host. Where a publish host is
 // configured they all lead there, which checks the access. Without one (staging, a self-hosted app
-// with no wildcard domain) there is no host to hold a gate's cookie: a public file opens through a
-// short signed URL, and any other only for a signed-in member of its workspace.
+// with no wildcard domain) there is no host to hold a gate's cookie: a public file is
+// passed on as it is, and any other only to a signed-in member of its workspace.
 export const dynamic = 'force-dynamic'
-
-const SIGNED_URL_TTL_SECONDS = 60
 
 async function isMember(workspaceId: number): Promise<boolean> {
     const user = await readSettledUser(await createClient())
@@ -21,7 +19,7 @@ async function isMember(workspaceId: number): Promise<boolean> {
     return !!membership
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }): Promise<Response> {
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }): Promise<Response> {
     const { slug } = await params
     const entry = await loadPublished(slug)
     if (!entry) return new Response('Not found', { status: 404 })
@@ -32,6 +30,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     if (entry.kind === 'site') return new Response('Not found', { status: 404 })
     if (entry.access !== 'public' && !(await isMember(entry.workspace_id))) return new Response('Not found', { status: 404 })
 
-    const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).createSignedUrl(entry.storage_key, SIGNED_URL_TTL_SECONDS)
-    return data?.signedUrl ? Response.redirect(data.signedUrl, 302) : new Response('Not found', { status: 404 })
+    const answer = await streamPublishedFile(entry, request)
+    // Opened in a tab, it asks again on its own: no page can wrap it on the app's origin.
+    if (answer.status === 503) answer.headers.set('Refresh', String(WAITING_REFRESH_SECONDS))
+    return answer
 }

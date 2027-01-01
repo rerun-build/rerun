@@ -370,6 +370,7 @@ describe('engine capabilities', () => {
     const CHECK_OF_CAPABILITY: Array<[string, string]> = [
         ['supportsStreamedUploads', contracts.ENGINE_CAPABILITY_FILES_STREAM],
         ['supportsFolderZip', contracts.ENGINE_CAPABILITY_FILES_ZIP],
+        ['supportsPublishedFiles', contracts.ENGINE_CAPABILITY_PUBLISHED_FILES],
         ['supportsMessageEdit', contracts.ENGINE_CAPABILITY_MESSAGE_EDIT],
         ['supportsMessagePaging', contracts.ENGINE_CAPABILITY_MESSAGE_PAGE],
         ['supportsSessionArchive', contracts.ENGINE_CAPABILITY_SESSION_ARCHIVE],
@@ -489,6 +490,7 @@ describe('engine capabilities', () => {
                 'supportsModelCatalog',
                 'supportsOpenaiBaseUrl',
                 'supportsOpencode',
+                'supportsPublishedFiles',
                 'supportsRemoteComputers',
                 'supportsScheduleRename',
                 'supportsScheduleWeeks',

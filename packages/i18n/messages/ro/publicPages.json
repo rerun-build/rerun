@@ -3,6 +3,14 @@
         "title": "Acest link nu mai funcționează",
         "subtitle": "Persoana care l-a partajat l-a dezactivat."
     },
+    "waiting": {
+        "title": "Pagina se pregătește",
+        "subtitle": "Se deschide singură într-o clipă."
+    },
+    "unavailable": {
+        "title": "Această pagină nu este disponibilă",
+        "subtitle": "Cere persoanei care a partajat-o să o publice din nou."
+    },
     "unsubscribe": {
         "title": "Preferințe de e-mail",
         "subtitle": "Alegeți ce e-mailuri vă trimite {brand}. Nu este nevoie să vă conectați.",
@@ -53,7 +61,8 @@
         }
     },
     "publishedSite": {
-        "notFound": "Negăsit"
+        "notFound": "Negăsit",
+        "waiting": "Încă nu este gata, încearcă din nou într-o clipă"
     },
     "helpCenter": {
         "title": "Centru de ajutor",

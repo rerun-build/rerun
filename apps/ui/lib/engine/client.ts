@@ -30,6 +30,7 @@ export {
     supportsCustomProvider,
     supportsDesktop,
     supportsFolderZip,
+    supportsPublishedFiles,
     supportsForemanAgent,
     supportsForemanCheckins,
     supportsForemanCheckinsClear,
@@ -156,7 +157,7 @@ export {
 } from './client/db'
 export type { ExportDbTableParams, ReadDbTableGroupsParams, ReadDbTableRowsParams } from './client/db'
 
-export { agentFilesBase, deleteFile, fetchEngineBytes, fetchFolderZip, fetchRawFile, listFiles, makeDir, moveFile, readFileText, searchWorkspace, SHARED_FILES_BASE, uploadFile, uploadFileStream, writeFileText } from './client/files'
+export { agentFilesBase, agentPublishedBase, copyPublishedVersion, deleteFile, fetchEngineBytes, fetchFolderZip, fetchRawFile, listFiles, makeDir, moveFile, readFileText, searchWorkspace, SHARED_FILES_BASE, uploadFile, uploadFileStream, writeFileText } from './client/files'
 export type { StreamUploadInput } from './client/files'
 
 export { askSideQuestion, chat, deleteSession, deleteSessionMessage, forkSessionMessage, getSession, getSessionMessagePage, getSessionMessages, listSessions, reconnectRun, setSessionArchived, setSessionMessageReaction } from './client/sessions'
