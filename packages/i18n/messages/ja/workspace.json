@@ -82,7 +82,7 @@
             "where": "{city} · 現地時間{time}"
         },
         "route": {
-            "title": "{brand}クレジットのモデル",
+            "title": "{brand}クレジットで支払うモデル",
             "hint": "{brand}クレジットで支払うAI呼び出しは、この地域のプロバイダーのみを経由します。",
             "options": {
                 "global": {

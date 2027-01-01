@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modele",
-        "hint": "De unde își iau modelele coworkerii din spațiile dumneavoastră de lucru.",
-        "leave": {
-            "title": "Ieșiți fără să salvați?",
-            "description": "Modificările aduse modelelor se pierd.",
-            "confirm": "Ieșiți",
-            "stay": "Rămâneți"
-        },
         "source": {
-            "title": "Plătit din",
-            "rerunCredit": {
-                "label": "Creditul dumneavoastră",
-                "summary": "Creditul pe care îl distribuiți plătește toate modelele"
-            },
-            "ownKey": {
-                "label": "Cheia dumneavoastră OpenRouter",
-                "summary": "Cheia plătește modelele, creditul doar datele plătite"
-            }
+            "credits": "Credit Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Cheie OpenRouter",
             "label": "Cheie",
             "replace": "Cheie nouă",
             "current": "Cheie care se termină în {hint}",
             "save": "Salvați cheia",
             "remove": "Eliminați cheia",
-            "organization": {
-                "helper": "Verificată la OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienții dumneavoastră.",
-                "refused": "OpenRouter a refuzat cheia dumneavoastră: coworkerii clienților sunt opriți. Lipiți una nouă.",
-                "outOfFunds": "Cheia dumneavoastră OpenRouter nu mai are fonduri: coworkerii clienților sunt opriți până când adăugați fonduri.",
-                "removeConfirm": {
-                    "title": "Eliminați cheia OpenRouter?",
-                    "description": "Fiecare spațiu de lucru fără cheie proprie revine la creditul dumneavoastră. Unul fără credit se oprește."
-                }
-            },
             "workspace": {
                 "helper": "Cheltuielile acestui spațiu de lucru trec pe această cheie, nu pe a dumneavoastră. Păstrată criptat, nu este arătată niciodată clientului.",
                 "refused": "OpenRouter a refuzat cheia acestui spațiu de lucru: coworkerii lui sunt opriți. Lipiți una nouă.",
                 "outOfFunds": "Cheia acestui spațiu de lucru nu mai are fonduri: coworkerii lui sunt opriți până când adăugați fonduri.",
                 "removeConfirm": {
                     "title": "Eliminați cheia acestui spațiu de lucru?",
-                    "description": "Revine la cheia dumneavoastră sau, fără ea, la creditul dumneavoastră."
+                    "description": "Revine la cheia dumneavoastră sau, fără ea, la credit."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Plafon lunar",
             "none": "Fără plafon",
             "invalid": "Introduceți o sumă mai mare de 0",
-            "defaultLabel": "Implicit per spațiu de lucru, în dolari",
-            "defaultHelper": "Un spațiu de lucru care cheltuie această sumă într-o lună calendaristică se oprește până luna următoare. Fiecare spațiu de lucru poate avea propriul plafon."
+            "label": "Per client, în dolari",
+            "helper": "Cât poate cheltui un client pe cheile OpenRouter într-o lună calendaristică. Fiecare client poate avea limita lui."
         },
         "catalog": {
-            "title": "Catalog",
-            "hint": "Modelele din care aleg clienții dumneavoastră. Primele trei sunt nivelurile integrate: își păstrează aliasul, astfel coworkerii setați pe ele continuă să funcționeze.",
-            "lockedHint": "Pe creditul dumneavoastră, clienții aleg dintre cele trei niveluri integrate.",
-            "needsKey": "Catalogul propriu funcționează cu cheia dumneavoastră OpenRouter",
-            "add": "Adăugați un model",
             "search": "Căutați printre modelele OpenRouter ({count, number})",
             "searchEmpty": "Niciun model OpenRouter nu corespunde",
-            "facts": "{context} · {input} intrare · {output} ieșire per 1 mil.",
-            "context": "Context {context}",
-            "level": "Integrat",
-            "noDescription": "Fără descriere",
-            "edit": "Editați {name}",
-            "remove": "Eliminați {name}",
-            "removeShort": "Eliminați",
-            "done": "Gata",
-            "alias": "Alias {id}",
-            "changeModel": "Schimbați modelul",
-            "useBuiltInModel": "Folosiți modelul integrat",
-            "name": "Nume",
-            "description": "Descriere scurtă",
-            "descriptionPlaceholder": "La ce se pricepe"
+            "facts": "{context} · {input} intrare · {output} ieșire per 1 mil."
         },
         "workspace": {
-            "title": "Modele",
-            "useDefaults": "Folosiți setările implicite",
-            "useDefaultsHint": "Stabilite pe pagina <link>Modele</link>",
             "discard": "Renunțați",
             "allowedCount": "{count, number} din {total, number} permise",
             "allow": "Permiteți {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} din {cap}",
             "key": {
                 "title": "Cheie OpenRouter proprie",
-                "onOwn": "Acest spațiu de lucru funcționează cu propria cheie.",
-                "onOrganization": "Fără ea, funcționează cu cheia sau cu creditul dumneavoastră."
+                "onOrganization": "Fără una, rulează pe cheia dumneavoastră sau pe credit."
+            }
+        },
+        "lead": "Alegeți modelele pe care rulează coworkerii clienților și de unde vine fiecare.",
+        "profiles": {
+            "title": "Profiluri AI",
+            "line": "Creați-le o dată, apoi dați câte unul fiecărui client.",
+            "new": "Profil AI nou",
+            "default": "Implicit",
+            "usedBy": "{count, plural, =0 {Nefolosit încă} one {Folosit de # client} few {Folosit de # clienți} other {Folosit de # de clienți}}",
+            "edit": "Editați {name}",
+            "more": "Mai multe pentru {name}",
+            "makeDefault": "Setați ca implicit",
+            "madeDefault": "Clienții noi pornesc acum pe {name}.",
+            "delete": "Ștergeți",
+            "deleted": "{name} șters.",
+            "deleteConfirm": {
+                "title": "Ștergeți {name}?",
+                "line": "Niciun client nu este pe el."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# client este pe acest profil} few {# clienți sunt pe acest profil} other {# de clienți sunt pe acest profil}}",
+                "line": "Dați-le mai întâi altul."
+            },
+            "creditsLocked": "Creditele Rerun se deschid când începe planul. Până atunci, nivelurile pe ele nu rulează."
+        },
+        "dialog": {
+            "newTitle": "Profil AI nou",
+            "editTitle": "Editați {name}",
+            "line": "Denumiți câteva niveluri și dați fiecăruia un model. Puteți da profilul oricărui client.",
+            "inUse": "{count, plural, one {Modificările se aplică clientului care îl folosește.} few {Modificările se aplică celor # clienți care îl folosesc.} other {Modificările se aplică celor # de clienți care îl folosesc.}}",
+            "everyClient": "Modificările se aplică tuturor clienților de pe {name}.",
+            "name": "Nume",
+            "namePlaceholder": "de ex. Standard",
+            "levels": "Niveluri",
+            "levelsLine": "Fiecare nivel are sursa și modelul lui. Coworkerii clienților aleg nivelul de care au nevoie.",
+            "addLevel": "Adăugați un nivel",
+            "create": "Creați profilul",
+            "created": "{name} e gata. Editați-l oricând în Modele.",
+            "saved": "{name} salvat."
+        },
+        "level": {
+            "name": "Numele nivelului",
+            "namePlaceholder": "de ex. Rapid",
+            "source": "Cine plătește pentru {name}",
+            "model": "Modelul nivelului {name}",
+            "pickModel": "Alegeți un model",
+            "more": "Detalii {name}",
+            "remove": "Eliminați {name}",
+            "description": "Descriere scurtă",
+            "descriptionPlaceholder": "La ce e bun",
+            "context": "context {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Folosiți modelul integrat"
+        },
+        "keys": {
+            "title": "Chei OpenRouter",
+            "line": "Plătiți modelele cu propriul cont OpenRouter în loc de credit Rerun.",
+            "add": "Adăugați o cheie",
+            "addShort": "Adăugați o cheie OpenRouter",
+            "addTitle": "Adăugați o cheie OpenRouter",
+            "editTitle": "Editați {name}",
+            "dialogLine": "Verificată cu OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienți.",
+            "name": "Nume",
+            "namePlaceholder": "de ex. Cheia principală",
+            "key": "Cheie",
+            "replace": "Cheie nouă",
+            "kept": "Lăsați gol pentru a păstra cheia care se termină în {hint}.",
+            "usedBy": "Folosită de {profiles}",
+            "unused": "Nefolosită încă",
+            "edit": "Editați {name}",
+            "remove": "Eliminați {name}",
+            "removed": "{name} eliminată.",
+            "refused": "OpenRouter a refuzat cheia: nivelurile de pe ea sunt oprite. Lipiți una nouă.",
+            "outOfFunds": "Cheia a rămas fără fonduri: nivelurile de pe ea sunt oprite până adăugați.",
+            "inUse": {
+                "title": "Un profil AI încă folosește cheia",
+                "line": "Schimbați mai întâi nivelurile."
+            },
+            "removeConfirm": {
+                "title": "Eliminați {name}?",
+                "line": "Niciun profil AI nu o folosește.",
+                "confirm": "Eliminați cheia"
+            }
+        },
+        "custom": {
+            "title": "Clienți setați individual",
+            "line": "Nu urmează profilurile de mai sus.",
+            "levels": "{count, plural, one {# nivel permis} few {# niveluri permise} other {# de niveluri permise}}",
+            "levelsAndKey": "{count, plural, one {# nivel permis} few {# niveluri permise} other {# de niveluri permise}} · cheia lor",
+            "ownKey": "Propria cheie OpenRouter",
+            "ownSettings": "Setări proprii",
+            "refused": "OpenRouter a refuzat cheia clientului: coworkerii sunt opriți.",
+            "outOfFunds": "Cheia clientului a rămas fără fonduri: coworkerii sunt opriți.",
+            "follow": "Reveniți la implicite",
+            "moved": "{client} este acum pe {profile}.",
+            "confirm": {
+                "title": "Mutați {client} pe {profile}?",
+                "line": "Modelele proprii, limita lunară și cheia OpenRouter sunt eliminate.",
+                "confirm": "Reveniți la implicite"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Confidențialitate"
+        "title": "Confidențialitate",
+        "line": "Unde rulează AI-ul lor și ce funcții le citesc conținutul."
     },
     "consoleRoles": {
         "title": "Roluri",

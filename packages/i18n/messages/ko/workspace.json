@@ -82,8 +82,8 @@
             "where": "{city} · 현지 시간 {time}"
         },
         "route": {
-            "title": "{brand} 크레딧 모델",
-            "hint": "{brand} 크레딧으로 결제되는 AI 호출은 이 지역의 제공업체만 거쳐요.",
+            "title": "{brand} 크레딧으로 결제하는 모델",
+            "hint": "{brand} 크레딧으로 결제한 AI 호출은 이 지역의 제공업체를 통해서만 처리돼요.",
             "options": {
                 "global": {
                     "title": "전 세계 어디서나",

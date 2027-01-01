@@ -6,7 +6,7 @@ import { recordCredentialRejected } from '../../connections/credential-rejection
 import { armCreditLatch, armPlanLimitLatch } from '../../connections/plan-limits.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { logger } from '../../lib/logger.js'
-import { armBudgetLatch } from '../budget-latch.js'
+import { armBudgetLatch, budgetLatchTarget } from '../budget-latch.js'
 import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isClaudePlanEnded, isFetchTimeout, isSuspendedAccount, openAiCreditsError, paymentRequired, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from '../resources/disk.js'
 import { diskIsShortNow, MACHINE_BUSY_MESSAGE, machineIsBusy } from '../resources/monitor.js'
@@ -51,7 +51,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
 
 // What a failure says about the connection the run billed, kept for the runs that follow.
 export async function applyRunErrorEffects(errorCode: RunErrorCode | null, { provider, connection, model }: FailedOn, error: unknown): Promise<void> {
-    if (errorCode === RERUN_BUDGET_ERROR_CODE) armBudgetLatch()
+    if (errorCode === RERUN_BUDGET_ERROR_CODE) armBudgetLatch(budgetLatchTarget(error, model))
     if (errorCode === RUN_ERROR_CODES.usageLimit && connection && connection.id !== RERUN_CONNECTION_ID) {
         if (paymentRequired(provider, error)) armCreditLatch(connection.id, model)
         else armPlanLimitLatch(connection.id, Date.now(), model)

@@ -5,35 +5,35 @@ import { aiDataSchema, effectiveAiData, organizationAiDataSchema, ownAiData, rea
 import type { Database } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { assertHubKeysReach, assertWorkspaceKeysReach } from '@/app/api/_services/ai-data.service'
+import { assertWritable } from '@/ee/lib/organizations/writable'
 import { assertKeyReachesRegion } from '@/lib/ai/region-models'
 import { forgetWorkspaceAiData } from '@/lib/workspace/ai-data.server'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
+import { readClientRows } from './organization-ai-state.service'
 import { requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
-import { organizationModelKeySealer } from './organization-models.service'
+import { organizationModelKeySealer, organizationModelPayers } from './organization-model-keys.service'
 
 // What one workspace of the organization runs with: its own choice, or the organization's default while
 // it has none (`followsDefaults`).
 export type WorkspaceAiDataOfOrganization = { followsDefaults: boolean; settings: AiDataSettings }
 
-function assertWritable(ctx: OrganizationContext): void {
-    if (ctx.organization.status !== 'active') throw new AuthorizationError('organizationSuspended')
-}
-
 async function storedOrganization(ctx: OrganizationContext) {
-    const { data, error } = await selectMaybeSingle(ctx.supabase, 'organizations', ['ai_data', 'model_source', 'model_key_sealed'] as const, { id: ctx.organization.id })
+    const { data, error } = await selectMaybeSingle(ctx.supabase, 'organizations', ['ai_data'] as const, { id: ctx.organization.id })
     if (error || !data) throw new Error(error?.message ?? 'organization not found')
     return data
 }
 
-// The key that pays for the route: the organization's own when it uses one, Rerun's otherwise. A key
-// whose OpenRouter account is not Business is turned away by a regional address.
+// The keys that pay for a route: the organization's for the levels they pay for, Rerun's for the ones on the
+// credits. A key whose OpenRouter account is not Business is turned away by a regional address.
+async function assertPayersReach(region: AiRegion, { keys, credit }: { keys: string[]; credit: boolean }): Promise<void> {
+    if (credit) await assertHubKeysReach(region)
+    for (const key of keys) await assertKeyReachesRegion(region, key)
+}
+
+// The keys that would pay for the models of a new client.
 export async function assertOrganizationKeyReaches(ctx: OrganizationContext, region: AiRegion): Promise<void> {
-    if (region === 'global') return
-    const stored = await storedOrganization(ctx)
-    const ownKey = stored.model_source === 'own_key' && stored.model_key_sealed ? organizationModelKeySealer.open(stored.model_key_sealed) : null
-    if (!ownKey) return assertHubKeysReach(region)
-    await assertKeyReachesRegion(region, ownKey)
+    if (region !== 'global') await assertPayersReach(region, await organizationModelPayers(ctx))
 }
 
 export async function loadOrganizationAiData(ctx: OrganizationContext): Promise<OrganizationAiData> {
@@ -43,12 +43,10 @@ export async function loadOrganizationAiData(ctx: OrganizationContext): Promise<
 // The keys a new default route would spend: the organization's (or the hub's), and the own key of
 // every workspace that follows the default.
 async function assertDefaultKeysReach(ctx: OrganizationContext, defaults: OrganizationAiData): Promise<void> {
-    await assertOrganizationKeyReaches(ctx, defaults.region)
-    const { data, error } = await selectMany(ctx.supabase, 'workspaces', ['ai_data', 'model_key_sealed'] as const, { organization_id: ctx.organization.id })
-    if (error) throw new Error(error.message)
-    const following = (data ?? []).filter(workspace => workspace.model_key_sealed && ownAiData(workspace.ai_data, defaults) === null)
-    const keys = new Set(following.map(workspace => organizationModelKeySealer.open(workspace.model_key_sealed!)))
-    for (const key of keys) await assertKeyReachesRegion(defaults.region, key)
+    const following = (await readClientRows(ctx)).filter(client => ownAiData(client.ai_data, defaults) === null)
+    await assertPayersReach(defaults.region, await organizationModelPayers(ctx, following))
+    const ownKeys = new Set(following.flatMap(client => (client.model_key_sealed ? [organizationModelKeySealer.open(client.model_key_sealed)] : [])))
+    for (const key of ownKeys) await assertKeyReachesRegion(defaults.region, key)
 }
 
 // The default of every workspace that has no choice of its own, and whether their admins may change it.

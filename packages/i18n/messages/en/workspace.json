@@ -98,8 +98,8 @@
             "where": "{city} · {time} there"
         },
         "route": {
-            "title": "{brand} credit models",
-            "hint": "AI calls paid with the {brand} credit only go through providers of this region.",
+            "title": "Models paid with {brand} credits",
+            "hint": "AI calls paid with {brand} credits only go through providers of this region.",
             "options": {
                 "global": {
                     "title": "Anywhere in the world",

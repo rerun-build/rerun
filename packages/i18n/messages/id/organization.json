@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Model",
-        "hint": "Asal model coworker di workspace Anda.",
-        "leave": {
-            "title": "Keluar tanpa menyimpan?",
-            "description": "Perubahan model akan hilang.",
-            "confirm": "Keluar",
-            "stay": "Tetap di sini"
-        },
         "source": {
-            "title": "Dibayar oleh",
-            "rerunCredit": {
-                "label": "Kredit Anda",
-                "summary": "Kredit yang Anda bagikan membayar semua model"
-            },
-            "ownKey": {
-                "label": "Kunci OpenRouter Anda",
-                "summary": "Kunci Anda membayar model, kredit hanya untuk data berbayar"
-            }
+            "credits": "Kredit Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Kunci OpenRouter",
             "label": "Kunci",
             "replace": "Kunci baru",
             "current": "Kunci berakhiran {hint}",
             "save": "Simpan kunci",
             "remove": "Hapus kunci",
-            "organization": {
-                "helper": "Dicek ke OpenRouter, lalu disimpan terenkripsi. Tidak pernah sampai ke klien Anda.",
-                "refused": "OpenRouter menolak kunci Anda: coworker klien dihentikan. Tempel yang baru.",
-                "outOfFunds": "Dana kunci OpenRouter Anda habis: coworker klien dihentikan sampai Anda menambahnya.",
-                "removeConfirm": {
-                    "title": "Hapus kunci OpenRouter Anda?",
-                    "description": "Workspace tanpa kunci sendiri kembali ke kredit Anda. Yang tanpa kredit berhenti."
-                }
-            },
             "workspace": {
                 "helper": "Pengeluaran workspace ini memakai kunci ini, bukan kunci Anda. Disimpan terenkripsi, tidak pernah ditampilkan ke klien.",
                 "refused": "OpenRouter menolak kunci workspace ini: coworker-nya dihentikan. Tempel yang baru.",
                 "outOfFunds": "Dana kunci workspace ini habis: coworker-nya dihentikan sampai Anda menambahnya.",
                 "removeConfirm": {
                     "title": "Hapus kunci workspace ini?",
-                    "description": "Kembali ke kunci Anda, atau ke kredit Anda jika tidak ada kunci."
+                    "description": "Kembali ke kunci Anda, atau ke kredit jika tanpa kunci."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Batas bulanan",
             "none": "Tanpa batas",
             "invalid": "Masukkan jumlah di atas 0",
-            "defaultLabel": "Default per workspace, dalam dolar",
-            "defaultHelper": "Workspace yang mengeluarkan sebanyak ini dalam sebulan berhenti sampai bulan berikutnya. Tiap workspace bisa punya sendiri."
+            "label": "Per klien, dalam dolar",
+            "helper": "Batas pengeluaran klien pada kunci OpenRouter Anda dalam satu bulan kalender. Tiap klien bisa punya batas sendiri."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Model pilihan klien. Tiga pertama adalah level bawaan: aliasnya tetap, jadi coworker yang memakainya terus berjalan.",
-            "lockedHint": "Dengan kredit Anda, klien memilih dari tiga level bawaan.",
-            "needsKey": "Katalog sendiri memakai kunci OpenRouter Anda",
-            "add": "Tambah model",
             "search": "Cari {count, number} model OpenRouter",
             "searchEmpty": "Tidak ada model OpenRouter yang cocok",
-            "facts": "{context} · {input} masuk · {output} keluar per 1 jt",
-            "context": "Konteks {context}",
-            "level": "Bawaan",
-            "noDescription": "Tanpa deskripsi",
-            "edit": "Edit {name}",
-            "remove": "Hapus {name}",
-            "removeShort": "Hapus",
-            "done": "Selesai",
-            "alias": "Alias {id}",
-            "changeModel": "Ganti model",
-            "useBuiltInModel": "Pakai model bawaan",
-            "name": "Nama",
-            "description": "Deskripsi singkat",
-            "descriptionPlaceholder": "Keunggulannya"
+            "facts": "{context} · {input} masuk · {output} keluar per 1 jt"
         },
         "workspace": {
-            "title": "Model",
-            "useDefaults": "Pakai default Anda",
-            "useDefaultsHint": "Diatur di halaman <link>Model</link>",
             "discard": "Buang",
             "allowedCount": "{count, number} dari {total, number} diizinkan",
             "allow": "Izinkan {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} dari {cap}",
             "key": {
                 "title": "Kunci OpenRouter sendiri",
-                "onOwn": "Workspace ini memakai kuncinya sendiri.",
-                "onOrganization": "Tanpanya, memakai kunci atau kredit Anda."
+                "onOrganization": "Tanpa kunci, berjalan dengan kunci atau kredit Anda."
+            }
+        },
+        "lead": "Pilih model yang dipakai coworker klien, dan asal masing-masing.",
+        "profiles": {
+            "title": "Profil AI",
+            "line": "Buat sekali, lalu berikan satu ke tiap klien.",
+            "new": "Profil AI baru",
+            "default": "Default",
+            "usedBy": "{count, plural, =0 {Belum dipakai} other {Dipakai # klien}}",
+            "edit": "Edit {name}",
+            "more": "Lainnya untuk {name}",
+            "makeDefault": "Jadikan default",
+            "madeDefault": "Klien baru sekarang mulai di {name}.",
+            "delete": "Hapus",
+            "deleted": "{name} dihapus.",
+            "deleteConfirm": {
+                "title": "Hapus {name}?",
+                "line": "Tidak ada klien di profil ini."
+            },
+            "inUse": {
+                "title": "{count, plural, other {# klien ada di profil ini}}",
+                "line": "Berikan profil lain dulu."
+            },
+            "creditsLocked": "Kredit Rerun terbuka saat paket dimulai. Sampai saat itu, level yang memakainya tidak berjalan."
+        },
+        "dialog": {
+            "newTitle": "Profil AI baru",
+            "editTitle": "Edit {name}",
+            "line": "Beri nama beberapa level dan beri masing-masing model. Profil ini bisa diberikan ke klien mana pun.",
+            "inUse": "{count, plural, =1 {Perubahan berlaku untuk klien yang memakainya.} other {Perubahan berlaku untuk # klien yang memakainya.}}",
+            "everyClient": "Perubahan berlaku untuk semua klien di {name}.",
+            "name": "Nama",
+            "namePlaceholder": "misalnya Standar",
+            "levels": "Level",
+            "levelsLine": "Tiap level punya sumber dan model sendiri. Coworker klien memilih level yang dibutuhkan.",
+            "addLevel": "Tambah level",
+            "create": "Buat profil",
+            "created": "{name} siap. Edit kapan saja di Model.",
+            "saved": "{name} disimpan."
+        },
+        "level": {
+            "name": "Nama level",
+            "namePlaceholder": "misalnya Cepat",
+            "source": "Siapa yang membayar {name}",
+            "model": "Model {name}",
+            "pickModel": "Pilih model",
+            "more": "Detail {name}",
+            "remove": "Hapus {name}",
+            "description": "Deskripsi singkat",
+            "descriptionPlaceholder": "Keunggulannya",
+            "context": "Konteks {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Gunakan model bawaan"
+        },
+        "keys": {
+            "title": "Kunci OpenRouter",
+            "line": "Bayar model dengan akun OpenRouter sendiri, bukan kredit Rerun.",
+            "add": "Tambah kunci",
+            "addShort": "Tambah kunci OpenRouter",
+            "addTitle": "Tambah kunci OpenRouter",
+            "editTitle": "Edit {name}",
+            "dialogLine": "Diperiksa dengan OpenRouter, lalu disimpan terenkripsi. Tidak pernah sampai ke klien.",
+            "name": "Nama",
+            "namePlaceholder": "misalnya Kunci utama",
+            "key": "Kunci",
+            "replace": "Kunci baru",
+            "kept": "Kosongkan untuk mempertahankan yang berakhiran {hint}.",
+            "usedBy": "Dipakai oleh {profiles}",
+            "unused": "Belum dipakai",
+            "edit": "Edit {name}",
+            "remove": "Hapus {name}",
+            "removed": "{name} dihapus.",
+            "refused": "OpenRouter menolak kunci ini: level yang memakainya dihentikan. Tempel yang baru.",
+            "outOfFunds": "Dana kunci ini habis: level yang memakainya dihentikan sampai Anda menambah dana.",
+            "inUse": {
+                "title": "Profil AI masih memakai kunci ini",
+                "line": "Ubah levelnya dulu."
+            },
+            "removeConfirm": {
+                "title": "Hapus {name}?",
+                "line": "Tak ada yang memakai.",
+                "confirm": "Hapus kunci"
+            }
+        },
+        "custom": {
+            "title": "Klien yang Anda atur satu per satu",
+            "line": "Mereka tidak mengikuti profil di atas.",
+            "levels": "{count, plural, other {# level diizinkan}}",
+            "levelsAndKey": "{count, plural, other {# level diizinkan}} · kunci mereka sendiri",
+            "ownKey": "Kunci OpenRouter mereka sendiri",
+            "ownSettings": "Pengaturan mereka sendiri",
+            "refused": "OpenRouter menolak kunci klien ini: coworker-nya dihentikan.",
+            "outOfFunds": "Dana kunci klien ini habis: coworker-nya dihentikan.",
+            "follow": "Kembali ke default Anda",
+            "moved": "{client} sekarang di {profile}.",
+            "confirm": {
+                "title": "Pasang {client} di {profile}?",
+                "line": "Model, batas bulanan, dan kunci OpenRouter miliknya dihapus.",
+                "confirm": "Kembali ke default Anda"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Privasi"
+        "title": "Privasi",
+        "line": "Tempat AI mereka berjalan, dan fitur mana yang membaca konten mereka."
     },
     "consoleRoles": {
         "title": "Peran",

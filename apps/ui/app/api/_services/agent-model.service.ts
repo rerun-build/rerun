@@ -57,7 +57,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
             provider: group.provider,
             defaultModel: group.defaultModel,
             // The app shows a model's description as is: a discovered model says it is new there, on every build.
-            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description ?? (model.isNew ? t('opencode.new') : undefined), ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
+            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description ?? (model.isNew ? t('opencode.new') : undefined), ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) && !model.onKey ? { locked: true } : {}) })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),

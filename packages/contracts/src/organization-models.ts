@@ -90,17 +90,6 @@ export function tiersOfCatalog(catalog: readonly CatalogEntry[]): OrganizationMo
     return Object.fromEntries(catalog.flatMap(entry => (entry.tier && entry.model ? [[entry.tier, entry.model]] : [])))
 }
 
-// What a workspace picks from. Its own models need an OpenRouter key, the organization's or its own:
-// on the Rerun credit, the three tiers on Rerun's models.
-export function effectiveCatalog(catalog: readonly CatalogEntry[], onKey: boolean): CatalogEntry[] {
-    if (onKey) return [...catalog]
-    return RERUN_CATALOG_ENTRIES.map(base => ({ ...base, ...pickText(catalog.find(entry => entry.tier === base.tier)) }))
-}
-
-function pickText(entry: CatalogEntry | undefined) {
-    return entry ? { name: entry.name, description: entry.description } : {}
-}
-
 export const MODEL_KEY_ERRORS = ['refused', 'out_of_funds'] as const
 export type ModelKeyError = (typeof MODEL_KEY_ERRORS)[number]
 
@@ -116,7 +105,7 @@ export type ModelKeyState = z.infer<typeof modelKeyStateSchema>
 export const openRouterModelSchema = z.object({ id: z.string(), name: z.string(), contextLength: z.number(), inputUsdPerMillion: z.number(), outputUsdPerMillion: z.number() })
 export type OpenRouterModel = z.infer<typeof openRouterModelSchema>
 
-const modelKeyInputSchema = z.string().trim().min(10).max(300)
+export const modelKeyInputSchema = z.string().trim().min(10).max(300)
 
 export const organizationModelsSchema = z.object({
     source: z.enum(ORGANIZATION_MODEL_SOURCES),

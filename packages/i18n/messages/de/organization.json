@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modelle",
-        "hint": "Woher die Coworker deiner Workspaces ihre Modelle beziehen.",
-        "leave": {
-            "title": "Ohne Speichern verlassen?",
-            "description": "Ihre Änderungen an den Modellen gehen verloren.",
-            "confirm": "Verlassen",
-            "stay": "Bleiben"
-        },
         "source": {
-            "title": "Bezahlt mit",
-            "rerunCredit": {
-                "label": "Dein Guthaben",
-                "summary": "Das Guthaben, das du verteilst, bezahlt alle Modelle"
-            },
-            "ownKey": {
-                "label": "Dein OpenRouter-Schlüssel",
-                "summary": "Dein Schlüssel bezahlt die Modelle, dein Guthaben nur kostenpflichtige Daten"
-            }
+            "credits": "Rerun-Credits",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouter-Schlüssel",
             "label": "Schlüssel",
             "replace": "Neuer Schlüssel",
             "current": "Schlüssel endet auf {hint}",
             "save": "Schlüssel speichern",
             "remove": "Schlüssel entfernen",
-            "organization": {
-                "helper": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
-                "refused": "OpenRouter hat deinen Schlüssel abgelehnt: Die Coworker deiner Kunden sind gestoppt. Füge einen neuen ein.",
-                "outOfFunds": "Dein OpenRouter-Schlüssel hat kein Guthaben mehr: Die Coworker deiner Kunden sind gestoppt, bis du es auflädst.",
-                "removeConfirm": {
-                    "title": "Deinen OpenRouter-Schlüssel entfernen?",
-                    "description": "Jeder Workspace ohne eigenen Schlüssel nutzt wieder dein Guthaben. Einer ohne Guthaben stoppt."
-                }
-            },
             "workspace": {
                 "helper": "Die Ausgaben dieses Workspace laufen über diesen Schlüssel statt über deinen. Verschlüsselt gespeichert, dem Kunden nie angezeigt.",
                 "refused": "OpenRouter hat den Schlüssel dieses Workspace abgelehnt: Seine Coworker sind gestoppt. Füge einen neuen ein.",
                 "outOfFunds": "Der Schlüssel dieses Workspace hat kein Guthaben mehr: Seine Coworker sind gestoppt, bis du es auflädst.",
                 "removeConfirm": {
                     "title": "Schlüssel dieses Workspace entfernen?",
-                    "description": "Er nutzt wieder deinen Schlüssel oder, ohne ihn, dein Guthaben."
+                    "description": "Er geht zurück zu deinem Schlüssel oder ohne ihn zu deinem Guthaben."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Monatliches Limit",
             "none": "Kein Limit",
             "invalid": "Gib einen Betrag über 0 ein",
-            "defaultLabel": "Standard pro Workspace, in Dollar",
-            "defaultHelper": "Ein Workspace, der in einem Kalendermonat so viel ausgibt, stoppt bis zum nächsten. Jeder Workspace kann ein eigenes haben."
+            "label": "Pro Kunde, in Dollar",
+            "helper": "Was ein Kunde pro Kalendermonat mit deinen OpenRouter-Schlüsseln ausgeben darf. Jeder Kunde kann ein eigenes haben."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Die Modelle, aus denen deine Kunden wählen. Die ersten drei sind die eingebauten Stufen: Sie behalten ihren Alias, damit Coworker, die darauf eingestellt sind, weiterlaufen.",
-            "lockedHint": "Mit deinem Guthaben wählen deine Kunden aus den drei eingebauten Stufen.",
-            "needsKey": "Dein eigener Katalog läuft über deinen OpenRouter-Schlüssel",
-            "add": "Modell hinzufügen",
             "search": "{count, number} OpenRouter-Modelle durchsuchen",
             "searchEmpty": "Kein OpenRouter-Modell passt",
-            "facts": "{context} · {input} ein · {output} aus pro 1 Mio.",
-            "context": "{context} Kontext",
-            "level": "Eingebaut",
-            "noDescription": "Keine Beschreibung",
-            "edit": "{name} bearbeiten",
-            "remove": "{name} entfernen",
-            "removeShort": "Entfernen",
-            "done": "Fertig",
-            "alias": "Alias {id}",
-            "changeModel": "Modell wechseln",
-            "useBuiltInModel": "Eingebautes Modell nutzen",
-            "name": "Name",
-            "description": "Kurzbeschreibung",
-            "descriptionPlaceholder": "Wofür es gut ist"
+            "facts": "{context} · {input} ein · {output} aus pro 1 Mio."
         },
         "workspace": {
-            "title": "Modelle",
-            "useDefaults": "Deine Standards verwenden",
-            "useDefaultsHint": "Festgelegt auf der Seite <link>Modelle</link>",
             "discard": "Verwerfen",
             "allowedCount": "{count, number} von {total, number} erlaubt",
             "allow": "{name} erlauben",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} von {cap}",
             "key": {
                 "title": "Eigener OpenRouter-Schlüssel",
-                "onOwn": "Dieser Workspace läuft über seinen eigenen Schlüssel.",
-                "onOrganization": "Ohne ihn läuft er über deinen Schlüssel oder dein Guthaben."
+                "onOrganization": "Ohne einen läuft er mit deinem Schlüssel oder mit deinem Guthaben."
+            }
+        },
+        "lead": "Wähle die Modelle, mit denen die Coworker deiner Kunden laufen, und woher jedes kommt.",
+        "profiles": {
+            "title": "KI-Profile",
+            "line": "Einmal anlegen, dann jedem Kunden eines geben.",
+            "new": "Neues KI-Profil",
+            "default": "Standard",
+            "usedBy": "{count, plural, =0 {Noch nicht genutzt} one {Von # Kunden genutzt} other {Von # Kunden genutzt}}",
+            "edit": "{name} bearbeiten",
+            "more": "Mehr zu {name}",
+            "makeDefault": "Als Standard festlegen",
+            "madeDefault": "Neue Kunden starten jetzt mit {name}.",
+            "delete": "Löschen",
+            "deleted": "{name} gelöscht.",
+            "deleteConfirm": {
+                "title": "{name} löschen?",
+                "line": "Kein Kunde ist darin."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# Kunde nutzt dieses Profil} other {# Kunden nutzen dieses Profil}}",
+                "line": "Gib ihnen zuerst ein anderes."
+            },
+            "creditsLocked": "Rerun-Credits gibt es, sobald dein Tarif startet. Bis dahin laufen Stufen damit nicht."
+        },
+        "dialog": {
+            "newTitle": "Neues KI-Profil",
+            "editTitle": "{name} bearbeiten",
+            "line": "Benenne ein paar Stufen und gib jeder ein Modell. Du kannst dieses Profil jedem Kunden geben.",
+            "inUse": "{count, plural, one {Änderungen gelten für den Kunden, der es nutzt.} other {Änderungen gelten für die # Kunden, die es nutzen.}}",
+            "everyClient": "Änderungen gelten für jeden Kunden in {name}.",
+            "name": "Name",
+            "namePlaceholder": "z. B. Standard",
+            "levels": "Stufen",
+            "levelsLine": "Jede Stufe hat eigene Quelle und eigenes Modell. Die Coworker deiner Kunden wählen die passende Stufe.",
+            "addLevel": "Stufe hinzufügen",
+            "create": "Profil erstellen",
+            "created": "{name} ist bereit. Unter Modelle jederzeit änderbar.",
+            "saved": "{name} gespeichert."
+        },
+        "level": {
+            "name": "Name der Stufe",
+            "namePlaceholder": "z. B. Schnell",
+            "source": "Wer {name} bezahlt",
+            "model": "Modell von {name}",
+            "pickModel": "Modell wählen",
+            "more": "Details zu {name}",
+            "remove": "{name} entfernen",
+            "description": "Kurzbeschreibung",
+            "descriptionPlaceholder": "Worin es gut ist",
+            "context": "{context} Kontext",
+            "alias": "Alias {id}",
+            "builtInModel": "Integriertes Modell verwenden"
+        },
+        "keys": {
+            "title": "OpenRouter-Schlüssel",
+            "line": "Bezahle Modelle mit deinem eigenen OpenRouter-Konto statt mit Rerun-Credits.",
+            "add": "Schlüssel hinzufügen",
+            "addShort": "OpenRouter-Schlüssel hinzufügen",
+            "addTitle": "OpenRouter-Schlüssel hinzufügen",
+            "editTitle": "{name} bearbeiten",
+            "dialogLine": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
+            "name": "Name",
+            "namePlaceholder": "z. B. Hauptschlüssel",
+            "key": "Schlüssel",
+            "replace": "Neuer Schlüssel",
+            "kept": "Leer lassen, um den mit Ende {hint} zu behalten.",
+            "usedBy": "Genutzt von {profiles}",
+            "unused": "Noch nicht genutzt",
+            "edit": "{name} bearbeiten",
+            "remove": "{name} entfernen",
+            "removed": "{name} entfernt.",
+            "refused": "OpenRouter hat diesen Schlüssel abgelehnt: Die Stufen darauf sind gestoppt. Füge einen neuen ein.",
+            "outOfFunds": "Dieser Schlüssel hat kein Geld mehr: Die Stufen darauf sind gestoppt, bis du auflädst.",
+            "inUse": {
+                "title": "Ein KI-Profil nutzt diesen Schlüssel noch",
+                "line": "Ändere zuerst seine Stufen."
+            },
+            "removeConfirm": {
+                "title": "{name} entfernen?",
+                "line": "Kein KI-Profil nutzt ihn.",
+                "confirm": "Schlüssel entfernen"
+            }
+        },
+        "custom": {
+            "title": "Einzeln eingestellte Kunden",
+            "line": "Sie folgen den Profilen oben nicht.",
+            "levels": "{count, plural, one {# Stufe erlaubt} other {# Stufen erlaubt}}",
+            "levelsAndKey": "{count, plural, one {# Stufe erlaubt} other {# Stufen erlaubt}} · eigener Schlüssel",
+            "ownKey": "Eigener OpenRouter-Schlüssel",
+            "ownSettings": "Eigene Einstellungen",
+            "refused": "OpenRouter hat den Schlüssel dieses Kunden abgelehnt: Seine Coworker sind gestoppt.",
+            "outOfFunds": "Der Schlüssel dieses Kunden hat kein Geld mehr: Seine Coworker sind gestoppt.",
+            "follow": "Zurück zu deinen Standards",
+            "moved": "{client} läuft jetzt mit {profile}.",
+            "confirm": {
+                "title": "{client} auf {profile} setzen?",
+                "line": "Eigene Modelle, Limit und Schlüssel fallen weg.",
+                "confirm": "Zurück zu deinen Standards"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Datenschutz"
+        "title": "Datenschutz",
+        "line": "Wo ihre KI läuft und welche Funktionen ihre Inhalte lesen."
     },
     "consoleRoles": {
         "title": "Rollen",

@@ -1,36 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const state = vi.hoisted(() => ({ row: {} as Record<string, unknown>, updates: [] as Record<string, unknown>[], events: [] as { cost_micros: number }[], monthReads: 0 }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
-vi.mock('@/supabase/supabase-helpers', () => ({
-    selectMaybeSingle: async () => ({ data: state.row, error: null }),
-    selectMany: async () => ({ data: [], error: null }),
-    selectAll: async () => {
-        state.monthReads += 1
-        return { data: state.events, error: null }
-    },
-}))
+import type { MemoryRow } from '@/ee/test/memory-database'
+import { ADMIN, NORDLYS, organizationContext, organizationRow, organizationWorld, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const { listOpenRouterModels, loadOrganizationModels, organizationModelKeySealer, saveOrganizationModels } = await import('./organization-models.service')
+const { loadOrganizationModels, saveOrganizationModels } = await import('./organization-models.service')
+const { organizationModelKeySealer } = await import('./organization-model-keys.service')
 
-const supabase = {
-    from: () => ({
-        update: (values: Record<string, unknown>) => {
-            state.updates.push(values)
-            Object.assign(state.row, values)
-            return { eq: async () => ({ error: null }) }
-        },
-    }),
+process.env.SUPABASE_SECRET_KEY ??= 'test-service-key'
+
+let world: OrganizationWorld
+const ctx = (role: 'owner' | 'admin' = 'owner') => organizationContext(world, role === 'owner' ? {} : { role, userId: ADMIN })
+// What a hub of the version before, still running beside this one, reads.
+const columns = () => world.rows('organizations').find(row => row.id === NORDLYS)!
+
+function open(overrides: MemoryRow = {}) {
+    world = withServiceRole(organizationWorld({ organizations: [organizationRow(overrides)] }))
 }
 
-const ctx = (role: 'owner' | 'admin' = 'owner') => ({ organization: { id: 'org', status: 'active' }, role, userId: 'u', userEmail: null, supabase }) as unknown as Parameters<typeof saveOrganizationModels>[0]
-
-beforeEach(() => {
-    process.env.SUPABASE_SECRET_KEY ??= 'test-service-key'
-    state.row = { model_source: 'rerun_credit', model_key_hint: null, model_key_error: null, model_tiers: null, model_catalog: null, model_monthly_cap_micros: null }
-    state.updates = []
-})
+beforeEach(() => open())
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -41,7 +31,7 @@ describe('saveOrganizationModels', () => {
         const models = await saveOrganizationModels(ctx(), { key: 'sk-or-v1-abcdefgh1234', source: 'own_key' })
 
         expect(models).toMatchObject({ source: 'own_key', keyHint: '1234' })
-        const sealed = state.updates[0].model_key_sealed as string
+        const sealed = columns().model_key_sealed as string
         expect(sealed).not.toContain('sk-or')
         expect(organizationModelKeySealer.open(sealed)).toBe('sk-or-v1-abcdefgh1234')
     })
@@ -50,7 +40,8 @@ describe('saveOrganizationModels', () => {
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 401 }))
 
         await expect(saveOrganizationModels(ctx(), { key: 'sk-or-v1-wrongwrong' })).rejects.toMatchObject({ code: 'organizationModelKeyRefused' })
-        expect(state.updates).toEqual([])
+        expect(world.rows('organization_model_keys')).toEqual([])
+        expect(columns().model_key_sealed).toBeNull()
     })
 
     it('needs a key before the key pays, and an owner to change anything', async () => {
@@ -59,11 +50,13 @@ describe('saveOrganizationModels', () => {
     })
 
     it('puts the organization back on its credit when the key goes', async () => {
-        state.row = { ...state.row, model_source: 'own_key', model_key_hint: '1234', model_key_sealed: 'x' }
+        open({ model_source: 'own_key', model_key_hint: '1234', model_key_sealed: organizationModelKeySealer.seal('sk-or-v1-abcdefgh1234') })
 
         const models = await saveOrganizationModels(ctx(), { key: null })
 
         expect(models).toMatchObject({ source: 'rerun_credit', keyHint: null })
+        expect(world.rows('organization_model_keys')).toEqual([])
+        expect(columns()).toMatchObject({ model_source: 'rerun_credit', model_key_sealed: null, model_key_hint: null })
     })
 
     it('stores the cap in micro-dollars and reads it back in dollars', async () => {
@@ -71,7 +64,7 @@ describe('saveOrganizationModels', () => {
 
         await saveOrganizationModels(ctx(), { monthlyCapUsd: 12.5, tiers: { smart: 'openai/gpt-x', fast: null } })
 
-        expect(state.updates[0]).toMatchObject({ model_monthly_cap_micros: 12_500_000, model_tiers: { smart: 'openai/gpt-x' } })
+        expect(columns()).toMatchObject({ model_monthly_cap_micros: 12_500_000, model_tiers: { smart: 'openai/gpt-x' } })
         expect(await loadOrganizationModels(ctx())).toMatchObject({ monthlyCapUsd: 12.5, tiers: { smart: 'openai/gpt-x' } })
     })
 })
@@ -83,13 +76,13 @@ describe('the model behind a level', () => {
         listed()
 
         await expect(saveOrganizationModels(ctx(), { tiers: { smart: 'openai/gpt-y' } })).rejects.toMatchObject({ code: 'organizationModelUnknown', params: { model: 'openai/gpt-y' } })
-        expect(state.updates).toEqual([])
+        expect(columns().model_tiers).toEqual({})
     })
 
     it('passes with a suffix that only routes it, and when it did not change', async () => {
         const fetchMock = listed()
         await saveOrganizationModels(ctx(), { tiers: { smart: 'openai/gpt-x:nitro', fast: 'meta/llama:free' } })
-        expect(state.updates).toHaveLength(1)
+        expect(columns().model_tiers).toEqual({ smart: 'openai/gpt-x:nitro', fast: 'meta/llama:free' })
 
         fetchMock.mockClear()
         await saveOrganizationModels(ctx(), { tiers: { smart: 'openai/gpt-x:nitro', fast: 'meta/llama:free' } })
@@ -101,7 +94,7 @@ describe('the model behind a level', () => {
 
         await saveOrganizationModels(ctx(), { tiers: { smart: 'openai/gpt-y' } })
 
-        expect(state.updates[0]).toMatchObject({ model_tiers: { smart: 'openai/gpt-y' } })
+        expect(columns()).toMatchObject({ model_tiers: { smart: 'openai/gpt-y' } })
     })
 })
 
@@ -111,7 +104,7 @@ describe('the catalogue', () => {
 
     // An organization that never saved a catalogue sees its three tiers, as `model_tiers` sets them.
     it('starts from the three tiers of an organization that never saved one', async () => {
-        state.row.model_tiers = { smart: 'openai/gpt-x' }
+        open({ model_tiers: { smart: 'openai/gpt-x' } })
 
         const { catalog } = await loadOrganizationModels(ctx())
 
@@ -126,7 +119,7 @@ describe('the catalogue', () => {
 
         expect(models.catalog.map(entry => entry.id)).toEqual(['rerun-fast', 'rerun-max', 'rerun-smart', 'kimi'])
         expect(models.catalog[2]).toMatchObject({ name: 'Deep', model: 'openai/gpt-x' })
-        expect(state.updates[0]).toMatchObject({ model_tiers: { smart: 'openai/gpt-x' } })
+        expect(columns()).toMatchObject({ model_tiers: { smart: 'openai/gpt-x' } })
     })
 
     it('never loses a tier, whatever is sent', async () => {
@@ -159,18 +152,45 @@ describe('the catalogue', () => {
         listed()
 
         await expect(saveOrganizationModels(ctx(), { catalog: [{ ...kimi, model: 'moonshotai/kimi-k9' }] })).rejects.toMatchObject({ code: 'organizationModelUnknown' })
-        expect(state.updates).toEqual([])
+        expect(columns().model_catalog).toBeNull()
     })
 })
 
-describe('listOpenRouterModels', () => {
-    it("reads OpenRouter's list once an hour, prices per million tokens", async () => {
-        const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ data: [{ id: 'openai/gpt-x', name: 'OpenAI: GPT X', context_length: 400_000, pricing: { prompt: '0.00000125', completion: '0.00001' } }] }))
+// An older client of the API, once the console has profiles: it still reads and writes the default one.
+describe('an organization on AI profiles', () => {
+    const [main, other] = ['main', 'other'].map(name => ({ id: `key-${name}`, organization_id: NORDLYS, name, key_sealed: organizationModelKeySealer.seal(`sk-or-v1-${name}`), key_hint: name.slice(-4), key_error: null, created_at: `2026-12-0${name === 'main' ? 1 : 2}T00:00:00.000Z` }))
+    const level = (id: string, keyId: string | null, model: string | null = null) => ({ id, name: null, description: null, model, contextLength: null, tier: id === 'rerun-fast' ? 'fast' : id === 'rerun-smart' ? 'smart' : null, keyId })
+    const profile = (id: string, isDefault: boolean, levels: ReturnType<typeof level>[]) => ({ id, organization_id: NORDLYS, name: id, is_default: isDefault, levels, created_at: '2026-12-01T00:00:00.000Z' })
+    const levelsOf = (id: string) => world.rows('organization_ai_profiles').find(row => row.id === id)!.levels as ReturnType<typeof level>[]
 
-        const models = await listOpenRouterModels(1_000)
-        await listOpenRouterModels(1_000 + 30 * 60_000)
+    function openWith(...profiles: ReturnType<typeof profile>[]) {
+        world = withServiceRole(organizationWorld({ organizations: [organizationRow()], organization_model_keys: [main, other].map(key => ({ ...key })), organization_ai_profiles: profiles }))
+    }
 
-        expect(models).toEqual([{ id: 'openai/gpt-x', name: 'OpenAI: GPT X', contextLength: 400_000, inputUsdPerMillion: 1.25, outputUsdPerMillion: 10 }])
-        expect(fetchMock).toHaveBeenCalledTimes(1)
+    it('reads its source as the credits as soon as one level of the default is on them', async () => {
+        openWith(profile('standard', true, [level('rerun-fast', null), level('kimi', 'key-other', 'moonshotai/kimi-k2')]))
+        expect(await loadOrganizationModels(ctx())).toMatchObject({ source: 'rerun_credit', keyHint: 'ther' })
+
+        openWith(profile('standard', true, [level('kimi', 'key-other', 'moonshotai/kimi-k2')]))
+        expect(await loadOrganizationModels(ctx())).toMatchObject({ source: 'own_key', keyHint: 'ther' })
+    })
+
+    it('keeps what pays for each level when its models change', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ data: [{ id: 'openai/gpt-x' }], total_count: 1 }))
+        openWith(profile('standard', true, [level('rerun-fast', null), level('rerun-smart', 'key-other')]), profile('premium', false, [level('rerun-smart', 'key-main')]))
+
+        await saveOrganizationModels(ctx(), { tiers: { smart: 'openai/gpt-x' } })
+
+        expect(levelsOf('standard')).toMatchObject([{ id: 'rerun-fast', keyId: null }, { id: 'rerun-smart', keyId: 'key-other', model: 'openai/gpt-x' }])
+        expect(levelsOf('premium')).toMatchObject([{ id: 'rerun-smart', keyId: 'key-main', model: null }])
+    })
+
+    it('never removes a key another profile spends', async () => {
+        openWith(profile('standard', true, [level('rerun-fast', 'key-main')]), profile('premium', false, [level('rerun-smart', 'key-main')]))
+
+        await expect(saveOrganizationModels(ctx(), { key: null })).rejects.toMatchObject({ code: 'organizationModelKeyInUse' })
+
+        expect(world.rows('organization_model_keys')).toHaveLength(2)
+        expect(levelsOf('standard')[0].keyId).toBe('key-main')
     })
 })

@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modeller",
-        "hint": "Çalışma alanlarınızdaki coworker'ların modelleri nereden aldığı.",
-        "leave": {
-            "title": "Kaydetmeden çıkılsın mı?",
-            "description": "Modellerde yaptığınız değişiklikler kaybolur.",
-            "confirm": "Çık",
-            "stay": "Kal"
-        },
         "source": {
-            "title": "Ödeme kaynağı",
-            "rerunCredit": {
-                "label": "Krediniz",
-                "summary": "Dağıttığınız kredi tüm modellerin ücretini öder"
-            },
-            "ownKey": {
-                "label": "OpenRouter anahtarınız",
-                "summary": "Anahtarınız modelleri öder, krediniz yalnızca ücretli verileri"
-            }
+            "credits": "Rerun kredisi",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouter anahtarı",
             "label": "Anahtar",
             "replace": "Yeni anahtar",
             "current": "Sonu {hint} ile biten anahtar",
             "save": "Anahtarı kaydet",
             "remove": "Anahtarı kaldır",
-            "organization": {
-                "helper": "OpenRouter ile doğrulanır, ardından şifreli saklanır. Müşterilerinize asla ulaşmaz.",
-                "refused": "OpenRouter anahtarınızı reddetti: müşterilerinizin coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
-                "outOfFunds": "OpenRouter anahtarınızın bakiyesi bitti: bakiye ekleyene kadar müşterilerinizin coworker'ları durduruldu.",
-                "removeConfirm": {
-                    "title": "OpenRouter anahtarınız kaldırılsın mı?",
-                    "description": "Kendi anahtarı olmayan her çalışma alanı kredinize geri döner. Kredisi olmayan çalışma alanı durur."
-                }
-            },
             "workspace": {
                 "helper": "Bu çalışma alanının harcaması sizin anahtarınız yerine bu anahtardan karşılanır. Şifreli saklanır, müşteriye asla gösterilmez.",
                 "refused": "OpenRouter bu çalışma alanının anahtarını reddetti: coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
                 "outOfFunds": "Bu çalışma alanının anahtarının bakiyesi bitti: bakiye ekleyene kadar coworker'ları durduruldu.",
                 "removeConfirm": {
                     "title": "Bu çalışma alanının anahtarı kaldırılsın mı?",
-                    "description": "Çalışma alanı anahtarınıza, anahtarınız yoksa kredinize geri döner."
+                    "description": "Anahtarınıza, o yoksa kredilerinize döner."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Aylık limit",
             "none": "Limit yok",
             "invalid": "0'dan büyük bir tutar girin",
-            "defaultLabel": "Varsayılan olarak çalışma alanı başına, dolar cinsinden",
-            "defaultHelper": "Bir takvim ayında bu kadar harcayan çalışma alanı, sonraki aya kadar durur. Her çalışma alanının kendi limiti olabilir."
+            "label": "Müşteri başına, dolar",
+            "helper": "Bir müşterinin OpenRouter anahtarlarınızda bir takvim ayında harcayabileceği tutar. Her müşterinin kendi sınırı olabilir."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Müşterilerinizin seçtiği modeller. İlk üçü yerleşik seviyelerdir: takma adlarını korurlar, böylece bunlara ayarlı coworker'lar çalışmaya devam eder.",
-            "lockedHint": "Krediniz kullanılırken müşterileriniz üç yerleşik seviye arasından seçer.",
-            "needsKey": "Kendi kataloğunuz OpenRouter anahtarınızla çalışır",
-            "add": "Model ekle",
             "search": "{count, number} OpenRouter modelinde ara",
             "searchEmpty": "Eşleşen OpenRouter modeli yok",
-            "facts": "{context} · giriş {input} · çıkış {output}, 1M token başına",
-            "context": "{context} bağlam",
-            "level": "Yerleşik",
-            "noDescription": "Açıklama yok",
-            "edit": "Düzenle: {name}",
-            "remove": "Kaldır: {name}",
-            "removeShort": "Kaldır",
-            "done": "Bitti",
-            "alias": "Takma ad: {id}",
-            "changeModel": "Modeli değiştir",
-            "useBuiltInModel": "Yerleşik modeli kullan",
-            "name": "Ad",
-            "description": "Kısa açıklama",
-            "descriptionPlaceholder": "En iyi olduğu iş"
+            "facts": "{context} · giriş {input} · çıkış {output}, 1M token başına"
         },
         "workspace": {
-            "title": "Modeller",
-            "useDefaults": "Varsayılanlarınızı kullanın",
-            "useDefaultsHint": "<link>Modeller</link> sayfasında ayarlanır",
             "discard": "Vazgeç",
             "allowedCount": "{count, number} / {total, number} izinli",
             "allow": "İzin ver: {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} / {cap}",
             "key": {
                 "title": "Kendi OpenRouter anahtarı",
-                "onOwn": "Bu çalışma alanı kendi anahtarıyla çalışır.",
-                "onOrganization": "Anahtarı yoksa sizin anahtarınızla veya kredinizle çalışır."
+                "onOrganization": "O olmadan sizin anahtarınız veya kredilerinizle çalışır."
+            }
+        },
+        "lead": "Müşterilerinizin coworker'larının hangi modellerle çalışacağını ve modellerin kaynağını seçin.",
+        "profiles": {
+            "title": "Yapay zeka profilleri",
+            "line": "Bir kez oluşturun, sonra her müşteriye birini verin.",
+            "new": "Yeni yapay zeka profili",
+            "default": "Varsayılan",
+            "usedBy": "{count, plural, =0 {Henüz kullanılmadı} one {# müşteri kullanıyor} other {# müşteri kullanıyor}}",
+            "edit": "Düzenle: {name}",
+            "more": "Diğer seçenekler: {name}",
+            "makeDefault": "Varsayılan yap",
+            "madeDefault": "Yeni müşteriler artık {name} ile başlar.",
+            "delete": "Sil",
+            "deleted": "{name} silindi.",
+            "deleteConfirm": {
+                "title": "{name} silinsin mi?",
+                "line": "Bu profilde müşteri yok."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# müşteri bu profilde} other {# müşteri bu profilde}}",
+                "line": "Önce onlara başka bir profil verin."
+            },
+            "creditsLocked": "Rerun kredisi planınız başladığında açılır. O zamana kadar bu kredilere bağlı seviyeler çalışmaz."
+        },
+        "dialog": {
+            "newTitle": "Yeni yapay zeka profili",
+            "editTitle": "Düzenle: {name}",
+            "line": "Birkaç seviyeye ad verin ve her birine bir model atayın. Bu profili istediğiniz müşteriye verebilirsiniz.",
+            "inUse": "{count, plural, one {Değişiklikler, profili kullanan müşteriye uygulanır.} other {Değişiklikler, profili kullanan # müşteriye uygulanır.}}",
+            "everyClient": "{name}: tüm müşterilere uygulanır.",
+            "name": "Ad",
+            "namePlaceholder": "örn. Standart",
+            "levels": "Seviyeler",
+            "levelsLine": "Her seviyenin kendi kaynağı ve modeli vardır. Müşterilerinizin coworker'ları gerekeni seçer.",
+            "addLevel": "Seviye ekle",
+            "create": "Profil oluştur",
+            "created": "{name} hazır. İstediğiniz zaman Modeller'den düzenleyin.",
+            "saved": "{name} kaydedildi."
+        },
+        "level": {
+            "name": "Seviye adı",
+            "namePlaceholder": "örn. Hızlı",
+            "source": "Ödeyen: {name}",
+            "model": "Model: {name}",
+            "pickModel": "Bir model seçin",
+            "more": "Ayrıntılar: {name}",
+            "remove": "Kaldır: {name}",
+            "description": "Kısa açıklama",
+            "descriptionPlaceholder": "Hangi işlerde iyi",
+            "context": "{context} bağlam",
+            "alias": "Takma ad {id}",
+            "builtInModel": "Yerleşik modeli kullan"
+        },
+        "keys": {
+            "title": "OpenRouter anahtarları",
+            "line": "Modelleri Rerun kredisi yerine kendi OpenRouter hesabınızla ödeyin.",
+            "add": "Anahtar ekle",
+            "addShort": "OpenRouter anahtarı ekle",
+            "addTitle": "OpenRouter anahtarı ekle",
+            "editTitle": "Düzenle: {name}",
+            "dialogLine": "OpenRouter ile doğrulanır, sonra şifreli saklanır. Müşterilerinize asla ulaşmaz.",
+            "name": "Ad",
+            "namePlaceholder": "örn. Ana anahtar",
+            "key": "Anahtar",
+            "replace": "Yeni anahtar",
+            "kept": "{hint} ile biteni korumak için boş bırakın.",
+            "usedBy": "Kullanan profiller: {profiles}",
+            "unused": "Henüz kullanılmadı",
+            "edit": "Düzenle: {name}",
+            "remove": "Kaldır: {name}",
+            "removed": "{name} kaldırıldı.",
+            "refused": "OpenRouter bu anahtarı reddetti: ona bağlı seviyeler durdu. Yeni bir tane yapıştırın.",
+            "outOfFunds": "Bu anahtarda bakiye kalmadı: para ekleyene kadar ona bağlı seviyeler duruk.",
+            "inUse": {
+                "title": "Anahtarı bir profil kullanıyor",
+                "line": "Önce seviyelerini değiştirin."
+            },
+            "removeConfirm": {
+                "title": "{name} kaldırılsın mı?",
+                "line": "Kullanan profil yok.",
+                "confirm": "Anahtarı kaldır"
+            }
+        },
+        "custom": {
+            "title": "Tek tek ayarladığınız müşteriler",
+            "line": "Yukarıdaki profilleri izlemezler.",
+            "levels": "{count, plural, one {# seviye izinli} other {# seviye izinli}}",
+            "levelsAndKey": "{count, plural, one {# seviye izinli} other {# seviye izinli}} · kendi anahtarı",
+            "ownKey": "Kendi OpenRouter anahtarı",
+            "ownSettings": "Kendi ayarları",
+            "refused": "OpenRouter bu müşterinin anahtarını reddetti: coworker'ları durduruldu.",
+            "outOfFunds": "Bu müşterinin anahtarında bakiye kalmadı: coworker'ları durduruldu.",
+            "follow": "Varsayılanlarınıza dön",
+            "moved": "{client} artık {profile} profilinde.",
+            "confirm": {
+                "title": "{client}: {profile} olsun mu?",
+                "line": "Kendi modelleri, aylık sınırı ve OpenRouter anahtarı kaldırılır.",
+                "confirm": "Varsayılanlarınıza dön"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Gizlilik"
+        "title": "Gizlilik",
+        "line": "Yapay zekalarının çalıştığı yer ve içeriklerini okuyan özellikler."
     },
     "consoleRoles": {
         "title": "Roller",

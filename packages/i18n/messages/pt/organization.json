@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modelos",
-        "hint": "De onde os coworkers dos seus workspaces tiram os modelos.",
-        "leave": {
-            "title": "Sair sem salvar?",
-            "description": "Suas alterações nos modelos serão perdidas.",
-            "confirm": "Sair",
-            "stay": "Ficar"
-        },
         "source": {
-            "title": "Pago com",
-            "rerunCredit": {
-                "label": "Seu crédito",
-                "summary": "O crédito que você distribui paga todos os modelos"
-            },
-            "ownKey": {
-                "label": "Sua chave do OpenRouter",
-                "summary": "Sua chave paga os modelos, seu crédito só os dados pagos"
-            }
+            "credits": "Crédito Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Chave do OpenRouter",
             "label": "Chave",
             "replace": "Nova chave",
             "current": "Chave terminada em {hint}",
             "save": "Salvar chave",
             "remove": "Remover chave",
-            "organization": {
-                "helper": "Verificada com o OpenRouter e guardada criptografada. Nunca chega aos seus clientes.",
-                "refused": "O OpenRouter recusou sua chave: os coworkers dos seus clientes estão parados. Cole uma nova.",
-                "outOfFunds": "Sua chave do OpenRouter ficou sem saldo: os coworkers dos seus clientes ficam parados até você adicionar mais.",
-                "removeConfirm": {
-                    "title": "Remover sua chave do OpenRouter?",
-                    "description": "Todo workspace sem chave própria volta a usar seu crédito. Um sem crédito fica parado."
-                }
-            },
             "workspace": {
                 "helper": "Os gastos deste workspace vão para esta chave em vez da sua. Guardada criptografada, nunca mostrada ao cliente.",
                 "refused": "O OpenRouter recusou a chave deste workspace: os coworkers dele estão parados. Cole uma nova.",
                 "outOfFunds": "A chave deste workspace ficou sem saldo: os coworkers dele ficam parados até você adicionar mais.",
                 "removeConfirm": {
                     "title": "Remover a chave deste workspace?",
-                    "description": "Ele volta a usar sua chave, ou seu crédito se você não tiver uma."
+                    "description": "Volta para sua chave, ou para seu crédito se não houver."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Limite mensal",
             "none": "Sem limite",
             "invalid": "Insira um valor maior que 0",
-            "defaultLabel": "Por workspace por padrão, em dólares",
-            "defaultHelper": "Um workspace que gastar esse valor em um mês do calendário fica parado até o próximo. Cada workspace pode ter o seu."
+            "label": "Por cliente, em dólares",
+            "helper": "O que um cliente pode gastar nas suas chaves OpenRouter por mês. Cada cliente pode ter o próprio limite."
         },
         "catalog": {
-            "title": "Catálogo",
-            "hint": "Os modelos que seus clientes podem escolher. Os três primeiros são os níveis integrados: eles mantêm o alias, então os coworkers configurados neles continuam funcionando.",
-            "lockedHint": "No seu crédito, seus clientes escolhem entre os três níveis integrados.",
-            "needsKey": "Seu próprio catálogo funciona com sua chave do OpenRouter",
-            "add": "Adicionar um modelo",
             "search": "Buscar entre {count, number} modelos do OpenRouter",
             "searchEmpty": "Nenhum modelo do OpenRouter corresponde",
-            "facts": "{context} · {input} entrada · {output} saída por 1M",
-            "context": "Contexto de {context}",
-            "level": "Integrado",
-            "noDescription": "Sem descrição",
-            "edit": "Editar {name}",
-            "remove": "Remover {name}",
-            "removeShort": "Remover",
-            "done": "Concluído",
-            "alias": "Alias {id}",
-            "changeModel": "Trocar modelo",
-            "useBuiltInModel": "Usar o modelo integrado",
-            "name": "Nome",
-            "description": "Descrição curta",
-            "descriptionPlaceholder": "No que ele é bom"
+            "facts": "{context} · {input} entrada · {output} saída por 1M"
         },
         "workspace": {
-            "title": "Modelos",
-            "useDefaults": "Usar seus padrões",
-            "useDefaultsHint": "Definidos na página <link>Modelos</link>",
             "discard": "Descartar",
             "allowedCount": "{count, number} de {total, number} permitidos",
             "allow": "Permitir {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} de {cap}",
             "key": {
                 "title": "Chave própria do OpenRouter",
-                "onOwn": "Este workspace usa a própria chave.",
-                "onOrganization": "Sem ela, ele usa sua chave ou seu crédito."
+                "onOrganization": "Sem uma, roda na sua chave ou no seu crédito."
+            }
+        },
+        "lead": "Escolha os modelos em que os coworkers dos clientes rodam e de onde vem cada um.",
+        "profiles": {
+            "title": "Perfis de IA",
+            "line": "Crie uma vez e dê um a cada cliente.",
+            "new": "Novo perfil de IA",
+            "default": "Padrão",
+            "usedBy": "{count, plural, =0 {Ainda não usado} one {Usado por # cliente} other {Usado por # clientes}}",
+            "edit": "Editar {name}",
+            "more": "Mais para {name}",
+            "makeDefault": "Tornar padrão",
+            "madeDefault": "Novos clientes agora começam em {name}.",
+            "delete": "Excluir",
+            "deleted": "{name} excluído.",
+            "deleteConfirm": {
+                "title": "Excluir {name}?",
+                "line": "Nenhum cliente está nele."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# cliente está neste perfil} other {# clientes estão neste perfil}}",
+                "line": "Dê outro a eles primeiro."
+            },
+            "creditsLocked": "O crédito Rerun abre quando seu plano começar. Até lá, os níveis nele não rodam."
+        },
+        "dialog": {
+            "newTitle": "Novo perfil de IA",
+            "editTitle": "Editar {name}",
+            "line": "Nomeie alguns níveis e dê um modelo a cada um. Você pode dar este perfil a qualquer cliente.",
+            "inUse": "{count, plural, one {As mudanças valem para o cliente que o usa.} other {As mudanças valem para os # clientes que o usam.}}",
+            "everyClient": "As mudanças valem para todos os clientes em {name}.",
+            "name": "Nome",
+            "namePlaceholder": "ex.: Padrão",
+            "levels": "Níveis",
+            "levelsLine": "Cada nível tem a própria fonte e modelo. Os coworkers dos clientes escolhem o nível de que precisam.",
+            "addLevel": "Adicionar um nível",
+            "create": "Criar perfil",
+            "created": "{name} está pronto. Edite quando quiser em Modelos.",
+            "saved": "{name} salvo."
+        },
+        "level": {
+            "name": "Nome do nível",
+            "namePlaceholder": "ex.: Rápido",
+            "source": "Quem paga {name}",
+            "model": "Modelo de {name}",
+            "pickModel": "Escolha um modelo",
+            "more": "Detalhes de {name}",
+            "remove": "Remover {name}",
+            "description": "Descrição curta",
+            "descriptionPlaceholder": "No que ele é bom",
+            "context": "Contexto de {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Usar o modelo integrado"
+        },
+        "keys": {
+            "title": "Chaves OpenRouter",
+            "line": "Pague os modelos com sua própria conta OpenRouter em vez do crédito Rerun.",
+            "add": "Adicionar chave",
+            "addShort": "Adicionar uma chave OpenRouter",
+            "addTitle": "Adicionar uma chave OpenRouter",
+            "editTitle": "Editar {name}",
+            "dialogLine": "Verificada no OpenRouter e guardada criptografada. Nunca chega aos seus clientes.",
+            "name": "Nome",
+            "namePlaceholder": "ex.: Chave principal",
+            "key": "Chave",
+            "replace": "Nova chave",
+            "kept": "Deixe vazio para manter a que termina em {hint}.",
+            "usedBy": "Usada por {profiles}",
+            "unused": "Ainda não usada",
+            "edit": "Editar {name}",
+            "remove": "Remover {name}",
+            "removed": "{name} removida.",
+            "refused": "O OpenRouter recusou esta chave: os níveis nela estão parados. Cole uma nova.",
+            "outOfFunds": "Esta chave está sem saldo: os níveis nela estão parados até você adicionar.",
+            "inUse": {
+                "title": "Um perfil de IA ainda usa esta chave",
+                "line": "Mude os níveis dele primeiro."
+            },
+            "removeConfirm": {
+                "title": "Remover {name}?",
+                "line": "Nenhum perfil de IA a usa.",
+                "confirm": "Remover chave"
+            }
+        },
+        "custom": {
+            "title": "Clientes que você configura um a um",
+            "line": "Eles não seguem os perfis acima.",
+            "levels": "{count, plural, one {# nível permitido} other {# níveis permitidos}}",
+            "levelsAndKey": "{count, plural, one {# nível permitido} other {# níveis permitidos}} · chave própria",
+            "ownKey": "Chave OpenRouter própria",
+            "ownSettings": "Ajustes próprios",
+            "refused": "O OpenRouter recusou a chave deste cliente: os coworkers dele estão parados.",
+            "outOfFunds": "A chave deste cliente está sem saldo: os coworkers dele estão parados.",
+            "follow": "Voltar ao seu padrão",
+            "moved": "{client} agora está em {profile}.",
+            "confirm": {
+                "title": "Colocar {client} em {profile}?",
+                "line": "Os modelos, o limite mensal e a chave OpenRouter dele são removidos.",
+                "confirm": "Voltar ao seu padrão"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Privacidade"
+        "title": "Privacidade",
+        "line": "Onde a IA deles roda e quais recursos leem o conteúdo deles."
     },
     "consoleRoles": {
         "title": "Funções",

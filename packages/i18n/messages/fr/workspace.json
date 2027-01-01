@@ -82,8 +82,8 @@
             "where": "{city} · {time} là-bas"
         },
         "route": {
-            "title": "Modèles du crédit {brand}",
-            "hint": "Les appels IA payés avec le crédit {brand} ne passent que par des fournisseurs de cette région.",
+            "title": "Modèles payés avec les crédits {brand}",
+            "hint": "Les appels IA payés avec les crédits {brand} passent uniquement par les fournisseurs de cette région.",
             "options": {
                 "global": {
                     "title": "Partout dans le monde",

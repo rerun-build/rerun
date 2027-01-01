@@ -25,10 +25,10 @@ import { RegionFlag } from './region-flags'
 export type { AiDataProps } from './ai-data-parts'
 
 // The route as cards, each on the grain of its flag: where an organization creates a workspace.
-export function AiRegionChoice({ value, onChange, disabledReason, managedBy }: AiDataProps) {
+export function AiRegionChoice({ value, onChange, disabledReason, managedBy, pickedStandsOut }: AiDataProps & { pickedStandsOut?: boolean }) {
     const t = useTranslations('workspace.aiData')
     const lock = useLock({ disabledReason, managedBy })
-    return <ChoiceCards label={t('region.title')} value={value.region} disabled={!!lock} onChange={region => onChange({ ...value, region })} options={AI_REGIONS.map(region => ({ value: region, label: t(`region.options.${region}.label`), summary: t(`region.options.${region}.summary`), visual: <RegionBand region={region} /> }))} />
+    return <ChoiceCards label={t('region.title')} value={value.region} disabled={!!lock} pickedStandsOut={pickedStandsOut} onChange={region => onChange({ ...value, region })} options={AI_REGIONS.map(region => ({ value: region, label: t(`region.options.${region}.label`), summary: t(`region.options.${region}.summary`), visual: <RegionBand region={region} /> }))} />
 }
 
 function AiHelperToggles({ value, onChange, disabledReason, managedBy }: AiDataProps) {

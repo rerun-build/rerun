@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "モデル",
-        "hint": "ワークスペースのコワーカーがモデルを利用する方法。",
-        "leave": {
-            "title": "保存せずに移動しますか？",
-            "description": "モデルへの変更は失われます。",
-            "confirm": "移動",
-            "stay": "とどまる"
-        },
         "source": {
-            "title": "支払い元",
-            "rerunCredit": {
-                "label": "あなたのクレジット",
-                "summary": "配分したクレジットですべてのモデルの料金を支払います"
-            },
-            "ownKey": {
-                "label": "あなたのOpenRouterキー",
-                "summary": "モデルの料金はキーで、有料データだけをクレジットで支払います"
-            }
+            "credits": "Rerunクレジット",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouterキー",
             "label": "キー",
             "replace": "新しいキー",
             "current": "末尾{hint}のキー",
             "save": "キーを保存",
             "remove": "キーを削除",
-            "organization": {
-                "helper": "OpenRouterで確認したうえで暗号化して保管します。クライアントに渡ることはありません。",
-                "refused": "OpenRouterがキーを拒否したため、クライアントのコワーカーは停止しています。新しいキーを貼り付けてください。",
-                "outOfFunds": "OpenRouterキーの残高がありません。残高を追加するまで、クライアントのコワーカーは停止します。",
-                "removeConfirm": {
-                    "title": "OpenRouterキーを削除しますか？",
-                    "description": "独自のキーがないワークスペースはすべて、あなたのクレジットに戻ります。クレジットがないワークスペースは停止します。"
-                }
-            },
             "workspace": {
                 "helper": "このワークスペースの支出は、あなたのキーではなくこのキーに請求されます。暗号化して保管し、クライアントには表示されません。",
                 "refused": "OpenRouterがこのワークスペースのキーを拒否したため、コワーカーは停止しています。新しいキーを貼り付けてください。",
                 "outOfFunds": "このワークスペースのキーの残高がありません。残高を追加するまで、コワーカーは停止します。",
                 "removeConfirm": {
                     "title": "このワークスペースのキーを削除しますか？",
-                    "description": "あなたのキー、キーがない場合はあなたのクレジットに戻ります。"
+                    "description": "あなたのキー、キーがない場合はクレジットの使用に戻ります。"
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "月間上限",
             "none": "上限なし",
             "invalid": "0より大きい金額を入力してください",
-            "defaultLabel": "ワークスペースごとのデフォルト（ドル）",
-            "defaultHelper": "暦月内にこの金額を使ったワークスペースは、翌月まで停止します。ワークスペースごとに個別に設定できます。"
+            "label": "クライアントごと（ドル）",
+            "helper": "クライアントが暦月にあなたのOpenRouterキーで使える上限です。クライアントごとに設定できます。"
         },
         "catalog": {
-            "title": "カタログ",
-            "hint": "クライアントが選べるモデル。最初の3つは組み込みのレベルで、エイリアスが維持されるため、それに設定されたコワーカーは引き続き動作します。",
-            "lockedHint": "あなたのクレジットを使う場合、クライアントは組み込みの3つのレベルから選びます。",
-            "needsKey": "独自のカタログはOpenRouterキーで動作します",
-            "add": "モデルを追加",
             "search": "{count, number}件のOpenRouterモデルを検索",
             "searchEmpty": "一致するOpenRouterモデルはありません",
-            "facts": "{context} · 100万あたり入力{input}・出力{output}",
-            "context": "コンテキスト{context}",
-            "level": "組み込み",
-            "noDescription": "説明なし",
-            "edit": "{name}を編集",
-            "remove": "{name}を削除",
-            "removeShort": "削除",
-            "done": "完了",
-            "alias": "エイリアス{id}",
-            "changeModel": "モデルを変更",
-            "useBuiltInModel": "組み込みモデルを使用",
-            "name": "名前",
-            "description": "短い説明",
-            "descriptionPlaceholder": "得意なこと"
+            "facts": "{context} · 100万あたり入力{input}・出力{output}"
         },
         "workspace": {
-            "title": "モデル",
-            "useDefaults": "デフォルトを使用",
-            "useDefaultsHint": "<link>モデル</link>ページで設定",
             "discard": "破棄",
             "allowedCount": "{total, number}件中{count, number}件を許可",
             "allow": "{name}を許可",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent}/{cap}",
             "key": {
                 "title": "専用のOpenRouterキー",
-                "onOwn": "このワークスペースは専用のキーで動作しています。",
-                "onOrganization": "専用のキーがない場合は、あなたのキーまたはクレジットで動作します。"
+                "onOrganization": "指定がない場合は、あなたのキーかクレジットで実行します。"
+            }
+        },
+        "lead": "クライアントのコワーカーが使うモデルと、その提供元を選びます。",
+        "profiles": {
+            "title": "AIプロファイル",
+            "line": "一度作成して、クライアントごとに1つ割り当てます。",
+            "new": "新しいAIプロファイル",
+            "default": "デフォルト",
+            "usedBy": "{count, plural, =0 {未使用} other {クライアント#件が使用中}}",
+            "edit": "{name}を編集",
+            "more": "{name}のその他の操作",
+            "makeDefault": "デフォルトにする",
+            "madeDefault": "新しいクライアントは{name}で開始します。",
+            "delete": "削除",
+            "deleted": "{name}を削除しました。",
+            "deleteConfirm": {
+                "title": "{name}を削除しますか？",
+                "line": "使用中のクライアントはありません。"
+            },
+            "inUse": {
+                "title": "{count, plural, other {クライアント#件がこのプロファイルを使用中}}",
+                "line": "先に別のプロファイルを割り当ててください。"
+            },
+            "creditsLocked": "Rerunクレジットはプラン開始時に使えるようになります。それまで、クレジットを使うレベルは実行されません。"
+        },
+        "dialog": {
+            "newTitle": "新しいAIプロファイル",
+            "editTitle": "{name}を編集",
+            "line": "レベルに名前を付けてモデルを割り当てます。このプロファイルはどのクライアントにも適用できます。",
+            "inUse": "{count, plural, other {変更は使用中のクライアント#件に適用されます。}}",
+            "everyClient": "変更は{name}を使うすべてのクライアントに適用されます。",
+            "name": "名前",
+            "namePlaceholder": "例：Standard",
+            "levels": "レベル",
+            "levelsLine": "各レベルに提供元とモデルがあります。クライアントのコワーカーは必要なレベルを選びます。",
+            "addLevel": "レベルを追加",
+            "create": "プロファイルを作成",
+            "created": "{name}の準備ができました。「モデル」でいつでも編集できます。",
+            "saved": "{name}を保存しました。"
+        },
+        "level": {
+            "name": "レベル名",
+            "namePlaceholder": "例：Fast",
+            "source": "{name}の支払い元",
+            "model": "{name}のモデル",
+            "pickModel": "モデルを選択",
+            "more": "{name}の詳細",
+            "remove": "{name}を削除",
+            "description": "短い説明",
+            "descriptionPlaceholder": "得意なこと",
+            "context": "コンテキスト{context}",
+            "alias": "エイリアス{id}",
+            "builtInModel": "内蔵モデルを使う"
+        },
+        "keys": {
+            "title": "OpenRouterキー",
+            "line": "Rerunクレジットの代わりに、自分のOpenRouterアカウントでモデル料金を支払います。",
+            "add": "キーを追加",
+            "addShort": "OpenRouterキーを追加",
+            "addTitle": "OpenRouterキーを追加",
+            "editTitle": "{name}を編集",
+            "dialogLine": "OpenRouterで確認後、暗号化して保管します。クライアントには届きません。",
+            "name": "名前",
+            "namePlaceholder": "例：Main key",
+            "key": "キー",
+            "replace": "新しいキー",
+            "kept": "末尾{hint}のキーを維持する場合は空欄にします。",
+            "usedBy": "使用元：{profiles}",
+            "unused": "未使用",
+            "edit": "{name}を編集",
+            "remove": "{name}を削除",
+            "removed": "{name}を削除しました。",
+            "refused": "OpenRouterがこのキーを拒否しました。このキーのレベルは停止しています。新しいキーを貼り付けてください。",
+            "outOfFunds": "このキーの残高がありません。補充するまで、このキーのレベルは停止します。",
+            "inUse": {
+                "title": "このキーはAIプロファイルで使用中です",
+                "line": "先にレベルを変更してください。"
+            },
+            "removeConfirm": {
+                "title": "{name}を削除しますか？",
+                "line": "使用中のAIプロファイルはありません。",
+                "confirm": "キーを削除"
+            }
+        },
+        "custom": {
+            "title": "個別に設定するクライアント",
+            "line": "上のプロファイルには従いません。",
+            "levels": "{count, plural, other {許可レベル#件}}",
+            "levelsAndKey": "{count, plural, other {許可レベル#件}} · 独自キー",
+            "ownKey": "独自のOpenRouterキー",
+            "ownSettings": "独自の設定",
+            "refused": "OpenRouterがこのクライアントのキーを拒否しました。コワーカーは停止しています。",
+            "outOfFunds": "このクライアントのキーの残高がありません。コワーカーは停止しています。",
+            "follow": "デフォルトに戻す",
+            "moved": "{client}は{profile}を使用します。",
+            "confirm": {
+                "title": "{client}を{profile}にしますか？",
+                "line": "独自のモデル、月間上限、OpenRouterキーは削除されます。",
+                "confirm": "デフォルトに戻す"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "プライバシー"
+        "title": "プライバシー",
+        "line": "AIの実行場所と、コンテンツを読み取る機能。"
     },
     "consoleRoles": {
         "title": "ロール",

@@ -14,7 +14,8 @@ export type ConnectionGroup = {
     // this box: the row is disabled and says so. `requestUrl` is where its owner asks for it: a model
     // the Azure subscription had no quota for when the resource was set up.
     // `isNew` is a model the daily discovery found in the last two weeks: the picker badges it.
-    models: { id: string; label: string; power?: number; description?: string; unavailable?: string; requestUrl?: string; isNew?: boolean }[]
+    // `onKey` is a model a key of the organization pays for while the credit pays for others.
+    models: { id: string; label: string; power?: number; description?: string; unavailable?: string; requestUrl?: string; isNew?: boolean; onKey?: boolean }[]
     // What the connection runs when no model is named, as the engine reads it: the first id of its
     // own list, not the first row shown.
     defaultModel: string
@@ -39,7 +40,7 @@ export function pinFirst<T>(items: T[], match: (item: T) => boolean): T[] {
 export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: string): ConnectionGroup {
     const organization = organizationModels(connection, brandName)
     if (organization) {
-        const models = organization.map(model => ({ id: model.id, label: model.label, power: model.power, description: model.description ?? modelDescription(connection, model.id, t) }))
+        const models = organization.map(model => ({ id: model.id, label: model.label, power: model.power, description: model.description ?? modelDescription(connection, model.id, t), ...(model.onKey ? { onKey: true } : {}) }))
         return { connectionId: connection.id, label: connection.name, provider: connection.provider, models, defaultModel: models.find(model => model.id === connection.models[0])?.id ?? models[0]?.id ?? '', planWindows: livePlanWindows(connection) }
     }
     const offered = connection.models.filter(id => !isHiddenModel(connection.id, id))

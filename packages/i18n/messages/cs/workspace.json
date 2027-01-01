@@ -82,7 +82,7 @@
             "where": "{city} · tam je {time}"
         },
         "route": {
-            "title": "Modely za kredity {brand}",
+            "title": "Modely placené kredity {brand}",
             "hint": "Volání AI placená kredity {brand} jdou jen přes poskytovatele z tohoto regionu.",
             "options": {
                 "global": {

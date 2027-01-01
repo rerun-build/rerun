@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "模型",
-        "hint": "您各工作区的同事从哪里获取模型。",
-        "leave": {
-            "title": "不保存就离开？",
-            "description": "你对模型的更改将丢失。",
-            "confirm": "离开",
-            "stay": "留下"
-        },
         "source": {
-            "title": "付费方式",
-            "rerunCredit": {
-                "label": "您的积分",
-                "summary": "您分配的积分支付所有模型费用"
-            },
-            "ownKey": {
-                "label": "您的 OpenRouter 密钥",
-                "summary": "您的密钥支付模型费用，积分仅用于付费数据"
-            }
+            "credits": "Rerun 积分",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouter 密钥",
             "label": "密钥",
             "replace": "新密钥",
             "current": "密钥尾号 {hint}",
             "save": "保存密钥",
             "remove": "删除密钥",
-            "organization": {
-                "helper": "经 OpenRouter 验证后加密保存，绝不会传给您的客户。",
-                "refused": "OpenRouter 拒绝了您的密钥：您客户的同事已停止工作。请粘贴新的密钥。",
-                "outOfFunds": "您的 OpenRouter 密钥余额已用完：在您充值之前，您客户的同事将停止工作。",
-                "removeConfirm": {
-                    "title": "删除您的 OpenRouter 密钥？",
-                    "description": "没有自有密钥的工作区将改回使用您的积分。没有积分的工作区会停止工作。"
-                }
-            },
             "workspace": {
                 "helper": "此工作区的费用由这个密钥支付，而不是您的密钥。加密保存，绝不会向客户显示。",
                 "refused": "OpenRouter 拒绝了此工作区的密钥：其同事已停止工作。请粘贴新的密钥。",
                 "outOfFunds": "此工作区的密钥余额已用完：在您充值之前，其同事将停止工作。",
                 "removeConfirm": {
                     "title": "删除此工作区的密钥？",
-                    "description": "它将改回使用您的密钥；您没有密钥时，则使用您的积分。"
+                    "description": "它将改回使用您的密钥；没有密钥则使用您的积分。"
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "每月上限",
             "none": "无上限",
             "invalid": "请输入大于 0 的金额",
-            "defaultLabel": "每个工作区的默认值，以美元计",
-            "defaultHelper": "工作区在一个自然月内花费达到此金额后，将停止工作至下个月。每个工作区都可以单独设置。"
+            "label": "每个客户（美元）",
+            "helper": "客户每个自然月可在您的 OpenRouter 密钥上花费的额度。每个客户可单独设置。"
         },
         "catalog": {
-            "title": "模型目录",
-            "hint": "您的客户可从中选择的模型。前三个是内置档位：它们保留别名，因此使用这些档位的同事会继续运行。",
-            "lockedHint": "使用您的积分时，客户可从三个内置档位中选择。",
-            "needsKey": "自定义目录需要使用您的 OpenRouter 密钥",
-            "add": "添加模型",
             "search": "搜索 {count, number} 个 OpenRouter 模型",
             "searchEmpty": "没有匹配的 OpenRouter 模型",
-            "facts": "{context} · 每百万 token 输入 {input} · 输出 {output}",
-            "context": "{context} 上下文",
-            "level": "内置",
-            "noDescription": "无描述",
-            "edit": "编辑 {name}",
-            "remove": "移除 {name}",
-            "removeShort": "移除",
-            "done": "完成",
-            "alias": "别名 {id}",
-            "changeModel": "更换模型",
-            "useBuiltInModel": "使用内置模型",
-            "name": "名称",
-            "description": "简短描述",
-            "descriptionPlaceholder": "它擅长什么"
+            "facts": "{context} · 每百万 token 输入 {input} · 输出 {output}"
         },
         "workspace": {
-            "title": "模型",
-            "useDefaults": "使用您的默认设置",
-            "useDefaultsHint": "在<link>模型</link>页面中设置",
             "discard": "放弃更改",
             "allowedCount": "已允许 {count, number} / {total, number} 个",
             "allow": "允许 {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} / {cap}",
             "key": {
                 "title": "自有 OpenRouter 密钥",
-                "onOwn": "此工作区使用自有密钥运行。",
-                "onOrganization": "没有自有密钥时，它使用您的密钥或您的积分运行。"
+                "onOrganization": "未设置时使用您的密钥或积分运行。"
+            }
+        },
+        "lead": "选择客户同事使用的模型及其来源。",
+        "profiles": {
+            "title": "AI 配置",
+            "line": "创建一次，然后为每个客户指定一个。",
+            "new": "新建 AI 配置",
+            "default": "默认",
+            "usedBy": "{count, plural, =0 {尚未使用} other {# 个客户使用}}",
+            "edit": "编辑 {name}",
+            "more": "{name} 的更多操作",
+            "makeDefault": "设为默认",
+            "madeDefault": "新客户现在默认使用 {name}。",
+            "delete": "删除",
+            "deleted": "已删除 {name}。",
+            "deleteConfirm": {
+                "title": "删除 {name}？",
+                "line": "没有客户在使用它。"
+            },
+            "inUse": {
+                "title": "{count, plural, other {# 个客户正在使用此配置}}",
+                "line": "请先为他们指定其他配置。"
+            },
+            "creditsLocked": "套餐开始后即可使用 Rerun 积分。在此之前，使用积分的级别无法运行。"
+        },
+        "dialog": {
+            "newTitle": "新建 AI 配置",
+            "editTitle": "编辑 {name}",
+            "line": "命名几个级别并为每个指定模型。此配置可分配给任意客户。",
+            "inUse": "{count, plural, other {更改将应用于使用它的 # 个客户。}}",
+            "everyClient": "更改将应用于 {name} 上的每个客户。",
+            "name": "名称",
+            "namePlaceholder": "例如 Standard",
+            "levels": "级别",
+            "levelsLine": "每个级别有自己的来源和模型。客户的同事选择所需级别。",
+            "addLevel": "添加级别",
+            "create": "创建配置",
+            "created": "{name} 已就绪。可随时在“模型”中编辑。",
+            "saved": "已保存 {name}。"
+        },
+        "level": {
+            "name": "级别名称",
+            "namePlaceholder": "例如 Fast",
+            "source": "{name} 由谁付费",
+            "model": "{name} 的模型",
+            "pickModel": "选择模型",
+            "more": "{name} 的详情",
+            "remove": "移除 {name}",
+            "description": "简短描述",
+            "descriptionPlaceholder": "它擅长什么",
+            "context": "{context} 上下文",
+            "alias": "别名 {id}",
+            "builtInModel": "使用内置模型"
+        },
+        "keys": {
+            "title": "OpenRouter 密钥",
+            "line": "使用您自己的 OpenRouter 账号支付模型费用，代替 Rerun 积分。",
+            "add": "添加密钥",
+            "addShort": "添加 OpenRouter 密钥",
+            "addTitle": "添加 OpenRouter 密钥",
+            "editTitle": "编辑 {name}",
+            "dialogLine": "经 OpenRouter 验证后加密保存。您的客户永远看不到。",
+            "name": "名称",
+            "namePlaceholder": "例如 Main key",
+            "key": "密钥",
+            "replace": "新密钥",
+            "kept": "留空则保留以 {hint} 结尾的密钥。",
+            "usedBy": "使用方：{profiles}",
+            "unused": "尚未使用",
+            "edit": "编辑 {name}",
+            "remove": "移除 {name}",
+            "removed": "已移除 {name}。",
+            "refused": "OpenRouter 拒绝了此密钥：使用它的级别已停用。请粘贴新密钥。",
+            "outOfFunds": "此密钥余额不足：使用它的级别已停用，充值后恢复。",
+            "inUse": {
+                "title": "仍有 AI 配置在使用此密钥",
+                "line": "请先更改其级别。"
+            },
+            "removeConfirm": {
+                "title": "移除 {name}？",
+                "line": "没有 AI 配置在使用它。",
+                "confirm": "移除密钥"
+            }
+        },
+        "custom": {
+            "title": "单独设置的客户",
+            "line": "它们不沿用上面的配置。",
+            "levels": "{count, plural, other {允许 # 个级别}}",
+            "levelsAndKey": "{count, plural, other {允许 # 个级别}} · 自有密钥",
+            "ownKey": "自有 OpenRouter 密钥",
+            "ownSettings": "独立设置",
+            "refused": "OpenRouter 拒绝了此客户的密钥：其同事已停止。",
+            "outOfFunds": "此客户的密钥余额不足：其同事已停止。",
+            "follow": "改回默认",
+            "moved": "{client} 现在使用 {profile}。",
+            "confirm": {
+                "title": "将 {client} 改用 {profile}？",
+                "line": "其自有模型、每月上限和 OpenRouter 密钥将被移除。",
+                "confirm": "改回默认"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "隐私"
+        "title": "隐私",
+        "line": "其 AI 的运行地点，以及哪些功能会读取其内容。"
     },
     "consoleRoles": {
         "title": "角色",

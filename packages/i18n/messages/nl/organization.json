@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modellen",
-        "hint": "Waar de coworkers van je workspaces hun modellen vandaan halen.",
-        "leave": {
-            "title": "Verlaten zonder opslaan?",
-            "description": "Uw wijzigingen aan de modellen gaan verloren.",
-            "confirm": "Verlaten",
-            "stay": "Blijven"
-        },
         "source": {
-            "title": "Betaald met",
-            "rerunCredit": {
-                "label": "Je tegoed",
-                "summary": "Het tegoed dat je uitdeelt betaalt elk model"
-            },
-            "ownKey": {
-                "label": "Je OpenRouter-sleutel",
-                "summary": "Je sleutel betaalt de modellen, je tegoed alleen betaalde data"
-            }
+            "credits": "Rerun-credits",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouter-sleutel",
             "label": "Sleutel",
             "replace": "Nieuwe sleutel",
             "current": "Sleutel eindigend op {hint}",
             "save": "Sleutel opslaan",
             "remove": "Sleutel verwijderen",
-            "organization": {
-                "helper": "Gecontroleerd bij OpenRouter en daarna versleuteld bewaard. Hij komt nooit bij je klanten.",
-                "refused": "OpenRouter heeft je sleutel geweigerd: de coworkers van je klanten zijn gestopt. Plak een nieuwe.",
-                "outOfFunds": "Je OpenRouter-sleutel heeft geen tegoed meer: de coworkers van je klanten staan stil tot je het aanvult.",
-                "removeConfirm": {
-                    "title": "Je OpenRouter-sleutel verwijderen?",
-                    "description": "Elke workspace zonder eigen sleutel gebruikt weer je tegoed. Een workspace zonder tegoed stopt."
-                }
-            },
             "workspace": {
                 "helper": "De kosten van deze workspace gaan naar deze sleutel in plaats van de jouwe. Versleuteld bewaard, nooit zichtbaar voor de klant.",
                 "refused": "OpenRouter heeft de sleutel van deze workspace geweigerd: de coworkers ervan zijn gestopt. Plak een nieuwe.",
                 "outOfFunds": "De sleutel van deze workspace heeft geen tegoed meer: de coworkers ervan staan stil tot je het aanvult.",
                 "removeConfirm": {
                     "title": "Sleutel van deze workspace verwijderen?",
-                    "description": "Hij gebruikt weer je sleutel, of zonder sleutel je tegoed."
+                    "description": "Het gaat terug naar je sleutel, of zonder sleutel naar je credits."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Maandlimiet",
             "none": "Geen limiet",
             "invalid": "Vul een bedrag boven 0 in",
-            "defaultLabel": "Standaard per workspace, in dollars",
-            "defaultHelper": "Een workspace die in een kalendermaand zoveel uitgeeft, stopt tot de volgende. Elke workspace kan een eigen limiet hebben."
+            "label": "Per klant, in dollars",
+            "helper": "Wat een klant per kalendermaand op je OpenRouter-sleutels mag uitgeven. Elke klant kan een eigen limiet hebben."
         },
         "catalog": {
-            "title": "Catalogus",
-            "hint": "De modellen waaruit je klanten kiezen. De eerste drie zijn de ingebouwde niveaus: ze houden hun alias, zodat coworkers die erop staan blijven werken.",
-            "lockedHint": "Op je tegoed kiezen je klanten uit de drie ingebouwde niveaus.",
-            "needsKey": "Je eigen catalogus draait op je OpenRouter-sleutel",
-            "add": "Model toevoegen",
             "search": "Zoek in {count, number} OpenRouter-modellen",
             "searchEmpty": "Geen OpenRouter-model gevonden",
-            "facts": "{context} · {input} in · {output} uit per 1 mln",
-            "context": "{context} context",
-            "level": "Ingebouwd",
-            "noDescription": "Geen beschrijving",
-            "edit": "{name} bewerken",
-            "remove": "{name} verwijderen",
-            "removeShort": "Verwijderen",
-            "done": "Klaar",
-            "alias": "Alias {id}",
-            "changeModel": "Model wijzigen",
-            "useBuiltInModel": "Ingebouwd model gebruiken",
-            "name": "Naam",
-            "description": "Korte beschrijving",
-            "descriptionPlaceholder": "Waar het goed in is"
+            "facts": "{context} · {input} in · {output} uit per 1 mln"
         },
         "workspace": {
-            "title": "Modellen",
-            "useDefaults": "Je standaarden gebruiken",
-            "useDefaultsHint": "Ingesteld op de pagina <link>Modellen</link>",
             "discard": "Verwerpen",
             "allowedCount": "{count, number} van {total, number} toegestaan",
             "allow": "{name} toestaan",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} van {cap}",
             "key": {
                 "title": "Eigen OpenRouter-sleutel",
-                "onOwn": "Deze workspace draait op een eigen sleutel.",
-                "onOrganization": "Zonder eigen sleutel draait hij op je sleutel, of op je tegoed."
+                "onOrganization": "Zonder sleutel draait hij op die van jou, of op je credits."
+            }
+        },
+        "lead": "Kies de modellen waarop de coworkers van je klanten draaien, en waar elk vandaan komt.",
+        "profiles": {
+            "title": "AI-profielen",
+            "line": "Maak ze één keer en geef er dan elke klant een.",
+            "new": "Nieuw AI-profiel",
+            "default": "Standaard",
+            "usedBy": "{count, plural, =0 {Nog niet gebruikt} one {Gebruikt door # klant} other {Gebruikt door # klanten}}",
+            "edit": "{name} bewerken",
+            "more": "Meer voor {name}",
+            "makeDefault": "Als standaard instellen",
+            "madeDefault": "Nieuwe klanten starten nu op {name}.",
+            "delete": "Verwijderen",
+            "deleted": "{name} verwijderd.",
+            "deleteConfirm": {
+                "title": "{name} verwijderen?",
+                "line": "Er zit geen klant op."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# klant gebruikt dit profiel} other {# klanten gebruiken dit profiel}}",
+                "line": "Geef ze eerst een ander."
+            },
+            "creditsLocked": "Rerun-credits komen beschikbaar als je abonnement start. Tot dan draaien niveaus daarop niet."
+        },
+        "dialog": {
+            "newTitle": "Nieuw AI-profiel",
+            "editTitle": "{name} bewerken",
+            "line": "Geef een paar niveaus een naam en elk een model. Je kunt dit profiel aan elke klant geven.",
+            "inUse": "{count, plural, one {Wijzigingen gelden voor de klant die het gebruikt.} other {Wijzigingen gelden voor de # klanten die het gebruiken.}}",
+            "everyClient": "Wijzigingen gelden voor elke klant op {name}.",
+            "name": "Naam",
+            "namePlaceholder": "bijv. Standaard",
+            "levels": "Niveaus",
+            "levelsLine": "Elk niveau heeft een eigen bron en model. De coworkers van je klanten kiezen het niveau dat ze nodig hebben.",
+            "addLevel": "Niveau toevoegen",
+            "create": "Profiel aanmaken",
+            "created": "{name} staat klaar. Bewerk het altijd in Modellen.",
+            "saved": "{name} opgeslagen."
+        },
+        "level": {
+            "name": "Naam van niveau",
+            "namePlaceholder": "bijv. Snel",
+            "source": "Wie betaalt {name}",
+            "model": "Model van {name}",
+            "pickModel": "Kies een model",
+            "more": "Details van {name}",
+            "remove": "{name} verwijderen",
+            "description": "Korte beschrijving",
+            "descriptionPlaceholder": "Waar het goed in is",
+            "context": "{context} context",
+            "alias": "Alias {id}",
+            "builtInModel": "Ingebouwd model gebruiken"
+        },
+        "keys": {
+            "title": "OpenRouter-sleutels",
+            "line": "Betaal modellen met je eigen OpenRouter-account in plaats van Rerun-credits.",
+            "add": "Sleutel toevoegen",
+            "addShort": "OpenRouter-sleutel toevoegen",
+            "addTitle": "OpenRouter-sleutel toevoegen",
+            "editTitle": "{name} bewerken",
+            "dialogLine": "Gecontroleerd bij OpenRouter en versleuteld bewaard. Hij komt nooit bij je klanten.",
+            "name": "Naam",
+            "namePlaceholder": "bijv. Hoofdsleutel",
+            "key": "Sleutel",
+            "replace": "Nieuwe sleutel",
+            "kept": "Laat leeg om die op {hint} te houden.",
+            "usedBy": "Gebruikt door {profiles}",
+            "unused": "Nog niet gebruikt",
+            "edit": "{name} bewerken",
+            "remove": "{name} verwijderen",
+            "removed": "{name} verwijderd.",
+            "refused": "OpenRouter heeft deze sleutel geweigerd: de niveaus erop zijn gestopt. Plak een nieuwe.",
+            "outOfFunds": "Deze sleutel heeft geen saldo meer: de niveaus erop zijn gestopt tot je saldo toevoegt.",
+            "inUse": {
+                "title": "Een AI-profiel gebruikt deze sleutel nog",
+                "line": "Wijzig eerst de niveaus."
+            },
+            "removeConfirm": {
+                "title": "{name} verwijderen?",
+                "line": "Geen AI-profiel gebruikt hem.",
+                "confirm": "Sleutel verwijderen"
+            }
+        },
+        "custom": {
+            "title": "Klanten die je apart instelt",
+            "line": "Ze volgen de profielen hierboven niet.",
+            "levels": "{count, plural, one {# niveau toegestaan} other {# niveaus toegestaan}}",
+            "levelsAndKey": "{count, plural, one {# niveau toegestaan} other {# niveaus toegestaan}} · eigen sleutel",
+            "ownKey": "Eigen OpenRouter-sleutel",
+            "ownSettings": "Eigen instellingen",
+            "refused": "OpenRouter heeft de sleutel van deze klant geweigerd: zijn coworkers zijn gestopt.",
+            "outOfFunds": "De sleutel van deze klant heeft geen saldo meer: zijn coworkers zijn gestopt.",
+            "follow": "Terug naar je standaarden",
+            "moved": "{client} staat nu op {profile}.",
+            "confirm": {
+                "title": "{client} op {profile} zetten?",
+                "line": "De eigen modellen, maandlimiet en OpenRouter-sleutel worden verwijderd.",
+                "confirm": "Terug naar je standaarden"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Privacy"
+        "title": "Privacy",
+        "line": "Waar hun AI draait en welke functies hun inhoud lezen."
     },
     "consoleRoles": {
         "title": "Rollen",

@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modele",
-        "hint": "Skąd coworkerzy w twoich workspace’ach biorą modele.",
-        "leave": {
-            "title": "Wyjść bez zapisywania?",
-            "description": "Zmiany w modelach przepadną.",
-            "confirm": "Wyjdź",
-            "stay": "Zostań"
-        },
         "source": {
-            "title": "Kto płaci",
-            "rerunCredit": {
-                "label": "Twoje środki",
-                "summary": "Środki, które rozdzielasz, opłacają każdy model"
-            },
-            "ownKey": {
-                "label": "Twój klucz OpenRouter",
-                "summary": "Klucz opłaca modele, a środki tylko płatne dane"
-            }
+            "credits": "Kredyty Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Klucz OpenRouter",
             "label": "Klucz",
             "replace": "Nowy klucz",
             "current": "Klucz z końcówką {hint}",
             "save": "Zapisz klucz",
             "remove": "Usuń klucz",
-            "organization": {
-                "helper": "Sprawdzany w OpenRouter, potem trzymany w formie zaszyfrowanej. Klienci nigdy go nie widzą.",
-                "refused": "OpenRouter odrzucił twój klucz: coworkerzy klientów stoją. Wklej nowy.",
-                "outOfFunds": "Na kluczu OpenRouter brakuje środków: coworkerzy klientów stoją, dopóki ich nie dodasz.",
-                "removeConfirm": {
-                    "title": "Usunąć klucz OpenRouter?",
-                    "description": "Każdy workspace bez własnego klucza wróci do twoich środków. Bez nich się zatrzyma."
-                }
-            },
             "workspace": {
                 "helper": "Wydatki tego workspace idą na ten klucz zamiast twojego. Zaszyfrowany, klient go nie zobaczy.",
                 "refused": "OpenRouter odrzucił klucz tego workspace: coworkerzy stoją. Wklej nowy.",
                 "outOfFunds": "Na kluczu tego workspace brakuje środków: coworkerzy stoją, dopóki ich nie dodasz.",
                 "removeConfirm": {
                     "title": "Usunąć klucz tego workspace?",
-                    "description": "Wróci do twojego klucza, a bez niego do twoich środków."
+                    "description": "Wróci do twojego klucza, a bez niego do kredytów."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Limit miesięczny",
             "none": "Bez limitu",
             "invalid": "Podaj kwotę większą niż 0",
-            "defaultLabel": "Domyślnie na workspace, w dolarach",
-            "defaultHelper": "Workspace, który wyda tyle w miesiącu kalendarzowym, staje do następnego. Każdy może mieć własny limit."
+            "label": "Na klienta, w dolarach",
+            "helper": "Ile klient może wydać na twoich kluczach OpenRouter w miesiącu kalendarzowym. Każdy może mieć własny limit."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Z tych modeli wybierają klienci. Pierwsze trzy to wbudowane poziomy: zachowują alias, więc ich coworkerzy działają dalej.",
-            "lockedHint": "Na twoich środkach klienci wybierają z trzech wbudowanych poziomów.",
-            "needsKey": "Własny katalog działa na twoim kluczu OpenRouter",
-            "add": "Dodaj model",
             "search": "Szukaj w {count, number} modelach OpenRouter",
             "searchEmpty": "Żaden model OpenRouter nie pasuje",
-            "facts": "{context} · {input} wejście · {output} wyjście za 1M",
-            "context": "Kontekst {context}",
-            "level": "Wbudowany",
-            "noDescription": "Brak opisu",
-            "edit": "Edytuj: {name}",
-            "remove": "Usuń: {name}",
-            "removeShort": "Usuń",
-            "done": "Gotowe",
-            "alias": "Alias {id}",
-            "changeModel": "Zmień model",
-            "useBuiltInModel": "Użyj wbudowanego",
-            "name": "Nazwa",
-            "description": "Krótki opis",
-            "descriptionPlaceholder": "W czym jest dobry"
+            "facts": "{context} · {input} wejście · {output} wyjście za 1M"
         },
         "workspace": {
-            "title": "Modele",
-            "useDefaults": "Użyj ustawień domyślnych",
-            "useDefaultsHint": "Ustawione na stronie <link>Modele</link>",
             "discard": "Odrzuć zmiany",
             "allowedCount": "Dozwolone: {count, number} z {total, number}",
             "allow": "Zezwól: {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} z {cap}",
             "key": {
                 "title": "Własny klucz OpenRouter",
-                "onOwn": "Ten workspace działa na własnym kluczu.",
-                "onOrganization": "Bez niego działa na twoim kluczu lub środkach."
+                "onOrganization": "Bez niego działa na twoim kluczu lub kredytach."
+            }
+        },
+        "lead": "Wybierz modele, na których działają coworkerzy klientów, i ich źródło.",
+        "profiles": {
+            "title": "Profile AI",
+            "line": "Utwórz raz i przyznaj po jednym każdemu klientowi.",
+            "new": "Nowy profil AI",
+            "default": "Domyślna",
+            "usedBy": "{count, plural, =0 {Jeszcze nieużywany} one {Używa go # klient} few {Używa go # klientów} many {Używa go # klientów} other {Używa go # klienta}}",
+            "edit": "Edytuj: {name}",
+            "more": "Więcej opcji: {name}",
+            "makeDefault": "Ustaw jako domyślny",
+            "madeDefault": "Nowi klienci zaczynają teraz od {name}.",
+            "delete": "Usuń",
+            "deleted": "Usunięto: {name}.",
+            "deleteConfirm": {
+                "title": "Usunąć {name}?",
+                "line": "Żaden klient go nie ma."
+            },
+            "inUse": {
+                "title": "{count, plural, one {# klient ma ten profil} few {# klientów ma ten profil} many {# klientów ma ten profil} other {# klienta ma ten profil}}",
+                "line": "Najpierw daj im inny."
+            },
+            "creditsLocked": "Kredyty Rerun ruszają z planem. Do tego czasu poziomy na nich nie działają."
+        },
+        "dialog": {
+            "newTitle": "Nowy profil AI",
+            "editTitle": "Edytuj: {name}",
+            "line": "Nazwij kilka poziomów i przypisz każdemu model. Ten profil możesz dać dowolnemu klientowi.",
+            "inUse": "{count, plural, one {Zmiany dotyczą klienta, który go używa.} few {Zmiany dotyczą # klientów, którzy go używają.} many {Zmiany dotyczą # klientów, którzy go używają.} other {Zmiany dotyczą # klienta, który go używa.}}",
+            "everyClient": "Zmiany dotyczą wszystkich klientów na {name}.",
+            "name": "Nazwa",
+            "namePlaceholder": "np. Standard",
+            "levels": "Poziomy",
+            "levelsLine": "Każdy poziom ma własne źródło i model. Coworkerzy klientów wybierają potrzebny.",
+            "addLevel": "Dodaj poziom",
+            "create": "Utwórz profil",
+            "created": "{name}: gotowe. Edytuj w każdej chwili w Modelach.",
+            "saved": "Zapisano: {name}."
+        },
+        "level": {
+            "name": "Nazwa poziomu",
+            "namePlaceholder": "np. Szybki",
+            "source": "Kto płaci za {name}",
+            "model": "Model: {name}",
+            "pickModel": "Wybierz model",
+            "more": "Szczegóły: {name}",
+            "remove": "Usuń {name}",
+            "description": "Krótki opis",
+            "descriptionPlaceholder": "W czym jest dobry",
+            "context": "kontekst {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Użyj wbudowanego modelu"
+        },
+        "keys": {
+            "title": "Klucze OpenRouter",
+            "line": "Płać za modele własnym kontem OpenRouter zamiast kredytami Rerun.",
+            "add": "Dodaj klucz",
+            "addShort": "Dodaj klucz OpenRouter",
+            "addTitle": "Dodaj klucz OpenRouter",
+            "editTitle": "Edytuj: {name}",
+            "dialogLine": "Sprawdzany w OpenRouter i przechowywany w postaci zaszyfrowanej. Nigdy nie trafia do klientów.",
+            "name": "Nazwa",
+            "namePlaceholder": "np. Klucz główny",
+            "key": "Klucz",
+            "replace": "Nowy klucz",
+            "kept": "Zostaw puste, aby zachować kończący się na {hint}.",
+            "usedBy": "Używany przez: {profiles}",
+            "unused": "Jeszcze nieużyty",
+            "edit": "Edytuj: {name}",
+            "remove": "Usuń {name}",
+            "removed": "Usunięto: {name}.",
+            "refused": "OpenRouter odrzuca ten klucz: poziomy na nim stoją. Wklej nowy.",
+            "outOfFunds": "Na tym kluczu brak środków: poziomy na nim stoją, dopóki ich nie doładujesz.",
+            "inUse": {
+                "title": "Profil AI nadal używa tego klucza",
+                "line": "Najpierw zmień jego poziomy."
+            },
+            "removeConfirm": {
+                "title": "Usunąć {name}?",
+                "line": "Żaden profil AI go nie używa.",
+                "confirm": "Usuń klucz"
+            }
+        },
+        "custom": {
+            "title": "Klienci ustawieni indywidualnie",
+            "line": "Nie korzystają z profili powyżej.",
+            "levels": "{count, plural, one {# dozwolony poziom} few {# dozwolone poziomy} many {# dozwolonych poziomów} other {# dozwolonego poziomu}}",
+            "levelsAndKey": "{count, plural, one {# dozwolony poziom} few {# dozwolone poziomy} many {# dozwolonych poziomów} other {# dozwolonego poziomu}} · własny klucz",
+            "ownKey": "Własny klucz OpenRouter",
+            "ownSettings": "Własne ustawienia",
+            "refused": "OpenRouter odrzuca klucz tego klienta: jego coworkerzy stoją.",
+            "outOfFunds": "Na kluczu klienta brak środków: jego coworkerzy stoją.",
+            "follow": "Wróć do domyślnych",
+            "moved": "{client} ma teraz profil {profile}.",
+            "confirm": {
+                "title": "Dać {client} profil {profile}?",
+                "line": "Znikną jego modele, limit miesięczny i klucz OpenRouter.",
+                "confirm": "Wróć do domyślnych"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Prywatność"
+        "title": "Prywatność",
+        "line": "Gdzie działa ich AI i które funkcje czytają ich treści."
     },
     "consoleRoles": {
         "title": "Role",

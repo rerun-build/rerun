@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { RERUN_MODELS } from '@rerun/contracts'
-import { offeredModels } from './ai-sources'
+import { isUsable, offeredModels, rerunCreditOf } from './ai-sources'
 import { pickedModelLabel, toGroup } from './model-groups'
 import type { BoxConnection } from './types'
 import { englishTranslator } from '@/lib/i18n/english-translator'
@@ -58,5 +58,17 @@ describe("the Rerun picker of an organization's workspace", () => {
 
     it('changes nothing for a workspace no organization runs', () => {
         expect(offeredModels(rerun()).map(model => model.id)).toEqual([RERUN_MODELS.balanced])
+    })
+
+    // The credit pays for Fast and a key for the other: a spent credit holds back Fast alone.
+    it('says which models a key pays for, so a spent credit leaves them usable', () => {
+        const mixed = rerun([{ id: 'kimi', label: 'Kimi', description: null, onKey: true }, CATALOG[1]], ['kimi'])
+        const spent = rerunCreditOf({ plan: 'managed', organization_id: 'org', rerun_budget_micros: 1, rerun_used_micros: 1, rerun_topup_micros: 0, current_period_end: null, rerun_credit_paused_at: null })
+
+        expect(toGroup(mixed, t).models.map(model => [model.id, !!model.onKey])).toEqual([
+            ['kimi', true],
+            [RERUN_MODELS.fast, false],
+        ])
+        expect(isUsable(mixed, spent)).toBe(true)
     })
 })

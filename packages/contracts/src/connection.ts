@@ -148,8 +148,9 @@ export const discoveredModelSchema = z.object({ id: z.string(), contextWindow: z
 export type DiscoveredModel = z.infer<typeof discoveredModelSchema>
 
 // One model of an organization's catalogue a workspace may pick on the Rerun connection, as the
-// organization named it. A null label or description is Rerun's own for a tier.
-export const organizationCatalogModelSchema = z.object({ id: z.string(), label: z.string().nullable(), description: z.string().nullable() })
+// organization named it. A null label or description is Rerun's own for a tier. `onKey`: a key pays for this one
+// while the credit pays for others, so the credit never holds it back. Set only where both pay.
+export const organizationCatalogModelSchema = z.object({ id: z.string(), label: z.string().nullable(), description: z.string().nullable(), onKey: z.boolean().optional() })
 export type OrganizationCatalogModel = z.infer<typeof organizationCatalogModelSchema>
 
 // The tier Google serves an Antigravity account on, as `session/new` names it (`free-tier` "Antigravity

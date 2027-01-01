@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { openRouterApiBase, PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rerunTierOf, withAnthropicCacheBreakpoints, type AiRegion, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
+import { openRouterApiBase, PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, RERUN_BUDGET_MODEL_SCOPE, rerunTierOf, withAnthropicCacheBreakpoints, type AiRegion, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
 import { notInRegionAnswer, readChatRequest } from '@/lib/ai/openrouter'
 import { bearerToken } from '@/lib/secure-compare'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
@@ -9,7 +9,7 @@ import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-
 import { rerunCreditBilledMicros, rerunCreditPriceMultiplier } from '@/ee/lib/billing/rerun-credit-price'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { addWorkspaceKeySpend, markModelKey, openModelKey, workspaceKeySpentThisMonth, workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
-import { routeModel, upstreamModelOf, type WorkspaceModelPlan } from './workspace-model-route'
+import { allowedEntries, everyLevelOnKey, keyOfLevel, routeModel, someLevelOnKey, upstreamModelOf, type PlanKey, type WorkspaceModelPlan } from './workspace-model-route'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, RERUN_CREDIT_PAUSED_ERROR, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 
 // The workspace's route: the same key reaches only that region's providers on eu. or us.openrouter.ai.
@@ -34,11 +34,19 @@ export async function rerunUpstreamModel(workspaceId: number, model: string): Pr
     return 'refused' in route ? null : upstreamModelOf(route.entry, RERUN_UPSTREAM_MODELS)
 }
 
-// The OpenRouter key that pays for a workspace's models: its own, else its organization's. Null while
-// the Rerun credit pays.
-export async function workspaceModelKey(workspaceId: number): Promise<string | null> {
-    const key = (await workspaceModelPlanOf(workspaceId))?.key
-    return key ? openModelKey(key) : null
+// A refusal for want of credit. Where a key pays for some levels and the credit for others, it stops the level asked for alone.
+function creditRefusal(error: string, plan: WorkspaceModelPlan | null): Response {
+    const mixed = plan !== null && someLevelOnKey(plan) && !everyLevelOnKey(plan)
+    return Response.json({ error, ...(mixed && { scope: RERUN_BUDGET_MODEL_SCOPE }) }, { status: 402 })
+}
+
+// What pays for a workspace's models: the OpenRouter keys (its own, else its organization's for the levels they
+// pay for), and the Rerun credit as soon as it pays for one of them.
+export async function workspaceModelKey(workspaceId: number): Promise<{ keys: string[]; credit: boolean }> {
+    const plan = await workspaceModelPlanOf(workspaceId)
+    if (!plan) return { keys: [], credit: true }
+    const payers = new Set(allowedEntries(plan).map(level => keyOfLevel(plan, level)))
+    return { keys: [...payers].flatMap(key => (key ? [openModelKey(key)] : [])), credit: payers.has(null) }
 }
 
 export async function POST(req: Request) {
@@ -58,17 +66,19 @@ export async function POST(req: Request) {
     let tier = rerunTierOf(body.model)
     const cacheTtl = promptCacheTtlOf(req.headers.get(PROMPT_CACHE_TTL_HEADER))
 
-    // A workspace of an organization picks from its catalogue, allowed entries only.
+    // A workspace of an organization picks from the levels of its profile, allowed ones only, and the level says
+    // what pays for this call: a key, which debits no credit, or the credit.
     const [plan, region] = await Promise.all([workspaceModelPlanOf(resolved.workspaceId), workspaceAiRegion(resolved.workspaceId)])
     if (plan) {
         const route = routeModel(plan, body.model)
         if ('refused' in route) return Response.json({ error: MODEL_NOT_ALLOWED_ERROR }, { status: 403 })
-        if (plan.key) return withModelKey(req, body, { workspaceId: resolved.workspaceId, plan, key: plan.key, entry: route.entry, cacheTtl, region })
+        const key = keyOfLevel(plan, route.entry)
+        if (key) return withModelKey(req, body, { workspaceId: resolved.workspaceId, plan, key, entry: route.entry, cacheTtl, region })
         if (route.entry.tier) tier = route.entry.tier
     }
     // Read by the box as a spent credit, which is what pauses its routines and moves a run to its backup.
     // Nobody is told anything ran out: the app words it without credits.
-    if (resolved.closed) return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
+    if (resolved.closed) return creditRefusal(RERUN_BUDGET_ERROR_CODE, plan)
 
     const model = RERUN_UPSTREAM_MODELS[tier]
     const reasoning = RERUN_TIER_REASONING[tier]
@@ -79,12 +89,12 @@ export async function POST(req: Request) {
     const demoKey = process.env.RERUN_MAX_API_KEY
     if (!demoKey) return Response.json({ error: 'Demo models unavailable' }, { status: 503 })
 
-    if (resolved.paused) return Response.json({ error: RERUN_CREDIT_PAUSED_ERROR }, { status: 402 })
+    if (resolved.paused) return creditRefusal(RERUN_CREDIT_PAUSED_ERROR, plan)
 
     const budget = await ensureCurrentPeriod(resolved)
     if (!hasRemainingBudget(budget)) {
         after(() => notifyBudgetExhausted(budget.workspaceId))
-        return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
+        return creditRefusal(RERUN_BUDGET_ERROR_CODE, plan)
     }
 
     const engineAgentId = req.headers.get('x-rerun-agent')
@@ -119,15 +129,15 @@ export async function POST(req: Request) {
     return (!upstream.ok && (await notInRegionAnswer(upstream, region))) || upstream
 }
 
-type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: NonNullable<WorkspaceModelPlan['key']>; entry: CatalogEntry; cacheTtl: PromptCacheTtl; region: AiRegion }
+type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: PlanKey; entry: CatalogEntry; cacheTtl: PromptCacheTtl; region: AiRegion }
 
-// The workspace of an organization whose models a key pays for, its own or the organization's: the
+// A level of an organization's workspace that a key pays for, its own or the organization's: the
 // catalogue's model, the key, the cap, and no credit taken. The credit is not even read, so one never
 // given still runs.
 async function withModelKey(req: Request, body: Record<string, unknown>, call: KeyCall): Promise<Response> {
     const { workspaceId, plan, key, entry } = call
     // Reads as a workspace out of credit, which the app already words as "ask your organization".
-    if (plan.capMicros !== null && (await workspaceKeySpentThisMonth(workspaceId)) >= plan.capMicros) return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
+    if (plan.capMicros !== null && (await workspaceKeySpentThisMonth(workspaceId)) >= plan.capMicros) return creditRefusal(RERUN_BUDGET_ERROR_CODE, plan)
 
     const model = upstreamModelOf(entry, RERUN_UPSTREAM_MODELS)
     const engineAgentId = req.headers.get('x-rerun-agent')

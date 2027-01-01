@@ -1,6 +1,9 @@
 // The codes the engine puts in `metadata.errorCode` of a failed run, which the hub reads to decide
 // what to say and who to alert. Two processes deployed apart share them: a code is never renamed.
 export const RERUN_BUDGET_ERROR_CODE = 'rerun_budget_exhausted'
+// The `scope` the hub writes beside that code when the workspace's other Rerun models are paid for another way: only
+// the model asked for stops. Without it, they all do.
+export const RERUN_BUDGET_MODEL_SCOPE = 'model'
 
 export const RUN_ERROR_CODES = {
     usageLimit: 'provider_usage_limit',

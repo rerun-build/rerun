@@ -33,7 +33,7 @@ export const RERUN_CREDIT_PAUSED_ERROR = 'rerun_credit_paused'
 // where a box asks for it through its engine key.
 export async function getWorkspaceBudget(workspaceId: number): Promise<WorkspaceBudget | null> {
     const supabase = createServiceRoleClient()
-    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at', 'organization_id', 'organization_settings'] as const, { id: workspaceId })
+    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at', 'organization_id', 'organization_settings', 'access_profile_id'] as const, { id: workspaceId })
     if (!ws) return null
     const managed = isManagedWorkspace(ws)
 

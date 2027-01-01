@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Model",
-        "hint": "Nơi các coworker trong workspace của bạn lấy model.",
-        "leave": {
-            "title": "Rời đi mà không lưu?",
-            "description": "Các thay đổi của bạn đối với mô hình sẽ bị mất.",
-            "confirm": "Rời đi",
-            "stay": "Ở lại"
-        },
         "source": {
-            "title": "Thanh toán bởi",
-            "rerunCredit": {
-                "label": "Credit của bạn",
-                "summary": "Credit bạn cấp trả cho mọi model"
-            },
-            "ownKey": {
-                "label": "Khóa OpenRouter của bạn",
-                "summary": "Khóa của bạn trả cho các model, credit của bạn chỉ trả cho dữ liệu trả phí"
-            }
+            "credits": "Credit Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Khóa OpenRouter",
             "label": "Khóa",
             "replace": "Khóa mới",
             "current": "Khóa kết thúc bằng {hint}",
             "save": "Lưu khóa",
             "remove": "Xóa khóa",
-            "organization": {
-                "helper": "Được kiểm tra với OpenRouter, rồi lưu mã hóa. Khóa không bao giờ đến tay khách hàng của bạn.",
-                "refused": "OpenRouter đã từ chối khóa của bạn: các coworker của khách hàng đã bị dừng. Hãy dán khóa mới.",
-                "outOfFunds": "Khóa OpenRouter của bạn đã hết tiền: các coworker của khách hàng bị dừng cho đến khi bạn nạp thêm.",
-                "removeConfirm": {
-                    "title": "Xóa khóa OpenRouter của bạn?",
-                    "description": "Mọi workspace không có khóa riêng sẽ quay về dùng credit của bạn. Workspace nào không còn credit sẽ dừng."
-                }
-            },
             "workspace": {
                 "helper": "Chi tiêu của workspace này sẽ tính vào khóa này thay vì khóa của bạn. Được lưu mã hóa, không bao giờ hiển thị cho khách hàng.",
                 "refused": "OpenRouter đã từ chối khóa của workspace này: các coworker của nó đã bị dừng. Hãy dán khóa mới.",
                 "outOfFunds": "Khóa của workspace này đã hết tiền: các coworker của nó bị dừng cho đến khi bạn nạp thêm.",
                 "removeConfirm": {
                     "title": "Xóa khóa của workspace này?",
-                    "description": "Nó sẽ quay về dùng khóa của bạn, hoặc credit của bạn nếu không có khóa."
+                    "description": "Sẽ trở về khóa của bạn, hoặc credit của bạn nếu không có khóa."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Hạn mức hằng tháng",
             "none": "Không giới hạn",
             "invalid": "Hãy nhập số tiền lớn hơn 0",
-            "defaultLabel": "Mặc định cho mỗi workspace, tính bằng đô la",
-            "defaultHelper": "Workspace nào chi tiêu đến mức này trong một tháng dương lịch sẽ dừng cho đến tháng sau. Mỗi workspace có thể có hạn mức riêng."
+            "label": "Mỗi khách hàng, tính bằng đô la",
+            "helper": "Mức khách hàng được chi trên khóa OpenRouter của bạn trong một tháng dương lịch. Mỗi khách hàng có thể có mức riêng."
         },
         "catalog": {
-            "title": "Danh mục",
-            "hint": "Các model mà khách hàng của bạn có thể chọn. Ba model đầu tiên là các mức dựng sẵn: chúng giữ nguyên bí danh, nên các coworker đã đặt theo chúng vẫn tiếp tục chạy.",
-            "lockedHint": "Với credit của bạn, khách hàng chọn trong ba mức dựng sẵn.",
-            "needsKey": "Danh mục riêng của bạn chạy bằng khóa OpenRouter của bạn",
-            "add": "Thêm model",
             "search": "Tìm trong {count, number} model OpenRouter",
             "searchEmpty": "Không có model OpenRouter nào khớp",
-            "facts": "{context} · vào {input} · ra {output} mỗi 1M",
-            "context": "Ngữ cảnh {context}",
-            "level": "Dựng sẵn",
-            "noDescription": "Không có mô tả",
-            "edit": "Chỉnh sửa {name}",
-            "remove": "Xóa {name}",
-            "removeShort": "Xóa",
-            "done": "Xong",
-            "alias": "Bí danh {id}",
-            "changeModel": "Đổi model",
-            "useBuiltInModel": "Dùng model dựng sẵn",
-            "name": "Tên",
-            "description": "Mô tả ngắn",
-            "descriptionPlaceholder": "Nó giỏi việc gì"
+            "facts": "{context} · vào {input} · ra {output} mỗi 1M"
         },
         "workspace": {
-            "title": "Model",
-            "useDefaults": "Dùng mặc định của bạn",
-            "useDefaultsHint": "Đặt tại trang <link>Model</link>",
             "discard": "Bỏ thay đổi",
             "allowedCount": "Cho phép {count, number} trên {total, number}",
             "allow": "Cho phép {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} trên {cap}",
             "key": {
                 "title": "Khóa OpenRouter riêng",
-                "onOwn": "Workspace này chạy bằng khóa riêng của nó.",
-                "onOrganization": "Nếu không có, nó chạy bằng khóa của bạn, hoặc bằng credit của bạn."
+                "onOrganization": "Nếu không đặt, sẽ chạy trên khóa hoặc credit của bạn."
+            }
+        },
+        "lead": "Chọn model mà coworker của khách hàng dùng và nguồn của từng model.",
+        "profiles": {
+            "title": "Hồ sơ AI",
+            "line": "Tạo một lần, rồi gán cho từng khách hàng.",
+            "new": "Hồ sơ AI mới",
+            "default": "Mặc định",
+            "usedBy": "{count, plural, =0 {Chưa dùng} other {# khách hàng đang dùng}}",
+            "edit": "Sửa {name}",
+            "more": "Thêm cho {name}",
+            "makeDefault": "Đặt làm mặc định",
+            "madeDefault": "Khách hàng mới giờ bắt đầu với {name}.",
+            "delete": "Xóa",
+            "deleted": "Đã xóa {name}.",
+            "deleteConfirm": {
+                "title": "Xóa {name}?",
+                "line": "Không có khách hàng nào dùng."
+            },
+            "inUse": {
+                "title": "{count, plural, other {# khách hàng đang dùng hồ sơ này}}",
+                "line": "Hãy gán cho họ hồ sơ khác trước."
+            },
+            "creditsLocked": "Credit Rerun mở khi gói bắt đầu. Trước đó, các cấp độ dùng credit không chạy."
+        },
+        "dialog": {
+            "newTitle": "Hồ sơ AI mới",
+            "editTitle": "Sửa {name}",
+            "line": "Đặt tên vài cấp độ và gán model cho từng cấp. Bạn có thể gán hồ sơ này cho bất kỳ khách hàng nào.",
+            "inUse": "{count, plural, other {Thay đổi áp dụng cho # khách hàng đang dùng.}}",
+            "everyClient": "Thay đổi áp dụng cho mọi khách hàng dùng {name}.",
+            "name": "Tên",
+            "namePlaceholder": "ví dụ: Tiêu chuẩn",
+            "levels": "Cấp độ",
+            "levelsLine": "Mỗi cấp độ có nguồn và model riêng. Coworker của khách hàng chọn cấp độ cần dùng.",
+            "addLevel": "Thêm cấp độ",
+            "create": "Tạo hồ sơ",
+            "created": "{name} đã sẵn sàng. Sửa bất cứ lúc nào trong Model.",
+            "saved": "Đã lưu {name}."
+        },
+        "level": {
+            "name": "Tên cấp độ",
+            "namePlaceholder": "ví dụ: Fast",
+            "source": "Ai trả cho {name}",
+            "model": "Model của {name}",
+            "pickModel": "Chọn model",
+            "more": "Chi tiết {name}",
+            "remove": "Xóa {name}",
+            "description": "Mô tả ngắn",
+            "descriptionPlaceholder": "Giỏi việc gì",
+            "context": "Ngữ cảnh {context}",
+            "alias": "Bí danh {id}",
+            "builtInModel": "Dùng model có sẵn"
+        },
+        "keys": {
+            "title": "Khóa OpenRouter",
+            "line": "Trả tiền model bằng tài khoản OpenRouter của bạn thay vì credit Rerun.",
+            "add": "Thêm khóa",
+            "addShort": "Thêm khóa OpenRouter",
+            "addTitle": "Thêm khóa OpenRouter",
+            "editTitle": "Sửa {name}",
+            "dialogLine": "Được kiểm tra với OpenRouter rồi lưu mã hóa. Khách hàng không bao giờ nhận được khóa.",
+            "name": "Tên",
+            "namePlaceholder": "ví dụ: Khóa chính",
+            "key": "Khóa",
+            "replace": "Khóa mới",
+            "kept": "Để trống để giữ khóa kết thúc bằng {hint}.",
+            "usedBy": "{profiles} đang dùng",
+            "unused": "Chưa dùng",
+            "edit": "Sửa {name}",
+            "remove": "Xóa {name}",
+            "removed": "Đã xóa {name}.",
+            "refused": "OpenRouter từ chối khóa này: các cấp độ dùng nó đã dừng. Dán khóa mới.",
+            "outOfFunds": "Khóa này đã hết tiền: các cấp độ dùng nó dừng cho đến khi bạn nạp thêm.",
+            "inUse": {
+                "title": "Vẫn còn hồ sơ AI dùng khóa này",
+                "line": "Đổi các cấp độ của hồ sơ đó trước."
+            },
+            "removeConfirm": {
+                "title": "Xóa {name}?",
+                "line": "Không hồ sơ AI nào dùng khóa này.",
+                "confirm": "Xóa khóa"
+            }
+        },
+        "custom": {
+            "title": "Khách hàng bạn đặt riêng",
+            "line": "Họ không theo các hồ sơ ở trên.",
+            "levels": "{count, plural, other {Cho phép # cấp độ}}",
+            "levelsAndKey": "{count, plural, other {Cho phép # cấp độ}} · khóa riêng",
+            "ownKey": "Khóa OpenRouter riêng",
+            "ownSettings": "Cài đặt riêng",
+            "refused": "OpenRouter từ chối khóa của khách hàng này: coworker đã dừng.",
+            "outOfFunds": "Khóa của khách hàng này đã hết tiền: coworker đã dừng.",
+            "follow": "Về mặc định của bạn",
+            "moved": "{client} giờ dùng {profile}.",
+            "confirm": {
+                "title": "Gán {profile} cho {client}?",
+                "line": "Model riêng, hạn mức hằng tháng và khóa OpenRouter của họ sẽ bị xóa.",
+                "confirm": "Về mặc định của bạn"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Quyền riêng tư"
+        "title": "Quyền riêng tư",
+        "line": "Nơi AI của họ chạy và những tính năng nào đọc nội dung của họ."
     },
     "consoleRoles": {
         "title": "Vai trò",

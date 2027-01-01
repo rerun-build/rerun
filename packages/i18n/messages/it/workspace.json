@@ -82,8 +82,8 @@
             "where": "{city} · lì sono le {time}"
         },
         "route": {
-            "title": "Modelli del credito {brand}",
-            "hint": "Le chiamate AI pagate con il credito {brand} passano solo da provider di questa regione.",
+            "title": "Modelli pagati con i crediti {brand}",
+            "hint": "Le chiamate AI pagate con i crediti {brand} passano solo dai provider di questa regione.",
             "options": {
                 "global": {
                     "title": "Ovunque nel mondo",

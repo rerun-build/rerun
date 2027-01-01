@@ -82,8 +82,8 @@
             "where": "{city} · {time} di sana"
         },
         "route": {
-            "title": "Model kredit {brand}",
-            "hint": "Panggilan AI yang dibayar dengan kredit {brand} hanya melalui penyedia di rantau ini.",
+            "title": "Model dibayar dengan kredit {brand}",
+            "hint": "Panggilan AI yang dibayar kredit {brand} hanya melalui pembekal di rantau ini.",
             "options": {
                 "global": {
                     "title": "Di mana-mana di dunia",

@@ -53,8 +53,8 @@ export async function rerunUpstreamModel(_workspaceId: number, model: string): P
 }
 
 // No organization: the install's own key pays, and the region check reads it from the env.
-export async function workspaceModelKey(_workspaceId: number): Promise<string | null> {
-    return null
+export async function workspaceModelKey(_workspaceId: number): Promise<{ keys: string[]; credit: boolean }> {
+    return { keys: [], credit: true }
 }
 
 export async function rerunModels(req: Request): Promise<Response> {

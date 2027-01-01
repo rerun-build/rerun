@@ -82,8 +82,8 @@
             "where": "{city} · giờ địa phương {time}"
         },
         "route": {
-            "title": "Model dùng credit {brand}",
-            "hint": "Các lệnh gọi AI trả bằng credit {brand} chỉ đi qua nhà cung cấp trong khu vực này.",
+            "title": "Model trả bằng credit {brand}",
+            "hint": "Lệnh gọi AI trả bằng credit {brand} chỉ đi qua nhà cung cấp trong khu vực này.",
             "options": {
                 "global": {
                     "title": "Bất kỳ đâu trên thế giới",

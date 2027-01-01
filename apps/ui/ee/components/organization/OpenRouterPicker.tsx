@@ -47,7 +47,7 @@ function OpenRouterList({ models, added, onPick, className, listClassName }: Ope
 }
 
 // The context window and the price of a model, in one muted line.
-function ModelFacts({ model, className }: { model: Pick<OpenRouterModel, 'contextLength' | 'inputUsdPerMillion' | 'outputUsdPerMillion'>; className?: string }) {
+export function ModelFacts({ model, className }: { model: Pick<OpenRouterModel, 'contextLength' | 'inputUsdPerMillion' | 'outputUsdPerMillion'>; className?: string }) {
     const t = useTranslations('organization.models.catalog')
     const locale = useLocale()
     const usd = (value: number) => formatNumber(value, locale, { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 })
@@ -60,11 +60,11 @@ function ModelFacts({ model, className }: { model: Pick<OpenRouterModel, 'contex
 
 type OpenRouterPickerProps = Omit<OpenRouterListProps, 'className' | 'listClassName'> & { children: ReactNode; align?: 'start' | 'end' }
 
-// The OpenRouter list in a popover, opened by the button it wraps.
+// The OpenRouter list in a popover, opened by the button it wraps. Modal: over a dialog, its list would not scroll otherwise.
 export function OpenRouterPicker({ children, align = 'end', onPick, ...list }: OpenRouterPickerProps) {
     const [open, setOpen] = useState(false)
     return (
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover modal open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>{children}</PopoverTrigger>
             <PopoverContent align={align} className="w-[min(34rem,calc(100vw-2rem))] p-1">
                 <OpenRouterList

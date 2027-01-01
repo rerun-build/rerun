@@ -82,8 +82,8 @@
             "where": "{city} · orada saat {time}"
         },
         "route": {
-            "title": "{brand} kredisi modelleri",
-            "hint": "{brand} kredisiyle ödenen yapay zekâ çağrıları yalnızca bu bölgedeki sağlayıcılardan geçer.",
+            "title": "{brand} kredisiyle ödenen modeller",
+            "hint": "{brand} kredisiyle ödenen yapay zeka çağrıları yalnızca bu bölgedeki sağlayıcılardan geçer.",
             "options": {
                 "global": {
                     "title": "Dünyanın her yerinde",

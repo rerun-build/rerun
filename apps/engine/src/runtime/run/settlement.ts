@@ -130,7 +130,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     // What any run that went through records, whether its turn is kept or not: what it spent, the
     // attempts before a backup included, and the latches its success lifts.
     const settleSuccess = async (done: Extract<Settlement, { kind: 'done' }>) => {
-        if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
+        if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch(state.model)
         const earlier = stepsBefore > 0 ? await earlierAttemptsUsage(state.agent.id, run.id, stepsBefore).catch(failed('reading the attempts before the backup')) : undefined
         usage = earlier && done.usage ? withEarlierAttempts(done.usage, earlier) : done.usage
         costMicros = earlier ? (sum(counted(done.costMicros), counted(earlier.costMicros)) ?? null) : done.costMicros

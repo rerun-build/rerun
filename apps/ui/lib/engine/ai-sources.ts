@@ -235,10 +235,10 @@ function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
 
 // The models an organization lets its workspace pick on the Rerun connection, among those its box runs
 // (an engine that predates the catalogue runs the tiers alone), named as the organization named them.
-export function organizationModels(source: Pick<BoxConnection, 'id' | 'models' | 'extraModels' | 'organizationCatalog'>, brandName?: string): (CatalogModel & { description: string | null })[] | null {
+export function organizationModels(source: Pick<BoxConnection, 'id' | 'models' | 'extraModels' | 'organizationCatalog'>, brandName?: string): (CatalogModel & { description: string | null; onKey?: boolean })[] | null {
     if (source.id !== RERUN_CONNECTION_ID || !source.organizationCatalog) return null
     const runs = new Set([...source.models, ...source.extraModels])
-    return source.organizationCatalog.filter(entry => runs.has(entry.id)).map(entry => ({ id: entry.id, label: entry.label ?? modelLabel(entry.id, brandName), power: modelPower(entry.id), description: entry.description }))
+    return source.organizationCatalog.filter(entry => runs.has(entry.id)).map(entry => ({ id: entry.id, label: entry.label ?? modelLabel(entry.id, brandName), power: modelPower(entry.id), description: entry.description, ...(entry.onKey ? { onKey: true } : {}) }))
 }
 
 export function offeredModels(source: BoxConnection, brandName?: string): CatalogModel[] {
@@ -368,16 +368,21 @@ export function inTierOrder<T extends { id: string }>(connectionId: string, mode
     return [...models].sort((a, b) => rank(a.id) - rank(b.id))
 }
 
+// One model a key pays for is enough for the connection to keep running without credit.
+function creditGatesConnection(source: BoxConnection, credit: RerunCredit): boolean {
+    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && !source.organizationCatalog?.some(entry => entry.onKey)
+}
+
 export function isCreditExhausted(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && isCreditUsedUp(credit)
+    return creditGatesConnection(source, credit) && isCreditUsedUp(credit)
 }
 
 export function isRerunPaused(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && !!credit.paused
+    return creditGatesConnection(source, credit) && !!credit.paused
 }
 
 export function isRerunNotIncluded(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && !!credit.none
+    return creditGatesConnection(source, credit) && !!credit.none
 }
 
 // The included models where the organization closed the credits and no key of its own pays for them: no

@@ -82,8 +82,8 @@
             "where": "{city} · daar {time}"
         },
         "route": {
-            "title": "Modellen van het {brand}-tegoed",
-            "hint": "AI-aanroepen betaald met het {brand}-tegoed gaan alleen via aanbieders uit deze regio.",
+            "title": "Modellen betaald met {brand}-credits",
+            "hint": "AI-aanroepen betaald met {brand}-credits lopen alleen via providers van deze regio.",
             "options": {
                 "global": {
                     "title": "Overal ter wereld",

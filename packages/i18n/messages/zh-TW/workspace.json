@@ -82,8 +82,8 @@
             "where": "{city} · 當地時間 {time}"
         },
         "route": {
-            "title": "使用 {brand} 點數的模型",
-            "hint": "以 {brand} 點數支付的 AI 呼叫只會經過此地區的供應商。",
+            "title": "以 {brand} 點數支付的模型",
+            "hint": "以 {brand} 點數支付的 AI 呼叫僅經由此區域的供應商。",
             "options": {
                 "global": {
                     "title": "全球任何地區",

@@ -82,8 +82,8 @@
             "where": "{city} · ora locală {time}"
         },
         "route": {
-            "title": "Modelele creditului {brand}",
-            "hint": "Apelurile AI plătite cu creditul {brand} trec doar prin furnizori din această regiune.",
+            "title": "Modele plătite cu credit {brand}",
+            "hint": "Apelurile AI plătite cu credit {brand} trec doar prin furnizori din această regiune.",
             "options": {
                 "global": {
                     "title": "Oriunde în lume",

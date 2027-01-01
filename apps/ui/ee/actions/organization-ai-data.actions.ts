@@ -3,7 +3,7 @@
 import { aiDataSchema, organizationAiDataSchema, type AiDataSettings, type OrganizationAiData } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { loadOrganizationAiData, loadWorkspaceAiDataFor, saveOrganizationAiData, saveWorkspaceAiDataFor, type WorkspaceAiDataOfOrganization } from '@/ee/services/organization-ai-data.service'
+import { loadOrganizationAiData, saveOrganizationAiData, saveWorkspaceAiDataFor, type WorkspaceAiDataOfOrganization } from '@/ee/services/organization-ai-data.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import type { ActionFailure } from '@/lib/i18n/action-error'
 
@@ -26,14 +26,6 @@ export async function saveOrganizationAiDataAction(aiData: OrganizationAiData): 
     try {
         const ctx = await requireActiveOrganization('owner')
         return { ok: true, aiData: await saveOrganizationAiData(ctx, organizationAiDataSchema.parse(aiData)) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
-export async function loadWorkspaceAiDataAction(workspaceId: number): Promise<Result<{ aiData: WorkspaceAiDataOfOrganization }>> {
-    try {
-        return { ok: true, aiData: await loadWorkspaceAiDataFor(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)) }
     } catch (err) {
         return refused(err)
     }

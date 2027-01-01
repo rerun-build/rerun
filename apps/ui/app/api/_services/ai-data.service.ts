@@ -48,13 +48,13 @@ export async function assertHubKeysReach(region: AiRegion): Promise<void> {
     for (const key of new Set(keys)) await assertKeyReachesRegion(region, key)
 }
 
-// The key that pays for one workspace's models on a regional route: its own or its organization's when
-// one does, the hub's otherwise.
+// The keys that pay for one workspace's models on a regional route: its own, else its organization's for the
+// levels they pay for, and the hub's for the ones on the credit.
 export async function assertWorkspaceKeysReach(workspaceId: number, region: AiRegion): Promise<void> {
     if (region === 'global') return
-    const key = await workspaceModelKey(workspaceId)
-    if (key) await assertKeyReachesRegion(region, key)
-    else await assertHubKeysReach(region)
+    const { keys, credit } = await workspaceModelKey(workspaceId)
+    if (credit) await assertHubKeysReach(region)
+    for (const key of keys) await assertKeyReachesRegion(region, key)
 }
 
 // What its admins choose on its Privacy page: a locking organization's choice outranks it.

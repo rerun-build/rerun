@@ -82,7 +82,7 @@
             "where": "{city} · {time} na miejscu"
         },
         "route": {
-            "title": "Modele z kredytów {brand}",
+            "title": "Modele płatne kredytami {brand}",
             "hint": "Wywołania AI płatne kredytami {brand} idą tylko przez dostawców z tego regionu.",
             "options": {
                 "global": {

@@ -82,8 +82,8 @@
             "where": "{city} · 当地时间 {time}"
         },
         "route": {
-            "title": "使用 {brand} 积分的模型",
-            "hint": "用 {brand} 积分支付的 AI 调用只经过该地区的服务商。",
+            "title": "使用 {brand} 积分支付的模型",
+            "hint": "由 {brand} 积分支付的 AI 调用仅经由此区域的提供商。",
             "options": {
                 "global": {
                     "title": "全球任意地区",

@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Model",
-        "hint": "Tempat coworker ruang kerja anda mendapat model mereka.",
-        "leave": {
-            "title": "Keluar tanpa menyimpan?",
-            "description": "Perubahan model anda akan hilang.",
-            "confirm": "Keluar",
-            "stay": "Kekal"
-        },
         "source": {
-            "title": "Dibayar oleh",
-            "rerunCredit": {
-                "label": "Kredit anda",
-                "summary": "Kredit yang anda agih membayar semua model"
-            },
-            "ownKey": {
-                "label": "Kunci OpenRouter anda",
-                "summary": "Kunci anda bayar model, kredit anda bayar data berbayar sahaja"
-            }
+            "credits": "Kredit Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Kunci OpenRouter",
             "label": "Kunci",
             "replace": "Kunci baharu",
             "current": "Kunci berakhir dengan {hint}",
             "save": "Simpan kunci",
             "remove": "Alih keluar kunci",
-            "organization": {
-                "helper": "Disemak dengan OpenRouter, kemudian disimpan tersulit. Ia tidak sampai kepada pelanggan anda.",
-                "refused": "OpenRouter menolak kunci anda: coworker pelanggan anda dihentikan. Tampal yang baharu.",
-                "outOfFunds": "Kunci OpenRouter anda kehabisan dana: coworker pelanggan dihentikan sehingga anda menambah.",
-                "removeConfirm": {
-                    "title": "Alih keluar kunci OpenRouter anda?",
-                    "description": "Setiap ruang kerja tanpa kunci sendiri kembali ke kredit anda. Yang tiada kredit akan berhenti."
-                }
-            },
             "workspace": {
                 "helper": "Perbelanjaan ruang kerja ini guna kunci ini, bukan kunci anda. Disimpan tersulit, tidak ditunjukkan kepada pelanggan.",
                 "refused": "OpenRouter menolak kunci ruang kerja ini: coworkernya dihentikan. Tampal yang baharu.",
                 "outOfFunds": "Kunci ruang kerja ini kehabisan dana: coworkernya dihentikan sehingga anda menambah.",
                 "removeConfirm": {
                     "title": "Alih keluar kunci ruang kerja ini?",
-                    "description": "Ia kembali ke kunci anda, atau ke kredit anda jika tiada."
+                    "description": "Ia kembali ke kunci anda, atau ke kredit jika tiada."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Had bulanan",
             "none": "Tiada had",
             "invalid": "Masukkan jumlah melebihi 0",
-            "defaultLabel": "Lalai bagi setiap ruang kerja, dalam dolar",
-            "defaultHelper": "Ruang kerja yang membelanjakan sebanyak ini dalam sebulan kalendar berhenti sehingga bulan seterusnya. Setiap ruang kerja boleh ada had sendiri."
+            "label": "Setiap pelanggan, dalam dolar",
+            "helper": "Had belanja pelanggan pada kunci OpenRouter anda dalam sebulan kalendar. Setiap pelanggan boleh ada had sendiri."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Model yang pelanggan anda pilih. Tiga yang pertama ialah tahap terbina: alias kekal, jadi coworker yang ditetapkan padanya terus berjalan.",
-            "lockedHint": "Dengan kredit anda, pelanggan memilih daripada tiga tahap terbina.",
-            "needsKey": "Katalog anda sendiri berjalan pada kunci OpenRouter anda",
-            "add": "Tambah model",
             "search": "Cari {count, number} model OpenRouter",
             "searchEmpty": "Tiada model OpenRouter sepadan",
-            "facts": "{context} · {input} masuk · {output} keluar setiap 1J",
-            "context": "Konteks {context}",
-            "level": "Terbina",
-            "noDescription": "Tiada huraian",
-            "edit": "Edit {name}",
-            "remove": "Alih keluar {name}",
-            "removeShort": "Alih keluar",
-            "done": "Selesai",
-            "alias": "Alias {id}",
-            "changeModel": "Tukar model",
-            "useBuiltInModel": "Guna model terbina",
-            "name": "Nama",
-            "description": "Huraian ringkas",
-            "descriptionPlaceholder": "Kelebihannya"
+            "facts": "{context} · {input} masuk · {output} keluar setiap 1J"
         },
         "workspace": {
-            "title": "Model",
-            "useDefaults": "Guna lalai anda",
-            "useDefaultsHint": "Ditetapkan di halaman <link>Model</link>",
             "discard": "Buang",
             "allowedCount": "{count, number} daripada {total, number} dibenarkan",
             "allow": "Benarkan {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} daripada {cap}",
             "key": {
                 "title": "Kunci OpenRouter sendiri",
-                "onOwn": "Ruang kerja ini berjalan pada kuncinya sendiri.",
                 "onOrganization": "Tanpanya, ia berjalan pada kunci atau kredit anda."
+            }
+        },
+        "lead": "Pilih model untuk coworker pelanggan, dan dari mana setiap satu datang.",
+        "profiles": {
+            "title": "Profil AI",
+            "line": "Buat sekali, kemudian beri satu kepada setiap pelanggan.",
+            "new": "Profil AI baharu",
+            "default": "Lalai",
+            "usedBy": "{count, plural, =0 {Belum digunakan} other {Digunakan # pelanggan}}",
+            "edit": "Edit {name}",
+            "more": "Lagi untuk {name}",
+            "makeDefault": "Jadikan lalai",
+            "madeDefault": "Pelanggan baharu kini bermula pada {name}.",
+            "delete": "Padam",
+            "deleted": "{name} dipadam.",
+            "deleteConfirm": {
+                "title": "Padam {name}?",
+                "line": "Tiada pelanggan padanya."
+            },
+            "inUse": {
+                "title": "{count, plural, other {# pelanggan pada profil ini}}",
+                "line": "Beri mereka profil lain dahulu."
+            },
+            "creditsLocked": "Kredit Rerun dibuka apabila pelan anda bermula. Sehingga itu, tahap yang menggunakannya tidak berjalan."
+        },
+        "dialog": {
+            "newTitle": "Profil AI baharu",
+            "editTitle": "Edit {name}",
+            "line": "Namakan beberapa tahap dan beri setiap satu model. Profil ini boleh diberi kepada mana-mana pelanggan.",
+            "inUse": "{count, plural, =1 {Perubahan terpakai pada pelanggan yang menggunakannya.} other {Perubahan terpakai pada # pelanggan yang menggunakannya.}}",
+            "everyClient": "Perubahan terpakai pada semua pelanggan pada {name}.",
+            "name": "Nama",
+            "namePlaceholder": "cth. Standard",
+            "levels": "Tahap",
+            "levelsLine": "Setiap tahap ada sumber dan model sendiri. Coworker pelanggan memilih tahap yang diperlukan.",
+            "addLevel": "Tambah tahap",
+            "create": "Cipta profil",
+            "created": "{name} sedia. Edit bila-bila masa di Model.",
+            "saved": "{name} disimpan."
+        },
+        "level": {
+            "name": "Nama tahap",
+            "namePlaceholder": "cth. Pantas",
+            "source": "Siapa bayar {name}",
+            "model": "Model {name}",
+            "pickModel": "Pilih model",
+            "more": "Butiran {name}",
+            "remove": "Buang {name}",
+            "description": "Penerangan ringkas",
+            "descriptionPlaceholder": "Kelebihannya",
+            "context": "Konteks {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Guna model terbina dalam"
+        },
+        "keys": {
+            "title": "Kunci OpenRouter",
+            "line": "Bayar model dengan akaun OpenRouter sendiri, bukan kredit Rerun.",
+            "add": "Tambah kunci",
+            "addShort": "Tambah kunci OpenRouter",
+            "addTitle": "Tambah kunci OpenRouter",
+            "editTitle": "Edit {name}",
+            "dialogLine": "Disemak dengan OpenRouter, kemudian disimpan disulitkan. Ia tidak sampai kepada pelanggan.",
+            "name": "Nama",
+            "namePlaceholder": "cth. Kunci utama",
+            "key": "Kunci",
+            "replace": "Kunci baharu",
+            "kept": "Biarkan kosong untuk kekalkan yang berakhir {hint}.",
+            "usedBy": "Digunakan oleh {profiles}",
+            "unused": "Belum digunakan",
+            "edit": "Edit {name}",
+            "remove": "Buang {name}",
+            "removed": "{name} dibuang.",
+            "refused": "OpenRouter menolak kunci ini: tahap padanya dihentikan. Tampal yang baharu.",
+            "outOfFunds": "Kunci ini kehabisan dana: tahap padanya dihentikan sehingga anda menambahnya.",
+            "inUse": {
+                "title": "Profil AI masih menggunakan kunci ini",
+                "line": "Tukar tahapnya dahulu."
+            },
+            "removeConfirm": {
+                "title": "Buang {name}?",
+                "line": "Tiada profil AI menggunakannya.",
+                "confirm": "Buang kunci"
+            }
+        },
+        "custom": {
+            "title": "Pelanggan ditetapkan sendiri",
+            "line": "Mereka tidak mengikut profil di atas.",
+            "levels": "{count, plural, other {# tahap dibenarkan}}",
+            "levelsAndKey": "{count, plural, other {# tahap dibenarkan}} · kunci mereka sendiri",
+            "ownKey": "Kunci OpenRouter mereka sendiri",
+            "ownSettings": "Tetapan mereka sendiri",
+            "refused": "OpenRouter menolak kunci pelanggan ini: coworker-nya dihentikan.",
+            "outOfFunds": "Kunci pelanggan ini kehabisan dana: coworker-nya dihentikan.",
+            "follow": "Kembali ke lalai anda",
+            "moved": "{client} kini pada {profile}.",
+            "confirm": {
+                "title": "Letak {client} pada {profile}?",
+                "line": "Model, had bulanan dan kunci OpenRouter miliknya dibuang.",
+                "confirm": "Kembali ke lalai anda"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Privasi"
+        "title": "Privasi",
+        "line": "Tempat AI mereka berjalan, dan ciri mana yang membaca kandungan mereka."
     },
     "consoleRoles": {
         "title": "Peranan",

@@ -3,7 +3,7 @@ import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { bearerToken } from '@/lib/secure-compare'
 import { workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
 import { getWorkspaceBudgetByEngineKey } from '@/ee/services/rerunBudget.service'
-import { allowedEntries, upstreamModelOf } from './workspace-model-route'
+import { allowedEntries, nearestLevel, upstreamModelOf } from './workspace-model-route'
 
 // The same resolution as the proxy, for the box that asks. A box of an organization's workspace also
 // learns the models of the catalogue it may run on top of the tiers, which a box keeps to itself.
@@ -15,7 +15,8 @@ export async function GET(req: Request) {
     const plan = await workspaceModelPlanOf(resolved.workspaceId)
     const tierModels = Object.fromEntries(
         RERUN_TIERS.map(tier => {
-            const entry = plan?.key ? plan.catalog.find(candidate => candidate.tier === tier) : undefined
+            // A tier the profile left out runs on the nearest level, as the proxy serves it.
+            const entry = plan && (plan.catalog.find(candidate => candidate.tier === tier) ?? nearestLevel(allowedEntries(plan), tier))
             return [RERUN_MODELS[tier], entry ? upstreamModelOf(entry, RERUN_UPSTREAM_MODELS) : RERUN_UPSTREAM_MODELS[tier]]
         }),
     )

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { normalizeCatalog, PROMPT_CACHE_TTL_HEADER, RERUN_CATALOG_ENTRIES, RERUN_MODEL, RERUN_MODELS } from '@rerun/contracts'
+import { PROMPT_CACHE_TTL_HEADER, RERUN_LEVELS, RERUN_MODEL, RERUN_MODELS, type AiLevel } from '@rerun/contracts'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 import { markModelKey, workspaceKeySpentThisMonth, workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
-import type { WorkspaceModelPlan } from './workspace-model-route'
+import type { PlanKey, WorkspaceModelPlan } from './workspace-model-route'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { FIFTY_MB, OVERSIZED_CHUNK_BYTES, oversizedRequest } from '@/test/oversized-body'
-import { POST } from './rerun-chat'
+import { POST, rerunUpstreamModel, workspaceModelKey } from './rerun-chat'
 import { endlessBody, streamedRequest } from '@/test/endless-body'
 
 vi.mock('next/server', () => ({ after: (fn: () => void) => fn() }))
@@ -320,12 +320,14 @@ describe('POST /api/llm/chat/completions', () => {
     })
 
     describe('a workspace of an organization', () => {
-        const AGENCY_CATALOG = normalizeCatalog([
-            { ...RERUN_CATALOG_ENTRIES[2]!, model: 'openai/gpt-agency' },
-            { id: 'kimi', name: 'Kimi', description: null, model: 'moonshotai/kimi-k2', contextLength: 262_144, tier: null },
-        ])
-        const ORGANIZATION_KEY = { sealed: 'sk-or-agency', error: null, owner: { holder: 'organization' as const, organizationId: 'org' } }
-        const PLAN: WorkspaceModelPlan = { organizationId: 'org', catalog: AGENCY_CATALOG, settings: null, key: ORGANIZATION_KEY, capMicros: 5_000_000 }
+        const ORGANIZATION_KEY: PlanKey = { sealed: 'sk-or-agency', error: null, owner: { holder: 'organization', organizationId: 'org', keyId: 'agency' } }
+        const SECOND_KEY: PlanKey = { sealed: 'sk-or-second', error: null, owner: { holder: 'organization', organizationId: 'org', keyId: 'second' } }
+        const [FAST, BALANCED, SMART] = RERUN_LEVELS
+        const KIMI: AiLevel = { id: 'kimi', name: 'Kimi', description: null, model: 'moonshotai/kimi-k2', contextLength: 262_144, tier: null, keyId: 'agency' }
+        const onAgencyKey = (level: AiLevel): AiLevel => ({ ...level, keyId: 'agency' })
+        const LEVELS: AiLevel[] = [onAgencyKey(FAST), onAgencyKey(BALANCED), { ...onAgencyKey(SMART), model: 'openai/gpt-agency' }, KIMI]
+        const PLAN: WorkspaceModelPlan = { organizationId: 'org', catalog: LEVELS, keys: { agency: ORGANIZATION_KEY }, settings: null, capMicros: 5_000_000 }
+        const withKeyError = (error: string): WorkspaceModelPlan => ({ ...PLAN, keys: { agency: { ...ORGANIZATION_KEY, error } } })
 
         beforeEach(() => {
             vi.mocked(workspaceModelPlanOf).mockResolvedValue(PLAN)
@@ -392,8 +394,8 @@ describe('POST /api/llm/chat/completions', () => {
         })
 
         it('pays with the key of the workspace and tells the workspace when it is refused', async () => {
-            const workspaceKey = { sealed: 'sk-or-client', error: null, owner: { holder: 'workspace' as const, workspaceId: 1 } }
-            vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...PLAN, key: workspaceKey })
+            const workspaceKey: PlanKey = { sealed: 'sk-or-client', error: null, owner: { holder: 'workspace', workspaceId: 1 } }
+            vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...PLAN, keys: { agency: workspaceKey } })
             const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ error: { message: 'No auth' } }, { status: 401 }))
             vi.spyOn(console, 'error').mockImplementation(() => {})
 
@@ -427,7 +429,7 @@ describe('POST /api/llm/chat/completions', () => {
             vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
             await (await POST(request())).text()
 
-            vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...PLAN, key: { ...ORGANIZATION_KEY, error: 'out_of_funds' } })
+            vi.mocked(workspaceModelPlanOf).mockResolvedValue(withKeyError('out_of_funds'))
             vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ error: { message: 'Insufficient credits' } }, { status: 402 }))
             vi.spyOn(console, 'error').mockImplementation(() => {})
             await (await POST(request())).text()
@@ -436,7 +438,7 @@ describe('POST /api/llm/chat/completions', () => {
         })
 
         it('clears the refusal once a call goes through again', async () => {
-            vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...PLAN, key: { ...ORGANIZATION_KEY, error: 'refused' } })
+            vi.mocked(workspaceModelPlanOf).mockResolvedValue(withKeyError('refused'))
             vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
 
             await (await POST(request())).text()
@@ -446,12 +448,100 @@ describe('POST /api/llm/chat/completions', () => {
 
         // On the credit, the catalogue is the three tiers on Rerun's models, each allowed or not.
         it('runs the tiers on the credit, and refuses one the workspace is not allowed', async () => {
-            const onCredit: WorkspaceModelPlan = { ...PLAN, catalog: RERUN_CATALOG_ENTRIES, key: null, capMicros: null }
+            const onCredit: WorkspaceModelPlan = { ...PLAN, catalog: RERUN_LEVELS, keys: {}, capMicros: null }
             vi.mocked(workspaceModelPlanOf).mockResolvedValue(onCredit)
             expect(await upstreamModelFor(RERUN_MODELS.smart)).toBe(RERUN_UPSTREAM_MODELS.smart)
 
             vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...onCredit, settings: { allowed: [RERUN_MODELS.fast], defaultModel: null, monthlyCapUsd: null } })
             expect((await POST(request(RERUN_MODELS.smart))).status).toBe(403)
+        })
+
+        describe('on a profile that spends the credits on some levels and keys on others', () => {
+            const MIXED: WorkspaceModelPlan = { ...PLAN, catalog: [FAST, { ...SMART, keyId: 'second', model: 'openai/gpt-agency' }, KIMI], keys: { agency: ORGANIZATION_KEY, second: SECOND_KEY } }
+            const budgetOf = (state: object) => vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: 1, ...state } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+            const answers = () => vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.002 } }))
+            const callFor = async (model: string) => {
+                const fetchMock = answers()
+                await (await POST(request(model))).text()
+                const init = fetchMock.mock.calls.at(-1)?.[1] as RequestInit
+                return { authorization: (init.headers as Record<string, string>).Authorization, model: (JSON.parse(init.body as string) as { model: string }).model }
+            }
+
+            beforeEach(() => {
+                vi.mocked(workspaceModelPlanOf).mockResolvedValue(MIXED)
+                vi.mocked(recordRerunUsage).mockReset().mockResolvedValue()
+                vi.mocked(recordOrganizationKeyUsage).mockClear()
+                vi.mocked(hasRemainingBudget).mockReturnValue(true)
+            })
+
+            it('debits the credit for a level on the credits, and no key', async () => {
+                expect(await callFor(RERUN_MODELS.fast)).toEqual({ authorization: 'Bearer max-key', model: RERUN_UPSTREAM_MODELS.fast })
+                expect(recordRerunUsage).toHaveBeenCalledWith(expect.objectContaining({ tier: 'fast', costMicros: 2000 }))
+                expect(recordOrganizationKeyUsage).not.toHaveBeenCalled()
+            })
+
+            it('spends the key of the level that is called, and no credit', async () => {
+                expect(await callFor(RERUN_MODELS.smart)).toEqual({ authorization: 'Bearer sk-or-second', model: 'openai/gpt-agency' })
+                expect(await callFor('kimi')).toEqual({ authorization: 'Bearer sk-or-agency', model: 'moonshotai/kimi-k2' })
+                expect(recordOrganizationKeyUsage).toHaveBeenCalledTimes(2)
+                expect(recordRerunUsage).not.toHaveBeenCalled()
+            })
+
+            it('keeps the levels on a key running once the credit is spent or closed', async () => {
+                vi.mocked(hasRemainingBudget).mockReturnValue(false)
+                answers()
+                const refused = await POST(request(RERUN_MODELS.fast))
+                expect(refused.status).toBe(402)
+                expect(await refused.json()).toMatchObject({ scope: 'model' })
+                expect((await POST(request('kimi'))).status).toBe(200)
+
+                vi.mocked(workspaceModelPlanOf).mockResolvedValue({ ...PLAN, catalog: [FAST] })
+                expect(await (await POST(request(RERUN_MODELS.fast))).json()).not.toHaveProperty('scope')
+                vi.mocked(workspaceModelPlanOf).mockResolvedValue(MIXED)
+
+                budgetOf({ closed: true })
+                expect((await POST(request(RERUN_MODELS.fast))).status).toBe(402)
+                expect((await POST(request('kimi'))).status).toBe(200)
+                vi.mocked(hasRemainingBudget).mockReturnValue(true)
+            })
+
+            it('holds the levels on a key alone to the monthly cap', async () => {
+                vi.mocked(workspaceKeySpentThisMonth).mockResolvedValue(5_000_000)
+                answers()
+
+                expect((await POST(request('kimi'))).status).toBe(402)
+                expect((await POST(request(RERUN_MODELS.fast))).status).toBe(200)
+            })
+
+            it('marks the key that was refused, and leaves the other running', async () => {
+                vi.spyOn(console, 'error').mockImplementation(() => {})
+                vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) =>
+                    (init?.headers as Record<string, string>).Authorization === 'Bearer sk-or-second' ? Response.json({ error: { message: 'No auth' } }, { status: 401 }) : Response.json({ choices: [] }),
+                )
+
+                expect((await POST(request(RERUN_MODELS.smart))).status).toBe(401)
+                expect((await POST(request('kimi'))).status).toBe(200)
+
+                expect(vi.mocked(markModelKey).mock.calls).toEqual([[SECOND_KEY.owner, 'refused']])
+            })
+
+            // A coworker set on Balanced before the profile dropped it never stops.
+            it('runs a tier the profile left out on the nearest level, paid as that level is', async () => {
+                expect(await callFor(RERUN_MODELS.balanced)).toEqual({ authorization: 'Bearer max-key', model: RERUN_UPSTREAM_MODELS.fast })
+                expect(recordRerunUsage).toHaveBeenCalledWith(expect.objectContaining({ tier: 'fast' }))
+                expect(await rerunUpstreamModel(1, RERUN_MODELS.balanced)).toBe(RERUN_UPSTREAM_MODELS.fast)
+            })
+
+            it('says every key that pays for it, and that the credit pays too', async () => {
+                const { keys, credit } = await workspaceModelKey(1)
+                expect([...keys].sort()).toEqual(['sk-or-agency', 'sk-or-second'])
+                expect(credit).toBe(true)
+
+                vi.mocked(workspaceModelPlanOf).mockResolvedValue(PLAN)
+                expect(await workspaceModelKey(1)).toEqual({ keys: ['sk-or-agency'], credit: false })
+                vi.mocked(workspaceModelPlanOf).mockResolvedValue(null)
+                expect(await workspaceModelKey(1)).toEqual({ keys: [], credit: true })
+            })
         })
     })
 })

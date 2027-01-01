@@ -416,7 +416,7 @@ export function ModelPickerList({ groups: allGroups, defaultRow, onPickDefault, 
         const levelOfRow = rowEffort(group, m.id)
         const value = `${inPinned ? 'pinned ' : ''}${group.label} ${m.label} ${m.id}`
         const key = `${inPinned ? 'pinned:' : ''}${group.connectionId}:${m.id}`
-        const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
+        const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || m.onKey || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
         const label = inPinned ? <PinnedRowLabel row={{ group, model: m }} showConnection={sharedProviders.has(group.provider)} /> : null
         const pinned = isPinned(group.connectionId, m.id)
         const pin = pinnable ? <PinToggle modelName={m.label} pinned={pinned} onToggle={() => togglePin(group.connectionId, m.id)} /> : null

@@ -82,8 +82,8 @@
             "where": "{city} · dort {time}"
         },
         "route": {
-            "title": "Modelle des {brand}-Guthabens",
-            "hint": "KI-Aufrufe, die mit dem {brand}-Guthaben bezahlt werden, laufen nur über Anbieter dieser Region.",
+            "title": "Mit {brand}-Guthaben bezahlte Modelle",
+            "hint": "Mit {brand}-Guthaben bezahlte KI-Aufrufe laufen nur über Anbieter dieser Region.",
             "options": {
                 "global": {
                     "title": "Überall auf der Welt",

@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "模型",
-        "hint": "您各工作區的同事從哪裡取得模型。",
-        "leave": {
-            "title": "要離開而不儲存嗎？",
-            "description": "你對模型的變更將會遺失。",
-            "confirm": "離開",
-            "stay": "留下"
-        },
         "source": {
-            "title": "付費方式",
-            "rerunCredit": {
-                "label": "您的點數",
-                "summary": "您分配的點數支付所有模型費用"
-            },
-            "ownKey": {
-                "label": "您的 OpenRouter 金鑰",
-                "summary": "您的金鑰支付模型費用，點數僅用於付費資料"
-            }
+            "credits": "Rerun 點數",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "OpenRouter 金鑰",
             "label": "金鑰",
             "replace": "新金鑰",
             "current": "金鑰末碼 {hint}",
             "save": "儲存金鑰",
             "remove": "移除金鑰",
-            "organization": {
-                "helper": "經 OpenRouter 驗證後加密儲存，絕不會傳給您的客戶。",
-                "refused": "OpenRouter 拒絕了您的金鑰：您客戶的同事已停止運作。請貼上新的金鑰。",
-                "outOfFunds": "您的 OpenRouter 金鑰餘額已用完：在您儲值之前，您客戶的同事將停止運作。",
-                "removeConfirm": {
-                    "title": "移除您的 OpenRouter 金鑰？",
-                    "description": "沒有自有金鑰的工作區將改回使用您的點數。沒有點數的工作區會停止運作。"
-                }
-            },
             "workspace": {
                 "helper": "此工作區的花費由這組金鑰支付，而非您的金鑰。加密儲存，絕不會向客戶顯示。",
                 "refused": "OpenRouter 拒絕了此工作區的金鑰：其同事已停止運作。請貼上新的金鑰。",
                 "outOfFunds": "此工作區的金鑰餘額已用完：在您儲值之前，其同事將停止運作。",
                 "removeConfirm": {
                     "title": "移除此工作區的金鑰？",
-                    "description": "它將改回使用您的金鑰；若您沒有金鑰，則使用您的點數。"
+                    "description": "它將改回使用您的金鑰；沒有金鑰則使用您的點數。"
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "每月上限",
             "none": "無上限",
             "invalid": "請輸入大於 0 的金額",
-            "defaultLabel": "每個工作區的預設值，以美元計",
-            "defaultHelper": "工作區在一個日曆月內花費達到此金額後，將停止運作至下個月。每個工作區都可以另外設定。"
+            "label": "每位客戶（美元）",
+            "helper": "客戶每個自然月可在您的 OpenRouter 金鑰上花費的額度。每位客戶可單獨設定。"
         },
         "catalog": {
-            "title": "模型目錄",
-            "hint": "您的客戶可從中選擇的模型。前三個是內建等級：它們會保留別名，因此設定使用這些等級的同事會繼續運作。",
-            "lockedHint": "使用您的點數時，客戶可從三個內建等級中選擇。",
-            "needsKey": "自訂目錄需要使用您的 OpenRouter 金鑰",
-            "add": "新增模型",
             "search": "搜尋 {count, number} 個 OpenRouter 模型",
             "searchEmpty": "沒有符合的 OpenRouter 模型",
-            "facts": "{context} · 每百萬 token 輸入 {input} · 輸出 {output}",
-            "context": "{context} 上下文",
-            "level": "內建",
-            "noDescription": "沒有說明",
-            "edit": "編輯 {name}",
-            "remove": "移除 {name}",
-            "removeShort": "移除",
-            "done": "完成",
-            "alias": "別名 {id}",
-            "changeModel": "更換模型",
-            "useBuiltInModel": "使用內建模型",
-            "name": "名稱",
-            "description": "簡短說明",
-            "descriptionPlaceholder": "它擅長什麼"
+            "facts": "{context} · 每百萬 token 輸入 {input} · 輸出 {output}"
         },
         "workspace": {
-            "title": "模型",
-            "useDefaults": "使用您的預設設定",
-            "useDefaultsHint": "在<link>模型</link>頁面設定",
             "discard": "捨棄變更",
             "allowedCount": "已允許 {count, number} / {total, number} 個",
             "allow": "允許 {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} / {cap}",
             "key": {
                 "title": "自有 OpenRouter 金鑰",
-                "onOwn": "此工作區使用自有金鑰運作。",
-                "onOrganization": "若沒有自有金鑰，則使用您的金鑰或您的點數運作。"
+                "onOrganization": "未設定時使用您的金鑰或點數執行。"
+            }
+        },
+        "lead": "選擇客戶同事使用的模型及其來源。",
+        "profiles": {
+            "title": "AI 設定檔",
+            "line": "建立一次，然後為每位客戶指定一個。",
+            "new": "新增 AI 設定檔",
+            "default": "預設",
+            "usedBy": "{count, plural, =0 {尚未使用} other {# 位客戶使用}}",
+            "edit": "編輯 {name}",
+            "more": "{name} 的更多操作",
+            "makeDefault": "設為預設",
+            "madeDefault": "新客戶現在預設套用 {name}。",
+            "delete": "刪除",
+            "deleted": "已刪除 {name}。",
+            "deleteConfirm": {
+                "title": "刪除 {name}？",
+                "line": "沒有客戶套用它。"
+            },
+            "inUse": {
+                "title": "{count, plural, other {# 位客戶正在使用此設定檔}}",
+                "line": "請先為他們指定其他設定檔。"
+            },
+            "creditsLocked": "方案開始後即可使用 Rerun 點數。在此之前，使用點數的等級無法執行。"
+        },
+        "dialog": {
+            "newTitle": "新增 AI 設定檔",
+            "editTitle": "編輯 {name}",
+            "line": "命名幾個等級並為每個指定模型。此設定檔可套用給任何客戶。",
+            "inUse": "{count, plural, other {變更將套用至使用它的 # 位客戶。}}",
+            "everyClient": "變更將套用至 {name} 上的每位客戶。",
+            "name": "名稱",
+            "namePlaceholder": "例如 Standard",
+            "levels": "等級",
+            "levelsLine": "每個等級有自己的來源和模型。客戶的同事選擇所需等級。",
+            "addLevel": "新增等級",
+            "create": "建立設定檔",
+            "created": "{name} 已就緒。可隨時在「模型」中編輯。",
+            "saved": "已儲存 {name}。"
+        },
+        "level": {
+            "name": "等級名稱",
+            "namePlaceholder": "例如 Fast",
+            "source": "{name} 由誰付費",
+            "model": "{name} 的模型",
+            "pickModel": "選擇模型",
+            "more": "{name} 的詳情",
+            "remove": "移除 {name}",
+            "description": "簡短說明",
+            "descriptionPlaceholder": "它擅長什麼",
+            "context": "{context} 上下文",
+            "alias": "別名 {id}",
+            "builtInModel": "使用內建模型"
+        },
+        "keys": {
+            "title": "OpenRouter 金鑰",
+            "line": "以您自己的 OpenRouter 帳號支付模型費用，取代 Rerun 點數。",
+            "add": "新增金鑰",
+            "addShort": "新增 OpenRouter 金鑰",
+            "addTitle": "新增 OpenRouter 金鑰",
+            "editTitle": "編輯 {name}",
+            "dialogLine": "經 OpenRouter 驗證後加密保存。您的客戶永遠看不到。",
+            "name": "名稱",
+            "namePlaceholder": "例如 Main key",
+            "key": "金鑰",
+            "replace": "新金鑰",
+            "kept": "留空則保留以 {hint} 結尾的金鑰。",
+            "usedBy": "使用者：{profiles}",
+            "unused": "尚未使用",
+            "edit": "編輯 {name}",
+            "remove": "移除 {name}",
+            "removed": "已移除 {name}。",
+            "refused": "OpenRouter 拒絕此金鑰：使用它的等級已停用。請貼上新金鑰。",
+            "outOfFunds": "此金鑰餘額不足：使用它的等級已停用，加值後恢復。",
+            "inUse": {
+                "title": "仍有 AI 設定檔在使用此金鑰",
+                "line": "請先變更其等級。"
+            },
+            "removeConfirm": {
+                "title": "移除 {name}？",
+                "line": "沒有 AI 設定檔在使用它。",
+                "confirm": "移除金鑰"
+            }
+        },
+        "custom": {
+            "title": "個別設定的客戶",
+            "line": "它們不沿用上述設定檔。",
+            "levels": "{count, plural, other {允許 # 個等級}}",
+            "levelsAndKey": "{count, plural, other {允許 # 個等級}} · 自備金鑰",
+            "ownKey": "自備 OpenRouter 金鑰",
+            "ownSettings": "獨立設定",
+            "refused": "OpenRouter 拒絕此客戶的金鑰：其同事已停止。",
+            "outOfFunds": "此客戶的金鑰餘額不足：其同事已停止。",
+            "follow": "改回預設",
+            "moved": "{client} 現在使用 {profile}。",
+            "confirm": {
+                "title": "將 {client} 改用 {profile}？",
+                "line": "其自有模型、每月上限和 OpenRouter 金鑰將被移除。",
+                "confirm": "改回預設"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "隱私"
+        "title": "隱私",
+        "line": "其 AI 的執行地點，以及哪些功能會讀取其內容。"
     },
     "consoleRoles": {
         "title": "角色",

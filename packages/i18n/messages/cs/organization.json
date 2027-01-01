@@ -1269,47 +1269,23 @@
     },
     "models": {
         "title": "Modely",
-        "hint": "Odkud kolegové v tvých prostorech berou modely.",
-        "leave": {
-            "title": "Odejít bez uložení?",
-            "description": "Změny modelů se ztratí.",
-            "confirm": "Odejít",
-            "stay": "Zůstat"
-        },
         "source": {
-            "title": "Platí se z",
-            "rerunCredit": {
-                "label": "Tvůj kredit",
-                "summary": "Všechny modely hradí kredit, který rozdáváš"
-            },
-            "ownKey": {
-                "label": "Tvůj klíč OpenRouter",
-                "summary": "Modely platí tvůj klíč, kredit jen placená data"
-            }
+            "credits": "Kredity Rerun",
+            "key": "OpenRouter · {name}"
         },
         "key": {
-            "title": "Klíč OpenRouter",
             "label": "Klíč",
             "replace": "Nový klíč",
             "current": "Klíč končící na {hint}",
             "save": "Uložit klíč",
             "remove": "Odebrat klíč",
-            "organization": {
-                "helper": "Ověří se v OpenRouter a ukládá se šifrovaně. Ke klientům se nikdy nedostane.",
-                "refused": "OpenRouter tvůj klíč odmítl: kolegové klientů stojí. Vlož nový.",
-                "outOfFunds": "Na tvém klíči OpenRouter došly peníze: kolegové klientů stojí, dokud nedobiješ.",
-                "removeConfirm": {
-                    "title": "Odebrat tvůj klíč OpenRouter?",
-                    "description": "Prostory bez vlastního klíče se vrátí na tvůj kredit. Bez kreditu se prostor zastaví."
-                }
-            },
             "workspace": {
                 "helper": "Útrata tohoto prostoru jde na tento klíč místo tvého. Ukládá se šifrovaně a klient ho nevidí.",
                 "refused": "OpenRouter klíč tohoto prostoru odmítl: jeho kolegové stojí. Vlož nový.",
                 "outOfFunds": "Na klíči tohoto prostoru došly peníze: jeho kolegové stojí, dokud nedobiješ.",
                 "removeConfirm": {
                     "title": "Odebrat klíč tohoto prostoru?",
-                    "description": "Vrátí se na tvůj klíč, nebo bez něj na tvůj kredit."
+                    "description": "Vrátí se na tvůj klíč, nebo bez něj na kredity."
                 }
             }
         },
@@ -1327,36 +1303,15 @@
             "title": "Měsíční strop",
             "none": "Bez stropu",
             "invalid": "Zadej částku vyšší než 0",
-            "defaultLabel": "Výchozí na prostor, v dolarech",
-            "defaultHelper": "Prostor, který v kalendářním měsíci utratí tolik, se zastaví do dalšího měsíce. Každý prostor může mít vlastní strop."
+            "label": "Na klienta, v dolarech",
+            "helper": "Kolik může klient utratit na tvých klíčích OpenRouter za kalendářní měsíc. Každý může mít vlastní."
         },
         "catalog": {
-            "title": "Katalog",
-            "hint": "Modely, ze kterých klienti vybírají. První tři jsou vestavěné úrovně: nechávají si alias, takže na nich nastavení kolegové běží dál.",
-            "lockedHint": "Na tvém kreditu klienti vybírají ze tří vestavěných úrovní.",
-            "needsKey": "Vlastní katalog běží na tvém klíči OpenRouter",
-            "add": "Přidat model",
             "search": "Hledat v {count, number} modelech OpenRouter",
             "searchEmpty": "Žádný model OpenRouter neodpovídá",
-            "facts": "{context} · {input} vstup · {output} výstup za 1M",
-            "context": "Kontext {context}",
-            "level": "Vestavěný",
-            "noDescription": "Bez popisu",
-            "edit": "Upravit {name}",
-            "remove": "Odebrat {name}",
-            "removeShort": "Odebrat",
-            "done": "Hotovo",
-            "alias": "Alias {id}",
-            "changeModel": "Změnit model",
-            "useBuiltInModel": "Použít vestavěný model",
-            "name": "Název",
-            "description": "Krátký popis",
-            "descriptionPlaceholder": "V čem je dobrý"
+            "facts": "{context} · {input} vstup · {output} výstup za 1M"
         },
         "workspace": {
-            "title": "Modely",
-            "useDefaults": "Použít výchozí",
-            "useDefaultsHint": "Nastavené na stránce <link>Modely</link>",
             "discard": "Zahodit",
             "allowedCount": "Povoleno {count, number} z {total, number}",
             "allow": "Povolit {name}",
@@ -1371,8 +1326,106 @@
             "spentOf": "{spent} z {cap}",
             "key": {
                 "title": "Vlastní klíč OpenRouter",
-                "onOwn": "Tento prostor běží na vlastním klíči.",
-                "onOrganization": "Bez něj běží na tvém klíči, nebo na tvém kreditu."
+                "onOrganization": "Bez něj běží na tvém klíči nebo kreditech."
+            }
+        },
+        "lead": "Vyber modely, na kterých běží kolegové klientů, a odkud se berou.",
+        "profiles": {
+            "title": "Profily AI",
+            "line": "Vytvoř je jednou a přiřaď každému klientovi jeden.",
+            "new": "Nový profil AI",
+            "default": "Výchozí",
+            "usedBy": "{count, plural, =0 {Zatím nepoužitý} one {Používá ho # klient} few {Používají ho # klienti} many {Používá ho # klienta} other {Používá ho # klientů}}",
+            "edit": "Upravit {name}",
+            "more": "Další možnosti: {name}",
+            "makeDefault": "Nastavit jako výchozí",
+            "madeDefault": "Noví klienti teď začínají na {name}.",
+            "delete": "Smazat",
+            "deleted": "Smazáno: {name}.",
+            "deleteConfirm": {
+                "title": "Smazat {name}?",
+                "line": "Není na něm žádný klient."
+            },
+            "inUse": {
+                "title": "{count, plural, one {Na profilu je # klient} few {Na profilu jsou # klienti} many {Na profilu je # klienta} other {Na profilu je # klientů}}",
+                "line": "Nejdřív jim dej jiný."
+            },
+            "creditsLocked": "Kredity Rerun se otevřou se spuštěním tarifu. Do té doby úrovně na nich neběží."
+        },
+        "dialog": {
+            "newTitle": "Nový profil AI",
+            "editTitle": "Upravit {name}",
+            "line": "Pojmenuj pár úrovní a dej každé model. Tento profil můžeš dát kterémukoli klientovi.",
+            "inUse": "{count, plural, one {Změny platí pro klienta, který ho používá.} few {Změny platí pro # klienty, kteří ho používají.} many {Změny platí pro # klienta, který ho používá.} other {Změny platí pro # klientů, kteří ho používají.}}",
+            "everyClient": "Změny platí pro všechny klienty na {name}.",
+            "name": "Název",
+            "namePlaceholder": "např. Standard",
+            "levels": "Úrovně",
+            "levelsLine": "Každá úroveň má vlastní zdroj a model. Kolegové klientů si vyberou, kterou potřebují.",
+            "addLevel": "Přidat úroveň",
+            "create": "Vytvořit profil",
+            "created": "{name}: hotovo. Upravíš ho kdykoli v Modelech.",
+            "saved": "Uloženo: {name}."
+        },
+        "level": {
+            "name": "Název úrovně",
+            "namePlaceholder": "např. Rychlý",
+            "source": "Kdo platí za {name}",
+            "model": "Model pro {name}",
+            "pickModel": "Vyber model",
+            "more": "Podrobnosti: {name}",
+            "remove": "Odebrat {name}",
+            "description": "Krátký popis",
+            "descriptionPlaceholder": "V čem vyniká",
+            "context": "kontext {context}",
+            "alias": "Alias {id}",
+            "builtInModel": "Použít vestavěný model"
+        },
+        "keys": {
+            "title": "Klíče OpenRouter",
+            "line": "Plať za modely vlastním účtem OpenRouter místo kredity Rerun.",
+            "add": "Přidat klíč",
+            "addShort": "Přidat klíč OpenRouter",
+            "addTitle": "Přidat klíč OpenRouter",
+            "editTitle": "Upravit {name}",
+            "dialogLine": "Ověří se u OpenRouter a uloží se šifrovaně. Ke klientům se nikdy nedostane.",
+            "name": "Název",
+            "namePlaceholder": "např. Hlavní klíč",
+            "key": "Klíč",
+            "replace": "Nový klíč",
+            "kept": "Nech prázdné a zůstane ten s koncovkou {hint}.",
+            "usedBy": "Používají: {profiles}",
+            "unused": "Zatím nepoužito",
+            "edit": "Upravit {name}",
+            "remove": "Odebrat {name}",
+            "removed": "Odebráno: {name}.",
+            "refused": "OpenRouter tento klíč odmítl: úrovně na něm stojí. Vlož nový.",
+            "outOfFunds": "Na klíči došly peníze: úrovně na něm stojí, dokud je nedoplníš.",
+            "inUse": {
+                "title": "Tento klíč ještě používá profil AI",
+                "line": "Nejdřív změň jeho úrovně."
+            },
+            "removeConfirm": {
+                "title": "Odebrat {name}?",
+                "line": "Nepoužívá ho žádný profil AI.",
+                "confirm": "Odebrat klíč"
+            }
+        },
+        "custom": {
+            "title": "Klienti nastavení jednotlivě",
+            "line": "Neřídí se profily výše.",
+            "levels": "{count, plural, one {# povolená úroveň} few {# povolené úrovně} many {# povolené úrovně} other {# povolených úrovní}}",
+            "levelsAndKey": "{count, plural, one {# povolená úroveň} few {# povolené úrovně} many {# povolené úrovně} other {# povolených úrovní}} · vlastní klíč",
+            "ownKey": "Vlastní klíč OpenRouter",
+            "ownSettings": "Vlastní nastavení",
+            "refused": "OpenRouter odmítl klíč klienta: jeho kolegové stojí.",
+            "outOfFunds": "Na klíči klienta došly peníze: jeho kolegové stojí.",
+            "follow": "Zpět na výchozí nastavení",
+            "moved": "{client} je teď na {profile}.",
+            "confirm": {
+                "title": "{client}: dát {profile}?",
+                "line": "Jeho vlastní modely, měsíční strop a klíč OpenRouter se odeberou.",
+                "confirm": "Zpět na výchozí nastavení"
             }
         }
     },
@@ -1671,7 +1724,8 @@
         }
     },
     "aiData": {
-        "title": "Soukromí"
+        "title": "Soukromí",
+        "line": "Kde běží jejich AI a které funkce čtou jejich obsah."
     },
     "consoleRoles": {
         "title": "Role",

@@ -9,7 +9,7 @@ import { sendNotification } from './notify.js'
 
 // Only the managed provider burns the Rerun credit, so a coworker on its own key still runs.
 export function refuseSpentBudget(override: ModelOverride): void {
-    if (override.provider === 'rerun' && isBudgetLatched()) throw budgetExhausted()
+    if (override.provider === 'rerun' && isBudgetLatched(override.model)) throw budgetExhausted()
 }
 
 // The check before a run that comes back by itself: a schedule stays due and a check-in is promised

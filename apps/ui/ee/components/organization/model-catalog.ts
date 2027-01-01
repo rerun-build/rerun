@@ -1,14 +1,16 @@
 import { type CatalogEntry, type OpenRouterModel, type RerunTier, slugify } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-
 // OpenRouter names a model after its vendor ("Anthropic: Claude Sonnet 4.5"): the catalogue keeps the model's own name.
 export function modelDisplayName(model: OpenRouterModel): string {
     return model.name.replace(/^[^:]+:\s*/, '')
 }
 
+// The longest name `catalogEntrySchema` takes.
+const CATALOG_NAME_MAX = 40
+
 export function catalogEntryOf(model: OpenRouterModel, entries: CatalogEntry[]): CatalogEntry {
-    const name = modelDisplayName(model)
+    const name = modelDisplayName(model).slice(0, CATALOG_NAME_MAX).trim()
     const base = slugify(name, { maxLength: 40 }) || 'model'
     const taken = new Set(entries.map(entry => entry.id))
     let id = base
