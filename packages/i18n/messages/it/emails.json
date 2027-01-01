@@ -187,6 +187,11 @@
             "bodyBackedUp": "I tuoi modelli di riserva fanno lavorare i coworker di {workspace} finché non lo rinnovi.",
             "button": "Rinnova il tuo piano"
         },
+        "ending": {
+            "heading": "Il tuo accesso a {account} sta per scadere",
+            "body": "Scade verso il {date}. Accedi di nuovo per far lavorare i coworker di {workspace} senza interruzioni.",
+            "button": "Accedi a {account}"
+        },
         "key": {
             "subject": "{account} ha rifiutato la tua chiave: {count, plural, one {# coworker fermo} other {# coworker fermi}}",
             "heading": "{account} ha rifiutato la tua chiave",

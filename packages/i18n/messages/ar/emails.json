@@ -187,6 +187,11 @@
             "bodyBackedUp": "تعمل نماذجك الاحتياطية بدلاً من زملاء {workspace} حتى تجدّدها.",
             "button": "جدّد خطتك"
         },
+        "ending": {
+            "heading": "ينتهي تسجيل دخولك إلى {account} قريبًا",
+            "body": "ينتهي في حدود {date}. سجّل الدخول مجددًا ليواصل زملاء {workspace} العمل.",
+            "button": "سجّل الدخول إلى {account}"
+        },
         "key": {
             "subject": "رفض {account} مفتاحك: {count, plural, one {توقف زميل واحد} two {توقف زميلان} few {توقف # زملاء} many {توقف # زميلًا} other {توقف # زميلًا}}",
             "heading": "رفض {account} مفتاحك",

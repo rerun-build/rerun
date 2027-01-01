@@ -187,6 +187,11 @@
             "bodyBackedUp": "Các mô hình dự phòng chạy thay các coworker của {workspace} cho đến khi bạn gia hạn.",
             "button": "Gia hạn gói"
         },
+        "ending": {
+            "heading": "Lần đăng nhập {account} của bạn sắp hết hạn",
+            "body": "Lần đăng nhập này hết hạn vào khoảng {date}. Đăng nhập lại để các coworker của {workspace} tiếp tục chạy.",
+            "button": "Đăng nhập vào {account}"
+        },
         "key": {
             "subject": "{account} đã từ chối khóa của bạn: {count, plural, other {# coworker đã dừng}}",
             "heading": "{account} đã từ chối khóa của bạn",

@@ -187,6 +187,11 @@
             "bodyBackedUp": "在您續訂之前，{workspace} 的同事由備用模型繼續執行。",
             "button": "續訂方案"
         },
+        "ending": {
+            "heading": "您的 {account} 登入即將到期",
+            "body": "登入將在 {date} 前後到期。請重新登入，讓 {workspace} 的同事繼續執行。",
+            "button": "登入 {account}"
+        },
         "key": {
             "subject": "{account} 拒絕了您的金鑰：{count, plural, other {# 位同事已停止}}",
             "heading": "{account} 拒絕了您的金鑰",

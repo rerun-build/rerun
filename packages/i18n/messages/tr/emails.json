@@ -187,6 +187,11 @@
             "bodyBackedUp": "Planı yenileyene kadar {workspace} çalışma alanındaki coworker'lar yedek modellerinizle çalışır.",
             "button": "Planınızı yenileyin"
         },
+        "ending": {
+            "heading": "{account} oturumunuz yakında sona eriyor",
+            "body": "{date} civarında sona eriyor. {workspace} coworker'ları çalışmaya devam etsin diye yeniden oturum açın.",
+            "button": "{account} oturumu aç"
+        },
         "key": {
             "subject": "{account} anahtarınızı reddetti: {count, plural, one {# coworker durdu} other {# coworker durdu}}",
             "heading": "{account} anahtarınızı reddetti",

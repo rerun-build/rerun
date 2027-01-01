@@ -1,13 +1,13 @@
 import { after } from 'next/server'
 import { isRecord } from '@rerun/contracts'
 
-import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
+import { alertEndingSignIn, alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
 import { liftLimitPause, markRunInConversation, recordNotification } from '@/app/api/_services/notification.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
-import { engineAccountSignedOutSchema, engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
+import { engineAccountSignedOutSchema, engineCreatedEventSchema, engineSignInEndingSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
 import { bearerToken } from '@/lib/secure-compare'
 import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook, emitScheduleFiredInConversation } from '@/lib/webhooks/hub-events'
 
@@ -73,6 +73,12 @@ export async function POST(req: Request) {
     if (accountSignedOut.success) {
         // After the response: it reads the accounts on the machine that is waiting for it.
         after(() => alertSignedOutAccounts(engine.workspaceId, accountSignedOut.data.message ?? null))
+        return Response.json({ ok: true }, { status: 202 })
+    }
+
+    const signInEnding = engineSignInEndingSchema.safeParse(body)
+    if (signInEnding.success) {
+        after(() => alertEndingSignIn(engine.workspaceId, signInEnding.data.metadata.connectionId))
         return Response.json({ ok: true }, { status: 202 })
     }
 

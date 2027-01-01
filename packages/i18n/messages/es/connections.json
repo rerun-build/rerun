@@ -281,6 +281,7 @@
         "signInRejected": "Este inicio de sesión fue rechazado. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
         "planEnded": "Esta cuenta de Claude no tiene un plan activo. Los coworkers que la usan están detenidos hasta que lo renueves o inicies sesión con otra cuenta.",
         "renewPlan": "Renovar en claude.ai",
+        "signInEnding": "Esta sesión termina hacia el {date}. Vuelve a iniciar sesión para que tus coworkers sigan.",
         "signInExpired": "Este inicio de sesión caducó. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
         "reconnected": "Tus coworkers vuelven a funcionar",
         "keyRejected": "Esta clave fue rechazada. Los coworkers que la usan están detenidos hasta que pegues una nueva.",

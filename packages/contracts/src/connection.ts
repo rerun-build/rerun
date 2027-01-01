@@ -323,6 +323,13 @@ export function claudeTokenIssue(value: string): ClaudeTokenIssue | null {
 // The end of the Claude sign-in in ms, beside `EXPIRES_AT`, the end of its access token.
 export const CLAUDE_SIGN_IN_ENDS_KEY = 'CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT'
 
+const SIGN_IN_ENDING_MS = 3 * 24 * 60 * 60_000
+
+// Whether a sign-in that still works is in its last days: the person signs in again before it stops.
+export function isSignInEnding({ signInEndsAt, credentialRejected }: { signInEndsAt?: string; credentialRejected: boolean }, now = Date.now()): boolean {
+    return !credentialRejected && !!signInEndsAt && Date.parse(signInEndsAt) - now <= SIGN_IN_ENDING_MS
+}
+
 export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, string[]> = {
     rerun: [],
     anthropic: [],

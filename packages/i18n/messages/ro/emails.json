@@ -187,6 +187,11 @@
             "bodyBackedUp": "Modelele de rezervă duc coworkerii din {workspace} până îl reînnoiți.",
             "button": "Reînnoiți planul"
         },
+        "ending": {
+            "heading": "Conectarea la {account} expiră în curând",
+            "body": "Expiră în jurul datei de {date}. Reconectați-vă pentru a menține în funcțiune coworkerii din {workspace}.",
+            "button": "Conectați-vă la {account}"
+        },
         "key": {
             "subject": "{account} v-a refuzat cheia: {count, plural, one {# coworker oprit} few {# coworkeri opriți} other {# de coworkeri opriți}}",
             "heading": "{account} v-a refuzat cheia",

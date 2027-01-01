@@ -187,6 +187,11 @@
             "bodyBackedUp": "Tus modelos de respaldo llevan a los coworkers de {workspace} hasta que lo renueves.",
             "button": "Renovar tu plan"
         },
+        "ending": {
+            "heading": "Tu sesión en {account} termina pronto",
+            "body": "Termina alrededor del {date}. Vuelve a iniciar sesión para que los coworkers de {workspace} sigan funcionando.",
+            "button": "Iniciar sesión en {account}"
+        },
         "key": {
             "subject": "{account} rechazó tu clave: {count, plural, one {# coworker detenido} other {# coworkers detenidos}}",
             "heading": "{account} rechazó tu clave",

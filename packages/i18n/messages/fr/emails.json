@@ -187,6 +187,11 @@
             "bodyBackedUp": "Vos secours font tourner les coworkers de {workspace} jusqu'à son renouvellement.",
             "button": "Renouveler votre forfait"
         },
+        "ending": {
+            "heading": "Votre connexion {account} expire bientôt",
+            "body": "Elle prend fin vers le {date}. Reconnectez-vous pour que les coworkers de {workspace} continuent de tourner.",
+            "button": "Se connecter à {account}"
+        },
         "key": {
             "subject": "{account} a refusé votre clé : {count, plural, one {# coworker arrêté} other {# coworkers arrêtés}}",
             "heading": "{account} a refusé votre clé",

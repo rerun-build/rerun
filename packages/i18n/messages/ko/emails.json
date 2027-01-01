@@ -187,6 +187,11 @@
             "bodyBackedUp": "요금제를 갱신할 때까지 {workspace}의 동료는 백업 모델로 계속 일해요.",
             "button": "요금제 갱신"
         },
+        "ending": {
+            "heading": "{account} 로그인이 곧 끝나요",
+            "body": "{date}쯤 끝나요. {workspace}의 동료가 계속 일하도록 다시 로그인하세요.",
+            "button": "{account} 로그인"
+        },
         "key": {
             "subject": "{account}에서 키를 거부함: {count, plural, other {동료 #명 중지}}",
             "heading": "{account}에서 키를 거부했어요",

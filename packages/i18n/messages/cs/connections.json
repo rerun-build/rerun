@@ -281,6 +281,7 @@
         "signInRejected": "Toto přihlášení bylo odmítnuto. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
         "planEnded": "Tento účet Claude nemá aktivní tarif. Kolegové, kteří ho používají, stojí, dokud tarif neobnovíš nebo se nepřihlásíš jiným účtem.",
         "renewPlan": "Obnovit na claude.ai",
+        "signInEnding": "Toto přihlášení skončí přibližně {date}. Přihlas se znovu, ať tvoji kolegové pracují dál.",
         "signInExpired": "Platnost tohoto přihlášení vypršela. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
         "reconnected": "Tvoji kolegové zase běží",
         "keyRejected": "Tento klíč byl odmítnut. Kolegové, kteří ho používají, stojí, dokud nevložíš nový.",

@@ -12,6 +12,7 @@ export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 
 // of the account in `message`: the hub releases the conversations a refusal of that provider
 // stopped. `box.connection.signed_out` puts there the provider of an account it signed out while a
 // backup serves its runs, once per sign-out, so the owner still hears it must sign in again.
+// `box.connection.sign_in_ending` names in `metadata.connectionId` one whose sign-in is in its last days.
 // `box.vault.signed_out` tells it a Vault item's token can no longer be refreshed, so the Vault shows
 // the item to reconnect. `agent.run.started`, `agent.schedule.skipped` and
 // `agent.brain.proposed` are news for nobody in the app either: the hub only passes them on to the
@@ -26,6 +27,7 @@ export type NotificationEvent =
     | 'agent.trigger.created'
     | 'box.connection.connected'
     | 'box.connection.signed_out'
+    | 'box.connection.sign_in_ending'
     | 'box.vault.signed_out'
     | 'agent.run.started'
     | 'agent.schedule.skipped'

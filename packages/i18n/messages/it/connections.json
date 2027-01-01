@@ -281,6 +281,7 @@
         "signInRejected": "Questo accesso è stato rifiutato. I coworker che lo usano sono fermi finché non accedi di nuovo.",
         "planEnded": "Questo account Claude non ha un piano attivo. I coworker che lo usano sono fermi finché non lo rinnovi o accedi con un altro account.",
         "renewPlan": "Rinnova su claude.ai",
+        "signInEnding": "Questo accesso scade verso il {date}. Accedi di nuovo per far lavorare i tuoi coworker senza interruzioni.",
         "signInExpired": "Questo accesso è scaduto. I coworker che lo usano sono fermi finché non accedi di nuovo.",
         "reconnected": "I tuoi coworker ripartono",
         "keyRejected": "Questa chiave è stata rifiutata. I coworker che la usano sono fermi finché non ne incolli una nuova.",

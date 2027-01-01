@@ -281,6 +281,7 @@
         "signInRejected": "To logowanie odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
         "planEnded": "To konto Claude nie ma aktywnego planu. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie odnowisz planu lub nie zalogujesz się na inne konto.",
         "renewPlan": "Odnów na claude.ai",
+        "signInEnding": "To logowanie wygaśnie około {date}. Zaloguj się ponownie, aby twoi coworkerzy działali dalej.",
         "signInExpired": "To logowanie wygasło. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
         "reconnected": "Coworkerzy ruszają ponownie",
         "keyRejected": "Ten klucz odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie wkleisz nowego.",

@@ -368,6 +368,7 @@
         "signInRejected": "This sign-in was rejected. Coworkers using it are stopped until you sign in again.",
         "planEnded": "This Claude account has no active plan. Coworkers using it are stopped until you renew it or sign in with another account.",
         "renewPlan": "Renew on claude.ai",
+        "signInEnding": "This sign-in ends around {date}. Sign in again to keep your coworkers running.",
         "signInExpired": "This sign-in expired. Coworkers using it are stopped until you sign in again.",
         "reconnected": "Your coworkers start again",
         "keyRejected": "This key was rejected. Coworkers using it are stopped until you paste a new one.",

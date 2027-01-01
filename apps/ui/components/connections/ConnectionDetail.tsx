@@ -27,8 +27,8 @@ import type { BoxConnection, UpdateBoxConnectionInput } from '@/lib/engine/types
 import { AlertTriangle, CoinsIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
-import { ANTIGRAVITY_FREE_TIER, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, KIMI_NO_PLAN_TIER, RERUN_CONNECTION_ID } from '@rerun/contracts'
-import { shortDate } from '@rerun/i18n/format'
+import { ANTIGRAVITY_FREE_TIER, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, KIMI_NO_PLAN_TIER, RERUN_CONNECTION_ID, isSignInEnding } from '@rerun/contracts'
+import { dayAndMonth, shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -61,7 +61,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
     const tErrors = useTranslations('chatErrors')
     const errorText = useErrorText()
     const [error, setError] = useState<string | null>(null)
-    const rejected = reconnectRequested || connection.credentialRejected
+    const asksSignIn = reconnectRequested || connection.credentialRejected || isSignInEnding(connection)
     const isOpenRouter = connection.provider === 'openrouter'
     const isCustom = connection.provider === 'custom'
     const catalog = catalogFor(connection.provider)
@@ -101,25 +101,25 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
             // against a lineage this token does not belong to.
             const remove = CONNECTION_SATELLITE_KEYS[connection.provider].filter(name => !(name in keys))
             const result = await onUpdateKeys(connection.id, { set: keys, remove })
-            if (result.success && rejected) {
+            if (result.success && asksSignIn) {
                 onReconnected?.()
                 toast.success(connectMethod(connection.provider) === 'key' ? t('detail.keyReplaced') : t('detail.signedInAgain'))
             }
             return result
         },
-        [connection.id, connection.provider, onUpdateKeys, rejected, onReconnected, t]
+        [connection.id, connection.provider, onUpdateKeys, asksSignIn, onReconnected, t]
     )
 
     const signedInAgain = useCallback(
         async (id: string) => {
             const result = await onSignedIn(id)
-            if (result.success && rejected) {
+            if (result.success && asksSignIn) {
                 onReconnected?.()
                 toast.success(t('detail.signedInAgain'))
             }
             return result
         },
-        [onSignedIn, rejected, onReconnected, t]
+        [onSignedIn, asksSignIn, onReconnected, t]
     )
 
     return (
@@ -129,8 +129,8 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 <fieldset disabled={!!readOnlyReason} className="contents space-y-5">
                 {readOnlyReason && <p className="text-xs text-muted-foreground">{t('detail.readOnly', { reason: readOnlyReason })}</p>}
                 {error && <p className="text-[11px] text-destructive">{error}</p>}
-                <SourceAlert connection={connection} credit={credit} reconnectRequested={rejected} onKeys={applyKeys} onSignedIn={signedInAgain} onUseGoogleKey={onUseGoogleKey} />
-                {connection.provider === 'antigravity' && connection.connected && !rejected && <AntigravityRiskAlert onUseKey={onUseGoogleKey} />}
+                <SourceAlert connection={connection} credit={credit} reconnectRequested={asksSignIn} onKeys={applyKeys} onSignedIn={signedInAgain} onUseGoogleKey={onUseGoogleKey} />
+                {connection.provider === 'antigravity' && connection.connected && !asksSignIn && <AntigravityRiskAlert onUseKey={onUseGoogleKey} />}
                 {connection.accountTier?.id === ANTIGRAVITY_FREE_TIER && connection.connected && (
                     <Alert variant="info">
                         <AlertDescription>{t('antigravity.freeTier')}</AlertDescription>
@@ -250,13 +250,14 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
     const method = connectMethod(connection.provider)
     if (method !== 'key') {
         const planEnded = isPlanEnded(connection)
+        const ending = isSignInEnding(connection)
         return (
             <div className="space-y-5">
                 <AlertBlock>
-                    <p className="text-xs">{planEnded ? t('detail.planEnded') : connection.connected ? t('detail.signInRejected') : t('detail.signInExpired')}</p>
+                    <p className="text-xs">{planEnded ? t('detail.planEnded') : !connection.connected ? t('detail.signInExpired') : ending ? t('detail.signInEnding', { date: dayAndMonth(connection.signInEndsAt ?? '', locale) }) : t('detail.signInRejected')}</p>
                     {planEnded && <RenewPlanLink size="sm" />}
                 </AlertBlock>
-                <PlanConnect provider={signInProviderOf(method)} onKeys={onKeys} onSignedIn={onSignedIn} target={{ connectionId: connection.id }} surface="reconnect" lastStep={() => ({ title: t('detail.reconnected') })} onUseKey={onUseGoogleKey} />
+                <PlanConnect provider={signInProviderOf(method)} onKeys={onKeys} onSignedIn={onSignedIn} target={{ connectionId: connection.id }} surface="reconnect" lastStep={() => ({ title: ending ? t('detail.signedInAgain') : t('detail.reconnected') })} onUseKey={onUseGoogleKey} />
             </div>
         )
     }

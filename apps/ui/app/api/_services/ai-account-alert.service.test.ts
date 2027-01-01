@@ -6,7 +6,7 @@ import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@
 import { withServiceRole } from '@/test/service-role'
 import { alertBanner, alertHeadBannerByLocale } from '@/lib/email/board-banner'
 
-import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from './ai-account-alert.service'
+import { alertEndingSignIn, alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from './ai-account-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
 import { loadPresence } from './presence.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
@@ -221,6 +221,45 @@ describe('alertSignedOutAccounts', () => {
         vi.mocked(getAgent).mockImplementation(async (_conn, id) => ({ resolvedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude', servedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude-work' }) as never)
         await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
         expect(sendAccountSignedOutEmail).toHaveBeenLastCalledWith(expect.objectContaining({ coworkers: [], backedUp: true }))
+    })
+})
+
+// RER-2097: Claude ends a sign-in about a month after it was made.
+describe('alertEndingSignIn', () => {
+    const ending = (days: number, patch: object = {}) => connected({ ...connection('conn-claude', 'claude', false), signInEndsAt: new Date(Date.now() + days * 86_400_000).toISOString(), ...patch } as never)
+    beforeEach(() => {
+        tables.workspace_members = [member('ada')]
+    })
+
+    it('tells the admins once, even in the app, and a run that goes through does not make it say it again', async () => {
+        vi.mocked(loadPresence).mockResolvedValue([{ user_id: 'ada', last_seen_at: new Date().toISOString() }])
+        ending(2)
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+        await closeReconnectedAccounts(WORKSPACE_ID, 'claude')
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+
+        expect(sentTo()).toEqual(['ada@acme.io'])
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'ending', account: 'Claude', endsOn: expect.stringMatching(/^\d{1,2} \w+$/), workspaceName: 'Acme', reconnectUrl: expect.stringMatching(/&ai-provider=conn-claude$/) }))
+    })
+
+    it('tells them again about the next sign-in, a month later', async () => {
+        ending(2)
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+        incidents[0].opened_at = new Date(Date.now() - 27 * 86_400_000).toISOString()
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+
+        expect(sentTo()).toEqual(['ada@acme.io', 'ada@acme.io'])
+    })
+
+    it('says nothing once signed in again, already refused, or removed', async () => {
+        ending(27)
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+        ending(2, { credentialRejected: true })
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-claude')
+        ending(2)
+        await alertEndingSignIn(WORKSPACE_ID, 'conn-gone')
+
+        expect(sentTo()).toEqual([])
     })
 })
 

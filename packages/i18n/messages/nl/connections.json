@@ -281,6 +281,7 @@
         "signInRejected": "Deze login is geweigerd. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
         "planEnded": "Dit Claude-account heeft geen actief abonnement. Coworkers die het gebruiken, staan stil tot je het verlengt of met een ander account inlogt.",
         "renewPlan": "Verlengen op claude.ai",
+        "signInEnding": "Deze login verloopt rond {date}. Log opnieuw in om je coworkers draaiende te houden.",
         "signInExpired": "Deze login is verlopen. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
         "reconnected": "Je coworkers gaan weer aan de slag",
         "keyRejected": "Deze sleutel is geweigerd. Coworkers die hem gebruiken, staan stil tot je een nieuwe plakt.",

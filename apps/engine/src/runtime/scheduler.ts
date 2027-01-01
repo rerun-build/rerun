@@ -11,6 +11,7 @@ import { dueAt, isDue } from '../schedules/cron.js'
 import { sweepHealthDataIfDue } from '../health-data/store.js'
 import { sweepMemoriesIfDue } from '../memory/maintenance.js'
 import { maintainBrainIfDue } from '../brain/maintenance.js'
+import { announceEndingSignInsIfDue } from '../connections/claude-sign-in-end.js'
 import { sweepCodexHomesIfDue } from '../connections/codex-sweep.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import { startHeadlessRun } from './headless-run.js'
@@ -234,6 +235,7 @@ async function tick(): Promise<void> {
     void sweepMemoriesIfDue(agentIds)
     void maintainBrainIfDue()
     void sweepCodexHomesIfDue()
+    void announceEndingSignInsIfDue(now.getTime())
     void sweepHealthDataIfDue()
     for (const agentId of agentIds) {
         // A switched-off agent normally has its schedules paused too, so this only catches the

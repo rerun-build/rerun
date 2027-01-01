@@ -117,6 +117,10 @@ export function planName(source: { provider: Provider; name: string }, brand: Br
 // Opens the app on the account to sign in to again: where the email about it leads.
 export const RECONNECT_PARAM = 'reconnect'
 
+// Opens the app on an account as it stands, which asks for a sign-in only if it still needs one: the
+// email about a sign-in that ends soon may be opened once someone has already signed in again.
+export const AI_PROVIDER_PARAM = 'ai-provider'
+
 // The machine names Rerun's keyless connection itself and refuses to rename it, so the name of the
 // brand is put on what the hub reads off it and never sent back.
 export function brandConnection(connection: BoxConnection, brand: Brand): BoxConnection {

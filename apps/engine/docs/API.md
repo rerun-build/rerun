@@ -562,8 +562,8 @@ sign-in on the same account changes nothing. A run that goes through, or a refus
 
 A Claude sign-in ends 27 to 30 days after it was made, however often its token is renewed. The connection
 gives that day as `signInEndsAt` (ISO) when it is known: from the `CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT` key
-(ms) stored with the sign-in, or from what Anthropic announces when it renews the token.
-Once Anthropic refuses to renew the token,
+(ms) stored with the sign-in, or from what Anthropic announces when it renews the token. In the last three
+days the engine sends `box.connection.sign_in_ending` once a day. Once Anthropic refuses to renew the token,
 the connection stays `credentialRejected` until new keys or a renewal that goes through: a run that still
 works on the last access token does not clear it.
 
@@ -2638,6 +2638,7 @@ Events (`src/runtime/notify.ts`):
 - `agent.schedule.created` · `agent.trigger.created`: an automation now exists, whoever made it.
 - `box.connection.connected`: a connection got its credential. `message` is its provider (`claude`, `openai`…): the app takes the conversations a refusal of that provider stopped out of **To handle**.
 - `box.connection.signed_out`: a provider turned an account away (a token revoked, a subscription signed out) and a backup now serves its runs, so no failed run says it. Sent once per sign-out. `message` is its provider: the app asks the admins to sign in again.
+- `box.connection.sign_in_ending`: the sign-in of an account that still works ends within three days. Sent once a day until someone signs in again. `metadata.connectionId` is the connection: the app emails the admins once.
 - `box.vault.signed_out`: a Vault item lost its sign-in: its token was refused or expired with nothing to refresh it.
 
 Payload (`content-type: application/json`):

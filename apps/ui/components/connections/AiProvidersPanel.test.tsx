@@ -3,6 +3,7 @@ import { act, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { dayAndMonth } from '@rerun/i18n/format'
 import type { BoxConnection } from '@/lib/engine/types'
 import type { RerunCredit } from '@/lib/engine/ai-sources'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -119,6 +120,22 @@ describe('AiProvidersPanel', () => {
         render(<AiProvidersPanel initialConnection={{ connectionId: 'claude', reconnect: false }} />)
         expect(container.textContent).toContain('sign-in was rejected')
         expect(container.querySelector('a[href="https://claude.ai/settings/billing"]')).toBeNull()
+    })
+
+    // RER-2097: Claude ends a sign-in after about a month, and every routine on it with it.
+    it('asks to sign in again in the last days of a sign-in that still works, not before', () => {
+        const endingIn = (days: number) => ({ signInEndsAt: new Date(Date.now() + days * 86_400_000).toISOString() })
+        state.claude = endingIn(4)
+        render(<AiProvidersPanel key="early" initialConnection={{ connectionId: 'claude', reconnect: false }} />)
+        expect(container.textContent).toContain('Ready')
+        expect(container.textContent).not.toContain('Sign in again')
+
+        const ending = endingIn(2)
+        state.claude = ending
+        render(<AiProvidersPanel key="ending" initialConnection={{ connectionId: 'claude', reconnect: true }} />)
+        expect(container.textContent).toContain(`This sign-in ends around ${dayAndMonth(ending.signInEndsAt, 'en')}.`)
+        expect(container.textContent).not.toContain('sign-in was rejected')
+        expect(container.textContent).not.toContain('Ready')
     })
 
     it('titles the Rerun page with what its credit really is', () => {

@@ -187,6 +187,11 @@
             "bodyBackedUp": "Dokud ho neobnovíš, kolegy z {workspace} drží v chodu tvoje záložní modely.",
             "button": "Obnovit tarif"
         },
+        "ending": {
+            "heading": "{account}: přihlášení brzy skončí",
+            "body": "Skončí přibližně {date}. Přihlas se znovu, ať kolegové z {workspace} pracují dál.",
+            "button": "Přihlásit se k {account}"
+        },
         "key": {
             "subject": "{account}: klíč odmítnut, {count, plural, one {# kolega stojí} few {# kolegové stojí} many {# kolegy stojí} other {# kolegů stojí}}",
             "heading": "{account}: klíč odmítnut",

@@ -281,6 +281,7 @@
         "signInRejected": "此次登录被拒绝。使用它的同事将停止工作，直到您重新登录。",
         "planEnded": "此 Claude 账户没有有效套餐。使用它的同事将停止工作，直到您续订或使用其他账户登录。",
         "renewPlan": "在 claude.ai 续订",
+        "signInEnding": "此次登录将在 {date} 前后到期。请重新登录，让您的同事继续运行。",
         "signInExpired": "此次登录已过期。使用它的同事将停止工作，直到您重新登录。",
         "reconnected": "您的同事已重新开始工作",
         "keyRejected": "此密钥被拒绝。使用它的同事将停止工作，直到您粘贴新的密钥。",

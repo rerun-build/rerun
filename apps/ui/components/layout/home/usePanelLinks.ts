@@ -2,7 +2,7 @@
 
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { clearSearchParams } from '@/lib/clear-search-params'
-import { RECONNECT_PARAM } from '@/lib/engine/ai-sources'
+import { AI_PROVIDER_PARAM, RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { readSettingsLink } from '@/lib/settings/settings-link'
 import { VAULT_ENTRY_PARAM } from '@/lib/vault/alert'
 import { useSettingsStore } from '@/stores/settings.store'
@@ -30,6 +30,14 @@ export function usePanelLinks() {
         if (!connectionId || loading || !features.aiProviders) return
         useWorkspaceSettingsStore.getState().reconnectAiProvider(connectionId)
         clearSearchParams(RECONNECT_PARAM)
+    }, [searchParams, loading, features.aiProviders])
+
+    // The email about an AI account whose sign-in ends soon links here: the account opens as it stands.
+    useEffect(() => {
+        const connectionId = searchParams.get(AI_PROVIDER_PARAM)
+        if (!connectionId || loading || !features.aiProviders) return
+        useWorkspaceSettingsStore.getState().openAiProvider(connectionId)
+        clearSearchParams(AI_PROVIDER_PARAM)
     }, [searchParams, loading, features.aiProviders])
 
     // A page of Settings in the address (a link, a reload, Forward): it opens there and stays in the

@@ -187,6 +187,11 @@
             "bodyBackedUp": "プランを更新するまで、{workspace}のコワーカーはバックアップモデルで動きます。",
             "button": "プランを更新"
         },
+        "ending": {
+            "heading": "{account}のログインがまもなく終了します",
+            "body": "{date}ごろに終了します。{workspace}のコワーカーを動かし続けるには、再度ログインしてください。",
+            "button": "{account}にログイン"
+        },
         "key": {
             "subject": "{account}がキーを拒否しました：{count, plural, other {#人のコワーカーが停止}}",
             "heading": "{account}がキーを拒否しました",

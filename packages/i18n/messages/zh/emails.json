@@ -187,6 +187,11 @@
             "bodyBackedUp": "在您续订之前，{workspace} 的同事由备用模型继续运行。",
             "button": "续订套餐"
         },
+        "ending": {
+            "heading": "您的 {account} 登录即将到期",
+            "body": "登录将在 {date} 前后到期。请重新登录，让 {workspace} 的同事继续运行。",
+            "button": "登录 {account}"
+        },
         "key": {
             "subject": "{account} 拒绝了您的密钥：{count, plural, other {# 位同事已停止}}",
             "heading": "{account} 拒绝了您的密钥",

@@ -117,6 +117,23 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
+    id: "account-signed-out/ending",
+    group: "AI account stopped",
+    label: "Claude sign-in about to end",
+    element: (
+      <AccountSignedOut
+        kind="ending"
+        account="Claude"
+        coworkers={[]}
+        endsOn="5 January"
+        workspaceName="Acme"
+        reconnectUrl={`${APP_URL}/?reconnect=preview`}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
     id: "account-signed-out/key",
     group: "AI account stopped",
     label: "Key refused, more coworkers than names",

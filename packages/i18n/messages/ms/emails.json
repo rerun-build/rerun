@@ -187,6 +187,11 @@
             "bodyBackedUp": "Model sandaran anda menampung coworker {workspace} sehingga anda memperbaharuinya.",
             "button": "Perbaharui pelan anda"
         },
+        "ending": {
+            "heading": "Log masuk {account} akan tamat",
+            "body": "Ia tamat sekitar {date}. Log masuk semula supaya coworker {workspace} terus berjalan.",
+            "button": "Log masuk ke {account}"
+        },
         "key": {
             "subject": "{account} menolak kunci anda: {count, plural, other {# coworker terhenti}}",
             "heading": "{account} menolak kunci anda",

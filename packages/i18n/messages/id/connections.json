@@ -281,6 +281,7 @@
         "signInRejected": "Proses masuk ini ditolak. Coworker yang memakainya dihentikan sampai Anda masuk lagi.",
         "planEnded": "Akun Claude ini tidak punya paket aktif. Coworker yang memakainya dihentikan sampai Anda memperpanjangnya atau masuk dengan akun lain.",
         "renewPlan": "Perpanjang di claude.ai",
+        "signInEnding": "Sesi masuk ini berakhir sekitar {date}. Masuk lagi agar coworker Anda tetap berjalan.",
         "signInExpired": "Sesi masuk ini kedaluwarsa. Coworker yang memakainya dihentikan sampai Anda masuk lagi.",
         "reconnected": "Coworker Anda mulai lagi",
         "keyRejected": "Kunci ini ditolak. Coworker yang memakainya dihentikan sampai Anda menempel kunci baru.",

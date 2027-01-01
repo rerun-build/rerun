@@ -7,7 +7,7 @@ import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
 import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { CLAUDE_BILLING_URL, RERUN_CONNECTION_ID, addableProviderSchema, planLimitTone } from '@rerun/contracts'
+import { CLAUDE_BILLING_URL, RERUN_CONNECTION_ID, addableProviderSchema, isSignInEnding, planLimitTone } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -69,7 +69,7 @@ export function SourceStatus({ source, credit }: { source: BoxConnection; credit
             </Badge>
         )
     }
-    if (!source.connected || source.credentialRejected) {
+    if (!source.connected || source.credentialRejected || isSignInEnding(source)) {
         const signsIn = connectMethod(source.provider) !== 'key'
         return (
             <Badge size="xs" tone="orange" className="shrink-0">

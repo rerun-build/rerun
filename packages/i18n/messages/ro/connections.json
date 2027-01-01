@@ -281,6 +281,7 @@
         "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
         "planEnded": "Acest cont Claude nu are un plan activ. Coworkerii care îl folosesc sunt opriți până îl reînnoiți sau vă conectați cu alt cont.",
         "renewPlan": "Reînnoiți pe claude.ai",
+        "signInEnding": "Conectarea expiră în jurul datei de {date}. Reconectați-vă pentru a nu vă opri coworkerii.",
         "signInExpired": "Această conectare a expirat. Coworkerii care o folosesc sunt opriți până vă reconectați.",
         "reconnected": "Coworkerii pornesc din nou",
         "keyRejected": "Această cheie a fost respinsă. Coworkerii care o folosesc sunt opriți până lipiți una nouă.",

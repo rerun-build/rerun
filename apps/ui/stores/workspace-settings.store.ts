@@ -14,6 +14,7 @@ type WorkspaceSettingsState = {
     focus: PanelFocus | null
     openWorkspacePanel: (panel: WorkspaceDialogPanel) => void
     openAiProviders: (section?: AiSection) => void
+    openAiProvider: (connectionId: string) => void
     reconnectAiProvider: (connectionId: string) => void
     addAiProvider: (provider: Exclude<Provider, 'rerun'>) => void
     openKnowledgeBase: (tab: KnowledgeBaseTab, table?: string, view?: string) => void
@@ -42,6 +43,7 @@ export const useWorkspaceSettingsStore = create<WorkspaceSettingsState>(set => (
     // The menu never deep-links, so opening from it clears whatever a previous caller asked for.
     openWorkspacePanel: panel => set(openPanel(panel)),
     openAiProviders: section => set({ panel: 'ai_providers', focus: section ? { aiSection: section } : null }),
+    openAiProvider: connectionId => set({ panel: 'ai_providers', focus: { connectionId } }),
     reconnectAiProvider: connectionId => set({ panel: 'ai_providers', focus: { connectionId, reconnect: true } }),
     addAiProvider: provider => set({ panel: 'ai_providers', focus: { addProvider: provider } }),
     openKnowledgeBase: (tab, table, view) => set({ panel: 'knowledge_base', focus: { tab, table, view } }),

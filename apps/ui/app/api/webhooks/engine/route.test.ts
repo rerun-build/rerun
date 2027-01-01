@@ -1,7 +1,7 @@
 import { afterResponse } from './route.test-mocks'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { alertSignedOutAccounts } from '@/app/api/_services/ai-account-alert.service'
+import { alertEndingSignIn, alertSignedOutAccounts } from '@/app/api/_services/ai-account-alert.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { sendNotificationEmail } from '@rerun/cloud/email'
 import { captureServer } from '@rerun/analytics/server'
@@ -102,6 +102,18 @@ describe('POST /api/webhooks/engine', () => {
             expect(response.status).toBe(202)
             expect(db.writes('notifications')).toEqual([])
             expect(alertSignedOutAccounts).toHaveBeenCalledWith(WORKSPACE_ID, 'claude')
+        })
+    })
+
+    // RER-2097: nothing failed yet, the admins have a few days to sign in again.
+    describe('an AI account whose sign-in is about to end', () => {
+        it('tells the admins about that account, without storing a notification', async () => {
+            const response = await POST(request({ event: 'box.connection.sign_in_ending', kind: 'info', agentId: null, message: 'claude', metadata: { connectionId: 'conn-1' } }))
+            await afterResponse()
+
+            expect(response.status).toBe(202)
+            expect(db.writes('notifications')).toEqual([])
+            expect(alertEndingSignIn).toHaveBeenCalledWith(WORKSPACE_ID, 'conn-1')
         })
     })
 

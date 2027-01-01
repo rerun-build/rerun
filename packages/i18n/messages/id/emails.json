@@ -187,6 +187,11 @@
             "bodyBackedUp": "Model cadangan Anda menopang coworker di {workspace} sampai Anda memperpanjangnya.",
             "button": "Perpanjang paket Anda"
         },
+        "ending": {
+            "heading": "Sesi masuk {account} Anda segera berakhir",
+            "body": "Sesi berakhir sekitar {date}. Masuk lagi agar coworker di {workspace} tetap berjalan.",
+            "button": "Masuk ke {account}"
+        },
         "key": {
             "subject": "{account} menolak kunci Anda: {count, plural, other {# coworker berhenti}}",
             "heading": "{account} menolak kunci Anda",

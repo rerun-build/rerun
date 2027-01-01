@@ -239,6 +239,10 @@ export const engineVaultSignedOutSchema = z.object({ event: z.literal('box.vault
 // fails, so only this says the account needs a new sign-in. `message` is its provider.
 export const engineAccountSignedOutSchema = z.object({ event: z.literal('box.connection.signed_out'), message: z.string().nullable().optional() })
 
+// An AI account that still works, whose sign-in ends within days whatever is done with it (Claude's
+// lasts about a month). Sent every day until someone signs in again.
+export const engineSignInEndingSchema = z.object({ event: z.literal('box.connection.sign_in_ending'), metadata: z.object({ connectionId: z.string().min(1) }) })
+
 // What a box tells the hub only so the workspace's outgoing webhooks hear of it: a run that started,
 // a schedule that could not start, a change proposed to the Brain. Nothing is stored nor shown.
 export const engineWebhookEventSchema = z.object({

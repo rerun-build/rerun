@@ -187,6 +187,11 @@
             "bodyBackedUp": "Seus modelos de reserva mantêm os coworkers de {workspace} rodando até você renovar o plano.",
             "button": "Renovar seu plano"
         },
+        "ending": {
+            "heading": "Seu login no {account} termina em breve",
+            "body": "Ele termina por volta de {date}. Entre de novo para manter os coworkers de {workspace} rodando.",
+            "button": "Entrar no {account}"
+        },
         "key": {
             "subject": "{account} recusou sua chave: {count, plural, one {# coworker parado} other {# coworkers parados}}",
             "heading": "{account} recusou sua chave",

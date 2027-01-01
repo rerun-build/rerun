@@ -187,6 +187,11 @@
             "bodyBackedUp": "Do czasu odnowienia coworkerzy z {workspace} działają na twoich modelach zapasowych.",
             "button": "Odnów plan"
         },
+        "ending": {
+            "heading": "{account}: logowanie wkrótce wygaśnie",
+            "body": "Wygaśnie około {date}. Zaloguj się ponownie, aby coworkerzy z {workspace} działali dalej.",
+            "button": "Zaloguj się do {account}"
+        },
         "key": {
             "subject": "{account}: klucz odrzucony, {count, plural, one {# coworker stoi} few {# coworkerzy stoją} many {# coworkerów stoi} other {# coworkera stoi}}",
             "heading": "{account}: twój klucz został odrzucony",

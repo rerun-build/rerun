@@ -281,6 +281,7 @@
         "signInRejected": "Bu giriş reddedildi. Bunu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "planEnded": "Bu Claude hesabının etkin bir planı yok. Siz planı yenileyene veya başka bir hesapla giriş yapana kadar bunu kullanan coworker'lar durduruldu.",
         "renewPlan": "claude.ai'de yenileyin",
+        "signInEnding": "Bu giriş {date} civarında sona eriyor. Coworker'larınızın çalışmaya devam etmesi için yeniden giriş yapın.",
         "signInExpired": "Bu girişin süresi doldu. Bunu kullanan coworker'lar siz yeniden giriş yapana kadar durduruldu.",
         "reconnected": "Coworker'larınız yeniden başlıyor",
         "keyRejected": "Bu anahtar reddedildi. Bunu kullanan coworker'lar siz yenisini yapıştırana kadar durduruldu.",

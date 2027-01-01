@@ -13,7 +13,7 @@ vi.mock('@/app/api/_services/presence.service', () => ({ loadPresence: vi.fn().m
 vi.mock('@rerun/cloud/email', () => ({ sendNotificationEmail: vi.fn(), BANNER_WARM_INLINE_MS: 0, alertBanner: vi.fn(async () => undefined), emailPortrait: vi.fn(async () => undefined), buildUnsubscribeUrl: (userId: string) => `https://app.rerun.build/unsubscribe?u=${userId}`, pushNotification: vi.fn() }))
 vi.mock('@/lib/og/alert-crew', () => ({ coworkerAlertBoard: vi.fn(async () => null) }))
 vi.mock('@/app/api/_services/vault-alert.service', () => ({ alertLostVaultEntry: vi.fn() }))
-vi.mock('@/app/api/_services/ai-account-alert.service', () => ({ alertSignedOutAccounts: vi.fn(), closeReconnectedAccounts: vi.fn(), releaseSignedOutSessions: vi.fn() }))
+vi.mock('@/app/api/_services/ai-account-alert.service', () => ({ alertEndingSignIn: vi.fn(), alertSignedOutAccounts: vi.fn(), closeReconnectedAccounts: vi.fn(), releaseSignedOutSessions: vi.fn() }))
 vi.mock('@rerun/cloud/engines', () => ({ claimPoolEngine: vi.fn() }))
 const afterTasks: Promise<unknown>[] = []
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => Promise<unknown>) => void afterTasks.push(task()) }))

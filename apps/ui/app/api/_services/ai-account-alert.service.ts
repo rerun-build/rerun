@@ -1,12 +1,13 @@
 import 'server-only'
-import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type Provider } from '@rerun/contracts'
+import { isSignInEnding, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type Brand, type Provider } from '@rerun/contracts'
+import { dayAndMonth } from '@rerun/i18n/format'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { alertBanner, alertHeadBannerByLocale, BANNER_WARM_BACKGROUND_MS } from '@/lib/email/board-banner'
-import { PLAN_PROVIDERS, planName, RECONNECT_PARAM } from '@/lib/engine/ai-sources'
+import { AI_PROVIDER_PARAM, PLAN_PROVIDERS, planName, RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
@@ -28,6 +29,9 @@ type Client = SupabaseClient<Database>
 const FORGOTTEN_AFTER_MS = 30 * 24 * 60 * 60_000
 // Each coworker's model is one request to the machine, which has runs of its own to serve.
 const AGENTS_AT_A_TIME = 6
+
+// A sign-in lasts about a month: the warning about the next one is another warning.
+const ENDING_FORGOTTEN_AFTER_MS = 14 * 24 * 60 * 60_000
 
 const alertKeyPrefix = (workspaceId: number) => `workspace:${workspaceId}:ai-account:`
 
@@ -71,7 +75,7 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
             coworkers: stopped.map(agent => agent.name),
             backedUp,
             workspaceName: workspace?.name ?? null,
-            reconnectUrl: `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspaceId}&${RECONNECT_PARAM}=${encodeURIComponent(connection.id)}`,
+            reconnectUrl: accountUrl(brand, workspaceId, RECONNECT_PARAM, connection.id),
             boardUrl,
             headUrl: await headFor?.(locale),
             unsubscribeUrl,
@@ -79,6 +83,49 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
             brand,
         }),
     )
+}
+
+const accountUrl = (brand: Brand, workspaceId: number, param: typeof RECONNECT_PARAM | typeof AI_PROVIDER_PARAM, connectionId: string) => `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspaceId}&${param}=${encodeURIComponent(connectionId)}`
+
+/**
+ * The sign-in of an account ends within days: the admins hear once, in time to sign in again before
+ * its coworkers stop. Under a key of its own, which a run that goes through does not close, and even
+ * to an admin who has the app open: nothing on their screen has stopped.
+ */
+export async function alertEndingSignIn(workspaceId: number, connectionId: string): Promise<void> {
+    try {
+        const engine = await findWorkspaceEngine(workspaceId)
+        if (!engine) return
+        const connection = (await listConnections(engine.conn)).connections.find(({ id }) => id === connectionId)
+        const endsAt = connection?.signInEndsAt
+        if (!endsAt || !isSignInEnding(connection)) return
+
+        const supabase = createServiceRoleClient()
+        const brand = await workspaceBrand(workspaceId)
+        const alert = { workspaceId, permission: 'ai.providers' as const, key: `workspace:${workspaceId}:ai-sign-in-ending:${connectionId}`, reopenAfterMs: ENDING_FORGOTTEN_AFTER_MS, brand }
+        const adminIds = await adminsToAlert(supabase, alert)
+        if (!adminIds.length) return
+
+        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId })
+        const headFor = alertHeadBannerByLocale({ subject: { provider: connection.provider }, state: 'notice' }, { brand, workspaceId }, BANNER_WARM_BACKGROUND_MS)
+        await sendAlert(supabase, alert, adminIds, async ({ to, locale, unsubscribeUrl }) =>
+            sendAccountSignedOutEmail({
+                to,
+                kind: 'ending',
+                account: planName(connection),
+                coworkers: [],
+                endsOn: dayAndMonth(endsAt, locale),
+                workspaceName: workspace?.name ?? null,
+                reconnectUrl: accountUrl(brand, workspaceId, AI_PROVIDER_PARAM, connectionId),
+                headUrl: await headFor(locale),
+                unsubscribeUrl,
+                locale,
+                brand,
+            }),
+        )
+    } catch (err) {
+        console.error('[ai-account] failed to warn about a sign-in that ends', workspaceId, err)
+    }
 }
 
 const isSubscription = (provider: Provider) => (PLAN_PROVIDERS as Provider[]).includes(provider)

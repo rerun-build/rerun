@@ -187,6 +187,11 @@
             "bodyBackedUp": "Deine Ersatzmodelle übernehmen die Coworker von {workspace}, bis du ihn verlängerst.",
             "button": "Tarif verlängern"
         },
+        "ending": {
+            "heading": "Deine Anmeldung bei {account} endet bald",
+            "body": "Sie endet um den {date}. Melde dich neu an, damit die Coworker von {workspace} weiterlaufen.",
+            "button": "Bei {account} anmelden"
+        },
         "key": {
             "subject": "{account} hat deinen Schlüssel abgelehnt: {count, plural, one {# Coworker gestoppt} other {# Coworker gestoppt}}",
             "heading": "{account} hat deinen Schlüssel abgelehnt",

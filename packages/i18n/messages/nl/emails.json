@@ -187,6 +187,11 @@
             "bodyBackedUp": "Je back-upmodellen houden de coworkers van {workspace} draaiende tot je het verlengt.",
             "button": "Je abonnement verlengen"
         },
+        "ending": {
+            "heading": "Je login bij {account} verloopt binnenkort",
+            "body": "Hij verloopt rond {date}. Log opnieuw in om de coworkers van {workspace} draaiende te houden.",
+            "button": "Inloggen bij {account}"
+        },
         "key": {
             "subject": "{account} heeft je sleutel geweigerd: {count, plural, one {# coworker gestopt} other {# coworkers gestopt}}",
             "heading": "{account} heeft je sleutel geweigerd",

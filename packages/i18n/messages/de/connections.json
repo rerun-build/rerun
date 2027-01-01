@@ -281,6 +281,7 @@
         "signInRejected": "Diese Anmeldung wurde abgelehnt. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "planEnded": "Dieses Claude-Konto hat keinen aktiven Tarif. Coworker, die es nutzen, sind gestoppt, bis du ihn verlängerst oder dich mit einem anderen Konto anmeldest.",
         "renewPlan": "Auf claude.ai verlängern",
+        "signInEnding": "Diese Anmeldung endet um den {date}. Melde dich neu an, damit deine Coworker weiterlaufen.",
         "signInExpired": "Diese Anmeldung ist abgelaufen. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "reconnected": "Deine Coworker legen wieder los",
         "keyRejected": "Dieser Schlüssel wurde abgelehnt. Coworker, die ihn nutzen, sind gestoppt, bis du einen neuen einfügst.",
