@@ -39,13 +39,15 @@ The coworkers also share the machine's memory, processors and disk. What happens
 
 Rerun backs up the machine of every paid workspace each night: the coworkers, their memories, skills and sessions, the files, the shared database and the Vault. A backup is encrypted and stored away from the machine.
 
-- It is taken during the night of your time zone, at 02:00 UTC until Rerun knows it. The coworkers pause while it is taken, usually less than a minute, and a coworker in the middle of a run is never cut off: the backup waits for the run to end.
-- When your coworkers work through the whole night, the backup is taken the next day, at the first moment none of them is running.
-- While it is taken, the board says so in a card in its middle, with when your coworkers come back (from how long the last backup took), and the Home of the mobile app shows the same in a banner. A message you write meanwhile stays in the composer: you send it once the machine is back. An engine update and a restart show the same way, without a time when Rerun cannot tell it.
+- It is taken during the night of your time zone, at 02:00 UTC until Rerun knows it. Your coworkers keep working while it is taken, the ones in the middle of a run included: it holds the machine as it was when the backup started.
+- When the night's backup could not be taken, it is taken the next day.
+- While it is taken, a ring fills up around the logo of the workspace, and a line over the composer says how long is left (from how long the last backup took), on the web and in the mobile app. You can write to your coworkers meanwhile.
 - A drive a coworker mounts on the machine (pCloud, Google Drive, Dropbox…) is not in the backup: its files stay on that service.
 - Each backup is kept for 7 days, and the one of the night from Saturday to Sunday for 4 weeks.
 - A workspace in its trial or paused is not backed up. A paused workspace is saved once, for 90 days: see [Cancelling](/billing#cancelling).
 - The backups are not in the app. If something went wrong on your machine, write to [help@rerun.build](mailto:help@rerun.build) and we restore it.
+
+An engine update and a restart do stop your coworkers for a moment. The board says so in a card in its middle, and the Home of the mobile app in a banner. A message you write meanwhile stays in the composer: you send it once the machine is back.
 
 A self-hosted Rerun backs up nothing on its own: see [Backups](/self-host/servers#backups).
 

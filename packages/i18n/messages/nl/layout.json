@@ -98,7 +98,6 @@
                 "memory": "Geheugen krap",
                 "disk": "Schijf raakt vol",
                 "full": "Volledig belast",
-                "backup": "Back-up bezig",
                 "updating": "Wordt bijgewerkt",
                 "restarting": "Herstart",
                 "archived": "Gearchiveerd",
@@ -458,11 +457,13 @@
             "failed": "We helpen een handje, kom zo even terug"
         }
     },
+    "machineBackup": {
+        "running": "Back-up bezig",
+        "left": "nog {minutes} min",
+        "almostDone": "Bijna klaar",
+        "done": "Back-up klaar"
+    },
     "machineState": {
-        "backup": {
-            "title": "Nachtelijke back-up bezig",
-            "description": "Je coworkers slapen terwijl hun data wordt opgeslagen."
-        },
         "updating": {
             "title": "Je machine wordt bijgewerkt",
             "description": "Je coworkers krijgen de nieuwste engine."
@@ -488,7 +489,6 @@
         "etaUnknown": "Over een paar minuten terug",
         "reactivate": "Heractiveren",
         "tile": {
-            "backup": "Slaapt tijdens de back-up",
             "updating": "Slaapt tijdens de update",
             "restarting": "Wordt wakker na de herstart",
             "archived": "Gearchiveerd met de machine",

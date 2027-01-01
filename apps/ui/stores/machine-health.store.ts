@@ -1,4 +1,4 @@
-import type { MachineReading, MachineResources, MachineRestartState, MachineTransitionView, MachineUpdate } from '@rerun/contracts'
+import type { MachineBackupView, MachineReading, MachineResources, MachineRestartState, MachineTransitionView, MachineUpdate } from '@rerun/contracts'
 import { create } from 'zustand'
 
 import { readBootPart } from '@/lib/boot/read-boot-part'
@@ -6,6 +6,8 @@ import { RESTARTING, transitionView } from '@/lib/machine/machine-transition'
 
 // How long the board says the machine is back before it gets out of the way.
 const BACK_MS = 5_000
+// How long the app says the backup is done.
+const BACKED_UP_MS = 4_000
 
 let backTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -22,16 +24,19 @@ type MachineHealth = {
 }
 
 // `back`: a transition just ended, for the moment the board says the machine is back.
+// `backup`: the one the machine sends while its engine keeps answering, then the moment that says it is done.
 // `machine`: its size and how full its host last saw it, read for the workspace menu, with the
 // workspace it was read for.
 type MachineHealthState = MachineHealth & {
     back: boolean
+    backup: MachineBackupView | null
     machine: { workspaceId: number; reading: MachineReading | null } | null
     // The question every "Update workspace" button opens before the machine restarts.
     confirmingUpdate: boolean
     confirmingRestart: boolean
     setMachineHealth: (health: MachineHealth) => void
     markBack: () => void
+    showBackup: (backup: MachineBackupView | null) => void
     refreshMachine: (workspaceId: number) => Promise<void>
     setConfirmingUpdate: (open: boolean) => void
     markUpdateWaiting: () => void
@@ -39,11 +44,12 @@ type MachineHealthState = MachineHealth & {
     markRestart: (state: MachineRestartState | null) => void
 }
 
-export const useMachineHealthStore = create<MachineHealthState>(set => ({
+export const useMachineHealthStore = create<MachineHealthState>((set, get) => ({
     resources: null,
     saturated: false,
     transition: null,
     back: false,
+    backup: null,
     machine: null,
     update: null,
     confirmingUpdate: false,
@@ -55,6 +61,10 @@ export const useMachineHealthStore = create<MachineHealthState>(set => ({
         if (backTimer) clearTimeout(backTimer)
         set({ back: true })
         backTimer = setTimeout(() => set({ back: false }), BACK_MS)
+    },
+    showBackup: backup => {
+        if (backup === 'done' && get().backup !== 'done') setTimeout(() => set(state => (state.backup === 'done' ? { backup: null } : {})), BACKED_UP_MS)
+        set({ backup })
     },
     refreshMachine: async workspaceId => set({ machine: { workspaceId, reading: await readBootPart('machine') } }),
     setConfirmingUpdate: confirmingUpdate => set({ confirmingUpdate }),

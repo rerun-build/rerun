@@ -262,11 +262,13 @@
             "failed": "こちらで対応しています。少し後にもう一度お越しください"
         }
     },
+    "machineBackup": {
+        "running": "バックアップ中",
+        "left": "残り{minutes}分",
+        "almostDone": "まもなく完了",
+        "done": "バックアップ完了"
+    },
     "machineState": {
-        "backup": {
-            "title": "夜間バックアップ中",
-            "description": "データを保存する間、コワーカーは眠っています。"
-        },
         "updating": {
             "title": "マシンを更新中",
             "description": "コワーカーが最新のエンジンを受け取ります。"
@@ -291,7 +293,6 @@
         "etaSoon": "まもなく復帰します",
         "etaUnknown": "数分で復帰します",
         "tile": {
-            "backup": "バックアップ中は休止中",
             "updating": "更新中は休止中",
             "restarting": "再起動後に起動中",
             "archived": "マシンと一緒にアーカイブ済み",

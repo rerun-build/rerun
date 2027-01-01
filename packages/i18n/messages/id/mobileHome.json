@@ -262,11 +262,13 @@
             "failed": "Kami sedang membantunya, kembali sebentar lagi"
         }
     },
+    "machineBackup": {
+        "running": "Mencadangkan",
+        "left": "{minutes} mnt lagi",
+        "almostDone": "Hampir selesai",
+        "done": "Sudah dicadangkan"
+    },
     "machineState": {
-        "backup": {
-            "title": "Pencadangan malam sedang berjalan",
-            "description": "Coworker Anda tidur selagi datanya disimpan."
-        },
         "updating": {
             "title": "Memperbarui mesin Anda",
             "description": "Coworker Anda mendapatkan engine terbaru."
@@ -291,7 +293,6 @@
         "etaSoon": "Kembali sebentar lagi",
         "etaUnknown": "Kembali dalam beberapa menit",
         "tile": {
-            "backup": "Tidur selama pencadangan",
             "updating": "Tidur selama pembaruan",
             "restarting": "Bangun setelah dimulai ulang",
             "archived": "Diarsipkan bersama mesin",

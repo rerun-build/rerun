@@ -98,7 +98,6 @@
                 "memory": "Memori sempit",
                 "disk": "Cakera hampir penuh",
                 "full": "Kapasiti penuh",
-                "backup": "Membuat sandaran",
                 "updating": "Mengemas kini",
                 "restarting": "Memulakan semula",
                 "archived": "Diarkibkan",
@@ -458,11 +457,13 @@
             "failed": "Kami sedang membantunya, kembali sebentar lagi"
         }
     },
+    "machineBackup": {
+        "running": "Sedang menyandarkan",
+        "left": "{minutes} min lagi",
+        "almostDone": "Hampir siap",
+        "done": "Sudah disandarkan"
+    },
     "machineState": {
-        "backup": {
-            "title": "Sandaran malam sedang berjalan",
-            "description": "Coworker anda tidur sementara data mereka disimpan."
-        },
         "updating": {
             "title": "Mengemas kini mesin anda",
             "description": "Coworker anda mendapat enjin terkini."
@@ -488,7 +489,6 @@
         "etaUnknown": "Kembali dalam beberapa minit",
         "reactivate": "Aktifkan semula",
         "tile": {
-            "backup": "Tidur semasa sandaran",
             "updating": "Tidur semasa kemas kini",
             "restarting": "Bangun selepas dimulakan semula",
             "archived": "Diarkibkan bersama mesin",

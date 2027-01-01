@@ -339,7 +339,6 @@
             "memory": "記憶體吃緊",
             "disk": "磁碟將滿",
             "full": "滿載",
-            "backup": "正在備份",
             "updating": "正在更新",
             "restarting": "正在重新啟動",
             "archived": "已封存",

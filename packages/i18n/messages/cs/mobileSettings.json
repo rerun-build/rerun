@@ -339,7 +339,6 @@
             "memory": "Málo paměti",
             "disk": "Disk se plní",
             "full": "Plné vytížení",
-            "backup": "Zálohování",
             "updating": "Aktualizace",
             "restarting": "Restartování",
             "archived": "Archivovaný",

@@ -170,7 +170,6 @@
                 "memory": "Memory tight",
                 "disk": "Disk filling up",
                 "full": "At full capacity",
-                "backup": "Backing up",
                 "updating": "Updating",
                 "restarting": "Restarting",
                 "archived": "Archived",
@@ -530,11 +529,13 @@
             "failed": "We're giving it a hand, come back in a moment"
         }
     },
+    "machineBackup": {
+        "running": "Backing up",
+        "left": "{minutes} min left",
+        "almostDone": "Almost done",
+        "done": "Backed up"
+    },
     "machineState": {
-        "backup": {
-            "title": "Nightly backup in progress",
-            "description": "Your coworkers sleep while their data is saved."
-        },
         "updating": {
             "title": "Updating your machine",
             "description": "Your coworkers get the latest engine."
@@ -560,7 +561,6 @@
         "etaUnknown": "Back within minutes",
         "reactivate": "Reactivate",
         "tile": {
-            "backup": "Asleep during the backup",
             "updating": "Asleep during the update",
             "restarting": "Waking up after the restart",
             "archived": "Archived with the machine",

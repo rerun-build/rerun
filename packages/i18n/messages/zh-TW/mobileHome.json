@@ -262,11 +262,13 @@
             "failed": "我們正在處理，請稍後再回來"
         }
     },
+    "machineBackup": {
+        "running": "正在備份",
+        "left": "還剩 {minutes} 分鐘",
+        "almostDone": "即將完成",
+        "done": "已備份"
+    },
     "machineState": {
-        "backup": {
-            "title": "正在進行夜間備份",
-            "description": "備份資料時，你的同事正在休眠。"
-        },
         "updating": {
             "title": "正在更新你的機器",
             "description": "你的同事將取得最新引擎。"
@@ -291,7 +293,6 @@
         "etaSoon": "稍後恢復",
         "etaUnknown": "幾分鐘內恢復",
         "tile": {
-            "backup": "備份期間休眠",
             "updating": "更新期間休眠",
             "restarting": "重新啟動後正在醒來",
             "archived": "隨機器一起封存",

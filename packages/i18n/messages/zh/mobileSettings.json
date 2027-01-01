@@ -339,7 +339,6 @@
             "memory": "内存紧张",
             "disk": "磁盘将满",
             "full": "满负荷",
-            "backup": "正在备份",
             "updating": "正在更新",
             "restarting": "正在重启",
             "archived": "已归档",

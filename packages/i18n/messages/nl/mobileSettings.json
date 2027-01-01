@@ -339,7 +339,6 @@
             "memory": "Geheugen krap",
             "disk": "Schijf raakt vol",
             "full": "Volledig belast",
-            "backup": "Back-up bezig",
             "updating": "Wordt bijgewerkt",
             "restarting": "Herstart",
             "archived": "Gearchiveerd",

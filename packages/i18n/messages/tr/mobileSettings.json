@@ -339,7 +339,6 @@
             "memory": "Bellek dar",
             "disk": "Disk doluyor",
             "full": "Tam kapasite",
-            "backup": "Yedekleniyor",
             "updating": "Güncelleniyor",
             "restarting": "Yeniden başlatılıyor",
             "archived": "Arşivlendi",

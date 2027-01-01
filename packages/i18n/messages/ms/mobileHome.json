@@ -262,11 +262,13 @@
             "failed": "Kami sedang membantunya, kembali sebentar lagi"
         }
     },
+    "machineBackup": {
+        "running": "Sedang menyandarkan",
+        "left": "{minutes} min lagi",
+        "almostDone": "Hampir siap",
+        "done": "Sudah disandarkan"
+    },
     "machineState": {
-        "backup": {
-            "title": "Sandaran malam sedang berjalan",
-            "description": "Coworker anda tidur sementara data mereka disimpan."
-        },
         "updating": {
             "title": "Mengemas kini mesin anda",
             "description": "Coworker anda mendapat enjin terkini."
@@ -291,7 +293,6 @@
         "etaSoon": "Kembali sebentar lagi",
         "etaUnknown": "Kembali dalam beberapa minit",
         "tile": {
-            "backup": "Tidur semasa sandaran",
             "updating": "Tidur semasa kemas kini",
             "restarting": "Bangun selepas dimulakan semula",
             "archived": "Diarkibkan bersama mesin",

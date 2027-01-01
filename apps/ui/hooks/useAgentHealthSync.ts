@@ -7,7 +7,7 @@ import { isIdle } from '@/lib/notifications/presence'
 import { translated } from '@/lib/i18n/toast-text'
 import { useBoardStore } from '@/stores/board.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
-import { settleMachineTransition, type AgentHealthResult } from '@rerun/contracts'
+import { settleMachineBackup, settleMachineTransition, type AgentHealthResult } from '@rerun/contracts'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 
@@ -40,7 +40,7 @@ export function useAgentHealthSync(workspaceId: number | undefined) {
             if (!res.ok) return
             const { statuses, links, spaceIds, machine } = (await res.json()) as AgentHealthResult
             if (machine) applyMachineHealth(machine, restartStrikes)
-            else useMachineHealthStore.setState({ update: null, restartWaiting: false, foremanWorking: false })
+            else useMachineHealthStore.setState({ backup: null, update: null, restartWaiting: false, foremanWorking: false })
             const { agents, agentOnlineMap, agentEngineBusyMap, setAgentOnline, setAgentEngineBusy, setLiveLinks } = useBoardStore.getState()
 
             setLiveLinks(links)
@@ -87,7 +87,7 @@ export function useAgentHealthSync(workspaceId: number | undefined) {
     useVisibleInterval(tick, POLL_INTERVAL)
 }
 
-// A first unexplained silence keeps what the board already said (nothing, or the backup that just
+// A first unexplained silence keeps what the board already said (nothing, or the update that just
 // ended), and only the engine answering again says the machine is back.
 function applyMachineHealth(machine: NonNullable<AgentHealthResult['machine']>, restartStrikes: { current: number }) {
     const store = useMachineHealthStore.getState()
@@ -97,6 +97,7 @@ function applyMachineHealth(machine: NonNullable<AgentHealthResult['machine']>, 
     const transition = settled.transition
     const wasAway = store.transition !== null
     store.setMachineHealth({ resources: machine.resources, saturated: machine.saturated, transition, update: machine.update ?? null, restartWaiting: machine.restart === 'waiting', foremanWorking: machine.foremanWorking })
+    store.showBackup(settleMachineBackup(machine.backup ?? null, store.backup))
     if (wasAway && !reading && !machine.saturated) {
         store.markBack()
         reloadUnreadAgentContexts()

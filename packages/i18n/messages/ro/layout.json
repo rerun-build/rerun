@@ -98,7 +98,6 @@
                 "memory": "Memorie la limită",
                 "disk": "Disc aproape plin",
                 "full": "La capacitate maximă",
-                "backup": "Backup în curs",
                 "updating": "Se actualizează",
                 "restarting": "Repornește",
                 "archived": "Arhivată",
@@ -458,11 +457,13 @@
             "failed": "Îi dăm o mână de ajutor, reveniți în câteva clipe"
         }
     },
+    "machineBackup": {
+        "running": "Se face o copie",
+        "left": "încă {minutes} min",
+        "almostDone": "Aproape gata",
+        "done": "Copie făcută"
+    },
     "machineState": {
-        "backup": {
-            "title": "Copie de siguranță nocturnă în curs",
-            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
-        },
         "updating": {
             "title": "Se actualizează mașina",
             "description": "Coworkerii primesc ultima versiune a motorului."
@@ -488,7 +489,6 @@
         "etaUnknown": "Revine în câteva minute",
         "reactivate": "Reactivați",
         "tile": {
-            "backup": "Doarme în timpul copierii",
             "updating": "Doarme în timpul actualizării",
             "restarting": "Se trezește după repornire",
             "archived": "Arhivat odată cu mașina",

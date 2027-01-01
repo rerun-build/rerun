@@ -339,7 +339,6 @@
             "memory": "Mémoire à l’étroit",
             "disk": "Disque presque plein",
             "full": "Pleine capacité",
-            "backup": "Sauvegarde",
             "updating": "Mise à jour",
             "restarting": "Redémarrage",
             "archived": "Archivée",

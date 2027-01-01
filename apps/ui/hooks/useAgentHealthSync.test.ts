@@ -98,7 +98,7 @@ describe('useAgentHealthSync', () => {
     })
 
     it('ends the restart shown ahead of the read once the machine is back, on a board without a coworker', async () => {
-        const answers = (machine: object) => fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [], machine: { resources: null, saturated: false, transition: null, update: null, restart: null, foremanWorking: false, ...machine } }))
+        const answers = (machine: object) => fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [], machine: { resources: null, saturated: false, transition: null, backup: null, update: null, restart: null, foremanWorking: false, ...machine } }))
         const shown = () => useMachineHealthStore.getState()
         answers({ restart: 'waiting' })
         await wait(10 * SECOND)
@@ -112,6 +112,26 @@ describe('useAgentHealthSync', () => {
         answers({})
         await wait(10 * SECOND)
         expect(shown()).toMatchObject({ restartWaiting: false, transition: null, back: true })
+        fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [] }))
+    })
+
+    it('follows a backup, then says it is done for four seconds, once', async () => {
+        const answers = (backup: object | null) => fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [], machine: { resources: null, saturated: false, transition: null, backup, update: null, restart: null, foremanWorking: false } }))
+        const shown = () => useMachineHealthStore.getState().backup
+        const done = { done: true, minutesLeft: null, progress: null }
+        answers(done)
+        await wait(10 * SECOND)
+        expect(shown()).toBeNull()
+        answers({ done: false, minutesLeft: 3, progress: 0.4 })
+        await wait(10 * SECOND)
+        expect(shown()).toEqual({ minutesLeft: 3, progress: 0.4 })
+        answers(done)
+        await wait(10 * SECOND)
+        expect(shown()).toBe('done')
+        await wait(4 * SECOND)
+        expect(shown()).toBeNull()
+        await wait(10 * SECOND)
+        expect(shown()).toBeNull()
         fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [] }))
     })
 

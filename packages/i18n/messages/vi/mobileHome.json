@@ -262,11 +262,13 @@
             "failed": "Chúng tôi đang xử lý, hãy quay lại sau giây lát"
         }
     },
+    "machineBackup": {
+        "running": "Đang sao lưu",
+        "left": "còn {minutes} phút",
+        "almostDone": "Sắp xong",
+        "done": "Đã sao lưu"
+    },
     "machineState": {
-        "backup": {
-            "title": "Đang sao lưu hằng đêm",
-            "description": "Các coworker đang ngủ trong lúc dữ liệu được lưu."
-        },
         "updating": {
             "title": "Đang cập nhật máy của bạn",
             "description": "Các coworker nhận engine mới nhất."
@@ -291,7 +293,6 @@
         "etaSoon": "Sắp hoạt động lại",
         "etaUnknown": "Sẽ hoạt động lại trong vài phút",
         "tile": {
-            "backup": "Đang ngủ khi sao lưu",
             "updating": "Đang ngủ khi cập nhật",
             "restarting": "Đang thức dậy sau khi khởi động lại",
             "archived": "Được lưu trữ cùng máy",

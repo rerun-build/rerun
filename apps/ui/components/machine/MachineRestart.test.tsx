@@ -145,7 +145,7 @@ describe('the restart of the machine', () => {
         await render()
         expect(button('actionLong')).toBeUndefined()
         expect(document.body.textContent).not.toContain('waiting.title')
-        Object.assign(viewer, { manages: true, away: 'backup' })
+        Object.assign(viewer, { manages: true, away: 'updating' })
         await render()
         expect(button('actionLong')).toBeUndefined()
     })

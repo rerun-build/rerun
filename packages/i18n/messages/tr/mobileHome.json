@@ -262,11 +262,13 @@
             "failed": "Biz ilgileniyoruz, birazdan yeniden gelin"
         }
     },
+    "machineBackup": {
+        "running": "Yedekleniyor",
+        "left": "{minutes} dk kaldı",
+        "almostDone": "Bitmek üzere",
+        "done": "Yedeklendi"
+    },
     "machineState": {
-        "backup": {
-            "title": "Gece yedeklemesi sürüyor",
-            "description": "Verileri kaydedilirken coworker'larınız uyuyor."
-        },
         "updating": {
             "title": "Makineniz güncelleniyor",
             "description": "Coworker'larınız en yeni altyapıyı alıyor."
@@ -291,7 +293,6 @@
         "etaSoon": "Birazdan geri dönecek",
         "etaUnknown": "Birkaç dakika içinde geri dönecek",
         "tile": {
-            "backup": "Yedekleme sırasında uyuyor",
             "updating": "Güncelleme sırasında uyuyor",
             "restarting": "Yeniden başlatmanın ardından uyanıyor",
             "archived": "Makineyle birlikte arşivlendi",

@@ -339,7 +339,6 @@
             "memory": "Speicher knapp",
             "disk": "Festplatte fast voll",
             "full": "Voll ausgelastet",
-            "backup": "Backup läuft",
             "updating": "Wird aktualisiert",
             "restarting": "Startet neu",
             "archived": "Archiviert",

@@ -339,7 +339,6 @@
             "memory": "Memória apertada",
             "disk": "Disco quase cheio",
             "full": "Capacidade máxima",
-            "backup": "Fazendo backup",
             "updating": "Atualizando",
             "restarting": "Reiniciando",
             "archived": "Arquivada",

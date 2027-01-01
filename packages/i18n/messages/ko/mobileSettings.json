@@ -339,7 +339,6 @@
             "memory": "메모리 부족",
             "disk": "디스크 거의 참",
             "full": "최대 용량",
-            "backup": "백업 중",
             "updating": "업데이트 중",
             "restarting": "재시작 중",
             "archived": "보관됨",

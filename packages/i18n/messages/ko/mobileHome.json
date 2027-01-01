@@ -262,11 +262,13 @@
             "failed": "저희가 살펴보고 있어요. 잠시 후 다시 와 주세요"
         }
     },
+    "machineBackup": {
+        "running": "백업 중",
+        "left": "{minutes}분 남음",
+        "almostDone": "거의 완료",
+        "done": "백업 완료"
+    },
     "machineState": {
-        "backup": {
-            "title": "야간 백업 진행 중",
-            "description": "데이터를 저장하는 동안 동료들은 잠들어 있어요."
-        },
         "updating": {
             "title": "머신을 업데이트하는 중",
             "description": "동료들이 최신 엔진을 받고 있어요."
@@ -291,7 +293,6 @@
         "etaSoon": "곧 복귀해요",
         "etaUnknown": "몇 분 안에 복귀해요",
         "tile": {
-            "backup": "백업 중 잠들어 있어요",
             "updating": "업데이트 중 잠들어 있어요",
             "restarting": "다시 시작한 뒤 깨어나는 중",
             "archived": "머신과 함께 보관됨",

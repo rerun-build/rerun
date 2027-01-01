@@ -98,7 +98,6 @@
                 "memory": "Málo paměti",
                 "disk": "Disk se plní",
                 "full": "Plné vytížení",
-                "backup": "Zálohování",
                 "updating": "Aktualizace",
                 "restarting": "Restartování",
                 "archived": "Archivováno",
@@ -458,11 +457,13 @@
             "failed": "Trochu mu pomáháme, vrať se za chvíli"
         }
     },
+    "machineBackup": {
+        "running": "Probíhá zálohování",
+        "left": "ještě {minutes} min",
+        "almostDone": "Skoro hotovo",
+        "done": "Zálohováno"
+    },
     "machineState": {
-        "backup": {
-            "title": "Probíhá noční záloha",
-            "description": "Kolegové spí, zatímco se ukládají jejich data."
-        },
         "updating": {
             "title": "Aktualizace tvého stroje",
             "description": "Tvoji kolegové dostávají nejnovější engine."
@@ -488,7 +489,6 @@
         "etaUnknown": "Zpátky během pár minut",
         "reactivate": "Reaktivovat",
         "tile": {
-            "backup": "Spí během zálohy",
             "updating": "Spí během aktualizace",
             "restarting": "Probouzí se po restartu",
             "archived": "Archivováno se strojem",

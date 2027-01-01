@@ -262,11 +262,13 @@
             "failed": "Pomáháme mu, vrať se za chvíli"
         }
     },
+    "machineBackup": {
+        "running": "Probíhá zálohování",
+        "left": "ještě {minutes} min",
+        "almostDone": "Skoro hotovo",
+        "done": "Zálohováno"
+    },
     "machineState": {
-        "backup": {
-            "title": "Probíhá noční zálohování",
-            "description": "Tvoji kolegové spí, zatímco se ukládají jejich data."
-        },
         "updating": {
             "title": "Aktualizace stroje",
             "description": "Tvoji kolegové dostávají nejnovější engine."
@@ -291,7 +293,6 @@
         "etaSoon": "Za chvíli zpět",
         "etaUnknown": "Zpět během pár minut",
         "tile": {
-            "backup": "Spí během zálohování",
             "updating": "Spí během aktualizace",
             "restarting": "Probouzí se po restartu",
             "archived": "Archivováno se strojem",

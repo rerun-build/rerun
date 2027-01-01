@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { RAISED, RAISED_CHIP } from '@/components/layout/workspace-menu/menu-surface'
+import { BackupMenuState } from '@/components/machine/MachineBackup'
 import { useEtaText, type MachineTransitionEta } from '@/components/machine/MachineTransition'
 import { RestartItem, RestartNote, useMachineRestart } from '@/components/machine/MachineRestart'
 import { MachineUpdateNote } from '@/components/machine/MachineUpdate'
@@ -59,6 +60,7 @@ function MachineLine({ mood, reading, update }: { mood: MachineMood; reading: Ma
     const tUpdate = useTranslations('layout.machineUpdate')
     const tRestart = useTranslations('layout.machineRestart')
     const { waiting } = useMachineRestart()
+    const backup = useMachineHealthStore(s => s.backup)
     return (
         <div className="flex min-w-0 flex-1 items-center gap-2">
             <MachineMark mood={mood} />
@@ -68,6 +70,8 @@ function MachineLine({ mood, reading, update }: { mood: MachineMood; reading: Ma
                 <span className="ms-auto shrink-0 text-xs text-muted-foreground" aria-hidden>
                     {t(`state.${mood}`)}
                 </span>
+            ) : backup ? (
+                <BackupMenuState backup={backup} />
             ) : waiting ? (
                 <span className="ms-auto shrink-0 text-xs text-muted-foreground">{tRestart('waiting.short')}</span>
             ) : update ? (
@@ -174,6 +178,7 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
     const resources = useMachineHealthStore(s => s.resources)
     const saturated = useMachineHealthStore(s => s.saturated)
     const reading = useMachineHealthStore(s => (s.machine && s.machine.workspaceId === workspace?.id ? s.machine.reading : null))
+    const backup = useMachineHealthStore(s => s.backup)
     const update = useMachineUpdate()
     const [unfolded, setUnfolded] = useState(false)
     const mood = machineMood(resources, saturated, away, reading)
@@ -183,7 +188,7 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
             <div role="status" className={cn('flex items-center', LINE, RAISED)}>
                 <MachineMark mood={mood} />
                 <span className="truncate text-sm font-medium text-foreground">{t('title')}</span>
-                <MoodLabel mood={mood} className="ms-auto" />
+                {backup && !isMachineAway(mood) ? <BackupMenuState backup={backup} /> : <MoodLabel mood={mood} className="ms-auto" />}
             </div>
         )
 

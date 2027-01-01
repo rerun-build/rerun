@@ -4,6 +4,7 @@ import { isEngineTransition } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
 import type { ComposerGate } from '@/components/chat/ChatComposer'
+import { BackupComposerNotice } from '@/components/machine/MachineBackup'
 import { MachineComposerNotice } from '@/components/machine/MachineTransition'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
 
@@ -16,7 +17,9 @@ export const KEEP_DRAFT = () => {}
 export function useMachineComposerGate(): ComposerGate | null {
     const machineAway = useMachineHealthStore(state => state.transition?.kind ?? null)
     const back = useMachineHealthStore(state => state.back)
+    const backup = useMachineHealthStore(state => state.backup)
     const t = useTranslations('layout.machineState')
     if (isEngineTransition(machineAway)) return { ready: false, onBlocked: KEEP_DRAFT, hint: <MachineComposerNotice state={machineAway} />, disabledReason: t(`${machineAway}.title`) }
+    if (backup && !back) return { ready: true, onBlocked: KEEP_DRAFT, hint: <BackupComposerNotice backup={backup} /> }
     return back ? { ready: true, onBlocked: KEEP_DRAFT, hint: <MachineComposerNotice state="back" /> } : null
 }

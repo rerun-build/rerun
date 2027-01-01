@@ -262,11 +262,13 @@
             "failed": "Îi dăm o mână de ajutor, reveniți în câteva clipe"
         }
     },
+    "machineBackup": {
+        "running": "Se face o copie",
+        "left": "încă {minutes} min",
+        "almostDone": "Aproape gata",
+        "done": "Copie făcută"
+    },
     "machineState": {
-        "backup": {
-            "title": "Copie de siguranță nocturnă în curs",
-            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
-        },
         "updating": {
             "title": "Se actualizează mașina",
             "description": "Coworkerii primesc ultima versiune a motorului."
@@ -291,7 +293,6 @@
         "etaSoon": "Revine în scurt timp",
         "etaUnknown": "Revine în câteva minute",
         "tile": {
-            "backup": "Doarme în timpul copierii",
             "updating": "Doarme în timpul actualizării",
             "restarting": "Se trezește după repornire",
             "archived": "Arhivat odată cu mașina",

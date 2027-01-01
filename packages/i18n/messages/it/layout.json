@@ -98,7 +98,6 @@
                 "memory": "Memoria al limite",
                 "disk": "Disco quasi pieno",
                 "full": "Al massimo",
-                "backup": "Backup in corso",
                 "updating": "Aggiornamento",
                 "restarting": "Riavvio",
                 "archived": "Archiviata",
@@ -458,11 +457,13 @@
             "failed": "Gli stiamo dando una mano, torna tra un attimo"
         }
     },
+    "machineBackup": {
+        "running": "Backup in corso",
+        "left": "ancora {minutes} min",
+        "almostDone": "Quasi finito",
+        "done": "Backup completato"
+    },
     "machineState": {
-        "backup": {
-            "title": "Backup notturno in corso",
-            "description": "I tuoi coworker dormono mentre i dati vengono salvati."
-        },
         "updating": {
             "title": "Aggiornamento della tua macchina",
             "description": "I tuoi coworker ricevono l'ultimo engine."
@@ -488,7 +489,6 @@
         "etaUnknown": "Di nuovo attiva tra pochi minuti",
         "reactivate": "Riattiva",
         "tile": {
-            "backup": "Dorme durante il backup",
             "updating": "Dorme durante l'aggiornamento",
             "restarting": "Si sveglia dopo il riavvio",
             "archived": "Archiviato con la macchina",

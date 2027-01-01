@@ -6,7 +6,7 @@ import { GlassStatus, Progress } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
-import { ArchiveIcon, ChevronDownIcon, HistoryIcon, type LucideIcon, PowerIcon, RefreshCwIcon, UploadIcon } from '@/lib/icons'
+import { ArchiveIcon, ChevronDownIcon, HistoryIcon, type LucideIcon, PowerIcon, RefreshCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 // `back` is the short moment after a transition, when the coworkers answer again.
@@ -16,7 +16,6 @@ export type MachineTransitionState = MachineTransition | 'back'
 export type MachineTransitionEta = Pick<MachineTransitionView, 'minutesLeft' | 'progress'>
 
 const ICON_OF: Record<MachineTransition, LucideIcon> = {
-    backup: UploadIcon,
     updating: RefreshCwIcon,
     restarting: PowerIcon,
     archived: ArchiveIcon,

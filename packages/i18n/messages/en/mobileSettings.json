@@ -399,7 +399,6 @@
             "memory": "Memory tight",
             "disk": "Disk filling up",
             "full": "At full capacity",
-            "backup": "Backing up",
             "updating": "Updating",
             "restarting": "Restarting",
             "archived": "Archived",

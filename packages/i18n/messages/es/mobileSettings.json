@@ -339,7 +339,6 @@
             "memory": "Memoria justa",
             "disk": "Disco casi lleno",
             "full": "Capacidad al máximo",
-            "backup": "Copia de seguridad",
             "updating": "Actualizando",
             "restarting": "Reiniciando",
             "archived": "Archivada",

@@ -98,7 +98,6 @@
                 "memory": "内存紧张",
                 "disk": "磁盘将满",
                 "full": "满负荷",
-                "backup": "正在备份",
                 "updating": "正在更新",
                 "restarting": "正在重启",
                 "archived": "已归档",
@@ -458,11 +457,13 @@
             "failed": "我们正在处理，请稍后再来"
         }
     },
+    "machineBackup": {
+        "running": "正在备份",
+        "left": "还剩 {minutes} 分钟",
+        "almostDone": "即将完成",
+        "done": "已备份"
+    },
     "machineState": {
-        "backup": {
-            "title": "正在进行夜间备份",
-            "description": "备份数据时，你的同事在休眠。"
-        },
         "updating": {
             "title": "正在更新你的机器",
             "description": "你的同事将获得最新引擎。"
@@ -488,7 +489,6 @@
         "etaUnknown": "几分钟内恢复",
         "reactivate": "重新激活",
         "tile": {
-            "backup": "备份期间休眠",
             "updating": "更新期间休眠",
             "restarting": "重启后正在醒来",
             "archived": "随机器一起归档",

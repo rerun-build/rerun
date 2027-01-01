@@ -42,6 +42,7 @@
   --radius-xl: calc(var(--radius) * 1.4);
 
   --animate-link-dot: link-dot 2s linear infinite;
+  --animate-outline-turn: outline-turn 1.6s linear infinite;
 
   /* The motion tokens of @rerun/ui/motion (tokens.ts), for CSS transitions: `ease-standard duration-(--motion-fast)`. */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
@@ -61,6 +62,12 @@
 @keyframes link-dot {
   0%, 22%, 100% { background-color: color-mix(in oklab, var(--muted-foreground) 25%, transparent); box-shadow: none; }
   6% { background-color: var(--foreground); box-shadow: 0 0 6px color-mix(in oklab, var(--foreground) 60%, transparent); }
+}
+
+/* An arc going round an outline that cannot spin itself (a rounded square): needs `pathLength={1}` and
+   dashes that add up to 1. */
+@keyframes outline-turn {
+  to { stroke-dashoffset: -1; }
 }
 
 /* Light mode has its own elevation scale, symmetric to the dark one: the page is an off-white and

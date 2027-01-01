@@ -98,7 +98,6 @@
                 "memory": "Mémoire à l’étroit",
                 "disk": "Disque presque plein",
                 "full": "Pleine capacité",
-                "backup": "Sauvegarde",
                 "updating": "Mise à jour",
                 "restarting": "Redémarrage",
                 "archived": "Archivée",
@@ -458,11 +457,13 @@
             "failed": "On lui donne un coup de main, revenez dans un instant"
         }
     },
+    "machineBackup": {
+        "running": "Sauvegarde en cours",
+        "left": "encore {minutes} min",
+        "almostDone": "Presque terminé",
+        "done": "Sauvegardé"
+    },
     "machineState": {
-        "backup": {
-            "title": "Sauvegarde nocturne en cours",
-            "description": "Vos coworkers dorment pendant que leurs données sont sauvegardées."
-        },
         "updating": {
             "title": "Mise à jour de votre machine",
             "description": "Vos coworkers reçoivent le dernier moteur."
@@ -488,7 +489,6 @@
         "etaUnknown": "De retour dans quelques minutes",
         "reactivate": "Réactiver",
         "tile": {
-            "backup": "Endormi pendant la sauvegarde",
             "updating": "Endormi pendant la mise à jour",
             "restarting": "Se réveille après le redémarrage",
             "archived": "Archivé avec la machine",

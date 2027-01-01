@@ -262,11 +262,13 @@
             "failed": "Estamos dando uma ajuda, volte daqui a pouco"
         }
     },
+    "machineBackup": {
+        "running": "Fazendo backup",
+        "left": "faltam {minutes} min",
+        "almostDone": "Quase pronto",
+        "done": "Backup concluído"
+    },
     "machineState": {
-        "backup": {
-            "title": "Backup noturno em andamento",
-            "description": "Seus coworkers dormem enquanto os dados são salvos."
-        },
         "updating": {
             "title": "Atualizando sua máquina",
             "description": "Seus coworkers recebem o motor mais recente."
@@ -291,7 +293,6 @@
         "etaSoon": "Volta em instantes",
         "etaUnknown": "Volta em alguns minutos",
         "tile": {
-            "backup": "Dormindo durante o backup",
             "updating": "Dormindo durante a atualização",
             "restarting": "Acordando após a reinicialização",
             "archived": "Arquivado com a máquina",

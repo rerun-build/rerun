@@ -339,7 +339,6 @@
             "memory": "Memoria al limite",
             "disk": "Disco quasi pieno",
             "full": "Al massimo",
-            "backup": "Backup in corso",
             "updating": "Aggiornamento",
             "restarting": "Riavvio",
             "archived": "Archiviata",

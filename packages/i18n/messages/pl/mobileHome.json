@@ -262,11 +262,13 @@
             "failed": "Pomagamy mu, wróć za chwilę"
         }
     },
+    "machineBackup": {
+        "running": "Tworzenie kopii",
+        "left": "jeszcze {minutes} min",
+        "almostDone": "Prawie gotowe",
+        "done": "Kopia zapisana"
+    },
     "machineState": {
-        "backup": {
-            "title": "Trwa nocna kopia zapasowa",
-            "description": "Coworkerzy śpią, gdy zapisujemy ich dane."
-        },
         "updating": {
             "title": "Aktualizacja maszyny",
             "description": "Coworkerzy dostają najnowszy silnik."
@@ -291,7 +293,6 @@
         "etaSoon": "Wróci za chwilę",
         "etaUnknown": "Wróci za kilka minut",
         "tile": {
-            "backup": "Śpi podczas kopii",
             "updating": "Śpi podczas aktualizacji",
             "restarting": "Budzi się po restarcie",
             "archived": "W archiwum z maszyną",

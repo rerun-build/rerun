@@ -98,7 +98,6 @@
                 "memory": "Bellek dar",
                 "disk": "Disk doluyor",
                 "full": "Tam kapasite",
-                "backup": "Yedekleniyor",
                 "updating": "Güncelleniyor",
                 "restarting": "Yeniden başlatılıyor",
                 "archived": "Arşivlendi",
@@ -458,11 +457,13 @@
             "failed": "Biz ilgileniyoruz, birazdan yeniden gelin"
         }
     },
+    "machineBackup": {
+        "running": "Yedekleniyor",
+        "left": "{minutes} dk kaldı",
+        "almostDone": "Bitmek üzere",
+        "done": "Yedeklendi"
+    },
     "machineState": {
-        "backup": {
-            "title": "Gece yedeklemesi sürüyor",
-            "description": "Verileri kaydedilirken coworker'larınız uyuyor."
-        },
         "updating": {
             "title": "Makineniz güncelleniyor",
             "description": "Coworker'larınız en yeni altyapıyı alıyor."
@@ -488,7 +489,6 @@
         "etaUnknown": "Birkaç dakika içinde geri dönecek",
         "reactivate": "Yeniden etkinleştir",
         "tile": {
-            "backup": "Yedekleme sırasında uyuyor",
             "updating": "Güncelleme sırasında uyuyor",
             "restarting": "Yeniden başlatmanın ardından uyanıyor",
             "archived": "Makineyle birlikte arşivlendi",
