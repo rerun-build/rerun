@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Akun Kimi ini sudah terhubung ke workspace ini.",
     "kimiSignInBusy": "Terlalu banyak proses masuk Kimi berlangsung. Coba lagi beberapa menit lagi.",
     "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulai proses masuk Kimi. Coba lagi nanti.",
+    "templateAlreadyAdded": "Template ini sudah ada di milik Anda.",
     "aiProfileNotFound": "Profil AI ini sudah tidak ada",
     "aiProfileNameTaken": "Profil AI lain sudah memakai nama ini",
     "aiProfileInUse": "Pindahkan kliennya ke profil AI lain dulu",

@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Tài khoản Kimi này đã được kết nối với workspace này.",
     "kimiSignInBusy": "Có quá nhiều lượt đăng nhập Kimi đang diễn ra. Vui lòng thử lại sau vài phút.",
     "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút.",
+    "templateAlreadyAdded": "Mẫu này đã có trong danh sách của bạn.",
     "aiProfileNotFound": "Hồ sơ AI này không còn tồn tại",
     "aiProfileNameTaken": "Đã có hồ sơ AI khác trùng tên",
     "aiProfileInUse": "Hãy chuyển khách hàng của hồ sơ này sang hồ sơ AI khác trước",

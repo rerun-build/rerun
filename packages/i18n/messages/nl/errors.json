@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Dit Kimi-account is al gekoppeld aan deze workspace.",
     "kimiSignInBusy": "Er lopen te veel Kimi-logins tegelijk. Probeer het over een paar minuten opnieuw.",
     "kimiRuntimeUnavailable": "Deze machine kon het inloggen bij Kimi niet starten. Probeer het straks opnieuw.",
+    "templateAlreadyAdded": "Deze template staat al bij die van jou.",
     "aiProfileNotFound": "Dit AI-profiel bestaat niet meer",
     "aiProfileNameTaken": "Een ander AI-profiel heeft deze naam al",
     "aiProfileInUse": "Verplaats de klanten eerst naar een ander AI-profiel",

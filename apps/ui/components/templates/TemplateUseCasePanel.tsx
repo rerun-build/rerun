@@ -3,6 +3,7 @@
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
 import { TemplateDetailApps } from '@/components/templates/TemplateDetailApps'
 import { TemplateDetailFooter } from '@/components/templates/TemplateDetailFooter'
 import { TemplateDetailMedia } from '@/components/templates/TemplateDetailMedia'
@@ -12,7 +13,7 @@ import { coworkerUseCases, type UseCase } from '@/lib/templates/use-cases'
 
 // A use case is installed with the coworker that carries it, and that coworker with its whole
 // template: the board on top and the footer are the template's own.
-export function TemplateUseCasePanel({ useCase, showStatus, onSelectUseCase, onSelectCoworker, onImported }: { useCase: UseCase; showStatus: boolean; onSelectUseCase: (useCase: UseCase) => void; onSelectCoworker: () => void; onImported: () => void }) {
+export function TemplateUseCasePanel({ useCase, showStatus, onSelectUseCase, onSelectCoworker, onImported, footer }: { useCase: UseCase; showStatus: boolean; onSelectUseCase: (useCase: UseCase) => void; onSelectCoworker: () => void; onImported: () => void; footer?: ReactNode }) {
     const t = useTranslations('templates.detail')
     const { template, agent } = useCase
     const others = coworkerUseCases(template)
@@ -48,7 +49,7 @@ export function TemplateUseCasePanel({ useCase, showStatus, onSelectUseCase, onS
                 </div>
             </ScrollFade>
 
-            <TemplateDetailFooter template={template} onImported={onImported} />
+            {footer ?? <TemplateDetailFooter template={template} onImported={onImported} />}
         </div>
     )
 }

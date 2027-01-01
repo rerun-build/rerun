@@ -24,24 +24,26 @@ type NewTemplateDialogProps = {
     onOpenChange: (open: boolean) => void
     // The ones with coworkers to capture.
     workspaces: Pick<ConsoleWorkspace, 'id' | 'name' | 'iconUrl' | 'coworkerCount'>[]
+    // The one picked when it opens, when the way here already said whose coworkers.
+    from?: number
     // Goes on to the capture: the coworkers of that workspace, then what each one brings.
     onContinue: (template: NewTemplate) => void
 }
 
-export function NewTemplateDialog({ open, onOpenChange, workspaces, onContinue }: NewTemplateDialogProps) {
+export function NewTemplateDialog({ open, onOpenChange, workspaces, from, onContinue }: NewTemplateDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-md">{open && <NewTemplateForm workspaces={workspaces} onContinue={onContinue} onClose={() => onOpenChange(false)} />}</DialogContent>
+            <DialogContent className="sm:max-w-md">{open && <NewTemplateForm workspaces={workspaces} from={from} onContinue={onContinue} onClose={() => onOpenChange(false)} />}</DialogContent>
         </Dialog>
     )
 }
 
-function NewTemplateForm({ workspaces, onContinue, onClose }: Omit<NewTemplateDialogProps, 'open' | 'onOpenChange'> & { onClose: () => void }) {
+function NewTemplateForm({ workspaces, from, onContinue, onClose }: Omit<NewTemplateDialogProps, 'open' | 'onOpenChange'> & { onClose: () => void }) {
     const t = useTranslations('organization.templates.create')
     const tCommon = useTranslations('common')
     const [name, setName] = useState('')
     const [description, setDescription] = useState('')
-    const [workspaceId, setWorkspaceId] = useState<number | null>(workspaces.length === 1 ? workspaces[0].id : null)
+    const [workspaceId, setWorkspaceId] = useState<number | null>(from ?? (workspaces.length === 1 ? workspaces[0].id : null))
     const ready = !!name.trim() && workspaceId !== null
 
     const submit = (event: FormEvent) => {

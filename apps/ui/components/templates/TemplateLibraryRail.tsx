@@ -25,11 +25,13 @@ export type LibraryNavProps = {
     onView: (view: LibraryView) => void
     onQuery: (query: string) => void
     onScratch: () => void
+    // What that button starts, when it is not a coworker.
+    scratchLabel?: string
 }
 
 const MODE_ICONS = { coworkers: UsersIcon, 'use-cases': ListTodoIcon }
 
-export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onScratch }: Omit<LibraryNavProps, 'mode'>) {
+export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onScratch, scratchLabel }: Omit<LibraryNavProps, 'mode'>) {
     const t = useTranslations('templates.library')
     const tCategory = useTranslations('templates.categories')
     const category = view.kind === 'list' ? view.category : null
@@ -85,7 +87,7 @@ export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onSc
             <div className="border-t p-3">
                 <Button type="button" size="lg" className="w-full" onClick={onScratch}>
                     <PlusIcon />
-                    {t('createCoworker')}
+                    {scratchLabel ?? t('createCoworker')}
                 </Button>
             </div>
         </aside>

@@ -19,7 +19,7 @@ import type { ConsoleTemplate } from './types'
 export type PickableTemplate = Pick<ConsoleTemplate, 'id' | 'name' | 'description' | 'coworkers'>
 
 // The agency's templates, ticked to be installed: in a new workspace, or in one that runs already.
-export function TemplateChecklist({ templates, picked, onChange }: { templates: PickableTemplate[]; picked: string[]; onChange: (ids: string[]) => void }) {
+function TemplateChecklist({ templates, picked, onChange }: { templates: PickableTemplate[]; picked: string[]; onChange: (ids: string[]) => void }) {
     const t = useTranslations('organization.templates')
     const toggle = (id: string, on: boolean) => onChange(on ? [...picked, id] : picked.filter(other => other !== id))
     return (

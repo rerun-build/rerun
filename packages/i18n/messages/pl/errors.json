@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "To konto Kimi jest już połączone z tym workspace.",
     "kimiSignInBusy": "Trwa zbyt wiele logowań Kimi. Spróbuj za kilka minut.",
     "kimiRuntimeUnavailable": "Ta maszyna nie mogła uruchomić logowania Kimi. Spróbuj wkrótce.",
+    "templateAlreadyAdded": "Ten szablon jest już w twoich.",
     "aiProfileNotFound": "Ten profil AI już nie istnieje",
     "aiProfileNameTaken": "Inny profil AI ma już tę nazwę",
     "aiProfileInUse": "Najpierw przenieś jego klientów na inny profil AI",

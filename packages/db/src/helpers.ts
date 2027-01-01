@@ -92,6 +92,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     organization_apps: ['organization_id', 'platform'],
     organization_checkout_starts: ['user_id'],
     organization_members: ['organization_id', 'user_id'],
+    organization_template_installs: ['template_id', 'workspace_id'],
     phone_sign_in_send_limits: ['scope'],
     phone_sign_in_sends: ['phone'],
     published_gate_attempts: ['scope'],

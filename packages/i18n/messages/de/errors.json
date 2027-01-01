@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Dieses Kimi-Konto ist bereits mit diesem Workspace verbunden.",
     "kimiSignInBusy": "Zu viele Kimi-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
     "kimiRuntimeUnavailable": "Diese Maschine konnte die Kimi-Anmeldung nicht starten. Versuche es gleich noch einmal.",
+    "templateAlreadyAdded": "Diese Vorlage ist bereits in deinen.",
     "aiProfileNotFound": "Dieses KI-Profil gibt es nicht mehr",
     "aiProfileNameTaken": "Ein anderes KI-Profil hat diesen Namen bereits",
     "aiProfileInUse": "Verschiebe zuerst seine Kunden in ein anderes KI-Profil",

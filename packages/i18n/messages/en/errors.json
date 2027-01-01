@@ -912,6 +912,7 @@
     "kimiAccountAlreadyConnected": "This Kimi account is already connected to this workspace.",
     "kimiSignInBusy": "Too many Kimi sign-ins are under way. Try again in a few minutes.",
     "kimiRuntimeUnavailable": "This machine could not start Kimi's sign-in. Try again in a little while.",
+    "templateAlreadyAdded": "This template is already in yours.",
     "aiProfileNotFound": "This AI profile no longer exists",
     "aiProfileNameTaken": "Another AI profile already has this name",
     "aiProfileInUse": "Move its clients to another AI profile first",

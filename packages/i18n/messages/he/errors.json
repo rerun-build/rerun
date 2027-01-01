@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "חשבון Kimi הזה כבר מחובר לסביבת העבודה הזו.",
     "kimiSignInBusy": "יותר מדי התחברויות ל-Kimi מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
     "kimiRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Kimi. נסו שוב בעוד רגע.",
+    "templateAlreadyAdded": "התבנית הזו כבר אצלך.",
     "aiProfileNotFound": "פרופיל ה-AI הזה כבר לא קיים",
     "aiProfileNameTaken": "פרופיל AI אחר כבר נקרא בשם הזה",
     "aiProfileInUse": "קודם להעביר את הלקוחות שלו לפרופיל AI אחר",

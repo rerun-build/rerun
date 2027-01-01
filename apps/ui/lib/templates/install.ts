@@ -52,7 +52,7 @@ export async function installTemplate(
     slug: string,
     target: { workspaceId: number; spaceId: string; actor: Actor; positions?: GridPosition[]; again?: boolean } & TemplateKeepOff,
 ): Promise<TemplateInstallOutcome> {
-    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id', 'chief_of_staff_install'] as const, { slug })
+    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id', 'origin_template_id', 'chief_of_staff_install'] as const, { slug })
     if (!template) throw new AppError('templateSlugNotFound', { slug })
 
     // A replayed install (the foreman calling twice, a retry after checkout, a second tab) would land
@@ -82,6 +82,7 @@ export async function installTemplate(
     const agentIds: string[] = []
     let imported = 0
     let inactive = 0
+    let firstRefusal: unknown
 
     for (const [index, archive] of archives.entries()) {
         try {
@@ -96,8 +97,9 @@ export async function installTemplate(
                 actor: target.actor,
                 position: anchors[index],
                 templateId: template.id,
-                // An organization's own template is its words; only Rerun's are said under the workspace's brand.
-                rerunTexts: template.organization_id === null,
+                // An organization's own template is its words; Rerun's, a copy of them included, are said
+                // under the workspace's brand.
+                rerunTexts: template.organization_id === null || Boolean(template.origin_template_id),
                 look: installedLook(
                     agents.find(agent => agent.key === archive.agentKey),
                     template.organization_id,
@@ -123,11 +125,12 @@ export async function installTemplate(
             // between Supabase and the engine, and an agent that already landed is real and
             // visible on the grid, so the rest of the batch carries on and reports what failed.
             if (isMissingImportRoute(err)) throw staleImportError()
+            firstRefusal ??= err
             failed.push({ name: names[index], error: err instanceof Error ? err.message : 'Unknown error' })
         }
     }
 
-    if (imported === 0) throw new Error(failed[0]?.error ?? `"${template.title}" imported no coworker.`)
+    if (imported === 0) throw new Error(failed[0]?.error ?? `"${template.title}" imported no coworker.`, { cause: firstRefusal })
 
     // Only an organization writes the Chief of Staff's instructions (RER-1580): a template of the
     // catalogue speaks to its own coworkers alone. Written as the workspace, as its Chief of Staff

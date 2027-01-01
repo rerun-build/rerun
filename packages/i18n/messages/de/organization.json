@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Vorlagen",
         "new": "Neue Vorlage",
-        "empty": {
-            "title": "Noch keine Vorlage",
-            "description": "Halte Coworker fest, die du einmal eingerichtet hast, und installiere sie dann in jedem Kunden-Workspace."
-        },
-        "board": "{name}, {count, plural, one {# Coworker} other {# Coworker}}",
         "noDescription": "Keine Beschreibung",
         "coworkers": "{count, plural, one {# Coworker} other {# Coworker}}",
-        "installs": "{count, plural, =0 {Nie installiert} one {Einmal installiert} other {# Mal installiert}}",
         "menu": "Aktionen für {name}",
         "recapture": "Erneut festhalten",
         "saved": "{name} gespeichert. Biete sie deinen Kunden über die Konsole an.",
-        "recaptureGone": "Der Workspace, aus dem sie stammt, wurde gelöscht",
         "delete": "Löschen",
         "deleteConfirm": {
             "title": "{name} löschen?",
-            "description": "Kunden können sie nicht mehr installieren. Bereits installierte Coworker bleiben, wie sie sind.",
+            "description": "Kunden können sie nicht mehr installieren. Installierte Coworker bleiben, wie sie sind.",
             "confirm": "Vorlage löschen"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Ausgewählte Workspaces",
                 "summary": "Nur die, die du auswählst"
             },
-            "chosenCount": "{count, plural, =0 {Kein Workspace} one {# Workspace} other {# Workspaces}}",
             "search": "Workspaces suchen",
             "noMatch": "Kein Workspace passt",
             "dialogTitle": "Wer {name} installieren kann",
@@ -1672,7 +1664,106 @@
             "description": "Jede Vorlage fügt eine Kopie ihrer Coworker hinzu.",
             "submit": "{count, plural, =0 {Installieren} one {# Vorlage installieren} other {# Vorlagen installieren}}",
             "started": "Wird in {name} installiert…",
-            "done": "{count, plural, one {# Coworker installiert} other {# Coworker installiert}} in {name}"
+            "done": "{count, plural, one {# Coworker installiert} other {# Coworker installiert}} in {name}",
+            "missing": "Nicht installiert: {names}"
+        },
+        "lead": {
+            "start": "Coworker einmal einrichten. In jedem neuen Kunden installieren.",
+            "count": "{count, plural, one {# Vorlage} other {# Vorlagen}} · {clients, plural, =0 {noch keine installiert} one {in # Kunden installiert} other {in # Kunden installiert}}"
+        },
+        "info": "Eine Vorlage kopiert die Coworker eines Workspaces: Persönlichkeit, Skills, Dateien, Zeitpläne, Tools. Geheimnisse bleiben zurück. Jede Installation ist eine Kopie, spätere Änderungen erreichen sie nie.",
+        "yours": {
+            "title": "Deine Vorlagen",
+            "line": "Jeder Kunde bekommt eine Kopie. Eine neue Aufnahme gilt nur für spätere Installationen."
+        },
+        "search": "Vorlagen suchen",
+        "noMatch": "Keine Vorlage passt zu „{query}“",
+        "showMore": "Mehr anzeigen",
+        "offered": {
+            "internal": "Nur dein Team",
+            "all": "Allen Kunden angeboten",
+            "chosen": "{count, plural, =0 {Keinem Kunden angeboten} one {# Kunden angeboten} other {# Kunden angeboten}}"
+        },
+        "installedIn": "{count, plural, =0 {Noch nicht installiert} one {In # Kunden installiert} other {In # Kunden installiert}}",
+        "installing": "Wird in {count} installiert…",
+        "notInstalled": "{count} nicht installiert",
+        "details": "Details ansehen",
+        "reachItem": "Wer sie installieren kann",
+        "first": {
+            "buildTitle": "Erstelle deine erste Vorlage",
+            "hireLine": "{name} hat noch keine Coworker. Stell sie dort ein und speichere sie dann hier.",
+            "createLine": "{trial, select, true {Eine Vorlage entsteht aus den Coworkern eines Kunden. Erstelle zuerst deinen Testkunden.} other {Eine Vorlage entsteht aus den Coworkern eines Kunden. Erstelle zuerst einen Kunden.}}",
+            "steps": {
+                "hire": "Coworker in {name} einstellen",
+                "create": "{trial, select, true {Testkunden erstellen und Coworker einstellen} other {Kunden erstellen und Coworker einstellen}}",
+                "hireHow": "Aus der Bibliothek von Rerun, mit dem Chief of Staff oder von Hand.",
+                "save": "Als Vorlage speichern",
+                "saveHow": "Hier oder per Rechtsklick auf einen Coworker: Als Vorlage speichern.",
+                "install": "In jedem neuen Kunden installieren",
+                "installHow": "Installiere sie von hier, oder Kunden finden sie in ihrer Bibliothek."
+            },
+            "open": "{name} öffnen",
+            "createClient": "{trial, select, true {Testkunden erstellen} other {Kunden erstellen}}",
+            "ghost": "Empfangsteam",
+            "saveTitle": "Mach aus den Coworkern von {name} eine Vorlage",
+            "saveLine": "{names}, bereit für deine nächsten Kunden.",
+            "saveLineMore": "{names} und {count, plural, one {# weiterer} other {# weitere}}, bereit für deine nächsten Kunden.",
+            "save": "Als Vorlage speichern",
+            "secrets": "Geheimnisse bleiben zurück. Jeder Kunde verbindet eigene Konten.",
+            "from": "Aus {name}"
+        },
+        "savedNote": {
+            "title": "{name} ist bereit",
+            "line": "Dein Test umfasst 1 Kunden. Sobald dein Tarif startet, installiere sie in jedem neuen.",
+            "action": "Kunden hinzufügen"
+        },
+        "library": {
+            "browse": "Bibliothek von Rerun durchsuchen",
+            "title": "Bibliothek von Rerun",
+            "add": "Zu deinen Vorlagen hinzufügen",
+            "has": "In deinen Vorlagen",
+            "failed": "Bibliothek nicht geladen"
+        },
+        "installIn": {
+            "action": "In Kunden installieren…",
+            "title": "{name} installieren",
+            "description": "Wähle die Kunden. Jeder bekommt eine eigene Kopie.",
+            "submit": "{count, plural, =0 {Installieren} one {In # Kunden installieren} other {In # Kunden installieren}}",
+            "has": "Hat sie",
+            "underWay": "Wird installiert…",
+            "all": "Alle auswählen",
+            "none": "Noch kein Kunde zum Installieren",
+            "search": "Kunden suchen",
+            "noMatch": "Kein Kunde passt"
+        },
+        "problems": {
+            "archived": "Archiviert",
+            "suspended": "Gesperrt",
+            "restoring": "Wird wiederhergestellt, versuch es danach erneut",
+            "machine": "Seine Maschine hat nicht geantwortet",
+            "outdated": "Seine Maschine braucht zuerst ein Update",
+            "empty": "Die Vorlage hat keinen Coworker",
+            "stopped": "Unterbrochen, versuch es erneut",
+            "partial": "Einige Coworker fehlen. Lösche die anderen und installiere sie neu",
+            "failed": "Es hat nicht geklappt"
+        },
+        "detail": {
+            "captured": "Aufgenommen aus {name} am {date}",
+            "capturedGone": "Am {date} aus einem seither gelöschten Workspace aufgenommen",
+            "library": "Aus der Bibliothek von Rerun",
+            "name": "Name",
+            "description": "Beschreibung",
+            "coworkers": "Coworker",
+            "clients": "Kunden",
+            "retry": "Erneut versuchen"
+        },
+        "toasts": {
+            "saved": "{name} gespeichert. Installiere sie bei deinen Kunden.",
+            "recaptured": "{name} neu aufgenommen. Nur neue Installationen erhalten diese Version.",
+            "deleted": "{name} gelöscht.",
+            "reach": "Zugriff auf {name} gespeichert.",
+            "added": "{name} zu deinen Vorlagen hinzugefügt.",
+            "installing": "{count, plural, one {{name} wird in # Kunden installiert…} other {{name} wird in # Kunden installiert…}}"
         }
     },
     "proApps": {

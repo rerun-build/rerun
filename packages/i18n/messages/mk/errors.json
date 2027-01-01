@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Оваа сметка на Kimi е веќе поврзана со овој работен простор.",
     "kimiSignInBusy": "Во тек се премногу најави на Kimi. Обиди се повторно за неколку минути.",
     "kimiRuntimeUnavailable": "Оваа машина не можеше да ја почне најавата на Kimi. Обиди се повторно малку подоцна.",
+    "templateAlreadyAdded": "Овој шаблон веќе го имаш.",
     "aiProfileNotFound": "Овој AI профил веќе не постои",
     "aiProfileNameTaken": "Друг AI профил веќе го има ова име",
     "aiProfileInUse": "Прво премести ги клиентите во друг AI профил",

@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Овај Kimi налог је већ повезан с овим радним простором.",
     "kimiSignInBusy": "Превише Kimi пријава је у току. Покушај поново за неколико минута.",
     "kimiRuntimeUnavailable": "Ова машина није успела да покрене Kimi пријаву. Покушај поново мало касније.",
+    "templateAlreadyAdded": "Овај шаблон већ имаш.",
     "aiProfileNotFound": "Овај AI профил више не постоји",
     "aiProfileNameTaken": "Други AI профил већ има ово име",
     "aiProfileInUse": "Прво премести његове клијенте на други AI профил",

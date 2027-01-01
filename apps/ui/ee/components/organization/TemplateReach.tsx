@@ -21,25 +21,14 @@ const KINDS: TemplateReachKind[] = ['internal', 'all', 'chosen']
 
 type ReachWorkspace = Pick<ConsoleWorkspace, 'id' | 'name' | 'iconUrl'>
 
-export function useReachLabel() {
-    const t = useTranslations('organization.templates.reach')
-    return (reach: TemplateReach) => (reach.kind === 'chosen' ? t('chosenCount', { count: reach.workspaceIds.length }) : t(`${reach.kind}.label`))
-}
-
-type ReachOption = { value: TemplateReachKind; label: string; summary: string }
-
 type TemplateReachEditorProps = {
     value: TemplateReach
     onChange: (reach: TemplateReach) => void
     workspaces: ReachWorkspace[]
-    disabled?: boolean
-    // The kinds offered and their words, when they are not a template's.
-    options?: ReachOption[]
-    label?: string
 }
 
 // The three cards stacked: the editor lives in a narrow dialog.
-export function TemplateReachEditor({ value, onChange, workspaces, disabled = false, options, label }: TemplateReachEditorProps) {
+function TemplateReachEditor({ value, onChange, workspaces }: TemplateReachEditorProps) {
     const t = useTranslations('organization.templates.reach')
     const chosen = value.kind === 'chosen' ? value.workspaceIds : []
     // Kept while another kind is picked, so going back to a list gives it back as it was.
@@ -52,13 +41,13 @@ export function TemplateReachEditor({ value, onChange, workspaces, disabled = fa
 
     return (
         <div className="space-y-3">
-            <ChoiceCards label={label ?? t('label')} value={value.kind} onChange={pickKind} disabled={disabled} options={options ?? KINDS.map(kind => ({ value: kind, label: t(`${kind}.label`), summary: t(`${kind}.summary`) }))} className="sm:grid-flow-row" />
-            {value.kind === 'chosen' && <WorkspaceChecklist workspaces={workspaces} picked={chosen} disabled={disabled} onChange={workspaceIds => onChange({ kind: 'chosen', workspaceIds })} />}
+            <ChoiceCards label={t('label')} value={value.kind} onChange={pickKind} options={KINDS.map(kind => ({ value: kind, label: t(`${kind}.label`), summary: t(`${kind}.summary`) }))} className="sm:grid-flow-row" />
+            {value.kind === 'chosen' && <WorkspaceChecklist workspaces={workspaces} picked={chosen} onChange={workspaceIds => onChange({ kind: 'chosen', workspaceIds })} />}
         </div>
     )
 }
 
-function WorkspaceChecklist({ workspaces, picked, disabled, onChange }: { workspaces: ReachWorkspace[]; picked: number[]; disabled: boolean; onChange: (ids: number[]) => void }) {
+function WorkspaceChecklist({ workspaces, picked, onChange }: { workspaces: ReachWorkspace[]; picked: number[]; onChange: (ids: number[]) => void }) {
     const t = useTranslations('organization.templates.reach')
     const [query, setQuery] = useState('')
     const shown = workspaces.filter(workspace => workspace.name.toLowerCase().includes(query.trim().toLowerCase()))
@@ -81,7 +70,7 @@ function WorkspaceChecklist({ workspaces, picked, disabled, onChange }: { worksp
                                     <SquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-6 rounded-md" />
                                     <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-2 pe-4', PANEL_ROW_SEPARATOR)}>
                                         <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
-                                        <Checkbox id={id} size="sm" disabled={disabled} checked={picked.includes(workspace.id)} onCheckedChange={on => toggle(workspace.id, on === true)} />
+                                        <Checkbox id={id} size="sm" checked={picked.includes(workspace.id)} onCheckedChange={on => toggle(workspace.id, on === true)} />
                                     </span>
                                 </label>
                             </li>

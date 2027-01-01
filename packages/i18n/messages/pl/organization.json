@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Szablony",
         "new": "Nowy szablon",
-        "empty": {
-            "title": "Brak szablonów",
-            "description": "Zapisz raz skonfigurowanych coworkerów i instaluj ich w workspace’ach klientów."
-        },
-        "board": "{name}, {count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
         "noDescription": "Brak opisu",
         "coworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
-        "installs": "{count, plural, =0 {Bez instalacji} one {Zainstalowano # raz} few {Zainstalowano # razy} many {Zainstalowano # razy} other {Zainstalowano # raza}}",
         "menu": "Działania: {name}",
         "recapture": "Przechwyć ponownie",
         "saved": "Zapisano: {name}. Udostępnij go klientom z konsoli.",
-        "recaptureGone": "Workspace źródłowy został usunięty",
         "delete": "Usuń",
         "deleteConfirm": {
             "title": "Usunąć: {name}?",
-            "description": "Klienci nie będą mogli go instalować. Zainstalowani coworkerzy zostaną bez zmian.",
+            "description": "Klienci nie będą mogli go instalować. Zainstalowani coworkerzy zostają bez zmian.",
             "confirm": "Usuń szablon"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Wybrane workspace’y",
                 "summary": "Tylko te, które wskażesz"
             },
-            "chosenCount": "{count, plural, =0 {Żaden workspace} one {# workspace} few {# workspace’y} many {# workspace’ów} other {# workspace’u}}",
             "search": "Szukaj workspace’ów",
             "noMatch": "Żaden workspace nie pasuje",
             "dialogTitle": "Kto może instalować: {name}",
@@ -1672,7 +1664,106 @@
             "description": "Każdy szablon dodaje kopię swoich coworkerów.",
             "submit": "{count, plural, =0 {Zainstaluj} one {Zainstaluj # szablon} few {Zainstaluj # szablony} many {Zainstaluj # szablonów} other {Zainstaluj # szablonu}}",
             "started": "Instalowanie w {name}…",
-            "done": "{count, plural, one {Zainstalowano # coworkera} few {Zainstalowano # coworkerów} many {Zainstalowano # coworkerów} other {Zainstalowano # coworkera}} w {name}"
+            "done": "{count, plural, one {Zainstalowano # coworkera} few {Zainstalowano # coworkerów} many {Zainstalowano # coworkerów} other {Zainstalowano # coworkera}} w {name}",
+            "missing": "Nie zainstalowano: {names}"
+        },
+        "lead": {
+            "start": "Skonfiguruj coworkerów raz. Instaluj ich u każdego nowego klienta.",
+            "count": "{count, plural, one {# szablon} few {# szablony} many {# szablonów} other {# szablonu}} · {clients, plural, =0 {nigdzie nie zainstalowane} one {zainstalowane u # klienta} few {zainstalowane u # klientów} many {zainstalowane u # klientów} other {zainstalowane u # klienta}}"
+        },
+        "info": "Szablon kopiuje coworkerów jednego workspace: duszę, umiejętności, pliki, harmonogramy, narzędzia. Sekrety zostają. Każda instalacja to kopia, więc późniejsze zmiany do niej nie trafią.",
+        "yours": {
+            "title": "Twoje szablony",
+            "line": "Każdy klient dostaje kopię. Nowy zrzut trafia tylko do późniejszych instalacji."
+        },
+        "search": "Szukaj szablonów",
+        "noMatch": "Żaden szablon nie pasuje do „{query}”",
+        "showMore": "Pokaż więcej",
+        "offered": {
+            "internal": "Tylko twój zespół",
+            "all": "Dostępny dla wszystkich klientów",
+            "chosen": "{count, plural, =0 {Niedostępny dla klientów} one {Dostępny dla # klienta} few {Dostępny dla # klientów} many {Dostępny dla # klientów} other {Dostępny dla # klienta}}"
+        },
+        "installedIn": "{count, plural, =0 {Jeszcze niezainstalowany} one {Zainstalowany u # klienta} few {Zainstalowany u # klientów} many {Zainstalowany u # klientów} other {Zainstalowany u # klienta}}",
+        "installing": "Instalacja u: {count}…",
+        "notInstalled": "Niezainstalowane: {count}",
+        "details": "Zobacz szczegóły",
+        "reachItem": "Kto może instalować",
+        "first": {
+            "buildTitle": "Utwórz pierwszy szablon",
+            "hireLine": "{name} nie ma jeszcze coworkerów. Zatrudnij ich tam, a potem zapisz tutaj.",
+            "createLine": "{trial, select, true {Szablon powstaje z coworkerów klienta. Najpierw utwórz klienta testowego.} other {Szablon powstaje z coworkerów klienta. Najpierw utwórz klienta.}}",
+            "steps": {
+                "hire": "Zatrudnij coworkerów w {name}",
+                "create": "{trial, select, true {Utwórz klienta testowego i zatrudnij coworkerów} other {Utwórz klienta i zatrudnij coworkerów}}",
+                "hireHow": "Z biblioteki Rerun, z Chief of Staff lub ręcznie.",
+                "save": "Zapisz ich jako szablon",
+                "saveHow": "Tutaj albo prawym przyciskiem na coworkerze: Zapisz jako szablon.",
+                "install": "Instaluj u każdego nowego klienta",
+                "installHow": "Zainstaluj go stąd albo pozwól klientom znaleźć go w ich bibliotece."
+            },
+            "open": "Otwórz: {name}",
+            "createClient": "{trial, select, true {Utwórz klienta testowego} other {Utwórz klienta}}",
+            "ghost": "Zespół recepcji",
+            "saveTitle": "Zamień coworkerów z {name} w szablon",
+            "saveLine": "{names}: gotowe dla kolejnych klientów.",
+            "saveLineMore": "{names} i {count, plural, one {jeszcze #} few {jeszcze #} many {jeszcze #} other {jeszcze #}}: gotowe dla kolejnych klientów.",
+            "save": "Zapisz jako szablon",
+            "secrets": "Sekrety zostają. Każdy klient łączy własne konta.",
+            "from": "Z {name}"
+        },
+        "savedNote": {
+            "title": "{name}: gotowe",
+            "line": "Okres próbny obejmuje 1 klienta. Gdy ruszy twój plan, zainstaluj go u każdego nowego.",
+            "action": "Dodaj klienta"
+        },
+        "library": {
+            "browse": "Przeglądaj bibliotekę Rerun",
+            "title": "Biblioteka Rerun",
+            "add": "Dodaj do twoich szablonów",
+            "has": "W twoich szablonach",
+            "failed": "Nie udało się wczytać biblioteki"
+        },
+        "installIn": {
+            "action": "Zainstaluj u klientów…",
+            "title": "Zainstaluj: {name}",
+            "description": "Wybierz klientów. Każdy dostaje własną kopię.",
+            "submit": "{count, plural, =0 {Zainstaluj} one {Zainstaluj u # klienta} few {Zainstaluj u # klientów} many {Zainstaluj u # klientów} other {Zainstaluj u # klienta}}",
+            "has": "Już ma",
+            "underWay": "Instalowanie…",
+            "all": "Zaznacz wszystko",
+            "none": "Brak klienta do instalacji",
+            "search": "Szukaj klientów",
+            "noMatch": "Żaden klient nie pasuje"
+        },
+        "problems": {
+            "archived": "W archiwum",
+            "suspended": "Zawieszono",
+            "restoring": "Trwa przywracanie, spróbuj po powrocie",
+            "machine": "Maszyna nie odpowiedziała",
+            "outdated": "Maszyna wymaga najpierw aktualizacji",
+            "empty": "Szablon nie ma coworkerów",
+            "stopped": "Przerwano, spróbuj ponownie",
+            "partial": "Brakuje coworkerów. Usuń pozostałych i zainstaluj ponownie",
+            "failed": "Nie udało się"
+        },
+        "detail": {
+            "captured": "Zrzut z {name}, {date}",
+            "capturedGone": "Zrzut z {date} z usuniętego później workspace",
+            "library": "Z biblioteki Rerun",
+            "name": "Nazwa",
+            "description": "Opis",
+            "coworkers": "Coworkerzy",
+            "clients": "Klienci",
+            "retry": "Spróbuj ponownie"
+        },
+        "toasts": {
+            "saved": "Zapisano {name}. Zainstaluj go u swoich klientów.",
+            "recaptured": "Zrzut zaktualizowany: {name}. Tę wersję dostają tylko nowe instalacje.",
+            "deleted": "Usunięto: {name}.",
+            "reach": "Zapisano, kto może instalować: {name}.",
+            "added": "Dodano do twoich szablonów: {name}.",
+            "installing": "{count, plural, one {Instalowanie: {name} u # klienta…} few {Instalowanie: {name} u # klientów…} many {Instalowanie: {name} u # klientów…} other {Instalowanie: {name} u # klienta…}}"
         }
     },
     "proApps": {

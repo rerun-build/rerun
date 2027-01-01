@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Tento účet Kimi už je k pracovnímu prostoru připojený.",
     "kimiSignInBusy": "Probíhá příliš mnoho přihlášení Kimi. Zkus to za pár minut znovu.",
     "kimiRuntimeUnavailable": "Na tomto stroji se nepodařilo spustit přihlášení Kimi. Zkus to za chvíli znovu.",
+    "templateAlreadyAdded": "Tuhle šablonu už máš.",
     "aiProfileNotFound": "Tento profil AI už neexistuje",
     "aiProfileNameTaken": "Tento název už má jiný profil AI",
     "aiProfileInUse": "Nejdřív přesuň jeho klienty na jiný profil AI",

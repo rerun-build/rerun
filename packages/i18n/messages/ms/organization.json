@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Templat",
         "new": "Templat baharu",
-        "empty": {
-            "title": "Belum ada templat",
-            "description": "Rakam coworker yang anda sediakan sekali, kemudian pasang dalam setiap ruang kerja pelanggan."
-        },
-        "board": "{name}, {count, plural, other {# coworker}}",
         "noDescription": "Tiada huraian",
         "coworkers": "{count, plural, other {# coworker}}",
-        "installs": "{count, plural, =0 {Belum pernah dipasang} =1 {Dipasang sekali} other {Dipasang # kali}}",
         "menu": "Tindakan untuk {name}",
         "recapture": "Rakam semula",
         "saved": "{name} disimpan. Tawarkan kepada pelanggan dari konsol.",
-        "recaptureGone": "Ruang kerja asalnya sudah dipadam",
         "delete": "Padam",
         "deleteConfirm": {
             "title": "Padam {name}?",
-            "description": "Pelanggan tidak boleh memasangnya lagi. Coworker yang sudah dipasang kekal.",
+            "description": "Pelanggan tidak lagi boleh memasangnya. Coworker yang dipasang kekal seperti sedia ada.",
             "confirm": "Padam templat"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Ruang kerja terpilih",
                 "summary": "Hanya yang anda pilih"
             },
-            "chosenCount": "{count, plural, =0 {Tiada ruang kerja} other {# ruang kerja}}",
             "search": "Cari ruang kerja",
             "noMatch": "Tiada ruang kerja sepadan",
             "dialogTitle": "Siapa boleh pasang {name}",
@@ -1672,7 +1664,106 @@
             "description": "Setiap templat menambah salinan coworkernya.",
             "submit": "{count, plural, =0 {Pasang} other {Pasang # templat}}",
             "started": "Memasang dalam {name}…",
-            "done": "{count, plural, other {# coworker dipasang}} dalam {name}"
+            "done": "{count, plural, other {# coworker dipasang}} dalam {name}",
+            "missing": "Tidak dipasang: {names}"
+        },
+        "lead": {
+            "start": "Sediakan coworker sekali. Pasang pada setiap pelanggan baharu.",
+            "count": "{count, plural, other {# templat}} · {clients, plural, =0 {belum dipasang} other {dipasang pada # pelanggan}}"
+        },
+        "info": "Templat menyalin coworker dalam satu ruang kerja: soul, kemahiran, fail, jadual, alat. Rahsia tidak disertakan. Setiap pemasangan ialah salinan, jadi perubahan kemudian tidak sampai.",
+        "yours": {
+            "title": "Templat anda",
+            "line": "Setiap pelanggan mendapat salinan. Tangkapan baharu hanya untuk pemasangan selepas itu."
+        },
+        "search": "Cari templat",
+        "noMatch": "Tiada templat sepadan dengan “{query}”",
+        "showMore": "Tunjuk lagi",
+        "offered": {
+            "internal": "Pasukan anda sahaja",
+            "all": "Ditawarkan kepada semua pelanggan",
+            "chosen": "{count, plural, =0 {Tidak ditawarkan kepada pelanggan} other {Ditawarkan kepada # pelanggan}}"
+        },
+        "installedIn": "{count, plural, =0 {Belum dipasang} other {Dipasang pada # pelanggan}}",
+        "installing": "Memasang pada {count}…",
+        "notInstalled": "{count} belum dipasang",
+        "details": "Lihat butiran",
+        "reachItem": "Siapa boleh memasangnya",
+        "first": {
+            "buildTitle": "Bina templat pertama anda",
+            "hireLine": "{name} belum ada coworker. Ambil mereka di situ, kemudian simpan di sini.",
+            "createLine": "{trial, select, true {Templat dibuat daripada coworker pelanggan. Cipta pelanggan percubaan dahulu.} other {Templat dibuat daripada coworker pelanggan. Cipta pelanggan dahulu.}}",
+            "steps": {
+                "hire": "Ambil coworker dalam {name}",
+                "create": "{trial, select, true {Cipta pelanggan percubaan dan ambil coworker} other {Cipta pelanggan dan ambil coworker}}",
+                "hireHow": "Dari pustaka Rerun, dengan Chief of Staff, atau secara manual.",
+                "save": "Simpan sebagai templat",
+                "saveHow": "Di sini, atau klik kanan coworker: Simpan sebagai templat.",
+                "install": "Pasang pada setiap pelanggan baharu",
+                "installHow": "Pasang dari sini, atau biar pelanggan menemuinya dalam pustaka mereka."
+            },
+            "open": "Buka {name}",
+            "createClient": "{trial, select, true {Cipta pelanggan percubaan} other {Cipta pelanggan}}",
+            "ghost": "Pasukan kaunter depan",
+            "saveTitle": "Jadikan coworker {name} templat",
+            "saveLine": "{names}, sedia untuk pelanggan seterusnya.",
+            "saveLineMore": "{names} dan {count, plural, other {# lagi}}, sedia untuk pelanggan seterusnya.",
+            "save": "Simpan sebagai templat",
+            "secrets": "Rahsia tidak disertakan. Setiap pelanggan menyambung akaun sendiri.",
+            "from": "Dari {name}"
+        },
+        "savedNote": {
+            "title": "{name} sedia",
+            "line": "Percubaan anda memuatkan 1 pelanggan. Apabila pelan anda bermula, pasang pada setiap pelanggan baharu.",
+            "action": "Tambah pelanggan"
+        },
+        "library": {
+            "browse": "Layari pustaka Rerun",
+            "title": "Pustaka Rerun",
+            "add": "Tambah ke templat anda",
+            "has": "Dalam templat anda",
+            "failed": "Pustaka gagal dimuatkan"
+        },
+        "installIn": {
+            "action": "Pasang pada pelanggan…",
+            "title": "Pasang {name}",
+            "description": "Pilih pelanggan. Setiap satu mendapat salinan sendiri.",
+            "submit": "{count, plural, =0 {Pasang} other {Pasang pada # pelanggan}}",
+            "has": "Sudah ada",
+            "underWay": "Memasang…",
+            "all": "Pilih semua",
+            "none": "Belum ada pelanggan untuk dipasang",
+            "search": "Cari pelanggan",
+            "noMatch": "Tiada pelanggan sepadan"
+        },
+        "problems": {
+            "archived": "Diarkibkan",
+            "suspended": "Digantung",
+            "restoring": "Memulihkan, cuba lagi setelah kembali",
+            "machine": "Mesinnya tidak menjawab",
+            "outdated": "Mesinnya perlu dikemas kini dahulu",
+            "empty": "Templat tiada coworker",
+            "stopped": "Terganggu, cuba lagi",
+            "partial": "Beberapa coworker tiada. Padam yang lain, kemudian pasang semula",
+            "failed": "Tidak berjaya"
+        },
+        "detail": {
+            "captured": "Ditangkap dari {name} pada {date}",
+            "capturedGone": "Ditangkap pada {date} dari ruang kerja yang sudah dipadam",
+            "library": "Dari pustaka Rerun",
+            "name": "Nama",
+            "description": "Penerangan",
+            "coworkers": "Coworker",
+            "clients": "Pelanggan",
+            "retry": "Cuba lagi"
+        },
+        "toasts": {
+            "saved": "{name} disimpan. Pasang pada pelanggan anda.",
+            "recaptured": "{name} ditangkap semula. Hanya pemasangan baharu mendapat versi ini.",
+            "deleted": "{name} dipadam.",
+            "reach": "Siapa boleh memasang {name} disimpan.",
+            "added": "{name} ditambah ke templat anda.",
+            "installing": "{count, plural, other {{name} dipasang pada # pelanggan…}}"
         }
     },
     "proApps": {

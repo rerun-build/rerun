@@ -158,7 +158,7 @@ describe('deleteOrganizationTemplate', () => {
 describe('installOrganizationTemplates', () => {
     it('installs as the team in the first Box, whoever the template is offered to', async () => {
         const installed = await installOrganizationTemplates(ctx, CLIENT, [{ id: DESK }])
-        expect(installed).toEqual([{ templateId: DESK, coworkerIds: ['new-1'], alreadyInstalled: false }])
+        expect(installed).toEqual([{ templateId: DESK, coworkerIds: ['new-1'], alreadyInstalled: false, failed: [] }])
         expect(mocks.guard).toHaveBeenCalledWith(expect.anything(), expect.any(String), expect.objectContaining({ workspaceId: CLIENT, organizationStaff: true }))
         expect(mocks.install).toHaveBeenCalledWith(expect.anything(), expect.any(String), expect.objectContaining({ workspaceId: CLIENT, spaceId: 'box-client' }))
     })

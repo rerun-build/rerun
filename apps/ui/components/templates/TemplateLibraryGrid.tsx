@@ -25,6 +25,7 @@ export function TemplateLibraryGrid({
     revealKey,
     searching,
     onScratch,
+    scratchLabel,
 }: {
     templates: LibraryTemplate[]
     selectedSlug: string | null
@@ -41,6 +42,7 @@ export function TemplateLibraryGrid({
     // Only a search moves cards that stay: it is the one time the cells measure their layout again.
     searching: boolean
     onScratch?: () => void
+    scratchLabel?: string
 }) {
     const reduceMotion = usePrefersReducedMotion()
     // motion reads `layout` once, when the cell mounts, so it stays on and this bounds when the cells
@@ -61,7 +63,7 @@ export function TemplateLibraryGrid({
                 ))}
                 {empty && (
                     <GridCell key="empty" reduceMotion={reduceMotion} enters layoutDependency={layoutDependency} delay={0} className="col-span-full">
-                        <TemplateLibraryEmpty filtered={filtered} onScratch={onScratch} />
+                        <TemplateLibraryEmpty filtered={filtered} onScratch={onScratch} scratchLabel={scratchLabel} />
                     </GridCell>
                 )}
             </AnimatePresence>

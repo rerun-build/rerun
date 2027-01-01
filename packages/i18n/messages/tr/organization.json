@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Şablonlar",
         "new": "Yeni şablon",
-        "empty": {
-            "title": "Henüz şablon yok",
-            "description": "Bir kez kurduğunuz coworker'ları kaydedin, ardından her müşteri çalışma alanına yükleyin."
-        },
-        "board": "{name}, {count, plural, one {# coworker} other {# coworker}}",
         "noDescription": "Açıklama yok",
         "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
-        "installs": "{count, plural, =0 {Hiç yüklenmedi} one {Bir kez yüklendi} other {# kez yüklendi}}",
         "menu": "İşlemler: {name}",
         "recapture": "Yeniden kaydet",
         "saved": "{name} kaydedildi. Konsoldan müşterilerinize sunun.",
-        "recaptureGone": "Geldiği çalışma alanı silindi",
         "delete": "Sil",
         "deleteConfirm": {
             "title": "{name} silinsin mi?",
-            "description": "Müşteriler artık bu şablonu yükleyemez. Önceden yüklenmiş coworker'lar olduğu gibi kalır.",
+            "description": "Müşteriler artık yükleyemez. Yüklenmiş coworker'lar olduğu gibi kalır.",
             "confirm": "Şablonu sil"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Seçilen çalışma alanları",
                 "summary": "Yalnızca seçtikleriniz"
             },
-            "chosenCount": "{count, plural, =0 {Çalışma alanı yok} one {# çalışma alanı} other {# çalışma alanı}}",
             "search": "Çalışma alanı ara",
             "noMatch": "Eşleşen çalışma alanı yok",
             "dialogTitle": "Kimler yükleyebilir: {name}",
@@ -1672,7 +1664,106 @@
             "description": "Her şablon, coworker'larının bir kopyasını ekler.",
             "submit": "{count, plural, =0 {Yükle} one {# şablon yükle} other {# şablon yükle}}",
             "started": "Yükleniyor: {name}…",
-            "done": "{count, plural, one {# coworker yüklendi} other {# coworker yüklendi}}: {name}"
+            "done": "{count, plural, one {# coworker yüklendi} other {# coworker yüklendi}}: {name}",
+            "missing": "Yüklenmeyenler: {names}"
+        },
+        "lead": {
+            "start": "Coworker'ları bir kez kurun. Her yeni müşteriye yükleyin.",
+            "count": "{count, plural, one {# şablon} other {# şablon}} · {clients, plural, =0 {henüz yüklenmedi} one {# müşteride yüklü} other {# müşteride yüklü}}"
+        },
+        "info": "Şablon, bir çalışma alanının coworker'larını kopyalar: ruh, skill'ler, dosyalar, zamanlamalar, araçlar. Gizli bilgiler geride kalır. Her yükleme bir kopyadır, sonraki değişiklikler ona ulaşmaz.",
+        "yours": {
+            "title": "Şablonlarınız",
+            "line": "Her müşteri bir kopya alır. Yeni bir kayıt yalnızca sonraki yüklemelere ulaşır."
+        },
+        "search": "Şablon ara",
+        "noMatch": "“{query}” ile eşleşen şablon yok",
+        "showMore": "Daha fazla göster",
+        "offered": {
+            "internal": "Yalnızca ekibiniz",
+            "all": "Tüm müşterilere sunuluyor",
+            "chosen": "{count, plural, =0 {Hiçbir müşteriye sunulmuyor} one {# müşteriye sunuluyor} other {# müşteriye sunuluyor}}"
+        },
+        "installedIn": "{count, plural, =0 {Henüz yüklenmedi} one {# müşteride yüklü} other {# müşteride yüklü}}",
+        "installing": "{count} müşteride yükleniyor…",
+        "notInstalled": "{count} yüklenemedi",
+        "details": "Ayrıntıları gör",
+        "reachItem": "Kimler yükleyebilir",
+        "first": {
+            "buildTitle": "İlk şablonunuzu oluşturun",
+            "hireLine": "{name} için henüz coworker yok. Orada işe alın, sonra burada kaydedin.",
+            "createLine": "{trial, select, true {Şablon, bir müşterinin coworker'larından yapılır. Önce test müşterinizi oluşturun.} other {Şablon, bir müşterinin coworker'larından yapılır. Önce bir müşteri oluşturun.}}",
+            "steps": {
+                "hire": "{name} için coworker'ları işe alın",
+                "create": "{trial, select, true {Test müşterinizi oluşturup coworker'ları işe alın} other {Bir müşteri oluşturup coworker'ları işe alın}}",
+                "hireHow": "Rerun kitaplığından, Chief of Staff ile veya elle.",
+                "save": "Onları şablon olarak kaydedin",
+                "saveHow": "Buradan veya bir coworker'a sağ tıklayın: Şablon olarak kaydet.",
+                "install": "Her yeni müşteriye yükleyin",
+                "installHow": "Buradan yükleyin ya da müşterileriniz kendi kitaplığında bulsun."
+            },
+            "open": "Aç: {name}",
+            "createClient": "{trial, select, true {Test müşterisi oluştur} other {Müşteri oluştur}}",
+            "ghost": "Resepsiyon ekibi",
+            "saveTitle": "{name} coworker'larını şablona dönüştürün",
+            "saveLine": "{names}, sonraki müşterileriniz için hazır.",
+            "saveLineMore": "{names} ve {count, plural, one {# tane daha} other {# tane daha}}, sonraki müşterileriniz için hazır.",
+            "save": "Şablon olarak kaydet",
+            "secrets": "Gizli bilgiler geride kalır. Her müşteri kendi hesaplarını bağlar.",
+            "from": "Kaynak: {name}"
+        },
+        "savedNote": {
+            "title": "{name} hazır",
+            "line": "Denemeniz 1 müşteri içerir. Planınız başlayınca her yeni müşteriye yükleyin.",
+            "action": "Müşteri ekle"
+        },
+        "library": {
+            "browse": "Rerun kitaplığına göz at",
+            "title": "Rerun kitaplığı",
+            "add": "Şablonlarınıza ekle",
+            "has": "Şablonlarınızda",
+            "failed": "Kitaplık yüklenemedi"
+        },
+        "installIn": {
+            "action": "Müşterilere yükle…",
+            "title": "Yükle: {name}",
+            "description": "Müşterileri seçin. Her biri kendi kopyasını alır.",
+            "submit": "{count, plural, =0 {Yükle} one {# müşteriye yükle} other {# müşteriye yükle}}",
+            "has": "Onda var",
+            "underWay": "Yükleniyor…",
+            "all": "Tümünü seç",
+            "none": "Henüz yüklenecek müşteri yok",
+            "search": "Müşteri ara",
+            "noMatch": "Eşleşen müşteri yok"
+        },
+        "problems": {
+            "archived": "Arşivlenenler",
+            "suspended": "Askıya alındı",
+            "restoring": "Geri yükleniyor, döndüğünde tekrar deneyin",
+            "machine": "Makinesi yanıt vermedi",
+            "outdated": "Makinesinin önce güncellenmesi gerekiyor",
+            "empty": "Şablonda coworker yok",
+            "stopped": "Kesintiye uğradı, tekrar deneyin",
+            "partial": "Bazı coworker’lar eksik. Diğerlerini silip yeniden yükleyin",
+            "failed": "Gerçekleşmedi"
+        },
+        "detail": {
+            "captured": "Kaynak: {name}, tarih: {date}",
+            "capturedGone": "{date} tarihinde, sonradan silinen bir çalışma alanından kaydedildi",
+            "library": "Rerun kitaplığından",
+            "name": "Ad",
+            "description": "Açıklama",
+            "coworkers": "Coworker'lar",
+            "clients": "Müşteriler",
+            "retry": "Tekrar dene"
+        },
+        "toasts": {
+            "saved": "{name} kaydedildi. Müşterilerinize yükleyin.",
+            "recaptured": "{name} yeniden kaydedildi. Bu sürümü yalnızca yeni yüklemeler alır.",
+            "deleted": "{name} silindi.",
+            "reach": "Yükleyebilecekler kaydedildi: {name}.",
+            "added": "{name} şablonlarınıza eklendi.",
+            "installing": "{count, plural, one {{name} # müşteriye yükleniyor…} other {{name} # müşteriye yükleniyor…}}"
         }
     },
     "proApps": {

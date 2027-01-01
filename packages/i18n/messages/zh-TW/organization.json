@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "範本",
         "new": "新增範本",
-        "empty": {
-            "title": "還沒有範本",
-            "description": "將設定好的同事儲存一次，再安裝到每個客戶工作區。"
-        },
-        "board": "{name}，{count, plural, other {# 位同事}}",
         "noDescription": "沒有說明",
         "coworkers": "{count, plural, other {# 位同事}}",
-        "installs": "{count, plural, =0 {從未安裝} other {已安裝 # 次}}",
         "menu": "{name} 的動作",
         "recapture": "重新儲存",
         "saved": "已儲存 {name}。從主控台提供給您的客戶。",
-        "recaptureGone": "來源工作區已被刪除",
         "delete": "刪除",
         "deleteConfirm": {
             "title": "要刪除 {name} 嗎？",
-            "description": "客戶將無法再安裝。已安裝的同事維持不變。",
+            "description": "客戶將無法再安裝它。已安裝的同事維持不變。",
             "confirm": "刪除範本"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "指定工作區",
                 "summary": "僅限您挑選的工作區"
             },
-            "chosenCount": "{count, plural, =0 {沒有工作區} other {# 個工作區}}",
             "search": "尋找工作區",
             "noMatch": "沒有符合的工作區",
             "dialogTitle": "誰可以安裝 {name}",
@@ -1672,7 +1664,106 @@
             "description": "每個範本都會新增其同事的副本。",
             "submit": "{count, plural, =0 {安裝} other {安裝 # 個範本}}",
             "started": "正在安裝到 {name}…",
-            "done": "已在 {name} 安裝 {count, plural, other {# 位同事}}"
+            "done": "已在 {name} 安裝 {count, plural, other {# 位同事}}",
+            "missing": "未安裝：{names}"
+        },
+        "lead": {
+            "start": "設定一次同事。安裝到每位新客戶。",
+            "count": "{count, plural, other {# 個範本}} · {clients, plural, =0 {尚未安裝} other {已安裝至 # 位客戶}}"
+        },
+        "info": "範本複製某個工作區的同事：靈魂、技能、檔案、排程、工具。密鑰不會帶走。每次安裝都是副本，之後的變更不會同步。",
+        "yours": {
+            "title": "您的範本",
+            "line": "每位客戶取得一份副本。重新擷取只影響之後的安裝。"
+        },
+        "search": "搜尋範本",
+        "noMatch": "沒有符合「{query}」的範本",
+        "showMore": "顯示更多",
+        "offered": {
+            "internal": "僅限您的團隊",
+            "all": "提供給所有客戶",
+            "chosen": "{count, plural, =0 {未提供給任何客戶} other {提供給 # 位客戶}}"
+        },
+        "installedIn": "{count, plural, =0 {尚未安裝} other {已安裝至 # 位客戶}}",
+        "installing": "正在安裝至 {count} 位…",
+        "notInstalled": "{count} 位未安裝",
+        "details": "查看詳情",
+        "reachItem": "誰可以安裝",
+        "first": {
+            "buildTitle": "建立您的第一個範本",
+            "hireLine": "{name} 尚無同事。先在那裡聘用，再儲存到這裡。",
+            "createLine": "{trial, select, true {範本由客戶的同事製作。請先建立測試客戶。} other {範本由客戶的同事製作。請先建立客戶。}}",
+            "steps": {
+                "hire": "在 {name} 中聘用同事",
+                "create": "{trial, select, true {建立測試客戶並聘用同事} other {建立客戶並聘用同事}}",
+                "hireHow": "從 Rerun 範本庫、透過 Chief of Staff 或手動新增。",
+                "save": "儲存為範本",
+                "saveHow": "在此操作，或在同事上按右鍵：另存為範本。",
+                "install": "安裝到每位新客戶",
+                "installHow": "從這裡安裝，或讓客戶在自己的範本庫中找到它。"
+            },
+            "open": "開啟 {name}",
+            "createClient": "{trial, select, true {建立測試客戶} other {建立客戶}}",
+            "ghost": "櫃台團隊",
+            "saveTitle": "將 {name} 的同事做成範本",
+            "saveLine": "{names}，可供下一批客戶使用。",
+            "saveLineMore": "{names} 及另外 {count, plural, other {# 位}}，可供下一批客戶使用。",
+            "save": "另存為範本",
+            "secrets": "密鑰不會帶走。每位客戶連接自己的帳號。",
+            "from": "來自 {name}"
+        },
+        "savedNote": {
+            "title": "{name} 已就緒",
+            "line": "您的試用包含 1 個客戶。方案開始後，可安裝到每位新客戶。",
+            "action": "新增客戶"
+        },
+        "library": {
+            "browse": "瀏覽 Rerun 範本庫",
+            "title": "Rerun 範本庫",
+            "add": "加入您的範本",
+            "has": "已在您的範本中",
+            "failed": "無法載入範本庫"
+        },
+        "installIn": {
+            "action": "安裝到客戶…",
+            "title": "安裝 {name}",
+            "description": "選擇客戶。每位客戶取得獨立副本。",
+            "submit": "{count, plural, =0 {安裝} other {安裝到 # 位客戶}}",
+            "has": "已有",
+            "underWay": "安裝中…",
+            "all": "全選",
+            "none": "尚無可安裝的客戶",
+            "search": "搜尋客戶",
+            "noMatch": "沒有符合的客戶"
+        },
+        "problems": {
+            "archived": "已封存",
+            "suspended": "已停用",
+            "restoring": "還原中，完成後再試",
+            "machine": "其機器沒有回應",
+            "outdated": "其機器需要先更新",
+            "empty": "範本中沒有同事",
+            "stopped": "已中斷，請重試",
+            "partial": "缺少部分同事。請刪除其餘同事，然後重新安裝",
+            "failed": "未成功"
+        },
+        "detail": {
+            "captured": "{date} 自 {name} 擷取",
+            "capturedGone": "{date} 自已刪除的工作區擷取",
+            "library": "來自 Rerun 範本庫",
+            "name": "名稱",
+            "description": "說明",
+            "coworkers": "同事",
+            "clients": "客戶",
+            "retry": "重試"
+        },
+        "toasts": {
+            "saved": "{name} 已儲存。將它安裝到您的客戶。",
+            "recaptured": "已重新擷取 {name}。僅新安裝使用此版本。",
+            "deleted": "已刪除 {name}。",
+            "reach": "已儲存 {name} 的可安裝範圍。",
+            "added": "已將 {name} 加入您的範本。",
+            "installing": "{count, plural, other {正在將 {name} 安裝到 # 位客戶…}}"
         }
     },
     "proApps": {

@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "このKimiアカウントはすでにこのワークスペースに接続されています。",
     "kimiSignInBusy": "Kimiのサインインが多数進行中です。数分後にもう一度お試しください。",
     "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。",
+    "templateAlreadyAdded": "このテンプレートはすでに追加されています。",
     "aiProfileNotFound": "このAIプロファイルは存在しません",
     "aiProfileNameTaken": "同じ名前のAIプロファイルがあります",
     "aiProfileInUse": "先にクライアントを別のAIプロファイルに移してください",

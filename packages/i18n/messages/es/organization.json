@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Plantillas",
         "new": "Nueva plantilla",
-        "empty": {
-            "title": "Aún no hay plantillas",
-            "description": "Captura coworkers que configuras una vez y luego instálalos en cada workspace de cliente."
-        },
-        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
         "noDescription": "Sin descripción",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
-        "installs": "{count, plural, =0 {Nunca instalada} one {Instalada una vez} other {Instalada # veces}}",
         "menu": "Acciones para {name}",
         "recapture": "Capturar de nuevo",
         "saved": "{name} guardada. Ofrécela a tus clientes desde la consola.",
-        "recaptureGone": "Se eliminó el workspace de origen",
         "delete": "Eliminar",
         "deleteConfirm": {
             "title": "¿Eliminar {name}?",
-            "description": "Los clientes ya no podrán instalarla. Los coworkers ya instalados se quedan como están.",
+            "description": "Los clientes ya no podrán instalarla. Los coworkers instalados siguen igual.",
             "confirm": "Eliminar plantilla"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Workspaces elegidos",
                 "summary": "Solo los que elijas"
             },
-            "chosenCount": "{count, plural, =0 {Ningún workspace} one {# workspace} other {# workspaces}}",
             "search": "Buscar workspaces",
             "noMatch": "Ningún workspace coincide",
             "dialogTitle": "Quién puede instalar {name}",
@@ -1672,7 +1664,106 @@
             "description": "Cada plantilla añade una copia de sus coworkers.",
             "submit": "{count, plural, =0 {Instalar} one {Instalar # plantilla} other {Instalar # plantillas}}",
             "started": "Instalando en {name}…",
-            "done": "{count, plural, one {# coworker instalado} other {# coworkers instalados}} en {name}"
+            "done": "{count, plural, one {# coworker instalado} other {# coworkers instalados}} en {name}",
+            "missing": "No instalados: {names}"
+        },
+        "lead": {
+            "start": "Configura coworkers una vez. Instálalos en cada cliente nuevo.",
+            "count": "{count, plural, one {# plantilla} other {# plantillas}} · {clients, plural, =0 {ninguna instalada} one {instalada en # cliente} other {instalada en # clientes}}"
+        },
+        "info": "Una plantilla copia los coworkers de un workspace: personalidad, skills, archivos, programaciones y herramientas. Los secretos se quedan. Cada instalación es una copia, los cambios posteriores no le llegan.",
+        "yours": {
+            "title": "Tus plantillas",
+            "line": "Cada cliente recibe una copia. Una nueva captura solo llega a instalaciones posteriores."
+        },
+        "search": "Buscar plantillas",
+        "noMatch": "Ninguna plantilla coincide con “{query}”",
+        "showMore": "Ver más",
+        "offered": {
+            "internal": "Solo tu equipo",
+            "all": "Ofrecida a todos los clientes",
+            "chosen": "{count, plural, =0 {No se ofrece a ningún cliente} one {Ofrecida a # cliente} other {Ofrecida a # clientes}}"
+        },
+        "installedIn": "{count, plural, =0 {Aún sin instalar} one {Instalada en # cliente} other {Instalada en # clientes}}",
+        "installing": "Instalando en {count}…",
+        "notInstalled": "{count} sin instalar",
+        "details": "Ver detalles",
+        "reachItem": "Quién puede instalarla",
+        "first": {
+            "buildTitle": "Crea tu primera plantilla",
+            "hireLine": "{name} aún no tiene coworkers. Contrátalos allí y guárdalos aquí.",
+            "createLine": "{trial, select, true {Una plantilla sale de los coworkers de un cliente. Crea antes tu cliente de prueba.} other {Una plantilla sale de los coworkers de un cliente. Crea antes un cliente.}}",
+            "steps": {
+                "hire": "Contrata coworkers en {name}",
+                "create": "{trial, select, true {Crea tu cliente de prueba y contrata coworkers} other {Crea un cliente y contrata coworkers}}",
+                "hireHow": "Desde la biblioteca de Rerun, con el Chief of Staff o a mano.",
+                "save": "Guárdalos como plantilla",
+                "saveHow": "Aquí, o clic derecho en un coworker: Guardar como plantilla.",
+                "install": "Instálala en cada cliente nuevo",
+                "installHow": "Instálala desde aquí o deja que los clientes la encuentren en su biblioteca."
+            },
+            "open": "Abrir {name}",
+            "createClient": "{trial, select, true {Crear cliente de prueba} other {Crear un cliente}}",
+            "ghost": "Equipo de recepción",
+            "saveTitle": "Convierte los coworkers de {name} en plantilla",
+            "saveLine": "{names}, listos para tus próximos clientes.",
+            "saveLineMore": "{names} y {count, plural, one {# más} other {# más}}, listos para tus próximos clientes.",
+            "save": "Guardar como plantilla",
+            "secrets": "Los secretos se quedan. Cada cliente conecta sus propias cuentas.",
+            "from": "De {name}"
+        },
+        "savedNote": {
+            "title": "{name} está lista",
+            "line": "Tu prueba incluye 1 cliente. Cuando empiece tu plan, instálala en cada cliente nuevo.",
+            "action": "Añadir un cliente"
+        },
+        "library": {
+            "browse": "Ver la biblioteca de Rerun",
+            "title": "Biblioteca de Rerun",
+            "add": "Añadir a tus plantillas",
+            "has": "En tus plantillas",
+            "failed": "La biblioteca no se cargó"
+        },
+        "installIn": {
+            "action": "Instalar en clientes…",
+            "title": "Instalar {name}",
+            "description": "Elige los clientes. Cada uno recibe su copia.",
+            "submit": "{count, plural, =0 {Instalar} one {Instalar en # cliente} other {Instalar en # clientes}}",
+            "has": "Ya la tiene",
+            "underWay": "Instalando…",
+            "all": "Seleccionar todo",
+            "none": "Aún no hay clientes donde instalarla",
+            "search": "Buscar clientes",
+            "noMatch": "Ningún cliente coincide"
+        },
+        "problems": {
+            "archived": "Archivado",
+            "suspended": "Suspendido",
+            "restoring": "Restaurando, reintenta cuando vuelva",
+            "machine": "Su máquina no respondió",
+            "outdated": "Su máquina necesita actualizarse antes",
+            "empty": "La plantilla no tiene coworkers",
+            "stopped": "Interrumpido, reintenta",
+            "partial": "Faltan coworkers. Elimina los demás y vuelve a instalarla",
+            "failed": "No se completó"
+        },
+        "detail": {
+            "captured": "Capturada de {name} el {date}",
+            "capturedGone": "Capturada el {date} de un workspace eliminado desde entonces",
+            "library": "De la biblioteca de Rerun",
+            "name": "Nombre",
+            "description": "Descripción",
+            "coworkers": "Coworkers",
+            "clients": "Clientes",
+            "retry": "Reintentar"
+        },
+        "toasts": {
+            "saved": "{name} guardada. Instálala en tus clientes.",
+            "recaptured": "{name} capturada de nuevo. Solo las instalaciones nuevas reciben esta versión.",
+            "deleted": "{name} eliminada.",
+            "reach": "Guardado quién puede instalar {name}.",
+            "added": "{name} añadida a tus plantillas.",
+            "installing": "{count, plural, one {Instalando {name} en # cliente…} other {Instalando {name} en # clientes…}}"
         }
     },
     "proApps": {

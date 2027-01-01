@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "此 Kimi 账号已连接到此工作区。",
     "kimiSignInBusy": "正在进行的 Kimi 登录过多。请几分钟后再试。",
     "kimiRuntimeUnavailable": "此机器无法启动 Kimi 登录。请稍后再试。",
+    "templateAlreadyAdded": "此模板已在您的模板中。",
     "aiProfileNotFound": "此 AI 配置已不存在",
     "aiProfileNameTaken": "已有同名的 AI 配置",
     "aiProfileInUse": "请先将其客户移到其他 AI 配置",

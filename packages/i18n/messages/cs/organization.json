@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Šablony",
         "new": "Nová šablona",
-        "empty": {
-            "title": "Zatím žádná šablona",
-            "description": "Ulož kolegy jednou nastavené a nainstaluj je do každého prostoru klienta."
-        },
-        "board": "{name}, {count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
         "noDescription": "Bez popisu",
         "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
-        "installs": "{count, plural, =0 {Zatím neinstalováno} one {Nainstalováno jednou} few {Nainstalováno #krát} many {Nainstalováno #krát} other {Nainstalováno #krát}}",
         "menu": "Akce pro {name}",
         "recapture": "Uložit znovu",
         "saved": "{name}: uloženo. Nabídni ji klientům z konzole.",
-        "recaptureGone": "Zdrojový pracovní prostor byl smazán",
         "delete": "Smazat",
         "deleteConfirm": {
             "title": "Smazat {name}?",
-            "description": "Klienti ji už nenainstalují. Už nainstalovaní kolegové zůstanou, jak jsou.",
+            "description": "Klienti si ji už nenainstalují. Nainstalovaní kolegové zůstanou beze změny.",
             "confirm": "Smazat šablonu"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Vybrané prostory",
                 "summary": "Jen ty, které vybereš"
             },
-            "chosenCount": "{count, plural, =0 {Žádný prostor} one {# prostor} few {# prostory} many {# prostoru} other {# prostorů}}",
             "search": "Hledat prostory",
             "noMatch": "Žádný prostor neodpovídá",
             "dialogTitle": "Kdo může instalovat {name}",
@@ -1672,7 +1664,106 @@
             "description": "Každá šablona přidá kopii svých kolegů.",
             "submit": "{count, plural, =0 {Instalovat} one {Instalovat # šablonu} few {Instalovat # šablony} many {Instalovat # šablony} other {Instalovat # šablon}}",
             "started": "Instaluje se do prostoru {name}…",
-            "done": "{count, plural, one {Nainstalován # kolega} few {Nainstalováni # kolegové} many {Nainstalováno # kolegy} other {Nainstalováno # kolegů}} do prostoru {name}"
+            "done": "{count, plural, one {Nainstalován # kolega} few {Nainstalováni # kolegové} many {Nainstalováno # kolegy} other {Nainstalováno # kolegů}} do prostoru {name}",
+            "missing": "Nenainstalováno: {names}"
+        },
+        "lead": {
+            "start": "Nastav kolegy jednou. Instaluj je každému novému klientovi.",
+            "count": "{count, plural, one {# šablona} few {# šablony} many {# šablony} other {# šablon}} · {clients, plural, =0 {zatím nikde nenainstalováno} one {nainstalováno u # klienta} few {nainstalováno u # klientů} many {nainstalováno u # klienta} other {nainstalováno u # klientů}}"
+        },
+        "info": "Šablona zkopíruje kolegy jednoho pracovního prostoru: duši, dovednosti, soubory, rozvrhy a nástroje. Tajné údaje zůstanou. Každá instalace je kopie, pozdější změny se do ní nedostanou.",
+        "yours": {
+            "title": "Tvoje šablony",
+            "line": "Každý klient dostane kopii. Nové zachycení se projeví jen v pozdějších instalacích."
+        },
+        "search": "Hledat šablony",
+        "noMatch": "Dotazu „{query}“ neodpovídá žádná šablona",
+        "showMore": "Zobrazit více",
+        "offered": {
+            "internal": "Jen tvůj tým",
+            "all": "Nabízeno všem klientům",
+            "chosen": "{count, plural, =0 {Nenabízeno žádnému klientovi} one {Nabízeno # klientovi} few {Nabízeno # klientům} many {Nabízeno # klienta} other {Nabízeno # klientům}}"
+        },
+        "installedIn": "{count, plural, =0 {Zatím nenainstalováno} one {Nainstalováno u # klienta} few {Nainstalováno u # klientů} many {Nainstalováno u # klienta} other {Nainstalováno u # klientů}}",
+        "installing": "Instaluje se u {count}…",
+        "notInstalled": "Nenainstalováno: {count}",
+        "details": "Zobrazit detaily",
+        "reachItem": "Kdo ji může instalovat",
+        "first": {
+            "buildTitle": "Vytvoř první šablonu",
+            "hireLine": "{name} zatím nemá žádné kolegy. Najmi je tam a pak je ulož tady.",
+            "createLine": "{trial, select, true {Šablona vzniká z kolegů klienta. Nejdřív vytvoř testovacího klienta.} other {Šablona vzniká z kolegů klienta. Nejdřív vytvoř klienta.}}",
+            "steps": {
+                "hire": "Najmi kolegy v {name}",
+                "create": "{trial, select, true {Vytvoř testovacího klienta a najmi kolegy} other {Vytvoř klienta a najmi kolegy}}",
+                "hireHow": "Z knihovny Rerun, s Chief of Staff, nebo ručně.",
+                "save": "Ulož je jako šablonu",
+                "saveHow": "Tady, nebo klikni pravým na kolegu: Uložit jako šablonu.",
+                "install": "Instaluj ji každému novému klientovi",
+                "installHow": "Nainstaluj ji odsud, nebo ať si ji klienti najdou ve své knihovně."
+            },
+            "open": "Otevřít {name}",
+            "createClient": "{trial, select, true {Vytvořit testovacího klienta} other {Vytvořit klienta}}",
+            "ghost": "Tým recepce",
+            "saveTitle": "Udělej z kolegů z {name} šablonu",
+            "saveLine": "{names}: připravení pro další klienty.",
+            "saveLineMore": "{names} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}: připravení pro další klienty.",
+            "save": "Uložit jako šablonu",
+            "secrets": "Tajné údaje zůstanou. Každý klient si připojí vlastní účty.",
+            "from": "Z {name}"
+        },
+        "savedNote": {
+            "title": "{name}: hotovo",
+            "line": "Zkouška zahrnuje 1 klienta. Až se tarif spustí, nainstaluj ji každému novému.",
+            "action": "Přidat klienta"
+        },
+        "library": {
+            "browse": "Procházet knihovnu Rerun",
+            "title": "Knihovna Rerun",
+            "add": "Přidat do mých šablon",
+            "has": "V tvých šablonách",
+            "failed": "Knihovna se nenačetla"
+        },
+        "installIn": {
+            "action": "Nainstalovat klientům…",
+            "title": "Nainstalovat {name}",
+            "description": "Vyber klienty. Každý dostane vlastní kopii.",
+            "submit": "{count, plural, =0 {Nainstalovat} one {Nainstalovat # klientovi} few {Nainstalovat # klientům} many {Nainstalovat # klienta} other {Nainstalovat # klientům}}",
+            "has": "Už má",
+            "underWay": "Instalace…",
+            "all": "Vybrat vše",
+            "none": "Zatím není komu ji nainstalovat",
+            "search": "Hledat klienty",
+            "noMatch": "Žádný klient neodpovídá"
+        },
+        "problems": {
+            "archived": "Archivované",
+            "suspended": "Pozastaveno",
+            "restoring": "Obnovuje se, zkus to po obnovení",
+            "machine": "Jeho stroj neodpověděl",
+            "outdated": "Jeho stroj potřebuje nejdřív aktualizaci",
+            "empty": "Šablona nemá žádného kolegu",
+            "stopped": "Přerušeno, zkus to znovu",
+            "partial": "Někteří kolegové chybí. Smažte ostatní a nainstalujte znovu",
+            "failed": "Neprošlo to"
+        },
+        "detail": {
+            "captured": "Zachyceno z {name}, {date}",
+            "capturedGone": "Zachyceno {date} z později smazaného pracovního prostoru",
+            "library": "Z knihovny Rerun",
+            "name": "Název",
+            "description": "Popis",
+            "coworkers": "Kolegové",
+            "clients": "Klienti",
+            "retry": "Zkusit znovu"
+        },
+        "toasts": {
+            "saved": "Šablona {name} uložena. Nainstaluj ji svým klientům.",
+            "recaptured": "Znovu zachyceno: {name}. Tuto verzi dostanou jen nové instalace.",
+            "deleted": "Smazáno: {name}.",
+            "reach": "Uloženo, kdo může instalovat: {name}.",
+            "added": "Přidáno do tvých šablon: {name}.",
+            "installing": "{count, plural, one {Instaluje se {name} # klientovi…} few {Instaluje se {name} # klientům…} many {Instaluje se {name} # klienta…} other {Instaluje se {name} # klientům…}}"
         }
     },
     "proApps": {

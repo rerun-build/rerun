@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Șabloane",
         "new": "Șablon nou",
-        "empty": {
-            "title": "Niciun șablon deocamdată",
-            "description": "Salvați coworkerii configurați o dată, apoi instalați-i în fiecare spațiu de lucru al clienților."
-        },
-        "board": "{name}, {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
         "noDescription": "Fără descriere",
         "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
-        "installs": "{count, plural, =0 {Nu a fost instalat niciodată} one {Instalat o dată} few {Instalat de # ori} other {Instalat de # de ori}}",
         "menu": "Acțiuni pentru {name}",
         "recapture": "Capturați din nou",
         "saved": "Șablonul {name} a fost salvat. Oferiți-l clienților din consolă.",
-        "recaptureGone": "Spațiul de lucru din care provine a fost șters",
         "delete": "Ștergeți",
         "deleteConfirm": {
             "title": "Ștergeți {name}?",
-            "description": "Clienții nu îl vor mai putea instala. Coworkerii deja instalați rămân neschimbați.",
+            "description": "Clienții nu îl mai pot instala. Coworkerii instalați rămân neschimbați.",
             "confirm": "Ștergeți șablonul"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Spații de lucru alese",
                 "summary": "Doar cele pe care le alegeți"
             },
-            "chosenCount": "{count, plural, =0 {Niciun spațiu de lucru} one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}}",
             "search": "Căutați spații de lucru",
             "noMatch": "Niciun spațiu de lucru corespunzător",
             "dialogTitle": "Cine poate instala {name}",
@@ -1672,7 +1664,106 @@
             "description": "Fiecare șablon adaugă o copie a coworkerilor săi.",
             "submit": "{count, plural, =0 {Instalați} one {Instalați # șablon} few {Instalați # șabloane} other {Instalați # de șabloane}}",
             "started": "Se instalează în {name}…",
-            "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}"
+            "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}",
+            "missing": "Neinstalate: {names}"
+        },
+        "lead": {
+            "start": "Configurați coworkerii o dată. Instalați-i la fiecare client nou.",
+            "count": "{count, plural, one {# șablon} few {# șabloane} other {# de șabloane}} · {clients, plural, =0 {niciunul instalat încă} one {instalate la # client} few {instalate la # clienți} other {instalate la # de clienți}}"
+        },
+        "info": "Un șablon copiază coworkerii unui spațiu de lucru: suflet, skill-uri, fișiere, programări, instrumente. Secretele rămân. Fiecare instalare e o copie, deci modificările ulterioare nu ajung la ea.",
+        "yours": {
+            "title": "Șabloanele dumneavoastră",
+            "line": "Fiecare client primește o copie. O nouă captură ajunge doar la instalările viitoare."
+        },
+        "search": "Căutați șabloane",
+        "noMatch": "Niciun șablon pentru „{query}”",
+        "showMore": "Afișați mai multe",
+        "offered": {
+            "internal": "Doar echipa dvs.",
+            "all": "Oferit tuturor clienților",
+            "chosen": "{count, plural, =0 {Neoferit niciunui client} one {Oferit la # client} few {Oferit la # clienți} other {Oferit la # de clienți}}"
+        },
+        "installedIn": "{count, plural, =0 {Neinstalat încă} one {Instalat la # client} few {Instalat la # clienți} other {Instalat la # de clienți}}",
+        "installing": "Se instalează la {count}…",
+        "notInstalled": "{count} neinstalate",
+        "details": "Vedeți detaliile",
+        "reachItem": "Cine îl poate instala",
+        "first": {
+            "buildTitle": "Creați primul șablon",
+            "hireLine": "{name} nu are încă coworkeri. Angajați-i acolo, apoi salvați-i aici.",
+            "createLine": "{trial, select, true {Un șablon se face din coworkerii unui client. Creați mai întâi clientul de test.} other {Un șablon se face din coworkerii unui client. Creați mai întâi un client.}}",
+            "steps": {
+                "hire": "Angajați coworkeri în {name}",
+                "create": "{trial, select, true {Creați clientul de test și angajați coworkeri} other {Creați un client și angajați coworkeri}}",
+                "hireHow": "Din biblioteca Rerun, cu Chief of Staff sau manual.",
+                "save": "Salvați-i ca șablon",
+                "saveHow": "Aici sau clic dreapta pe un coworker: Salvați ca șablon.",
+                "install": "Instalați-l la fiecare client nou",
+                "installHow": "Instalați-l de aici sau lăsați clienții să îl găsească în biblioteca lor."
+            },
+            "open": "Deschideți {name}",
+            "createClient": "{trial, select, true {Creați client de test} other {Creați un client}}",
+            "ghost": "Echipa de recepție",
+            "saveTitle": "Faceți un șablon din coworkerii din {name}",
+            "saveLine": "{names}, gata pentru următorii clienți.",
+            "saveLineMore": "{names} și {count, plural, one {încă #} few {încă #} other {încă # de coworkeri}}, gata pentru următorii clienți.",
+            "save": "Salvați ca șablon",
+            "secrets": "Secretele rămân. Fiecare client își conectează conturile.",
+            "from": "Din {name}"
+        },
+        "savedNote": {
+            "title": "{name} e gata",
+            "line": "Proba include 1 client. După ce începe planul, instalați-l la fiecare client nou.",
+            "action": "Adăugați un client"
+        },
+        "library": {
+            "browse": "Răsfoiți biblioteca Rerun",
+            "title": "Biblioteca Rerun",
+            "add": "Adăugați la șabloane",
+            "has": "În șabloanele dvs.",
+            "failed": "Biblioteca nu s-a încărcat"
+        },
+        "installIn": {
+            "action": "Instalați la clienți…",
+            "title": "Instalați {name}",
+            "description": "Alegeți clienții. Fiecare primește propria copie.",
+            "submit": "{count, plural, =0 {Instalați} one {Instalați la # client} few {Instalați la # clienți} other {Instalați la # de clienți}}",
+            "has": "Îl are",
+            "underWay": "Se instalează…",
+            "all": "Selectați tot",
+            "none": "Niciun client unde să-l instalați încă",
+            "search": "Căutați clienți",
+            "noMatch": "Niciun client găsit"
+        },
+        "problems": {
+            "archived": "Arhivat",
+            "suspended": "Suspendat",
+            "restoring": "Se restaurează, reîncercați când revine",
+            "machine": "Mașina nu a răspuns",
+            "outdated": "Mașina trebuie actualizată mai întâi",
+            "empty": "Șablonul nu are coworkeri",
+            "stopped": "Întrerupt, încercați din nou",
+            "partial": "Lipsesc coworkeri. Ștergeți-i pe ceilalți, apoi instalați din nou",
+            "failed": "Nu a reușit"
+        },
+        "detail": {
+            "captured": "Capturat din {name} pe {date}",
+            "capturedGone": "Capturat pe {date} dintr-un spațiu de lucru șters între timp",
+            "library": "Din biblioteca Rerun",
+            "name": "Nume",
+            "description": "Descriere",
+            "coworkers": "Coworkeri",
+            "clients": "Clienți",
+            "retry": "Reîncercați"
+        },
+        "toasts": {
+            "saved": "{name} salvat. Instalați-l la clienți.",
+            "recaptured": "{name} capturat din nou. Doar instalările noi primesc această versiune.",
+            "deleted": "{name} șters.",
+            "reach": "S-a salvat cine poate instala {name}.",
+            "added": "{name} adăugat la șabloane.",
+            "installing": "{count, plural, one {{name} se instalează la # client…} few {{name} se instalează la # clienți…} other {{name} se instalează la # de clienți…}}"
         }
     },
     "proApps": {

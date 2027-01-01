@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Icon } from '@/components/ui/icon'
 import { ShieldCheck } from '@/lib/icons'
@@ -23,6 +24,7 @@ export function TemplateDetailPanel({
     showStatus,
     onImported,
     onSelectUseCase,
+    footer,
 }: {
     template: LibraryTemplate
     showStatus: boolean
@@ -30,6 +32,8 @@ export function TemplateDetailPanel({
     // Given by the library, which can open a use case beside its lists. Without it the skills stay on
     // each coworker's card.
     onSelectUseCase?: (useCase: UseCase) => void
+    // In place of the install, where the template goes somewhere else than in this workspace.
+    footer?: ReactNode
 }) {
     const t = useTranslations('templates.detail')
     const tCategory = useTranslations('templates.categories')
@@ -107,7 +111,7 @@ export function TemplateDetailPanel({
                 </div>
             </ScrollFade>
 
-            <TemplateDetailFooter template={template} onImported={onImported} />
+            {footer ?? <TemplateDetailFooter template={template} onImported={onImported} />}
         </div>
     )
 }

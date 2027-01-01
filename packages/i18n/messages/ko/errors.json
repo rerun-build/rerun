@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "이 Kimi 계정은 이미 이 워크스페이스에 연결되어 있어요.",
     "kimiSignInBusy": "진행 중인 Kimi 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
     "kimiRuntimeUnavailable": "이 머신에서 Kimi 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+    "templateAlreadyAdded": "이미 보유한 템플릿이에요.",
     "aiProfileNotFound": "이 AI 프로필은 더 이상 없어요",
     "aiProfileNameTaken": "같은 이름의 AI 프로필이 이미 있어요",
     "aiProfileInUse": "먼저 고객을 다른 AI 프로필로 옮기세요",

@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Template",
         "new": "Template baru",
-        "empty": {
-            "title": "Belum ada template",
-            "description": "Rekam coworker yang sudah Anda siapkan, lalu instal di setiap workspace klien."
-        },
-        "board": "{name}, {count, plural, other {# coworker}}",
         "noDescription": "Tanpa deskripsi",
         "coworkers": "{count, plural, other {# coworker}}",
-        "installs": "{count, plural, =0 {Belum diinstal} other {Diinstal # kali}}",
         "menu": "Tindakan untuk {name}",
         "recapture": "Rekam ulang",
         "saved": "{name} disimpan. Tawarkan ke klien dari konsol.",
-        "recaptureGone": "Workspace asalnya sudah dihapus",
         "delete": "Hapus",
         "deleteConfirm": {
             "title": "Hapus {name}?",
-            "description": "Klien tidak bisa menginstalnya lagi. Coworker yang sudah diinstal tetap ada.",
+            "description": "Klien tidak bisa lagi memasangnya. Coworker yang sudah dipasang tetap seperti adanya.",
             "confirm": "Hapus template"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Workspace terpilih",
                 "summary": "Hanya yang Anda pilih"
             },
-            "chosenCount": "{count, plural, =0 {Tanpa workspace} other {# workspace}}",
             "search": "Cari workspace",
             "noMatch": "Tidak ada workspace cocok",
             "dialogTitle": "Siapa yang bisa menginstal {name}",
@@ -1672,7 +1664,106 @@
             "description": "Tiap template menambah salinan coworker-nya.",
             "submit": "{count, plural, =0 {Instal} other {Instal # template}}",
             "started": "Menginstal di {name}…",
-            "done": "{count, plural, other {# coworker diinstal}} di {name}"
+            "done": "{count, plural, other {# coworker diinstal}} di {name}",
+            "missing": "Tidak terpasang: {names}"
+        },
+        "lead": {
+            "start": "Siapkan coworker sekali. Pasang di tiap klien baru.",
+            "count": "{count, plural, other {# template}} · {clients, plural, =0 {belum dipasang} other {dipasang di # klien}}"
+        },
+        "info": "Template menyalin coworker dari satu workspace: soul, skill, file, jadwal, alat. Rahasia tidak ikut. Tiap pemasangan adalah salinan, jadi perubahan berikutnya tidak sampai ke sana.",
+        "yours": {
+            "title": "Template Anda",
+            "line": "Tiap klien mendapat salinan. Tangkapan baru hanya berlaku untuk pemasangan berikutnya."
+        },
+        "search": "Cari template",
+        "noMatch": "Nihil untuk “{query}”",
+        "showMore": "Tampilkan lainnya",
+        "offered": {
+            "internal": "Hanya tim Anda",
+            "all": "Ditawarkan ke semua klien",
+            "chosen": "{count, plural, =0 {Tidak ditawarkan ke klien} other {Ditawarkan ke # klien}}"
+        },
+        "installedIn": "{count, plural, =0 {Belum dipasang} other {Dipasang di # klien}}",
+        "installing": "Memasang di {count}…",
+        "notInstalled": "{count} belum dipasang",
+        "details": "Lihat detail",
+        "reachItem": "Siapa yang bisa memasangnya",
+        "first": {
+            "buildTitle": "Buat template pertama Anda",
+            "hireLine": "{name} belum punya coworker. Rekrut di sana, lalu simpan di sini.",
+            "createLine": "{trial, select, true {Template dibuat dari coworker klien. Buat klien uji coba dulu.} other {Template dibuat dari coworker klien. Buat klien dulu.}}",
+            "steps": {
+                "hire": "Rekrut coworker di {name}",
+                "create": "{trial, select, true {Buat klien uji coba dan rekrut coworker} other {Buat klien dan rekrut coworker}}",
+                "hireHow": "Dari pustaka Rerun, dengan Chief of Staff, atau manual.",
+                "save": "Simpan sebagai template",
+                "saveHow": "Di sini, atau klik kanan coworker: Simpan sebagai template.",
+                "install": "Pasang di tiap klien baru",
+                "installHow": "Pasang dari sini, atau biarkan klien menemukannya di pustaka mereka."
+            },
+            "open": "Buka {name}",
+            "createClient": "{trial, select, true {Buat klien uji coba} other {Buat klien}}",
+            "ghost": "Tim resepsionis",
+            "saveTitle": "Jadikan coworker {name} sebuah template",
+            "saveLine": "{names}, siap untuk klien berikutnya.",
+            "saveLineMore": "{names} dan {count, plural, other {# lagi}}, siap untuk klien berikutnya.",
+            "save": "Simpan sebagai template",
+            "secrets": "Rahasia tidak ikut. Tiap klien menghubungkan akunnya sendiri.",
+            "from": "Dari {name}"
+        },
+        "savedNote": {
+            "title": "{name} siap",
+            "line": "Uji coba Anda memuat 1 klien. Setelah paket Anda dimulai, pasang di tiap klien baru.",
+            "action": "Tambah klien"
+        },
+        "library": {
+            "browse": "Jelajahi pustaka Rerun",
+            "title": "Pustaka Rerun",
+            "add": "Tambah ke template Anda",
+            "has": "Ada di template Anda",
+            "failed": "Pustaka gagal dimuat"
+        },
+        "installIn": {
+            "action": "Pasang di klien…",
+            "title": "Pasang {name}",
+            "description": "Pilih klien. Masing-masing mendapat salinannya sendiri.",
+            "submit": "{count, plural, =0 {Pasang} other {Pasang di # klien}}",
+            "has": "Sudah punya",
+            "underWay": "Memasang…",
+            "all": "Pilih semua",
+            "none": "Belum ada klien untuk dipasangi",
+            "search": "Cari klien",
+            "noMatch": "Tidak ada klien yang cocok"
+        },
+        "problems": {
+            "archived": "Diarsipkan",
+            "suspended": "Ditangguhkan",
+            "restoring": "Memulihkan, coba lagi setelah kembali",
+            "machine": "Mesinnya tidak merespons",
+            "outdated": "Mesinnya perlu pembaruan dulu",
+            "empty": "Template tidak punya coworker",
+            "stopped": "Terputus, coba lagi",
+            "partial": "Beberapa coworker belum ada. Hapus yang lain, lalu pasang lagi",
+            "failed": "Tidak berhasil"
+        },
+        "detail": {
+            "captured": "Ditangkap dari {name} pada {date}",
+            "capturedGone": "Ditangkap pada {date} dari workspace yang sudah dihapus",
+            "library": "Dari pustaka Rerun",
+            "name": "Nama",
+            "description": "Deskripsi",
+            "coworkers": "Coworker",
+            "clients": "Klien",
+            "retry": "Coba lagi"
+        },
+        "toasts": {
+            "saved": "{name} disimpan. Pasang di klien Anda.",
+            "recaptured": "{name} ditangkap lagi. Hanya pemasangan baru yang mendapat versi ini.",
+            "deleted": "{name} dihapus.",
+            "reach": "Siapa yang bisa memasang {name} disimpan.",
+            "added": "{name} ditambahkan ke template Anda.",
+            "installing": "{count, plural, other {{name} sedang dipasang di # klien…}}"
         }
     },
     "proApps": {

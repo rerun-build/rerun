@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Templates",
         "new": "Nouveau template",
-        "empty": {
-            "title": "Pas encore de template",
-            "description": "Capturez des coworkers configurés une fois, puis installez-les dans chaque workspace client."
-        },
-        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
         "noDescription": "Aucune description",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
-        "installs": "{count, plural, =0 {Jamais installé} one {Installé une fois} other {Installé # fois}}",
         "menu": "Actions pour {name}",
         "recapture": "Capturer à nouveau",
         "saved": "{name} enregistré. Proposez-le à vos clients depuis la console.",
-        "recaptureGone": "Le workspace d’origine a été supprimé",
         "delete": "Supprimer",
         "deleteConfirm": {
             "title": "Supprimer {name} ?",
-            "description": "Les clients ne pourront plus l’installer. Les coworkers déjà installés restent tels quels.",
+            "description": "Les clients ne pourront plus l’installer. Les coworkers installés restent tels quels.",
             "confirm": "Supprimer le template"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Workspaces choisis",
                 "summary": "Seulement ceux que vous choisissez"
             },
-            "chosenCount": "{count, plural, =0 {Aucun workspace} one {# workspace} other {# workspaces}}",
             "search": "Rechercher un workspace",
             "noMatch": "Aucun workspace ne correspond",
             "dialogTitle": "Qui peut installer {name}",
@@ -1672,7 +1664,106 @@
             "description": "Chaque template ajoute une copie de ses coworkers.",
             "submit": "{count, plural, =0 {Installer} one {Installer # template} other {Installer # templates}}",
             "started": "Installation dans {name}…",
-            "done": "{count, plural, one {# coworker installé} other {# coworkers installés}} dans {name}"
+            "done": "{count, plural, one {# coworker installé} other {# coworkers installés}} dans {name}",
+            "missing": "Non installés : {names}"
+        },
+        "lead": {
+            "start": "Préparez des coworkers une fois. Installez-les chez chaque nouveau client.",
+            "count": "{count, plural, one {# template} other {# templates}} · {clients, plural, =0 {aucun installé} one {installé chez # client} other {installé chez # clients}}"
+        },
+        "info": "Un template copie les coworkers d’un workspace : personnalité, skills, fichiers, plannings, outils. Les secrets restent. Chaque installation est une copie, les changements suivants ne l’atteignent pas.",
+        "yours": {
+            "title": "Vos templates",
+            "line": "Chaque client a sa copie. Recapturer ne vaut que pour la suite."
+        },
+        "search": "Chercher un template",
+        "noMatch": "Aucun template : « {query} »",
+        "showMore": "Voir plus",
+        "offered": {
+            "internal": "Votre équipe seulement",
+            "all": "Proposé à tous les clients",
+            "chosen": "{count, plural, =0 {Proposé à aucun client} one {Proposé à # client} other {Proposé à # clients}}"
+        },
+        "installedIn": "{count, plural, =0 {Pas encore installé} one {Installé chez # client} other {Installé chez # clients}}",
+        "installing": "Installation chez {count}…",
+        "notInstalled": "{count} non installé",
+        "details": "Voir les détails",
+        "reachItem": "Qui peut l’installer",
+        "first": {
+            "buildTitle": "Créez votre premier template",
+            "hireLine": "{name} n’a pas encore de coworker. Recrutez-les là-bas, puis enregistrez-les ici.",
+            "createLine": "{trial, select, true {Un template vient des coworkers d’un client. Créez d’abord votre client test.} other {Un template vient des coworkers d’un client. Créez d’abord un client.}}",
+            "steps": {
+                "hire": "Recrutez des coworkers dans {name}",
+                "create": "{trial, select, true {Créez votre client test et recrutez des coworkers} other {Créez un client et recrutez des coworkers}}",
+                "hireHow": "Depuis la bibliothèque Rerun, avec le Chief of Staff, ou à la main.",
+                "save": "Enregistrez-les comme template",
+                "saveHow": "Ici, ou clic droit sur un coworker : Enregistrer comme template.",
+                "install": "Installez-le chez chaque nouveau client",
+                "installHow": "Installez-le d’ici, ou laissez vos clients le trouver dans leur bibliothèque."
+            },
+            "open": "Ouvrir {name}",
+            "createClient": "{trial, select, true {Créer un client test} other {Créer un client}}",
+            "ghost": "Équipe d’accueil",
+            "saveTitle": "Faites un template des coworkers de {name}",
+            "saveLine": "{names}, prêts pour vos prochains clients.",
+            "saveLineMore": "{names} et {count, plural, one {# autre} other {# autres}}, prêts pour vos prochains clients.",
+            "save": "Enregistrer comme template",
+            "secrets": "Les secrets restent. Chaque client connecte ses propres comptes.",
+            "from": "Depuis {name}"
+        },
+        "savedNote": {
+            "title": "{name} est prêt",
+            "line": "Votre essai comprend 1 client. Dès le début de votre offre, installez-le chez chaque nouveau client.",
+            "action": "Ajouter un client"
+        },
+        "library": {
+            "browse": "Parcourir la bibliothèque Rerun",
+            "title": "Bibliothèque Rerun",
+            "add": "Ajouter à vos templates",
+            "has": "Dans vos templates",
+            "failed": "La bibliothèque ne s’est pas chargée"
+        },
+        "installIn": {
+            "action": "Installer chez des clients…",
+            "title": "Installer {name}",
+            "description": "Choisissez les clients. Chacun reçoit sa copie.",
+            "submit": "{count, plural, =0 {Installer} one {Installer chez # client} other {Installer chez # clients}}",
+            "has": "L’a déjà",
+            "underWay": "Installation…",
+            "all": "Tout sélectionner",
+            "none": "Aucun client où l’installer",
+            "search": "Chercher un client",
+            "noMatch": "Aucun client trouvé"
+        },
+        "problems": {
+            "archived": "Archivé",
+            "suspended": "Suspendu",
+            "restoring": "En restauration, réessayez à son retour",
+            "machine": "Sa machine n’a pas répondu",
+            "outdated": "Sa machine doit d’abord être mise à jour",
+            "empty": "Le template n’a aucun coworker",
+            "stopped": "Interrompu, réessayez",
+            "partial": "Il manque des coworkers. Supprimez les autres, puis réinstallez",
+            "failed": "Échec"
+        },
+        "detail": {
+            "captured": "Capturé depuis {name} le {date}",
+            "capturedGone": "Capturé le {date} depuis un workspace supprimé depuis",
+            "library": "De la bibliothèque Rerun",
+            "name": "Nom",
+            "description": "Description",
+            "coworkers": "Coworkers",
+            "clients": "Clients",
+            "retry": "Réessayer"
+        },
+        "toasts": {
+            "saved": "{name} enregistré. Installez-le chez vos clients.",
+            "recaptured": "{name} recapturé. Seules les nouvelles installations auront cette version.",
+            "deleted": "{name} supprimé.",
+            "reach": "Qui peut installer {name} : enregistré.",
+            "added": "{name} ajouté à vos templates.",
+            "installing": "{count, plural, one {Installation de {name} chez # client…} other {Installation de {name} chez # clients…}}"
         }
     },
     "proApps": {

@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Bu Kimi hesabı bu çalışma alanına zaten bağlı.",
     "kimiSignInBusy": "Çok fazla Kimi girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
     "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin.",
+    "templateAlreadyAdded": "Bu şablon zaten sizde.",
     "aiProfileNotFound": "Bu yapay zeka profili artık yok",
     "aiProfileNameTaken": "Bu adı başka bir yapay zeka profili kullanıyor",
     "aiProfileInUse": "Önce müşterilerini başka bir yapay zeka profiline taşıyın",

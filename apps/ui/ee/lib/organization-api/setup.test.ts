@@ -43,7 +43,7 @@ beforeEach(() => {
     mocks.context.mockResolvedValue(ctx)
     mocks.emit.mockResolvedValue(undefined)
     mocks.trigger.mockResolvedValue({ id: 'run_1' })
-    mocks.install.mockResolvedValue([])
+    mocks.install.mockResolvedValue([{ failed: [] }])
     mocks.tool.mockImplementation(async (_ctx: unknown, _access: unknown, workspaceId: number, name: string, args: { names?: string[] }) => {
         if (name === 'create_boxes') {
             for (const box of args.names ?? []) db.rows('spaces').push({ id: `space-${++spaces}`, workspace_id: workspaceId, name: box, created_at: new Date(Date.now() + spaces).toISOString() })

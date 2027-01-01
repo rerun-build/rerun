@@ -1793,22 +1793,15 @@
     "templates": {
         "title": "Templates",
         "new": "New template",
-        "empty": {
-            "title": "No template yet",
-            "description": "Capture coworkers you set up once, then install them in every client workspace."
-        },
-        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
         "noDescription": "No description",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
-        "installs": "{count, plural, =0 {Never installed} one {Installed once} other {Installed # times}}",
         "menu": "Actions for {name}",
         "recapture": "Capture again",
         "saved": "{name} saved. Offer it to your clients from the console.",
-        "recaptureGone": "The workspace it came from was deleted",
         "delete": "Delete",
         "deleteConfirm": {
             "title": "Delete {name}?",
-            "description": "Clients can no longer install it. Coworkers already installed stay as they are.",
+            "description": "Clients can no longer install it. Installed coworkers stay as they are.",
             "confirm": "Delete template"
         },
         "reach": {
@@ -1825,7 +1818,6 @@
                 "label": "Chosen workspaces",
                 "summary": "Only the ones you pick"
             },
-            "chosenCount": "{count, plural, =0 {No workspace} one {# workspace} other {# workspaces}}",
             "search": "Search workspaces",
             "noMatch": "No workspace matches",
             "dialogTitle": "Who can install {name}",
@@ -1847,7 +1839,106 @@
             "description": "Each template adds a copy of its coworkers.",
             "submit": "{count, plural, =0 {Install} one {Install # template} other {Install # templates}}",
             "started": "Installing in {name}…",
-            "done": "{count, plural, one {# coworker installed} other {# coworkers installed}} in {name}"
+            "done": "{count, plural, one {# coworker installed} other {# coworkers installed}} in {name}",
+            "missing": "Not installed: {names}"
+        },
+        "lead": {
+            "start": "Set up coworkers once. Install them in every new client.",
+            "count": "{count, plural, one {# template} other {# templates}} · {clients, plural, =0 {none installed yet} one {installed in # client} other {installed in # clients}}"
+        },
+        "info": "A template copies the coworkers of one workspace: soul, skills, files, schedules, tools. Secrets stay behind. Each install is a copy, so later changes never reach it.",
+        "yours": {
+            "title": "Your templates",
+            "line": "Each client gets a copy. A new capture only reaches later installs."
+        },
+        "search": "Search templates",
+        "noMatch": "No template matches “{query}”",
+        "showMore": "Show more",
+        "offered": {
+            "internal": "Your team only",
+            "all": "Offered to all clients",
+            "chosen": "{count, plural, =0 {Offered to no client} one {Offered to # client} other {Offered to # clients}}"
+        },
+        "installedIn": "{count, plural, =0 {Not installed yet} one {Installed in # client} other {Installed in # clients}}",
+        "installing": "Installing in {count}…",
+        "notInstalled": "{count} not installed",
+        "details": "See details",
+        "reachItem": "Who can install it",
+        "first": {
+            "buildTitle": "Build your first template",
+            "hireLine": "{name} has no coworkers yet. Hire them there, then save them here.",
+            "createLine": "{trial, select, true {A template is made from a client’s coworkers. Create your test client first.} other {A template is made from a client’s coworkers. Create a client first.}}",
+            "steps": {
+                "hire": "Hire coworkers in {name}",
+                "create": "{trial, select, true {Create your test client and hire coworkers} other {Create a client and hire coworkers}}",
+                "hireHow": "From Rerun’s library, with the Chief of Staff, or by hand.",
+                "save": "Save them as a template",
+                "saveHow": "Here, or right-click a coworker: Save as template.",
+                "install": "Install it in each new client",
+                "installHow": "Install it from here, or let clients find it in their library."
+            },
+            "open": "Open {name}",
+            "createClient": "{trial, select, true {Create test client} other {Create a client}}",
+            "ghost": "Front desk team",
+            "saveTitle": "Turn {name}’s coworkers into a template",
+            "saveLine": "{names}, ready for your next clients.",
+            "saveLineMore": "{names} and {count, plural, one {# more} other {# more}}, ready for your next clients.",
+            "save": "Save as template",
+            "secrets": "Secrets stay behind. Each client connects its own accounts.",
+            "from": "From {name}"
+        },
+        "savedNote": {
+            "title": "{name} is ready",
+            "line": "Your trial holds 1 client. Once your plan starts, install it in each new one.",
+            "action": "Add a client"
+        },
+        "library": {
+            "browse": "Browse Rerun’s library",
+            "title": "Rerun’s library",
+            "add": "Add to your templates",
+            "has": "In your templates",
+            "failed": "The library did not load"
+        },
+        "installIn": {
+            "action": "Install in clients…",
+            "title": "Install {name}",
+            "description": "Pick the clients. Each gets its own copy.",
+            "submit": "{count, plural, =0 {Install} one {Install in # client} other {Install in # clients}}",
+            "has": "Has it",
+            "underWay": "Installing…",
+            "all": "Select all",
+            "none": "No client to install it in yet",
+            "search": "Search clients",
+            "noMatch": "No client matches"
+        },
+        "problems": {
+            "archived": "Archived",
+            "suspended": "Suspended",
+            "restoring": "Restoring, try again once it is back",
+            "machine": "Its machine did not answer",
+            "outdated": "Its machine needs an update first",
+            "empty": "The template has no coworker",
+            "stopped": "Interrupted, try again",
+            "partial": "Some coworkers are missing. Delete the others, then install it again",
+            "failed": "It did not go through"
+        },
+        "detail": {
+            "captured": "Captured from {name} on {date}",
+            "capturedGone": "Captured on {date} from a workspace deleted since",
+            "library": "From Rerun’s library",
+            "name": "Name",
+            "description": "Description",
+            "coworkers": "Coworkers",
+            "clients": "Clients",
+            "retry": "Try again"
+        },
+        "toasts": {
+            "saved": "{name} saved. Install it in your clients.",
+            "recaptured": "{name} captured again. Only new installs get this version.",
+            "deleted": "{name} deleted.",
+            "reach": "Saved who can install {name}.",
+            "added": "{name} added to your templates.",
+            "installing": "{count, plural, one {{name} installing in # client…} other {{name} installing in # clients…}}"
         }
     },
     "proApps": {

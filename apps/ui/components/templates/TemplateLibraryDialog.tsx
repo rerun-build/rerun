@@ -10,17 +10,31 @@ import { useIsAdmin } from '@/hooks/useIsAdmin'
 import { useLibraryTemplates } from '@/hooks/useLibraryTemplates'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { ChevronLeftIcon, PanelRightCloseIcon } from '@/lib/icons'
+import type { LibraryTemplate } from '@/lib/templates/library'
 import { coworkerUseCases, type UseCase } from '@/lib/templates/use-cases'
 import { cn } from '@/lib/utils'
 import type { TemplateCategory } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { StepTransition } from '@rerun/ui/steps'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 
 // `useCaseId` is null on a coworker's own page.
 type LibrarySelection = { slug: string; useCaseId: string | null } | null
+
+// Another catalogue behind the same dialog, whose picks do not land on this workspace's board: the
+// console of an organization, which copies Rerun's templates into its own.
+export type LibraryShelf = {
+    title: string
+    // Null while they load.
+    templates: LibraryTemplate[] | null
+    // In place of the lists when they did not.
+    failure?: ReactNode
+    // What a picked template offers, in place of its install.
+    footer: (template: LibraryTemplate) => ReactNode
+    scratchLabel: string
+}
 
 // The app's recruiting surface: pick a template, then place its captured agents on the board one by
 // one. Confirming closes the library rather than reloading it — the rest happens on the grid, and
@@ -32,6 +46,7 @@ export function TemplateLibraryDialog({
     preferredConnectorSlugs,
     initialSlug,
     onCreateFromScratch,
+    shelf,
 }: {
     open: boolean
     onOpenChange: (open: boolean) => void
@@ -43,12 +58,14 @@ export function TemplateLibraryDialog({
     initialSlug?: string | null
     // The agent with no template goes through the New agent dialog, which the opener owns.
     onCreateFromScratch: () => void
+    shelf?: LibraryShelf
 }) {
     const t = useTranslations('templates.library')
-    const isAdmin = useIsAdmin()
+    const isAdmin = useIsAdmin() && !shelf
     const reduceMotion = usePrefersReducedMotion()
 
-    const templates = useLibraryTemplates(open)
+    const own = useLibraryTemplates(open && !shelf)
+    const templates = shelf ? shelf.templates : own
     const [selection, setSelection] = useState<LibrarySelection>(null)
     // Under sm the two columns become one track the width of two screens that slides between the
     // gallery and the detail. `view` is its own state rather than something derived from
@@ -137,7 +154,7 @@ export function TemplateLibraryDialog({
             >
                 {/* Outside the track: the visible title lives in the list column, which goes inert
                     on a phone showing the detail, and an inert element cannot name the dialog. */}
-                <DialogTitle className="sr-only">{t('title')}</DialogTitle>
+                <DialogTitle className="sr-only">{shelf?.title ?? t('title')}</DialogTitle>
 
                 {/* The sheet carries the phone height, not this track: vaul rewrites the sheet's own
                     height when the keyboard opens over the search field, and a track measured in
@@ -169,17 +186,23 @@ export function TemplateLibraryDialog({
                         inert={isMobile && view === 'detail'}
                         className="flex w-full min-h-0 min-w-0 shrink-0 outline-none max-sm:pb-[env(safe-area-inset-bottom)] sm:w-auto"
                     >
-                        <TemplateLibraryBrowser
-                            key={openCount}
-                            templates={templates}
-                            isAdmin={isAdmin}
-                            signals={signals}
-                            selectedSlug={selection && !selection.useCaseId ? selection.slug : null}
-                            selectedUseCaseId={selection?.useCaseId ?? null}
-                            onSelectTemplate={selectTemplate}
-                            onSelectUseCase={selectUseCase}
-                            onScratch={onCreateFromScratch}
-                        />
+                        {shelf?.failure ? (
+                            <div className="w-full p-4 pe-14">{shelf.failure}</div>
+                        ) : (
+                            <TemplateLibraryBrowser
+                                key={openCount}
+                                templates={templates}
+                                isAdmin={isAdmin}
+                                signals={signals}
+                                selectedSlug={selection && !selection.useCaseId ? selection.slug : null}
+                                selectedUseCaseId={selection?.useCaseId ?? null}
+                                onSelectTemplate={selectTemplate}
+                                onSelectUseCase={selectUseCase}
+                                onScratch={onCreateFromScratch}
+                                scratchLabel={shelf?.scratchLabel}
+                                byMeaning={!shelf}
+                            />
+                        )}
                     </div>
 
                     {/* Two elements for one column: the track collapses to nothing until something
@@ -218,9 +241,10 @@ export function TemplateLibraryDialog({
                                         onSelectUseCase={selectUseCase}
                                         onSelectCoworker={() => selectTemplate(shown.template.slug)}
                                         onImported={() => onOpenChange(false)}
+                                        footer={shelf?.footer(shown.template)}
                                     />
                                 ) : shown ? (
-                                    <TemplateDetailPanel template={shown.template} showStatus={isAdmin} onImported={() => onOpenChange(false)} onSelectUseCase={selectUseCase} />
+                                    <TemplateDetailPanel template={shown.template} showStatus={isAdmin} onImported={() => onOpenChange(false)} onSelectUseCase={selectUseCase} footer={shelf?.footer(shown.template)} />
                                 ) : (
                                     <TemplateDetailPanelSkeleton />
                                 )}

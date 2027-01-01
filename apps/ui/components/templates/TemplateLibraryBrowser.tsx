@@ -35,6 +35,8 @@ export function TemplateLibraryBrowser({
     onSelectTemplate,
     onSelectUseCase,
     onScratch,
+    scratchLabel,
+    byMeaning = true,
 }: {
     templates: LibraryTemplate[] | null
     isAdmin: boolean
@@ -44,6 +46,10 @@ export function TemplateLibraryBrowser({
     onSelectTemplate: (slug: string) => void
     onSelectUseCase: (useCase: UseCase) => void
     onScratch: () => void
+    // What the button at the bottom starts, when it is not a coworker.
+    scratchLabel?: string
+    // The use cases are then ranked by the server, which knows the library of this workspace alone.
+    byMeaning?: boolean
 }) {
     const t = useTranslations('templates.library')
     const tCategory = useTranslations('templates.categories')
@@ -73,7 +79,7 @@ export function TemplateLibraryBrowser({
     const everyUseCase = useMemo(() => filtered && filtered.flatMap(coworkerUseCases), [filtered])
     // The use cases are found by meaning, in the person's own words and language; the coworkers by
     // their words. Asked on both lists, so the total of the other one already tells what it holds.
-    const { ranking, pending: rankingPending } = useUseCaseRanking(query, true)
+    const { ranking, pending: rankingPending } = useUseCaseRanking(query, byMeaning)
     const useCases = useMemo(() => everyUseCase && findUseCases(everyUseCase, { query, connectorSlugs, ranking }), [everyUseCase, query, connectorSlugs, ranking])
 
     const category = view.kind === 'list' ? view.category : null
@@ -127,11 +133,11 @@ export function TemplateLibraryBrowser({
     return (
         <div className="flex min-h-0 w-full min-w-0 flex-1">
             <div className="hidden lg:flex">
-                <TemplateLibraryRail view={view} query={query} counts={counts} onView={navigate} onQuery={search} onScratch={onScratch} />
+                <TemplateLibraryRail view={view} query={query} counts={counts} onView={navigate} onQuery={search} onScratch={onScratch} scratchLabel={scratchLabel} />
             </div>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                <TemplateLibraryCompactNav view={view} mode={mode} query={query} counts={counts} onView={navigate} onQuery={search} onScratch={onScratch} />
+                <TemplateLibraryCompactNav view={view} mode={mode} query={query} counts={counts} onView={navigate} onQuery={search} onScratch={onScratch} scratchLabel={scratchLabel} />
 
                 <ScrollFade scrollRef={scrollerRef} className="@container min-h-0 flex-1 overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     <div className="flex flex-col gap-6 px-5 pt-5 pb-10 lg:px-8 lg:pt-7">
@@ -163,11 +169,11 @@ export function TemplateLibraryBrowser({
                                 </div>
                             )
                         ) : onDiscover && catalogue.length === 0 ? (
-                            <TemplateLibraryEmpty filtered={false} onScratch={onScratch} />
+                            <TemplateLibraryEmpty filtered={false} onScratch={onScratch} scratchLabel={scratchLabel} />
                         ) : onDiscover ? (
                             <TemplateLibraryDiscover templates={catalogue} signals={signals} selectedSlug={selectedSlug} isAdmin={isAdmin} onSelectTemplate={onSelectTemplate} onView={navigate} />
                         ) : onUseCases && listedUseCases.length === 0 ? (
-                            <TemplateLibraryEmpty filtered={isFiltered} onScratch={onScratch} />
+                            <TemplateLibraryEmpty filtered={isFiltered} onScratch={onScratch} scratchLabel={scratchLabel} />
                         ) : onUseCases ? (
                             <TemplateLibraryUseCases key={revealKey} useCases={listedUseCases} selectedId={selectedUseCaseId} scrollRef={scrollerRef} onSelect={onSelectUseCase} />
                         ) : (
@@ -181,6 +187,7 @@ export function TemplateLibraryBrowser({
                                 revealKey={revealKey}
                                 searching={searching}
                                 onScratch={onScratch}
+                                scratchLabel={scratchLabel}
                             />
                         )}
                     </div>

@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Mẫu",
         "new": "Mẫu mới",
-        "empty": {
-            "title": "Chưa có mẫu nào",
-            "description": "Ghi lại các coworker bạn đã thiết lập một lần, rồi cài họ vào mọi workspace của khách hàng."
-        },
-        "board": "{name}, {count, plural, other {# coworker}}",
         "noDescription": "Không có mô tả",
         "coworkers": "{count, plural, other {# coworker}}",
-        "installs": "{count, plural, =0 {Chưa từng được cài} =1 {Đã cài một lần} other {Đã cài # lần}}",
         "menu": "Thao tác cho {name}",
         "recapture": "Ghi lại lần nữa",
         "saved": "Đã lưu {name}. Hãy cung cấp nó cho khách hàng từ bảng điều khiển.",
-        "recaptureGone": "Workspace gốc đã bị xóa",
         "delete": "Xóa",
         "deleteConfirm": {
             "title": "Xóa {name}?",
-            "description": "Khách hàng không thể cài nó nữa. Các coworker đã cài vẫn giữ nguyên.",
+            "description": "Khách hàng không còn cài được. Coworker đã cài vẫn giữ nguyên.",
             "confirm": "Xóa mẫu"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Workspace được chọn",
                 "summary": "Chỉ những workspace bạn chọn"
             },
-            "chosenCount": "{count, plural, =0 {Không có workspace} other {# workspace}}",
             "search": "Tìm workspace",
             "noMatch": "Không có workspace phù hợp",
             "dialogTitle": "Ai có thể cài {name}",
@@ -1672,7 +1664,106 @@
             "description": "Mỗi mẫu thêm một bản sao các coworker của nó.",
             "submit": "{count, plural, =0 {Cài} other {Cài # mẫu}}",
             "started": "Đang cài vào {name}…",
-            "done": "Đã cài {count, plural, other {# coworker}} vào {name}"
+            "done": "Đã cài {count, plural, other {# coworker}} vào {name}",
+            "missing": "Chưa cài đặt: {names}"
+        },
+        "lead": {
+            "start": "Thiết lập coworker một lần. Cài vào mọi khách hàng mới.",
+            "count": "{count, plural, other {# mẫu}} · {clients, plural, =0 {chưa cài ở đâu} other {đã cài ở # khách hàng}}"
+        },
+        "info": "Mẫu sao chép coworker của một workspace: soul, skill, tệp, lịch, công cụ. Thông tin bí mật không đi theo. Mỗi lần cài là một bản sao, nên thay đổi sau đó không tới được.",
+        "yours": {
+            "title": "Mẫu của bạn",
+            "line": "Mỗi khách hàng nhận một bản sao. Bản chụp mới chỉ áp dụng cho lần cài sau."
+        },
+        "search": "Tìm mẫu",
+        "noMatch": "Không có mẫu nào khớp “{query}”",
+        "showMore": "Xem thêm",
+        "offered": {
+            "internal": "Chỉ nhóm bạn",
+            "all": "Cung cấp cho mọi khách hàng",
+            "chosen": "{count, plural, =0 {Chưa cung cấp cho khách hàng nào} other {Cung cấp cho # khách hàng}}"
+        },
+        "installedIn": "{count, plural, =0 {Chưa cài} other {Đã cài ở # khách hàng}}",
+        "installing": "Đang cài ở {count}…",
+        "notInstalled": "{count} chưa cài được",
+        "details": "Xem chi tiết",
+        "reachItem": "Ai được cài",
+        "first": {
+            "buildTitle": "Tạo mẫu đầu tiên",
+            "hireLine": "{name} chưa có coworker. Tuyển ở đó, rồi lưu tại đây.",
+            "createLine": "{trial, select, true {Mẫu được tạo từ coworker của khách hàng. Hãy tạo khách hàng thử nghiệm trước.} other {Mẫu được tạo từ coworker của khách hàng. Hãy tạo khách hàng trước.}}",
+            "steps": {
+                "hire": "Tuyển coworker trong {name}",
+                "create": "{trial, select, true {Tạo khách hàng thử nghiệm và tuyển coworker} other {Tạo khách hàng và tuyển coworker}}",
+                "hireHow": "Từ thư viện của Rerun, với Chief of Staff, hoặc tự tạo.",
+                "save": "Lưu thành mẫu",
+                "saveHow": "Tại đây, hoặc nhấp chuột phải vào coworker: Lưu làm mẫu.",
+                "install": "Cài vào mỗi khách hàng mới",
+                "installHow": "Cài từ đây, hoặc để khách hàng tự tìm trong thư viện của họ."
+            },
+            "open": "Mở {name}",
+            "createClient": "{trial, select, true {Tạo khách hàng thử nghiệm} other {Tạo khách hàng}}",
+            "ghost": "Đội lễ tân",
+            "saveTitle": "Biến coworker của {name} thành mẫu",
+            "saveLine": "{names}, sẵn sàng cho khách hàng tiếp theo.",
+            "saveLineMore": "{names} và {count, plural, other {# nữa}}, sẵn sàng cho khách hàng tiếp theo.",
+            "save": "Lưu làm mẫu",
+            "secrets": "Thông tin bí mật không đi theo. Mỗi khách hàng tự kết nối tài khoản.",
+            "from": "Từ {name}"
+        },
+        "savedNote": {
+            "title": "{name} đã sẵn sàng",
+            "line": "Bản dùng thử gồm 1 khách hàng. Khi gói của bạn bắt đầu, hãy cài cho từng khách hàng mới.",
+            "action": "Thêm khách hàng"
+        },
+        "library": {
+            "browse": "Khám phá thư viện Rerun",
+            "title": "Thư viện Rerun",
+            "add": "Thêm vào mẫu của bạn",
+            "has": "Đã có trong mẫu của bạn",
+            "failed": "Không tải được thư viện"
+        },
+        "installIn": {
+            "action": "Cài cho khách hàng…",
+            "title": "Cài {name}",
+            "description": "Chọn khách hàng. Mỗi nơi nhận một bản sao.",
+            "submit": "{count, plural, =0 {Cài đặt} other {Cài cho # khách hàng}}",
+            "has": "Đã có",
+            "underWay": "Đang cài…",
+            "all": "Chọn tất cả",
+            "none": "Chưa có khách hàng nào để cài",
+            "search": "Tìm khách hàng",
+            "noMatch": "Không có khách hàng nào khớp"
+        },
+        "problems": {
+            "archived": "Đã lưu trữ",
+            "suspended": "Đã tạm ngưng",
+            "restoring": "Đang khôi phục, thử lại khi đã xong",
+            "machine": "Máy không phản hồi",
+            "outdated": "Máy cần cập nhật trước",
+            "empty": "Mẫu không có coworker",
+            "stopped": "Bị gián đoạn, thử lại",
+            "partial": "Thiếu vài coworker. Xóa những coworker còn lại rồi cài lại",
+            "failed": "Không thực hiện được"
+        },
+        "detail": {
+            "captured": "Chụp từ {name} ngày {date}",
+            "capturedGone": "Chụp ngày {date} từ một workspace đã bị xóa",
+            "library": "Từ thư viện Rerun",
+            "name": "Tên",
+            "description": "Mô tả",
+            "coworkers": "Coworker",
+            "clients": "Khách hàng",
+            "retry": "Thử lại"
+        },
+        "toasts": {
+            "saved": "Đã lưu {name}. Hãy cài cho khách hàng của bạn.",
+            "recaptured": "Đã chụp lại {name}. Chỉ lần cài mới nhận phiên bản này.",
+            "deleted": "Đã xóa {name}.",
+            "reach": "Đã lưu quyền cài {name}.",
+            "added": "Đã thêm {name} vào mẫu của bạn.",
+            "installing": "{count, plural, other {Đang cài {name} cho # khách hàng…}}"
         }
     },
     "proApps": {

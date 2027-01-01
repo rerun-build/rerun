@@ -1,10 +1,13 @@
 'use server'
 
-import { organizationTemplateReachSchema, templateDescriptionSchema, templateKeepOffSchema, templateNameSchema, type OrganizationTemplateReach, type TemplateKeepOff } from '@rerun/contracts'
+import { INSTALL_WORKSPACES_MAX, organizationTemplateReachSchema, templateDescriptionSchema, templateKeepOffSchema, templateNameSchema, type OrganizationTemplateReach, type TemplateKeepOff } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { requireActiveOrganization, requireOrganizationContext, requireOrganizationTemplateAuthor, requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
-import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, loadConsoleTemplates, recaptureOrganizationTemplate, updateOrganizationTemplate, type OrganizationTemplates } from '@/ee/services/organization-templates.service'
+import { loadConsoleTemplates, type OrganizationTemplates } from '@/ee/services/organization-console-templates.service'
+import { addLibraryTemplate } from '@/ee/services/organization-library-templates.service'
+import { startTemplateInstalls } from '@/ee/services/organization-template-installs.service'
+import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, recaptureOrganizationTemplate, updateOrganizationTemplate } from '@/ee/services/organization-templates.service'
 import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { captureSetupSchema, listCaptureSources, planCapture, type AgentCapturePlan, type CaptureSourceSpace } from '@/lib/templates/capture'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -32,6 +35,26 @@ export async function listOrganizationTemplatesAction(): Promise<Result<Organiza
 export async function setOrganizationTemplateReachAction(templateId: string, reach: OrganizationTemplateReach): Promise<Result> {
     try {
         await updateOrganizationTemplate(await requireActiveOrganization(), templateIdSchema.parse(templateId), { reach: organizationTemplateReachSchema.parse(reach) })
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+const templateTextsSchema = z.object({ name: templateNameSchema, description: templateDescriptionSchema })
+
+export async function updateOrganizationTemplateAction(templateId: string, texts: z.input<typeof templateTextsSchema>): Promise<Result> {
+    try {
+        await updateOrganizationTemplate(await requireActiveOrganization(), templateIdSchema.parse(templateId), templateTextsSchema.parse(texts))
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+export async function addLibraryTemplateAction(libraryTemplateId: string): Promise<Result> {
+    try {
+        await addLibraryTemplate(await requireActiveOrganization(), templateIdSchema.parse(libraryTemplateId))
         return { ok: true }
     } catch (err) {
         return failureOf(err)
@@ -100,7 +123,7 @@ export async function recaptureOrganizationTemplateAction(templateId: string, in
 }
 
 // `keepOff` applies to every template picked.
-export async function installOrganizationTemplatesAction(workspaceId: number, templateIds: string[], keepOff: TemplateKeepOff = {}): Promise<Result<{ installed: number }>> {
+export async function installOrganizationTemplatesAction(workspaceId: number, templateIds: string[], keepOff: TemplateKeepOff = {}): Promise<Result<{ installed: number; missing: string[] }>> {
     try {
         const ctx = await requireActiveOrganization()
         const ids = z.array(templateIdSchema).min(1).max(20).parse(templateIds)
@@ -112,7 +135,18 @@ export async function installOrganizationTemplatesAction(workspaceId: number, te
         )
         // A template already there answers the coworkers it put in before: none of them is new.
         const added = installed.filter(template => !template.alreadyInstalled)
-        return { ok: true, installed: added.reduce((sum, template) => sum + template.coworkerIds.length, 0) }
+        return { ok: true, installed: added.reduce((sum, template) => sum + template.coworkerIds.length, 0), missing: installed.flatMap(({ failed }) => failed) }
+    } catch (err) {
+        return failureOf(err, 'importTemplateFailed')
+    }
+}
+
+// One template in several clients, in the background: each client's row of the page says where it stands.
+export async function installTemplateInClientsAction(templateId: string, workspaceIds: number[], keepOff: TemplateKeepOff = {}): Promise<Result> {
+    try {
+        const ctx = await requireActiveOrganization()
+        await startTemplateInstalls(ctx, templateIdSchema.parse(templateId), z.array(workspaceIdSchema).min(1).max(INSTALL_WORKSPACES_MAX).parse(workspaceIds), templateKeepOffSchema.parse(keepOff))
+        return { ok: true }
     } catch (err) {
         return failureOf(err, 'importTemplateFailed')
     }

@@ -125,6 +125,15 @@ describe('installTemplate', () => {
         expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ rerunTexts: false }))
     })
 
+    it('says the words of a copy of Rerun’s library under the brand of the workspace', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, organization_id: 'org-nordlys', origin_template_id: 'template-of-rerun' } })
+
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ rerunTexts: true }))
+    })
+
     describe('the look it was captured with', () => {
         const IMAGE = { id: 'img-1', url: 'https://example.supabase.co/storage/v1/object/public/coworker-images/org-nordlys/library/a.webp' }
         const UPLOAD = { id: 'upload-1', url: 'https://example.supabase.co/storage/v1/object/public/coworker-images/org-nordlys/uploads/b.webp' }

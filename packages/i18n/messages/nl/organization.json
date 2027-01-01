@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "Templates",
         "new": "Nieuwe template",
-        "empty": {
-            "title": "Nog geen template",
-            "description": "Leg coworkers vast die je één keer hebt ingesteld en installeer ze daarna in elke klantworkspace."
-        },
-        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
         "noDescription": "Geen beschrijving",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
-        "installs": "{count, plural, =0 {Nooit geïnstalleerd} one {Eén keer geïnstalleerd} other {# keer geïnstalleerd}}",
         "menu": "Acties voor {name}",
         "recapture": "Opnieuw vastleggen",
         "saved": "{name} opgeslagen. Bied hem je klanten aan vanuit de console.",
-        "recaptureGone": "De workspace waar hij vandaan kwam is verwijderd",
         "delete": "Verwijderen",
         "deleteConfirm": {
             "title": "{name} verwijderen?",
-            "description": "Klanten kunnen hem niet meer installeren. Coworkers die al geïnstalleerd zijn, blijven zoals ze zijn.",
+            "description": "Klanten kunnen hem niet meer installeren. Geïnstalleerde coworkers blijven zoals ze zijn.",
             "confirm": "Template verwijderen"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "Gekozen workspaces",
                 "summary": "Alleen de workspaces die je kiest"
             },
-            "chosenCount": "{count, plural, =0 {Geen workspace} one {# workspace} other {# workspaces}}",
             "search": "Workspaces zoeken",
             "noMatch": "Geen workspace gevonden",
             "dialogTitle": "Wie {name} kan installeren",
@@ -1672,7 +1664,106 @@
             "description": "Elke template voegt een kopie van zijn coworkers toe.",
             "submit": "{count, plural, =0 {Installeren} one {# template installeren} other {# templates installeren}}",
             "started": "Installeren in {name}…",
-            "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}"
+            "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}",
+            "missing": "Niet geïnstalleerd: {names}"
+        },
+        "lead": {
+            "start": "Stel coworkers één keer in. Installeer ze bij elke nieuwe klant.",
+            "count": "{count, plural, one {# template} other {# templates}} · {clients, plural, =0 {nog niet geïnstalleerd} one {geïnstalleerd bij # klant} other {geïnstalleerd bij # klanten}}"
+        },
+        "info": "Een template kopieert de coworkers van een workspace: karakter, skills, bestanden, schema's, tools. Geheimen blijven achter. Elke installatie is een kopie, latere wijzigingen komen er nooit in.",
+        "yours": {
+            "title": "Je templates",
+            "line": "Elke klant krijgt een kopie. Een nieuwe opname geldt alleen voor latere installaties."
+        },
+        "search": "Templates zoeken",
+        "noMatch": "Geen template komt overeen met “{query}”",
+        "showMore": "Meer tonen",
+        "offered": {
+            "internal": "Alleen je team",
+            "all": "Aan alle klanten aangeboden",
+            "chosen": "{count, plural, =0 {Aan geen klant aangeboden} one {Aan # klant aangeboden} other {Aan # klanten aangeboden}}"
+        },
+        "installedIn": "{count, plural, =0 {Nog niet geïnstalleerd} one {Geïnstalleerd bij # klant} other {Geïnstalleerd bij # klanten}}",
+        "installing": "Installeren bij {count}…",
+        "notInstalled": "{count} niet geïnstalleerd",
+        "details": "Details bekijken",
+        "reachItem": "Wie hem kan installeren",
+        "first": {
+            "buildTitle": "Bouw je eerste template",
+            "hireLine": "{name} heeft nog geen coworkers. Neem ze daar aan en sla ze dan hier op.",
+            "createLine": "{trial, select, true {Een template wordt gemaakt van de coworkers van een klant. Maak eerst je testklant aan.} other {Een template wordt gemaakt van de coworkers van een klant. Maak eerst een klant aan.}}",
+            "steps": {
+                "hire": "Coworkers aannemen in {name}",
+                "create": "{trial, select, true {Maak je testklant aan en neem coworkers aan} other {Maak een klant aan en neem coworkers aan}}",
+                "hireHow": "Uit de bibliotheek van Rerun, met de Chief of Staff of handmatig.",
+                "save": "Sla ze op als template",
+                "saveHow": "Hier, of klik rechts op een coworker: Opslaan als template.",
+                "install": "Installeer hem bij elke nieuwe klant",
+                "installHow": "Installeer hem hier, of laat klanten hem in hun bibliotheek vinden."
+            },
+            "open": "{name} openen",
+            "createClient": "{trial, select, true {Testklant aanmaken} other {Klant aanmaken}}",
+            "ghost": "Receptieteam",
+            "saveTitle": "Maak van de coworkers van {name} een template",
+            "saveLine": "{names}, klaar voor je volgende klanten.",
+            "saveLineMore": "{names} en {count, plural, one {nog #} other {nog #}}, klaar voor je volgende klanten.",
+            "save": "Opslaan als template",
+            "secrets": "Geheimen blijven achter. Elke klant koppelt eigen accounts.",
+            "from": "Van {name}"
+        },
+        "savedNote": {
+            "title": "{name} staat klaar",
+            "line": "Je proefperiode bevat 1 klant. Zodra je abonnement start, installeer je hem bij elke nieuwe klant.",
+            "action": "Klant toevoegen"
+        },
+        "library": {
+            "browse": "Bibliotheek van Rerun bekijken",
+            "title": "Bibliotheek van Rerun",
+            "add": "Toevoegen aan je templates",
+            "has": "In je templates",
+            "failed": "De bibliotheek is niet geladen"
+        },
+        "installIn": {
+            "action": "Bij klanten installeren…",
+            "title": "{name} installeren",
+            "description": "Kies de klanten. Elk krijgt een eigen kopie.",
+            "submit": "{count, plural, =0 {Installeren} one {Bij # klant installeren} other {Bij # klanten installeren}}",
+            "has": "Heeft hem",
+            "underWay": "Installeren…",
+            "all": "Alles selecteren",
+            "none": "Nog geen klant om bij te installeren",
+            "search": "Klanten zoeken",
+            "noMatch": "Geen klant gevonden"
+        },
+        "problems": {
+            "archived": "Gearchiveerd",
+            "suspended": "Opgeschort",
+            "restoring": "Wordt hersteld, probeer het daarna opnieuw",
+            "machine": "De machine antwoordde niet",
+            "outdated": "De machine heeft eerst een update nodig",
+            "empty": "De template heeft geen coworker",
+            "stopped": "Onderbroken, probeer het opnieuw",
+            "partial": "Er ontbreken coworkers. Verwijder de andere en installeer opnieuw",
+            "failed": "Het is niet gelukt"
+        },
+        "detail": {
+            "captured": "Opgenomen uit {name} op {date}",
+            "capturedGone": "Opgenomen op {date} uit een inmiddels verwijderde workspace",
+            "library": "Uit de bibliotheek van Rerun",
+            "name": "Naam",
+            "description": "Beschrijving",
+            "coworkers": "Coworkers",
+            "clients": "Klanten",
+            "retry": "Opnieuw proberen"
+        },
+        "toasts": {
+            "saved": "{name} opgeslagen. Installeer hem bij je klanten.",
+            "recaptured": "{name} opnieuw opgenomen. Alleen nieuwe installaties krijgen deze versie.",
+            "deleted": "{name} verwijderd.",
+            "reach": "Opgeslagen wie {name} kan installeren.",
+            "added": "{name} aan je templates toegevoegd.",
+            "installing": "{count, plural, one {{name} wordt bij # klant geïnstalleerd…} other {{name} wordt bij # klanten geïnstalleerd…}}"
         }
     },
     "proApps": {

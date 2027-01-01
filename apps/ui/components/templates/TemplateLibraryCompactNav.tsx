@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 
 // Below lg the rail would leave the page too narrow: its two lists become a switch, and what narrows
 // them one row of chips.
-export function TemplateLibraryCompactNav({ view, mode, query, counts, onView, onQuery, onScratch }: LibraryNavProps) {
+export function TemplateLibraryCompactNav({ view, mode, query, counts, onView, onQuery, onScratch, scratchLabel }: LibraryNavProps) {
     const t = useTranslations('templates.library')
     const tCategory = useTranslations('templates.categories')
     const category = view.kind === 'list' ? view.category : null
@@ -25,7 +25,7 @@ export function TemplateLibraryCompactNav({ view, mode, query, counts, onView, o
                 <TemplateLibrarySearch value={query} onChange={onQuery} className="min-w-0 flex-1" />
                 <Button type="button" size="sm" onClick={onScratch} className="shrink-0">
                     <PlusIcon />
-                    {t('newCoworker')}
+                    {scratchLabel ?? t('newCoworker')}
                 </Button>
             </div>
             <div className="grid grid-cols-2 gap-0.5 rounded-lg border bg-background/40 p-0.5">

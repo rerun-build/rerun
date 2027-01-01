@@ -1618,22 +1618,15 @@
     "templates": {
         "title": "テンプレート",
         "new": "新しいテンプレート",
-        "empty": {
-            "title": "テンプレートはまだありません",
-            "description": "一度設定したコワーカーを保存して、すべてのクライアントのワークスペースにインストールできます。"
-        },
-        "board": "{name}、{count, plural, other {コワーカー#人}}",
         "noDescription": "説明なし",
         "coworkers": "{count, plural, other {コワーカー#人}}",
-        "installs": "{count, plural, =0 {インストール実績なし} other {#回インストール}}",
         "menu": "{name}の操作",
         "recapture": "再取得",
         "saved": "{name}を保存しました。コンソールからクライアントに提供できます。",
-        "recaptureGone": "元のワークスペースは削除されました",
         "delete": "削除",
         "deleteConfirm": {
             "title": "{name}を削除しますか？",
-            "description": "クライアントはインストールできなくなります。インストール済みのコワーカーはそのまま残ります。",
+            "description": "クライアントはインストールできなくなります。インストール済みのコワーカーはそのままです。",
             "confirm": "テンプレートを削除"
         },
         "reach": {
@@ -1650,7 +1643,6 @@
                 "label": "選択したワークスペース",
                 "summary": "選んだワークスペースのみ"
             },
-            "chosenCount": "{count, plural, =0 {ワークスペースなし} other {#ワークスペース}}",
             "search": "ワークスペースを検索",
             "noMatch": "一致するワークスペースはありません",
             "dialogTitle": "{name}をインストールできる対象",
@@ -1672,7 +1664,106 @@
             "description": "テンプレートごとに、コワーカーのコピーが追加されます。",
             "submit": "{count, plural, =0 {インストール} other {#件のテンプレートをインストール}}",
             "started": "{name}にインストール中…",
-            "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}"
+            "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}",
+            "missing": "未インストール：{names}"
+        },
+        "lead": {
+            "start": "コワーカーを一度設定して、新しいクライアントすべてにインストールします。",
+            "count": "{count, plural, other {テンプレート#件}} · {clients, plural, =0 {未インストール} other {#件のクライアントにインストール済み}}"
+        },
+        "info": "テンプレートはワークスペースのコワーカー（ソウル、スキル、ファイル、スケジュール、ツール）をコピーします。シークレットは含みません。インストールはコピーのため、後の変更は反映されません。",
+        "yours": {
+            "title": "自社テンプレート",
+            "line": "クライアントごとにコピーされます。再取得は以降のインストールにのみ反映されます。"
+        },
+        "search": "テンプレートを検索",
+        "noMatch": "「{query}」に一致するテンプレートはありません",
+        "showMore": "さらに表示",
+        "offered": {
+            "internal": "自社チームのみ",
+            "all": "全クライアントに提供",
+            "chosen": "{count, plural, =0 {どのクライアントにも未提供} other {#件のクライアントに提供}}"
+        },
+        "installedIn": "{count, plural, =0 {未インストール} other {#件のクライアントにインストール済み}}",
+        "installing": "{count}件にインストール中…",
+        "notInstalled": "{count}件が未インストール",
+        "details": "詳細を見る",
+        "reachItem": "インストールできる人",
+        "first": {
+            "buildTitle": "最初のテンプレートを作成",
+            "hireLine": "{name}にはコワーカーがいません。そこで雇用してから、ここに保存してください。",
+            "createLine": "{trial, select, true {テンプレートはクライアントのコワーカーから作成します。先にテストクライアントを作成してください。} other {テンプレートはクライアントのコワーカーから作成します。先にクライアントを作成してください。}}",
+            "steps": {
+                "hire": "{name}でコワーカーを雇用",
+                "create": "{trial, select, true {テストクライアントを作成してコワーカーを雇用} other {クライアントを作成してコワーカーを雇用}}",
+                "hireHow": "Rerunのライブラリ、Chief of Staff、または手動で。",
+                "save": "テンプレートとして保存",
+                "saveHow": "ここで、またはコワーカーを右クリックして「テンプレートとして保存」。",
+                "install": "新しいクライアントにインストール",
+                "installHow": "ここからインストールするか、クライアントにライブラリで見つけてもらえます。"
+            },
+            "open": "{name}を開く",
+            "createClient": "{trial, select, true {テストクライアントを作成} other {クライアントを作成}}",
+            "ghost": "受付チーム",
+            "saveTitle": "{name}のコワーカーをテンプレートにする",
+            "saveLine": "{names}を次のクライアントに使えます。",
+            "saveLineMore": "{names}ほか{count, plural, other {#人}}を次のクライアントに使えます。",
+            "save": "テンプレートとして保存",
+            "secrets": "シークレットは含みません。クライアントは自分のアカウントを接続します。",
+            "from": "{name}から"
+        },
+        "savedNote": {
+            "title": "{name}の準備ができました",
+            "line": "トライアルに含まれるクライアントは1件です。プラン開始後は、新しいクライアントごとにインストールできます。",
+            "action": "クライアントを追加"
+        },
+        "library": {
+            "browse": "Rerunのライブラリを見る",
+            "title": "Rerunのライブラリ",
+            "add": "自社テンプレートに追加",
+            "has": "追加済み",
+            "failed": "ライブラリを読み込めませんでした"
+        },
+        "installIn": {
+            "action": "クライアントにインストール…",
+            "title": "{name}をインストール",
+            "description": "クライアントを選んでください。それぞれにコピーが作られます。",
+            "submit": "{count, plural, =0 {インストール} other {#件のクライアントにインストール}}",
+            "has": "あり",
+            "underWay": "インストール中…",
+            "all": "すべて選択",
+            "none": "インストール先のクライアントはまだありません",
+            "search": "クライアントを検索",
+            "noMatch": "一致するクライアントはありません"
+        },
+        "problems": {
+            "archived": "アーカイブ済み",
+            "suspended": "停止中",
+            "restoring": "復元中。完了後に再試行してください",
+            "machine": "マシンが応答しませんでした",
+            "outdated": "先にマシンの更新が必要です",
+            "empty": "テンプレートにコワーカーがいません",
+            "stopped": "中断されました。再試行してください",
+            "partial": "一部のコワーカーがいません。残りを削除してから、もう一度インストールしてください",
+            "failed": "完了しませんでした"
+        },
+        "detail": {
+            "captured": "{date}に{name}から取得",
+            "capturedGone": "{date}に削除済みワークスペースから取得",
+            "library": "Rerunのライブラリから",
+            "name": "名前",
+            "description": "説明",
+            "coworkers": "コワーカー",
+            "clients": "クライアント",
+            "retry": "再試行"
+        },
+        "toasts": {
+            "saved": "{name}を保存しました。クライアントにインストールしてください。",
+            "recaptured": "{name}を再取得しました。このバージョンは新規インストールのみに反映されます。",
+            "deleted": "{name}を削除しました。",
+            "reach": "{name}をインストールできる範囲を保存しました。",
+            "added": "{name}を自社テンプレートに追加しました。",
+            "installing": "{count, plural, other {{name}を#件のクライアントにインストール中…}}"
         }
     },
     "proApps": {

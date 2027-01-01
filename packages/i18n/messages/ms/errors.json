@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Akaun Kimi ini sudah disambungkan ke ruang kerja ini.",
     "kimiSignInBusy": "Terlalu banyak log masuk Kimi sedang berjalan. Cuba lagi dalam beberapa minit.",
     "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulakan log masuk Kimi. Cuba lagi sebentar lagi.",
+    "templateAlreadyAdded": "Templat ini sudah ada dalam senarai anda.",
     "aiProfileNotFound": "Profil AI ini sudah tiada",
     "aiProfileNameTaken": "Profil AI lain sudah menggunakan nama ini",
     "aiProfileInUse": "Pindahkan pelanggannya ke profil AI lain dahulu",

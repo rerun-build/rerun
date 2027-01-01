@@ -86,7 +86,7 @@ const isOut = (run: RunModel): boolean => Boolean(run.connection && run.connecti
 function takesOver(run: RunModel, spentId: string, rerunAsked: boolean): boolean {
     const id = run.connection?.id
     if (!id || id === spentId || !isUsable(run.connection, run.model)) return false
-    return id === RERUN_CONNECTION_ID ? rerunAsked && !isBudgetLatched() : !isPlanLimitLatched(id, Date.now(), run.model)
+    return id === RERUN_CONNECTION_ID ? rerunAsked && !isBudgetLatched(run.model) : !isPlanLimitLatched(id, Date.now(), run.model)
 }
 
 const otherPair = (run: RunModel, failed: RunModel): boolean => run.connection?.id !== failed.connection?.id || run.model !== failed.model

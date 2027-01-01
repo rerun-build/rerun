@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Acest cont Kimi este deja conectat la acest spațiu de lucru.",
     "kimiSignInBusy": "Prea multe conectări la Kimi sunt în curs. Încercați din nou în câteva minute.",
     "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu.",
+    "templateAlreadyAdded": "Acest șablon este deja în lista dumneavoastră.",
     "aiProfileNotFound": "Acest profil AI nu mai există",
     "aiProfileNameTaken": "Alt profil AI are deja acest nume",
     "aiProfileInUse": "Mutați mai întâi clienții la alt profil AI",

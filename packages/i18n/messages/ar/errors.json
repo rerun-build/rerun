@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "حساب Kimi هذا متصل بالفعل بمساحة العمل هذه.",
     "kimiSignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Kimi قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
     "kimiRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Kimi. حاول مجددًا بعد قليل.",
+    "templateAlreadyAdded": "هذا القالب موجود لديك بالفعل.",
     "aiProfileNotFound": "ملف AI هذا لم يعد موجودًا",
     "aiProfileNameTaken": "ملف AI آخر يحمل هذا الاسم",
     "aiProfileInUse": "انقل عملاءه إلى ملف AI آخر أولاً",

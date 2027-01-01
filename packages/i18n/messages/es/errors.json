@@ -804,6 +804,7 @@
     "kimiAccountAlreadyConnected": "Esta cuenta de Kimi ya está conectada a este workspace.",
     "kimiSignInBusy": "Hay demasiados inicios de sesión de Kimi en curso. Vuelve a intentarlo en unos minutos.",
     "kimiRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Kimi. Vuelve a intentarlo en un rato.",
+    "templateAlreadyAdded": "Esta plantilla ya está en las tuyas.",
     "aiProfileNotFound": "Este perfil de IA ya no existe",
     "aiProfileNameTaken": "Otro perfil de IA ya tiene este nombre",
     "aiProfileInUse": "Primero mueve sus clientes a otro perfil de IA",

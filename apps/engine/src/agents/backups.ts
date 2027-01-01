@@ -50,11 +50,11 @@ export async function pickBackup(tried: ReadonlySet<string>, own: OwnBackups, { 
         const connection = await findConnection(backup.connectionId)
         if (connection && isUsable(connection, backup.model)) return { connection, provider: connection.config.provider, model: backup.model }
     }
-    if (!credit || !rerunCreditLastResort || tried.has(RERUN_CONNECTION_ID) || isBudgetLatched()) return null
+    if (!credit || !rerunCreditLastResort || tried.has(RERUN_CONNECTION_ID)) return null
     const rerun = await findConnection(RERUN_CONNECTION_ID)
     if (!rerun) return null
     const model = defaultModelOf(rerun)
-    return isUsable(rerun, model) ? { connection: rerun, provider: rerun.config.provider, model } : null
+    return isUsable(rerun, model) && !isBudgetLatched(model) ? { connection: rerun, provider: rerun.config.provider, model } : null
 }
 
 // How the chain is searched once a turn failed for `reason` on `failedOn`.

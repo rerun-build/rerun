@@ -156,8 +156,8 @@ export async function runWorkspaceSetup(payload: WorkspaceSetupPayload): Promise
         if (steps.get(name)?.status === 'ready') continue
         await save(name, { status: 'running', error: undefined })
         try {
-            await installOrganizationTemplates(ctx, workspaceId, [template])
-            await save(name, { status: 'ready' })
+            const [{ failed }] = await installOrganizationTemplates(ctx, workspaceId, [template])
+            await save(name, failed.length > 0 ? { status: 'failed', error: `These coworkers were not installed: ${failed.join(', ')}.` } : { status: 'ready' })
         } catch (err) {
             await save(name, { status: 'failed', error: errorOf(err) })
         }

@@ -4,7 +4,7 @@ import { defaultExcludedPaths, type CreateOrganizationTemplateInput, type Organi
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
-import type { ConsoleTemplate, ConsoleWorkspace } from '@/ee/components/organization/types'
+import type { ConsoleTemplate, ConsoleTemplateInstall } from '@/ee/components/organization/types'
 import { runAccountTool, staffActor } from '@/ee/lib/organization-api/workspace-tools'
 import { AppError } from '@/lib/i18n/action-error'
 import { AGENT_ARCHIVE_BUCKET, archivesFromRow } from '@/lib/templates/archives'
@@ -17,7 +17,7 @@ import { uniqueTemplateSlug } from '@/lib/templates/write'
 import { removePrivateFiles } from '@/lib/storage/private'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-import { requireOrganizationWorkspace, readOrganizationWorkspaces, type OrganizationContext } from './organization-context.service'
+import { requireOrganizationWorkspace, readOrganizationWorkspaces, type OrganizationContext, type OrganizationWorkspaceRow } from './organization-context.service'
 import { joinOrganizationWorkspaceAsStaff } from './organization-staff.service'
 
 // An organization's own templates: captured from its coworkers, neither reviewed nor priced, offered to
@@ -26,11 +26,12 @@ import { joinOrganizationWorkspaceAsStaff } from './organization-staff.service'
 
 type TemplateUpdate = Database['public']['Tables']['templates']['Update']
 
-const COLUMNS = ['id', 'slug', 'title', 'tagline', 'agents', 'agent_archives', 'source_workspace_id', 'organization_id', 'organization_reach', 'organization_workspace_ids', 'chief_of_staff_install', 'updated_at'] as const
+const COLUMNS = ['id', 'slug', 'title', 'tagline', 'agents', 'agent_archives', 'source_workspace_id', 'organization_id', 'organization_reach', 'organization_workspace_ids', 'chief_of_staff_install', 'origin_template_id', 'updated_at'] as const
 
 // What the console and the API both start from: the API answers a part of it, the console draws its board.
 // `chiefOfStaffInstall`: what the Chief of Staff of a workspace it is installed in is told to do first, or null.
-export type StoredOrganizationTemplate = Omit<OrganizationTemplate, 'coworkers'> & { slug: string; coworkers: TemplateAgent[]; chiefOfStaffInstall: string | null }
+// `originTemplateId`: the template of Rerun's library it is a copy of. `installedIn`: the workspaces it is in.
+export type StoredOrganizationTemplate = Omit<OrganizationTemplate, 'coworkers'> & { slug: string; coworkers: TemplateAgent[]; chiefOfStaffInstall: string | null; originTemplateId: string | null; installedIn: number[] }
 
 // Coworkers named by their row ids, captured with what the capture would leave out on its own, or
 // with the choices a person made in the capture dialog.
@@ -46,12 +47,13 @@ export function toApiTemplate({ id, name, description, coworkers, sourceWorkspac
     return { id, name, description, coworkers: coworkers.map(coworker => ({ name: coworker.name, role: coworker.role })), sourceWorkspaceId, reach, installCount, capturedAt }
 }
 
-async function installCounts(ctx: OrganizationContext, templateIds: string[]): Promise<Map<string, number>> {
-    if (!templateIds.length) return new Map()
-    const { data } = await selectAll(ctx.supabase, 'agents', ['template_id', 'workspace_id'] as const, { template_id: templateIds })
+// The workspaces holding coworkers of each template.
+async function installedWorkspaces(ctx: OrganizationContext, templateIds: string[]): Promise<Map<string, Set<number>>> {
     const workspaces = new Map<string, Set<number>>()
+    if (!templateIds.length) return workspaces
+    const { data } = await selectAll(ctx.supabase, 'agents', ['template_id', 'workspace_id'] as const, { template_id: templateIds })
     for (const row of data ?? []) if (row.template_id) workspaces.set(row.template_id, (workspaces.get(row.template_id) ?? new Set()).add(row.workspace_id))
-    return new Map([...workspaces].map(([id, set]) => [id, set.size]))
+    return workspaces
 }
 
 type Row = Pick<Database['public']['Tables']['templates']['Row'], (typeof COLUMNS)[number]>
@@ -62,7 +64,8 @@ function capturedAtOf(row: Row): string {
     return dates.length > 0 ? dates.reduce((latest, date) => (date > latest ? date : latest)) : row.updated_at
 }
 
-function toStored(row: Row, installs: Map<string, number>, liveWorkspaceIds: ReadonlySet<number>): StoredOrganizationTemplate {
+function toStored(row: Row, installs: Map<string, Set<number>>, liveWorkspaceIds: ReadonlySet<number>): StoredOrganizationTemplate {
+    const installedIn = [...(installs.get(row.id) ?? [])].filter(id => liveWorkspaceIds.has(id))
     return {
         id: row.id,
         slug: row.slug,
@@ -71,9 +74,11 @@ function toStored(row: Row, installs: Map<string, number>, liveWorkspaceIds: Rea
         coworkers: agentsFromRow.parse(row.agents),
         sourceWorkspaceId: row.source_workspace_id,
         reach: reachOfRow(row, liveWorkspaceIds),
-        installCount: installs.get(row.id) ?? 0,
+        installCount: installedIn.length,
+        installedIn,
         capturedAt: capturedAtOf(row),
         chiefOfStaffInstall: row.chief_of_staff_install,
+        originTemplateId: row.origin_template_id,
     }
 }
 
@@ -85,7 +90,7 @@ export async function listOrganizationTemplates(ctx: OrganizationContext): Promi
     const { data, error } = await selectMany(ctx.supabase, 'templates', COLUMNS, { organization_id: ctx.organization.id }, { column: 'created_at' })
     if (error) throw new Error(error.message)
     const [installs, live] = await Promise.all([
-        installCounts(
+        installedWorkspaces(
             ctx,
             (data ?? []).map(row => row.id)
         ),
@@ -103,7 +108,7 @@ async function requireTemplate(ctx: OrganizationContext, templateId: string): Pr
 
 export async function loadOrganizationTemplate(ctx: OrganizationContext, templateId: string): Promise<StoredOrganizationTemplate> {
     const row = await requireTemplate(ctx, templateId)
-    const [installs, live] = await Promise.all([installCounts(ctx, [row.id]), liveWorkspaceIds(ctx)])
+    const [installs, live] = await Promise.all([installedWorkspaces(ctx, [row.id]), liveWorkspaceIds(ctx)])
     return toStored(row, installs, live)
 }
 
@@ -195,13 +200,14 @@ export async function createOrganizationTemplate(ctx: OrganizationContext, input
     }
 }
 
-// Replaces what the template holds: the coworkers installed from it before keep what they got.
+// Replaces what the template holds: the coworkers installed from it before keep what they got. A copy of
+// Rerun's library is one no more, every word in it is now the organization's.
 export async function recaptureOrganizationTemplate(ctx: OrganizationContext, templateId: string, capture: TemplateCoworkers & { workspaceId?: number } & ChiefOfStaffInstall): Promise<StoredOrganizationTemplate & { warnings: string[] }> {
     const row = await requireTemplate(ctx, templateId)
     const workspaceId = capture.workspaceId ?? row.source_workspace_id
     if (!workspaceId) throw new AuthorizationError('workspaceNotFound')
     const { warnings } = await captureInto(ctx, row.slug, await selectionsBySpace(ctx, { ...capture, workspaceId }))
-    await writeTemplate(ctx, row.id, { source_workspace_id: workspaceId, ...chiefOfStaffInstallColumn(capture) })
+    await writeTemplate(ctx, row.id, { source_workspace_id: workspaceId, origin_template_id: null, ...chiefOfStaffInstallColumn(capture) })
     return { ...(await loadOrganizationTemplate(ctx, row.id)), warnings }
 }
 
@@ -237,7 +243,8 @@ export async function deleteOrganizationTemplate(ctx: OrganizationContext, templ
     ).catch(err => reportBestEffortFailure(err, 'template archive not removed'))
 }
 
-export type InstalledTemplate = { templateId: string; coworkerIds: string[]; alreadyInstalled: boolean }
+// `failed`: the names of its coworkers that did not go in, the others being there.
+export type InstalledTemplate = { templateId: string; coworkerIds: string[]; alreadyInstalled: boolean; failed: string[] }
 
 // The Box named, else the workspace's first, else one made for it: a workspace may have none yet.
 async function boxFor(ctx: OrganizationContext, workspaceId: number, name: string | undefined, fallbackName: string): Promise<string> {
@@ -268,43 +275,26 @@ export async function installOrganizationTemplates(ctx: OrganizationContext, wor
         const { keepRoutinesOff, keepWebhooksOff } = templates[index]
         const outcome = await installTemplate(ctx.supabase, row.slug, { workspaceId, spaceId, actor, keepRoutinesOff, keepWebhooksOff })
         if (outcome.failed.length > 0 && outcome.agentIds.length === 0) throw new Error(outcome.failed.map(failure => `${failure.name}: ${failure.error}`).join('. '))
-        installed.push({ templateId: row.id, coworkerIds: outcome.agentIds, alreadyInstalled: outcome.alreadyInstalled })
+        installed.push({ templateId: row.id, coworkerIds: outcome.agentIds, alreadyInstalled: outcome.alreadyInstalled, failed: outcome.failed.map(({ name }) => name) })
     }
     return installed
 }
 
-export type TemplateWorkspace = Pick<ConsoleWorkspace, 'id' | 'name' | 'iconUrl' | 'coworkerCount'>
-
-// What the console's Templates page reads: the templates, and the workspaces they can be offered to
-// or captured from.
-export type OrganizationTemplates = { templates: ConsoleTemplate[]; workspaces: TemplateWorkspace[] }
-
-export async function templateWorkspaces(ctx: OrganizationContext): Promise<TemplateWorkspace[]> {
-    const workspaces = await readOrganizationWorkspaces(ctx)
-    const { data: coworkers } = await selectAll(ctx.supabase, 'agents', ['workspace_id'] as const, { workspace_id: workspaces.map(workspace => workspace.id), kind: 'coworker' })
-    const counts = new Map<number, number>()
-    for (const { workspace_id } of coworkers ?? []) counts.set(workspace_id, (counts.get(workspace_id) ?? 0) + 1)
-    return workspaces.map(workspace => ({ id: workspace.id, name: workspace.name?.trim() || '', iconUrl: workspace.icon_url, coworkerCount: counts.get(workspace.id) ?? 0 }))
-}
-
-function toConsoleTemplate(template: StoredOrganizationTemplate, workspaces: TemplateWorkspace[]): ConsoleTemplate {
+export function toConsoleTemplate(template: StoredOrganizationTemplate, workspaces: Pick<OrganizationWorkspaceRow, 'id' | 'name'>[], installs: ConsoleTemplateInstall[] = []): ConsoleTemplate {
     const source = workspaces.find(workspace => workspace.id === template.sourceWorkspaceId)
     return {
         id: template.id,
         name: template.name,
         description: template.description,
         coworkers: template.coworkers.map(coworker => ({ id: coworker.key, name: coworker.name, look: coworker.look ?? null })),
-        source: source ? { id: source.id, name: source.name } : null,
+        source: source ? { id: source.id, name: source.name?.trim() || '' } : null,
         reach: template.reach,
-        installCount: template.installCount,
+        installedIn: template.installedIn,
+        installs: installs.filter(install => install.problem === 'partial' || !template.installedIn.includes(install.workspaceId)),
+        originTemplateId: template.originTemplateId,
         capturedAt: template.capturedAt,
         chiefOfStaffInstall: template.chiefOfStaffInstall,
     }
-}
-
-export async function loadConsoleTemplates(ctx: OrganizationContext): Promise<OrganizationTemplates> {
-    const [templates, workspaces] = await Promise.all([listOrganizationTemplates(ctx), templateWorkspaces(ctx)])
-    return { templates: templates.map(template => toConsoleTemplate(template, workspaces)), workspaces }
 }
 
 // The templates the team picks from to install somewhere.

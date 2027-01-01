@@ -14,7 +14,7 @@ import { landingUrl } from '@/lib/site'
 // A search that lands on nothing is the moment someone knows exactly what they wanted and the
 // catalogue does not have it, which is the best moment to offer them the other side of it.
 // A self-hosted install or an organization has no marketplace to send people to: they create their own.
-export function TemplateLibraryEmpty({ filtered, onScratch }: { filtered: boolean; onScratch?: () => void }) {
+export function TemplateLibraryEmpty({ filtered, onScratch, scratchLabel }: { filtered: boolean; onScratch?: () => void; scratchLabel?: string }) {
     const t = useTranslations('templates.library')
     const whiteLabel = isWhiteLabel(useBrand())
     if (!RERUN_CLOUD || whiteLabel) {
@@ -25,7 +25,7 @@ export function TemplateLibraryEmpty({ filtered, onScratch }: { filtered: boolea
                 description={t('empty.selfHosted')}
                 action={
                     <Button variant="outline" size="sm" onClick={onScratch}>
-                        {t('createCoworker')}
+                        {scratchLabel ?? t('createCoworker')}
                     </Button>
                 }
                 className="pt-8"
