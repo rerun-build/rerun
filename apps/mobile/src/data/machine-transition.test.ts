@@ -1,12 +1,12 @@
 import type { MachineHealthView } from '@rerun/contracts'
 import { act, renderHook } from '@testing-library/react-native'
 
-import { AWAY_REFRESH_MS, reportMachineHealth, useMachineBack, useMachineReadEvery, useMachineTransition, useMachineWelcome } from './machine-transition'
+import { AWAY_REFRESH_MS, reportMachineHealth, useMachineBack, useMachineBackup, useMachineReadEvery, useMachineTransition, useMachineWelcome } from './machine-transition'
 
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: { workspace: { id: 7 } }, session: null }) }))
 jest.mock('@/api/machine', () => ({ fetchMachineHealth: jest.fn() }))
 
-const backup = { kind: 'backup' as const, minutesLeft: 3, progress: 0.4 }
+const updating = { kind: 'updating' as const, minutesLeft: 3, progress: 0.4 }
 const restarting = { kind: 'restarting' as const, minutesLeft: null, progress: null }
 const saturated = { kind: 'saturated' as const, diskLevel: null, diskUsedGib: null, diskGib: null, memoryLimitGb: null }
 
@@ -26,14 +26,26 @@ describe('the machine of the workspace on the phone', () => {
 
     afterEach(() => jest.useRealTimers())
 
-    it('shows a backup at once, then says the machine is back for a moment', async () => {
+    it('shows an update at once, then says the machine is back for a moment', async () => {
         const { result } = await renderHook(() => ({ transition: useMachineTransition(), back: useMachineBack() }))
-        await read({ alert: null, transition: backup })
-        expect(result.current).toEqual({ transition: backup, back: false })
+        await read({ alert: null, transition: updating })
+        expect(result.current).toEqual({ transition: updating, back: false })
         await read({ alert: null, transition: null })
         expect(result.current).toEqual({ transition: null, back: true })
         await act(async () => jest.advanceTimersByTime(5_000))
         expect(result.current.back).toBe(false)
+    })
+
+    it('follows a backup while the machine answers, reads faster meanwhile, then says it is done for a moment', async () => {
+        const { result } = await renderHook(() => ({ backup: useMachineBackup(), away: useMachineTransition(), every: useMachineReadEvery(60_000) }))
+        await read({ alert: null, transition: null, backup: { done: false, minutesLeft: 3, progress: 0.4 } })
+        expect(result.current).toEqual({ backup: { minutesLeft: 3, progress: 0.4 }, away: null, every: AWAY_REFRESH_MS })
+        await read({ alert: null, transition: null, backup: { done: true, minutesLeft: null, progress: null } })
+        expect(result.current.backup).toBe('done')
+        await act(async () => jest.advanceTimersByTime(4_000))
+        expect(result.current).toEqual({ backup: null, away: null, every: 60_000 })
+        await read({ alert: null, transition: null, backup: { done: true, minutesLeft: null, progress: null } })
+        expect(result.current.backup).toBeNull()
     })
 
     it('waits for a second silent read before it says the machine is restarting, and reads faster meanwhile', async () => {
@@ -76,7 +88,7 @@ describe('the machine of the workspace on the phone', () => {
 
     it('does not say a machine that turned saturated is back', async () => {
         const { result } = await renderHook(() => useMachineBack())
-        await read({ alert: null, transition: backup })
+        await read({ alert: null, transition: updating })
         await read({ alert: saturated, transition: null })
         expect(result.current).toBe(false)
     })

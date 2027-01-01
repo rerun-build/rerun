@@ -10,7 +10,6 @@ import { useTheme } from '@/theme/theme'
 import { brand, radius, spacing } from '@/theme/tokens'
 
 export const MACHINE_STATE_ICON: Record<MachineTransition, IconName> = {
-    backup: 'database',
     updating: 'refresh-cw',
     restarting: 'rotate-cw',
     archived: 'archive',

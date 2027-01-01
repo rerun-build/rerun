@@ -7,6 +7,7 @@ import { fetchWorkspaces } from '@/api/account'
 import { useAuth } from '@/auth/AuthProvider'
 import { useBrandWordmark } from '@/components/home/BrandWordmark'
 import { WorkspaceLogo } from '@/components/home/WorkspaceLogo'
+import { WorkspaceLogoBackup } from '@/components/home/WorkspaceLogoBackup'
 import { useWorkspaceLogoFiles, workspaceInitials, workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
@@ -71,7 +72,9 @@ function WorkspaceMenuView({ current, workspaces, onSwitch }: WorkspaceSwitchPro
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: GLASS_BUTTON_SIZE, maxWidth: 180, paddingLeft: spacing.sm, paddingRight: spacing.md }}>
                     {wordmark ?? (
                         <>
-                            <WorkspaceLogo workspace={current} size={GLASS_BUTTON_SIZE - 2 * spacing.sm} />
+                            <WorkspaceLogoBackup size={GLASS_BUTTON_SIZE - 2 * spacing.sm}>
+                                <WorkspaceLogo workspace={current} size={GLASS_BUTTON_SIZE - 2 * spacing.sm} />
+                            </WorkspaceLogoBackup>
                             <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
                                 {name}
                             </AppText>

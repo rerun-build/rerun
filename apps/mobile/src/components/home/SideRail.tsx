@@ -10,6 +10,7 @@ import { AccountAvatar } from '@/components/home/AccountMenu'
 import type { HomeTranslator } from '@/components/home/board'
 import { useBrandWordmark } from '@/components/home/BrandWordmark'
 import { WorkspaceLogo } from '@/components/home/WorkspaceLogo'
+import { WorkspaceLogoBackup } from '@/components/home/WorkspaceLogoBackup'
 import { useWorkspaceLogoFiles, workspaceInitials, workspaceLabel } from '@/components/home/workspace-logos'
 import { useWorkspaces } from '@/components/home/WorkspaceMenu'
 import { usePaneSize } from '@/components/layout/PaneSize'
@@ -110,7 +111,11 @@ function WorkspaceSwitcher({ width }: { width: number }) {
 
     const card = (
         <View style={{ width, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm }}>
-            {!wordmark && <WorkspaceLogo workspace={current} size={LOGO} />}
+            {!wordmark && (
+                <WorkspaceLogoBackup size={LOGO}>
+                    <WorkspaceLogo workspace={current} size={LOGO} />
+                </WorkspaceLogoBackup>
+            )}
             <View style={{ flex: 1, gap: wordmark ? spacing.xs : 0 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     {wordmark ?? (
