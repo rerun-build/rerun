@@ -507,10 +507,7 @@
         "name": "Tên",
         "nameInvalid": "Từ 1 đến 40 ký tự, không chứa {list}",
         "icon": "Biểu tượng",
-        "iconHint": "Hình vuông, từ 512 px trở lên, có nền riêng.",
-        "iconUpload": "Tải lên biểu tượng",
         "iconReplace": "Thay thế",
-        "previewSurface": "Màn hình hiển thị",
         "wordmark": {
             "upload": "Tải lên",
             "remove": "Xóa",
@@ -539,21 +536,20 @@
                     "description": "Mật khẩu của mọi khách hàng sẽ bị xóa.",
                     "confirm": "Tắt"
                 }
-            }
+            },
+            "info": "Nội dung lấp nửa trang đăng nhập bên cạnh biểu mẫu. Màn hình hẹp hơn 1024 px chỉ hiện biểu mẫu."
         },
         "iconProblems": {
-            "type": "Hãy dùng ảnh PNG, JPEG, SVG hoặc WebP",
-            "notSquare": "Ảnh này có kích thước {width} × {height} px: ảnh phải là hình vuông",
-            "tooSmall": "Ảnh này rộng {width} px: cần từ 512 px trở lên",
-            "tooLarge": "Ảnh này lớn hơn 8 MB",
-            "unreadable": "Không thể đọc ảnh này"
+            "type": "Dùng ảnh PNG, JPEG, SVG hoặc WebP.",
+            "notSquare": "Ảnh này có kích thước {width} × {height} px. Hãy dùng ảnh vuông.",
+            "tooSmall": "Ảnh này rộng {width} px. Hãy dùng ảnh từ 512 px trở lên.",
+            "tooLarge": "Ảnh này lớn hơn 8 MB. Hãy dùng ảnh nhỏ hơn.",
+            "unreadable": "Không đọc được ảnh này. Hãy thử tệp khác."
         },
         "color": "Màu sắc",
-        "colorPicker": "Chọn màu",
         "colorClear": "Không có màu",
         "colorHint": "Được điều chỉnh để vẫn dễ đọc. Nếu không chọn, app sẽ có màu đen trắng.",
         "colorInvalid": "Hãy dùng màu hex, như #1668E3",
-        "guarded": "Màu này đã mang ý nghĩa {status, select, error {lỗi} waiting {một coworker đang chờ câu trả lời} other {một coworker đang làm việc}}, nên chỉ bong bóng chat dùng màu này.",
         "support": "Email hỗ trợ",
         "supportPlaceholder": "support@company.com",
         "supportHint": "Nơi khách hàng của bạn gửi thư nhờ trợ giúp.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Hãy dùng địa chỉ đầy đủ, bắt đầu bằng https://",
         "leave": {
             "title": "Rời đi mà không lưu?",
-            "description": "Các thay đổi đối với thương hiệu của bạn sẽ bị mất.",
+            "description": "Các thay đổi của bạn sẽ mất.",
             "confirm": "Rời đi",
             "stay": "Ở lại"
         },
-        "identity": "Nhận diện",
-        "contact": "Liên hệ",
-        "legal": "Pháp lý",
-        "billing": "Thanh toán",
+        "identity": {
+            "title": "Tên và logo trong ứng dụng",
+            "info": "Tên mà khách hàng thấy trong ứng dụng, email và tin nhắn của coworker. Logo đầy đủ thay cho biểu tượng và tên ở đầu ứng dụng, trang đăng nhập và ứng dụng di động."
+        },
+        "contact": {
+            "title": "Email hỗ trợ và trung tâm trợ giúp",
+            "info": "Nơi khách hàng gửi thư nhờ trợ giúp: trả lời email của ứng dụng, Liên hệ hỗ trợ trong ứng dụng di động và nơi coworker chỉ họ đến. Nếu không có trung tâm trợ giúp riêng, liên kết Tài liệu mở trang tại địa chỉ của bạn, dưới thương hiệu của bạn."
+        },
+        "legal": {
+            "title": "Pháp lý và thanh toán",
+            "info": "Ứng dụng di động mở điều khoản và chính sách quyền riêng tư của bạn. Quản trị viên của khách hàng tìm thấy trang thanh toán trong mục Thanh toán ở cài đặt workspace, và ở nút Thanh toán khi bạn tạm dừng workspace của họ; nếu không có, họ chỉ thấy Liên hệ."
+        },
         "compare": {
             "light": "Sáng",
             "dark": "Tối",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} không phải ảnh PNG, JPEG hoặc WebP.",
                 "tooLarge": "{name} vượt quá {max} MB."
-            }
+            },
+            "info": "Ảnh khách hàng chọn cho coworker, thay cho nhân vật của Rerun. Coworker không có ảnh sẽ hiện chữ cái đầu trên màu của bạn.",
+            "chiefOfStaffInfo": "Trợ lý tạo và vận hành coworker của workspace, dưới tên của bạn. Nó tắt cho đến khi bạn bật trong Quyền truy cập; ảnh này thay quả cầu của nó ở mọi nơi nó được bật."
         },
         "themeLink": {
             "title": "Giao diện",
             "description": "Mọi màu sắc, phông chữ và góc bo của app, ở chế độ sáng và tối.",
             "open": "Chỉnh sửa giao diện"
-        }
+        },
+        "lead": "Logo và màu của bạn, như khách hàng thấy trong ứng dụng.",
+        "logoHint": "PNG, JPEG, SVG hoặc WebP vuông, từ 512 px.",
+        "logoRemove": "Xóa",
+        "essentials": {
+            "title": "Logo và màu",
+            "line": "Lưu logo để hoàn tất bước 1.",
+            "info": "Logo hiện trong ứng dụng của khách hàng, email, tab trình duyệt và màn hình chính. Màu của bạn phủ lên ứng dụng và chữ cái đầu của coworker, được điều chỉnh để dễ đọc ở chế độ sáng và tối."
+        },
+        "colors": {
+            "fromLogo": "Từ logo của bạn",
+            "others": "Màu khác",
+            "suggest": "Thêm logo để xem màu của nó tại đây."
+        },
+        "fate": {
+            "none": "Ứng dụng của khách hàng vẫn là đen trắng.",
+            "status": "Màu này đã mang nghĩa {status, select, error {lỗi} waiting {coworker đang chờ trả lời} other {coworker đang làm việc}}, nên chỉ bong bóng chat dùng nó.",
+            "adjusted": "Chúng tôi chỉnh nhẹ ở chỗ có chữ để vẫn dễ đọc."
+        },
+        "saved": "Đã lưu thương hiệu.",
+        "savedNoLogo": "Đã lưu. Thêm logo để hoàn tất bước 1."
     },
     "domains": {
         "title": "Tên miền",
         "copyAddress": "Sao chép địa chỉ",
-        "add": "Thêm tên miền",
         "status": {
-            "active": "Đang hoạt động"
+            "checking": "Đang kiểm tra",
+            "pending": "Đang chờ",
+            "fix": "Cần sửa",
+            "failed": "Không kiểm tra được",
+            "taken": "Đã được dùng",
+            "live": "Đang hoạt động"
         },
         "record": {
             "type": "Loại",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Lần kiểm tra gần nhất: {time}",
         "check": "Kiểm tra ngay",
-        "copyPrompt": "Sao chép prompt",
+        "copyPrompt": "Sao chép cho AI",
         "prompt": "Thêm các bản ghi DNS này cho {domain} tại nơi quản lý DNS của nó. Tạo từng bản ghi đúng như đã viết, TTL Auto. Trên Cloudflare, đặt mọi bản ghi ở chế độ DNS only, không bao giờ Proxied. Một tên không kết thúc bằng vùng thì là tên tương đối theo vùng đó.\n\n{records}\n\nSau đó kiểm tra rằng mỗi tên trả về giá trị của nó (dig +short TYPE NAME), và báo cho tôi khi tất cả đều trả về.",
         "remove": "Xóa",
         "removeConfirm": {
             "title": "Xóa {hostname}?",
-            "description": "Khách hàng của bạn sẽ không thể đăng nhập tại đó nữa. Địa chỉ mặc định vẫn hoạt động.",
-            "confirm": "Xóa"
-        },
-        "dialog": {
-            "title": "Thêm tên miền",
-            "description": "Một tên miền phụ của tên miền bạn sở hữu.",
-            "hostname": "Tên miền",
-            "invalid": "Hãy nhập một tên miền, như app.acme.com",
-            "apex": "Hãy dùng tên miền phụ, như app.{hostname}",
-            "submit": "Thêm tên miền"
+            "confirm": "Xóa",
+            "app": "Khách hàng sẽ không đăng nhập được ở đó nữa. {hostname} vẫn hoạt động."
         },
         "problems": {
             "noRecord": "Chưa có bản ghi nào trỏ về đây.",
-            "elsewhere": "Tên miền này đang trỏ đến nơi khác.",
-            "noToken": "Thiếu bản ghi TXT.",
-            "taken": "Người khác đã xác minh tên miền này trước.",
-            "lookupFailed": "DNS của tên miền này không phản hồi. Chúng tôi sẽ thử lại."
+            "elsewhere": "Tên miền của bạn trỏ đến nơi khác. Đặt CNAME thành giá trị ở trên.",
+            "noToken": "Thiếu bản ghi TXT. Hãy thêm rồi kiểm tra lại.",
+            "taken": "Tài khoản khác đã xác minh tên miền này trước. Hãy chọn tên miền phụ khác.",
+            "lookupFailed": "DNS của tên miền không phản hồi. Kiểm tra lại sau vài phút."
         },
-        "signInAt": "Khách hàng của bạn đăng nhập tại",
-        "moving": "Đang chuyển sang {hostname}",
-        "lost": "{hostname} không còn trỏ về đây",
-        "included": "Đã bao gồm",
-        "alsoAnswers": "Cũng phản hồi tại",
+        "lost": {
+            "title": "{hostname} không còn trỏ về đây",
+            "line": "Chúng tôi giữ nó hoạt động trong 24 giờ. Hãy trỏ CNAME về đây trước đó, nếu không nó sẽ không mở được và khách hàng đăng nhập tại {hostname}. Trong thời gian này, email liên kết đến {hostname}."
+        },
         "more": "Thêm về {hostname}",
-        "steps": {
-            "records": "Thêm các bản ghi này tại nơi bạn mua tên miền",
-            "seen": "Chúng tôi thấy nó đã trỏ về đây",
-            "https": "Mở được qua HTTPS"
-        },
         "pages": {
             "title": "Trang đã xuất bản",
-            "add": "Dùng tên miền của bạn",
             "address": "trang-cua-ban.{hostname}",
             "shared": "Tên miền dùng chung",
             "own": "Tên miền của bạn",
             "removeDescription": "Các trang sẽ quay về tên miền dùng chung. Liên kết của chúng dưới tên miền của bạn sẽ ngừng hoạt động.",
-            "dialog": {
-                "title": "Xuất bản trang dưới tên miền của bạn",
-                "description": "Mỗi trang khách hàng của bạn xuất bản đều có địa chỉ riêng dưới tên miền này.",
-                "domain": "Tên miền",
-                "invalid": "Hãy nhập một tên miền, ví dụ clients.acme-sites.com",
-                "submit": "Thêm tên miền"
-            }
+            "info": "Nơi mở các trang và tệp do coworker của khách hàng xuất bản, mỗi mục một địa chỉ riêng. Liên kết đã chia sẻ sẽ chuyển người xem sang địa chỉ mới. Phải khác tên miền của ứng dụng.",
+            "hint": "Trên tên miền khác với ứng dụng, ví dụ yourbrand-sites.com.",
+            "invalid": "Nhập tên miền, ví dụ clients.yourbrand-sites.com."
         },
         "email": {
             "title": "Email",
-            "add": "Dùng tên miền của bạn",
             "shared": "Địa chỉ dùng chung",
             "own": "Tên miền của bạn",
             "unavailable": "Tên miền gửi email không khả dụng ở đây.",
-            "moving": "Đang gửi từ {domain}",
             "steps": {
                 "verified": "Email của bạn được gửi từ {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "Các bản ghi chưa có hoặc chưa đúng. Hãy kiểm tra và thử lại.",
                 "removed": "Tên miền này không còn được thiết lập để gửi email. Hãy xóa và thêm lại."
             },
-            "dialog": {
-                "title": "Gửi email từ tên miền của bạn",
-                "description": "Khách hàng của bạn nhận mã đăng nhập, lời mời và cảnh báo từ tên miền này.",
-                "domain": "Tên miền",
-                "invalid": "Hãy nhập một tên miền, như mail.acme.com",
-                "apex": "Hãy dùng tên miền phụ, như mail.{hostname}",
-                "submit": "Thêm tên miền"
-            }
+            "info": "Nơi gửi mã đăng nhập, lời mời và cảnh báo mà khách hàng nhận. Trước khi bạn thêm của mình, đó là địa chỉ dùng chung giữa các tổ chức, không bao giờ nêu tên Rerun. Tên của bạn vẫn là người gửi, và thư trả lời vào email hỗ trợ của bạn.",
+            "hint": "Mã đăng nhập, lời mời và cảnh báo được gửi từ đây.",
+            "invalid": "Nhập tên miền, ví dụ mail.yourbrand.com.",
+            "apex": "Dùng tên miền phụ, ví dụ mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Địa chỉ coworker",
@@ -704,7 +709,6 @@
             "shared": "Tên miền dùng chung",
             "own": "Tên miền của bạn",
             "unavailable": "Tên miền riêng không khả dụng ở đây.",
-            "moving": "Đang chuyển sang {domain}",
             "steps": {
                 "verified": "Địa chỉ của các coworker kết thúc bằng @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Tên miền này không còn được thiết lập. Hãy xóa và thêm lại."
             },
             "dialog": {
-                "title": "Địa chỉ coworker trên tên miền của bạn",
-                "description": "Các coworker nhận và gửi email qua đó.",
-                "domain": "Tên miền",
-                "invalid": "Hãy nhập một tên miền, như agents.acme.com",
-                "apex": "Hãy dùng tên miền phụ, như agents.{hostname}",
-                "submit": "Thêm tên miền"
-            }
+                "domain": "Tên miền"
+            },
+            "info": "Mỗi coworker của khách hàng có địa chỉ email riêng. Trên tên miền của bạn, phần sau @ là của bạn, phần trước giữ nguyên; thư gửi đến địa chỉ dùng chung vẫn tới được.",
+            "hint": "Một tên miền phụ chưa nhận thư, tách khỏi tên miền email của bạn.",
+            "invalid": "Nhập tên miền, ví dụ agents.yourbrand.com.",
+            "apex": "Dùng tên miền phụ, ví dụ agents.{hostname}."
+        },
+        "lead": "Địa chỉ khách hàng mở, và nơi email cùng các trang của họ xuất phát.",
+        "card": "Dùng tên miền riêng",
+        "info": "Địa chỉ ứng dụng và trang đăng nhập của khách hàng, cũng là địa chỉ email liên kết đến. {hostname} không bao giờ nêu tên Rerun và vẫn hoạt động song song.",
+        "use": "Dùng tên miền của bạn",
+        "field": {
+            "label": "Tên miền của bạn",
+            "empty": "Nhập tên miền để tiếp tục.",
+            "continue": "Tiếp tục",
+            "connect": "Kết nối tên miền"
+        },
+        "refusal": {
+            "invalid": "Nhập tên miền, ví dụ app.yourbrand.com.",
+            "apex": "Dùng tên miền phụ, ví dụ app.{hostname}. Tên miền chính vẫn dành cho trang web của bạn."
+        },
+        "noDomain": {
+            "ask": "Chưa có tên miền?",
+            "buy": "Mua ở bất kỳ nhà đăng ký tên miền nào. Tên miền .com khoảng $11 đến $23 mỗi năm.",
+            "keep": "Hoặc giữ {hostname} và kết nối sau.",
+            "skip": "Tạm bỏ qua"
+        },
+        "setup": {
+            "enter": "Nhập tên miền",
+            "records": "{count, plural, other {Thêm # bản ghi này tại nơi quản lý tên miền}}",
+            "recordsLine": "Sao chép từng tên và giá trị vào cài đặt DNS.",
+            "check": "Chúng tôi kiểm tra bản ghi",
+            "checkLine": "Mỗi giờ trong 7 ngày. Nhấn Kiểm tra ngay bất cứ lúc nào.",
+            "live": "Đang hoạt động",
+            "liveLine": "Khách hàng đăng nhập tại {hostname}."
+        },
+        "change": {
+            "action": "Đổi",
+            "title": "Đổi {hostname}?",
+            "description": "Tên miền tiếp theo sẽ có bản ghi mới."
+        },
+        "cloudflareTip": "Trên Cloudflare, đặt mỗi bản ghi là DNS only, không phải Proxied.",
+        "checkedAgo": "Đã kiểm tra {ago}.",
+        "live": {
+            "title": "{hostname} đã hoạt động",
+            "line": "Khách hàng giờ đăng nhập tại đó. HTTPS có thể mất một phút.",
+            "defaultStays": "{hostname} vẫn hoạt động.",
+            "toast": "{hostname} đã hoạt động."
+        },
+        "handoff": {
+            "ask": "Người khác quản lý DNS?",
+            "title": "Gửi bản ghi cho họ",
+            "line": "Khi họ thêm xong, bấm Kiểm tra ngay.",
+            "email": "Email của họ",
+            "send": "Gửi",
+            "copy": "Sao chép tin nhắn",
+            "subject": "Bản ghi DNS cho {hostname}",
+            "body": "Chào bạn,\n\nBạn thêm giúp các bản ghi DNS này cho {hostname} nhé? Tạo từng bản ghi đúng như đã ghi, TTL Auto. Trên Cloudflare, đặt là DNS only, không phải Proxied. Nếu bảng DNS chỉ cần phần đứng trước tên miền ở ô Name, hãy dùng phần đó (ví dụ app và _verify.app).\n\n{records}\n\nCảm ơn bạn!"
+        },
+        "extras": {
+            "title": "Tên miền cho trang, email và coworker",
+            "show": "Hiện",
+            "hide": "Ẩn"
+        },
+        "others": {
+            "title": "Tên miền ứng dụng khác",
+            "add": "Thêm tên miền"
+        },
+        "default": {
+            "title": "Địa chỉ mặc định",
+            "line": "Luôn hoạt động, kể cả khi có tên miền riêng.",
+            "info": "Được cấp cùng tổ chức của bạn. Người còn làm việc ở nơi khác luôn đăng nhập tại đây. Mở tên miền của bạn sẽ đưa họ đến đây."
         }
     },
     "api": {

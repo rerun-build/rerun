@@ -57,6 +57,12 @@ describe('the full logo and the sign-in half of a brand', () => {
 })
 
 describe('the icon of a brand', () => {
+    it('goes when it is taken away, and stays otherwise', async () => {
+        const saved = { icon_url: 'https://cdn.test/icon.png' }
+        expect(await save({ iconRemoved: 'true' }, saved)).toMatchObject({ icon_url: null })
+        expect(await save({}, saved)).toMatchObject(saved)
+    })
+
     const vector = (attributes: string) => new File([`<svg xmlns="http://www.w3.org/2000/svg" ${attributes}><rect width="100%" height="100%" fill="red"/></svg>`], 'logo.svg', { type: 'image/svg+xml' })
 
     async function host(file: File) {
@@ -64,7 +70,7 @@ describe('the icon of a brand', () => {
         const bucket = { upload, getPublicUrl: (path: string) => ({ data: { publicUrl: `https://cdn.test/${path}` } }) }
         const url = await hostIcon({ storage: { createBucket: async () => ({}), from: () => bucket } } as never, NORDLYS, file)
         const [, bytes, { contentType }] = upload.mock.calls[0]
-        return { url, contentType, ...(await sharp(bytes).metadata()) }
+        return { url, contentType, kept: bytes, ...(await sharp(bytes).metadata()) }
     }
 
     it.each(['width="24" height="24"', 'width="120.5" height="120.5"', 'viewBox="0 0 24 24"'])('keeps a vector (%s) as a PNG of 512 px, never as it came', async attributes => {
@@ -76,6 +82,21 @@ describe('the icon of a brand', () => {
     it('refuses a vector that is not square, or that does not read', async () => {
         await expect(host(vector('width="48" height="24"'))).rejects.toMatchObject({ code: 'brandIconNotSquare' })
         await expect(host(new File(['<svg'], 'logo.svg', { type: 'image/svg+xml' }))).rejects.toMatchObject({ code: 'imageUnreadable' })
+    })
+
+    it('draws a hostile vector without running, reading nor keeping any of it', async () => {
+        const hostile = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" onload="alert(1)">
+            <script>alert(1)</script>
+            <style>@import url(https://out.test/a.css);</style>
+            <foreignObject width="24" height="24"><body xmlns="http://www.w3.org/1999/xhtml" onload="alert(1)">owned</body></foreignObject>
+            <image href="file:///etc/passwd" xlink:href="https://out.test/a.png" width="24" height="24"/>
+            <rect width="24" height="24" fill="#ff0000"/>
+        </svg>`
+        const { kept, ...icon } = await host(new File([hostile], 'logo.svg', { type: 'image/svg+xml' }))
+        expect(icon).toMatchObject({ contentType: 'image/png', format: 'png', width: 512, height: 512 })
+        expect([...(await sharp(kept).ensureAlpha().extract({ left: 256, top: 256, width: 1, height: 1 }).raw().toBuffer())]).toEqual([255, 0, 0, 255])
+        const text = Buffer.from(kept).toString('latin1')
+        for (const trace of ['<svg', 'alert(1)', 'out.test', 'owned']) expect(text, trace).not.toContain(trace)
     })
 
     it('still refuses a small PNG and another format', async () => {

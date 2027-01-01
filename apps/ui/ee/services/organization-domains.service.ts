@@ -1,6 +1,7 @@
 // No 'server-only': the hourly check is a Trigger.dev task.
 import { randomBytes } from 'node:crypto'
 import { getDomain } from 'tldts'
+import { captureServer } from '@rerun/analytics/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
@@ -34,7 +35,8 @@ const PENDING_CHECKED_FOR_MS = 7 * 24 * 60 * 60 * 1000
 
 export type DomainKind = 'app' | 'pages'
 type DomainRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
-export type OrganizationDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; records: DomainRecord[]; lastCheckedAt: string | null }
+// `failing`: it was served and its DNS was last seen elsewhere, which takes it out of service after a day.
+export type OrganizationDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; failing: boolean; records: DomainRecord[]; lastCheckedAt: string | null }
 // `pages`: the domain the workspaces' published pages go under, one label below it, and
 // `pagesDefaultHostname` the shared one they use until then (null where pages have no host).
 export type OrganizationDomains = { defaultHostname: string | null; domains: OrganizationDomain[]; pages: OrganizationDomain | null; pagesDefaultHostname: string | null; email: OrganizationEmailSending; coworkerEmail: OrganizationCoworkerEmail | null }
@@ -75,6 +77,7 @@ function viewOf(row: DomainRow): OrganizationDomain {
         hostname: row.hostname,
         status: toDomainStatus(row.status),
         problem: toDomainProblem(row.problem),
+        failing: Boolean(row.failing_since),
         records: recordsOf(row),
         lastCheckedAt: row.last_checked_at ?? null,
     }
@@ -141,22 +144,29 @@ async function requireDomain({ supabase, organization }: OrganizationContext, do
 }
 
 export async function removeOrganizationDomain(ctx: OrganizationContext, domainId: string): Promise<void> {
-    await requireDomain(ctx, domainId)
+    const row = await requireDomain(ctx, domainId)
     const { error } = await ctx.supabase.from('organization_domains').delete().eq('id', domainId).eq('organization_id', ctx.organization.id)
     if (error) throw new Error(error.message)
     forgetOrganizationBrands()
+    await sent(captureServer(row.organization_id, 'white_label_domain_removed', { ...reportedAs(row), was_live: toDomainStatus(row.status) === 'active' }, { anonymous: true }))
 }
+
+// The organization is who it happens to: the hourly check has nobody behind it.
+const reportedAs = (row: DomainRow) => ({ kind: kindOf(row), organization_id: row.organization_id })
+
+// A count that does not leave never fails the change it counts.
+const sent = (event: Promise<void>) => event.catch(error => console.error('[organization domains] event not sent', error))
 
 export async function checkOrganizationDomain(ctx: OrganizationContext, domainId: string, dns: DnsResolver = publicDns()): Promise<void> {
     const row = await requireDomain(ctx, domainId)
     if (row.last_checked_at && Date.now() - Date.parse(row.last_checked_at) < CHECK_PACE_MS) return
-    await checkDomain(ctx.supabase, row, dns)
+    await checkDomain(ctx.supabase, row, dns, 'manual')
 }
 
 // Written only over the state that was read: of two checks at once, the later one decides nothing on
 // what the first just changed. `error` from the unique index of the active ones: another organization
 // proved it first.
-async function checkDomain(supabase: Client, row: DomainRow, dns: DnsResolver): Promise<DomainStatus> {
+async function checkDomain(supabase: Client, row: DomainRow, dns: DnsResolver, via: 'manual' | 'hourly'): Promise<DomainStatus> {
     const now = new Date()
     const status = toDomainStatus(row.status)
     requireEdge()
@@ -178,6 +188,8 @@ async function checkDomain(supabase: Client, row: DomainRow, dns: DnsResolver): 
     if (error?.code === UNIQUE_VIOLATION) return taken()
     if (error) throw new Error(error.message)
     if (next.status !== status) forgetOrganizationBrands()
+    if (activated) await sent(captureServer(row.organization_id, 'white_label_domain_live', { ...reportedAs(row), minutes_since_added: Math.round((now.getTime() - Date.parse(row.created_at)) / 60_000), via }, { anonymous: true }))
+    if (next.status === 'error' && status === 'active') await sent(captureServer(row.organization_id, 'white_label_domain_lost', reportedAs(row), { anonymous: true }))
     return next.status
 }
 
@@ -189,7 +201,7 @@ export async function checkOrganizationDomains(supabase: Client, dns: DnsResolve
     ])
     const error = served.error ?? waiting.error
     if (error) throw new Error(error.message)
-    return sweepDomains([...(served.data ?? []), ...(waiting.data ?? [])], row => checkDomain(supabase, row, dns))
+    return sweepDomains([...(served.data ?? []), ...(waiting.data ?? [])], row => checkDomain(supabase, row, dns, 'hourly'))
 }
 
 // The domains Traefik hands to the edge, the same ones `isServedHostname` says yes to. A pages domain

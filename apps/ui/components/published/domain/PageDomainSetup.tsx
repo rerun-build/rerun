@@ -27,14 +27,15 @@ export function PageDomainStatusText({ status }: { status: PageDomainStatus }) {
     )
 }
 
-type StepState = 'done' | 'current' | 'next'
+export type StepState = 'done' | 'current' | 'next'
 
 function Marker({ state }: { state: StepState }) {
     if (state === 'done') return <GlassStatus size="xs" />
     return <span className={cn('size-3 rounded-full border-2 bg-background', state === 'current' ? 'border-foreground' : 'border-muted-foreground/40')} />
 }
 
-function Step({ state, title, description, action, children }: { state: StepState; title: string; description: ReactNode; action?: ReactNode; children?: ReactNode }) {
+// One step of setting a domain up, its marker on the line that joins it to the next.
+export function Step({ state, title, description, action, children }: { state: StepState; title: string; description?: ReactNode; action?: ReactNode; children?: ReactNode }) {
     return (
         <li className="relative grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3 pb-6 before:absolute before:start-2 before:top-7 before:bottom-1 before:w-px before:-translate-x-1/2 before:bg-border last:pb-0 last:before:hidden rtl:before:translate-x-1/2">
             <span className="flex h-5 items-center justify-center">
@@ -44,7 +45,7 @@ function Step({ state, title, description, action, children }: { state: StepStat
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                         <p className={cn('text-sm font-medium leading-5', state === 'next' && 'text-muted-foreground')}>{title}</p>
-                        <p className="text-xs text-muted-foreground">{description}</p>
+                        {description && <p className="text-xs text-pretty text-muted-foreground">{description}</p>}
                     </div>
                     {action}
                 </div>

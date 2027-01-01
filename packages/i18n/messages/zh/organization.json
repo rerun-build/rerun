@@ -507,10 +507,7 @@
         "name": "名称",
         "nameInvalid": "1 到 40 个字符，不含 {list}",
         "icon": "图标",
-        "iconHint": "正方形，512 px 或更大，自带背景。",
-        "iconUpload": "上传图标",
         "iconReplace": "替换",
-        "previewSurface": "显示的屏幕",
         "wordmark": {
             "upload": "上传",
             "remove": "移除",
@@ -539,21 +536,20 @@
                     "description": "所有客户的密码都将被清除。",
                     "confirm": "关闭"
                 }
-            }
+            },
+            "info": "登录页面表单旁另一半显示的内容。宽度小于 1024 px 的屏幕只显示表单。"
         },
         "iconProblems": {
-            "type": "请使用 PNG、JPEG、SVG 或 WebP 图片",
-            "notSquare": "此图片为 {width} × {height} px：必须是正方形",
-            "tooSmall": "此图片宽 {width} px：需要 512 px 或更大",
-            "tooLarge": "此图片超过 8 MB",
-            "unreadable": "无法读取此图片"
+            "type": "请使用 PNG、JPEG、SVG 或 WebP 图片。",
+            "notSquare": "此图片为 {width} × {height} px。请使用正方形图片。",
+            "tooSmall": "此图片宽 {width} px。请使用 512 px 或更大的图片。",
+            "tooLarge": "此图片超过 8 MB。请使用更小的图片。",
+            "unreadable": "无法读取此图片。请换一个文件。"
         },
         "color": "颜色",
-        "colorPicker": "选择颜色",
         "colorClear": "无颜色",
         "colorHint": "已调整以保证可读。不设置时，应用为黑白。",
         "colorInvalid": "请使用十六进制颜色，例如 #1668E3",
-        "guarded": "此颜色已表示{status, select, error {错误} waiting {同事在等待回复} other {同事正在工作}}，因此只用于聊天气泡。",
         "support": "支持邮箱",
         "supportPlaceholder": "support@company.com",
         "supportHint": "您的客户求助时联系的地址。",
@@ -566,14 +562,22 @@
         "urlInvalid": "请使用完整地址，以 https:// 开头",
         "leave": {
             "title": "不保存就离开？",
-            "description": "您对品牌的更改将丢失。",
+            "description": "您的更改将丢失。",
             "confirm": "离开",
             "stay": "留下"
         },
-        "identity": "标识",
-        "contact": "联系方式",
-        "legal": "法律",
-        "billing": "账单",
+        "identity": {
+            "title": "应用中的名称和徽标",
+            "info": "客户在应用、邮件和同事消息中看到的名称。完整徽标会替换应用顶部、登录页面和移动应用中的图标和名称。"
+        },
+        "contact": {
+            "title": "支持邮箱和帮助中心",
+            "info": "客户求助的渠道：应用邮件的回复、移动应用中的联系支持，以及同事引导他们前往的地方。若没有自己的帮助中心，文档链接会在您的地址以您的品牌打开帮助中心。"
+        },
+        "legal": {
+            "title": "法律条款与付款",
+            "info": "移动应用会打开您的条款和隐私政策。客户管理员可在工作区设置的账单中找到付款页面，当您暂停其工作区时显示为“付款”；没有该页面时只显示“联系”。"
+        },
         "compare": {
             "light": "浅色",
             "dark": "深色",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} 不是 PNG、JPEG 或 WebP 图片。",
                 "tooLarge": "{name} 超过 {max} MB。"
-            }
+            },
+            "info": "客户为同事挑选的图片，代替 Rerun 的角色形象。没有图片的同事会以您的颜色显示首字母。",
+            "chiefOfStaffInfo": "以您的名称创建和运行工作区同事的助手。需在“访问权限”中开启后才启用；启用处此图片会替代其光球。"
         },
         "themeLink": {
             "title": "主题",
             "description": "应用的每种颜色、字体和圆角，浅色与深色都能调。",
             "open": "编辑主题"
-        }
+        },
+        "lead": "您的徽标和颜色，即客户在应用中看到的样子。",
+        "logoHint": "正方形 PNG、JPEG、SVG 或 WebP，512 px 或以上。",
+        "logoRemove": "移除",
+        "essentials": {
+            "title": "徽标和颜色",
+            "line": "保存徽标即可完成第 1 步。",
+            "info": "您的徽标显示在客户的应用、邮件、浏览器标签页和主屏幕上。您的颜色用于应用和同事首字母，并经调整以在浅色和深色下保持可读。"
+        },
+        "colors": {
+            "fromLogo": "来自您的徽标",
+            "others": "其他颜色",
+            "suggest": "添加徽标以查看其颜色。"
+        },
+        "fate": {
+            "none": "您客户的应用保持黑白。",
+            "status": "此颜色已表示{status, select, error {错误} waiting {等待回复的同事} other {正在工作的同事}}，因此仅聊天气泡使用。",
+            "adjusted": "文字叠加处我们会略作调整，以保持可读。"
+        },
+        "saved": "品牌已保存。",
+        "savedNoLogo": "已保存。添加徽标即可完成第 1 步。"
     },
     "domains": {
         "title": "域名",
         "copyAddress": "复制地址",
-        "add": "添加域名",
         "status": {
-            "active": "已上线"
+            "checking": "检查中",
+            "pending": "待处理",
+            "fix": "需要修正",
+            "failed": "无法检查",
+            "taken": "已被使用",
+            "live": "已上线"
         },
         "record": {
             "type": "类型",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "上次检查：{time}",
         "check": "立即检查",
-        "copyPrompt": "复制提示词",
+        "copyPrompt": "复制给您的 AI",
         "prompt": "请在管理 {domain} DNS 的地方添加以下 DNS 记录。每条记录都按原样创建，TTL 设为 Auto。在 Cloudflare 上，每条记录都设为 DNS only，不要设为 Proxied。不以该区域结尾的名称是相对于该区域的。\n\n{records}\n\n然后检查每个名称是否返回对应的值（dig +short TYPE NAME），全部返回后告诉我。",
         "remove": "移除",
         "removeConfirm": {
             "title": "移除 {hostname}？",
-            "description": "您的客户将无法再从那里登录。默认地址仍可使用。",
-            "confirm": "移除"
-        },
-        "dialog": {
-            "title": "添加域名",
-            "description": "您所拥有域名的子域名。",
-            "hostname": "域名",
-            "invalid": "请输入域名，例如 app.acme.com",
-            "apex": "请使用子域名，例如 app.{hostname}",
-            "submit": "添加域名"
+            "confirm": "移除",
+            "app": "您的客户将无法再在此登录。{hostname} 继续可用。"
         },
         "problems": {
             "noRecord": "还没有记录指向这里。",
-            "elsewhere": "此域名指向了别处。",
-            "noToken": "缺少 TXT 记录。",
-            "taken": "其他人已先验证了此域名。",
-            "lookupFailed": "此域名的 DNS 没有响应。我们会再试一次。"
+            "elsewhere": "您的域名指向了其他位置。请将其 CNAME 设为上面的值。",
+            "noToken": "缺少 TXT 记录。请添加后重新检查。",
+            "taken": "另一个账号已先验证此域名。请换一个子域名。",
+            "lookupFailed": "您域名的 DNS 无响应。请几分钟后重新检查。"
         },
-        "signInAt": "您的客户登录地址",
-        "moving": "正在迁移到 {hostname}",
-        "lost": "{hostname} 已不再指向这里",
-        "included": "已包含",
-        "alsoAnswers": "其他可用地址",
+        "lost": {
+            "title": "{hostname} 已不再指向此处",
+            "line": "我们会让它继续可用 24 小时。请在此之前将其 CNAME 重新指向此处，否则将无法打开，客户需在 {hostname} 登录。在此期间，邮件链接指向 {hostname}。"
+        },
         "more": "{hostname} 的更多信息",
-        "steps": {
-            "records": "在您购买域名的地方添加这些记录",
-            "seen": "我们检测到它指向这里",
-            "https": "可通过 HTTPS 打开"
-        },
         "pages": {
             "title": "已发布的页面",
-            "add": "使用您的域名",
             "address": "your-page.{hostname}",
             "shared": "共享域名",
             "own": "您的域名",
             "removeDescription": "页面将回到共享域名，其在您域名下的链接将失效。",
-            "dialog": {
-                "title": "在您的域名下发布页面",
-                "description": "您的客户发布的每个页面，都会在此域名下获得自己的地址。",
-                "domain": "域名",
-                "invalid": "请输入域名，例如 clients.acme-sites.com",
-                "submit": "添加域名"
-            }
+            "info": "客户同事发布的页面和文件在此打开，各有自己的地址。已分享的链接会将访问者转到新地址。必须使用与应用不同的域名。",
+            "hint": "使用与应用不同的域名，如 yourbrand-sites.com。",
+            "invalid": "请输入域名，如 clients.yourbrand-sites.com。"
         },
         "email": {
             "title": "邮件",
-            "add": "使用您的域名",
             "shared": "共享地址",
             "own": "您的域名",
             "unavailable": "此处不支持发件域名。",
-            "moving": "从 {domain} 发送",
             "steps": {
                 "verified": "您的邮件从 {address} 发出"
             },
@@ -689,14 +698,10 @@
                 "records": "记录尚未生效或不正确。请检查后重试。",
                 "removed": "此域名已不再设置为发件域名。请移除后重新添加。"
             },
-            "dialog": {
-                "title": "从您的域名发送邮件",
-                "description": "您的客户将从此域名收到登录验证码、邀请和提醒。",
-                "domain": "域名",
-                "invalid": "请输入域名，例如 mail.acme.com",
-                "apex": "请使用子域名，例如 mail.{hostname}",
-                "submit": "添加域名"
-            }
+            "info": "客户收到的登录验证码、邀请和提醒的发件来源。添加您的域名之前，使用多个组织共用且从不提及 Rerun 的地址。发件人仍是您的名称，回复发至您的支持邮箱。",
+            "hint": "登录验证码、邀请和提醒由此发出。",
+            "invalid": "请输入域名，如 mail.yourbrand.com。",
+            "apex": "请使用子域名，如 mail.{hostname}。"
         },
         "coworkerEmail": {
             "title": "同事地址",
@@ -704,7 +709,6 @@
             "shared": "共享域名",
             "own": "您的域名",
             "unavailable": "此处不支持自有域名。",
-            "moving": "正在迁移到 {domain}",
             "steps": {
                 "verified": "您的同事的地址以 @{domain} 结尾"
             },
@@ -714,13 +718,78 @@
                 "removed": "此域名已不再设置。请移除后重新添加。"
             },
             "dialog": {
-                "title": "您域名上的同事地址",
-                "description": "您的同事通过它收发邮件。",
-                "domain": "域名",
-                "invalid": "请输入域名，例如 agents.acme.com",
-                "apex": "请使用子域名，例如 agents.{hostname}",
-                "submit": "添加域名"
-            }
+                "domain": "域名"
+            },
+            "info": "客户的每位同事都有自己的邮箱地址。使用您的域名时，@ 后面部分是您的，前面部分不变；发到共用地址的邮件仍能送达。",
+            "hint": "尚未收信的子域名，与您的邮件域名分开。",
+            "invalid": "请输入域名，如 agents.yourbrand.com。",
+            "apex": "请使用子域名，如 agents.{hostname}。"
+        },
+        "lead": "客户打开的地址，以及其邮件和页面的来源。",
+        "card": "使用您自己的域名",
+        "info": "客户应用及其登录页面的地址，也是邮件链接指向的地址。{hostname} 从不提及 Rerun，并与您的域名同时可用。",
+        "use": "使用您的域名",
+        "field": {
+            "label": "您的域名",
+            "empty": "输入域名以继续。",
+            "continue": "继续",
+            "connect": "连接域名"
+        },
+        "refusal": {
+            "invalid": "请输入域名，如 app.yourbrand.com。",
+            "apex": "请使用子域名，如 app.{hostname}。主域名仍可用于您的网站。"
+        },
+        "noDomain": {
+            "ask": "还没有域名？",
+            "buy": "可从任意域名注册商购买。.com 域名每年约 $11 至 $23。",
+            "keep": "或保留 {hostname}，以后再连接。",
+            "skip": "暂时跳过"
+        },
+        "setup": {
+            "enter": "输入您的域名",
+            "records": "{count, plural, other {在您管理域名处添加这 # 条记录}}",
+            "recordsLine": "将每个名称和值复制到您的 DNS 设置。",
+            "check": "我们检查您的记录",
+            "checkLine": "7 天内每小时检查一次。随时可点“立即检查”。",
+            "live": "上线",
+            "liveLine": "客户在 {hostname} 登录。"
+        },
+        "change": {
+            "action": "更改",
+            "title": "更改 {hostname}？",
+            "description": "下一个域名会有新记录。"
+        },
+        "cloudflareTip": "在 Cloudflare 上，请将每条记录设为 DNS only，而非 Proxied。",
+        "checkedAgo": "检查时间：{ago}。",
+        "live": {
+            "title": "{hostname} 已上线",
+            "line": "客户现在在此登录。HTTPS 可能需要一分钟。",
+            "defaultStays": "{hostname} 仍然可用。",
+            "toast": "{hostname} 已上线。"
+        },
+        "handoff": {
+            "ask": "DNS 由他人管理？",
+            "title": "把记录发给对方",
+            "line": "对方添加后，点击“立即检查”。",
+            "email": "对方邮箱",
+            "send": "发送",
+            "copy": "复制消息",
+            "subject": "{hostname} 的 DNS 记录",
+            "body": "您好，\n\n能否为 {hostname} 添加以下 DNS 记录？请完全按原样创建每一条，TTL 设为 Auto。在 Cloudflare 上请设为 DNS only，而非 Proxied。如果您的 DNS 面板在“名称”中只要域名前面的部分，请使用该部分（例如 app 和 _verify.app）。\n\n{records}\n\n谢谢！"
+        },
+        "extras": {
+            "title": "页面、邮件和同事的域名",
+            "show": "显示",
+            "hide": "隐藏"
+        },
+        "others": {
+            "title": "其他应用域名",
+            "add": "添加域名"
+        },
+        "default": {
+            "title": "默认地址",
+            "line": "即使有自己的域名，也始终可用。",
+            "info": "随组织分配。同时在别处工作的人员始终在此登录。打开您的域名会将他们转到这里。"
         }
     },
     "api": {

@@ -507,10 +507,7 @@
         "name": "Nama",
         "nameInvalid": "1 hingga 40 aksara, tanpa {list}",
         "icon": "Ikon",
-        "iconHint": "Segi empat sama, 512 px atau lebih, dengan latar sendiri.",
-        "iconUpload": "Muat naik ikon",
         "iconReplace": "Ganti",
-        "previewSurface": "Skrin dipaparkan",
         "wordmark": {
             "upload": "Muat naik",
             "remove": "Alih keluar",
@@ -539,21 +536,20 @@
                     "description": "Kata laluan setiap pelanggan dipadam.",
                     "confirm": "Matikan"
                 }
-            }
+            },
+            "info": "Isi separuh halaman log masuk di sebelah borang. Skrin lebih sempit daripada 1024 px hanya memaparkan borang."
         },
         "iconProblems": {
-            "type": "Guna imej PNG, JPEG, SVG atau WebP",
-            "notSquare": "Imej ini {width} × {height} px: mesti segi empat sama",
-            "tooSmall": "Imej ini lebar {width} px: perlu 512 px atau lebih",
-            "tooLarge": "Imej ini melebihi 8 MB",
-            "unreadable": "Imej ini tidak dapat dibaca"
+            "type": "Gunakan imej PNG, JPEG, SVG atau WebP.",
+            "notSquare": "Imej ini {width} × {height} px. Gunakan yang segi empat sama.",
+            "tooSmall": "Imej ini lebar {width} px. Gunakan 512 px atau lebih.",
+            "tooLarge": "Imej ini melebihi 8 MB. Gunakan yang lebih kecil.",
+            "unreadable": "Kami tidak dapat membaca imej ini. Cuba fail lain."
         },
         "color": "Warna",
-        "colorPicker": "Pilih warna",
         "colorClear": "Tiada warna",
         "colorHint": "Dilaraskan supaya mudah dibaca. Tanpanya, aplikasi hitam putih.",
         "colorInvalid": "Guna warna hex, seperti #1668E3",
-        "guarded": "Warna ini sudah bermaksud {status, select, error {ralat} waiting {coworker menunggu jawapan} other {coworker sedang bekerja}}, jadi hanya gelembung sembang memakainya.",
         "support": "E-mel sokongan",
         "supportPlaceholder": "sokongan@syarikat.com",
         "supportHint": "Tempat pelanggan menulis minta bantuan.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Guna alamat penuh, bermula dengan https://",
         "leave": {
             "title": "Keluar tanpa menyimpan?",
-            "description": "Perubahan jenama anda akan hilang.",
+            "description": "Perubahan anda akan hilang.",
             "confirm": "Keluar",
             "stay": "Kekal"
         },
-        "identity": "Identiti",
-        "contact": "Hubungan",
-        "legal": "Undang-undang",
-        "billing": "Pengebilan",
+        "identity": {
+            "title": "Nama dan logo dalam aplikasi",
+            "info": "Nama yang pelanggan lihat dalam aplikasi, e-melnya dan mesej coworker. Logo penuh menggantikan ikon dan nama di atas aplikasi, halaman log masuk dan aplikasi mudah alih."
+        },
+        "contact": {
+            "title": "E-mel sokongan dan pusat bantuan",
+            "info": "Tempat pelanggan meminta bantuan: balasan e-mel aplikasi, Hubungi sokongan dalam aplikasi mudah alih, dan yang dirujuk coworker. Tanpa pusat bantuan sendiri, pautan Dokumen membuka yang ada di alamat anda, di bawah jenama anda."
+        },
+        "legal": {
+            "title": "Undang-undang dan bayaran",
+            "info": "Aplikasi mudah alih membuka terma dan dasar privasi anda. Pentadbir pelanggan menemui halaman bayaran di Pengebilan dalam tetapan ruang kerja, dan sebagai Bayar apabila anda menjeda ruang kerja; tanpanya, mereka hanya melihat Hubungi."
+        },
         "compare": {
             "light": "Cerah",
             "dark": "Gelap",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} bukan imej PNG, JPEG atau WebP.",
                 "tooLarge": "{name} melebihi {max} MB."
-            }
+            },
+            "info": "Gambar yang pelanggan pilih untuk coworker, menggantikan watak Rerun. Coworker tanpa gambar memaparkan huruf awal pada warna anda.",
+            "chiefOfStaffInfo": "Pembantu yang mencipta dan menjalankan coworker ruang kerja, atas nama anda. Ia kekal dimatikan sehingga anda menghidupkannya di Akses; gambar ini menggantikan orbnya di mana ia aktif."
         },
         "themeLink": {
             "title": "Tema",
             "description": "Setiap warna, fon dan bucu aplikasi, dalam cerah dan gelap.",
             "open": "Edit tema"
-        }
+        },
+        "lead": "Logo dan warna anda, seperti yang pelanggan lihat dalam aplikasi mereka.",
+        "logoHint": "PNG, JPEG, SVG atau WebP segi empat sama, 512 px atau lebih.",
+        "logoRemove": "Buang",
+        "essentials": {
+            "title": "Logo dan warna",
+            "line": "Simpan logo untuk menyelesaikan langkah 1.",
+            "info": "Logo anda dipaparkan dalam aplikasi pelanggan, e-melnya, tab pelayar dan skrin utama. Warna anda menghiasi aplikasi dan huruf awal coworker, dilaraskan supaya kekal terbaca dalam mod cerah dan gelap."
+        },
+        "colors": {
+            "fromLogo": "Dari logo anda",
+            "others": "Warna lain",
+            "suggest": "Tambah logo untuk melihat warnanya di sini."
+        },
+        "fate": {
+            "none": "Aplikasi pelanggan kekal hitam putih.",
+            "status": "Warna ini sudah bermaksud {status, select, error {ralat} waiting {coworker menunggu jawapan} other {coworker sedang bekerja}}, jadi hanya gelembung sembang menggunakannya.",
+            "adjusted": "Kami melaraskannya sedikit di tempat teks berada, supaya kekal terbaca."
+        },
+        "saved": "Jenama disimpan.",
+        "savedNoLogo": "Disimpan. Tambah logo untuk selesaikan langkah 1."
     },
     "domains": {
         "title": "Domain",
         "copyAddress": "Salin alamat",
-        "add": "Tambah domain",
         "status": {
-            "active": "Aktif"
+            "checking": "Menyemak",
+            "pending": "Menunggu",
+            "fix": "Perlu dibaiki",
+            "failed": "Gagal menyemak",
+            "taken": "Sudah digunakan",
+            "live": "Aktif"
         },
         "record": {
             "type": "Jenis",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Semakan terakhir: {time}",
         "check": "Semak sekarang",
-        "copyPrompt": "Salin prompt",
+        "copyPrompt": "Salin untuk AI anda",
         "prompt": "Tambah rekod DNS ini untuk {domain} di tempat DNS-nya diurus. Cipta setiap satu tepat seperti ditulis, TTL Auto. Di Cloudflare, tetapkan setiap rekod kepada DNS only, jangan Proxied. Nama yang tidak berakhir dengan zon adalah relatif kepadanya.\n\n{records}\n\nKemudian semak setiap nama menjawab nilainya (dig +short TYPE NAME), dan beritahu saya setelah semuanya berjaya.",
         "remove": "Alih keluar",
         "removeConfirm": {
             "title": "Alih keluar {hostname}?",
-            "description": "Pelanggan anda tidak boleh log masuk di sana lagi. Alamat lalai kekal berfungsi.",
-            "confirm": "Alih keluar"
-        },
-        "dialog": {
-            "title": "Tambah domain",
-            "description": "Subdomain bagi domain yang anda miliki.",
-            "hostname": "Domain",
-            "invalid": "Masukkan domain, seperti app.acme.com",
-            "apex": "Guna subdomain, seperti app.{hostname}",
-            "submit": "Tambah domain"
+            "confirm": "Alih keluar",
+            "app": "Pelanggan tidak lagi boleh log masuk di situ. {hostname} terus berfungsi."
         },
         "problems": {
             "noRecord": "Belum ada rekod menghala ke sini.",
-            "elsewhere": "Domain ini menghala ke tempat lain.",
-            "noToken": "Rekod TXT tiada.",
-            "taken": "Orang lain membuktikan domain ini dahulu.",
-            "lookupFailed": "DNS domain ini tidak menjawab. Kami akan cuba lagi."
+            "elsewhere": "Domain anda menuju ke tempat lain. Tetapkan CNAME kepada nilai di atas.",
+            "noToken": "Rekod TXT tiada. Tambah, kemudian semak semula.",
+            "taken": "Akaun lain mengesahkan domain ini dahulu. Pilih subdomain lain.",
+            "lookupFailed": "DNS domain anda tidak menjawab. Semak semula dalam beberapa minit."
         },
-        "signInAt": "Pelanggan anda log masuk di",
-        "moving": "Berpindah ke {hostname}",
-        "lost": "{hostname} tidak lagi menghala ke sini",
-        "included": "Disertakan",
-        "alsoAnswers": "Turut menjawab",
+        "lost": {
+            "title": "{hostname} tidak lagi menuju ke sini",
+            "line": "Kami mengekalkannya selama 24 jam. Halakan CNAME ke sini semula sebelum itu, atau ia berhenti dibuka dan pelanggan log masuk di {hostname}. Sementara itu, e-mel memaut ke {hostname}."
+        },
         "more": "Lagi tentang {hostname}",
-        "steps": {
-            "records": "Tambah rekod ini di tempat anda beli domain",
-            "seen": "Kami nampak ia menghala ke sini",
-            "https": "Dibuka melalui HTTPS"
-        },
         "pages": {
             "title": "Halaman diterbitkan",
-            "add": "Guna domain anda",
             "address": "halaman-anda.{hostname}",
             "shared": "Domain dikongsi",
             "own": "Domain anda",
             "removeDescription": "Halaman kembali ke domain dikongsi. Pautannya di bawah domain anda tidak lagi berfungsi.",
-            "dialog": {
-                "title": "Terbitkan halaman di bawah domain anda",
-                "description": "Setiap halaman yang diterbitkan pelanggan anda mendapat alamat sendiri di bawahnya.",
-                "domain": "Domain",
-                "invalid": "Masukkan domain, seperti clients.acme-sites.com",
-                "submit": "Tambah domain"
-            }
+            "info": "Tempat halaman dan fail yang diterbitkan coworker pelanggan dibuka, masing-masing di alamat sendiri. Pautan yang sudah dikongsi membawa pelawat ke yang baharu. Ia mesti domain lain daripada domain aplikasi anda.",
+            "hint": "Pada domain selain domain aplikasi, seperti jenamaanda-sites.com.",
+            "invalid": "Masukkan domain, seperti clients.jenamaanda-sites.com."
         },
         "email": {
             "title": "E-mel",
-            "add": "Guna domain anda",
             "shared": "Alamat dikongsi",
             "own": "Domain anda",
             "unavailable": "Domain penghantaran tidak tersedia di sini.",
-            "moving": "Menghantar daripada {domain}",
             "steps": {
                 "verified": "E-mel anda dihantar daripada {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "Rekod belum ada atau tidak betul. Semak dan cuba lagi.",
                 "removed": "Domain ini tidak lagi disediakan untuk penghantaran. Alih keluar dan tambah semula."
             },
-            "dialog": {
-                "title": "Hantar e-mel dari domain anda",
-                "description": "Pelanggan anda menerima kod log masuk, jemputan dan amaran dari domain ini.",
-                "domain": "Domain",
-                "invalid": "Masukkan domain, seperti mail.acme.com",
-                "apex": "Guna subdomain, seperti mail.{hostname}",
-                "submit": "Tambah domain"
-            }
+            "info": "Dari mana kod log masuk, jemputan dan amaran pelanggan dihantar. Sehingga anda menambah milik sendiri, alamat dikongsi antara organisasi yang tidak pernah menyebut Rerun. Nama anda kekal sebagai pengirim, dan balasan masuk ke e-mel sokongan anda.",
+            "hint": "Kod log masuk, jemputan dan amaran dihantar darinya.",
+            "invalid": "Masukkan domain, seperti mail.jenamaanda.com.",
+            "apex": "Gunakan subdomain, seperti mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Alamat coworker",
@@ -704,7 +709,6 @@
             "shared": "Domain dikongsi",
             "own": "Domain anda",
             "unavailable": "Domain sendiri tidak tersedia di sini.",
-            "moving": "Berpindah ke {domain}",
             "steps": {
                 "verified": "Alamat coworker anda berakhir dengan @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Domain ini tidak lagi disediakan. Alih keluar dan tambah semula."
             },
             "dialog": {
-                "title": "Alamat coworker pada domain anda",
-                "description": "Coworker anda menerima dan menghantar mel dengannya.",
-                "domain": "Domain",
-                "invalid": "Masukkan domain, seperti agents.acme.com",
-                "apex": "Guna subdomain, seperti agents.{hostname}",
-                "submit": "Tambah domain"
-            }
+                "domain": "Domain"
+            },
+            "info": "Setiap coworker pelanggan ada alamat e-mel sendiri. Pada domain anda, bahagian selepas @ milik anda, bahagian sebelumnya kekal; e-mel ke alamat dikongsi masih sampai.",
+            "hint": "Subdomain yang belum menerima e-mel, berasingan daripada domain e-mel anda.",
+            "invalid": "Masukkan domain, seperti agents.jenamaanda.com.",
+            "apex": "Gunakan subdomain, seperti agents.{hostname}."
+        },
+        "lead": "Alamat yang pelanggan buka, serta dari mana e-mel dan halaman mereka datang.",
+        "card": "Guna domain anda sendiri",
+        "info": "Alamat aplikasi pelanggan dan halaman log masuknya, serta yang dipautkan e-melnya. {hostname} tidak pernah menyebut Rerun dan terus berfungsi di sisi milik anda.",
+        "use": "Guna domain anda",
+        "field": {
+            "label": "Domain anda",
+            "empty": "Masukkan domain untuk teruskan.",
+            "continue": "Teruskan",
+            "connect": "Sambung domain"
+        },
+        "refusal": {
+            "invalid": "Masukkan domain, seperti app.jenamaanda.com.",
+            "apex": "Gunakan subdomain, seperti app.{hostname}. Domain utama kekal bebas untuk laman web anda."
+        },
+        "noDomain": {
+            "ask": "Belum ada domain?",
+            "buy": "Beli daripada mana-mana pendaftar domain. .com berharga kira-kira $11 hingga $23 setahun.",
+            "keep": "Atau kekalkan {hostname} dan sambung kemudian.",
+            "skip": "Langkau dahulu"
+        },
+        "setup": {
+            "enter": "Masukkan domain anda",
+            "records": "{count, plural, =1 {Tambah rekod ini di tempat anda mengurus domain} other {Tambah # rekod ini di tempat anda mengurus domain}}",
+            "recordsLine": "Salin setiap nama dan nilai ke tetapan DNS anda.",
+            "check": "Kami menyemak rekod anda",
+            "checkLine": "Setiap jam selama 7 hari. Klik Semak sekarang bila-bila masa.",
+            "live": "Aktif",
+            "liveLine": "Pelanggan log masuk di {hostname}."
+        },
+        "change": {
+            "action": "Tukar",
+            "title": "Tukar {hostname}?",
+            "description": "Domain seterusnya mendapat rekod baharu."
+        },
+        "cloudflareTip": "Di Cloudflare, tetapkan setiap rekod kepada DNS only, bukan Proxied.",
+        "checkedAgo": "Disemak {ago}.",
+        "live": {
+            "title": "{hostname} sudah aktif",
+            "line": "Pelanggan kini log masuk di situ. HTTPS mungkin ambil seminit.",
+            "defaultStays": "{hostname} masih berfungsi juga.",
+            "toast": "{hostname} sudah aktif."
+        },
+        "handoff": {
+            "ask": "Orang lain mengurus DNS anda?",
+            "title": "Hantar rekod kepada mereka",
+            "line": "Selepas ditambah, klik Semak sekarang.",
+            "email": "E-mel mereka",
+            "send": "Hantar",
+            "copy": "Salin mesej",
+            "subject": "Rekod DNS untuk {hostname}",
+            "body": "Hai,\n\nBoleh tambah rekod DNS ini untuk {hostname}? Cipta setiap satu tepat seperti ditulis, TTL Auto. Di Cloudflare, tetapkan kepada DNS only, bukan Proxied. Jika panel DNS anda hanya mahu bahagian sebelum domain dalam Name, gunakan itu (contohnya app dan _verify.app).\n\n{records}\n\nTerima kasih!"
+        },
+        "extras": {
+            "title": "Domain untuk halaman, e-mel dan coworker",
+            "show": "Tunjuk",
+            "hide": "Sembunyi"
+        },
+        "others": {
+            "title": "Domain aplikasi lain",
+            "add": "Tambah domain lain"
+        },
+        "default": {
+            "title": "Alamat lalai",
+            "line": "Sentiasa berfungsi, walaupun dengan domain sendiri.",
+            "info": "Diberi bersama organisasi anda. Orang yang turut bekerja di tempat lain sentiasa log masuk di sini. Membuka domain anda membawa mereka ke sini."
         }
     },
     "api": {

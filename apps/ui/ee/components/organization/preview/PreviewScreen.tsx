@@ -26,10 +26,10 @@ const allowedPreviewUrl = (url: string) => allowedStorageUrl(url) || (typeof win
 
 // `savedTheme` is the organization's theme as its clients see it, until the editor sends its draft, and
 // `coworkerImageUrls` the first images of its library.
-export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null, coworkerImageUrls: savedImages = [] }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand; savedTheme?: OrganizationTheme | null; coworkerImageUrls?: string[] }) {
+export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null, coworkerImageUrls = [] }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand; savedTheme?: OrganizationTheme | null; coworkerImageUrls?: string[] }) {
     useFrameTheme(theme)
     const [draft, setDraft] = useState<BrandDraft | null>(null)
-    const { theme: draftTheme, coworkerImageUrls = savedImages, ...draftBrand } = draft ?? {}
+    const { theme: draftTheme, ...draftBrand } = draft ?? {}
     const brand = { ...saved, ...draftBrand }
     const worn = draftTheme ?? savedTheme
 

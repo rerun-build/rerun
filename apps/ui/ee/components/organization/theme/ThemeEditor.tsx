@@ -14,19 +14,20 @@ import type { PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import type { ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { ArrowLeftIcon, ChevronDownIcon } from '@/lib/icons'
 
+import { useHeldBy } from '../frame/WriteGuard'
 import { Heading } from '../parts'
+import type { WriteBlock } from '../types'
 import { useUnsavedGuard } from '../useUnsavedGuard'
 import { CssPanel, MODE_ICON, Swatch, useVariableLabel, ValueCell, WarningsSummary } from './theme-parts'
 import { ThemeFonts } from './ThemeFonts'
 import { ThemePreview, type PreviewMode } from './ThemePreview'
 import { ThemeTransferMenu } from './ThemeTransferMenu'
-import { THEME_MODES, useThemeDraft, type ThemeDraftState } from './useThemeDraft'
+import { SHAPE_GROUPS, THEME_MODES, useThemeDraft, type ThemeDraftState } from './useThemeDraft'
 
 type ThemeEditorProps = {
     brand: Brand
     saved: OrganizationTheme
-    // Why the theme cannot be written now, or null.
-    blockReason: string | null
+    block: WriteBlock | null
     onBack: () => void
     // `files` are the fonts the agency picked from its disk, not copied yet.
     onSave: (theme: OrganizationTheme, files: ThemeFontFiles) => Promise<{ ok: true } | { ok: false; error: string }>
@@ -34,16 +35,16 @@ type ThemeEditorProps = {
     fontCatalog: readonly string[]
 }
 
-const COLOR_GROUPS = THEME_GROUPS.filter(group => group !== 'radius' && group !== 'shadows')
-const SHAPE_GROUPS: ThemeGroup[] = ['radius', 'shadows']
+const COLOR_GROUPS = THEME_GROUPS.filter(group => !SHAPE_GROUPS.includes(group))
 // The screen where a group shows best, which the preview turns to when the group opens.
 const GROUP_SURFACE: Record<ThemeGroup, PreviewSurface> = { backgrounds: 'components', text: 'components', borders: 'components', brand: 'app', status: 'components', chat: 'app', sidebar: 'app', radius: 'dialog', shadows: 'components' }
 const variablesOf = (group: ThemeGroup) => THEME_VARIABLES.filter(variable => variable.group === group)
 
-export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, fontCatalog }: ThemeEditorProps) {
+export function ThemeEditor({ brand, saved, block, onBack, onSave, fontCatalog }: ThemeEditorProps) {
     const t = useTranslations('organization.theme')
     const tBrand = useTranslations('organization.brand')
-    const state = useThemeDraft(saved)
+    const held = useHeldBy(block)
+    const state = useThemeDraft(saved, held)
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [surface, setSurface] = useState<PreviewSurface>('app')
@@ -53,18 +54,21 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, fontCat
     useUnsavedGuard(state.dirty)
     const back = () => (state.dirty ? setLeaving(true) : onBack())
 
-    const save = async (event: FormEvent) => {
-        event.preventDefault()
-        if (!state.dirty || blockReason || saving || invalid) return
+    const save = async () => {
+        if (!state.dirty || saving || invalid) return
         setSaving(true)
         setError(null)
         const result = await onSave(state.draft, state.files)
         setSaving(false)
         if (!result.ok) setError(result.error)
     }
+    const submit = (event: FormEvent) => {
+        event.preventDefault()
+        held.allow(() => void save())()
+    }
 
     return (
-        <form onSubmit={save} className="flex min-h-0 flex-1 flex-col">
+        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[24rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden">
                 <div className="shrink-0 border-b border-border px-4 py-3 lg:border-e">
                     <Heading
@@ -76,8 +80,7 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, fontCat
                                 {t('title')}
                             </span>
                         }
-                        meta={blockReason}
-                        actions={<ThemeTransferMenu state={state} name={brand.name} blockReason={blockReason} />}
+                        actions={<ThemeTransferMenu state={state} name={brand.name} />}
                     />
                 </div>
                 <section aria-label={t('previewTitle')} className="flex shrink-0 flex-col gap-3 border-b border-border bg-muted/40 p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0 lg:border-b-0 lg:p-6">
@@ -96,27 +99,23 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, fontCat
                     </TabsList>
                     {/* Below lg the whole editor scrolls: the bar floats over it rather than over this column. */}
                     <ScrollFade className="max-lg:overflow-y-visible lg:min-h-0 lg:flex-1">
-                        {/* A fieldset lays out badly as a grid or a flex item: it only holds the controls back. */}
-                        <fieldset disabled={!!blockReason} className="contents">
-                            <TabsContent value="colors" className="p-4">
-                                <GroupList state={state} groups={COLOR_GROUPS} onOpen={group => setSurface(GROUP_SURFACE[group])} />
-                            </TabsContent>
-                            <TabsContent value="fonts" className="p-4">
-                                <ThemeFonts state={state} catalog={fontCatalog} />
-                            </TabsContent>
-                            <TabsContent value="shape" className="p-4">
-                                <GroupList state={state} groups={SHAPE_GROUPS} onOpen={group => setSurface(GROUP_SURFACE[group])} />
-                            </TabsContent>
-                            <TabsContent value="css" className="p-4">
-                                <CssPanel state={state} />
-                            </TabsContent>
-                        </fieldset>
+                        <TabsContent value="colors" className="p-4">
+                            <GroupList state={state} groups={COLOR_GROUPS} onOpen={group => setSurface(GROUP_SURFACE[group])} />
+                        </TabsContent>
+                        <TabsContent value="fonts" className="p-4">
+                            <ThemeFonts state={state} catalog={fontCatalog} />
+                        </TabsContent>
+                        <TabsContent value="shape" className="p-4">
+                            <GroupList state={state} groups={SHAPE_GROUPS} onOpen={group => setSurface(GROUP_SURFACE[group])} />
+                        </TabsContent>
+                        <TabsContent value="css" className="p-4">
+                            <CssPanel state={state} />
+                        </TabsContent>
                         <UnsavedChangesBar
                             dirty={state.dirty}
                             saving={saving}
                             error={error}
                             saveDisabled={invalid}
-                            disabledReason={blockReason ?? undefined}
                             onDiscard={() => {
                                 setError(null)
                                 state.discard()

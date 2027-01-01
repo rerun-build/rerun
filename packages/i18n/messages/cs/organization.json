@@ -507,10 +507,7 @@
         "name": "Název",
         "nameInvalid": "1 až 40 znaků, bez {list}",
         "icon": "Ikona",
-        "iconHint": "Čtvercová, aspoň 512 px, s vlastním pozadím.",
-        "iconUpload": "Nahrát ikonu",
         "iconReplace": "Nahradit",
-        "previewSurface": "Zobrazená obrazovka",
         "wordmark": {
             "upload": "Nahrát",
             "remove": "Odebrat",
@@ -539,21 +536,20 @@
                     "description": "Hesla všech klientů se smažou.",
                     "confirm": "Vypnout"
                 }
-            }
+            },
+            "info": "Co vyplní polovinu přihlašovací stránky vedle formuláře. Na obrazovkách užších než 1024 px je jen formulář."
         },
         "iconProblems": {
-            "type": "Použij obrázek PNG, JPEG, SVG nebo WebP",
-            "notSquare": "Obrázek má {width} × {height} px, musí být čtvercový",
-            "tooSmall": "Obrázek je široký {width} px, je potřeba aspoň 512 px",
-            "tooLarge": "Tento obrázek je větší než 8 MB",
-            "unreadable": "Obrázek se nepodařilo načíst"
+            "type": "Použij obrázek PNG, JPEG, SVG nebo WebP.",
+            "notSquare": "Obrázek má {width} × {height} px. Použij čtvercový.",
+            "tooSmall": "Obrázek je široký {width} px. Použij aspoň 512 px.",
+            "tooLarge": "Obrázek má víc než 8 MB. Použij menší.",
+            "unreadable": "Obrázek se nedá přečíst. Zkus jiný soubor."
         },
         "color": "Barva",
-        "colorPicker": "Vybrat barvu",
         "colorClear": "Bez barvy",
         "colorHint": "Upraví se, aby zůstala čitelná. Bez barvy je aplikace černobílá.",
         "colorInvalid": "Použij barvu v hex formátu, třeba #1668E3",
-        "guarded": "Tahle barva už znamená {status, select, error {chybu} waiting {kolegu, který čeká na odpověď} other {kolegu při práci}}, takže ji má jen bublina chatu.",
         "support": "E-mail podpory",
         "supportPlaceholder": "podpora@firma.cz",
         "supportHint": "Sem tvoji klienti píšou o pomoc.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Použij celou adresu začínající https://",
         "leave": {
             "title": "Odejít bez uložení?",
-            "description": "Změny značky se ztratí.",
+            "description": "Změny se ztratí.",
             "confirm": "Odejít",
             "stay": "Zůstat"
         },
-        "identity": "Identita",
-        "contact": "Kontakt",
-        "legal": "Právní informace",
-        "billing": "Fakturace",
+        "identity": {
+            "title": "Název a logo v aplikaci",
+            "info": "Název, který klienti vidí v aplikaci, v e-mailech a ve zprávách kolegů. Celé logo nahradí ikonu a název nahoře v aplikaci, na přihlašovací stránce i v mobilní aplikaci."
+        },
+        "contact": {
+            "title": "E-mail podpory a centrum nápovědy",
+            "info": "Kam klienti píšou o pomoc: odpovědi na e-maily aplikace, Kontaktovat podporu v mobilní aplikaci a kam je kolegové odkazují. Bez vlastního centra nápovědy otevírá odkaz Dokumentace tu na tvé adrese pod tvou značkou."
+        },
+        "legal": {
+            "title": "Právní informace a platba",
+            "info": "Mobilní aplikace otevírá tvé podmínky a zásady ochrany soukromí. Správci klientů najdou platební stránku ve Fakturaci v nastavení pracovního prostoru a pod Zaplatit, když jim prostor pozastavíš. Bez ní vidí jen Kontakt."
+        },
         "compare": {
             "light": "Světlý",
             "dark": "Tmavý",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} není obrázek PNG, JPEG ani WebP.",
                 "tooLarge": "{name} má víc než {max} MB."
-            }
+            },
+            "info": "Obrázky, z nichž klienti vybírají pro své kolegy, místo postaviček Rerun. Kolega bez obrázku ukazuje iniciály na tvé barvě.",
+            "chiefOfStaffInfo": "Asistent, který pod tvým názvem vytváří a řídí kolegy v pracovním prostoru. Je vypnutý, dokud ho nezapneš v Přístupu; tento obrázek nahradí jeho kouli všude, kde je zapnutý."
         },
         "themeLink": {
             "title": "Motiv",
             "description": "Všechny barvy, písma a rohy aplikace, ve světlém i tmavém.",
             "open": "Upravit motiv"
-        }
+        },
+        "lead": "Logo a barva tak, jak je klienti vidí ve své aplikaci.",
+        "logoHint": "Čtvercový PNG, JPEG, SVG nebo WebP, alespoň 512 px.",
+        "logoRemove": "Odebrat",
+        "essentials": {
+            "title": "Logo a barva",
+            "line": "Ulož logo a dokonči krok 1.",
+            "info": "Logo se zobrazuje v aplikaci klientů, v e-mailech, na kartě prohlížeče a na ploše. Barva obléká aplikaci a iniciály kolegů a je upravená, aby byla čitelná ve světlém i tmavém režimu."
+        },
+        "colors": {
+            "fromLogo": "Z tvého loga",
+            "others": "Další barvy",
+            "suggest": "Přidej logo a uvidíš tu jeho barvy."
+        },
+        "fate": {
+            "none": "Aplikace klientů zůstane černobílá.",
+            "status": "Tato barva už znamená {status, select, error {chybu} waiting {kolegu čekajícího na odpověď} other {kolegu v práci}}, proto ji používají jen bubliny chatu.",
+            "adjusted": "Tam, kde je na ní text, ji trochu upravíme, aby zůstal čitelný."
+        },
+        "saved": "Značka uložena.",
+        "savedNoLogo": "Uloženo. Přidej logo a dokonči krok 1."
     },
     "domains": {
         "title": "Domény",
         "copyAddress": "Kopírovat adresu",
-        "add": "Přidat doménu",
         "status": {
-            "active": "Aktivní"
+            "checking": "Ověřuje se",
+            "pending": "Čeká",
+            "fix": "Vyžaduje opravu",
+            "failed": "Nešlo ověřit",
+            "taken": "Už se používá",
+            "live": "Živě"
         },
         "record": {
             "type": "Typ",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Poslední kontrola: {time}",
         "check": "Zkontrolovat",
-        "copyPrompt": "Kopírovat prompt",
+        "copyPrompt": "Zkopírovat pro AI",
         "prompt": "Přidej tyto záznamy DNS pro {domain} tam, kde se spravuje její DNS. Každý vytvoř přesně tak, jak je napsaný, TTL Auto. V Cloudflare nastav u všech záznamů DNS only, nikdy Proxied. Název, který nekončí zónou, je k ní relativní.\n\n{records}\n\nPak zkontroluj, že každý název vrací svou hodnotu (dig +short TYPE NAME), a dej mi vědět, až budou v pořádku všechny.",
         "remove": "Odebrat",
         "removeConfirm": {
             "title": "Odebrat {hostname}?",
-            "description": "Tvoji klienti se tam už nepřihlásí. Výchozí adresa funguje dál.",
-            "confirm": "Odebrat"
-        },
-        "dialog": {
-            "title": "Přidat doménu",
-            "description": "Subdoména domény, která ti patří.",
-            "hostname": "Doména",
-            "invalid": "Zadej doménu, třeba app.acme.com",
-            "apex": "Použij subdoménu, třeba app.{hostname}",
-            "submit": "Přidat doménu"
+            "confirm": "Odebrat",
+            "app": "Klienti se tam už nepřihlásí. {hostname} funguje dál."
         },
         "problems": {
             "noRecord": "Zatím sem nesměřuje žádný záznam.",
-            "elsewhere": "Tato doména směřuje jinam.",
-            "noToken": "Chybí záznam TXT.",
-            "taken": "Tuto doménu už ověřil někdo jiný.",
-            "lookupFailed": "DNS této domény neodpovědělo. Zkusíme to znovu."
+            "elsewhere": "Doména míří jinam. Nastav její CNAME na hodnotu výše.",
+            "noToken": "Chybí záznam TXT. Přidej ho a zkontroluj znovu.",
+            "taken": "Tuto doménu ověřil dřív jiný účet. Vyber jinou subdoménu.",
+            "lookupFailed": "DNS tvé domény neodpovídá. Zkontroluj to za pár minut."
         },
-        "signInAt": "Tvoji klienti se přihlašují na",
-        "moving": "Přesun na {hostname}",
-        "lost": "{hostname} sem přestala směřovat",
-        "included": "V ceně",
-        "alsoAnswers": "Odpovídá také",
+        "lost": {
+            "title": "{hostname} sem přestal mířit",
+            "line": "Ještě 24 hodin ji necháme funkční. Do té doby nasměruj CNAME znovu sem, jinak se přestane otevírat a klienti se budou přihlašovat na {hostname}. Mezitím e-maily odkazují na {hostname}."
+        },
         "more": "Další informace o {hostname}",
-        "steps": {
-            "records": "Přidej tyto záznamy tam, kde byla doména koupena",
-            "seen": "Už sem směřuje",
-            "https": "Otevírá se přes HTTPS"
-        },
         "pages": {
             "title": "Zveřejněné stránky",
-            "add": "Použít svou doménu",
             "address": "tvoje-stranka.{hostname}",
             "shared": "Sdílená doména",
             "own": "Tvoje doména",
             "removeDescription": "Stránky se vrátí na sdílenou doménu. Odkazy pod tvou doménou přestanou fungovat.",
-            "dialog": {
-                "title": "Zveřejňovat stránky na své doméně",
-                "description": "Každá stránka, kterou klienti zveřejní, pod ní dostane vlastní adresu.",
-                "domain": "Doména",
-                "invalid": "Zadej doménu, třeba clients.acme-sites.com",
-                "submit": "Přidat doménu"
-            }
+            "info": "Kde se otevírají stránky a soubory, které zveřejní kolegové klientů, každá na vlastní adrese. Už sdílené odkazy přesměrují na novou. Musí to být jiná doména než doména aplikace.",
+            "hint": "Jiná doména než u aplikace, třeba yourbrand-sites.com.",
+            "invalid": "Zadej doménu, třeba clients.yourbrand-sites.com."
         },
         "email": {
             "title": "E-maily",
-            "add": "Použít svou doménu",
             "shared": "Sdílená adresa",
             "own": "Tvoje doména",
             "unavailable": "Odesílací domény tu nejsou dostupné.",
-            "moving": "Odesílá se z {domain}",
             "steps": {
                 "verified": "E-maily odcházejí z {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "Záznamy tam ještě nejsou nebo nejsou správně. Zkontroluj je a zkus to znovu.",
                 "removed": "Tato doména už není nastavená pro odesílání. Odeber ji a přidej znovu."
             },
-            "dialog": {
-                "title": "Posílat e-maily z vlastní domény",
-                "description": "Klientům z ní chodí přihlašovací kódy, pozvánky a upozornění.",
-                "domain": "Doména",
-                "invalid": "Zadej doménu, třeba mail.acme.com",
-                "apex": "Použij subdoménu, třeba mail.{hostname}",
-                "submit": "Přidat doménu"
-            }
+            "info": "Odkud chodí klientům přihlašovací kódy, pozvánky a upozornění. Dokud nepřidáš svou, používá se adresa sdílená mezi organizacemi, která nikdy nezmiňuje Rerun. Odesílatelem zůstává tvůj název a odpovědi jdou na e-mail podpory.",
+            "hint": "Odcházejí z ní přihlašovací kódy, pozvánky a upozornění.",
+            "invalid": "Zadej doménu, třeba mail.yourbrand.com.",
+            "apex": "Použij subdoménu, třeba mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Adresy kolegů",
@@ -704,7 +709,6 @@
             "shared": "Sdílená doména",
             "own": "Tvoje doména",
             "unavailable": "Vlastní domény tu nejsou dostupné.",
-            "moving": "Přesun na {domain}",
             "steps": {
                 "verified": "Adresy tvých kolegů končí na @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Tato doména už není nastavená. Odeber ji a přidej znovu."
             },
             "dialog": {
-                "title": "Adresy kolegů na tvé doméně",
-                "description": "Kolegové na ní přijímají a odesílají poštu.",
-                "domain": "Doména",
-                "invalid": "Zadej doménu, třeba agents.acme.com",
-                "apex": "Použij subdoménu, třeba agents.{hostname}",
-                "submit": "Přidat doménu"
-            }
+                "domain": "Doména"
+            },
+            "info": "Každý kolega tvých klientů má vlastní e-mailovou adresu. Na tvé doméně je část za @ tvoje a část před ní stejná; pošta na sdílenou adresu pořád dojde.",
+            "hint": "Subdoména, která zatím nepřijímá poštu, odlišná od e-mailové domény.",
+            "invalid": "Zadej doménu, třeba agents.yourbrand.com.",
+            "apex": "Použij subdoménu, třeba agents.{hostname}."
+        },
+        "lead": "Adresa, kterou klienti otevírají, a odkud chodí jejich e-maily a stránky.",
+        "card": "Použij svou doménu",
+        "info": "Adresa aplikace klientů a její přihlašovací stránky, na kterou vedou odkazy v e-mailech. {hostname} nikdy nezmiňuje Rerun a funguje dál vedle tvé.",
+        "use": "Použít svou doménu",
+        "field": {
+            "label": "Tvoje doména",
+            "empty": "Pro pokračování zadej doménu.",
+            "continue": "Pokračovat",
+            "connect": "Připojit doménu"
+        },
+        "refusal": {
+            "invalid": "Zadej doménu, třeba app.yourbrand.com.",
+            "apex": "Použij subdoménu, třeba app.{hostname}. Hlavní doména zůstane pro web."
+        },
+        "noDomain": {
+            "ask": "Ještě nemáš doménu?",
+            "buy": "Kup ji u libovolného registrátora. Doména .com stojí asi 11 až 23 USD ročně.",
+            "keep": "Nebo zůstaň u {hostname} a připoj ji později.",
+            "skip": "Zatím přeskočit"
+        },
+        "setup": {
+            "enter": "Zadej doménu",
+            "records": "{count, plural, one {Přidej tento záznam tam, kde spravuješ doménu} few {Přidej tyto # záznamy tam, kde spravuješ doménu} many {Přidej tyto # záznamu tam, kde spravuješ doménu} other {Přidej těchto # záznamů tam, kde spravuješ doménu}}",
+            "recordsLine": "Zkopíruj každý název a hodnotu do nastavení DNS.",
+            "check": "Zkontrolujeme záznamy",
+            "checkLine": "Každou hodinu po dobu 7 dní. Kdykoli klikni na Zkontrolovat hned.",
+            "live": "Živě",
+            "liveLine": "Klienti se přihlašují na {hostname}."
+        },
+        "change": {
+            "action": "Změnit",
+            "title": "Změnit {hostname}?",
+            "description": "Další doména dostane nové záznamy."
+        },
+        "cloudflareTip": "V Cloudflare nastav u každého záznamu DNS only, ne Proxied.",
+        "checkedAgo": "Zkontrolováno: {ago}.",
+        "live": {
+            "title": "{hostname} je živě",
+            "line": "Klienti se teď přihlašují tam. HTTPS může trvat minutu.",
+            "defaultStays": "{hostname} funguje dál.",
+            "toast": "{hostname} je živě."
+        },
+        "handoff": {
+            "ask": "DNS spravuje někdo jiný?",
+            "title": "Pošli mu záznamy",
+            "line": "Až je přidají, klikněte na Zkontrolovat.",
+            "email": "E-mail příjemce",
+            "send": "Odeslat",
+            "copy": "Zkopírovat zprávu",
+            "subject": "DNS záznamy pro {hostname}",
+            "body": "Ahoj,\n\nmůžeš přidat tyto DNS záznamy pro {hostname}? Vytvoř každý přesně tak, jak je napsaný, TTL Auto. V Cloudflare jim nastav DNS only, ne Proxied. Pokud panel DNS chce v poli Name jen část před doménou, použij ji (například app a _verify.app).\n\n{records}\n\nDíky!"
+        },
+        "extras": {
+            "title": "Domény pro stránky, e-maily a kolegy",
+            "show": "Zobrazit",
+            "hide": "Skrýt"
+        },
+        "others": {
+            "title": "Další domény aplikace",
+            "add": "Přidat další doménu"
+        },
+        "default": {
+            "title": "Výchozí adresa",
+            "line": "Funguje vždy, i s vlastní doménou.",
+            "info": "Přidělená spolu s organizací. Kdo pracuje i jinde, přihlašuje se vždy tady. Po otevření tvé domény ho sem přesměruje."
         }
     },
     "api": {
@@ -876,7 +945,7 @@
             "cards": "Karty",
             "cardTitle": "Měsíční uzávěrka",
             "cardBody": "Ledger spároval 214 transakcí.",
-            "credit": "Využitý kredit",
+            "credit": "Využité kredity",
             "statuses": "Stavy",
             "done": "Hotovo",
             "working": "Pracuje",

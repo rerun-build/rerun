@@ -507,10 +507,7 @@
         "name": "Nome",
         "nameInvalid": "Da 1 a 40 caratteri, senza {list}",
         "icon": "Icona",
-        "iconHint": "Quadrata, 512 px o più, con il suo sfondo.",
-        "iconUpload": "Carica un'icona",
         "iconReplace": "Sostituisci",
-        "previewSurface": "Schermata mostrata",
         "wordmark": {
             "upload": "Carica",
             "remove": "Rimuovi",
@@ -539,21 +536,20 @@
                     "description": "La password di ogni cliente viene cancellata.",
                     "confirm": "Disattiva"
                 }
-            }
+            },
+            "info": "Cosa riempie la metà della pagina di accesso accanto al modulo. Gli schermi sotto i 1024 px mostrano solo il modulo."
         },
         "iconProblems": {
-            "type": "Usa un'immagine PNG, JPEG, SVG o WebP",
-            "notSquare": "Questa immagine è {width} × {height} px: deve essere quadrata",
-            "tooSmall": "Questa immagine è larga {width} px: ne servono 512 o più",
-            "tooLarge": "Questa immagine supera 8 MB",
-            "unreadable": "Non è stato possibile leggere questa immagine"
+            "type": "Usa un'immagine PNG, JPEG, SVG o WebP.",
+            "notSquare": "Questa immagine è {width} × {height} px. Usane una quadrata.",
+            "tooSmall": "Questa immagine è larga {width} px. Usane una di almeno 512 px.",
+            "tooLarge": "Questa immagine supera 8 MB. Usane una più piccola.",
+            "unreadable": "Immagine illeggibile. Prova un altro file."
         },
         "color": "Colore",
-        "colorPicker": "Scegli un colore",
         "colorClear": "Nessun colore",
         "colorHint": "Adattato perché resti leggibile. Senza colore, l'app è in bianco e nero.",
         "colorInvalid": "Usa un colore esadecimale, come #1668E3",
-        "guarded": "Questo colore indica già {status, select, error {un errore} waiting {un coworker in attesa di una risposta} other {un coworker al lavoro}}, quindi lo porta solo il fumetto della chat.",
         "support": "Email di assistenza",
         "supportPlaceholder": "assistenza@azienda.com",
         "supportHint": "Dove i tuoi clienti scrivono per ricevere aiuto.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Usa un indirizzo completo, che inizia con https://",
         "leave": {
             "title": "Uscire senza salvare?",
-            "description": "Le modifiche al brand andranno perse.",
+            "description": "Le modifiche andranno perse.",
             "confirm": "Esci",
             "stay": "Resta"
         },
-        "identity": "Identità",
-        "contact": "Contatti",
-        "legal": "Note legali",
-        "billing": "Fatturazione",
+        "identity": {
+            "title": "Nome e logo nell'app",
+            "info": "Il nome che i tuoi clienti vedono nell'app, nelle email e nei messaggi dei coworker. Un logo completo sostituisce icona e nome in cima all'app, nella pagina di accesso e nell'app mobile."
+        },
+        "contact": {
+            "title": "Email di assistenza e centro assistenza",
+            "info": "Dove scrivono i tuoi clienti: risposte alle email dell'app, Contatta l'assistenza nell'app mobile e ciò a cui li indirizzano i coworker. Senza un tuo centro assistenza, il link Docs apre quello al tuo indirizzo, con il tuo brand."
+        },
+        "legal": {
+            "title": "Note legali e pagamento",
+            "info": "L'app mobile apre i tuoi termini e la tua informativa sulla privacy. Gli admin dei clienti trovano la pagina di pagamento in Fatturazione, nelle impostazioni del workspace, e come Paga quando metti in pausa il workspace; senza, vedono solo Contatta."
+        },
         "compare": {
             "light": "Chiaro",
             "dark": "Scuro",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} non è un'immagine PNG, JPEG o WebP.",
                 "tooLarge": "{name} supera {max} MB."
-            }
+            },
+            "info": "Le immagini che i clienti scelgono per i coworker, al posto dei personaggi di Rerun. Un coworker senza immagine mostra le iniziali sul tuo colore.",
+            "chiefOfStaffInfo": "L'assistente che crea e gestisce i coworker di un workspace, con il tuo nome. Resta spento finché non lo attivi in Accesso; questa immagine sostituisce la sfera ovunque sia attivo."
         },
         "themeLink": {
             "title": "Tema",
             "description": "Ogni colore, font e angolo dell'app, in chiaro e scuro.",
             "open": "Modifica il tema"
-        }
+        },
+        "lead": "Il tuo logo e il tuo colore, come li vedono i clienti nell'app.",
+        "logoHint": "PNG, JPEG, SVG o WebP quadrato, almeno 512 px.",
+        "logoRemove": "Rimuovi",
+        "essentials": {
+            "title": "Logo e colore",
+            "line": "Salva il logo per completare il passo 1.",
+            "info": "Il logo compare nell'app dei clienti, nelle email, nella scheda del browser e nella schermata Home. Il colore veste l'app e le iniziali dei coworker, regolato per restare leggibile in chiaro e scuro."
+        },
+        "colors": {
+            "fromLogo": "Dal tuo logo",
+            "others": "Altri colori",
+            "suggest": "Aggiungi il logo per vedere qui i suoi colori."
+        },
+        "fate": {
+            "none": "L'app dei tuoi clienti resta in bianco e nero.",
+            "status": "Questo colore indica già {status, select, error {un errore} waiting {un coworker in attesa di risposta} other {un coworker al lavoro}}, quindi lo usano solo i fumetti della chat.",
+            "adjusted": "Lo regoliamo leggermente dove c'è testo sopra, così resta leggibile."
+        },
+        "saved": "Brand salvato.",
+        "savedNoLogo": "Salvato. Aggiungi il logo per completare il passo 1."
     },
     "domains": {
         "title": "Domini",
         "copyAddress": "Copia l'indirizzo",
-        "add": "Aggiungi un dominio",
         "status": {
-            "active": "Attivo"
+            "checking": "Verifica in corso",
+            "pending": "In attesa",
+            "fix": "Da correggere",
+            "failed": "Verifica non riuscita",
+            "taken": "Già in uso",
+            "live": "Online"
         },
         "record": {
             "type": "Tipo",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Ultimo controllo: {time}",
         "check": "Controlla ora",
-        "copyPrompt": "Copia il prompt",
+        "copyPrompt": "Copia per la tua AI",
         "prompt": "Aggiungi questi record DNS per {domain} dove è gestito il suo DNS. Crea ciascuno esattamente come è scritto, TTL Auto. Su Cloudflare, imposta ogni record su DNS only, mai Proxied. Un nome che non termina con la zona è relativo a essa.\n\n{records}\n\nPoi controlla che ogni nome risponda con il suo valore (dig +short TYPE NAME) e avvisami quando tutti lo fanno.",
         "remove": "Rimuovi",
         "removeConfirm": {
             "title": "Rimuovere {hostname}?",
-            "description": "I tuoi clienti non potranno più accedere da lì. L'indirizzo predefinito continua a funzionare.",
-            "confirm": "Rimuovi"
-        },
-        "dialog": {
-            "title": "Aggiungi un dominio",
-            "description": "Un sottodominio di un dominio che possiedi.",
-            "hostname": "Dominio",
-            "invalid": "Inserisci un dominio, come app.acme.com",
-            "apex": "Usa un sottodominio, come app.{hostname}",
-            "submit": "Aggiungi il dominio"
+            "confirm": "Rimuovi",
+            "app": "I tuoi clienti non potranno più accedere da lì. {hostname} continua a funzionare."
         },
         "problems": {
             "noRecord": "Nessun record punta ancora qui.",
-            "elsewhere": "Questo dominio punta altrove.",
-            "noToken": "Manca il record TXT.",
-            "taken": "Qualcun altro ha dimostrato per primo di possedere questo dominio.",
-            "lookupFailed": "Il DNS di questo dominio non ha risposto. Riproveremo."
+            "elsewhere": "Il dominio punta altrove. Imposta il CNAME sul valore qui sopra.",
+            "noToken": "Manca il record TXT. Aggiungilo, poi verifica di nuovo.",
+            "taken": "Un altro account ha verificato prima questo dominio. Scegli un altro sottodominio.",
+            "lookupFailed": "Il DNS del dominio non ha risposto. Verifica di nuovo tra qualche minuto."
         },
-        "signInAt": "I tuoi clienti accedono da",
-        "moving": "Passaggio a {hostname}",
-        "lost": "{hostname} non punta più qui",
-        "included": "Incluso",
-        "alsoAnswers": "Risponde anche",
+        "lost": {
+            "title": "{hostname} non punta più qui",
+            "line": "Lo teniamo attivo per 24 ore. Punta di nuovo qui il CNAME prima, altrimenti smette di aprirsi e i clienti accedono da {hostname}. Nel frattempo le email rimandano a {hostname}."
+        },
         "more": "Altro su {hostname}",
-        "steps": {
-            "records": "Aggiungi questi record dove hai acquistato il dominio",
-            "seen": "Vediamo che punta qui",
-            "https": "Si apre in HTTPS"
-        },
         "pages": {
             "title": "Pagine pubblicate",
-            "add": "Usa il tuo dominio",
             "address": "tua-pagina.{hostname}",
             "shared": "Dominio condiviso",
             "own": "Il tuo dominio",
             "removeDescription": "Le pagine tornano al dominio condiviso. I loro link sotto il tuo dominio smettono di funzionare.",
-            "dialog": {
-                "title": "Pubblica le pagine sotto il tuo dominio",
-                "description": "Ogni pagina pubblicata dai tuoi clienti ottiene un indirizzo suo sotto questo dominio.",
-                "domain": "Dominio",
-                "invalid": "Inserisci un dominio, come clients.acme-sites.com",
-                "submit": "Aggiungi il dominio"
-            }
+            "info": "Dove si aprono le pagine e i file pubblicati dai coworker dei clienti, ciascuno al proprio indirizzo. I link già condivisi rimandano al nuovo. Deve essere un dominio diverso da quello dell'app.",
+            "hint": "Su un dominio diverso da quello dell'app, come tuobrand-sites.com.",
+            "invalid": "Inserisci un dominio, come clients.tuobrand-sites.com."
         },
         "email": {
             "title": "Email",
-            "add": "Usa il tuo dominio",
             "shared": "Indirizzo condiviso",
             "own": "Il tuo dominio",
             "unavailable": "I domini di invio non sono disponibili qui.",
-            "moving": "Invio da {domain}",
             "steps": {
                 "verified": "Le tue email partono da {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "I record non ci sono ancora, o non sono corretti. Controllali e riprova.",
                 "removed": "Questo dominio non è più configurato per l'invio. Rimuovilo e aggiungilo di nuovo."
             },
-            "dialog": {
-                "title": "Invia email dal tuo dominio",
-                "description": "I tuoi clienti ricevono da questo dominio codici di accesso, inviti e avvisi.",
-                "domain": "Dominio",
-                "invalid": "Inserisci un dominio, come mail.acme.com",
-                "apex": "Usa un sottodominio, come mail.{hostname}",
-                "submit": "Aggiungi il dominio"
-            }
+            "info": "Da dove arrivano i codici di accesso, gli inviti e gli avvisi che ricevono i clienti. Finché non aggiungi il tuo, si usa un indirizzo condiviso tra organizzazioni, che non nomina mai Rerun. Il mittente resta il tuo nome e le risposte vanno alla tua email di assistenza.",
+            "hint": "Da qui partono codici di accesso, inviti e avvisi.",
+            "invalid": "Inserisci un dominio, come mail.tuobrand.com.",
+            "apex": "Usa un sottodominio, come mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Indirizzi dei coworker",
@@ -704,7 +709,6 @@
             "shared": "Dominio condiviso",
             "own": "Il tuo dominio",
             "unavailable": "I domini propri non sono disponibili qui.",
-            "moving": "Passaggio a {domain}",
             "steps": {
                 "verified": "Gli indirizzi dei tuoi coworker finiscono con @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Questo dominio non è più configurato. Rimuovilo e aggiungilo di nuovo."
             },
             "dialog": {
-                "title": "Indirizzi dei coworker sul tuo dominio",
-                "description": "I tuoi coworker ricevono e inviano email con esso.",
-                "domain": "Dominio",
-                "invalid": "Inserisci un dominio, come agents.acme.com",
-                "apex": "Usa un sottodominio, come agents.{hostname}",
-                "submit": "Aggiungi il dominio"
-            }
+                "domain": "Dominio"
+            },
+            "info": "Ogni coworker dei clienti ha un indirizzo email tutto suo. Sul tuo dominio, la parte dopo la @ è tua, quella prima resta uguale; le email all'indirizzo condiviso arrivano ancora.",
+            "hint": "Un sottodominio che non riceve ancora email, separato dal dominio email.",
+            "invalid": "Inserisci un dominio, come agents.tuobrand.com.",
+            "apex": "Usa un sottodominio, come agents.{hostname}."
+        },
+        "lead": "L'indirizzo che aprono i tuoi clienti e da cui arrivano le loro email e pagine.",
+        "card": "Usa il tuo dominio",
+        "info": "L'indirizzo dell'app dei clienti e della pagina di accesso, e quello a cui rimandano le email. {hostname} non nomina mai Rerun e continua a funzionare accanto al tuo.",
+        "use": "Usa il tuo dominio",
+        "field": {
+            "label": "Il tuo dominio",
+            "empty": "Inserisci il tuo dominio per continuare.",
+            "continue": "Continua",
+            "connect": "Collega dominio"
+        },
+        "refusal": {
+            "invalid": "Inserisci un dominio, come app.tuobrand.com.",
+            "apex": "Usa un sottodominio, come app.{hostname}. Il dominio principale resta libero per il sito."
+        },
+        "noDomain": {
+            "ask": "Ancora nessun dominio?",
+            "buy": "Acquistane uno da un qualsiasi registrar. Un .com costa circa 11-23 $ l'anno.",
+            "keep": "Oppure tieni {hostname} e collegane uno più tardi.",
+            "skip": "Salta per ora"
+        },
+        "setup": {
+            "enter": "Inserisci il tuo dominio",
+            "records": "{count, plural, one {Aggiungi questo record dove gestisci il dominio} other {Aggiungi questi # record dove gestisci il dominio}}",
+            "recordsLine": "Copia ogni nome e valore nelle impostazioni DNS.",
+            "check": "Controlliamo i record",
+            "checkLine": "Ogni ora per 7 giorni. Clicca su Verifica ora quando vuoi.",
+            "live": "Online",
+            "liveLine": "I clienti accedono da {hostname}."
+        },
+        "change": {
+            "action": "Cambia",
+            "title": "Cambiare {hostname}?",
+            "description": "Il prossimo dominio avrà nuovi record."
+        },
+        "cloudflareTip": "Su Cloudflare, imposta ogni record su DNS only, non Proxied.",
+        "checkedAgo": "Verificato {ago}.",
+        "live": {
+            "title": "{hostname} è online",
+            "line": "I clienti accedono da lì ora. L'HTTPS può richiedere un minuto.",
+            "defaultStays": "Anche {hostname} continua a funzionare.",
+            "toast": "{hostname} è online."
+        },
+        "handoff": {
+            "ask": "Qualcun altro gestisce il tuo DNS?",
+            "title": "Inviagli i record",
+            "line": "Una volta aggiunti, clicca su Controlla ora.",
+            "email": "La sua email",
+            "send": "Invia",
+            "copy": "Copia messaggio",
+            "subject": "Record DNS per {hostname}",
+            "body": "Ciao,\n\nPuoi aggiungere questi record DNS per {hostname}? Crea ognuno esattamente come scritto, TTL Auto. Su Cloudflare, impostali su DNS only, non Proxied. Se il tuo pannello DNS vuole in Name solo la parte prima del dominio, usa quella (per esempio app e _verify.app).\n\n{records}\n\nGrazie!"
+        },
+        "extras": {
+            "title": "Domini per pagine, email e coworker",
+            "show": "Mostra",
+            "hide": "Nascondi"
+        },
+        "others": {
+            "title": "Altri domini dell'app",
+            "add": "Aggiungi un altro dominio"
+        },
+        "default": {
+            "title": "Indirizzo predefinito",
+            "line": "Funziona sempre, anche con il tuo dominio.",
+            "info": "Assegnato con la tua organizzazione. Chi lavora anche altrove accede sempre da qui. Aprendo il tuo dominio arriva qui."
         }
     },
     "api": {
@@ -876,7 +945,7 @@
             "cards": "Schede",
             "cardTitle": "Chiusura mensile",
             "cardBody": "Il libro mastro ha riconciliato 214 transazioni.",
-            "credit": "Credito usato",
+            "credit": "Crediti usati",
             "statuses": "Stati",
             "done": "Fatto",
             "working": "Al lavoro",

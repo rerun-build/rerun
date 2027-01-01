@@ -15,6 +15,7 @@ const domainSchema = z.object({
     hostname: z.string(),
     status: z.enum(['pending', 'active', 'error']),
     problem: z.enum(['noRecord', 'elsewhere', 'noToken', 'taken', 'lookupFailed']).nullable(),
+    failing: z.boolean().describe('It was being served and its DNS was last seen pointing elsewhere: it goes out of service after a day of it.'),
     records: z.array(dnsRecordSchema).describe('The records to publish at the DNS host of the domain.'),
     lastCheckedAt: z.string().nullable(),
 })

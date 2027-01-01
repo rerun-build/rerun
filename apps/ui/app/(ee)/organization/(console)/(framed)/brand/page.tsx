@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { BrandScreen } from '@/ee/components/organization/BrandScreen'
+import { BrandScreen } from '@/ee/components/organization/brand/BrandScreen'
 import { openConsole } from '@/ee/lib/organizations/console.server'
 import { loadOrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 

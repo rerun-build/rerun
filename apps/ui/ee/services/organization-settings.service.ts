@@ -68,7 +68,7 @@ function fieldsOf(formData: FormData): BrandFields {
 // `chiefOfStaffImage` is such a url, or `initials` to go back to them.
 const libraryDraftSchema = z.array(z.object({ id: z.string().min(1).max(64), name: z.string().trim().max(40), url: z.string().max(500).optional() })).max(COWORKER_IMAGE_LIMIT)
 
-type BrandImages = Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url' | 'wordmark_light_url' | 'wordmark_dark_url' | 'sign_in_panel' | 'sign_in_image_url'>
+type BrandImages = Pick<OrganizationUpdate, 'icon_url' | 'coworker_images' | 'chief_of_staff_image_url' | 'wordmark_light_url' | 'wordmark_dark_url' | 'sign_in_panel' | 'sign_in_image_url'>
 
 // `wordmarkLight`, `wordmarkDark` and `signInImage` are each an address hosted in its folder, the one
 // already saved, or empty to take it away; left out, it stays as it is. `signInPanel` is its kind.
@@ -78,6 +78,7 @@ function imagesOf({ supabase, organization }: OrganizationContext, formData: For
         return url
     }
     const changes: BrandImages = {}
+    if (formData.get('iconRemoved') === 'true' && !formData.get('icon')) changes.icon_url = null
     const library = formData.get('coworkerImages')
     if (typeof library === 'string') {
         const saved = new Map(parseCoworkerImageLibrary(organization.coworker_images).map(image => [image.id, image]))
@@ -107,7 +108,7 @@ function imagesOf({ supabase, organization }: OrganizationContext, formData: For
     return changes
 }
 
-// The fields of the page, `icon` when another one was picked, and the pictures.
+// The fields of the page, `icon` when another one was picked or `iconRemoved` when the saved one goes, and the pictures.
 export async function updateOrganizationBrand(ctx: OrganizationContext, formData: FormData): Promise<void> {
     const icon = formData.get('icon')
     await saveOrganizationBrand(ctx, fieldsOf(formData), icon instanceof File ? icon : null, imagesOf(ctx, formData))

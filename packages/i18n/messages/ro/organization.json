@@ -507,10 +507,7 @@
         "name": "Nume",
         "nameInvalid": "Între 1 și 40 de caractere, fără {list}",
         "icon": "Pictogramă",
-        "iconHint": "Pătrată, de cel puțin 512 px, cu propriul fundal.",
-        "iconUpload": "Încărcați o pictogramă",
         "iconReplace": "Înlocuiți",
-        "previewSurface": "Ecran afișat",
         "wordmark": {
             "upload": "Încărcați",
             "remove": "Eliminați",
@@ -539,21 +536,20 @@
                     "description": "Parola fiecărui client este ștearsă.",
                     "confirm": "Dezactivați"
                 }
-            }
+            },
+            "info": "Ce umple jumătatea paginii de conectare de lângă formular. Ecranele sub 1024 px arată doar formularul."
         },
         "iconProblems": {
-            "type": "Folosiți o imagine PNG, JPEG, SVG sau WebP",
-            "notSquare": "Această imagine are {width} × {height} px: trebuie să fie pătrată",
-            "tooSmall": "Această imagine are {width} px lățime: sunt necesari cel puțin 512 px",
-            "tooLarge": "Această imagine depășește 8 MB",
-            "unreadable": "Această imagine nu a putut fi citită"
+            "type": "Folosiți o imagine PNG, JPEG, SVG sau WebP.",
+            "notSquare": "Imaginea are {width} × {height} px. Folosiți una pătrată.",
+            "tooSmall": "Imaginea are {width} px lățime. Folosiți una de cel puțin 512 px.",
+            "tooLarge": "Imaginea depășește 8 MB. Folosiți una mai mică.",
+            "unreadable": "Nu putem citi această imagine. Încercați alt fișier."
         },
         "color": "Culoare",
-        "colorPicker": "Alegeți o culoare",
         "colorClear": "Fără culoare",
         "colorHint": "Ajustată ca să rămână lizibilă. Fără ea, aplicația este alb-negru.",
         "colorInvalid": "Folosiți o culoare hex, de exemplu #1668E3",
-        "guarded": "Această culoare înseamnă deja {status, select, error {o eroare} waiting {un coworker care așteaptă un răspuns} other {un coworker la lucru}}, așa că doar bula de chat o folosește.",
         "support": "E-mail de asistență",
         "supportPlaceholder": "suport@companie.ro",
         "supportHint": "Unde vă scriu clienții pentru ajutor.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Folosiți o adresă completă, care începe cu https://",
         "leave": {
             "title": "Ieșiți fără să salvați?",
-            "description": "Modificările aduse brandului se pierd.",
+            "description": "Modificările se vor pierde.",
             "confirm": "Ieșiți",
             "stay": "Rămâneți"
         },
-        "identity": "Identitate",
-        "contact": "Contact",
-        "legal": "Juridic",
-        "billing": "Facturare",
+        "identity": {
+            "title": "Nume și logo în aplicație",
+            "info": "Numele pe care îl văd clienții în aplicație, în e-mailuri și în mesajele coworkerilor. Un logo complet înlocuiește pictograma și numele din partea de sus a aplicației, pagina de conectare și aplicația mobilă."
+        },
+        "contact": {
+            "title": "E-mail de asistență și centru de ajutor",
+            "info": "Unde scriu clienții pentru ajutor: răspunsurile la e-mailurile aplicației, Contactați asistența din aplicația mobilă și unde îi trimit coworkerii. Fără centru de ajutor propriu, linkul Docs îl deschide pe cel de la adresa dumneavoastră, sub brandul dumneavoastră."
+        },
+        "legal": {
+            "title": "Juridic și plată",
+            "info": "Aplicația mobilă deschide termenii și politica de confidențialitate. Administratorii clienților găsesc pagina de plată la Facturare în setările spațiului de lucru și ca Plătiți când le puneți spațiul în pauză; fără ea, văd doar Contact."
+        },
         "compare": {
             "light": "Luminos",
             "dark": "Întunecat",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} nu este o imagine PNG, JPEG sau WebP.",
                 "tooLarge": "{name} depășește {max} MB."
-            }
+            },
+            "info": "Imaginile dintre care clienții aleg pentru coworkeri, în locul personajelor Rerun. Un coworker fără imagine arată inițialele pe culoarea dumneavoastră.",
+            "chiefOfStaffInfo": "Asistentul care creează și conduce coworkerii unui spațiu de lucru, sub numele dumneavoastră. Rămâne oprit până îl activați în Acces; această imagine îi înlocuiește sfera oriunde este activ."
         },
         "themeLink": {
             "title": "Temă",
             "description": "Fiecare culoare, font și colț al aplicației, în modul luminos și întunecat.",
             "open": "Editați tema"
-        }
+        },
+        "lead": "Logoul și culoarea dumneavoastră, așa cum le văd clienții în aplicație.",
+        "logoHint": "PNG, JPEG, SVG sau WebP pătrat, minimum 512 px.",
+        "logoRemove": "Eliminați",
+        "essentials": {
+            "title": "Logo și culoare",
+            "line": "Salvați logoul pentru a finaliza pasul 1.",
+            "info": "Logoul apare în aplicația clienților, în e-mailuri, în fila browserului și pe ecranul de start. Culoarea îmbracă aplicația și inițialele coworkerilor, ajustată ca să rămână lizibilă în tema deschisă și în cea întunecată."
+        },
+        "colors": {
+            "fromLogo": "Din logo",
+            "others": "Alte culori",
+            "suggest": "Adăugați logoul pentru a-i vedea culorile aici."
+        },
+        "fate": {
+            "none": "Aplicația clienților rămâne alb-negru.",
+            "status": "Această culoare înseamnă deja {status, select, error {o eroare} waiting {un coworker care așteaptă un răspuns} other {un coworker la lucru}}, așa că o folosesc doar baloanele de chat.",
+            "adjusted": "O ajustăm puțin unde există text peste ea, ca să rămână lizibilă."
+        },
+        "saved": "Brand salvat.",
+        "savedNoLogo": "Salvat. Adăugați logoul pentru a finaliza pasul 1."
     },
     "domains": {
         "title": "Domenii",
         "copyAddress": "Copiați adresa",
-        "add": "Adăugați un domeniu",
         "status": {
-            "active": "Activ"
+            "checking": "Se verifică",
+            "pending": "În așteptare",
+            "fix": "De corectat",
+            "failed": "Verificare eșuată",
+            "taken": "Deja folosit",
+            "live": "Activ"
         },
         "record": {
             "type": "Tip",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Ultima verificare: {time}",
         "check": "Verificați acum",
-        "copyPrompt": "Copiați promptul",
+        "copyPrompt": "Copiați pentru AI-ul dvs.",
         "prompt": "Adăugați aceste înregistrări DNS pentru {domain} acolo unde este gestionat DNS-ul său. Creați fiecare exact cum este scrisă, TTL Auto. În Cloudflare, setați fiecare înregistrare pe DNS only, niciodată Proxied. Un nume care nu se termină cu zona este relativ la ea.\n\n{records}\n\nApoi verificați că fiecare nume răspunde cu valoarea sa (dig +short TYPE NAME) și spuneți-mi când toate răspund.",
         "remove": "Eliminați",
         "removeConfirm": {
             "title": "Eliminați {hostname}?",
-            "description": "Clienții nu se mai pot conecta acolo. Adresa implicită funcționează în continuare.",
-            "confirm": "Eliminați"
-        },
-        "dialog": {
-            "title": "Adăugați un domeniu",
-            "description": "Un subdomeniu al unui domeniu pe care îl dețineți.",
-            "hostname": "Domeniu",
-            "invalid": "Introduceți un domeniu, de exemplu app.acme.com",
-            "apex": "Folosiți un subdomeniu, de exemplu app.{hostname}",
-            "submit": "Adăugați domeniul"
+            "confirm": "Eliminați",
+            "app": "Clienții nu se mai pot conecta acolo. {hostname} funcționează în continuare."
         },
         "problems": {
             "noRecord": "Nicio înregistrare nu indică încă aici.",
-            "elsewhere": "Acest domeniu indică în altă parte.",
-            "noToken": "Lipsește înregistrarea TXT.",
-            "taken": "Altcineva a dovedit primul că deține acest domeniu.",
-            "lookupFailed": "DNS-ul acestui domeniu nu a răspuns. Vom încerca din nou."
+            "elsewhere": "Domeniul indică în altă parte. Setați CNAME la valoarea de mai sus.",
+            "noToken": "Lipsește înregistrarea TXT. Adăugați-o, apoi verificați din nou.",
+            "taken": "Alt cont a verificat primul acest domeniu. Alegeți alt subdomeniu.",
+            "lookupFailed": "DNS-ul domeniului nu a răspuns. Verificați din nou peste câteva minute."
         },
-        "signInAt": "Clienții se conectează la",
-        "moving": "Se mută pe {hostname}",
-        "lost": "{hostname} nu mai indică aici",
-        "included": "Inclus",
-        "alsoAnswers": "Răspunde și la",
+        "lost": {
+            "title": "{hostname} nu mai indică aici",
+            "line": "Îl menținem funcțional 24 de ore. Indicați din nou CNAME aici până atunci, altfel nu se mai deschide, iar clienții se conectează la {hostname}. Între timp, e-mailurile trimit la {hostname}."
+        },
         "more": "Mai multe despre {hostname}",
-        "steps": {
-            "records": "Adăugați aceste înregistrări acolo unde ați cumpărat domeniul",
-            "seen": "Vedem că indică aici",
-            "https": "Se deschide prin HTTPS"
-        },
         "pages": {
             "title": "Pagini publicate",
-            "add": "Folosiți domeniul dvs.",
             "address": "pagina-dvs.{hostname}",
             "shared": "Domeniu comun",
             "own": "Domeniul dvs.",
             "removeDescription": "Paginile revin la domeniul comun. Linkurile lor de pe domeniul dvs. nu vor mai funcționa.",
-            "dialog": {
-                "title": "Publicați paginile pe domeniul dvs.",
-                "description": "Fiecare pagină publicată de clienții dvs. primește propria adresă pe acest domeniu.",
-                "domain": "Domeniu",
-                "invalid": "Introduceți un domeniu, de exemplu clients.acme-sites.com",
-                "submit": "Adăugați domeniul"
-            }
+            "info": "Unde se deschid paginile și fișierele publicate de coworkerii clienților, fiecare la adresa sa. Linkurile deja distribuite redirecționează vizitatorii la cea nouă. Trebuie să fie alt domeniu decât al aplicației.",
+            "hint": "Pe alt domeniu decât aplicația, de exemplu branduldvs-sites.com.",
+            "invalid": "Introduceți un domeniu, de exemplu clienti.branduldvs-sites.com."
         },
         "email": {
             "title": "E-mailuri",
-            "add": "Folosiți domeniul dvs.",
             "shared": "Adresă comună",
             "own": "Domeniul dvs.",
             "unavailable": "Domeniile de trimitere nu sunt disponibile aici.",
-            "moving": "Trimitere de la {domain}",
             "steps": {
                 "verified": "E-mailurile dvs. pleacă de la {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "Înregistrările nu sunt încă acolo sau nu sunt corecte. Verificați-le și încercați din nou.",
                 "removed": "Acest domeniu nu mai este configurat pentru trimitere. Eliminați-l și adăugați-l din nou."
             },
-            "dialog": {
-                "title": "Trimiteți e-mailurile de pe domeniul dvs.",
-                "description": "Clienții dvs. primesc de pe acest domeniu codurile de conectare, invitațiile și alertele.",
-                "domain": "Domeniu",
-                "invalid": "Introduceți un domeniu, de exemplu mail.acme.com",
-                "apex": "Folosiți un subdomeniu, de exemplu mail.{hostname}",
-                "submit": "Adăugați domeniul"
-            }
+            "info": "De unde vin codurile de conectare, invitațiile și alertele primite de clienți. Până îl adăugați pe al dumneavoastră, o adresă comună între organizații, care nu numește niciodată Rerun. Numele dumneavoastră rămâne expeditorul, iar răspunsurile ajung la e-mailul de asistență.",
+            "hint": "Codurile de conectare, invitațiile și alertele pleacă de la el.",
+            "invalid": "Introduceți un domeniu, de exemplu mail.branduldvs.com.",
+            "apex": "Folosiți un subdomeniu, de exemplu mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Adresele coworkerilor",
@@ -704,7 +709,6 @@
             "shared": "Domeniu comun",
             "own": "Domeniul dvs.",
             "unavailable": "Domeniile proprii nu sunt disponibile aici.",
-            "moving": "Se mută pe {domain}",
             "steps": {
                 "verified": "Adresele coworkerilor dvs. se termină cu @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Acest domeniu nu mai este configurat. Eliminați-l și adăugați-l din nou."
             },
             "dialog": {
-                "title": "Adresele coworkerilor pe domeniul dvs.",
-                "description": "Coworkerii dvs. primesc și trimit e-mailuri prin el.",
-                "domain": "Domeniu",
-                "invalid": "Introduceți un domeniu, de exemplu agents.acme.com",
-                "apex": "Folosiți un subdomeniu, de exemplu agents.{hostname}",
-                "submit": "Adăugați domeniul"
-            }
+                "domain": "Domeniu"
+            },
+            "info": "Fiecare coworker al clienților are propria adresă de e-mail. Pe domeniul dumneavoastră, partea de după @ e a dumneavoastră, cea dinainte rămâne; mesajele la adresa comună ajung tot la el.",
+            "hint": "Un subdomeniu care nu primește încă e-mail, separat de domeniul de e-mail.",
+            "invalid": "Introduceți un domeniu, de exemplu agenti.branduldvs.com.",
+            "apex": "Folosiți un subdomeniu, de exemplu agenti.{hostname}."
+        },
+        "lead": "Adresa pe care o deschid clienții și de unde vin e-mailurile și paginile lor.",
+        "card": "Folosiți propriul domeniu",
+        "info": "Adresa aplicației clienților și a paginii de conectare, și cea la care trimit e-mailurile. {hostname} nu numește niciodată Rerun și funcționează în continuare alături de a dumneavoastră.",
+        "use": "Folosiți domeniul",
+        "field": {
+            "label": "Domeniul dumneavoastră",
+            "empty": "Introduceți domeniul pentru a continua.",
+            "continue": "Continuați",
+            "connect": "Conectați domeniul"
+        },
+        "refusal": {
+            "invalid": "Introduceți un domeniu, de exemplu app.branduldvs.com.",
+            "apex": "Folosiți un subdomeniu, de exemplu app.{hostname}. Domeniul principal rămâne liber pentru site."
+        },
+        "noDomain": {
+            "ask": "Niciun domeniu încă?",
+            "buy": "Cumpărați unul de la orice registrar. Un .com costă circa 11-23 $ pe an.",
+            "keep": "Sau păstrați {hostname} și conectați unul mai târziu.",
+            "skip": "Omiteți deocamdată"
+        },
+        "setup": {
+            "enter": "Introduceți domeniul",
+            "records": "{count, plural, one {Adăugați această înregistrare unde gestionați domeniul} few {Adăugați aceste # înregistrări unde gestionați domeniul} other {Adăugați aceste # de înregistrări unde gestionați domeniul}}",
+            "recordsLine": "Copiați fiecare nume și valoare în setările DNS.",
+            "check": "Verificăm înregistrările",
+            "checkLine": "La fiecare oră, timp de 7 zile. Apăsați Verificați acum oricând.",
+            "live": "Activ",
+            "liveLine": "Clienții se conectează la {hostname}."
+        },
+        "change": {
+            "action": "Schimbați",
+            "title": "Schimbați {hostname}?",
+            "description": "Următorul domeniu primește înregistrări noi."
+        },
+        "cloudflareTip": "În Cloudflare, setați fiecare înregistrare pe DNS only, nu Proxied.",
+        "checkedAgo": "Verificat {ago}.",
+        "live": {
+            "title": "{hostname} este activ",
+            "line": "Clienții se conectează acum acolo. HTTPS poate dura un minut.",
+            "defaultStays": "{hostname} funcționează în continuare.",
+            "toast": "{hostname} este activ."
+        },
+        "handoff": {
+            "ask": "Altcineva vă gestionează DNS-ul?",
+            "title": "Trimiteți-i înregistrările",
+            "line": "După ce le adaugă, apăsați Verificați acum.",
+            "email": "E-mailul lui",
+            "send": "Trimiteți",
+            "copy": "Copiați mesajul",
+            "subject": "Înregistrări DNS pentru {hostname}",
+            "body": "Bună,\n\nPuteți adăuga aceste înregistrări DNS pentru {hostname}? Creați fiecare exact cum e scrisă, TTL Auto. În Cloudflare, setați-le pe DNS only, nu Proxied. Dacă panoul DNS cere la Name doar partea dinaintea domeniului, folosiți-o (de exemplu app și _verify.app).\n\n{records}\n\nMulțumesc!"
+        },
+        "extras": {
+            "title": "Domenii pentru pagini, e-mailuri și coworkeri",
+            "show": "Afișați",
+            "hide": "Ascundeți"
+        },
+        "others": {
+            "title": "Alte domenii ale aplicației",
+            "add": "Adăugați alt domeniu"
+        },
+        "default": {
+            "title": "Adresa implicită",
+            "line": "Funcționează mereu, chiar și cu propriul domeniu.",
+            "info": "Primită odată cu organizația. Cei care lucrează și în alte părți se conectează mereu aici. Deschiderea domeniului îi trimite aici."
         }
     },
     "api": {

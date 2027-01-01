@@ -150,7 +150,7 @@ function PickerRows({ state, catalog }: FontsProps) {
                 const family = familyOf(state.draft.fonts[value], value)
                 return (
                     <FontPopover key={value} role={value} state={state} catalog={catalog}>
-                        <button type="button" className="flex w-full items-center gap-3 px-3 py-3 text-start first:rounded-t-xl last:rounded-b-xl hover:bg-accent">
+                        <button type="button" onClick={state.held.guard(() => {})} className="flex w-full items-center gap-3 px-3 py-3 text-start first:rounded-t-xl last:rounded-b-xl hover:bg-accent">
                             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-lg" style={faceOf(family, value)}>
                                 Aa
                             </span>

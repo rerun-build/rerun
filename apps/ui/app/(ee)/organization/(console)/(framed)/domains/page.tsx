@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { DomainsScreen } from '@/ee/components/organization/DomainsScreen'
+import { DomainsScreen } from '@/ee/components/organization/domains/DomainsScreen'
 import { openConsole } from '@/ee/lib/organizations/console.server'
 import { listOrganizationDomains } from '@/ee/services/organization-domains.service'
 import { organizationRootDomain } from '@/lib/brand/root-domain'

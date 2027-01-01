@@ -11,7 +11,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 const WORKSPACE_LOGOS_BUCKET = 'workspace-logos'
 const WORKSPACE_LOGO_MAX_SIZE = 256
 
-export async function readWorkspaceLogo(formData: FormData, workspaceId: number): Promise<{ ok: true; iconUrl?: string } | ActionFailure> {
+export async function readWorkspaceLogo(formData: FormData, folder: number | string): Promise<{ ok: true; iconUrl?: string } | ActionFailure> {
     const iconFile = formData.get('iconFile')
     if (typeof iconFile === 'string' && iconFile) {
         const icon = getBlobByFile(iconFile)
@@ -22,7 +22,7 @@ export async function readWorkspaceLogo(formData: FormData, workspaceId: number)
     if (logoFile instanceof File) {
         if (!logoFile.type.startsWith('image/')) return failure('chooseImage')
         if (logoFile.size > LOGO_MAX_BYTES) return failure('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
-        return rehostLogo(await logoFile.arrayBuffer(), workspaceId)
+        return rehostLogo(await logoFile.arrayBuffer(), folder)
     }
 
     const logoLink = formData.get('logoLink')
@@ -31,16 +31,16 @@ export async function readWorkspaceLogo(formData: FormData, workspaceId: number)
         if (!link) return failure('noLogoFound')
         const fetched = await fetchLogoBytes(logoLinkImageUrl(link))
         if (!fetched.ok) return fetched
-        return rehostLogo(fetched.bytes, workspaceId)
+        return rehostLogo(fetched.bytes, folder)
     }
 
     return { ok: true }
 }
 
-async function rehostLogo(bytes: ArrayBuffer | Uint8Array, workspaceId: number): Promise<{ ok: true; iconUrl: string } | ActionFailure> {
+async function rehostLogo(bytes: ArrayBuffer | Uint8Array, folder: number | string): Promise<{ ok: true; iconUrl: string } | ActionFailure> {
     try {
         const raster = await rasterizeVectorLogo(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), WORKSPACE_LOGO_MAX_SIZE)
-        const iconUrl = await uploadPublicImage(createServiceRoleClient(), raster, WORKSPACE_LOGOS_BUCKET, String(workspaceId), { maxSize: WORKSPACE_LOGO_MAX_SIZE })
+        const iconUrl = await uploadPublicImage(createServiceRoleClient(), raster, WORKSPACE_LOGOS_BUCKET, String(folder), { maxSize: WORKSPACE_LOGO_MAX_SIZE })
         return { ok: true, iconUrl }
     } catch {
         return failure('imageUnreadable')

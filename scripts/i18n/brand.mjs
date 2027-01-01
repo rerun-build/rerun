@@ -20,9 +20,22 @@ export const RERUN_KEYS = [
     /^errors\.(machineBelongsToCloud|serversManagedByCloud)$/,
     /^kit\.experts\./,
     // The agency's console names Rerun's own templates, next to the agency's: its brand would say the opposite.
-    /^organization\.access\.features\.rerunTemplates\./,
+    /^organization\.access\.(features|effects)\.rerunTemplates\./,
+    /^organization\.templates\.(first\.steps\.hireHow|library\.(browse|title)|detail\.library)$/,
+    /^organization\.client\.people\.rerunRoles$/,
     // The setup of the agency's own apps: the steps Rerun's team does, beside the agency's own turn.
-    /^organization\.apps\.owner\.us$/,
+    /^organization\.apps\.(owner\.us|offer\.info|road\.(line|accounts\.line|build\.title))$/,
+    // The agency's profile on the Experts page of Rerun's own site, where Rerun's users look for help.
+    /^organization\.expert\./,
+    /^organization\.newClient\.plan\.expert(InfoTitle|Info)?$/,
+    /^organization\.gettingStarted\.lead$/,
+    // The credits an agency buys from Rerun and the models they run, against its own OpenRouter keys.
+    /^organization\.credit\.(info|lead\.(plan|trial)|plan\.title|trial\.steps\.spend|uses\.ai\.title)$/,
+    /^organization\.models\.(source\.credits|profiles\.creditsLocked|keys\.line)$/,
+    /^organization\.(client\.(credits|ai)\.trial|newClient\.credits\.(locked|noneWithCredit))$/,
+    /^errors\.aiLevelNeedsKey$/,
+    // What an agency replaces with its own: the characters, and the addresses that never name Rerun.
+    /^organization\.(brand\.images|domains|domains\.email)\.info$/,
     /^templates\.library\.empty\./,
 ]
 

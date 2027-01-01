@@ -66,6 +66,7 @@ describe('adding a domain', () => {
                 hostname: HOST,
                 status: 'pending',
                 problem: null,
+                failing: false,
                 records: [
                     { type: 'CNAME', name: HOST, value: EDGE },
                     { type: 'TXT', name: `_verify.${HOST}`, value: expect.stringMatching(/^verify-[0-9a-f]{40}$/) },
@@ -246,6 +247,8 @@ describe('the hourly check', () => {
         await expect(checkOrganizationDomains(world.client, dns)).resolves.toEqual({ checked: 4, activated: ['ready.acme.com'], lost: ['lost.acme.com'], failed: [] })
         expect(Object.fromEntries(domains().map(domain => [domain.id, domain.status]))).toEqual({ kept: 'active', lost: 'error', failing: 'active', ready: 'active', forgotten: 'pending' })
         expect(domains().find(domain => domain.id === 'failing')).toMatchObject({ problem: 'noRecord', failing_since: expect.any(String) })
+        const listed = (await listOrganizationDomains(ours())).domains
+        expect(listed.find(domain => domain.id === 'failing')).toMatchObject({ status: 'active', failing: true })
     })
 
     it('goes on past one that could not be written', async () => {

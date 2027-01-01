@@ -17,13 +17,13 @@ const BUCKET = 'coworker-images'
 // Three times the largest portrait, the coworker's card.
 const SIDE = 256
 
-// Where the Brand page puts a picture before the save that names it.
-export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff', 'wordmark', 'sign-in'] as const
+// Where a page of the console puts a picture before the save that names it.
+export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff', 'wordmark', 'sign-in', 'expert-cover', 'expert-work'] as const
 export type OrganizationImageFolder = (typeof ORGANIZATION_IMAGE_FOLDERS)[number]
 
 // The longest side a brand picture keeps, whole: a full logo is a line, the sign-in picture half of a
 // large screen at twice its density.
-const BRAND_PICTURE_SIDE: Partial<Record<OrganizationImageFolder, number>> = { wordmark: 1600, 'sign-in': 2400 }
+const BRAND_PICTURE_SIDE: Partial<Record<OrganizationImageFolder, number>> = { wordmark: 1600, 'sign-in': 2400, 'expert-cover': 2400, 'expert-work': 1600 }
 
 // A picture hosted for this organization in that folder, and nothing else: what a save may name.
 export function isHostedOrganizationImage(supabase: Client, organizationId: string, folder: OrganizationImageFolder, url: string): boolean {

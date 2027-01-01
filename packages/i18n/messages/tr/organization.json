@@ -507,10 +507,7 @@
         "name": "Ad",
         "nameInvalid": "1 ila 40 karakter, {list} olmadan",
         "icon": "Simge",
-        "iconHint": "Kare, 512 px veya daha büyük, kendi arka planıyla.",
-        "iconUpload": "Simge yükle",
         "iconReplace": "Değiştir",
-        "previewSurface": "Gösterilen ekran",
         "wordmark": {
             "upload": "Yükle",
             "remove": "Kaldır",
@@ -539,21 +536,20 @@
                     "description": "Tüm müşterilerin şifresi silinir.",
                     "confirm": "Kapat"
                 }
-            }
+            },
+            "info": "Giriş sayfasının formun yanındaki yarısını dolduran içerik. 1024 px'ten dar ekranlarda yalnızca form görünür."
         },
         "iconProblems": {
-            "type": "PNG, JPEG, SVG veya WebP görsel kullanın",
-            "notSquare": "Bu görsel {width} × {height} px: kare olmalı",
-            "tooSmall": "Bu görselin genişliği {width} px: en az 512 px gerekir",
-            "tooLarge": "Bu görsel 8 MB'tan büyük",
-            "unreadable": "Bu görsel okunamadı"
+            "type": "PNG, JPEG, SVG veya WebP görsel kullanın.",
+            "notSquare": "Bu görsel {width} × {height} px. Kare bir görsel kullanın.",
+            "tooSmall": "Bu görselin genişliği {width} px. 512 px veya daha geniş kullanın.",
+            "tooLarge": "Bu görsel 8 MB'den büyük. Daha küçüğünü kullanın.",
+            "unreadable": "Bu görsel okunamıyor. Başka bir dosya deneyin."
         },
         "color": "Renk",
-        "colorPicker": "Bir renk seçin",
         "colorClear": "Renk yok",
         "colorHint": "Okunaklı kalması için ayarlanır. Renk yoksa uygulama siyah beyaz olur.",
         "colorInvalid": "Onaltılık bir renk kullanın, örneğin #1668E3",
-        "guarded": "Bu renk zaten {status, select, error {bir hatayı} waiting {yanıt bekleyen bir coworker'ı} other {çalışan bir coworker'ı}} ifade ediyor, bu yüzden yalnızca sohbet balonunda kullanılır.",
         "support": "Destek e-postası",
         "supportPlaceholder": "destek@sirket.com",
         "supportHint": "Müşterilerinizin yardım için yazdığı adres.",
@@ -566,14 +562,22 @@
         "urlInvalid": "https:// ile başlayan tam bir adres kullanın",
         "leave": {
             "title": "Kaydetmeden çıkılsın mı?",
-            "description": "Markada yaptığınız değişiklikler kaybolur.",
+            "description": "Değişiklikleriniz kaybolacak.",
             "confirm": "Çık",
             "stay": "Kal"
         },
-        "identity": "Kimlik",
-        "contact": "İletişim",
-        "legal": "Yasal",
-        "billing": "Faturalandırma",
+        "identity": {
+            "title": "Uygulamadaki ad ve logo",
+            "info": "Müşterilerinizin uygulamada, e-postalarda ve coworker mesajlarında gördüğü ad. Tam logo; uygulamanın üst kısmında, giriş sayfasında ve mobil uygulamada simge ve adın yerini alır."
+        },
+        "contact": {
+            "title": "Destek e-postası ve yardım merkezi",
+            "info": "Müşterilerinizin yardım için yazdığı yer: uygulama e-postalarına yanıtlar, mobil uygulamada Destekle iletişime geç ve coworker'ların yönlendirdiği yer. Kendi yardım merkeziniz yoksa Dokümanlar bağlantısı, adresinizde ve markanız altında açılır."
+        },
+        "legal": {
+            "title": "Yasal ve ödeme",
+            "info": "Mobil uygulama, koşullarınızı ve gizlilik politikanızı açar. Müşterilerinizin yöneticileri ödeme sayfasını çalışma alanı ayarlarındaki Faturalandırma'da ve alanı duraklattığınızda Öde olarak bulur; sayfa yoksa yalnızca İletişim'i görürler."
+        },
         "compare": {
             "light": "Açık",
             "dark": "Koyu",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} bir PNG, JPEG veya WebP görseli değil.",
                 "tooLarge": "{name} {max} MB sınırını aşıyor."
-            }
+            },
+            "info": "Müşterilerinizin coworker'ları için Rerun karakterleri yerine seçtiği görseller. Görseli olmayan coworker, renginiz üzerinde baş harflerini gösterir.",
+            "chiefOfStaffInfo": "Çalışma alanının coworker'larını oluşturup yöneten, sizin adınızı taşıyan asistan. Erişim'de açana kadar kapalıdır; açık olduğu her yerde bu görsel küresinin yerini alır."
         },
         "themeLink": {
             "title": "Tema",
             "description": "Uygulamanın her rengi, yazı tipi ve köşesi, açık ve koyu modda.",
             "open": "Temayı düzenle"
-        }
+        },
+        "lead": "Müşterilerinizin uygulamada gördüğü logonuz ve renginiz.",
+        "logoHint": "Kare PNG, JPEG, SVG veya WebP, 512 px veya üzeri.",
+        "logoRemove": "Kaldır",
+        "essentials": {
+            "title": "Logo ve renk",
+            "line": "1. adımı bitirmek için logonuzu kaydedin.",
+            "info": "Logonuz müşterilerinizin uygulamasında, e-postalarında, tarayıcı sekmesinde ve ana ekranda görünür. Renginiz uygulamaya ve coworker baş harflerine uygulanır; açık ve koyu temada okunur kalacak şekilde ayarlanır."
+        },
+        "colors": {
+            "fromLogo": "Logonuzdan",
+            "others": "Diğer renkler",
+            "suggest": "Renklerini burada görmek için logonuzu ekleyin."
+        },
+        "fate": {
+            "none": "Müşterilerinizin uygulaması siyah beyaz kalır.",
+            "status": "Bu renk zaten {status, select, error {bir hatayı} waiting {yanıt bekleyen bir coworker'ı} other {çalışan bir coworker'ı}} ifade ediyor, bu yüzden yalnızca sohbet balonlarında kullanılır.",
+            "adjusted": "Üzerinde metin olan yerlerde okunur kalması için biraz ayarlarız."
+        },
+        "saved": "Marka kaydedildi.",
+        "savedNoLogo": "Kaydedildi. 1. adımı bitirmek için logonuzu ekleyin."
     },
     "domains": {
         "title": "Alan adları",
         "copyAddress": "Adresi kopyala",
-        "add": "Alan adı ekle",
         "status": {
-            "active": "Yayında"
+            "checking": "Denetleniyor",
+            "pending": "Bekliyor",
+            "fix": "Düzeltme gerekli",
+            "failed": "Denetlenemedi",
+            "taken": "Zaten kullanımda",
+            "live": "Canlı"
         },
         "record": {
             "type": "Tür",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Son kontrol: {time}",
         "check": "Şimdi kontrol et",
-        "copyPrompt": "Prompt'u kopyala",
+        "copyPrompt": "AI için kopyala",
         "prompt": "{domain} için bu DNS kayıtlarını, DNS'inin yönetildiği yere ekleyin. Her birini tam yazıldığı gibi oluşturun, TTL Auto. Cloudflare'de her kaydı DNS only yapın, asla Proxied yapmayın. Bölgeyle bitmeyen bir ad, o bölgeye göredir.\n\n{records}\n\nArdından her adın kendi değerini döndürdüğünü kontrol edin (dig +short TYPE NAME) ve hepsi döndürdüğünde bana haber verin.",
         "remove": "Kaldır",
         "removeConfirm": {
             "title": "{hostname} kaldırılsın mı?",
-            "description": "Müşterileriniz artık buradan giriş yapamaz. Varsayılan adres çalışmaya devam eder.",
-            "confirm": "Kaldır"
-        },
-        "dialog": {
-            "title": "Alan adı ekle",
-            "description": "Sahibi olduğunuz bir alan adının alt alan adı.",
-            "hostname": "Alan adı",
-            "invalid": "Bir alan adı girin, örneğin app.acme.com",
-            "apex": "Bir alt alan adı kullanın, örneğin app.{hostname}",
-            "submit": "Ekle"
+            "confirm": "Kaldır",
+            "app": "Müşterileriniz artık orada giriş yapamaz. {hostname} çalışmaya devam eder."
         },
         "problems": {
             "noRecord": "Henüz buraya işaret eden bir kayıt yok.",
-            "elsewhere": "Bu alan adı başka bir yere işaret ediyor.",
-            "noToken": "TXT kaydı eksik.",
-            "taken": "Bu alan adını başka biri daha önce doğruladı.",
-            "lookupFailed": "Bu alan adının DNS'i yanıt vermedi. Yeniden deneyeceğiz."
+            "elsewhere": "Alan adınız başka bir yeri gösteriyor. CNAME kaydını yukarıdaki değere ayarlayın.",
+            "noToken": "TXT kaydı eksik. Ekleyip tekrar denetleyin.",
+            "taken": "Bu alan adını önce başka bir hesap doğruladı. Başka bir alt alan adı seçin.",
+            "lookupFailed": "Alan adınızın DNS'i yanıt vermedi. Birkaç dakika sonra tekrar denetleyin."
         },
-        "signInAt": "Müşterilerinizin giriş adresi",
-        "moving": "{hostname} adresine taşınıyor",
-        "lost": "{hostname} artık buraya işaret etmiyor",
-        "included": "Dahil",
-        "alsoAnswers": "Diğer adresler",
+        "lost": {
+            "title": "{hostname} artık buraya yönlenmiyor",
+            "line": "24 saat daha çalışır durumda tutacağız. O zamana kadar CNAME'ini yeniden buraya yönlendirin; yoksa açılmaz ve müşterileriniz {hostname} üzerinden giriş yapar. Bu sırada e-postalardaki bağlantılar {hostname} adresine gider."
+        },
         "more": "{hostname} hakkında daha fazla",
-        "steps": {
-            "records": "Bu kayıtları alan adını satın aldığınız yere ekleyin",
-            "seen": "Buraya işaret ettiğini görüyoruz",
-            "https": "HTTPS üzerinden açılıyor"
-        },
         "pages": {
             "title": "Yayınlanan sayfalar",
-            "add": "Alan adınızı kullanın",
             "address": "sayfaniz.{hostname}",
             "shared": "Ortak alan adı",
             "own": "Alan adınız",
             "removeDescription": "Sayfalar ortak alan adına geri döner. Alan adınız altındaki bağlantıları çalışmaz olur.",
-            "dialog": {
-                "title": "Sayfaları alan adınız altında yayınlayın",
-                "description": "Müşterilerinizin yayınladığı her sayfa, bu alan adı altında kendi adresini alır.",
-                "domain": "Alan adı",
-                "invalid": "clients.acme-sites.com gibi bir alan adı girin",
-                "submit": "Alan adı ekle"
-            }
+            "info": "Müşterilerinizin coworker'larının yayımladığı sayfa ve dosyaların açıldığı yer, her biri kendi adresinde. Paylaşılmış bağlantılar yenisine yönlendirir. Uygulamanızınkinden farklı bir alan adı olmalı.",
+            "hint": "Uygulamanızdan farklı bir alan adında, örneğin yourbrand-sites.com.",
+            "invalid": "Bir alan adı girin, örneğin clients.yourbrand-sites.com."
         },
         "email": {
             "title": "E-postalar",
-            "add": "Alan adınızı kullanın",
             "shared": "Ortak adres",
             "own": "Alan adınız",
             "unavailable": "Gönderim alan adları burada kullanılamıyor.",
-            "moving": "{domain} üzerinden gönderim",
             "steps": {
                 "verified": "E-postalarınız {address} adresinden gönderilir"
             },
@@ -689,14 +698,10 @@
                 "records": "Kayıtlar henüz yok ya da doğru değil. Kontrol edip tekrar deneyin.",
                 "removed": "Bu alan adı artık gönderim için ayarlı değil. Kaldırıp yeniden ekleyin."
             },
-            "dialog": {
-                "title": "E-postaları alan adınızdan gönderin",
-                "description": "Müşterileriniz giriş kodlarını, davetleri ve uyarıları bu alan adından alır.",
-                "domain": "Alan adı",
-                "invalid": "mail.acme.com gibi bir alan adı girin",
-                "apex": "Bir alt alan adı kullanın, örneğin mail.{hostname}",
-                "submit": "Alan adı ekle"
-            }
+            "info": "Müşterilerinizin giriş kodları, davetleri ve uyarıları buradan gelir. Kendinizinkini ekleyene kadar kuruluşlar arasında paylaşılan, Rerun adını hiç anmayan bir adres kullanılır. Gönderen adı sizinki kalır, yanıtlar destek e-postanıza gider.",
+            "hint": "Giriş kodları, davetler ve uyarılar buradan gönderilir.",
+            "invalid": "Bir alan adı girin, örneğin mail.yourbrand.com.",
+            "apex": "Bir alt alan adı kullanın, örneğin mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Coworker adresleri",
@@ -704,7 +709,6 @@
             "shared": "Ortak alan adı",
             "own": "Alan adınız",
             "unavailable": "Kendi alan adlarınız burada kullanılamıyor.",
-            "moving": "{domain} alan adına geçiliyor",
             "steps": {
                 "verified": "Coworker'larınızın adresleri @{domain} ile biter"
             },
@@ -714,13 +718,78 @@
                 "removed": "Bu alan adı artık ayarlı değil. Kaldırıp yeniden ekleyin."
             },
             "dialog": {
-                "title": "Alan adınızda coworker adresleri",
-                "description": "Coworker'larınız bunun üzerinden e-posta alır ve gönderir.",
-                "domain": "Alan adı",
-                "invalid": "agents.acme.com gibi bir alan adı girin",
-                "apex": "Bir alt alan adı kullanın, örneğin agents.{hostname}",
-                "submit": "Alan adı ekle"
-            }
+                "domain": "Alan adı"
+            },
+            "info": "Müşterilerinizin her coworker'ının kendi e-posta adresi vardır. Kendi alan adınızda @ sonrası sizindir, öncesi aynı kalır; paylaşılan adrese gelen postalar yine ulaşır.",
+            "hint": "E-posta alan adınızdan ayrı, henüz posta almayan bir alt alan adı.",
+            "invalid": "Bir alan adı girin, örneğin agents.yourbrand.com.",
+            "apex": "Bir alt alan adı kullanın, örneğin agents.{hostname}."
+        },
+        "lead": "Müşterilerinizin açtığı adres ile e-posta ve sayfalarının geldiği yer.",
+        "card": "Kendi alan adınızı kullanın",
+        "info": "Müşterilerinizin uygulamasının, giriş sayfasının ve e-postalardaki bağlantıların adresi. {hostname}, Rerun adını hiç anmaz ve sizinkinin yanında çalışmaya devam eder.",
+        "use": "Alan adınızı kullanın",
+        "field": {
+            "label": "Alan adınız",
+            "empty": "Devam etmek için alan adınızı girin.",
+            "continue": "Devam et",
+            "connect": "Alan adını bağla"
+        },
+        "refusal": {
+            "invalid": "Bir alan adı girin, örneğin app.yourbrand.com.",
+            "apex": "Bir alt alan adı kullanın, örneğin app.{hostname}. Ana alan adınız web siteniz için boş kalır."
+        },
+        "noDomain": {
+            "ask": "Henüz alan adınız yok mu?",
+            "buy": "Herhangi bir kayıt firmasından satın alın. .com yılda yaklaşık 11 ile 23 dolar arasındadır.",
+            "keep": "Ya da {hostname} ile devam edip sonra bağlayın.",
+            "skip": "Şimdilik atla"
+        },
+        "setup": {
+            "enter": "Alan adınızı girin",
+            "records": "{count, plural, one {Bu kaydı alan adınızı yönettiğiniz yere ekleyin} other {Bu # kaydı alan adınızı yönettiğiniz yere ekleyin}}",
+            "recordsLine": "Her ad ve değeri DNS ayarlarınıza kopyalayın.",
+            "check": "Kayıtlarınızı denetleriz",
+            "checkLine": "7 gün boyunca her saat. İstediğiniz an Şimdi denetle'ye tıklayın.",
+            "live": "Canlı",
+            "liveLine": "Müşterileriniz {hostname} üzerinden giriş yapar."
+        },
+        "change": {
+            "action": "Değiştir",
+            "title": "{hostname} değiştirilsin mi?",
+            "description": "Yeni alan adınız yeni kayıtlar alır."
+        },
+        "cloudflareTip": "Cloudflare'de her kaydı Proxied değil, DNS only yapın.",
+        "checkedAgo": "Denetlendi: {ago}.",
+        "live": {
+            "title": "{hostname} yayında",
+            "line": "Müşterileriniz artık oradan giriş yapıyor. HTTPS bir dakika sürebilir.",
+            "defaultStays": "{hostname} de çalışmaya devam eder.",
+            "toast": "{hostname} yayında."
+        },
+        "handoff": {
+            "ask": "DNS'inizi başkası mı yönetiyor?",
+            "title": "Kayıtları gönderin",
+            "line": "Ekleyince Şimdi kontrol et’e tıklayın.",
+            "email": "E-posta adresi",
+            "send": "Gönder",
+            "copy": "Mesajı kopyala",
+            "subject": "{hostname} için DNS kayıtları",
+            "body": "Merhaba,\n\n{hostname} için şu DNS kayıtlarını ekleyebilir misiniz? Her birini aynen yazıldığı gibi oluşturun, TTL Auto. Cloudflare'de Proxied değil, DNS only yapın. DNS paneliniz Name alanında yalnızca alan adından önceki kısmı istiyorsa onu kullanın (örneğin app ve _verify.app).\n\n{records}\n\nTeşekkürler!"
+        },
+        "extras": {
+            "title": "Sayfalar, e-postalar ve coworker'lar için alan adları",
+            "show": "Göster",
+            "hide": "Gizle"
+        },
+        "others": {
+            "title": "Diğer uygulama alan adları",
+            "add": "Başka alan adı ekle"
+        },
+        "default": {
+            "title": "Varsayılan adres",
+            "line": "Kendi alan adınız olsa bile her zaman çalışır.",
+            "info": "Kuruluşunuzla birlikte verilir. Başka yerlerde de çalışan kişiler hep buradan giriş yapar. Alan adınızı açtıklarında buraya yönlendirilirler."
         }
     },
     "api": {

@@ -1,7 +1,8 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
-import { useRef, useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
@@ -9,16 +10,16 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ClipboardPasteIcon, DownloadIcon, EllipsisIcon, RotateCwIcon, UploadIcon } from '@/lib/icons'
 
+import { useMenuGuard } from '../frame/useMenuGuard'
 import { downloadTheme, readShadcnTheme, readThemeJson } from './theme-transfer'
 import type { ThemeDraftState } from './useThemeDraft'
 
-// `blockReason`: why the theme cannot be written now; only the export stays open.
-export function ThemeTransferMenu({ state, name, blockReason }: { state: ThemeDraftState; name: string; blockReason: string | null }) {
+export function ThemeTransferMenu({ state, name }: { state: ThemeDraftState; name: string }) {
     const t = useTranslations('organization.theme')
-    const file = useRef<HTMLInputElement>(null)
+    const { trigger, onSelect, onCloseAutoFocus } = useMenuGuard(state.held)
+    const [file, setFile] = useState<HTMLInputElement | null>(null)
     const [pasting, setPasting] = useState(false)
     const [pasted, setPasted] = useState('')
     const [pasteInvalid, setPasteInvalid] = useState(false)
@@ -29,17 +30,14 @@ export function ThemeTransferMenu({ state, name, blockReason }: { state: ThemeDr
         input.value = ''
         if (!picked) return
         const theme = readThemeJson(await picked.text())
-        if (theme) state.replace(theme)
-        else toast.error(t('transfer.importInvalid'))
+        if (!theme) return toast.error(t('transfer.importInvalid'))
+        track('brand_theme_transfer', { action: 'import' })
+        state.replace(theme)
     }
-    const writing = (item: ReactNode) => (
-        <TooltipDisabledReason reason={blockReason ?? undefined} side="left" className="flex">
-            {item}
-        </TooltipDisabledReason>
-    )
     const applyPaste = () => {
         const sides = readShadcnTheme(pasted)
         if (!sides) return setPasteInvalid(true)
+        track('brand_theme_transfer', { action: 'import' })
         state.replace({ ...state.draft, ...sides })
         setPasting(false)
         setPasted('')
@@ -47,40 +45,39 @@ export function ThemeTransferMenu({ state, name, blockReason }: { state: ThemeDr
 
     return (
         <>
-            <input ref={file} type="file" accept="application/json,.json" hidden onChange={event => void importFile(event.currentTarget)} />
+            <input ref={setFile} type="file" accept="application/json,.json" hidden onChange={event => void importFile(event.currentTarget)} />
             <Popover open={pasting} onOpenChange={setPasting}>
                 <DropdownMenu>
                     <PopoverAnchor asChild>
                         <DropdownMenuTrigger asChild>
-                            <Button type="button" variant="outline" size="icon" aria-label={t('transfer.menu')}>
+                            <Button ref={trigger} type="button" variant="outline" size="icon" aria-label={t('transfer.menu')}>
                                 <EllipsisIcon />
                             </Button>
                         </DropdownMenuTrigger>
                     </PopoverAnchor>
-                    <DropdownMenuContent align="end">
-                        {writing(
-                            <DropdownMenuItem disabled={!!blockReason} onSelect={() => file.current?.click()} className="flex-1">
-                                <UploadIcon />
-                                {t('transfer.importJson')}
-                            </DropdownMenuItem>,
-                        )}
-                        {writing(
-                            <DropdownMenuItem disabled={!!blockReason} onSelect={() => setPasting(true)} className="flex-1">
-                                <ClipboardPasteIcon />
-                                {t('transfer.pasteShadcn')}
-                            </DropdownMenuItem>,
-                        )}
-                        <DropdownMenuItem onSelect={() => downloadTheme(state.draft, name)}>
+                    <DropdownMenuContent align="end" onCloseAutoFocus={onCloseAutoFocus}>
+                        <DropdownMenuItem onSelect={onSelect(() => file?.click())}>
+                            <UploadIcon />
+                            {t('transfer.importJson')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={onSelect(() => setPasting(true))}>
+                            <ClipboardPasteIcon />
+                            {t('transfer.pasteShadcn')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                            onSelect={() => {
+                                track('brand_theme_transfer', { action: 'export' })
+                                downloadTheme(state.draft, name)
+                            }}
+                        >
                             <DownloadIcon />
                             {t('transfer.export')}
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        {writing(
-                            <DropdownMenuItem disabled={!!blockReason} onSelect={() => setResetting(true)} className="flex-1">
-                                <RotateCwIcon />
-                                {t('resetAll')}
-                            </DropdownMenuItem>,
-                        )}
+                        <DropdownMenuItem onSelect={onSelect(() => setResetting(true))}>
+                            <RotateCwIcon />
+                            {t('resetAll')}
+                        </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
                 <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] space-y-3">

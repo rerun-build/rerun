@@ -1,11 +1,27 @@
 'use client'
 
-import { THEME_VARIABLES, isThemeValue, themeWarnings, type OrganizationTheme, type ThemeFont, type ThemeFontRole, type ThemeMode, type ThemeWarning } from '@rerun/contracts'
+import { THEME_VARIABLES, isThemeValue, themeWarnings, type OrganizationTheme, type ThemeFont, type ThemeFontRole, type ThemeGroup, type ThemeMode, type ThemeWarning } from '@rerun/contracts'
 import { useEffect, useMemo, useState } from 'react'
 
 import type { ThemeFontFiles } from '@/ee/services/organization-theme.service'
 
+import type { WriteGuard } from '../frame/WriteGuard'
+
 export const THEME_MODES: readonly ThemeMode[] = ['light', 'dark']
+
+export const SHAPE_GROUPS: readonly ThemeGroup[] = ['radius', 'shadows']
+
+// The tabs of the editor a save changes.
+export function changedSections(saved: OrganizationTheme, next: OrganizationTheme) {
+    const moved = THEME_VARIABLES.filter(({ name }) => THEME_MODES.some(mode => saved[mode][name] !== next[mode][name]))
+    const differ = (part: 'fonts' | 'css') => JSON.stringify(saved[part]) !== JSON.stringify(next[part])
+    return [
+        ...(moved.some(({ group }) => !SHAPE_GROUPS.includes(group)) ? (['colors'] as const) : []),
+        ...(differ('fonts') ? (['fonts'] as const) : []),
+        ...(moved.some(({ group }) => SHAPE_GROUPS.includes(group)) ? (['shape'] as const) : []),
+        ...(differ('css') ? (['advanced_css'] as const) : []),
+    ]
+}
 
 export type ThemeDefaults = Record<ThemeMode, Record<string, string>>
 
@@ -26,7 +42,8 @@ function readDefaults(): ThemeDefaults {
     return defaults
 }
 
-export function useThemeDraft(saved: OrganizationTheme) {
+// `held`: what its controls go through, for a person who may not change it.
+export function useThemeDraft(saved: OrganizationTheme, held: WriteGuard) {
     const [draft, setDraft] = useState(saved)
     const [files, setFiles] = useState<ThemeFontFiles>({})
     const [defaults, setDefaults] = useState<ThemeDefaults | null>(null)
@@ -80,6 +97,7 @@ export function useThemeDraft(saved: OrganizationTheme) {
     )
 
     return {
+        held,
         draft,
         files,
         defaults,

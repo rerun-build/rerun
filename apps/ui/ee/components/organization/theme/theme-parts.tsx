@@ -54,7 +54,7 @@ export function ValueCell({ state, mode, variable, compact = false }: { state: T
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <button type="button" aria-label={t('edit', { name: `${label(variable.name)} (${t(mode)})` })} className={cn('group/value flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-1.5 text-start text-xs transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', compact && 'h-8 w-auto px-1')}>
+                <button type="button" onClick={state.held.guard(() => {})} aria-label={t('edit', { name: `${label(variable.name)} (${t(mode)})` })} className={cn('group/value flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-1.5 text-start text-xs transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', compact && 'h-8 w-auto px-1')}>
                     {variable.kind === 'color' && <Swatch value={value} />}
                     {!compact && <span className={cn('min-w-0 flex-1 truncate font-mono', changed ? 'text-foreground' : 'text-muted-foreground')}>{value || '—'}</span>}
                     {changed && <span aria-label={t('changed')} className="size-1.5 shrink-0 rounded-full bg-brand" />}
@@ -148,7 +148,7 @@ export function CssPanel({ state }: { state: ThemeDraftState }) {
                 <AlertDescription>{t('risk')}</AlertDescription>
             </Alert>
             <Field label={t('title')} htmlFor="theme-css" helperText={t('hint', { max: THEME_CSS_MAX_LENGTH })}>
-                <Textarea id="theme-css" value={state.draft.css} placeholder={CSS_PLACEHOLDER} spellCheck={false} rows={12} onChange={event => state.setCss(event.target.value)} className="font-mono text-xs" />
+                <Textarea id="theme-css" value={state.draft.css} placeholder={CSS_PLACEHOLDER} spellCheck={false} rows={12} onChange={event => state.setCss(event.target.value)} className="font-mono text-xs" {...state.held.field} />
             </Field>
         </div>
     )

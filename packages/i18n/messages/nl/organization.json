@@ -507,10 +507,7 @@
         "name": "Naam",
         "nameInvalid": "1 tot 40 tekens, zonder {list}",
         "icon": "Icoon",
-        "iconHint": "Vierkant, 512 px of groter, met een eigen achtergrond.",
-        "iconUpload": "Icoon uploaden",
         "iconReplace": "Vervangen",
-        "previewSurface": "Getoond scherm",
         "wordmark": {
             "upload": "Uploaden",
             "remove": "Verwijderen",
@@ -539,21 +536,20 @@
                     "description": "Het wachtwoord van elke klant wordt gewist.",
                     "confirm": "Uitschakelen"
                 }
-            }
+            },
+            "info": "Wat de helft van de inlogpagina naast het formulier vult. Schermen smaller dan 1024 px tonen alleen het formulier."
         },
         "iconProblems": {
-            "type": "Gebruik PNG, JPEG, SVG of WebP",
-            "notSquare": "Deze afbeelding is {width} × {height} px: hij moet vierkant zijn",
-            "tooSmall": "Deze afbeelding is {width} px breed: er is 512 px of meer nodig",
-            "tooLarge": "Deze afbeelding is groter dan 8 MB",
-            "unreadable": "Deze afbeelding kon niet worden gelezen"
+            "type": "Gebruik een PNG-, JPEG-, SVG- of WebP-afbeelding.",
+            "notSquare": "Deze afbeelding is {width} × {height} px. Gebruik een vierkante.",
+            "tooSmall": "Deze afbeelding is {width} px breed. Gebruik er een van 512 px of meer.",
+            "tooLarge": "Deze afbeelding is groter dan 8 MB. Gebruik een kleinere.",
+            "unreadable": "Onleesbaar. Probeer een ander bestand."
         },
         "color": "Kleur",
-        "colorPicker": "Kies een kleur",
         "colorClear": "Geen kleur",
         "colorHint": "Aangepast zodat hij leesbaar blijft. Zonder kleur is de app zwart-wit.",
         "colorInvalid": "Gebruik een hexkleur, zoals #1668E3",
-        "guarded": "Deze kleur betekent al {status, select, error {een fout} waiting {een coworker die op antwoord wacht} other {een coworker aan het werk}}, dus alleen de chatbubbel krijgt hem.",
         "support": "Support-e-mail",
         "supportPlaceholder": "support@bedrijf.nl",
         "supportHint": "Waar je klanten schrijven voor hulp.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Gebruik een volledig adres dat begint met https://",
         "leave": {
             "title": "Verlaten zonder opslaan?",
-            "description": "Je wijzigingen aan het merk gaan verloren.",
+            "description": "Je wijzigingen gaan verloren.",
             "confirm": "Verlaten",
             "stay": "Blijven"
         },
-        "identity": "Identiteit",
-        "contact": "Contact",
-        "legal": "Juridisch",
-        "billing": "Facturatie",
+        "identity": {
+            "title": "Naam en logo in de app",
+            "info": "De naam die je klanten zien in de app, de e-mails en de berichten van hun coworkers. Een volledig logo vervangt het icoon en de naam bovenaan de app, op de inlogpagina en in de mobiele app."
+        },
+        "contact": {
+            "title": "Supportmail en helpcentrum",
+            "info": "Waar je klanten om hulp vragen: antwoorden op de e-mails van de app, Contact met support in de mobiele app en waar de coworkers naar verwijzen. Zonder eigen helpcentrum opent de Docs-link het centrum op jouw adres, onder jouw merk."
+        },
+        "legal": {
+            "title": "Juridisch en betaling",
+            "info": "De mobiele app opent je voorwaarden en privacybeleid. De admins van je klanten vinden de betaalpagina onder Facturatie in hun workspace-instellingen, en als Betalen wanneer je hun workspace pauzeert; zonder die pagina zien ze alleen Contact."
+        },
         "compare": {
             "light": "Licht",
             "dark": "Donker",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} is geen PNG-, JPEG- of WebP-afbeelding.",
                 "tooLarge": "{name} is groter dan {max} MB."
-            }
+            },
+            "info": "De afbeeldingen waaruit je klanten kiezen voor hun coworkers, in plaats van de figuren van Rerun. Een coworker zonder afbeelding toont zijn initialen op jouw kleur.",
+            "chiefOfStaffInfo": "De assistent die de coworkers van een workspace maakt en beheert, onder jouw naam. Hij staat uit tot je hem aanzet in Toegang; deze afbeelding vervangt zijn bol overal waar hij aanstaat."
         },
         "themeLink": {
             "title": "Thema",
             "description": "Elke kleur, lettertype en hoek van de app, in licht en donker.",
             "open": "Thema bewerken"
-        }
+        },
+        "lead": "Je logo en kleur, zoals je klanten ze in hun app zien.",
+        "logoHint": "Vierkante PNG, JPEG, SVG of WebP, 512 px of meer.",
+        "logoRemove": "Verwijderen",
+        "essentials": {
+            "title": "Logo en kleur",
+            "line": "Sla je logo op om stap 1 af te ronden.",
+            "info": "Je logo staat in de app van je klanten, de e-mails, het browsertabblad en op een beginscherm. Je kleur kleedt de app en de initialen van je coworkers, aangepast zodat ze leesbaar blijft in licht en donker."
+        },
+        "colors": {
+            "fromLogo": "Uit je logo",
+            "others": "Andere kleuren",
+            "suggest": "Voeg je logo toe om hier de kleuren te zien."
+        },
+        "fate": {
+            "none": "De app van je klanten blijft zwart-wit.",
+            "status": "Deze kleur betekent al {status, select, error {een fout} waiting {een coworker die op antwoord wacht} other {een coworker aan het werk}}, dus alleen de chatballonnen gebruiken haar.",
+            "adjusted": "We passen haar iets aan waar er tekst op staat, zodat die leesbaar blijft."
+        },
+        "saved": "Merk opgeslagen.",
+        "savedNoLogo": "Opgeslagen. Voeg je logo toe om stap 1 af te ronden."
     },
     "domains": {
         "title": "Domeinen",
         "copyAddress": "Adres kopiëren",
-        "add": "Domein toevoegen",
         "status": {
-            "active": "Live"
+            "checking": "Controleren",
+            "pending": "In afwachting",
+            "fix": "Moet hersteld worden",
+            "failed": "Controle mislukt",
+            "taken": "Al in gebruik",
+            "live": "Live"
         },
         "record": {
             "type": "Type",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Laatste controle: {time}",
         "check": "Nu controleren",
-        "copyPrompt": "Prompt kopiëren",
+        "copyPrompt": "Kopiëren voor je AI",
         "prompt": "Voeg deze DNS-records voor {domain} toe waar de DNS ervan beheerd wordt. Maak elk record precies zoals het geschreven staat, TTL Auto. Zet in Cloudflare elk record op DNS only, nooit Proxied. Een naam die niet op de zone eindigt, is relatief ten opzichte ervan.\n\n{records}\n\nControleer daarna of elke naam zijn waarde teruggeeft (dig +short TYPE NAME), en laat het me weten zodra ze dat allemaal doen.",
         "remove": "Verwijderen",
         "removeConfirm": {
             "title": "{hostname} verwijderen?",
-            "description": "Je klanten kunnen daar niet meer inloggen. Het standaardadres blijft werken.",
-            "confirm": "Verwijderen"
-        },
-        "dialog": {
-            "title": "Domein toevoegen",
-            "description": "Een subdomein van een domein dat je bezit.",
-            "hostname": "Domein",
-            "invalid": "Vul een domein in, zoals app.acme.com",
-            "apex": "Gebruik een subdomein, zoals app.{hostname}",
-            "submit": "Domein toevoegen"
+            "confirm": "Verwijderen",
+            "app": "Je klanten kunnen daar niet meer inloggen. {hostname} blijft werken."
         },
         "problems": {
             "noRecord": "Er wijst nog geen record hierheen.",
-            "elsewhere": "Dit domein wijst ergens anders heen.",
-            "noToken": "Het TXT-record ontbreekt.",
-            "taken": "Iemand anders heeft dit domein eerder bevestigd.",
-            "lookupFailed": "De DNS van dit domein gaf geen antwoord. We proberen het opnieuw."
+            "elsewhere": "Je domein wijst ergens anders heen. Stel de CNAME in op de waarde hierboven.",
+            "noToken": "Het TXT-record ontbreekt. Voeg het toe en controleer opnieuw.",
+            "taken": "Een ander account heeft dit domein eerst geverifieerd. Kies een ander subdomein.",
+            "lookupFailed": "De DNS van je domein antwoordde niet. Controleer over een paar minuten opnieuw."
         },
-        "signInAt": "Je klanten loggen in op",
-        "moving": "Verhuizen naar {hostname}",
-        "lost": "{hostname} wijst niet meer hierheen",
-        "included": "Inbegrepen",
-        "alsoAnswers": "Reageert ook op",
+        "lost": {
+            "title": "{hostname} wijst niet meer hierheen",
+            "line": "We houden het 24 uur werkend. Wijs de CNAME vóór die tijd weer hierheen, anders opent het niet meer en loggen je klanten in op {hostname}. Intussen linken e-mails naar {hostname}."
+        },
         "more": "Meer over {hostname}",
-        "steps": {
-            "records": "Voeg deze records toe waar je het domein hebt gekocht",
-            "seen": "We zien dat het hierheen wijst",
-            "https": "Het opent via HTTPS"
-        },
         "pages": {
             "title": "Gepubliceerde pagina's",
-            "add": "Je domein gebruiken",
             "address": "jouw-pagina.{hostname}",
             "shared": "Gedeeld domein",
             "own": "Je domein",
             "removeDescription": "Pagina's gaan terug naar het gedeelde domein. Hun links onder je domein werken dan niet meer.",
-            "dialog": {
-                "title": "Pagina's publiceren onder je domein",
-                "description": "Elke pagina die je klanten publiceren krijgt onder dit domein een eigen adres.",
-                "domain": "Domein",
-                "invalid": "Vul een domein in, zoals clients.acme-sites.com",
-                "submit": "Domein toevoegen"
-            }
+            "info": "Waar de pagina's en bestanden openen die de coworkers van je klanten publiceren, elk onder een eigen adres. Al gedeelde links sturen bezoekers door naar het nieuwe. Het moet een ander domein zijn dan dat van je app.",
+            "hint": "Op een ander domein dan je app, zoals yourbrand-sites.com.",
+            "invalid": "Vul een domein in, zoals clients.yourbrand-sites.com."
         },
         "email": {
             "title": "E-mails",
-            "add": "Je domein gebruiken",
             "shared": "Gedeeld adres",
             "own": "Je domein",
             "unavailable": "Verzenddomeinen zijn hier niet beschikbaar.",
-            "moving": "Verzenden vanaf {domain}",
             "steps": {
                 "verified": "Je e-mails gaan weg vanaf {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "De records staan er nog niet, of niet goed. Controleer ze en probeer het opnieuw.",
                 "removed": "Dit domein is niet meer ingesteld voor verzenden. Verwijder het en voeg het opnieuw toe."
             },
-            "dialog": {
-                "title": "E-mails versturen vanaf je domein",
-                "description": "Je klanten ontvangen inlogcodes, uitnodigingen en meldingen vanaf dit domein.",
-                "domain": "Domein",
-                "invalid": "Vul een domein in, zoals mail.acme.com",
-                "apex": "Gebruik een subdomein, zoals mail.{hostname}",
-                "submit": "Domein toevoegen"
-            }
+            "info": "Waar de inlogcodes, uitnodigingen en meldingen die je klanten krijgen vandaan komen. Tot je de jouwe toevoegt: een adres dat organisaties delen en dat Rerun nooit noemt. Je naam blijft de afzender en antwoorden gaan naar je supportmail.",
+            "hint": "Inlogcodes, uitnodigingen en meldingen worden ervandaan verstuurd.",
+            "invalid": "Vul een domein in, zoals mail.yourbrand.com.",
+            "apex": "Gebruik een subdomein, zoals mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Coworker-adressen",
@@ -704,7 +709,6 @@
             "shared": "Gedeeld domein",
             "own": "Je domein",
             "unavailable": "Eigen domeinen zijn hier niet beschikbaar.",
-            "moving": "Verhuizen naar {domain}",
             "steps": {
                 "verified": "De adressen van je coworkers eindigen op @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Dit domein is niet meer ingesteld. Verwijder het en voeg het opnieuw toe."
             },
             "dialog": {
-                "title": "Coworker-adressen op je domein",
-                "description": "Je coworkers ontvangen en versturen e-mail via dit domein.",
-                "domain": "Domein",
-                "invalid": "Vul een domein in, zoals agents.acme.com",
-                "apex": "Gebruik een subdomein, zoals agents.{hostname}",
-                "submit": "Domein toevoegen"
-            }
+                "domain": "Domein"
+            },
+            "info": "Elke coworker van je klanten heeft een eigen e-mailadres. Op jouw domein is het deel na de @ van jou en blijft het deel ervoor gelijk; mail naar het gedeelde adres komt nog steeds aan.",
+            "hint": "Een subdomein dat nog geen mail ontvangt, los van je e-maildomein.",
+            "invalid": "Vul een domein in, zoals agents.yourbrand.com.",
+            "apex": "Gebruik een subdomein, zoals agents.{hostname}."
+        },
+        "lead": "Het adres dat je klanten openen en waar hun e-mails en pagina's vandaan komen.",
+        "card": "Je eigen domein gebruiken",
+        "info": "Het adres van de app van je klanten en de inlogpagina, waar hun e-mails ook naar linken. {hostname} noemt Rerun nooit en blijft naast dat van jou werken.",
+        "use": "Je domein gebruiken",
+        "field": {
+            "label": "Je domein",
+            "empty": "Vul je domein in om door te gaan.",
+            "continue": "Doorgaan",
+            "connect": "Domein koppelen"
+        },
+        "refusal": {
+            "invalid": "Vul een domein in, zoals app.yourbrand.com.",
+            "apex": "Gebruik een subdomein, zoals app.{hostname}. Je hoofddomein blijft vrij voor je website."
+        },
+        "noDomain": {
+            "ask": "Nog geen domein?",
+            "buy": "Koop er een bij een domeinregistrar. Een .com kost ongeveer $11 tot $23 per jaar.",
+            "keep": "Of houd {hostname} en koppel er later een.",
+            "skip": "Nu overslaan"
+        },
+        "setup": {
+            "enter": "Vul je domein in",
+            "records": "{count, plural, one {Voeg dit record toe waar je je domein beheert} other {Voeg deze # records toe waar je je domein beheert}}",
+            "recordsLine": "Kopieer elke naam en waarde naar je DNS-instellingen.",
+            "check": "Wij controleren je records",
+            "checkLine": "7 dagen lang elk uur. Klik altijd op Nu controleren.",
+            "live": "Live",
+            "liveLine": "Je klanten loggen in op {hostname}."
+        },
+        "change": {
+            "action": "Wijzigen",
+            "title": "{hostname} wijzigen?",
+            "description": "Je volgende domein krijgt nieuwe records."
+        },
+        "cloudflareTip": "Zet in Cloudflare elk record op DNS only, niet Proxied.",
+        "checkedAgo": "{ago} gecontroleerd.",
+        "live": {
+            "title": "{hostname} is live",
+            "line": "Je klanten loggen er nu in. HTTPS kan een minuut duren.",
+            "defaultStays": "{hostname} werkt ook nog.",
+            "toast": "{hostname} is live."
+        },
+        "handoff": {
+            "ask": "Beheert iemand anders je DNS?",
+            "title": "Stuur de records door",
+            "line": "Zijn ze toegevoegd, klik dan op Nu controleren.",
+            "email": "Hun e-mailadres",
+            "send": "Versturen",
+            "copy": "Bericht kopiëren",
+            "subject": "DNS-records voor {hostname}",
+            "body": "Hoi,\n\nKun je deze DNS-records voor {hostname} toevoegen? Maak elk record precies zo aan, TTL Auto. Zet ze in Cloudflare op DNS only, niet Proxied. Als je DNS-paneel bij Name alleen het deel vóór het domein wil, gebruik dat (bijvoorbeeld app en _verify.app).\n\n{records}\n\nBedankt!"
+        },
+        "extras": {
+            "title": "Domeinen voor pagina's, e-mails en coworkers",
+            "show": "Tonen",
+            "hide": "Verbergen"
+        },
+        "others": {
+            "title": "Andere app-domeinen",
+            "add": "Nog een domein toevoegen"
+        },
+        "default": {
+            "title": "Standaardadres",
+            "line": "Werkt altijd, ook met je eigen domein.",
+            "info": "Krijg je bij je organisatie. Mensen die ook elders werken, loggen altijd hier in. Wie je domein opent, komt hier uit."
         }
     },
     "api": {
@@ -876,7 +945,7 @@
             "cards": "Kaarten",
             "cardTitle": "Maandafsluiting",
             "cardBody": "Ledger heeft 214 transacties afgestemd.",
-            "credit": "Gebruikt tegoed",
+            "credit": "Gebruikte credits",
             "statuses": "Statussen",
             "done": "Klaar",
             "working": "Aan het werk",

@@ -507,10 +507,7 @@
         "name": "Nazwa",
         "nameInvalid": "Od 1 do 40 znaków, bez {list}",
         "icon": "Ikona",
-        "iconHint": "Kwadrat, co najmniej 512 px, z własnym tłem.",
-        "iconUpload": "Prześlij ikonę",
         "iconReplace": "Zastąp",
-        "previewSurface": "Pokazywany ekran",
         "wordmark": {
             "upload": "Prześlij",
             "remove": "Usuń",
@@ -539,21 +536,20 @@
                     "description": "Hasła wszystkich klientów zostaną usunięte.",
                     "confirm": "Wyłącz"
                 }
-            }
+            },
+            "info": "Co wypełnia połowę strony logowania obok formularza. Ekrany węższe niż 1024 px pokazują sam formularz."
         },
         "iconProblems": {
-            "type": "Użyj obrazu PNG, JPEG, SVG lub WebP",
-            "notSquare": "Ten obraz ma {width} × {height} px: musi być kwadratem",
-            "tooSmall": "Ten obraz ma {width} px szerokości: potrzeba co najmniej 512 px",
-            "tooLarge": "Ten obraz ma ponad 8 MB",
-            "unreadable": "Nie udało się odczytać tego obrazu"
+            "type": "Użyj obrazu PNG, JPEG, SVG lub WebP.",
+            "notSquare": "Ten obraz ma {width} × {height} px. Użyj kwadratowego.",
+            "tooSmall": "Ten obraz ma {width} px szerokości. Użyj co najmniej 512 px.",
+            "tooLarge": "Ten obraz ma ponad 8 MB. Użyj mniejszego.",
+            "unreadable": "Nie można odczytać obrazu. Spróbuj innego pliku."
         },
         "color": "Kolor",
-        "colorPicker": "Wybierz kolor",
         "colorClear": "Bez koloru",
         "colorHint": "Dopasowujemy go, aby był czytelny. Bez koloru aplikacja jest czarno-biała.",
         "colorInvalid": "Użyj koloru hex, np. #1668E3",
-        "guarded": "Ten kolor oznacza już {status, select, error {błąd} waiting {coworkera czekającego na odpowiedź} other {coworkera przy pracy}}, więc ma go tylko dymek czatu.",
         "support": "E-mail pomocy",
         "supportPlaceholder": "pomoc@firma.pl",
         "supportHint": "Tu klienci piszą po pomoc.",
@@ -566,14 +562,22 @@
         "urlInvalid": "Podaj pełny adres zaczynający się od https://",
         "leave": {
             "title": "Wyjść bez zapisywania?",
-            "description": "Zmiany w marce przepadną.",
+            "description": "Zmiany przepadną.",
             "confirm": "Wyjdź",
             "stay": "Zostań"
         },
-        "identity": "Tożsamość",
-        "contact": "Kontakt",
-        "legal": "Kwestie prawne",
-        "billing": "Płatności",
+        "identity": {
+            "title": "Nazwa i logo w aplikacji",
+            "info": "Nazwa, którą klienci widzą w aplikacji, e-mailach i wiadomościach coworkerów. Pełne logo zastępuje ikonę i nazwę u góry aplikacji, na stronie logowania i w aplikacji mobilnej."
+        },
+        "contact": {
+            "title": "E-mail pomocy i centrum pomocy",
+            "info": "Gdzie klienci piszą o pomoc: odpowiedzi na e-maile aplikacji, Kontakt z pomocą w aplikacji mobilnej i adres, który podają coworkerzy. Bez własnego centrum pomocy link Dokumentacja otwiera tę pod twoim adresem i marką."
+        },
+        "legal": {
+            "title": "Informacje prawne i płatność",
+            "info": "Aplikacja mobilna otwiera twój regulamin i politykę prywatności. Admini klientów znajdują stronę płatności w Płatnościach w ustawieniach workspace oraz pod Zapłać, gdy wstrzymasz ich workspace. Bez niej widzą tylko Kontakt."
+        },
         "compare": {
             "light": "Jasny",
             "dark": "Ciemny",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "Plik {name} nie jest obrazem PNG, JPEG ani WebP.",
                 "tooLarge": "Plik {name} ma ponad {max} MB."
-            }
+            },
+            "info": "Obrazy do wyboru dla coworkerów klientów zamiast postaci Rerun. Coworker bez obrazu pokazuje inicjały na twoim kolorze.",
+            "chiefOfStaffInfo": "Asystent, który tworzy i prowadzi coworkerów workspace pod twoją nazwą. Jest wyłączony, dopóki nie włączysz go w Dostępie; ten obraz zastępuje jego kulę wszędzie, gdzie jest aktywny."
         },
         "themeLink": {
             "title": "Motyw",
             "description": "Wszystkie kolory, czcionki i zaokrąglenia aplikacji, w wersji jasnej i ciemnej.",
             "open": "Edytuj motyw"
-        }
+        },
+        "lead": "Logo i kolor, tak jak klienci widzą je w swojej aplikacji.",
+        "logoHint": "Kwadratowy PNG, JPEG, SVG lub WebP, min. 512 px.",
+        "logoRemove": "Usuń",
+        "essentials": {
+            "title": "Logo i kolor",
+            "line": "Zapisz logo, aby ukończyć krok 1.",
+            "info": "Logo widać w aplikacji klientów, e-mailach, karcie przeglądarki i na ekranie głównym. Kolor zdobi aplikację i inicjały coworkerów, dopasowany, by był czytelny w jasnym i ciemnym motywie."
+        },
+        "colors": {
+            "fromLogo": "Z twojego logo",
+            "others": "Inne kolory",
+            "suggest": "Dodaj logo, aby zobaczyć tu jego kolory."
+        },
+        "fate": {
+            "none": "Aplikacja klientów pozostaje czarno-biała.",
+            "status": "Ten kolor oznacza już {status, select, error {błąd} waiting {coworkera czekającego na odpowiedź} other {coworkera w pracy}}, więc używają go tylko dymki czatu.",
+            "adjusted": "Tam, gdzie jest na nim tekst, lekko go dopasujemy, by był czytelny."
+        },
+        "saved": "Zapisano markę.",
+        "savedNoLogo": "Zapisano. Dodaj logo, aby ukończyć krok 1."
     },
     "domains": {
         "title": "Domeny",
         "copyAddress": "Kopiuj adres",
-        "add": "Dodaj domenę",
         "status": {
-            "active": "Działa"
+            "checking": "Sprawdzanie",
+            "pending": "Oczekuje",
+            "fix": "Wymaga poprawki",
+            "failed": "Nie udało się sprawdzić",
+            "taken": "Już w użyciu",
+            "live": "Na żywo"
         },
         "record": {
             "type": "Typ",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "Ostatnie sprawdzenie: {time}",
         "check": "Sprawdź teraz",
-        "copyPrompt": "Kopiuj prompt",
+        "copyPrompt": "Kopiuj dla AI",
         "prompt": "Dodaj te rekordy DNS dla domeny {domain} tam, gdzie zarządzany jest jej DNS. Utwórz każdy dokładnie tak, jak zapisano, TTL Auto. W Cloudflare ustaw każdy rekord na DNS only, nigdy Proxied. Nazwa, która nie kończy się nazwą strefy, jest względem niej względna.\n\n{records}\n\nNastępnie sprawdź, czy każda nazwa zwraca swoją wartość (dig +short TYPE NAME), i daj mi znać, gdy wszystkie będą się zgadzać.",
         "remove": "Usuń",
         "removeConfirm": {
             "title": "Usunąć: {hostname}?",
-            "description": "Klienci nie będą mogli się tam logować. Domyślny adres działa nadal.",
-            "confirm": "Usuń"
-        },
-        "dialog": {
-            "title": "Dodaj domenę",
-            "description": "Subdomena domeny, którą posiadasz.",
-            "hostname": "Domena",
-            "invalid": "Podaj domenę, np. app.acme.com",
-            "apex": "Użyj subdomeny, np. app.{hostname}",
-            "submit": "Dodaj domenę"
+            "confirm": "Usuń",
+            "app": "Klienci nie będą mogli się tam logować. {hostname} nadal działa."
         },
         "problems": {
             "noRecord": "Żaden rekord jeszcze tu nie wskazuje.",
-            "elsewhere": "Ta domena wskazuje gdzie indziej.",
-            "noToken": "Brakuje rekordu TXT.",
-            "taken": "Ktoś inny wcześniej potwierdził tę domenę.",
-            "lookupFailed": "DNS tej domeny nie odpowiedział. Spróbujemy ponownie."
+            "elsewhere": "Domena wskazuje gdzie indziej. Ustaw jej CNAME na wartość powyżej.",
+            "noToken": "Brakuje rekordu TXT. Dodaj go i sprawdź ponownie.",
+            "taken": "Inne konto zweryfikowało tę domenę jako pierwsze. Wybierz inną subdomenę.",
+            "lookupFailed": "DNS domeny nie odpowiada. Sprawdź ponownie za kilka minut."
         },
-        "signInAt": "Klienci logują się pod adresem",
-        "moving": "Przenoszenie na {hostname}",
-        "lost": "{hostname} przestała wskazywać tutaj",
-        "included": "W cenie",
-        "alsoAnswers": "Działa też pod",
+        "lost": {
+            "title": "{hostname} nie wskazuje już tutaj",
+            "line": "Utrzymujemy ją jeszcze 24 godziny. Ustaw jej CNAME tutaj przed upływem tego czasu, inaczej przestanie się otwierać, a klienci będą logować się na {hostname}. Na razie e-maile prowadzą na {hostname}."
+        },
         "more": "Więcej o {hostname}",
-        "steps": {
-            "records": "Dodaj te rekordy tam, gdzie kupiono domenę",
-            "seen": "Widzimy, że wskazuje tutaj",
-            "https": "Otwiera się przez HTTPS"
-        },
         "pages": {
             "title": "Opublikowane strony",
-            "add": "Użyj własnej domeny",
             "address": "twoja-strona.{hostname}",
             "shared": "Wspólna domena",
             "own": "Twoja domena",
             "removeDescription": "Strony wrócą na wspólną domenę. Ich linki w twojej domenie przestaną działać.",
-            "dialog": {
-                "title": "Publikuj strony pod własną domeną",
-                "description": "Każda strona opublikowana przez klientów dostaje pod nią własny adres.",
-                "domain": "Domena",
-                "invalid": "Podaj domenę, np. clients.acme-sites.com",
-                "submit": "Dodaj domenę"
-            }
+            "info": "Gdzie otwierają się strony i pliki publikowane przez coworkerów klientów, każde pod własnym adresem. Udostępnione już linki przekierują na nowy. Musi to być domena inna niż domena aplikacji.",
+            "hint": "Inna domena niż aplikacji, np. yourbrand-sites.com.",
+            "invalid": "Wpisz domenę, np. clients.yourbrand-sites.com."
         },
         "email": {
             "title": "E-maile",
-            "add": "Użyj własnej domeny",
             "shared": "Wspólny adres",
             "own": "Twoja domena",
             "unavailable": "Domeny do wysyłki nie są tu dostępne.",
-            "moving": "Wysyłka z {domain}",
             "steps": {
                 "verified": "Twoje e-maile wychodzą z adresu {address}"
             },
@@ -689,14 +698,10 @@
                 "records": "Rekordów jeszcze nie ma albo są błędne. Sprawdź je i spróbuj ponownie.",
                 "removed": "Ta domena nie jest już skonfigurowana do wysyłki. Usuń ją i dodaj ponownie."
             },
-            "dialog": {
-                "title": "Wysyłaj e-maile z własnej domeny",
-                "description": "Klienci dostają z tej domeny kody logowania, zaproszenia i alerty.",
-                "domain": "Domena",
-                "invalid": "Podaj domenę, np. mail.acme.com",
-                "apex": "Użyj subdomeny, np. mail.{hostname}",
-                "submit": "Dodaj domenę"
-            }
+            "info": "Skąd przychodzą kody logowania, zaproszenia i alerty dla klientów. Dopóki nie dodasz swojej, używamy adresu wspólnego dla organizacji, który nigdy nie wymienia Rerun. Nadawcą pozostaje twoja nazwa, a odpowiedzi trafiają na e-mail pomocy.",
+            "hint": "Kody logowania, zaproszenia i alerty wychodzą z niej.",
+            "invalid": "Wpisz domenę, np. mail.yourbrand.com.",
+            "apex": "Użyj subdomeny, np. mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Adresy coworkerów",
@@ -704,7 +709,6 @@
             "shared": "Wspólna domena",
             "own": "Twoja domena",
             "unavailable": "Własne domeny nie są tu dostępne.",
-            "moving": "Przenoszenie na {domain}",
             "steps": {
                 "verified": "Adresy twoich coworkerów kończą się na @{domain}"
             },
@@ -714,13 +718,78 @@
                 "removed": "Ta domena nie jest już skonfigurowana. Usuń ją i dodaj ponownie."
             },
             "dialog": {
-                "title": "Adresy coworkerów w twojej domenie",
-                "description": "Coworkerzy odbierają i wysyłają z niej pocztę.",
-                "domain": "Domena",
-                "invalid": "Podaj domenę, np. agents.acme.com",
-                "apex": "Użyj subdomeny, np. agents.{hostname}",
-                "submit": "Dodaj domenę"
-            }
+                "domain": "Domena"
+            },
+            "info": "Każdy coworker klientów ma własny adres e-mail. Na twojej domenie część po @ jest twoja, a część przed się nie zmienia; poczta na wspólny adres nadal dociera.",
+            "hint": "Subdomena, która nie odbiera jeszcze poczty, inna niż domena e-mail.",
+            "invalid": "Wpisz domenę, np. agents.yourbrand.com.",
+            "apex": "Użyj subdomeny, np. agents.{hostname}."
+        },
+        "lead": "Adres, który otwierają klienci, oraz źródło ich e-maili i stron.",
+        "card": "Użyj własnej domeny",
+        "info": "Adres aplikacji klientów i jej strony logowania oraz ten z linków w e-mailach. {hostname} nigdy nie wymienia Rerun i działa obok twojego.",
+        "use": "Użyj własnej domeny",
+        "field": {
+            "label": "Twoja domena",
+            "empty": "Wpisz domenę, aby kontynuować.",
+            "continue": "Kontynuuj",
+            "connect": "Połącz domenę"
+        },
+        "refusal": {
+            "invalid": "Wpisz domenę, np. app.yourbrand.com.",
+            "apex": "Użyj subdomeny, np. app.{hostname}. Domena główna zostaje dla strony."
+        },
+        "noDomain": {
+            "ask": "Nie masz jeszcze domeny?",
+            "buy": "Kup ją u dowolnego rejestratora. Domena .com kosztuje ok. 11 do 23 USD rocznie.",
+            "keep": "Albo zostań przy {hostname} i podłącz ją później.",
+            "skip": "Na razie pomiń"
+        },
+        "setup": {
+            "enter": "Wpisz domenę",
+            "records": "{count, plural, one {Dodaj ten rekord tam, gdzie zarządzasz domeną} few {Dodaj te # rekordy tam, gdzie zarządzasz domeną} many {Dodaj te # rekordów tam, gdzie zarządzasz domeną} other {Dodaj te # rekordu tam, gdzie zarządzasz domeną}}",
+            "recordsLine": "Skopiuj każdą nazwę i wartość do ustawień DNS.",
+            "check": "Sprawdzamy rekordy",
+            "checkLine": "Co godzinę przez 7 dni. W każdej chwili kliknij Sprawdź teraz.",
+            "live": "Na żywo",
+            "liveLine": "Klienci logują się na {hostname}."
+        },
+        "change": {
+            "action": "Zmień",
+            "title": "Zmienić {hostname}?",
+            "description": "Nowa domena dostanie nowe rekordy."
+        },
+        "cloudflareTip": "W Cloudflare ustaw każdy rekord na DNS only, a nie Proxied.",
+        "checkedAgo": "Sprawdzono: {ago}.",
+        "live": {
+            "title": "{hostname} działa",
+            "line": "Klienci logują się już tam. HTTPS może zająć minutę.",
+            "defaultStays": "{hostname} nadal działa.",
+            "toast": "{hostname} już działa."
+        },
+        "handoff": {
+            "ask": "Ktoś inny zarządza DNS?",
+            "title": "Wyślij mu rekordy",
+            "line": "Gdy je dodadzą, kliknij Sprawdź teraz.",
+            "email": "Adres e-mail tej osoby",
+            "send": "Wyślij",
+            "copy": "Kopiuj wiadomość",
+            "subject": "Rekordy DNS dla {hostname}",
+            "body": "Cześć,\n\nczy możesz dodać te rekordy DNS dla {hostname}? Utwórz każdy dokładnie jak w opisie, TTL Auto. W Cloudflare ustaw je na DNS only, a nie Proxied. Jeśli panel DNS chce w Name tylko części przed domeną, wpisz ją (np. app i _verify.app).\n\n{records}\n\nDzięki!"
+        },
+        "extras": {
+            "title": "Domeny dla stron, e-maili i coworkerów",
+            "show": "Pokaż",
+            "hide": "Ukryj"
+        },
+        "others": {
+            "title": "Inne domeny aplikacji",
+            "add": "Dodaj kolejną domenę"
+        },
+        "default": {
+            "title": "Adres domyślny",
+            "line": "Działa zawsze, także z własną domeną.",
+            "info": "Przyznany z organizacją. Osoby, które pracują też gdzie indziej, zawsze logują się tutaj. Twoja domena przekierowuje je tutaj."
         }
     },
     "api": {
@@ -876,7 +945,7 @@
             "cards": "Karty",
             "cardTitle": "Zamknięcie miesiąca",
             "cardBody": "Ledger uzgodnił 214 transakcji.",
-            "credit": "Wykorzystane środki",
+            "credit": "Wykorzystane kredyty",
             "statuses": "Statusy",
             "done": "Gotowe",
             "working": "Przy pracy",

@@ -9,7 +9,7 @@ import { Segmented } from '@/components/ui/segmented'
 import type { PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import { ChevronDownIcon, LayoutGridIcon, LockIcon, LogInIcon, MessageSquareIcon, MoonIcon, SquareIcon, SunIcon, SunMoonIcon } from '@/lib/icons'
 
-import { addressOf } from '../BrandScreenPreview'
+import { addressOf } from '../preview-page'
 import { Browser } from '../Browser'
 import { PreviewCompare } from '../PreviewCompare'
 import { PreviewFrame } from '../PreviewFrame'

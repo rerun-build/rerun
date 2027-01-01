@@ -13,37 +13,12 @@ import { dnsRecordLines } from './dns-record-lines'
 
 export type DnsRecord = { type: 'CNAME' | 'TXT' | 'MX'; name: string; value: string; priority?: number | null }
 
-export function DnsRecordFields({ record }: { record: DnsRecord }) {
-    const t = useTranslations('organization.domains.record')
-    const cells = [
-        { label: t('type'), value: record.type, note: record.priority == null ? null : t('priority', { priority: record.priority }), copy: null },
-        { label: t('name'), value: record.name, note: null, copy: t('copyName') },
-        { label: t('value'), value: record.value, note: null, copy: t('copyValue') },
-    ]
-    return (
-        <dl className="grid grid-cols-[minmax(0,1fr)] rounded-lg bg-muted/60 max-sm:divide-y max-sm:divide-border sm:grid-cols-[5.5rem_minmax(0,0.8fr)_minmax(0,1fr)]">
-            {cells.map(({ label, value, note, copy }) => (
-                <div key={label} className="flex min-w-0 items-center gap-1 px-3 py-2.5">
-                    <div className="min-w-0 flex-1">
-                        <dt className="text-xs text-muted-foreground">{label}</dt>
-                        <dd className="truncate font-mono text-sm" title={value}>
-                            {value}
-                        </dd>
-                        {note && <dd className="truncate text-xs text-muted-foreground">{note}</dd>}
-                    </div>
-                    {copy && <CopyIconButton value={value} label={copy} />}
-                </div>
-            ))}
-        </dl>
-    )
-}
-
 // Every record of a domain in one prompt, for an assistant that manages its DNS to publish them all at once.
-export function CopyRecordsPrompt({ domain, records }: { domain: string; records: readonly DnsRecord[] }) {
+export function CopyRecordsPrompt({ domain, records, onCopy }: { domain: string; records: readonly DnsRecord[]; onCopy?: () => void }) {
     const t = useTranslations('organization.domains')
     const { copied, copy } = useCopy()
     return (
-        <Button variant="outline" size="sm" onClick={() => copy(t('prompt', { domain, records: dnsRecordLines(records) }))}>
+        <Button variant="outline" size="sm" onClick={() => (copy(t('prompt', { domain, records: dnsRecordLines(records) })), onCopy?.())}>
             {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
             <span className="max-sm:sr-only">{t('copyPrompt')}</span>
         </Button>
@@ -53,7 +28,7 @@ export function CopyRecordsPrompt({ domain, records }: { domain: string; records
 // The records of a domain as a table, the way a DNS provider lists them: one header, one line each,
 // the name and the value copied on their own, and wrapped rather than cut, after a dot when there is one:
 // a verification token never fits on one line. Under `sm` every record stacks its three cells.
-export function DnsRecordTable({ records }: { records: DnsRecord[] }) {
+export function DnsRecordTable({ records, onCopy }: { records: DnsRecord[]; onCopy?: () => void }) {
     const t = useTranslations('organization.domains.record')
     const columns = 'sm:grid sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)]'
     return (
@@ -64,21 +39,24 @@ export function DnsRecordTable({ records }: { records: DnsRecord[] }) {
                 <span>{t('value')}</span>
             </div>
             {records.map(record => (
-                <div key={`${record.type} ${record.name}`} className={`flex flex-col gap-1 border-t border-border px-3 py-2 font-mono text-sm max-sm:[&:nth-child(2)]:border-t-0 sm:items-center sm:gap-3 ${columns}`}>
-                    <span className="text-muted-foreground sm:text-foreground">{record.type}</span>
-                    <RecordCell value={record.name} copy={t('copyName')} />
-                    <RecordCell value={record.value} copy={t('copyValue')} />
+                <div key={`${record.type} ${record.name} ${record.value}`} className={`flex flex-col gap-1 border-t border-border px-3 py-2 font-mono text-sm max-sm:[&:nth-child(2)]:border-t-0 sm:items-center sm:gap-3 ${columns}`}>
+                    <span className="text-muted-foreground sm:text-foreground">
+                        {record.type}
+                        {record.priority != null && <span className="font-sans text-xs text-muted-foreground max-sm:ms-2 sm:block">{t('priority', { priority: record.priority })}</span>}
+                    </span>
+                    <RecordCell value={record.name} copy={t('copyName')} onCopy={onCopy} />
+                    <RecordCell value={record.value} copy={t('copyValue')} onCopy={onCopy} />
                 </div>
             ))}
         </div>
     )
 }
 
-function RecordCell({ value, copy }: { value: string; copy: string }) {
+function RecordCell({ value, copy, onCopy }: { value: string; copy: string; onCopy?: () => void }) {
     return (
         <span className="flex min-w-0 items-center gap-1">
             <span className="min-w-0 [overflow-wrap:anywhere]">{breakableAfter('.', value)}</span>
-            <CopyIconButton value={value} label={copy} />
+            <CopyIconButton value={value} label={copy} onCopy={onCopy} />
         </span>
     )
 }

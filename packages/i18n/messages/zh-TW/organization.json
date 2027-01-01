@@ -507,10 +507,7 @@
         "name": "名稱",
         "nameInvalid": "1 到 40 個字元，不得包含 {list}",
         "icon": "圖示",
-        "iconHint": "正方形，512 px 以上，需有自己的背景。",
-        "iconUpload": "上傳圖示",
         "iconReplace": "更換",
-        "previewSurface": "顯示的畫面",
         "wordmark": {
             "upload": "上傳",
             "remove": "移除",
@@ -539,21 +536,20 @@
                     "description": "所有客戶的密碼都會被清除。",
                     "confirm": "關閉"
                 }
-            }
+            },
+            "info": "登入頁面表單旁另一半顯示的內容。寬度小於 1024 px 的螢幕只顯示表單。"
         },
         "iconProblems": {
-            "type": "請使用 PNG、JPEG、SVG 或 WebP 圖片",
-            "notSquare": "這張圖片為 {width} × {height} px：必須是正方形",
-            "tooSmall": "這張圖片寬 {width} px：需要 512 px 以上",
-            "tooLarge": "這張圖片超過 8 MB",
-            "unreadable": "無法讀取這張圖片"
+            "type": "請使用 PNG、JPEG、SVG 或 WebP 圖片。",
+            "notSquare": "此圖片為 {width} × {height} px。請使用正方形圖片。",
+            "tooSmall": "此圖片寬 {width} px。請使用 512 px 以上的圖片。",
+            "tooLarge": "此圖片超過 8 MB。請使用較小的圖片。",
+            "unreadable": "無法讀取此圖片。請換一個檔案。"
         },
         "color": "顏色",
-        "colorPicker": "選擇顏色",
         "colorClear": "不設定顏色",
         "colorHint": "會自動調整以保持清晰易讀。未設定時，應用程式為黑白配色。",
         "colorInvalid": "請使用十六進位色碼，例如 #1668E3",
-        "guarded": "這個顏色在應用程式中已代表{status, select, error {錯誤} waiting {正在等待回覆的同事} other {正在工作的同事}}，因此只會用在聊天泡泡上。",
         "support": "客服電子郵件",
         "supportPlaceholder": "support@company.com",
         "supportHint": "客戶尋求協助時寫信的地址。",
@@ -566,14 +562,22 @@
         "urlInvalid": "請使用完整網址，以 https:// 開頭",
         "leave": {
             "title": "要離開而不儲存嗎？",
-            "description": "您對品牌所做的變更將會遺失。",
+            "description": "您的變更將遺失。",
             "confirm": "離開",
             "stay": "留下"
         },
-        "identity": "識別",
-        "contact": "聯絡方式",
-        "legal": "法律資訊",
-        "billing": "帳務",
+        "identity": {
+            "title": "應用程式中的名稱和標誌",
+            "info": "客戶在應用程式、電子郵件和同事訊息中看到的名稱。完整標誌會取代應用程式頂端、登入頁面和行動應用程式中的圖示與名稱。"
+        },
+        "contact": {
+            "title": "支援信箱和說明中心",
+            "info": "客戶求助的管道：應用程式郵件的回覆、行動應用程式中的聯絡支援，以及同事引導他們前往的地方。若沒有自己的說明中心，文件連結會在您的位址以您的品牌開啟說明中心。"
+        },
+        "legal": {
+            "title": "法律條款與付款",
+            "info": "行動應用程式會開啟您的條款和隱私權政策。客戶管理員可在工作區設定的帳務中找到付款頁面，當您暫停其工作區時顯示為「付款」；沒有該頁面時只顯示「聯絡」。"
+        },
         "compare": {
             "light": "淺色",
             "dark": "深色",
@@ -600,20 +604,46 @@
             "problems": {
                 "type": "{name} 不是 PNG、JPEG 或 WebP 圖片。",
                 "tooLarge": "{name} 超過 {max} MB。"
-            }
+            },
+            "info": "客戶為同事挑選的圖片，取代 Rerun 的角色。沒有圖片的同事會以您的顏色顯示名字縮寫。",
+            "chiefOfStaffInfo": "以您的名稱建立並執行工作區同事的助理。需在「存取權限」中開啟後才啟用；啟用處此圖片會取代其光球。"
         },
         "themeLink": {
             "title": "主題",
             "description": "應用程式的每種顏色、字型和圓角，淺色與深色都能調整。",
             "open": "編輯主題"
-        }
+        },
+        "lead": "您的標誌和顏色，即客戶在應用程式中看到的樣子。",
+        "logoHint": "正方形 PNG、JPEG、SVG 或 WebP，512 px 以上。",
+        "logoRemove": "移除",
+        "essentials": {
+            "title": "標誌和顏色",
+            "line": "儲存標誌即可完成步驟 1。",
+            "info": "您的標誌會顯示在客戶的應用程式、電子郵件、瀏覽器分頁和主畫面。您的顏色用於應用程式和同事名字縮寫，並經調整以在淺色和深色下保持清晰。"
+        },
+        "colors": {
+            "fromLogo": "取自您的標誌",
+            "others": "其他顏色",
+            "suggest": "新增標誌即可查看其顏色。"
+        },
+        "fate": {
+            "none": "您客戶的應用程式維持黑白。",
+            "status": "此顏色已代表{status, select, error {錯誤} waiting {等待回覆的同事} other {工作中的同事}}，因此僅聊天泡泡使用。",
+            "adjusted": "文字位於其上時我們會略作調整，以保持清晰。"
+        },
+        "saved": "品牌已儲存。",
+        "savedNoLogo": "已儲存。新增標誌即可完成步驟 1。"
     },
     "domains": {
         "title": "網域",
         "copyAddress": "複製網址",
-        "add": "新增網域",
         "status": {
-            "active": "運作中"
+            "checking": "檢查中",
+            "pending": "待處理",
+            "fix": "需要修正",
+            "failed": "無法檢查",
+            "taken": "已被使用",
+            "live": "已上線"
         },
         "record": {
             "type": "類型",
@@ -625,62 +655,41 @@
         },
         "checkedAt": "上次檢查：{time}",
         "check": "立即檢查",
-        "copyPrompt": "複製提示詞",
+        "copyPrompt": "複製給您的 AI",
         "prompt": "請在管理 {domain} DNS 的地方新增以下 DNS 記錄。每筆記錄都照原樣建立，TTL 設為 Auto。在 Cloudflare 上，每筆記錄都設為 DNS only，不要設為 Proxied。不以該區域結尾的名稱是相對於該區域的。\n\n{records}\n\n接著檢查每個名稱是否回傳對應的值（dig +short TYPE NAME），全部回傳後告訴我。",
         "remove": "移除",
         "removeConfirm": {
             "title": "要移除 {hostname} 嗎？",
-            "description": "客戶將無法再從該網址登入。預設網址仍可正常使用。",
-            "confirm": "移除"
-        },
-        "dialog": {
-            "title": "新增網域",
-            "description": "您所擁有網域的子網域。",
-            "hostname": "網域",
-            "invalid": "請輸入網域，例如 app.acme.com",
-            "apex": "請使用子網域，例如 app.{hostname}",
-            "submit": "新增網域"
+            "confirm": "移除",
+            "app": "您的客戶將無法再於此登入。{hostname} 持續可用。"
         },
         "problems": {
             "noRecord": "目前還沒有記錄指向這裡。",
-            "elsewhere": "這個網域指向其他地方。",
-            "noToken": "缺少 TXT 記錄。",
-            "taken": "已有其他人先驗證了這個網域。",
-            "lookupFailed": "這個網域的 DNS 沒有回應。我們會再試一次。"
+            "elsewhere": "您的網域指向其他位置。請將其 CNAME 設為上面的值。",
+            "noToken": "缺少 TXT 記錄。請新增後重新檢查。",
+            "taken": "另一個帳號已先驗證此網域。請換一個子網域。",
+            "lookupFailed": "您網域的 DNS 沒有回應。請幾分鐘後重新檢查。"
         },
-        "signInAt": "您的客戶登入網址為",
-        "moving": "正在移轉至 {hostname}",
-        "lost": "{hostname} 已不再指向這裡",
-        "included": "已包含",
-        "alsoAnswers": "也可透過",
+        "lost": {
+            "title": "{hostname} 已不再指向這裡",
+            "line": "我們會讓它繼續運作 24 小時。請在此之前將其 CNAME 重新指向這裡，否則將無法開啟，客戶需在 {hostname} 登入。在此期間，郵件連結指向 {hostname}。"
+        },
         "more": "關於 {hostname} 的更多資訊",
-        "steps": {
-            "records": "在您購買網域的地方新增這些記錄",
-            "seen": "我們偵測到網域指向這裡",
-            "https": "可透過 HTTPS 開啟"
-        },
         "pages": {
             "title": "已發布的頁面",
-            "add": "使用您的網域",
             "address": "your-page.{hostname}",
             "shared": "共用網域",
             "own": "您的網域",
             "removeDescription": "頁面將改回共用網域，其在您網域下的連結將失效。",
-            "dialog": {
-                "title": "在您的網域下發布頁面",
-                "description": "您的客戶發布的每個頁面，都會在此網域下取得自己的網址。",
-                "domain": "網域",
-                "invalid": "請輸入網域，例如 clients.acme-sites.com",
-                "submit": "新增網域"
-            }
+            "info": "客戶同事發布的頁面和檔案在此開啟，各有自己的位址。已分享的連結會將訪客轉到新位址。必須使用與應用程式不同的網域。",
+            "hint": "使用與應用程式不同的網域，例如 yourbrand-sites.com。",
+            "invalid": "請輸入網域，例如 clients.yourbrand-sites.com。"
         },
         "email": {
             "title": "電子郵件",
-            "add": "使用您的網域",
             "shared": "共用地址",
             "own": "您的網域",
             "unavailable": "此處無法使用寄件網域。",
-            "moving": "從 {domain} 寄送",
             "steps": {
                 "verified": "您的郵件從 {address} 寄出"
             },
@@ -689,14 +698,10 @@
                 "records": "記錄尚未生效或不正確。請檢查後再試一次。",
                 "removed": "這個網域已不再設定為寄件網域。請移除後重新新增。"
             },
-            "dialog": {
-                "title": "從您的網域寄送郵件",
-                "description": "您的客戶會從這個網域收到登入驗證碼、邀請和提醒。",
-                "domain": "網域",
-                "invalid": "請輸入網域，例如 mail.acme.com",
-                "apex": "請使用子網域，例如 mail.{hostname}",
-                "submit": "新增網域"
-            }
+            "info": "客戶收到的登入驗證碼、邀請和提醒的寄件來源。新增您的網域之前，使用多個組織共用且從不提及 Rerun 的位址。寄件人仍是您的名稱，回覆寄至您的支援信箱。",
+            "hint": "登入驗證碼、邀請和提醒由此寄出。",
+            "invalid": "請輸入網域，例如 mail.yourbrand.com。",
+            "apex": "請使用子網域，例如 mail.{hostname}。"
         },
         "coworkerEmail": {
             "title": "同事地址",
@@ -704,7 +709,6 @@
             "shared": "共用網域",
             "own": "您的網域",
             "unavailable": "此處無法使用自有網域。",
-            "moving": "正在移轉至 {domain}",
             "steps": {
                 "verified": "您的同事的地址以 @{domain} 結尾"
             },
@@ -714,13 +718,78 @@
                 "removed": "這個網域已不再設定。請移除後重新新增。"
             },
             "dialog": {
-                "title": "您網域上的同事地址",
-                "description": "您的同事透過它收發郵件。",
-                "domain": "網域",
-                "invalid": "請輸入網域，例如 agents.acme.com",
-                "apex": "請使用子網域，例如 agents.{hostname}",
-                "submit": "新增網域"
-            }
+                "domain": "網域"
+            },
+            "info": "客戶的每位同事都有自己的電子郵件地址。使用您的網域時，@ 後面是您的，前面部分不變；寄到共用位址的郵件仍可送達。",
+            "hint": "尚未收信的子網域，與您的郵件網域分開。",
+            "invalid": "請輸入網域，例如 agents.yourbrand.com。",
+            "apex": "請使用子網域，例如 agents.{hostname}。"
+        },
+        "lead": "客戶開啟的位址，以及其郵件和頁面的來源。",
+        "card": "使用您自己的網域",
+        "info": "客戶應用程式及其登入頁面的位址，也是郵件連結指向的位址。{hostname} 從不提及 Rerun，並與您的網域同時可用。",
+        "use": "使用您的網域",
+        "field": {
+            "label": "您的網域",
+            "empty": "輸入網域以繼續。",
+            "continue": "繼續",
+            "connect": "連接網域"
+        },
+        "refusal": {
+            "invalid": "請輸入網域，例如 app.yourbrand.com。",
+            "apex": "請使用子網域，例如 app.{hostname}。主網域仍可用於您的網站。"
+        },
+        "noDomain": {
+            "ask": "還沒有網域？",
+            "buy": "可向任何網域註冊商購買。.com 網域每年約 $11 至 $23。",
+            "keep": "或保留 {hostname}，之後再連接。",
+            "skip": "暫時略過"
+        },
+        "setup": {
+            "enter": "輸入您的網域",
+            "records": "{count, plural, other {在您管理網域處新增這 # 筆記錄}}",
+            "recordsLine": "將每個名稱和值複製到您的 DNS 設定。",
+            "check": "我們檢查您的記錄",
+            "checkLine": "7 天內每小時檢查一次。隨時可點「立即檢查」。",
+            "live": "上線",
+            "liveLine": "客戶在 {hostname} 登入。"
+        },
+        "change": {
+            "action": "變更",
+            "title": "變更 {hostname}？",
+            "description": "下一個網域會有新記錄。"
+        },
+        "cloudflareTip": "在 Cloudflare 上，請將每筆記錄設為 DNS only，而非 Proxied。",
+        "checkedAgo": "檢查時間：{ago}。",
+        "live": {
+            "title": "{hostname} 已上線",
+            "line": "客戶現在在此登入。HTTPS 可能需要一分鐘。",
+            "defaultStays": "{hostname} 仍可使用。",
+            "toast": "{hostname} 已上線。"
+        },
+        "handoff": {
+            "ask": "DNS 由他人管理？",
+            "title": "將記錄寄給對方",
+            "line": "對方新增後，點選「立即檢查」。",
+            "email": "對方的信箱",
+            "send": "寄出",
+            "copy": "複製訊息",
+            "subject": "{hostname} 的 DNS 記錄",
+            "body": "您好，\n\n可否為 {hostname} 新增以下 DNS 記錄？請完全照原樣建立每一筆，TTL 設為 Auto。在 Cloudflare 上請設為 DNS only，而非 Proxied。如果您的 DNS 面板在「名稱」只要網域前面的部分，請使用該部分（例如 app 和 _verify.app）。\n\n{records}\n\n謝謝！"
+        },
+        "extras": {
+            "title": "頁面、郵件和同事的網域",
+            "show": "顯示",
+            "hide": "隱藏"
+        },
+        "others": {
+            "title": "其他應用程式網域",
+            "add": "新增網域"
+        },
+        "default": {
+            "title": "預設位址",
+            "line": "即使有自己的網域，也一律可用。",
+            "info": "隨組織配發。同時在別處工作的人員一律在此登入。開啟您的網域會將他們轉到這裡。"
         }
     },
     "api": {
@@ -876,7 +945,7 @@
             "cards": "卡片",
             "cardTitle": "月結",
             "cardBody": "Ledger 已核對 214 筆交易。",
-            "credit": "已使用點數",
+            "credit": "已用點數",
             "statuses": "狀態",
             "done": "已完成",
             "working": "工作中",

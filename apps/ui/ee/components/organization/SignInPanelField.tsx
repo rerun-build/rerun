@@ -11,6 +11,7 @@ import { FileDropzone } from '@/components/ui/file-dropzone'
 import { ImageIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
+import type { WriteGuard } from './frame/WriteGuard'
 import { BRAND_IMAGE_ACCEPT } from './input'
 
 type SignInPanelFieldProps = {
@@ -18,14 +19,14 @@ type SignInPanelFieldProps = {
     // The picture given, kept while another kind is picked, so its tile still shows it.
     imageUrl: string | null
     color: string | null
-    disabled?: boolean
-    onChange: (panel: SignInPanel) => void
+    held: WriteGuard
+    onChange: (kind: SignInPanel['kind']) => void
     onPickImage: (file: File) => void
 }
 
 // What fills the half of the sign-in page beside the form: nothing, the brand's colour moving, or a
 // picture. The picture's drop zone opens under the tile once it is chosen.
-export function SignInPanelField({ panel, imageUrl, color, disabled, onChange, onPickImage }: SignInPanelFieldProps) {
+export function SignInPanelField({ panel, imageUrl, color, held, onChange, onPickImage }: SignInPanelFieldProps) {
     const t = useTranslations('organization.brand.signIn')
     const swatch = brandBandColors(color)[1]
     const visual = (body: ReactNode) => <span className="mb-2 flex aspect-[16/10] w-full overflow-hidden rounded-md bg-muted ring-1 ring-border">{body}</span>
@@ -35,12 +36,12 @@ export function SignInPanelField({ panel, imageUrl, color, disabled, onChange, o
         </span>
     )
     return (
-        <div className="space-y-3 pt-4">
+        <div className="space-y-3">
             <ChoiceCards
                 label={t('title')}
                 value={panel.kind}
-                disabled={disabled}
-                onChange={kind => onChange(kind === 'image' ? { kind: 'image', url: imageUrl } : { kind })}
+                className="auto-cols-fr grid-flow-col"
+                onChange={held.allow(onChange)}
                 options={[
                     { value: 'none', label: t('kinds.none'), visual: visual(formHalf) },
                     {
@@ -68,7 +69,7 @@ export function SignInPanelField({ panel, imageUrl, color, disabled, onChange, o
             <AnimatePresence initial={false}>
                 {panel.kind === 'image' && (
                     <motion.div {...MOTION.collapse} className="overflow-hidden">
-                        <ImageDrop url={imageUrl} disabled={disabled} onFile={onPickImage} className="mt-1 aspect-[16/10] w-full max-w-72" />
+                        <ImageDrop url={imageUrl} held={held} onFile={onPickImage} className="mt-1 aspect-[16/10] w-full max-w-72" />
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -76,12 +77,12 @@ export function SignInPanelField({ panel, imageUrl, color, disabled, onChange, o
     )
 }
 
-function ImageDrop({ url, disabled, onFile, className }: { url: string | null; disabled?: boolean; onFile: (file: File) => void; className?: string }) {
+function ImageDrop({ url, held, onFile, className }: { url: string | null; held: WriteGuard; onFile: (file: File) => void; className?: string }) {
     const t = useTranslations('organization.brand.signIn')
     return (
-        <FileDropzone onFiles={files => onFile(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={disabled} overlayLabel="" className={className}>
+        <FileDropzone onFiles={held.allow((files: File[]) => onFile(files[0]!))} accept={BRAND_IMAGE_ACCEPT} overlayLabel="" className={className}>
             {({ inputId }) => (
-                <label htmlFor={inputId} className={cn('group relative flex size-full items-center justify-center overflow-hidden rounded-xl bg-muted ring-1 ring-border', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
+                <label htmlFor={inputId} onClick={held.guard(() => {})} className="group relative flex size-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-muted ring-1 ring-border">
                     {url && <img src={url} alt="" className="absolute inset-0 size-full object-cover" />}
                     <span className={cn('relative flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-sm font-medium shadow-sm ring-1 ring-border', url && 'sm:opacity-0 sm:transition-opacity sm:duration-(--motion-fast) sm:ease-standard sm:group-hover:opacity-100')}>
                         <ImageIcon className="size-4" />

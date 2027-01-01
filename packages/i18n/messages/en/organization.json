@@ -679,10 +679,7 @@
         "name": "Name",
         "nameInvalid": "1 to 40 characters, without {list}",
         "icon": "Icon",
-        "iconHint": "Square, 512 px or more, with its own background.",
-        "iconUpload": "Upload an icon",
         "iconReplace": "Replace",
-        "previewSurface": "Screen shown",
         "wordmark": {
             "upload": "Upload",
             "remove": "Remove",
@@ -711,21 +708,20 @@
                     "description": "Every client's password is erased.",
                     "confirm": "Turn off"
                 }
-            }
+            },
+            "info": "What fills the half of the sign-in page beside the form. Screens narrower than 1024 px show the form alone."
         },
         "iconProblems": {
-            "type": "Use a PNG, JPEG, SVG or WebP image",
-            "notSquare": "This image is {width} × {height} px: it has to be square",
-            "tooSmall": "This image is {width} px wide: it takes 512 px or more",
-            "tooLarge": "This image is larger than 8 MB",
-            "unreadable": "This image could not be read"
+            "type": "Use a PNG, JPEG, SVG or WebP image.",
+            "notSquare": "This image is {width} × {height} px. Use a square one.",
+            "tooSmall": "This image is {width} px wide. Use one of 512 px or more.",
+            "tooLarge": "This image is over 8 MB. Use a smaller one.",
+            "unreadable": "We can't read this image. Try another file."
         },
         "color": "Color",
-        "colorPicker": "Pick a color",
         "colorClear": "No color",
         "colorHint": "Adjusted so it stays readable. Without one, the app is black and white.",
         "colorInvalid": "Use a hex color, like #1668E3",
-        "guarded": "This color already means {status, select, error {an error} waiting {a coworker waiting for an answer} other {a coworker at work}}, so only the chat bubble wears it.",
         "support": "Support email",
         "supportPlaceholder": "support@company.com",
         "supportHint": "Where your clients write for help.",
@@ -738,14 +734,22 @@
         "urlInvalid": "Use a full address, starting with https://",
         "leave": {
             "title": "Leave without saving?",
-            "description": "Your changes to the brand are lost.",
+            "description": "Your changes will be lost.",
             "confirm": "Leave",
             "stay": "Stay"
         },
-        "identity": "Identity",
-        "contact": "Contact",
-        "legal": "Legal",
-        "billing": "Billing",
+        "identity": {
+            "title": "Name and logo in the app",
+            "info": "The name your clients see in the app, its emails and its coworkers' messages. A full logo replaces the icon and the name at the top of the app, the sign-in page and the mobile app."
+        },
+        "contact": {
+            "title": "Support email and help center",
+            "info": "Where your clients write for help: replies to the app's emails, Contact support in the mobile app, and what the coworkers point them to. Without your own help center, the Docs link opens the one at your address, under your brand."
+        },
+        "legal": {
+            "title": "Legal and payment",
+            "info": "The mobile app opens your terms and privacy policy. Your clients' admins find the payment page under Billing in their workspace settings, and as Pay when you pause their workspace; without it, they only see Contact."
+        },
         "compare": {
             "light": "Light",
             "dark": "Dark",
@@ -772,20 +776,46 @@
             "problems": {
                 "type": "{name} is not a PNG, JPEG or WebP image.",
                 "tooLarge": "{name} is over {max} MB."
-            }
+            },
+            "info": "The pictures your clients pick from for their coworkers, instead of Rerun's characters. A coworker without one shows its initials on your color.",
+            "chiefOfStaffInfo": "The assistant that creates and runs a workspace's coworkers, under your name. It stays off until you turn it on in Access; this picture replaces its orb wherever it's on."
         },
         "themeLink": {
             "title": "Theme",
             "description": "Every color, font and corner of the app, in light and dark.",
             "open": "Edit the theme"
-        }
+        },
+        "lead": "Your logo and color, as your clients see them in their app.",
+        "logoHint": "Square PNG, JPEG, SVG or WebP, 512 px or more.",
+        "logoRemove": "Remove",
+        "essentials": {
+            "title": "Logo and color",
+            "line": "Save your logo to finish step 1.",
+            "info": "Your logo shows in your clients' app, its emails, the browser tab and a home screen. Your color dresses the app and your coworkers' initials, adjusted so it stays readable in light and dark."
+        },
+        "colors": {
+            "fromLogo": "From your logo",
+            "others": "Other colors",
+            "suggest": "Add your logo to see its colors here."
+        },
+        "fate": {
+            "none": "Your clients' app stays black and white.",
+            "status": "This color already means {status, select, error {an error} waiting {a coworker waiting for an answer} other {a coworker at work}}, so only the chat bubbles use it.",
+            "adjusted": "We adjust it a little where text sits on it, so it stays readable."
+        },
+        "saved": "Brand saved.",
+        "savedNoLogo": "Saved. Add your logo to finish step 1."
     },
     "domains": {
         "title": "Domains",
         "copyAddress": "Copy the address",
-        "add": "Add a domain",
         "status": {
-            "active": "Live"
+            "checking": "Checking",
+            "pending": "Pending",
+            "fix": "Needs a fix",
+            "failed": "Couldn't check",
+            "taken": "Already in use",
+            "live": "Live"
         },
         "record": {
             "type": "Type",
@@ -797,62 +827,41 @@
         },
         "checkedAt": "Last check: {time}",
         "check": "Check now",
-        "copyPrompt": "Copy prompt",
+        "copyPrompt": "Copy for your AI",
         "prompt": "Add these DNS records for {domain} where its DNS is managed. Create each one exactly as written, TTL Auto. On Cloudflare, set every record to DNS only, never Proxied. A name that does not end with the zone is relative to it.\n\n{records}\n\nThen check that each name answers its value (dig +short TYPE NAME), and tell me once they all do.",
         "remove": "Remove",
         "removeConfirm": {
             "title": "Remove {hostname}?",
-            "description": "Your clients can no longer sign in there. The default address keeps working.",
-            "confirm": "Remove"
-        },
-        "dialog": {
-            "title": "Add a domain",
-            "description": "A subdomain of a domain you own.",
-            "hostname": "Domain",
-            "invalid": "Enter a domain, like app.acme.com",
-            "apex": "Use a subdomain, like app.{hostname}",
-            "submit": "Add domain"
+            "confirm": "Remove",
+            "app": "Your clients can no longer sign in there. {hostname} keeps working."
         },
         "problems": {
             "noRecord": "No record points here yet.",
-            "elsewhere": "This domain points somewhere else.",
-            "noToken": "The TXT record is missing.",
-            "taken": "Someone else proved this domain first.",
-            "lookupFailed": "The DNS of this domain did not answer. We will try again."
+            "elsewhere": "Your domain points somewhere else. Set its CNAME to the value above.",
+            "noToken": "The TXT record is missing. Add it, then check again.",
+            "taken": "Another account verified this domain first. Pick another subdomain.",
+            "lookupFailed": "Your domain's DNS didn't answer. Check again in a few minutes."
         },
-        "signInAt": "Your clients sign in at",
-        "moving": "Moving to {hostname}",
-        "lost": "{hostname} stopped pointing here",
-        "included": "Included",
-        "alsoAnswers": "Also answers",
+        "lost": {
+            "title": "{hostname} stopped pointing here",
+            "line": "We keep it working for 24 hours. Point its CNAME here again before then, or it stops opening and your clients sign in at {hostname}. Meanwhile, emails link to {hostname}."
+        },
         "more": "More about {hostname}",
-        "steps": {
-            "records": "Add these records where you bought the domain",
-            "seen": "We see it point here",
-            "https": "It opens over HTTPS"
-        },
         "pages": {
             "title": "Published pages",
-            "add": "Use your domain",
             "address": "your-page.{hostname}",
             "shared": "Shared domain",
             "own": "Your domain",
             "removeDescription": "Pages go back to the shared domain. Their links under your domain stop working.",
-            "dialog": {
-                "title": "Publish pages under your domain",
-                "description": "Every page your clients publish gets its own address under it.",
-                "domain": "Domain",
-                "invalid": "Enter a domain, like clients.acme-sites.com",
-                "submit": "Add domain"
-            }
+            "info": "Where the pages and files your clients' coworkers publish open, each under its own address. Links already shared send visitors on to the new one. It must be another domain than your app's.",
+            "hint": "On another domain than your app, like yourbrand-sites.com.",
+            "invalid": "Enter a domain, like clients.yourbrand-sites.com."
         },
         "email": {
             "title": "Emails",
-            "add": "Use your domain",
             "shared": "Shared address",
             "own": "Your domain",
             "unavailable": "Sending domains are not available here.",
-            "moving": "Sending from {domain}",
             "steps": {
                 "verified": "Your emails leave from {address}"
             },
@@ -861,14 +870,10 @@
                 "records": "The records are not there yet, or not right. Check them and try again.",
                 "removed": "This domain is no longer set up for sending. Remove it and add it again."
             },
-            "dialog": {
-                "title": "Send emails from your domain",
-                "description": "Your clients receive sign-in codes, invitations and alerts from this domain.",
-                "domain": "Domain",
-                "invalid": "Enter a domain, like mail.acme.com",
-                "apex": "Use a subdomain, like mail.{hostname}",
-                "submit": "Add domain"
-            }
+            "info": "Where the sign-in codes, invitations and alerts your clients receive come from. Until you add yours, an address shared between organizations, which never names Rerun. Your name stays the sender, and replies go to your support email.",
+            "hint": "Sign-in codes, invitations and alerts leave from it.",
+            "invalid": "Enter a domain, like mail.yourbrand.com.",
+            "apex": "Use a subdomain, like mail.{hostname}."
         },
         "coworkerEmail": {
             "title": "Coworker addresses",
@@ -876,7 +881,6 @@
             "shared": "Shared domain",
             "own": "Your domain",
             "unavailable": "Domains of your own are not available here.",
-            "moving": "Moving to {domain}",
             "steps": {
                 "verified": "Your coworkers' addresses end with @{domain}"
             },
@@ -886,13 +890,78 @@
                 "removed": "This domain is no longer set up. Remove it and add it again."
             },
             "dialog": {
-                "title": "Coworker addresses on your domain",
-                "description": "Your coworkers receive and send mail on it.",
-                "domain": "Domain",
-                "invalid": "Enter a domain, like agents.acme.com",
-                "apex": "Use a subdomain, like agents.{hostname}",
-                "submit": "Add domain"
-            }
+                "domain": "Domain"
+            },
+            "info": "Every coworker of your clients has an email address of its own. On your domain, the part after the @ is yours, the part before stays the same; mail to the shared address still reaches it.",
+            "hint": "A subdomain that receives no mail yet, apart from your email domain.",
+            "invalid": "Enter a domain, like agents.yourbrand.com.",
+            "apex": "Use a subdomain, like agents.{hostname}."
+        },
+        "lead": "The address your clients open, and where their emails and pages come from.",
+        "card": "Use your own domain",
+        "info": "The address of your clients' app and its sign-in page, and the one its emails link to. {hostname} never names Rerun and keeps working beside yours.",
+        "use": "Use your domain",
+        "field": {
+            "label": "Your domain",
+            "empty": "Enter your domain to continue.",
+            "continue": "Continue",
+            "connect": "Connect domain"
+        },
+        "refusal": {
+            "invalid": "Enter a domain, like app.yourbrand.com.",
+            "apex": "Use a subdomain, like app.{hostname}. Your main domain stays free for your website."
+        },
+        "noDomain": {
+            "ask": "No domain yet?",
+            "buy": "Buy one from any domain registrar. A .com costs about $11 to $23 a year.",
+            "keep": "Or keep {hostname} and connect one later.",
+            "skip": "Skip for now"
+        },
+        "setup": {
+            "enter": "Enter your domain",
+            "records": "{count, plural, one {Add this record where you manage your domain} other {Add these # records where you manage your domain}}",
+            "recordsLine": "Copy each name and value into your DNS settings.",
+            "check": "We check your records",
+            "checkLine": "Every hour for 7 days. Click Check now anytime.",
+            "live": "Live",
+            "liveLine": "Your clients sign in at {hostname}."
+        },
+        "change": {
+            "action": "Change",
+            "title": "Change {hostname}?",
+            "description": "Your next domain gets new records."
+        },
+        "cloudflareTip": "On Cloudflare, set each record to DNS only, not Proxied.",
+        "checkedAgo": "Checked {ago}.",
+        "live": {
+            "title": "{hostname} is live",
+            "line": "Your clients sign in there now. HTTPS can take a minute.",
+            "defaultStays": "{hostname} still works too.",
+            "toast": "{hostname} is live."
+        },
+        "handoff": {
+            "ask": "Someone else manages your DNS?",
+            "title": "Send them the records",
+            "line": "Once they add them, click Check now.",
+            "email": "Their email",
+            "send": "Send",
+            "copy": "Copy message",
+            "subject": "DNS records for {hostname}",
+            "body": "Hi,\n\nCould you add these DNS records for {hostname}? Create each one exactly as written, TTL Auto. On Cloudflare, set them to DNS only, not Proxied. If your DNS panel wants only the part before the domain in Name, use that (for example app and _verify.app).\n\n{records}\n\nThanks!"
+        },
+        "extras": {
+            "title": "Domains for pages, emails and coworkers",
+            "show": "Show",
+            "hide": "Hide"
+        },
+        "others": {
+            "title": "Other app domains",
+            "add": "Add another domain"
+        },
+        "default": {
+            "title": "Default address",
+            "line": "Always works, even with your own domain.",
+            "info": "Given with your organization. People who also work elsewhere always sign in here. Opening your domain sends them here."
         }
     },
     "api": {
@@ -1051,7 +1120,7 @@
             "cards": "Cards",
             "cardTitle": "Monthly close",
             "cardBody": "Ledger reconciled 214 transactions.",
-            "credit": "Credit used",
+            "credit": "Credits used",
             "statuses": "Statuses",
             "done": "Done",
             "working": "At work",
