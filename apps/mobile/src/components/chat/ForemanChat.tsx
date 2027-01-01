@@ -166,6 +166,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                         models={models}
                         status={conversation?.status ?? null}
                         limitResumesAt={conversation?.limitResumesAt ?? null}
+                        updatedAt={list.fresh ? (conversation?.updatedAt ?? null) : null}
                         onStatusChange={list.reload}
                         onRunFinished={reloadModels}
                         webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}

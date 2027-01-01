@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
+import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -33,6 +33,8 @@ const CONNECTION_LOST = new Error(STREAM_DROPPED)
 // so it can wait for that run rather than vanish. `onRunStarted` names the run a send started.
 // `knownUpdatedAt`: the version of the conversation in the list the app holds. A transcript kept at
 // that same version is the hub's own: the conversation opens on it ready to act on.
+// Another version named while the conversation is on screen is a turn from elsewhere (the web, a teammate):
+// its transcript is read again, and its run followed.
 // `onScreen`: false while another screen covers the conversation (a thread pushed on its General, a
 // sheet), which reads its transcript again only once it is back on screen, when the app left meanwhile
 // or the list names another version than the one read.
@@ -117,38 +119,94 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         streamedRef.current = last?.role === 'assistant' ? last.id : null
     }, [chat.messages, status])
 
+    // Set when the run followed on return, or waited for, is no longer the one holding the conversation: the
+    // read once the conversation is no longer busy then picks the newer one up.
+    const newerRunRef = useRef(false)
+    // The read on its way: a version the list names meanwhile is judged against what it brings.
+    const readingRef = useRef<Promise<unknown> | null>(null)
+    // The runs started elsewhere whose question is not stored yet: the conversation is busy until they are followed.
+    const [awaitedQuestions, setAwaitedQuestions] = useState(0)
+    // Bumped to give that wait up: a stop, the way out to the background, the page closed.
+    const questionTicket = useRef(0)
+    useEffect(
+        () => () => {
+            questionTicket.current++
+        },
+        []
+    )
+
     // The transcript the engine kept is the one to show: it carries what a stream may have dropped.
+    // `elsewhere`: read because the list named another version. The run this chat wrote or followed last may
+    // still be named a moment after its stream ended: it is not followed twice.
     const refresh = useCallback(
-        async ({ resume }: { resume: boolean }) => {
+        async ({ resume, elsewhere = false }: { resume: boolean; elsewhere?: boolean }) => {
             const caller = callerRef.current
             const id = sessionRef.current
             if (!caller || !id) return
+            const readPage = endpoints.page
+            const load = () => (readPage ? loadTranscriptPage(caller.workspaceId, id, query => readPage(caller, id, query), turnsToCover(shownRef.current)) : loadTranscript(caller.workspaceId, id, etag => endpoints.messages(caller, id, etag)))
+            type Transcript = Awaited<ReturnType<typeof load>>
+            const taken = (transcript: Transcript) => {
+                readAtRef.current = transcript.updatedAt
+                if (readPage && transcript.replaced) setOlderLeft(transcript.olderLeft === true)
+            }
+            // The hub's copy is set unless it is the very one on screen: a regenerate or a send that
+            // failed since left the screen on something else, even when the hub's copy did not move.
+            // The older turns read by scrolling stay above what the read brought.
+            const show = (transcript: Transcript) => {
+                const held = readPage ? keepOlderTurns(shownRef.current, transcript.messages) : transcript.messages
+                const messages = transcript.reactions ? withConversationReactions(held, transcript.reactions) : held
+                if (messages !== shownRef.current && !sameTranscript(messages, shownRef.current)) setMessages(messages)
+                if (transcript.usage !== undefined) setUsageSeed(transcript.usage)
+                return messages
+            }
+            const streaming = () => statusRef.current === 'submitted' || statusRef.current === 'streaming'
+
             // The running run is looked up while the transcript loads; the stream is only picked up
             // once the transcript is in place, since it goes on from the messages already there.
-            const readPage = endpoints.page
-            const load = readPage ? loadTranscriptPage(caller.workspaceId, id, query => readPage(caller, id, query), turnsToCover(shownRef.current)) : loadTranscript(caller.workspaceId, id, etag => endpoints.messages(caller, id, etag))
-            const [transcript, run] = await Promise.all([load, resume ? endpoints.activeRun(caller, id).catch(() => null) : null])
+            const reading = Promise.all([load(), resume ? endpoints.activeRun(caller, id).catch(() => null) : null])
+            readingRef.current = reading
+            const [transcript, run] = await reading
             const runId = run?.runId ?? null
-            readAtRef.current = transcript.updatedAt
-            if (readPage && transcript.replaced) setOlderLeft(transcript.olderLeft === true)
+            taken(transcript)
             setHistory('ready')
             setRead(true)
             setConnectionLost(false)
             // A send left while the read was on its way: the hub's copy predates it, and the stream
             // on screen is already the one to follow. The end of that run reads the transcript again.
-            if (statusRef.current === 'submitted' || statusRef.current === 'streaming') return
+            if (streaming()) return
             if (resume) setReplayedError(run && !runId ? (run.lastError ?? null) : null)
-            // The hub's copy is set unless it is the very one on screen: a regenerate or a send that
-            // failed since left the screen on something else, even when the hub's copy did not move.
-            // The older turns read by scrolling stay above what the read brought.
-            const held = readPage ? keepOlderTurns(shownRef.current, transcript.messages) : transcript.messages
-            const messages = transcript.reactions ? withConversationReactions(held, transcript.reactions) : held
-            if (messages !== shownRef.current && !sameTranscript(messages, shownRef.current)) setMessages(messages)
-            if (transcript.usage !== undefined) setUsageSeed(transcript.usage)
-            if (!runId) return
+            const messages = show(transcript)
+            if (!runId || (elsewhere && runId === runRef.current)) return
             runRef.current = runId
             setRunStartedAt(Date.now())
-            await resumeStream()
+            if (messages.at(-1)?.role !== 'assistant') return resumeStream()
+
+            // The transcript ends on the turn before: replayed now, the reply would show without its question.
+            const ticket = ++questionTicket.current
+            const givenUp = () => questionTicket.current !== ticket || streaming()
+            setAwaitedQuestions(count => count + 1)
+            try {
+                for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
+                    const quick = attempt < QUESTION_QUICK_ATTEMPTS
+                    await sleep(questionRetryMs(attempt))
+                    if (givenUp()) return
+                    const [again, now] = await Promise.all([load().catch(() => null), quick ? null : endpoints.activeRun(caller, id).catch(() => null)])
+                    if (givenUp()) return
+                    if (again) {
+                        taken(again)
+                        if (show(again).at(-1)?.role === 'user') break
+                    }
+                    if (now && now.runId !== runId) {
+                        newerRunRef.current = now.runId !== null
+                        setReplayedError(now.lastError ?? null)
+                        return
+                    }
+                }
+                await resumeStream()
+            } finally {
+                setAwaitedQuestions(count => count - 1)
+            }
         },
         [endpoints, setMessages, resumeStream]
     )
@@ -209,7 +267,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     // A send was refused because a run still holds the conversation: busy until that run is followed
     // again or known to be over, or what waits in line would leave straight back into it (RER-1768).
     const [rejoining, setRejoining] = useState(false)
-    const busy = status === 'streaming' || status === 'submitted' || away || recovering || rejoining
+    const busy = status === 'streaming' || status === 'submitted' || away || recovering || rejoining || awaitedQuestions > 0
     const busyRef = useRef(busy)
     useEffect(() => {
         busyRef.current = busy
@@ -224,9 +282,6 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         setAway(false)
     }, [])
 
-    // Set when the run followed on return is no longer the one holding the conversation: the read at
-    // the end of the stream then picks the newer one up.
-    const newerRunRef = useRef(false)
     // Set when the return already read the transcript of the run that ended: the end of busy reads nothing more.
     const readOnReturnRef = useRef(false)
 
@@ -269,6 +324,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const letGo = useCallback(() => {
         awayRef.current = true
         setAway(true)
+        questionTicket.current++
         dropStream().catch(() => {})
     }, [dropStream])
 
@@ -382,13 +438,24 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     }, [refresh, rejoin, letGo, endGrace, clearError, comeBack, keepStreamInBackground, connectionLost, recoverDroppedStream])
 
     useEffect(() => {
-        const arrived = onScreen && !onScreenRef.current
         onScreenRef.current = onScreen
-        if (!arrived) return
-        const moved = !busyRef.current && !!knownUpdatedAt && !!readAtRef.current && knownUpdatedAt !== readAtRef.current
-        if (!staleRef.current && !moved) return
-        staleRef.current = false
-        refresh({ resume: true }).catch(() => {})
+        if (!onScreen) return
+        if (staleRef.current) {
+            staleRef.current = false
+            refresh({ resume: true }).catch(() => {})
+            return
+        }
+        let left = false
+        const catchUp = async () => {
+            await readingRef.current?.catch(() => {})
+            // The end of a run this chat follows reads the transcript itself.
+            const moved = !busyRef.current && !!knownUpdatedAt && !!readAtRef.current && knownUpdatedAt !== readAtRef.current
+            if (!left && moved) await refresh({ resume: true, elsewhere: true })
+        }
+        bestEffort(catchUp(), 'mobile.chat.catch-up')
+        return () => {
+            left = true
+        }
     }, [onScreen, knownUpdatedAt, refresh])
 
     // The stream picked up again speaks for itself: busy follows the status from here.
@@ -480,6 +547,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             return true
         }
         stoppingRef.current = true
+        questionTicket.current++
         chat.stop()
         try {
             await endpoints.stop(caller, id, runRef.current)

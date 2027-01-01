@@ -415,6 +415,15 @@ describe('the Chief of Staff’s chat', () => {
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: 'Chief of Staff', from: 'chat' } })
     })
 
+    it('hands the pane the version of the conversation, once the hub sent the list on this visit', async () => {
+        listOf([general('g1')])
+        await open('general')
+        expect(pane().updatedAt).toBe('2026-12-01T10:00:00Z')
+        listOf([general('g1')], { fresh: false })
+        await open('general')
+        expect(pane().updatedAt).toBeNull()
+    })
+
     it('opens General from the older `last` links', async () => {
         listOf([general('g1')])
         await open('last')
