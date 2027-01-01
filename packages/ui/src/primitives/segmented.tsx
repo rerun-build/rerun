@@ -3,10 +3,10 @@
 import { motion } from 'motion/react'
 import { useId, type KeyboardEvent, type ReactNode } from 'react'
 
-import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
 import type { LucideIcon } from '../icons'
-import { usePrefersReducedMotion } from '../motion/use-prefers-reduced-motion'
+import { TRANSITION, usePrefersReducedMotion } from '../motion'
+import { Glide } from './glide'
 import { readingSign } from './reading-direction'
 import { TooltipLabeled } from './tooltip'
 
@@ -17,40 +17,24 @@ export type SegmentedOption<T extends string> = { value: T; label: string; icon?
 // becoming its accessible name and its tooltip (its title on `floating`).
 export type SegmentedVariant = 'field' | 'compact' | 'floating'
 
-const OUTLINED_TRACK = 'gap-0.5 rounded-lg border border-border bg-background p-0.5'
-
+// A recessed track, the choice a raised piece laid in it.
 const TRACK: Record<SegmentedVariant, string> = {
-    field: cn('flex w-full', OUTLINED_TRACK),
-    compact: cn('inline-flex w-fit shrink-0', OUTLINED_TRACK),
-    floating: 'relative inline-flex flex-wrap items-center justify-center gap-0.5 rounded-full border border-border bg-card/80 p-0.5 shadow-2xl backdrop-blur-md',
+    field: 'relative flex w-full gap-[5px] rounded-[10px] bg-foreground/[0.06] p-[3px]',
+    compact: 'relative inline-flex w-fit shrink-0 gap-[5px] rounded-[9px] bg-foreground/[0.06] p-[3px]',
+    floating: 'relative inline-flex flex-wrap items-center justify-center gap-[5px] rounded-[13px] bg-muted/85 p-1 shadow-2xl ring-1 ring-foreground/[0.06] backdrop-blur-md',
 }
 
-const OUTLINED_OPTION = { active: 'text-foreground', idle: 'text-muted-foreground hover:text-foreground', iconSize: 'size-3.5' }
+const COLOR = 'transition-colors ease-standard duration-(--motion-fast)'
 
-const OPTION: Record<SegmentedVariant, { base: string; active: string; idle: string; icon: string; iconSize: string; content: string }> = {
-    field: {
-        base: 'relative flex min-h-7 flex-1 items-center justify-center rounded-md px-2 py-1 text-center text-xs leading-tight font-medium text-balance transition-colors',
-        icon: 'px-0',
-        content: 'gap-1.5',
-        ...OUTLINED_OPTION,
-    },
-    compact: {
-        base: 'relative flex h-6 min-w-12 items-center justify-center rounded-md px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors',
-        icon: 'min-w-7 px-0',
-        content: 'gap-1',
-        ...OUTLINED_OPTION,
-    },
-    floating: {
-        base: 'relative inline-flex items-center justify-center rounded-full px-3 py-1 text-xs font-medium transition-colors',
-        active: 'bg-accent text-accent-foreground',
-        idle: 'text-muted-foreground hover:text-foreground',
-        icon: 'size-7 p-0',
-        iconSize: 'size-4',
-        content: '',
-    },
+const OPTION: Record<SegmentedVariant, { base: string; icon: string; iconSize: string; content: string }> = {
+    field: { base: `relative flex min-h-7 flex-1 items-center justify-center rounded-[7px] px-2 py-1 text-center text-xs leading-tight font-medium text-balance ${COLOR}`, icon: 'px-0', iconSize: 'size-3.5', content: 'gap-1.5' },
+    compact: { base: `relative flex h-6 min-w-12 items-center justify-center rounded-[6px] px-2.5 text-xs font-medium whitespace-nowrap ${COLOR}`, icon: 'min-w-8 px-0', iconSize: 'size-3.5', content: 'gap-1' },
+    floating: { base: `relative inline-flex h-7 items-center justify-center rounded-[9px] px-3 text-xs font-medium ${COLOR}`, icon: 'w-8 px-0', iconSize: 'size-4', content: 'gap-1.5' },
 }
 
-const PILL_SPRING = { type: 'spring', bounce: 0.15, duration: 0.35 } as const
+const PILL = 'bg-white shadow-[0_0_0_0.5px_oklch(0_0_0/0.08),0_1px_2px_oklch(0_0_0/0.1),0_2px_6px_-1px_oklch(0_0_0/0.08)] dark:bg-white/[0.15] dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.12),0_1px_3px_oklch(0_0_0/0.4)]'
+// In pixels, not as a class: motion keeps a radius round only when it reads it from the style.
+const PILL_RADIUS: Record<SegmentedVariant, number> = { field: 7, compact: 6, floating: 9 }
 
 export function Segmented<T extends string>({
     options,
@@ -89,7 +73,7 @@ export function Segmented<T extends string>({
 
     return (
         <div role="radiogroup" aria-label={label} data-slot="segmented" onKeyDown={moveWithArrows} className={cn(TRACK[variant], className)}>
-            {floating && <BorderBeam pattern="arcs" tone="white" animated={false} glow angle={53} className="opacity-30" />}
+            <Glide className="bg-foreground/[0.06]" />
             {options.map((option, index) => {
                 const active = value === option.value
                 const OptionIcon = option.icon
@@ -104,27 +88,19 @@ export function Segmented<T extends string>({
                         title={OptionIcon && floating ? option.label : undefined}
                         tabIndex={index === focusableIndex ? 0 : -1}
                         data-value={option.value}
+                        data-glide-row={!active && !disabled ? '' : undefined}
                         data-state={active ? 'active' : 'inactive'}
                         disabled={disabled}
                         onClick={() => onChange(option.value)}
                         className={cn(
                             styles.base,
-                            active ? styles.active : styles.idle,
+                            active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                             OptionIcon && styles.icon,
                             'outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50'
                         )}
                     >
-                        {floating ? (
-                            <>
-                                {active && <BorderBeam animated pattern="arcs" tone="white" glow duration={11} />}
-                                {body}
-                            </>
-                        ) : (
-                            <>
-                                {active && <motion.span layoutId={reduceMotion ? undefined : pillId} transition={PILL_SPRING} aria-hidden className="absolute inset-0 rounded-[inherit] bg-muted" />}
-                                <span className={cn('relative flex items-center justify-center', styles.content)}>{body}</span>
-                            </>
-                        )}
+                        {active && <motion.span layoutId={reduceMotion ? undefined : pillId} transition={TRANSITION.base} aria-hidden className={cn('absolute inset-0', PILL)} style={{ borderRadius: PILL_RADIUS[variant] }} />}
+                        <span className={cn('relative flex items-center justify-center', styles.content)}>{body}</span>
                     </button>
                 )
                 return OptionIcon && !floating ? (

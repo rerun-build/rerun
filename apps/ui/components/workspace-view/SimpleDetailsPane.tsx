@@ -10,7 +10,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import type { AgentViewTab } from '@/lib/board/agent-sheet-views'
+import { agentSheetViewOf, type AgentViewTab } from '@/lib/board/agent-sheet-views'
 import type { IsoAgent } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useDesktopStore } from '@/stores/desktop.store'
@@ -42,7 +42,7 @@ export function SimpleDetailsPane({ agent, open, slideIn, screen, onScreenChange
     const locked = access !== 'live' || (!!agent.disabledAt && screen !== 'settings')
 
     const steps = (
-        <PanelSteps stepKey={screen ?? 'card'} depth={screen ? 1 : 0}>
+        <PanelSteps stepKey={screen ? agentSheetViewOf(screen) : 'card'} depth={screen ? 1 : 0}>
             {screen ? (
                 <AgentView agent={agent} tab={screen} onTabChange={onScreenChange} onBack={() => onScreenChange(null)} onClose={onClose} onOpenSession={onOpenSession} overlay={locked && <AgentLockedOverlay agent={agent} />} />
             ) : (

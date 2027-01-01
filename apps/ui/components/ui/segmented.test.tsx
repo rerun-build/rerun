@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { MotionGlobalConfig } from 'motion/react'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -6,6 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SunIcon } from '@/lib/icons'
 
 import { Segmented, type SegmentedOption } from './segmented'
+
+// happy-dom rejects an animation cut short by the next one.
+MotionGlobalConfig.skipAnimations = true
 
 let container: HTMLDivElement
 let root: Root
@@ -49,7 +53,9 @@ describe('Segmented', () => {
 
     it('lets only the chosen option take the tab, the first one when none is chosen', async () => {
         expect((await render()).radios.map(radio => radio.tabIndex)).toEqual([-1, 0, -1])
-        expect((await render({ value: null })).radios.map(radio => radio.tabIndex)).toEqual([0, -1, -1])
+        const { radios } = await render({ value: null })
+        expect(radios.map(radio => radio.tabIndex)).toEqual([0, -1, -1])
+        expect(radios.every(radio => radio.getAttribute('aria-checked') === 'false')).toBe(true)
     })
 
     it('moves the choice and the focus with the left and right arrows, around the ends', async () => {
@@ -61,6 +67,25 @@ describe('Segmented', () => {
         expect(onChange).toHaveBeenLastCalledWith('small')
         await press(radios[0], 'ArrowLeft')
         expect(onChange).toHaveBeenLastCalledWith('large')
+    })
+
+    it('follows the reading direction with the arrows', async () => {
+        container.style.direction = 'rtl'
+        const { radios, onChange } = await render()
+        await press(radios[1], 'ArrowRight')
+        expect(onChange).toHaveBeenLastCalledWith('small')
+        await press(radios[1], 'ArrowLeft')
+        expect(onChange).toHaveBeenLastCalledWith('large')
+    })
+
+    it('lights the option under the pointer, never the chosen one', async () => {
+        const { radios, group } = await render()
+        const highlights = () => group.querySelectorAll('[data-slot="glide"]').length
+        const point = (target: HTMLElement) => act(async () => void target.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })))
+        await point(radios[1])
+        expect(highlights()).toBe(0)
+        await point(radios[2])
+        expect(highlights()).toBe(1)
     })
 
     it('leaves the up and down arrows to the menu around it', async () => {
@@ -79,6 +104,7 @@ describe('Segmented', () => {
     it('changes nothing while disabled', async () => {
         const { radios, onChange } = await render({ disabled: true })
         expect(radios.every(radio => radio.disabled)).toBe(true)
+        expect(radios.some(radio => radio.hasAttribute('data-glide-row'))).toBe(false)
         await press(radios[1], 'ArrowRight')
         expect(onChange).not.toHaveBeenCalled()
     })
