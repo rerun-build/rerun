@@ -1,4 +1,4 @@
-import { agentIdOf, argsOf, formatElapsed, humanizeTableName, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type CoworkerAct, type TableRef } from '@rerun/contracts'
+import { TASK_RUN_TOOL, agentIdOf, argsOf, formatElapsed, humanizeTableName, pageStepDetail, pageStepStatus, pageStepSymbolOf, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type CoworkerAct, type PageStepLine, type PageStepsResult, type TableRef } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
@@ -16,7 +16,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { ToolImageThumb } from './ToolImageThumb'
-import { toolIconOf } from './toolSymbols'
+import { iconOfSymbol, toolIconOf } from './toolSymbols'
 import { useElapsed } from './useElapsed'
 
 // A mirrored chevron turns the other way to point down.
@@ -306,6 +306,18 @@ export function ToolCallStep({ toolName, state, input, inputText, output, errorT
             ) : null}
         </StepRow>
     )
+}
+
+/** One field a call filled in on a page, or one button it pressed. */
+export function PageStep({ line }: { line: PageStepLine }) {
+    const t = useTranslations('tools')
+    return <StepRow symbol={iconOfSymbol(pageStepSymbolOf(line))} label={line.target} detail={pageStepDetail(line, t)} status={pageStepStatus(line)} />
+}
+
+/** Why a task a person showed stopped, when no field of its page is to blame: the screen was taken, the site is not allowed. */
+export function TaskStopStep({ result: { cause, nothingSent } }: { result: PageStepsResult }) {
+    const t = useTranslations('tools.pageSteps')
+    return <StepRow symbol={toolIconOf(TASK_RUN_TOOL)} label={t('stopped', { cause: cause ?? 'changed', field: '' })} detail={nothingSent ? t('nothingSent') : undefined} status="error" />
 }
 
 /** A settled or running thought on one line of the folded steps. */

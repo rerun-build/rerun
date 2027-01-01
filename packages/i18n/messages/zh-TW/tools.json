@@ -12,6 +12,10 @@
         "shared_list": "列出共用檔案",
         "shared_search": "搜尋共用檔案",
         "browser_navigate": "瀏覽網頁",
+        "browser_read_fields": "讀取了表單",
+        "browser_fill": "填寫了頁面",
+        "task_run": "執行了任務",
+        "task_shown": "觀看了任務示範",
         "computer": "使用了它的電腦",
         "computer_open_app": "開啟了應用程式",
         "web_fetch": "擷取網頁",
@@ -239,6 +243,9 @@
         "shared_list": "正在列出共用檔案",
         "shared_search": "正在搜尋共用檔案",
         "browser_navigate": "正在瀏覽網頁",
+        "browser_read_fields": "正在讀取表單",
+        "browser_fill": "正在填寫頁面",
+        "task_run": "正在執行任務",
         "computer": "正在使用它的電腦",
         "computer_open_app": "正在開啟應用程式",
         "web_fetch": "正在讀取網頁",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "找不到工具"
+    },
+    "pageSteps": {
+        "checked": "已勾選",
+        "unchecked": "未勾選",
+        "hidden": "已隱藏",
+        "missing": "{kind, select, click {找不到} other {找不到欄位}}",
+        "twice": "有多個同名項目",
+        "notOffered": "找不到選項",
+        "blocked": "未完成",
+        "signedOut": "工作階段已過期",
+        "notKept": "未保留",
+        "stopped": "{cause, select, signedOut {工作階段已過期} driving {有人接手了螢幕} busy {螢幕正在使用中} otherSite {不允許使用此網站} missing {找不到「{field}」} other {網站已變更}}",
+        "nothingSent": "未送出任何內容。"
     }
 }

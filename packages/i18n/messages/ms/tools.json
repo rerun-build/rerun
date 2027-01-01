@@ -12,6 +12,10 @@
         "shared_list": "Senaraikan fail kongsi",
         "shared_search": "Cari fail kongsi",
         "browser_navigate": "Layari web",
+        "browser_read_fields": "Membaca borang",
+        "browser_fill": "Mengisi halaman",
+        "task_run": "Menjalankan tugas",
+        "task_shown": "Ditunjukkan satu tugas",
         "computer": "Menggunakan komputernya",
         "computer_open_app": "Membuka aplikasi",
         "web_fetch": "Ambil halaman",
@@ -239,6 +243,9 @@
         "shared_list": "Menyenaraikan fail kongsi",
         "shared_search": "Mencari fail kongsi",
         "browser_navigate": "Melayari web",
+        "browser_read_fields": "Sedang membaca borang",
+        "browser_fill": "Sedang mengisi halaman",
+        "task_run": "Sedang menjalankan tugas",
         "computer": "Menggunakan komputernya",
         "computer_open_app": "Membuka aplikasi",
         "web_fetch": "Membaca halaman",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Alat tidak ditemui"
+    },
+    "pageSteps": {
+        "checked": "Ditandakan",
+        "unchecked": "Tidak ditandakan",
+        "hidden": "Tersembunyi",
+        "missing": "{kind, select, click {Tidak ditemui} other {Medan tidak ditemui}}",
+        "twice": "Ada beberapa dengan nama ini",
+        "notOffered": "Pilihan tidak ditemui",
+        "blocked": "Tidak dibuat",
+        "signedOut": "Sesi luput",
+        "notKept": "Tidak disimpan",
+        "stopped": "{cause, select, signedOut {Sesi luput} driving {Seseorang mengambil alih skrin} busy {Skrin sedang digunakan} otherSite {Tapak ini tidak dibenarkan} missing {“{field}” tidak ditemui} other {Tapak telah berubah}}",
+        "nothingSent": "Tiada apa-apa dihantar."
     }
 }

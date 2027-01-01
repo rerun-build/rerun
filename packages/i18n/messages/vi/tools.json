@@ -12,6 +12,10 @@
         "shared_list": "Liệt kê tệp dùng chung",
         "shared_search": "Tìm tệp dùng chung",
         "browser_navigate": "Duyệt web",
+        "browser_read_fields": "Đọc biểu mẫu",
+        "browser_fill": "Điền trang",
+        "task_run": "Chạy tác vụ",
+        "task_shown": "Được làm mẫu tác vụ",
         "computer": "Đã dùng máy tính của nó",
         "computer_open_app": "Đã mở một ứng dụng",
         "web_fetch": "Lấy trang",
@@ -239,6 +243,9 @@
         "shared_list": "Đang liệt kê tệp dùng chung",
         "shared_search": "Đang tìm tệp dùng chung",
         "browser_navigate": "Đang duyệt web",
+        "browser_read_fields": "Đang đọc một biểu mẫu",
+        "browser_fill": "Đang điền một trang",
+        "task_run": "Đang chạy một tác vụ",
         "computer": "Đang dùng máy tính của nó",
         "computer_open_app": "Đang mở một ứng dụng",
         "web_fetch": "Đang đọc một trang",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Không tìm thấy công cụ"
+    },
+    "pageSteps": {
+        "checked": "Đã chọn",
+        "unchecked": "Bỏ chọn",
+        "hidden": "Ẩn",
+        "missing": "{kind, select, click {Không tìm thấy} other {Không tìm thấy trường}}",
+        "twice": "Nhiều mục trùng tên",
+        "notOffered": "Không tìm thấy lựa chọn",
+        "blocked": "Chưa thực hiện",
+        "signedOut": "Phiên đã hết hạn",
+        "notKept": "Không lưu",
+        "stopped": "{cause, select, signedOut {Phiên đã hết hạn} driving {Có người đã giành quyền điều khiển màn hình} busy {Màn hình đang được dùng} otherSite {Trang này không được phép} missing {Không tìm thấy “{field}”} other {Trang web đã thay đổi}}",
+        "nothingSent": "Chưa có gì được gửi."
     }
 }

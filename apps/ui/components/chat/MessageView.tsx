@@ -13,6 +13,7 @@ import { MessageAttachments } from '@/components/chat/MessageAttachments'
 import { FileCard, type FileAccess } from '@/components/chat/FileCard'
 import { HitlReceipt } from '@/components/chat/HitlReceipt'
 import { ScreenStep, screenStepSummary } from '@/components/chat/computer/ScreenStep'
+import { pageStepItems } from '@/components/chat/computer/page-step-items'
 import { NeedsAuthCard, NotificationCard, SetupCompleteCard } from '@/components/chat/SetupEventCards'
 import { McpServerCard } from '@/components/chat/McpServerCard'
 import { TableCard } from '@/components/chat/TableCard'
@@ -67,7 +68,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
@@ -76,6 +77,7 @@ import { Fragment, isValidElement, memo, useMemo, type ReactNode } from 'react'
 
 type RenderStep =
     | ({ kind: 'group-item' } & StepGroupItem)
+    | { kind: 'group-items'; items: StepGroupItem[] }
     | { kind: 'standalone'; key: string; node: ReactNode; trace?: boolean }
     | { kind: 'text'; key: string; node: ReactNode; markdown: string; streaming: boolean }
     | { kind: 'under-text'; key: string; node: ReactNode }
@@ -362,6 +364,11 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                     const summary = screenStepSummary(toolPart.input, toolPart.output, running)
                     return { kind: 'group-item', key, iconProps: summary.iconProps, node: <ScreenStep input={toolPart.input} output={toolPart.output} running={running} />, status: summary.status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: toolName }), act: toolGestureOf(toolName, toolPart.input) }
                 }
+                const pageLines = progress || status === 'error' ? [] : pageStepLines(toolName, toolPart.input, toolPart.output)
+                if (pageLines.length > 0) {
+                    const items = pageStepItems(pageLines, { key, runningLabel: toolActivityOf(toolName, toolPart.input, tTools), act: toolGestureOf(toolName, toolPart.input), t: tTools })
+                    return { kind: 'group-items', items }
+                }
                 const node = progress ? (
                     <SubRunBlock toolName={toolName} agentId={agentId} state={state} output={toolPart.output} errorText={toolPart.errorText} progress={progress} onStopTask={onStopTask} dense />
                 ) : (
@@ -394,6 +401,7 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
             const step = classify(part, i)
             if (!step) return
             if (step.kind === 'group-item') run.push(step)
+            else if (step.kind === 'group-items') run.push(...step.items)
             else if (step.kind === 'under-text') heldUnderText.push({ key: step.key, node: step.node })
             else if (step.kind === 'text') {
                 flush()

@@ -12,6 +12,10 @@
         "shared_list": "Daftar file bersama",
         "shared_search": "Cari file bersama",
         "browser_navigate": "Jelajahi web",
+        "browser_read_fields": "Membaca formulir",
+        "browser_fill": "Mengisi halaman",
+        "task_run": "Menjalankan tugas",
+        "task_shown": "Ditunjukkan sebuah tugas",
         "computer": "Memakai komputernya",
         "computer_open_app": "Membuka aplikasi",
         "web_fetch": "Ambil halaman",
@@ -239,6 +243,9 @@
         "shared_list": "Mendata file bersama",
         "shared_search": "Mencari file bersama",
         "browser_navigate": "Menjelajahi web",
+        "browser_read_fields": "Sedang membaca formulir",
+        "browser_fill": "Sedang mengisi halaman",
+        "task_run": "Sedang menjalankan tugas",
         "computer": "Memakai komputernya",
         "computer_open_app": "Membuka aplikasi",
         "web_fetch": "Membaca halaman",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Alat tidak ditemukan"
+    },
+    "pageSteps": {
+        "checked": "Dicentang",
+        "unchecked": "Tidak dicentang",
+        "hidden": "Disembunyikan",
+        "missing": "{kind, select, click {Tidak ditemukan} other {Kolom tidak ditemukan}}",
+        "twice": "Ada beberapa dengan nama ini",
+        "notOffered": "Pilihan tidak ditemukan",
+        "blocked": "Tidak dilakukan",
+        "signedOut": "Sesi berakhir",
+        "notKept": "Tidak disimpan",
+        "stopped": "{cause, select, signedOut {Sesi berakhir} driving {Seseorang mengambil alih layar} busy {Layar sedang dipakai} otherSite {Situs ini tidak diizinkan} missing {“{field}” tidak ditemukan} other {Situs berubah}}",
+        "nothingSent": "Tidak ada yang dikirim."
     }
 }

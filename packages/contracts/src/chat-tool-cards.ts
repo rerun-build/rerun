@@ -6,6 +6,7 @@ import { mcpRegisterCardOf, type McpRegisterCard } from './chat-mcp-register-car
 import { toolNameOf } from './chat-tool-name.js'
 import { JOIN_MEETING_TOOL, meetingNeedsMachineSchema, meetingProviderSchema, type MeetingNeedsMachine, type StartedMeeting } from './meeting.js'
 import { publishedAccessModeSchema, type PublishedAccessMode } from './published.js'
+import { TASK_SHOWN_TOOL, taughtTaskRefSchema } from './taught-task.js'
 import { parseHubOutput } from './tool-output.js'
 
 // What a coworker did that the person should see as a card rather than a step, read the same way by
@@ -183,6 +184,12 @@ export function publishCardsByMessage(messages: TranscriptMessage[]): Map<string
     }
     if (lastAssistant) place(lastAssistant)
     return placed
+}
+
+// A task a person showed the coworker on its screen. The call only names it: its card reads it as it stands.
+export function shownTaskOf(part: ToolCallPart): { slug: string } | null {
+    if (doneCallName(part) !== TASK_SHOWN_TOOL) return null
+    return taughtTaskRefSchema.safeParse(part.input).data ?? null
 }
 
 export type StartedComputerJob = { computer: string; jobId: string; command: string; label?: string }

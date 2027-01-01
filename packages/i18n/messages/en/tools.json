@@ -6,7 +6,8 @@
         "errors.notFound": "A step failed because the AI called a tool that does not exist.",
         "labels.remote_exec": "A coworker ran a command on a person's own computer linked to Rerun. {program} is the program (ffmpeg) or 'a command'; #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
         "labels.remote_screen": "A coworker acted in one window of a person's own computer linked to Rerun (looked at it, clicked, typed…). #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
-        "labels.remote_mac_app": "A coworker used an app of a person's own Mac linked to Rerun (Reminders, Notes, Messages…). Keep the app names as Apple names them in that language; #{computer} is the Mac's handle, e.g. #studio-mac. Keep the # before it."
+        "labels.remote_mac_app": "A coworker used an app of a person's own Mac linked to Rerun (Reminders, Notes, Messages…). Keep the app names as Apple names them in that language; #{computer} is the Mac's handle, e.g. #studio-mac. Keep the # before it.",
+        "pageSteps.stopped": "Why a task the coworker was running stopped. {field} is the name of a field or a button on the site."
     },
     "labels": {
         "shell_exec": "Terminal",
@@ -21,6 +22,10 @@
         "shared_list": "List Shared Files",
         "shared_search": "Search Shared Files",
         "browser_navigate": "Browse Web",
+        "browser_read_fields": "Read a form",
+        "browser_fill": "Filled in a page",
+        "task_run": "Ran a task",
+        "task_shown": "Was shown a task",
         "computer": "Used its computer",
         "computer_open_app": "Opened an app",
         "web_fetch": "Fetch Page",
@@ -248,6 +253,9 @@
         "shared_list": "Listing shared files",
         "shared_search": "Searching shared files",
         "browser_navigate": "Browsing the web",
+        "browser_read_fields": "Reading a form",
+        "browser_fill": "Filling in a page",
+        "task_run": "Running a task",
         "computer": "Using its computer",
         "computer_open_app": "Opening an app",
         "web_fetch": "Reading a page",
@@ -475,5 +483,18 @@
     },
     "errors": {
         "notFound": "Tool not found"
+    },
+    "pageSteps": {
+        "checked": "Checked",
+        "unchecked": "Unchecked",
+        "hidden": "Hidden",
+        "missing": "{kind, select, click {Not found} other {Field not found}}",
+        "twice": "Several with this name",
+        "notOffered": "Choice not found",
+        "blocked": "Not done",
+        "signedOut": "Session expired",
+        "notKept": "Not kept",
+        "stopped": "{cause, select, signedOut {Session expired} driving {Someone took over the screen} busy {The screen was in use} otherSite {This site is not allowed} missing {“{field}” not found} other {The site changed}}",
+        "nothingSent": "Nothing was sent."
     }
 }

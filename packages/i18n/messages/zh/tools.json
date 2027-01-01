@@ -12,6 +12,10 @@
         "shared_list": "列出共享文件",
         "shared_search": "搜索共享文件",
         "browser_navigate": "浏览网页",
+        "browser_read_fields": "读取了表单",
+        "browser_fill": "填写了页面",
+        "task_run": "运行了任务",
+        "task_shown": "观看了任务演示",
         "computer": "使用了它的电脑",
         "computer_open_app": "打开了一个应用",
         "web_fetch": "获取页面",
@@ -239,6 +243,9 @@
         "shared_list": "正在列出共享文件",
         "shared_search": "正在搜索共享文件",
         "browser_navigate": "正在浏览网页",
+        "browser_read_fields": "正在读取表单",
+        "browser_fill": "正在填写页面",
+        "task_run": "正在运行任务",
         "computer": "正在使用它的电脑",
         "computer_open_app": "正在打开应用",
         "web_fetch": "正在阅读页面",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "未找到工具"
+    },
+    "pageSteps": {
+        "checked": "已勾选",
+        "unchecked": "未勾选",
+        "hidden": "已隐藏",
+        "missing": "{kind, select, click {未找到} other {未找到字段}}",
+        "twice": "有多个同名项",
+        "notOffered": "未找到选项",
+        "blocked": "未执行",
+        "signedOut": "会话已过期",
+        "notKept": "未保留",
+        "stopped": "{cause, select, signedOut {会话已过期} driving {有人接管了屏幕} busy {屏幕正在使用中} otherSite {不允许使用此网站} missing {未找到“{field}”} other {网站已更改}}",
+        "nothingSent": "未发送任何内容。"
     }
 }

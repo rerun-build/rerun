@@ -27,6 +27,10 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     shared_search: 'search',
 
     browser_navigate: 'globe',
+    browser_read_fields: 'list',
+    browser_fill: 'pencil',
+    task_run: 'pencil',
+    task_shown: 'eye',
     computer: 'monitor',
     computer_open_app: 'monitor',
     web_fetch: 'globe',

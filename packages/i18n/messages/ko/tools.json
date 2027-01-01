@@ -12,6 +12,10 @@
         "shared_list": "공유 파일 목록",
         "shared_search": "공유 파일 검색",
         "browser_navigate": "웹 탐색",
+        "browser_read_fields": "양식 읽음",
+        "browser_fill": "페이지 입력함",
+        "task_run": "작업 실행함",
+        "task_shown": "작업 시연 확인함",
         "computer": "컴퓨터 사용",
         "computer_open_app": "앱 열기",
         "web_fetch": "페이지 가져오기",
@@ -239,6 +243,9 @@
         "shared_list": "공유 파일 목록 보는 중",
         "shared_search": "공유 파일 검색 중",
         "browser_navigate": "웹 탐색 중",
+        "browser_read_fields": "양식 읽는 중",
+        "browser_fill": "페이지 입력 중",
+        "task_run": "작업 실행 중",
         "computer": "컴퓨터 사용 중",
         "computer_open_app": "앱 여는 중",
         "web_fetch": "페이지 읽는 중",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "도구를 찾을 수 없어요"
+    },
+    "pageSteps": {
+        "checked": "선택됨",
+        "unchecked": "선택 안 됨",
+        "hidden": "숨김",
+        "missing": "{kind, select, click {찾을 수 없음} other {필드를 찾을 수 없음}}",
+        "twice": "같은 이름이 여러 개",
+        "notOffered": "선택지를 찾을 수 없음",
+        "blocked": "실행 안 됨",
+        "signedOut": "세션 만료",
+        "notKept": "저장 안 함",
+        "stopped": "{cause, select, signedOut {세션 만료} driving {다른 사람이 화면을 넘겨받았어요} busy {화면이 사용 중이었어요} otherSite {허용되지 않은 사이트예요} missing {“{field}” 항목을 찾을 수 없음} other {사이트가 변경됐어요}}",
+        "nothingSent": "아무것도 전송되지 않았어요."
     }
 }

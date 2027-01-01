@@ -12,6 +12,10 @@
         "shared_list": "Gedeelde bestanden tonen",
         "shared_search": "Gedeelde bestanden doorzoeken",
         "browser_navigate": "Op het web surfen",
+        "browser_read_fields": "Formulier gelezen",
+        "browser_fill": "Pagina ingevuld",
+        "task_run": "Taak uitgevoerd",
+        "task_shown": "Taak voorgedaan gekregen",
         "computer": "Gebruikte zijn computer",
         "computer_open_app": "Opende een app",
         "web_fetch": "Pagina ophalen",
@@ -239,6 +243,9 @@
         "shared_list": "Toont gedeelde bestanden",
         "shared_search": "Doorzoekt gedeelde bestanden",
         "browser_navigate": "Surft op het web",
+        "browser_read_fields": "Leest een formulier",
+        "browser_fill": "Vult een pagina in",
+        "task_run": "Voert een taak uit",
         "computer": "Gebruikt zijn computer",
         "computer_open_app": "Opent een app",
         "web_fetch": "Leest een pagina",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Tool niet gevonden"
+    },
+    "pageSteps": {
+        "checked": "Aangevinkt",
+        "unchecked": "Uitgevinkt",
+        "hidden": "Verborgen",
+        "missing": "{kind, select, click {Niet gevonden} other {Veld niet gevonden}}",
+        "twice": "Meerdere met deze naam",
+        "notOffered": "Keuze niet gevonden",
+        "blocked": "Niet gedaan",
+        "signedOut": "Sessie verlopen",
+        "notKept": "Niet bewaard",
+        "stopped": "{cause, select, signedOut {Sessie verlopen} driving {Iemand heeft het scherm overgenomen} busy {Het scherm was in gebruik} otherSite {Deze site is niet toegestaan} missing {“{field}” niet gevonden} other {De site is veranderd}}",
+        "nothingSent": "Er is niets verzonden."
     }
 }

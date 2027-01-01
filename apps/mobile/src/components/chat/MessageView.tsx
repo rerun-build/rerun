@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggeringMessage, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggeringMessage, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, stoppedTaskOf, meetingNeedsMachineOf, pageStepLines, pageStepStatus, pageStepSymbolOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { router } from 'expo-router'
 import { memo } from 'react'
@@ -32,9 +32,9 @@ import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
 import { MessageReactions } from './reactions/MessageReactions'
 import type { MessageRect } from './reactions/MessagePressOverlay'
 import { PaidSourcesPill } from './PaidSourcesPill'
-import { CompactionStep, ReasoningStep, StepGroup, toolStatusOf, ToolCallStep, type StepItem } from './steps/StepGroup'
+import { CompactionStep, PageStep, ReasoningStep, StepGroup, TaskStopStep, toolStatusOf, ToolCallStep, type StepItem } from './steps/StepGroup'
 import { SubRunBlock, subRunStatus } from './steps/SubRunBlock'
-import { toolIconOf } from './steps/toolSymbols'
+import { iconOfSymbol, toolIconOf } from './steps/toolSymbols'
 import { VoiceUserMessage } from './VoiceUserMessage'
 
 type ToolPart = { type: string; toolName?: string; toolCallId?: string; state?: string; errorText?: string; input?: unknown; inputText?: string; output?: unknown }
@@ -316,6 +316,15 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
             const node = <SubRunBlock toolName={toolName} state={part.state} errorText={part.errorText} progress={progress} onStopTask={onStopTask} />
             if (status === 'running') addBlock({ key: part.toolCallId ?? `s${index}`, node }, index)
             else addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status, node }, index)
+            return
+        }
+        const pageLines = toolStatusOf(part.state) === 'error' ? [] : pageStepLines(toolName, part.input, part.output)
+        const stopped = toolStatusOf(part.state) === 'error' ? null : stoppedTaskOf(toolName, part.input, part.output)
+        const unexplained = stopped && !pageLines.some(line => line.status === 'failed') ? stopped.result : null
+        if (pageLines.length > 0 || unexplained) {
+            const shared = { runningLabel: toolActivityOf(toolName, part.input, tTools), act: toolGestureOf(toolName, part.input) }
+            pageLines.forEach((line, at) => addStep({ ...shared, key: `${part.toolCallId ?? `s${index}`}-${at}`, symbol: iconOfSymbol(pageStepSymbolOf(line)), status: pageStepStatus(line), node: <PageStep line={line} /> }, index))
+            if (unexplained) addStep({ ...shared, key: `${part.toolCallId ?? `s${index}`}-stop`, symbol: toolIconOf(toolName), status: 'error', node: <TaskStopStep result={unexplained} /> }, index)
             return
         }
         addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status: toolStatusOf(part.state), runningLabel: toolActivityOf(toolName, part.input, tTools) ?? t('runningTool', { tool: toolLabelOf(toolName, part.input, tTools) }), act: toolGestureOf(toolName, part.input), node: <ToolCallStep toolName={toolName} state={part.state} input={part.input} inputText={part.inputText} output={part.output} errorText={part.errorText} owner={fileOwner} agentId={agentId ?? FOREMAN_AGENT_ID} /> }, index)

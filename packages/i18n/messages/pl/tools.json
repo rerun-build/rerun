@@ -12,6 +12,10 @@
         "shared_list": "Lista udostępnionych plików",
         "shared_search": "Szukanie udostępnionych plików",
         "browser_navigate": "Przeglądanie sieci",
+        "browser_read_fields": "Odczyt formularza",
+        "browser_fill": "Wypełniono stronę",
+        "task_run": "Uruchomiono zadanie",
+        "task_shown": "Pokazano zadanie",
         "computer": "Użycie komputera",
         "computer_open_app": "Otwarto aplikację",
         "web_fetch": "Pobranie strony",
@@ -239,6 +243,9 @@
         "shared_list": "Listowanie udostępnionych plików",
         "shared_search": "Szukanie udostępnionych plików",
         "browser_navigate": "Przeglądanie sieci",
+        "browser_read_fields": "Czytanie formularza",
+        "browser_fill": "Wypełnianie strony",
+        "task_run": "Uruchamianie zadania",
         "computer": "Używanie komputera",
         "computer_open_app": "Otwieranie aplikacji",
         "web_fetch": "Czytanie strony",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Nie znaleziono narzędzia"
+    },
+    "pageSteps": {
+        "checked": "Zaznaczone",
+        "unchecked": "Niezaznaczone",
+        "hidden": "Ukryte",
+        "missing": "{kind, select, click {Nie znaleziono} other {Nie znaleziono pola}}",
+        "twice": "Kilka o tej nazwie",
+        "notOffered": "Nie znaleziono opcji",
+        "blocked": "Nie wykonano",
+        "signedOut": "Sesja wygasła",
+        "notKept": "Nie zapisano",
+        "stopped": "{cause, select, signedOut {Sesja wygasła} driving {Ktoś przejął ekran} busy {Ekran był zajęty} otherSite {Ta witryna jest niedozwolona} missing {Nie znaleziono: „{field}”} other {Witryna się zmieniła}}",
+        "nothingSent": "Nic nie zostało wysłane."
     }
 }

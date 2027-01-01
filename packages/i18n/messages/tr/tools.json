@@ -12,6 +12,10 @@
         "shared_list": "Paylaşılan dosyaları listele",
         "shared_search": "Paylaşılan dosyalarda ara",
         "browser_navigate": "Web'de gezin",
+        "browser_read_fields": "Form oku",
+        "browser_fill": "Sayfa doldur",
+        "task_run": "Görev çalıştır",
+        "task_shown": "Görev gösterildi",
         "computer": "Bilgisayarını kullandı",
         "computer_open_app": "Bir uygulama açtı",
         "web_fetch": "Sayfayı getir",
@@ -239,6 +243,9 @@
         "shared_list": "Paylaşılan dosyalar listeleniyor",
         "shared_search": "Paylaşılan dosyalarda aranıyor",
         "browser_navigate": "Web'de geziniyor",
+        "browser_read_fields": "Form okunuyor",
+        "browser_fill": "Sayfa dolduruluyor",
+        "task_run": "Görev çalıştırılıyor",
         "computer": "Bilgisayarını kullanıyor",
         "computer_open_app": "Bir uygulama açıyor",
         "web_fetch": "Sayfa okunuyor",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Araç bulunamadı"
+    },
+    "pageSteps": {
+        "checked": "İşaretlendi",
+        "unchecked": "İşaret kaldırıldı",
+        "hidden": "Gizli",
+        "missing": "{kind, select, click {Bulunamadı} other {Alan bulunamadı}}",
+        "twice": "Bu adla birden fazla var",
+        "notOffered": "Seçenek bulunamadı",
+        "blocked": "Yapılmadı",
+        "signedOut": "Oturum süresi doldu",
+        "notKept": "Saklanmadı",
+        "stopped": "{cause, select, signedOut {Oturum süresi doldu} driving {Biri ekranı devraldı} busy {Ekran kullanımdaydı} otherSite {Bu siteye izin verilmiyor} missing {“{field}” bulunamadı} other {Site değişti}}",
+        "nothingSent": "Hiçbir şey gönderilmedi."
     }
 }

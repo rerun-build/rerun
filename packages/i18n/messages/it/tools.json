@@ -12,6 +12,10 @@
         "shared_list": "Elenca file condivisi",
         "shared_search": "Cerca file condivisi",
         "browser_navigate": "Naviga sul web",
+        "browser_read_fields": "Modulo letto",
+        "browser_fill": "Pagina compilata",
+        "task_run": "Attività eseguita",
+        "task_shown": "Attività imparata",
         "computer": "Ha usato il suo computer",
         "computer_open_app": "Ha aperto un'app",
         "web_fetch": "Recupera pagina",
@@ -239,6 +243,9 @@
         "shared_list": "Elenca i file condivisi",
         "shared_search": "Cerca nei file condivisi",
         "browser_navigate": "Naviga sul web",
+        "browser_read_fields": "Legge un modulo",
+        "browser_fill": "Compila una pagina",
+        "task_run": "Esegue un’attività",
         "computer": "Usa il suo computer",
         "computer_open_app": "Apre un'app",
         "web_fetch": "Legge una pagina",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Strumento non trovato"
+    },
+    "pageSteps": {
+        "checked": "Selezionato",
+        "unchecked": "Deselezionato",
+        "hidden": "Nascosto",
+        "missing": "{kind, select, click {Non trovato} other {Campo non trovato}}",
+        "twice": "Più di uno con questo nome",
+        "notOffered": "Scelta non trovata",
+        "blocked": "Non eseguito",
+        "signedOut": "Sessione scaduta",
+        "notKept": "Non salvato",
+        "stopped": "{cause, select, signedOut {Sessione scaduta} driving {Qualcuno ha preso il controllo dello schermo} busy {Lo schermo era in uso} otherSite {Questo sito non è consentito} missing {“{field}” non trovato} other {Il sito è cambiato}}",
+        "nothingSent": "Non è stato inviato nulla."
     }
 }

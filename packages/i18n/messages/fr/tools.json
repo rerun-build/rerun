@@ -12,6 +12,10 @@
         "shared_list": "Lister les fichiers partagés",
         "shared_search": "Chercher dans les fichiers partagés",
         "browser_navigate": "Naviguer sur le web",
+        "browser_read_fields": "Formulaire lu",
+        "browser_fill": "Page remplie",
+        "task_run": "Tâche exécutée",
+        "task_shown": "Tâche apprise",
         "computer": "A utilisé son ordinateur",
         "computer_open_app": "A ouvert une app",
         "web_fetch": "Lire une page",
@@ -239,6 +243,9 @@
         "shared_list": "Liste des fichiers partagés",
         "shared_search": "Recherche dans les fichiers partagés",
         "browser_navigate": "Navigation sur le web",
+        "browser_read_fields": "Lecture d’un formulaire",
+        "browser_fill": "Remplissage d’une page",
+        "task_run": "Exécution d’une tâche",
         "computer": "Utilise son ordinateur",
         "computer_open_app": "Ouverture d'une app",
         "web_fetch": "Lecture d'une page",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Outil introuvable"
+    },
+    "pageSteps": {
+        "checked": "Coché",
+        "unchecked": "Décoché",
+        "hidden": "Masqué",
+        "missing": "{kind, select, click {Introuvable} other {Champ introuvable}}",
+        "twice": "Plusieurs portent ce nom",
+        "notOffered": "Choix introuvable",
+        "blocked": "Non fait",
+        "signedOut": "Session expirée",
+        "notKept": "Non conservé",
+        "stopped": "{cause, select, signedOut {Session expirée} driving {Quelqu’un a pris la main sur l’écran} busy {L’écran était occupé} otherSite {Ce site n’est pas autorisé} missing {« {field} » introuvable} other {Le site a changé}}",
+        "nothingSent": "Rien n’a été envoyé."
     }
 }

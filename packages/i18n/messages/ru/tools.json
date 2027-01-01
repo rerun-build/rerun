@@ -12,6 +12,10 @@
         "shared_list": "Список общих файлов",
         "shared_search": "Поиск общих файлов",
         "browser_navigate": "Просмотр сайта",
+        "browser_read_fields": "Чтение формы",
+        "browser_fill": "Заполнение страницы",
+        "task_run": "Запуск задачи",
+        "task_shown": "Показ задачи",
         "computer": "Работал на своём компьютере",
         "computer_open_app": "Открыл приложение",
         "web_fetch": "Загрузка страницы",
@@ -239,6 +243,9 @@
         "shared_list": "Смотрит общие файлы",
         "shared_search": "Ищет общие файлы",
         "browser_navigate": "Просматривает сайт",
+        "browser_read_fields": "Читает форму",
+        "browser_fill": "Заполняет страницу",
+        "task_run": "Выполняет задачу",
         "computer": "Работает на своём компьютере",
         "computer_open_app": "Открывает приложение",
         "web_fetch": "Читает страницу",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Инструмент не найден"
+    },
+    "pageSteps": {
+        "checked": "Отмечено",
+        "unchecked": "Не отмечено",
+        "hidden": "Скрыто",
+        "missing": "{kind, select, click {Не найдено} other {Поле не найдено}}",
+        "twice": "Несколько с этим названием",
+        "notOffered": "Вариант не найден",
+        "blocked": "Не выполнено",
+        "signedOut": "Сессия истекла",
+        "notKept": "Не сохраняется",
+        "stopped": "{cause, select, signedOut {Сессия истекла} driving {Кто-то перехватил экран} busy {Экран был занят} otherSite {Этот сайт не разрешён} missing {«{field}» не найдено} other {Сайт изменился}}",
+        "nothingSent": "Ничего не отправлено."
     }
 }

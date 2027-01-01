@@ -12,6 +12,10 @@
         "shared_list": "عرض الملفات المشتركة",
         "shared_search": "البحث في الملفات المشتركة",
         "browser_navigate": "تصفح الويب",
+        "browser_read_fields": "قراءة نموذج",
+        "browser_fill": "ملء صفحة",
+        "task_run": "تشغيل مهمة",
+        "task_shown": "عُرضت عليه مهمة",
         "computer": "استخدم حاسوبه",
         "computer_open_app": "فتح تطبيقًا",
         "web_fetch": "جلب صفحة",
@@ -239,6 +243,9 @@
         "shared_list": "يعرض الملفات المشتركة",
         "shared_search": "يبحث في الملفات المشتركة",
         "browser_navigate": "يتصفح الويب",
+        "browser_read_fields": "يقرأ نموذجًا",
+        "browser_fill": "يملأ صفحة",
+        "task_run": "يشغّل مهمة",
         "computer": "يستخدم حاسوبه",
         "computer_open_app": "يفتح تطبيقًا",
         "web_fetch": "يقرأ صفحة",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "الأداة غير موجودة"
+    },
+    "pageSteps": {
+        "checked": "محدد",
+        "unchecked": "غير محدد",
+        "hidden": "مخفي",
+        "missing": "{kind, select, click {غير موجود} other {الحقل غير موجود}}",
+        "twice": "عدة عناصر بهذا الاسم",
+        "notOffered": "الخيار غير موجود",
+        "blocked": "لم يتم",
+        "signedOut": "انتهت الجلسة",
+        "notKept": "لم يُحفظ",
+        "stopped": "{cause, select, signedOut {انتهت الجلسة} driving {تولّى شخص التحكم بالشاشة} busy {كانت الشاشة قيد الاستخدام} otherSite {هذا الموقع غير مسموح به} missing {لم يُعثر على \"{field}\"} other {تغيّر الموقع}}",
+        "nothingSent": "لم يُرسل أي شيء."
     }
 }

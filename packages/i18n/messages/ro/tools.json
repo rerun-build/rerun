@@ -12,6 +12,10 @@
         "shared_list": "Listare fișiere partajate",
         "shared_search": "Căutare fișiere partajate",
         "browser_navigate": "Navigare web",
+        "browser_read_fields": "Formular citit",
+        "browser_fill": "Pagină completată",
+        "task_run": "Sarcină rulată",
+        "task_shown": "Sarcină învățată",
         "computer": "A folosit computerul",
         "computer_open_app": "A deschis o aplicație",
         "web_fetch": "Preluare pagină",
@@ -239,6 +243,9 @@
         "shared_list": "Listează fișierele partajate",
         "shared_search": "Caută în fișierele partajate",
         "browser_navigate": "Navighează pe web",
+        "browser_read_fields": "Citește un formular",
+        "browser_fill": "Completează o pagină",
+        "task_run": "Rulează o sarcină",
         "computer": "Folosește computerul",
         "computer_open_app": "Deschide o aplicație",
         "web_fetch": "Citește o pagină",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Instrument inexistent"
+    },
+    "pageSteps": {
+        "checked": "Bifat",
+        "unchecked": "Debifat",
+        "hidden": "Ascuns",
+        "missing": "{kind, select, click {Negăsit} other {Câmp negăsit}}",
+        "twice": "Mai multe cu acest nume",
+        "notOffered": "Opțiune negăsită",
+        "blocked": "Neefectuat",
+        "signedOut": "Sesiune expirată",
+        "notKept": "Nepăstrat",
+        "stopped": "{cause, select, signedOut {Sesiune expirată} driving {Cineva a preluat ecranul} busy {Ecranul era în uz} otherSite {Acest site nu este permis} missing {„{field}” nu a fost găsit} other {Site-ul s-a schimbat}}",
+        "nothingSent": "Nu s-a trimis nimic."
     }
 }

@@ -12,6 +12,10 @@
         "shared_list": "Списък със споделени файлове",
         "shared_search": "Търсене в споделени файлове",
         "browser_navigate": "Сърфиране в мрежата",
+        "browser_read_fields": "Прочете формуляр",
+        "browser_fill": "Попълни страница",
+        "task_run": "Изпълни задача",
+        "task_shown": "Получи показана задача",
         "computer": "Използва компютъра си",
         "computer_open_app": "Отвори приложение",
         "web_fetch": "Изтегляне на страница",
@@ -239,6 +243,9 @@
         "shared_list": "Изброява споделени файлове",
         "shared_search": "Търси в споделени файлове",
         "browser_navigate": "Сърфира в мрежата",
+        "browser_read_fields": "Чете формуляр",
+        "browser_fill": "Попълва страница",
+        "task_run": "Изпълнява задача",
         "computer": "Използва компютъра си",
         "computer_open_app": "Отваря приложение",
         "web_fetch": "Чете страница",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Инструментът не е намерен"
+    },
+    "pageSteps": {
+        "checked": "Отметнато",
+        "unchecked": "Неотметнато",
+        "hidden": "Скрито",
+        "missing": "{kind, select, click {Не е намерено} other {Полето не е намерено}}",
+        "twice": "Няколко с това име",
+        "notOffered": "Изборът не е намерен",
+        "blocked": "Не е направено",
+        "signedOut": "Сесията изтече",
+        "notKept": "Не се пази",
+        "stopped": "{cause, select, signedOut {Сесията изтече} driving {Някой пое екрана} busy {Екранът беше зает} otherSite {Този сайт не е разрешен} missing {„{field}“ не е намерено} other {Сайтът се е променил}}",
+        "nothingSent": "Нищо не е изпратено."
     }
 }

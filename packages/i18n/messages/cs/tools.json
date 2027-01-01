@@ -12,6 +12,10 @@
         "shared_list": "Výpis sdílených souborů",
         "shared_search": "Hledání ve sdílených souborech",
         "browser_navigate": "Procházení webu",
+        "browser_read_fields": "Přečetl formulář",
+        "browser_fill": "Vyplnil stránku",
+        "task_run": "Spustil úkol",
+        "task_shown": "Dostal ukázku úkolu",
         "computer": "Použil svůj počítač",
         "computer_open_app": "Otevřel aplikaci",
         "web_fetch": "Načtení stránky",
@@ -239,6 +243,9 @@
         "shared_list": "Vypisuje sdílené soubory",
         "shared_search": "Prohledává sdílené soubory",
         "browser_navigate": "Prochází web",
+        "browser_read_fields": "Čte formulář",
+        "browser_fill": "Vyplňuje stránku",
+        "task_run": "Spouští úkol",
         "computer": "Používá svůj počítač",
         "computer_open_app": "Otevírá aplikaci",
         "web_fetch": "Čte stránku",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Nástroj nenalezen"
+    },
+    "pageSteps": {
+        "checked": "Zaškrtnuto",
+        "unchecked": "Nezaškrtnuto",
+        "hidden": "Skryto",
+        "missing": "{kind, select, click {Nenalezeno} other {Pole nenalezeno}}",
+        "twice": "Více se stejným názvem",
+        "notOffered": "Volba nenalezena",
+        "blocked": "Neprovedeno",
+        "signedOut": "Platnost relace vypršela",
+        "notKept": "Neukládá se",
+        "stopped": "{cause, select, signedOut {Platnost relace vypršela} driving {Obrazovku někdo převzal} busy {Obrazovka byla obsazená} otherSite {Tento web není povolený} missing {Nenalezeno: „{field}“} other {Web se změnil}}",
+        "nothingSent": "Nic nebylo odesláno."
     }
 }

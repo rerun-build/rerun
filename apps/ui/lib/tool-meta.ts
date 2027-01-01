@@ -134,6 +134,8 @@ const SYMBOL_ICONS: Record<ToolSymbol, LucideIcon> = {
 
 export { isKnownTool }
 
+export const iconOfSymbol = (symbol: ToolSymbol): LucideIcon => SYMBOL_ICONS[symbol]
+
 export function toolIconOf(toolName: string, input?: unknown): LucideIcon {
     const capability = toolName === PAID_DATA_TOOL ? capabilityOfCall(toolName, input) : null
     if (capability) return paidDataIcon(capability)

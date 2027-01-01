@@ -66,6 +66,8 @@ const SYMBOL_ICONS: Record<ToolSymbol, IconName> = {
     zap: 'zap',
 }
 
+export const iconOfSymbol = (symbol: ToolSymbol): IconName => SYMBOL_ICONS[symbol]
+
 export function toolIconOf(toolName: string): IconName {
     return SYMBOL_ICONS[toolSymbolOf(toolName)]
 }

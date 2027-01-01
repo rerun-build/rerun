@@ -12,6 +12,10 @@
         "shared_list": "Листа дељених фајлова",
         "shared_search": "Претрага дељених фајлова",
         "browser_navigate": "Прегледање веба",
+        "browser_read_fields": "Читање обрасца",
+        "browser_fill": "Попуњавање странице",
+        "task_run": "Извршавање задатка",
+        "task_shown": "Приказ задатка колеги",
         "computer": "Рад на рачунару",
         "computer_open_app": "Отварање апликације",
         "web_fetch": "Преузимање странице",
@@ -239,6 +243,9 @@
         "shared_list": "Прегледа листу дељених фајлова",
         "shared_search": "Претражује дељене фајлове",
         "browser_navigate": "Прегледа веб",
+        "browser_read_fields": "Чита образац",
+        "browser_fill": "Попуњава страницу",
+        "task_run": "Извршава задатак",
         "computer": "Користи свој рачунар",
         "computer_open_app": "Отвара апликацију",
         "web_fetch": "Чита страницу",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Алат није пронађен"
+    },
+    "pageSteps": {
+        "checked": "Означено",
+        "unchecked": "Неозначено",
+        "hidden": "Скривено",
+        "missing": "{kind, select, click {Није пронађено} other {Поље није пронађено}}",
+        "twice": "Више њих са овим називом",
+        "notOffered": "Опција није пронађена",
+        "blocked": "Није урађено",
+        "signedOut": "Сесија је истекла",
+        "notKept": "Не чува се",
+        "stopped": "{cause, select, signedOut {Сесија је истекла} driving {Неко је преузео екран} busy {Екран је био заузет} otherSite {Овај сајт није дозвољен} missing {Није пронађено: „{field}“} other {Сајт се променио}}",
+        "nothingSent": "Ништа није послато."
     }
 }

@@ -12,6 +12,10 @@
         "shared_list": "רשימת קבצים משותפים",
         "shared_search": "חיפוש קבצים משותפים",
         "browser_navigate": "גלישה באינטרנט",
+        "browser_read_fields": "קריאת טופס",
+        "browser_fill": "מילוי דף",
+        "task_run": "הרצת משימה",
+        "task_shown": "קבלת הדגמה של משימה",
         "computer": "השתמש במחשב שלו",
         "computer_open_app": "פתח אפליקציה",
         "web_fetch": "טעינת דף",
@@ -239,6 +243,9 @@
         "shared_list": "מציג קבצים משותפים",
         "shared_search": "מחפש קבצים משותפים",
         "browser_navigate": "גולש באינטרנט",
+        "browser_read_fields": "קורא טופס",
+        "browser_fill": "ממלא דף",
+        "task_run": "מריץ משימה",
         "computer": "משתמש במחשב שלו",
         "computer_open_app": "פותח אפליקציה",
         "web_fetch": "קורא דף",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "הכלי לא נמצא"
+    },
+    "pageSteps": {
+        "checked": "מסומן",
+        "unchecked": "לא מסומן",
+        "hidden": "מוסתר",
+        "missing": "{kind, select, click {לא נמצא} other {השדה לא נמצא}}",
+        "twice": "כמה עם השם הזה",
+        "notOffered": "האפשרות לא נמצאה",
+        "blocked": "לא בוצע",
+        "signedOut": "פג תוקף ההתחברות",
+        "notKept": "לא נשמר",
+        "stopped": "{cause, select, signedOut {פג תוקף ההתחברות} driving {מישהו השתלט על המסך} busy {המסך היה בשימוש} otherSite {האתר הזה לא מורשה} missing {\"{field}\" לא נמצא} other {האתר השתנה}}",
+        "nothingSent": "שום דבר לא נשלח."
     }
 }

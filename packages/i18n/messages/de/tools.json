@@ -12,6 +12,10 @@
         "shared_list": "Geteilte Dateien auflisten",
         "shared_search": "Geteilte Dateien durchsuchen",
         "browser_navigate": "Im Web surfen",
+        "browser_read_fields": "Formular gelesen",
+        "browser_fill": "Hat eine Seite ausgefüllt",
+        "task_run": "Aufgabe erledigt",
+        "task_shown": "Aufgabe gelernt",
         "computer": "Hat seinen Computer genutzt",
         "computer_open_app": "Hat eine App geöffnet",
         "web_fetch": "Seite abrufen",
@@ -239,6 +243,9 @@
         "shared_list": "Listet geteilte Dateien auf",
         "shared_search": "Durchsucht geteilte Dateien",
         "browser_navigate": "Surft im Web",
+        "browser_read_fields": "Liest ein Formular",
+        "browser_fill": "Füllt eine Seite aus",
+        "task_run": "Führt eine Aufgabe aus",
         "computer": "Nutzt seinen Computer",
         "computer_open_app": "Öffnet eine App",
         "web_fetch": "Liest eine Seite",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Tool nicht gefunden"
+    },
+    "pageSteps": {
+        "checked": "Angehakt",
+        "unchecked": "Nicht angehakt",
+        "hidden": "Ausgeblendet",
+        "missing": "{kind, select, click {Nicht gefunden} other {Feld nicht gefunden}}",
+        "twice": "Mehrere mit diesem Namen",
+        "notOffered": "Auswahl nicht gefunden",
+        "blocked": "Nicht ausgeführt",
+        "signedOut": "Sitzung abgelaufen",
+        "notKept": "Nicht gespeichert",
+        "stopped": "{cause, select, signedOut {Sitzung abgelaufen} driving {Jemand hat den Bildschirm übernommen} busy {Der Bildschirm war belegt} otherSite {Diese Website ist nicht erlaubt} missing {„{field}“ nicht gefunden} other {Die Website hat sich geändert}}",
+        "nothingSent": "Nichts wurde gesendet."
     }
 }

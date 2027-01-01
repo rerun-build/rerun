@@ -12,6 +12,10 @@
         "shared_list": "Список спільних файлів",
         "shared_search": "Пошук спільних файлів",
         "browser_navigate": "Перегляд вебу",
+        "browser_read_fields": "Прочитати форму",
+        "browser_fill": "Заповнити сторінку",
+        "task_run": "Запустити завдання",
+        "task_shown": "Показ завдання",
         "computer": "Використано компʼютер",
         "computer_open_app": "Відкрито застосунок",
         "web_fetch": "Отримати сторінку",
@@ -239,6 +243,9 @@
         "shared_list": "Переглядає спільні файли",
         "shared_search": "Шукає у спільних файлах",
         "browser_navigate": "Переглядає веб",
+        "browser_read_fields": "Читає форму",
+        "browser_fill": "Заповнює сторінку",
+        "task_run": "Виконує завдання",
         "computer": "Користується компʼютером",
         "computer_open_app": "Відкриває застосунок",
         "web_fetch": "Читає сторінку",
@@ -466,5 +473,18 @@
     },
     "errors": {
         "notFound": "Інструмент не знайдено"
+    },
+    "pageSteps": {
+        "checked": "Позначено",
+        "unchecked": "Не позначено",
+        "hidden": "Приховано",
+        "missing": "{kind, select, click {Не знайдено} other {Поле не знайдено}}",
+        "twice": "Кілька з такою назвою",
+        "notOffered": "Варіант не знайдено",
+        "blocked": "Не виконано",
+        "signedOut": "Сеанс завершився",
+        "notKept": "Не зберігається",
+        "stopped": "{cause, select, signedOut {Сеанс завершився} driving {Хтось перехопив екран} busy {Екран був зайнятий} otherSite {Цей сайт не дозволено} missing {«{field}» не знайдено} other {Сайт змінився}}",
+        "nothingSent": "Нічого не надіслано."
     }
 }
