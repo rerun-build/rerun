@@ -277,6 +277,7 @@ export const MODEL_LABEL: Record<string, string> = {
     'google/gemini-3.1-pro-preview': 'Gemini 3.1 Pro',
     'x-ai/grok-4.7': 'Grok 4.7',
     'x-ai/grok-4.6': 'Grok 4.6',
+    'grok-4.8-experimental': 'Grok 4.8',
     'grok-4.7': 'Grok 4.7',
     'grok-4.7-build-fast': 'Grok 4.7 Fast',
     'grok-4.6': 'Grok 4.6',

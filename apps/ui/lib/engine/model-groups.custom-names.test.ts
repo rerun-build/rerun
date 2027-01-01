@@ -52,6 +52,22 @@ describe("a custom endpoint's models", () => {
         expect(pickedModelLabel([group], 'cnx-custom', UUID)).toBe('Operador Rerun 20261216')
     })
 
+    it('go by the name Rerun knows when the server lists none', () => {
+        const connection = { ...custom(), models: ['grok-4.8-experimental'], discoveredModels: [{ id: 'grok-4.8-experimental', contextWindow: null }] }
+        expect(offeredModels(connection).map(model => model.label)).toEqual(['Grok 4.8'])
+        expect(toGroup(connection, t).models.map(model => model.label)).toEqual(['Grok 4.8'])
+        expect(modelName('cnx-custom', 'grok-4.8-experimental', undefined, [connection])).toBe('Grok 4.8')
+    })
+
+    it('go by the name Rerun knows when added by hand, by their id when it knows none', () => {
+        const group = toGroup(custom(['grok-4.8-experimental', 'house-model-x']), t)
+        expect(group.models.slice(-2).map(model => [model.id, model.label])).toEqual([
+            ['grok-4.8-experimental', 'Grok 4.8'],
+            ['house-model-x', 'house-model-x'],
+        ])
+        expect(pickedModelLabel([group], 'cnx-custom', 'grok-4.8-experimental')).toBe('Grok 4.8')
+    })
+
     it('are named wherever a pair is named, once the connections are known', () => {
         const connections = [custom()]
         expect(modelName('cnx-custom', UUID, undefined, connections)).toBe('Operador Rerun 20261216')

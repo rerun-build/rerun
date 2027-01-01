@@ -55,8 +55,8 @@ export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: st
             ...(discovered?.isNew ? { isNew: true } : {}),
         }
     })
-    // Ids the catalog does not know (a custom router's own): the name its server lists, else the id.
-    const extra = connection.extraModels.map(id => ({ id, label: named(id) ?? id, unavailable: cliUnavailableReason(connection, id, t) }))
+    // Ids added by hand: the name the server lists, else the one Rerun knows, else the id.
+    const extra = connection.extraModels.map(id => ({ id, label: named(id) ?? modelLabel(id, brandName), unavailable: cliUnavailableReason(connection, id, t) }))
     const noQuota = (connection.azure?.unavailable ?? []).map(({ model }) => ({ id: model, label: modelLabel(model, brandName), power: modelPower(model), unavailable: t('sources.unavailable.azureNoQuota'), requestUrl: AZURE_QUOTA_REQUEST_URL }))
     const models = [...inPlanOrder(connection.provider, inTierOrder(connection.id, [...catalog, ...extra])), ...noQuota]
     // The engine skips what the CLI does not serve when it picks a connection's default.

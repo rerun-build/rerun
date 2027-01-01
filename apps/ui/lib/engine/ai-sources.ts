@@ -224,10 +224,10 @@ export function discoveredModelName(connections: readonly Pick<BoxConnection, 'i
 // Extra ids are served on top of `models` by the engine, so they are always on.
 // OpenCode's list is the box's live reading of its catalog when there is one, the snapshot this build
 // was cut with otherwise. A custom endpoint's is what it last listed at `/models`, named as the server
-// names them, by their ids otherwise.
+// names them, by the names Rerun knows or their ids otherwise.
 function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     if (source.providerModels) return source.providerModels.map(m => ({ id: m.id, label: m.label }))
-    if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.name ?? m.id }))
+    if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.name ?? modelLabel(m.id, brandName) }))
     // An Azure resource's deployments, switched off ones included: a list only its owner adds to.
     if (source.provider === 'azure') return Object.keys(source.azure?.deployments ?? {}).map(id => ({ id, label: modelLabel(id, brandName), power: modelPower(azureModelOf(source.azure, id)) }))
     return withCatalogUpdate(catalogFor(source.provider, brandName).models, source.catalogUpdate)
