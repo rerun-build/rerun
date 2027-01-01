@@ -65,7 +65,8 @@ export function googleSubscriptionState(purchaseToken: string, purchase: GoogleS
         trialStartedAt: inTrial ? (purchase.startTime ?? null) : null,
         trialEndsAt: inTrial ? periodEnd : null,
         periodEnd,
-        cancelAt: running && item?.autoRenewingPlan?.autoRenewEnabled === false ? periodEnd : null,
+        // Google leaves `autoRenewEnabled` out of its answer once it is off: only the state says it.
+        cancelAt: running && purchase.subscriptionState === 'SUBSCRIPTION_STATE_CANCELED' ? periodEnd : null,
         paid: !inTrial && !revoked && !!item?.latestSuccessfulOrderId,
         revoked,
     }

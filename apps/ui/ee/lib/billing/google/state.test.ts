@@ -31,7 +31,7 @@ describe('googleSubscriptionState', () => {
     })
 
     it('keeps access to the end of the period once auto-renewal is off (SUBSCRIPTION_CANCELED)', () => {
-        const canceled = googlePurchase({ subscriptionState: 'SUBSCRIPTION_STATE_CANCELED' }, { autoRenewingPlan: { autoRenewEnabled: false } }, NOW)
+        const canceled = googlePurchase({ subscriptionState: 'SUBSCRIPTION_STATE_CANCELED' }, { autoRenewingPlan: { recurringPrice: { currencyCode: 'EUR', units: '33', nanos: 990_000_000 } } }, NOW)
         expect(read(canceled, NOW + DAY)).toMatchObject({ status: 'trialing', cancelAt: at(NOW + 3 * DAY) })
         expect(read(canceled, NOW + 4 * DAY)).toMatchObject({ status: 'canceled', cancelAt: null })
     })
