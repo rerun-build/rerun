@@ -48,6 +48,16 @@ export type CaptureSize = { width: number; height: number; scale: number }
 
 const OG_SIZE: CaptureSize = { width: OG_WIDTH, height: OG_HEIGHT, scale: OG_SCALE }
 
+// Chromium's own PNG encoder leaves a third to a half of the bytes on the table on a card this flat;
+// recompressing it losslessly keeps the 2x capture near the weight of the old 1x one. `palette`: a grainy
+// picture (an email's head on a shader band) weighs half a megabyte losslessly: reduced to a palette it is a
+// third of that, with no difference the eye sees.
+export function compressPng(png: Buffer, { palette }: { palette: boolean }): Promise<Buffer> {
+    return sharp(png)
+        .png({ compressionLevel: 9, ...(palette && { palette: true, quality: 85, effort: 10 }) })
+        .toBuffer()
+}
+
 export async function captureOgCard({
     req,
     renderPath,
@@ -65,8 +75,6 @@ export async function captureOgCard({
     fresh: boolean
     label: string
     size?: CaptureSize
-    // A grainy picture (an email's head on a shader band) weighs half a megabyte losslessly: reduced to a
-    // palette it is a third of that, with no difference the eye sees.
     palette?: boolean
 }): Promise<Response> {
     if (!fresh) {
@@ -76,9 +84,7 @@ export async function captureOgCard({
 
     try {
         const capture = await capturePage(renderPath, { requestUrl: req.url, width: size.width, height: size.height, scale: size.scale, format, fresh })
-        // Chromium's own PNG encoder leaves a third to a half of the bytes on the table on a card this
-        // flat; recompressing it losslessly keeps the 2x capture near the weight of the old 1x one.
-        const body = format === 'png' ? await sharp(capture.body).png({ compressionLevel: 9, ...(palette && { palette: true, quality: 85, effort: 10 }) }).toBuffer() : capture.body
+        const body = format === 'png' ? await compressPng(capture.body, { palette }) : capture.body
         ogCache.set(cacheKey, body, capture.contentType)
         return ogResponse(body, capture.contentType)
     } catch (error) {

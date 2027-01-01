@@ -40,6 +40,11 @@ export function alertHeadUrl(head: AlertHead, frame: AlertHeadFrame, appUrl: str
     return `${appUrl}/og/alert-head?${signedAlertHeadQuery(head, frame)}`
 }
 
+// The same head drawn by the hub itself, for the email that leaves before its capture.
+export function alertHeadStillUrl(head: AlertHead, frame: AlertHeadFrame, appUrl: string): string {
+    return `${appUrl}/email/alert-head?${signedAlertHeadQuery(head, frame)}`
+}
+
 const frameSchema = z.object({
     dir: z.enum(['ltr', 'rtl']),
     ws: z.coerce.number().int().positive().optional(),

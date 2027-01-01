@@ -16,6 +16,7 @@ const SKIP_DIRS = new Set(['node_modules', '.next', 'dist', '.turbo', 'coverage'
 const ALLOWED = new Set([
     'lib/images/safe-sharp.ts',
     'lib/apps/slack/icon.ts',
+    'lib/og/alert-head-still.tsx',
     'lib/og/capture.ts',
     'app/email/icon/route.ts',
     'app/email/art/route.ts',

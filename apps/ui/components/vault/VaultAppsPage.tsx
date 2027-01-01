@@ -13,11 +13,12 @@ import { isPremiumApp } from '@/lib/services/catalog-filters'
 import { UsagePriceLabel } from './UsagePriceLabel'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { ShaderBand, BRAND_BAND_COLORS } from '@/components/ui/shader-band'
+import { ShaderBand } from '@/components/ui/shader-band'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
+import { categoryColors } from '@/lib/band-colors'
 import { ArrowRightIcon, PlusIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
@@ -249,19 +250,6 @@ function CatalogTile({ app, accountsOf, onConnect, addReason }: AppsProps & { ap
         </div>
     )
 }
-
-// The colours of each category's grain: its explore tile, the head of its page and the head of its apps.
-const CATEGORY_COLORS: Record<string, string[]> = {
-    payments: ['#16123a', '#635bff', '#a960ee', '#3d2fb8'],
-    ecommerce: ['#0d2416', '#2f9e5b', '#95d5a5', '#1f6e3e'],
-    crm: ['#2a0f08', '#ff7a59', '#ffc1a8', '#b3462c'],
-    marketing: ['#2b0a22', '#e1306c', '#ffb0cb', '#8f1d48'],
-    seo: ['#0b1d2b', '#1f8ad6', '#9fd2f5', '#155c90'],
-    analytics: ['#1d1407', '#f5a623', '#ffe0a3', '#a86b0c'],
-    dev: ['#0e0e12', '#5e6ad2', '#b6bbf0', '#2c2f63'],
-}
-
-export const categoryColors = (category: string): string[] => CATEGORY_COLORS[category] ?? BRAND_BAND_COLORS
 
 const TILE_MOVE = 'transition-transform ease-standard duration-(--motion-fast)'
 

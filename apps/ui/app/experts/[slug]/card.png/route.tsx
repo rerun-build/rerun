@@ -6,7 +6,7 @@ import { badgeFromType, markdownToPlainText } from '@rerun/ui/experts/options'
 import { initialsFromName } from '@rerun/ui/experts/types'
 import { MARK_PATH } from '@rerun/ui/logo'
 import { brandIconDataUrl } from '@/lib/og/brand-icon'
-import { safeSharp } from '@/lib/images/safe-sharp'
+import { fetchImageDataUrl } from '@/lib/images/image-data-url'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -52,14 +52,6 @@ function loadFonts() {
         monoMedium: await readFile(new URL('../../../_fonts/GeistMono-Medium.ttf', import.meta.url)),
     }))()
     return fontsPromise
-}
-
-async function fetchImageDataUrl(url: string): Promise<string> {
-    const res = await fetch(url)
-    if (!res.ok) throw new Error(`image responded ${res.status}`)
-    const input = Buffer.from(await res.arrayBuffer())
-    const png = await (await safeSharp(input)).png().toBuffer()
-    return `data:image/png;base64,${png.toString('base64')}`
 }
 
 function clampInt(raw: string | null, fallback: number, min: number, max: number): number {

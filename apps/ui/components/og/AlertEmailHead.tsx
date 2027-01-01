@@ -4,39 +4,28 @@ import { brandIconToneFromUrl, isBrandIconSrc } from '@rerun/contracts'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { PLAN_COLORS } from '@/components/connections/found-plans/FoundPlansGround'
-import type { OfferedPlan } from '@/components/foreman/widgets/SubscriptionOfferCard'
 import { LinkedPair } from '@/components/ui/linked-pair'
 import { ShaderBand } from '@/components/ui/shader-band'
-import { categoryColors } from '@/components/vault/VaultAppsPage'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { BellIcon, ThumbsUpIcon, TriangleAlertIcon, UnplugIcon } from '@/lib/icons'
 import { ALERT_HEAD_SIZE, type AlertHeadState } from '@/lib/og/alert-head'
+import { alertHeadGround } from '@/lib/og/alert-head-ground'
 import { cn } from '@/lib/utils'
 
 // The head of an alert email about one account or one app (RER-1610), captured once by the screenshot
 // service at the frame of the email's picture (/og/alert-head) and served as a still image: the grain
-// stands still and the dots hold a trail of the signal.
+// stands still and the dots hold a trail of the signal. `alertHeadStill` draws it too, without a browser,
+// for the email that leaves before its capture: what changes here changes there too.
 
 // What the head is about, its app read off the catalogue: an AI account, an app, or nothing in
 // particular (runs that failed, approvals waiting), which shows the state alone.
 export type AlertHeadSubject = { kind: 'provider'; provider: string } | { kind: 'app'; icon: string | null; category: string } | { kind: 'state' }
 
-const STATES: Record<AlertHeadState, { icon: ComponentType<{ className?: string }>; badge: string; colors: string[] }> = {
-    signedOut: { icon: UnplugIcon, badge: 'bg-destructive', colors: ['#3b0d0d', '#ef4444', '#fca5a5', '#b91c1c'] },
-    failed: { icon: TriangleAlertIcon, badge: 'bg-destructive', colors: ['#3b0d0d', '#ef4444', '#fca5a5', '#b91c1c'] },
-    approval: { icon: ThumbsUpIcon, badge: 'bg-warning', colors: ['#2b1a05', '#f59e0b', '#fde68a', '#b45309'] },
-    notice: { icon: BellIcon, badge: 'bg-warning', colors: ['#2b1a05', '#f59e0b', '#fde68a', '#b45309'] },
-}
-
-// The API keys wear the colours of the plan of the same house.
-const SAME_HOUSE: Record<string, OfferedPlan> = { openai: 'codex', anthropic: 'claude', google: 'antigravity', azure: 'microsoft' }
-const NEUTRAL = ['#18181b', '#52525b', '#a1a1aa', '#3f3f46']
-
-function groundColors(subject: AlertHeadSubject, state: AlertHeadState): string[] {
-    if (subject.kind === 'state') return STATES[state].colors
-    if (subject.kind === 'app') return categoryColors(subject.category)
-    return PLAN_COLORS[(SAME_HOUSE[subject.provider] ?? subject.provider) as OfferedPlan] ?? NEUTRAL
+const STATES: Record<AlertHeadState, { icon: ComponentType<{ className?: string }>; badge: string }> = {
+    signedOut: { icon: UnplugIcon, badge: 'bg-destructive' },
+    failed: { icon: TriangleAlertIcon, badge: 'bg-destructive' },
+    approval: { icon: ThumbsUpIcon, badge: 'bg-warning' },
+    notice: { icon: BellIcon, badge: 'bg-warning' },
 }
 
 // The logo on white, the way the found-plans dialog shows a provider.
@@ -88,7 +77,7 @@ function Pinned({ state, show, children }: { state: AlertHeadState; show: boolea
 export function AlertEmailHead({ subject, state, label }: { subject: AlertHeadSubject; state: AlertHeadState; label: string }) {
     return (
         <div className="dark relative isolate flex items-center justify-center overflow-hidden bg-[#171717]" style={ALERT_HEAD_SIZE}>
-            <ShaderBand colors={groundColors(subject, state)} still className="-z-10" />
+            <ShaderBand colors={alertHeadGround(subject, state)} still className="-z-10" />
             <LinkedPair
                 label={label}
                 still

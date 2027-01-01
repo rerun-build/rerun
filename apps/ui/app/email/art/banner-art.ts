@@ -59,6 +59,18 @@ const ICONS = {
         '<line x1="11.75" y1="4.75" x2="11.75" y2="1.75" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
         '<path d="M3.75,4.75H14.25c.552,0,1,.448,1,1v1.75c0,3.449-2.801,6.25-6.25,6.25h0c-3.449,0-6.25-2.801-6.25-6.25v-1.75c0-.552,.448-1,1-1Z" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
         '<line x1="9" y1="16.25" x2="9" y2="13.75" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>',
+    plugOff:
+        '<line x1="6.25" y1="4.75" x2="6.25" y2="1.75" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
+        '<line x1="11.75" y1="4.75" x2="11.75" y2="1.75" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
+        '<path d="m9,16.25v-2.5l-.3401-.0171c-3.2902-.1782-5.9099-2.8987-5.9099-6.2329v-1.75c0-.552.448-1,1-1h10.5c.552,0,1,.448,1,1v1.75c0,.6189-.0934,1.2156-.2614,1.7803" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
+        '<path d="M12 12.25L16 16.25M16 12.25L12 16.25" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>',
+    server:
+        '<circle cx="4.25" cy="5.25" r=".75" fill="COLOR"/>' +
+        '<circle cx="6.75" cy="5.25" r=".75" fill="COLOR"/>' +
+        '<circle cx="4.25" cy="12.75" r=".75" fill="COLOR"/>' +
+        '<circle cx="6.75" cy="12.75" r=".75" fill="COLOR"/>' +
+        '<rect x="1.75" y="2.75" width="14.5" height="5" rx="1.5" ry="1.5" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
+        '<rect x="1.75" y="10.25" width="14.5" height="5" rx="1.5" ry="1.5" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>',
     warning:
         '<path d="M7.63796 3.48996L2.21295 12.89C1.60795 13.9399 2.36395 15.25 3.57495 15.25H14.425C15.636 15.25 16.392 13.9399 15.787 12.89L10.362 3.48996C9.75696 2.44996 8.24296 2.44996 7.63796 3.48996Z" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
         '<path d="M9 6.75V9.75" fill="none" stroke="COLOR" stroke-linecap="round" stroke-linejoin="round" stroke-width="SW"/>' +
@@ -93,6 +105,14 @@ const ICONS = {
         '<path d="m9,11.75c-.551,0-1,.449-1,1s.449,1,1,1,1-.449,1-1-.449-1-1-1Z" fill="COLOR"/>' +
         '<path d="m12.5,11.75c-.551,0-1,.449-1,1s.449,1,1,1,1-.449,1-1-.449-1-1-1Z" fill="COLOR"/>',
 } as const
+export type ArtGlyph = keyof typeof ICONS
+
+const glyphMarkup = (name: ArtGlyph, color: string, strokeWidth: number) => ICONS[name].replaceAll('COLOR', color).replaceAll('SW', String(strokeWidth))
+
+// A glyph alone, for a picture that is not one of these banners.
+export function glyphSvg(name: ArtGlyph, color: string): string {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${ICON_VIEWBOX * 4}" height="${ICON_VIEWBOX * 4}" viewBox="0 0 ${ICON_VIEWBOX} ${ICON_VIEWBOX}">${glyphMarkup(name, color, 1.5)}</svg>`
+}
 
 // `solid` tints the tile, `ink` draws the glyph and the stripes: on near-black the brand violet is
 // too dark to read, so it hands over to its light tint the way the app does.
@@ -108,17 +128,16 @@ const VARIANTS = {
     invite: { icon: 'userPlus', solid: '#4d34f7', ink: '#b7a8ff' },
     library: { icon: 'grid', solid: '#4d34f7', ink: '#b7a8ff' },
     schedule: { icon: 'calendar', solid: '#4d34f7', ink: '#b7a8ff' },
-} as const satisfies Record<string, { icon: keyof typeof ICONS; solid: string; ink: string }>
+} as const satisfies Record<string, { icon: ArtGlyph; solid: string; ink: string }>
 
 export const ART_VARIANTS = Object.keys(VARIANTS) as ArtVariant[]
 export type ArtVariant = keyof typeof VARIANTS
 
-function icon(name: keyof typeof ICONS, color: string): string {
+function icon(name: ArtGlyph, color: string): string {
     const scale = ICON_SIZE / ICON_VIEWBOX
     const x = TILE.x + (TILE.size - ICON_SIZE) / 2
     const y = TILE.y + (TILE.size - ICON_SIZE) / 2
-    const markup = ICONS[name].replaceAll('COLOR', color).replaceAll('SW', '1.35')
-    return `<g transform="translate(${x} ${y}) scale(${scale})">${markup}</g>`
+    return `<g transform="translate(${x} ${y}) scale(${scale})">${glyphMarkup(name, color, 1.35)}</g>`
 }
 
 export function buildArtSvg(variant: ArtVariant): string {
