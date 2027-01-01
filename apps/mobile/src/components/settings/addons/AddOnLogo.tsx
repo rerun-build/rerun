@@ -12,6 +12,7 @@ const LOOKS: Record<AddonSlug, { logo: string } | { icon: IconName }> = {
     email: { icon: 'mail' },
     meetings: { icon: 'calendar' },
     slack: { logo: '/services/slack.png' },
+    teams: { logo: '/services/microsoft-teams.png' },
     telegram: { logo: '/services/telegram.svg' },
     x: { logo: '/services/x.svg' },
 }

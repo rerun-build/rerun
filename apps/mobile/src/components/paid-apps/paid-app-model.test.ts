@@ -76,6 +76,7 @@ describe('the accounts a coworker may act with', () => {
     it('leaves out the one being signed in, every Slack app and every Telegram bot', () => {
         expect(lendableAccounts(view()).map(connection => connection.id)).toEqual(['c1'])
         expect(lendableAccounts(view({ app: 'slack' }))).toEqual([])
+        expect(lendableAccounts(view({ app: 'teams' }))).toEqual([])
         expect(lendableAccounts(view({ app: 'telegram' }))).toEqual([])
         expect(holds(view().connections[0], 'a1')).toBe(true)
     })
@@ -91,6 +92,7 @@ describe('the accounts a coworker may act with', () => {
 describe('the screens it opens', () => {
     it('names the app on the store sheet and on its own screen', () => {
         expect(slotPurchase('whatsapp')).toEqual({ pathname: '/purchase', params: { kind: 'slot', app: 'whatsapp' } })
+        expect(paidAppScreen('teams', { agentId: 'a1' })).toEqual({ pathname: '/settings/add-ons/[slug]', params: { slug: 'teams' } })
         expect(paidAppScreen('slack', { agentId: 'a1', icon: '/services/slack.svg' })).toEqual({ pathname: '/paid-app', params: { app: 'slack', agent: 'a1', icon: '/services/slack.svg' } })
         expect(paidAppScreen('linkedin')).toEqual({ pathname: '/paid-app', params: { app: 'linkedin' } })
     })

@@ -439,6 +439,7 @@
             "email": "Email",
             "meetings": "Meetings",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -448,6 +449,7 @@
             "email": "An address for each coworker",
             "meetings": "Coworkers join your calls",
             "slack": "Coworkers join your Slack",
+            "teams": "Coworkers join your Teams",
             "telegram": "A Telegram bot for each coworker",
             "x": "Post on X"
         },
@@ -491,7 +493,32 @@
         "unreached": "Its email address is off",
         "machineOff": "The machine is not answering",
         "moreOnWeb": "More settings on {host}",
-        "saveFailed": "Could not save"
+        "saveFailed": "Could not save",
+        "teams": {
+            "account": "Your Microsoft 365",
+            "connected": "Connected",
+            "signIn": "Continue with Microsoft",
+            "signInAgain": "Sign in again",
+            "disconnect": "Disconnect",
+            "disconnectTitle": "Disconnect {name}?",
+            "disconnectBody": "{count, plural, one {# coworker leaves} other {# coworkers leave}} Teams for everyone, right away.",
+            "disconnectFailed": "Could not disconnect {name}",
+            "adminLink": "Send a link to your admin",
+            "once": "A Teams admin signs in once.",
+            "waitingAdmin": "Waiting for your admin",
+            "expired": "Sign in again to add or rename coworkers. Those already in Teams keep working.",
+            "loadFailed": "Could not load",
+            "retry": "Retry",
+            "coworkers": "Coworkers",
+            "adding": "Adding…",
+            "leaving": "Leaving…",
+            "inTeams": "In Teams",
+            "leaveTitle": "Remove {name} from Teams?",
+            "leaveBody": "It leaves Teams for everyone, right away.",
+            "leave": "Remove",
+            "joinFailed": "Could not add {name}",
+            "leaveFailed": "Could not remove {name}"
+        }
     },
     "email": {
         "title": "Email",

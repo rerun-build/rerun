@@ -1,11 +1,11 @@
-import { mobileApi, PAID_APP_REFUSALS, type LinkedinConnectRequest, type PaidAppConnectOutcome, type PaidAppLinkCode, type PaidAppRefusal, type PaidAppSlug, type PaidAppView, type TelegramBotAdded, type WhatsappRouting, type WhatsappUnlistedRoute } from '@rerun/contracts'
+import { mobileApi, PAID_APP_REFUSALS, type LinkedinConnectRequest, type PaidAppConnectOutcome, type PaidAppLinkCode, type PaidAppRefusal, type PaidAppSlug, type PaidAppView, type TeamsSetup, type TelegramBotAdded, type WhatsappRouting, type WhatsappUnlistedRoute } from '@rerun/contracts'
 
 import { ApiError, hub, type Caller } from '@/api/client'
 
-export type { PaidAppConnectOutcome, PaidAppSlug, PaidAppView, WhatsappRouting }
+export type { PaidAppConnectOutcome, PaidAppSlug, PaidAppView, TeamsSetup, WhatsappRouting }
 
-// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack, Telegram): the workspace's accounts, a
-// sign-in and its steps, who answers on a WhatsApp number, the customer's Slack, a coworker's Telegram
+// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack, Teams, Telegram): the workspace's accounts, a
+// sign-in and its steps, who answers on a WhatsApp number, the customer's Slack or Microsoft 365, a coworker's Telegram
 // bot, the coworkers an account is lent to.
 export function readPaidApp(caller: Caller, app: PaidAppSlug): Promise<PaidAppView> {
     return hub(mobileApi.getPaidApp, { ...caller, params: { app } })
@@ -62,6 +62,18 @@ export async function connectSlackWorkspace(caller: Caller, pasted: string): Pro
 
 export function addCoworkerToSlack(caller: Caller, agentId: string): Promise<{ connectionId: string; authorizeUrl: string }> {
     return hub(mobileApi.addCoworkerToSlack, { ...caller, params: { id: agentId, app: 'slack' } })
+}
+
+export function readTeamsSetup(caller: Caller): Promise<TeamsSetup> {
+    return hub(mobileApi.getTeamsSetup, { ...caller, params: { app: 'teams' } })
+}
+
+export async function disconnectTeams(caller: Caller): Promise<void> {
+    await hub(mobileApi.disconnectTeams, { ...caller, params: { app: 'teams' } })
+}
+
+export async function addCoworkerToTeams(caller: Caller, agentId: string): Promise<void> {
+    await hub(mobileApi.addCoworkerToTeams, { ...caller, params: { id: agentId, app: 'teams' } })
 }
 
 // The token @BotFather gave: the bot becomes the coworker's, or replaces the one whose token was revoked.

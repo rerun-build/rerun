@@ -16,6 +16,7 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 const mockCaller = { accessToken: 'token', workspaceId: 7 }
 jest.mock('@/auth/useCaller', () => ({ useCaller: () => mockCaller }))
+jest.mock('@/auth/AuthProvider', () => ({ useCan: () => true }))
 jest.mock('@/components/connectors/door-actions', () => ({ openConnector: jest.fn() }))
 jest.mock('@/api/addons', () => ({ fetchAddOns: jest.fn(), setAddOnEvents: jest.fn(), setAddOnCoworker: jest.fn() }))
 jest.mock('@/components/settings/email/useCoworkerDomain', () => ({ useCoworkerDomain: () => ({ sharedDomain: 'rerun.email', domain: null, coworkers: [] }) }))

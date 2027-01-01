@@ -1615,6 +1615,7 @@
                                                             "email",
                                                             "meetings",
                                                             "slack",
+                                                            "teams",
                                                             "telegram",
                                                             "x"
                                                         ],
@@ -4018,6 +4019,91 @@
                     }
                 },
                 "x-mobile-api": "lendPaidAppAccount"
+            }
+        },
+        "/api/v1/agents/{id}/apps/{app}/presence": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addCoworkerToTeams"
             }
         },
         "/api/v1/agents/{id}/clear-error": {
@@ -6993,6 +7079,7 @@
                                                             "email",
                                                             "meetings",
                                                             "slack",
+                                                            "teams",
                                                             "telegram",
                                                             "x"
                                                         ],
@@ -7166,6 +7253,7 @@
                                                 "email",
                                                 "meetings",
                                                 "slack",
+                                                "teams",
                                                 "telegram",
                                                 "x"
                                             ],
@@ -12321,6 +12409,7 @@
                                                 "linkedin",
                                                 "whatsapp",
                                                 "slack",
+                                                "teams",
                                                 "telegram"
                                             ],
                                             "type": "string"
@@ -14029,6 +14118,161 @@
                     }
                 },
                 "x-mobile-api": "setWhatsappSenderAgent"
+            }
+        },
+        "/api/v1/apps/{app}/organization": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "disconnectTeams"
+            },
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "adminLink": {
+                                            "type": "string"
+                                        },
+                                        "organization": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "signInUrl": {
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "new",
+                                                "connected",
+                                                "expired"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "organization",
+                                        "adminLink",
+                                        "signInUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getTeamsSetup"
             }
         },
         "/api/v1/apps/{app}/workspace": {
@@ -31197,6 +31441,7 @@
                                                     "linkedin",
                                                     "whatsapp",
                                                     "slack",
+                                                    "teams",
                                                     "telegram"
                                                 ],
                                                 "type": "string"

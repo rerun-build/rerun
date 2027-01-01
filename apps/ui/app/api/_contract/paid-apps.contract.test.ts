@@ -22,6 +22,7 @@ const apps = vi.hoisted(() => {
     return { AppActionError, getAppsOverview: vi.fn(), connectLinkedin: vi.fn(), connectWhatsapp: vi.fn(), submitAppCheckpoint: vi.fn(), cancelAppConnect: vi.fn(), resendAppCode: vi.fn(), disconnectConnection: vi.fn() }
 })
 const slack = vi.hoisted(() => ({ getSlackWorkspace: vi.fn(), connectSlackWorkspace: vi.fn(), addCoworkerToSlack: vi.fn(), removeCoworkerFromSlack: vi.fn() }))
+const teams = vi.hoisted(() => ({ getTeamsSetup: vi.fn(), addCoworkerToTeams: vi.fn(), removeCoworkerFromTeams: vi.fn(), disconnectTeams: vi.fn() }))
 const telegram = vi.hoisted(() => ({ addCoworkerToTelegram: vi.fn() }))
 const routes = vi.hoisted(() => ({ getSenderRouting: vi.fn(), setUnlistedRoute: vi.fn(), addSenderRoute: vi.fn(), setSenderRouteAgent: vi.fn(), removeSenderRoute: vi.fn() }))
 const lending = vi.hoisted(() => ({ attachVaultPaidAccount: vi.fn(), detachVaultPaidAccount: vi.fn() }))
@@ -32,6 +33,7 @@ const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null, db: null
 
 vi.mock('@/app/api/_services/apps.service', () => apps)
 vi.mock('@/app/api/_services/slack-apps.service', () => slack)
+vi.mock('@/app/api/_services/teams-apps.service', () => teams)
 vi.mock('@/app/api/_services/telegram-apps.service', () => telegram)
 vi.mock('@/app/api/_services/sender-routes.service', () => routes)
 vi.mock('@/app/api/_services/vault-apps.service', () => lending)
@@ -196,6 +198,8 @@ describe('a paid app on the phone', { timeout: 30_000 }, () => {
         await expectContract(mobileApi.disconnectPaidAppAccount, await callRoute(DELETE, mobileApi.disconnectPaidAppAccount, { params: { app: 'slack', id: CONNECTION } }))
         expect(apps.disconnectConnection).toHaveBeenCalledWith('whatsapp', CONNECTION)
         expect(slack.removeCoworkerFromSlack).toHaveBeenCalledWith(CONNECTION)
+        await expectContract(mobileApi.disconnectPaidAppAccount, await callRoute(DELETE, mobileApi.disconnectPaidAppAccount, { params: { app: 'teams', id: CONNECTION } }))
+        expect(teams.removeCoworkerFromTeams).toHaveBeenCalledWith(CONNECTION)
     })
 
     it('refuses a step the role does not hold', async () => {
@@ -254,6 +258,37 @@ describe('Slack and the coworkers an account is lent to', () => {
         const added = await expectContract(mobileApi.addCoworkerToSlack, await callRoute(POST, mobileApi.addCoworkerToSlack, { params: { id: COWORKER, app: 'slack' } }))
         expect(added).toEqual({ connectionId: CONNECTION, authorizeUrl: 'https://slack.com/oauth/v2/authorize?client_id=1&state=s' })
         expect(slack.addCoworkerToSlack).toHaveBeenCalledWith(COWORKER)
+    })
+
+    it("reads where the customer's Microsoft 365 is at, and no other app's", async () => {
+        const setup = { status: 'expired', organization: 'Atelier Nord', adminLink: 'https://app.rerun.build/teams-connect?invite=i', signInUrl: 'https://app.rerun.build/api/apps/teams/oauth/start?invite=i' }
+        teams.getTeamsSetup.mockResolvedValue(setup)
+        const { GET } = await import('@/app/api/v1/apps/[app]/organization/route')
+        expect(await expectContract(mobileApi.getTeamsSetup, await callRoute(GET, mobileApi.getTeamsSetup, { params: { app: 'teams' } }))).toEqual(setup)
+        await expectContract(mobileApi.getTeamsSetup, await callRoute(GET, mobileApi.getTeamsSetup, { params: { app: 'slack' } }), 404)
+    })
+
+    it("disconnects the customer's Microsoft 365, for a role that may connect it", async () => {
+        const { DELETE } = await import('@/app/api/v1/apps/[app]/organization/route')
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'slack' } }), 404)
+        state.ctx = contractContext(fakeSupabase(), { role: 'member' })
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'teams' } }), 403)
+        expect(teams.disconnectTeams).not.toHaveBeenCalled()
+        state.ctx = contractContext(fakeSupabase(), { role: 'admin' })
+        await expectContract(mobileApi.disconnectTeams, await callRoute(DELETE, mobileApi.disconnectTeams, { params: { app: 'teams' } }))
+        expect(teams.disconnectTeams).toHaveBeenCalledTimes(1)
+    })
+
+    it('puts a coworker in Teams, never the Chief of Staff, and says why when it cannot', async () => {
+        teams.addCoworkerToTeams.mockResolvedValue({ connectionId: CONNECTION })
+        const { POST } = await import('@/app/api/v1/agents/[id]/apps/[app]/presence/route')
+        const add = (id: string) => callRoute(POST, mobileApi.addCoworkerToTeams, { params: { id, app: 'teams' } })
+        expect(await expectContract(mobileApi.addCoworkerToTeams, await add(COWORKER))).toEqual({ connectionId: CONNECTION })
+        expect(teams.addCoworkerToTeams).toHaveBeenCalledWith(COWORKER)
+        await expectContract(mobileApi.addCoworkerToTeams, await add('foreman'), 422)
+        expect(teams.addCoworkerToTeams).toHaveBeenCalledTimes(1)
+        teams.addCoworkerToTeams.mockRejectedValue(new apps.AppActionError('refused', 'teamsSignInNeeded'))
+        await expectContract(mobileApi.addCoworkerToTeams, await add(COWORKER), 422)
     })
 
     it("gives a coworker the bot whose token was pasted, never the Chief of Staff", async () => {
@@ -333,6 +368,16 @@ describe('the Vault outside the catalog', () => {
         const knowing = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client: 'ios/1.5.0 (140)' }))) as VaultCatalogAppView[]
         expect(older.map(app => app.paidApp)).toEqual(['slack'])
         expect(knowing.map(app => app.paidApp)).toEqual(['slack', 'telegram'])
+    })
+
+    it('lists Teams only to the builds that know it', async () => {
+        vi.stubEnv('MOBILE_IOS_PAID_APPS_BUILD', '130')
+        vi.stubEnv('MOBILE_IOS_TEAMS_BUILD', '150')
+        catalogOf([{ slug: 'teams-pro', name: 'Microsoft Teams', icon: null, category: 'communication', summary: 'Your Teams', can: 'Your Teams', featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'teams' }])
+        const { GET } = await import('@/app/api/v1/vault/catalog/route')
+        const read = async (client: string) => (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client }))) as VaultCatalogAppView[]
+        expect(await read('ios/1.6.0 (149)')).toEqual([])
+        expect((await read('ios/1.6.0 (150)')).map(app => app.paidApp)).toEqual(['teams'])
     })
 })
 

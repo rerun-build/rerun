@@ -91,6 +91,8 @@ import {
     slackCoworkerAddedSchema,
     slackWorkspaceRequestSchema,
     slackWorkspaceSchema,
+    teamsCoworkerAddedSchema,
+    teamsSetupSchema,
     telegramBotAddedSchema,
     telegramBotRequestSchema,
     whatsappRoutingSchema,
@@ -413,7 +415,7 @@ export const mobileApi = {
     setAddonEvents: hubEndpoint({ method: 'PUT', path: '/api/v1/addons/{addon}/coworkers/{id}/events', body: setAddonEventsSchema, response: 'none', errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     // The paid apps (LinkedIn Pro, WhatsApp Pro, Slack, Telegram): the workspace's accounts and
     // what it may connect next, a sign-in and its steps, who answers on a WhatsApp number, the customer's
-    // Slack, a coworker's Telegram bot, and the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).
+    // Slack or Microsoft 365, a coworker's Telegram bot, and the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).
     getPaidApp: hubEndpoint({ method: 'GET', path: '/api/v1/apps/{app}', response: paidAppViewSchema, errors: { 422: paidAppRefusalSchema } }),
     connectPaidAppAccount: hubEndpoint({ method: 'POST', path: '/api/v1/apps/{app}/connections', body: paidAppConnectRequestSchema, response: paidAppConnectOutcomeSchema, errors: { 422: paidAppRefusalSchema } }),
     disconnectPaidAppAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/apps/{app}/connections/{id}', response: 'none', errors: { 422: paidAppRefusalSchema } }),
@@ -428,6 +430,10 @@ export const mobileApi = {
     connectSlackWorkspace: hubEndpoint({ method: 'POST', path: '/api/v1/apps/{app}/workspace', body: slackWorkspaceRequestSchema, response: slackWorkspaceSchema, errors: { 422: paidAppRefusalSchema } }),
     addCoworkerToSlack: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}', response: slackCoworkerAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     addTelegramBot: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}/bot', body: telegramBotRequestSchema, response: telegramBotAddedSchema, errors: { 422: paidAppRefusalSchema } }),
+    getTeamsSetup: hubEndpoint({ method: 'GET', path: '/api/v1/apps/{app}/organization', response: teamsSetupSchema, errors: { 422: paidAppRefusalSchema } }),
+    // Takes every coworker out of Teams, then forgets the organization.
+    disconnectTeams: hubEndpoint({ method: 'DELETE', path: '/api/v1/apps/{app}/organization', response: 'none', errors: { 422: paidAppRefusalSchema } }),
+    addCoworkerToTeams: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}/presence', response: teamsCoworkerAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     lendPaidAppAccount: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none', errors: { 422: paidAppRefusalSchema } }),
     takeBackPaidAppAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none' }),
 

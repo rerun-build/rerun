@@ -1,9 +1,9 @@
-import type { AddonsPart, AddonSummary } from '@rerun/contracts'
+import type { AddonEventKey, AddonsPart, AddonSummary } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useMemo, useRef } from 'react'
 import { useTranslations } from 'use-intl'
 
-import { fetchAddOns } from '@/api/addons'
+import { fetchAddOns, setAddOnEvents } from '@/api/addons'
 import type { Caller } from '@/api/client'
 import { useCaller } from '@/auth/useCaller'
 import { isPaidAppSlug, paidAppScreen } from '@/components/paid-apps/paid-app-model'
@@ -12,7 +12,7 @@ import * as Haptics from '@/lib/haptics'
 import { alertRefused } from '@/lib/refused-alert'
 
 import { addOnLogoPath } from './AddOnLogo'
-import { mergeAddOns } from './add-ons'
+import { mergeAddOns, rowKeyOf, withEvent, type AddOnCoworker } from './add-ons'
 
 const keyOf = (workspaceId: number, part: AddonsPart) => `add-ons:${workspaceId}:${part}`
 
@@ -20,7 +20,7 @@ const keyOf = (workspaceId: number, part: AddonsPart) => `add-ons:${workspaceId}
 let saving: Promise<unknown> = Promise.resolve()
 let waiting = 0
 
-// The seven add-ons of the workspace, read again each time a screen that shows them comes back on top.
+// The add-ons of the workspace, read again each time a screen that shows them comes back on top.
 // `unknown`: the hub could not say, one older than this page included.
 export function useAddOns() {
     const t = useTranslations('mobileSettings.addOns')
@@ -62,7 +62,16 @@ export function useAddOns() {
             })
     }
 
-    return { addOns, unknown: hub.failed && !hub.value, change }
+    return { addOns, unknown: hub.failed && !hub.value, change, reload: reloadHub }
+}
+
+export type AddOnChange = ReturnType<typeof useAddOns>['change']
+
+// One event of a coworker, sent with the ones it keeps.
+export function setWake(change: AddOnChange, addOn: AddonSummary, coworker: AddOnCoworker, event: AddonEventKey, on: boolean) {
+    const next = withEvent(addOn, coworker, event, on)
+    const events = next.coworkers.find(row => rowKeyOf(row) === rowKeyOf(coworker))?.events ?? []
+    change(next, caller => setAddOnEvents(caller, addOn.slug, coworker.id, { accountId: coworker.accountId, events }))
 }
 
 // Where the account of an add-on is connected, signed in again or removed.

@@ -4,3 +4,14 @@
 # machine-storage.contract.test.ts).
 GET /api/v1/machine/storage added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`
 POST /api/v1/machine/storage/free added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`
+
+# This build does not know Microsoft Teams, in the paid apps nor in the add-ons. Below MOBILE_IOS_TEAMS_BUILD /
+# MOBILE_ANDROID_TEAMS_BUILD the hub leaves it out of the Vault's catalog and of the add-ons, and gives its trigger
+# as one of no add-on: apps/ui/app/api/v1/_lib/legacy-client.ts (clientConnectsPaidApp, clientReadsAddon,
+# routineForClient), tested in paid-apps, addons and coworker-lists.contract.test.ts. The page of a paid app
+# answers the app it was asked for, and such a build has no way to ask for Teams.
+GET /api/v1/addons added the new `teams` enum value to the `addons/items/slug` response property for the response status `200`
+GET /api/v1/agents/{id}/routines added the new `teams` enum value to the `routines/items/addon` response property for the response status `200`
+GET /api/v1/agents/{id}/routines/{kind}/{slug} added the new `teams` enum value to the `addon` response property for the response status `200`
+GET /api/v1/apps/{app} added the new `teams` enum value to the `app` response property for the response status `200`
+GET /api/v1/vault/catalog added the new `teams` enum value to the `items/paidApp` response property for the response status `200`

@@ -26,6 +26,7 @@ export const agentRef = (value: string): string => (value === FOREMAN_AGENT_ID ?
 
 export const isWhatsapp = (slug: AppSlug) => slug === 'whatsapp'
 export const isSlack = (slug: AppSlug) => slug === 'slack'
+export const isTeams = (slug: AppSlug) => slug === 'teams'
 export const isTelegram = (slug: AppSlug) => slug === 'telegram'
 
 // A refusal of a paid app keeps the reason the app acts on (buy a slot, back to the accounts) beside the

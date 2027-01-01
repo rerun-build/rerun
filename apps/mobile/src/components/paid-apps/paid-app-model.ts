@@ -35,16 +35,18 @@ export function slotPurchase(app: SlotAppSlug): Href {
     return { pathname: '/purchase', params: { kind: 'slot', app } }
 }
 
-// The paid app's own screen, for one coworker when `agentId` names it, with the catalog's logo.
+// The paid app's own screen, for one coworker when `agentId` names it, with the catalog's logo. Teams is set
+// up on its add-on page: one sign-in for the organization, then a switch per coworker.
 export function paidAppScreen(app: PaidAppSlug, { agentId = null, icon = null }: { agentId?: string | null; icon?: string | null } = {}): Href {
+    if (app === 'teams') return { pathname: '/settings/add-ons/[slug]', params: { slug: 'teams' } }
     return { pathname: '/paid-app', params: { app, ...(agentId ? { agent: agentId } : {}), ...(icon ? { icon } : {}) } }
 }
 
 export const isPaidAppSlug = (value: string | undefined): value is PaidAppSlug => (PAID_APP_SLUGS as readonly (string | undefined)[]).includes(value)
 
-// Slack and Telegram: the account is the coworker itself (its Slack app, its bot), never
+// Slack, Teams and Telegram: the account is the coworker itself (its app, its bot), never
 // another's to borrow.
-export const isCoworkerApp = (app: PaidAppSlug): boolean => app === 'slack' || app === 'telegram'
+export const isCoworkerApp = (app: PaidAppSlug): boolean => app === 'slack' || app === 'teams' || app === 'telegram'
 
 // The accounts a coworker may act with: one being signed in is not one yet.
 export function lendableAccounts(view: PaidAppView): PaidAppConnection[] {

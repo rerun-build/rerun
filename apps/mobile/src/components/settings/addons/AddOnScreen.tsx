@@ -1,50 +1,26 @@
-import { ADDON_EVENTS, agentKindOfEngineId, coworkersUsing, type AddonEventKey, type AddonSlug, type AddonSummary } from '@rerun/contracts'
+import { ADDON_EVENTS, coworkersUsing, type AddonEventKey, type AddonSlug, type AddonSummary } from '@rerun/contracts'
 import { router } from 'expo-router'
-import { Fragment, type ReactNode } from 'react'
-import { Pressable, View } from 'react-native'
+import { Fragment } from 'react'
+import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { setAddOnCoworker, setAddOnEvents } from '@/api/addons'
+import { setAddOnCoworker } from '@/api/addons'
 import { useCoworkerDomain } from '@/components/settings/email/useCoworkerDomain'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { AppText } from '@/components/ui/AppText'
-import { CoworkerFace } from '@/components/ui/CoworkerFace'
-import { Card, CardFooter, GROUPED_ROW_HEIGHT, Rows, Section, SectionTitle, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
+import { Card, CardFooter, Rows, Section, SectionTitle, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Switch } from '@/components/ui/Switch'
 import { webHost } from '@/config/environment'
 import { radius, spacing } from '@/theme/tokens'
 
-import { rowKeyOf, signedOutCount, withEvent, withMember, type AddOnCoworker } from './add-ons'
+import { rowKeyOf, signedOutCount, withMember, type AddOnCoworker } from './add-ons'
+import { AddOnCoworkerRow, FACE_INSET } from './AddOnCoworkerRow'
 import { CatalogAddOns } from './CatalogAddOns'
-import { openAddOnAccount, useAddOns } from './useAddOns'
+import { TeamsSetup } from './TeamsSetup'
+import { openAddOnAccount, setWake, useAddOns, type AddOnChange } from './useAddOns'
 
-const FACE = 32
-const FACE_INSET = spacing.lg + FACE + spacing.md
-
-type Change = ReturnType<typeof useAddOns>['change']
-type BlockProps = { addOn: AddonSummary; change: Change }
-
-function CoworkerRow({ coworker, detail, onOpen, children }: { coworker: AddOnCoworker; detail: string | null; onOpen?: () => void; children?: ReactNode }) {
-    return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT + 4, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
-            <Pressable onPress={onOpen} disabled={!onOpen} accessibilityRole={onOpen ? 'button' : undefined} accessibilityLabel={onOpen ? coworker.name : undefined} style={({ pressed }) => ({ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.6 : 1 })}>
-                <CoworkerFace coworker={{ id: coworker.id, kind: agentKindOfEngineId(coworker.id), status: 'idle' }} size={FACE} animated={false} />
-                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                    <AppText variant="body" numberOfLines={1}>
-                        {coworker.name}
-                    </AppText>
-                    {detail ? (
-                        <AppText variant="footnote" tone="muted" numberOfLines={1} ellipsizeMode="middle">
-                            {detail}
-                        </AppText>
-                    ) : null}
-                </View>
-            </Pressable>
-            {children}
-        </View>
-    )
-}
+type BlockProps = { addOn: AddonSummary; change: AddOnChange }
 
 // Where the add-on runs: its accounts, or the domain the addresses are on.
 function Connection({ addOn }: { addOn: AddonSummary }) {
@@ -108,11 +84,7 @@ function Wakes({ addOn, change }: BlockProps) {
     const detailOf = (coworker: AddOnCoworker) => (coworker.unreached ? t('unreached') : (coworker.detail ?? accountOf(coworker)))
     const lockedRow = (coworker: AddOnCoworker) => coworker.locked || mailOff
     const isOn = (coworker: AddOnCoworker, event: AddonEventKey) => !mailOff && coworker.events.includes(event)
-    const set = (coworker: AddOnCoworker, event: AddonEventKey, on: boolean) => {
-        const next = withEvent(addOn, coworker, event, on)
-        const wakes = next.coworkers.find(row => rowKeyOf(row) === rowKeyOf(coworker))?.events ?? []
-        change(next, caller => setAddOnEvents(caller, addOn.slug, coworker.id, { accountId: coworker.accountId, events: wakes }))
-    }
+    const set = (coworker: AddOnCoworker, event: AddonEventKey, on: boolean) => setWake(change, addOn, coworker, event, on)
     const openMail = addOn.slug === 'email' ? (coworker: AddOnCoworker) => () => router.push({ pathname: '/coworker/[id]/email', params: { id: coworker.id } }) : null
     const only = events.length === 1 ? events[0] : null
     const note = mailOff ? t('mailOff') : addOn.coworkers.some(coworker => coworker.locked) ? tAccess('role') : null
@@ -125,16 +97,16 @@ function Wakes({ addOn, change }: BlockProps) {
                     {addOn.coworkers.map((coworker, index) => (
                         <Fragment key={rowKeyOf(coworker)}>
                             {index > 0 && <Separator inset={FACE_INSET} />}
-                            <CoworkerRow coworker={coworker} detail={detailOf(coworker)} onOpen={openMail?.(coworker)}>
+                            <AddOnCoworkerRow coworker={coworker} detail={detailOf(coworker)} onOpen={openMail?.(coworker)}>
                                 <Switch testID={`wake-${coworker.id}`} value={isOn(coworker, only)} onValueChange={on => set(coworker, only, on)} disabled={lockedRow(coworker)} accessibilityLabel={`${coworker.name}, ${t(`events.${only}`)}`} />
-                            </CoworkerRow>
+                            </AddOnCoworkerRow>
                         </Fragment>
                     ))}
                 </Card>
             ) : (
                 addOn.coworkers.map(coworker => (
                     <Card key={rowKeyOf(coworker)}>
-                        <CoworkerRow coworker={coworker} detail={detailOf(coworker)} />
+                        <AddOnCoworkerRow coworker={coworker} detail={detailOf(coworker)} />
                         {events.map(event => (
                             <Fragment key={event}>
                                 <Separator />
@@ -173,7 +145,7 @@ function Cost({ cost }: Pick<AddonSummary, 'cost'>) {
 // channels are set on the web.
 export function AddOnScreen({ slug }: { slug: AddonSlug }) {
     const t = useTranslations('mobileSettings.addOns')
-    const { addOns, unknown, change } = useAddOns()
+    const { addOns, unknown, change, reload } = useAddOns()
     const addOn = addOns?.find(item => item.slug === slug)
     const missing = unknown || (!!addOns && !addOn)
 
@@ -195,9 +167,15 @@ export function AddOnScreen({ slug }: { slug: AddonSlug }) {
                 </>
             ) : (
                 <>
-                    <Connection addOn={addOn} />
-                    <Coworkers addOn={addOn} change={change} />
-                    <Wakes addOn={addOn} change={change} />
+                    {addOn.slug === 'teams' ? (
+                        <TeamsSetup addOn={addOn} change={change} reload={reload} />
+                    ) : (
+                        <>
+                            <Connection addOn={addOn} />
+                            <Coworkers addOn={addOn} change={change} />
+                            <Wakes addOn={addOn} change={change} />
+                        </>
+                    )}
                     <Cost cost={addOn.cost} />
                     <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
                         {t('moreOnWeb', { host: webHost })}
