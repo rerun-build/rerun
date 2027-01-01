@@ -3,12 +3,15 @@
 import { useState, type RefObject } from 'react'
 import type { BorderBeamProps } from '@rerun/ui'
 
+import type { VoiceDraftProps } from '@/components/chat/voice-draft/voice-draft'
+
 import { ForemanPill, type ForemanPillSide } from './ForemanPill'
 import { ForemanPillField } from './ForemanPillField'
 import { ForemanPillTicker } from './ForemanPillTicker'
 import { ForemanPillVoice, type ForemanVoicePhase } from './ForemanPillVoice'
+import { ForemanPillVoiceDraft } from './ForemanPillVoiceDraft'
 
-export type ForemanDockPillMode = { kind: 'field' } | { kind: 'ticker'; label: string | null } | { kind: 'voice'; phase: ForemanVoicePhase; stream: MediaStream | null }
+export type ForemanDockPillMode = { kind: 'field' } | { kind: 'ticker'; label: string | null } | { kind: 'voice'; phase: ForemanVoicePhase; stream: MediaStream | null } | ({ kind: 'voice-draft' } & VoiceDraftProps)
 
 const REST_WIDTH = 'w-[340px]'
 const TICKER_WIDTH = 'w-[420px]'
@@ -33,12 +36,14 @@ export function ForemanDockPill({ side, mode, tone, hidden, ref, mod, inputRef, 
     const [draft, setDraft] = useState('')
     const [focused, setFocused] = useState(false)
     const writing = mode.kind === 'field' && (focused || draft.length > 0)
-    const width = mode.kind === 'voice' || writing ? WRITING_WIDTH : mode.kind === 'ticker' ? TICKER_WIDTH : REST_WIDTH
+    const width = mode.kind === 'voice' || mode.kind === 'voice-draft' || writing ? WRITING_WIDTH : mode.kind === 'ticker' ? TICKER_WIDTH : REST_WIDTH
 
     return (
         <ForemanPill ref={ref} side={side} width={width} tone={tone} hidden={hidden}>
             {mode.kind === 'voice' ? (
                 <ForemanPillVoice phase={mode.phase} stream={mode.stream} />
+            ) : mode.kind === 'voice-draft' ? (
+                <ForemanPillVoiceDraft draft={mode.draft} onSend={mode.onSend} onDiscard={mode.onDiscard} />
             ) : mode.kind === 'ticker' ? (
                 <ForemanPillTicker label={mode.label} />
             ) : (

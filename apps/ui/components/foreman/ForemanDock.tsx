@@ -136,7 +136,8 @@ export function ForemanDock() {
     const sending = useForemanStore(state => state.pendingPrompt !== null)
     const working = dock.busy || sending
     const voice = useForemanVoice(pillVisible && !working)
-    const pillMode: ForemanDockPillMode = voice.status !== 'idle' ? { kind: 'voice', phase: voice.status, stream: voice.stream } : working ? { kind: 'ticker', label: dock.label } : { kind: 'field' }
+    const pillMode: ForemanDockPillMode = voice.status !== 'idle' ? { kind: 'voice', phase: voice.status, stream: voice.stream } : working ? { kind: 'ticker', label: dock.label } : voice.kept ? { kind: 'voice-draft', ...voice.kept } : { kind: 'field' }
+    const keptAside = pillMode.kind === 'voice-draft' && pillMode.draft.state !== 'sending'
 
     // ⌘K, or Ctrl tapped twice. A request made while the column is open is the column's; one made
     // while the control center covers the pill waits for it to come back.
@@ -233,7 +234,7 @@ export function ForemanDock() {
                 ref={pillRef}
                 side={corner.endsWith('left') ? 'left' : 'right'}
                 mode={pillMode}
-                tone={nudge ? 'orange' : dock.failed ? 'red' : undefined}
+                tone={nudge || keptAside ? 'orange' : dock.failed ? 'red' : undefined}
                 hidden={!pillVisible}
                 mod={mod}
                 inputRef={inputRef}
