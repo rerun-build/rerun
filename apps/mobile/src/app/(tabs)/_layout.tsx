@@ -8,11 +8,12 @@ import { useTheme } from '@/theme/theme'
 import { withAlpha } from '@/theme/tokens'
 
 // The Home and the places of the workspace, one tap apart on a phone: the system's tab bar, icons only,
-// each read by its name. A wide window (an iPad) hides it, its rail beside the list reaching them, and
-// keeps the screens where they are so crossing the width keeps them. The files are named `-tab` so they
-// leave `/brain`, `/vault` and `/settings` to the stack, where a conversation or a link opens them over
-// everything. The search is the system's own search tab: iOS sets it apart, round, at the right of the
-// bar; Android, which has none, lays it in the bar as its last icon.
+// each read by its name. The icons are the app's own images at 24 pt: SF Symbols draw up to 31 pt there.
+// A wide window (an iPad) hides it, its rail beside the list reaching them, and keeps the screens where
+// they are so crossing the width keeps them. The files are named `-tab` so they leave `/brain`, `/vault`
+// and `/settings` to the stack, where a conversation or a link opens them over everything. The search is
+// the system's own search tab: iOS sets it apart, round, at the right of the bar; Android, which has
+// none, lays it in the bar as its last icon.
 export default function HomeTabs() {
     const t = useTranslations('mobileHome')
     const theme = useTheme()
@@ -30,23 +31,23 @@ export default function HomeTabs() {
             rippleColor={withAlpha(theme.foreground, 0.08)}
         >
             <NativeTabs.Trigger name="index" accessibilityLabel={t('rail.coworkers')}>
-                <NativeTabs.Trigger.Icon sf="person.2" src={TAB_ICONS.users} />
+                <NativeTabs.Trigger.Icon src={TAB_ICONS.users} renderingMode="template" />
                 <NativeTabs.Trigger.Label hidden />
             </NativeTabs.Trigger>
             <NativeTabs.Trigger name="brain-tab" hidden={features?.brain === false} accessibilityLabel={t('rail.brain')}>
-                <NativeTabs.Trigger.Icon sf="brain" src={TAB_ICONS.brain} />
+                <NativeTabs.Trigger.Icon src={TAB_ICONS.brain} renderingMode="template" />
                 <NativeTabs.Trigger.Label hidden />
             </NativeTabs.Trigger>
             <NativeTabs.Trigger name="vault-tab" hidden={features?.vault === false} accessibilityLabel={t('rail.vault')}>
-                <NativeTabs.Trigger.Icon sf="lock" src={TAB_ICONS['lock-keyhole']} />
+                <NativeTabs.Trigger.Icon src={TAB_ICONS['lock-keyhole']} renderingMode="template" />
                 <NativeTabs.Trigger.Label hidden />
             </NativeTabs.Trigger>
             <NativeTabs.Trigger name="settings-tab" accessibilityLabel={t('rail.settings')}>
-                <NativeTabs.Trigger.Icon sf="gearshape" src={TAB_ICONS.settings} />
+                <NativeTabs.Trigger.Icon src={TAB_ICONS.settings} renderingMode="template" />
                 <NativeTabs.Trigger.Label hidden />
             </NativeTabs.Trigger>
             <NativeTabs.Trigger name="search-tab" role="search" accessibilityLabel={t('search.title')}>
-                <NativeTabs.Trigger.Icon sf="magnifyingglass" src={TAB_ICONS.search} />
+                <NativeTabs.Trigger.Icon src={TAB_ICONS.search} renderingMode="template" />
                 <NativeTabs.Trigger.Label hidden />
             </NativeTabs.Trigger>
         </NativeTabs>
