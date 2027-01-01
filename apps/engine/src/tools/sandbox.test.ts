@@ -199,6 +199,36 @@ describe('assertCommandAllowed', () => {
         expect(() => assertCommandAllowed(command)).toThrow('Command blocked by policy')
     })
 
+    // RER-2120: a script that closed its own local HTTP server was refused as a machine shutdown.
+    it.each([
+        "python3 -I -B - <<'PY'\nimport http.server, threading\nserver = http.server.HTTPServer(('127.0.0.1', 0), http.server.SimpleHTTPRequestHandler)\nthreading.Thread(target=server.serve_forever).start()\nserver.shutdown()\nserver.server_close()\nPY",
+        "python3 - <<'PY'\nthreading.Thread(target=server.shutdown).start()\nPY",
+        "python3 - <<'PY'\nget_server().shutdown()\nPY",
+        "python3 - <<'PY'\npools[0].shutdown(wait=True)\nPY",
+        "python3 -c 'import logging; logging.shutdown()'",
+        "node -e 'sdk.shutdown()'",
+        "node -e 'sdk?.shutdown()'",
+        "perl -e '$socket->shutdown(2)'",
+        "ruby -e 'server&.shutdown'",
+    ])('allows a method named like a power verb %j', command => {
+        expect(() => assertCommandAllowed(command)).not.toThrow()
+    })
+
+    it.each([
+        'sudo shutdown now',
+        '/sbin/shutdown',
+        './shutdown',
+        '../../sbin/shutdown now',
+        'true && shutdown now',
+        'true; shutdown now',
+        "bash -c 'true; /sbin/shutdown now'",
+        'systemctl start poweroff.target',
+        "python3 -c \"import subprocess; subprocess.run(['shutdown', 'now'])\"",
+        "python3 - <<'PY'\nimport os\nserver.shutdown()\nos.system('/sbin/shutdown now')\nPY",
+    ])('still blocks the machine shutdown %j', command => {
+        expect(() => assertCommandAllowed(command)).toThrow(/\nMatched: (?:shutdown|poweroff)$/)
+    })
+
     it.each(['echo "halt now" | x|/bin/sh', 'sh x sh -c "halt now"', 'bash x\n-c "halt now"', 'env x env -S "halt now"', 'sudo x | sudo y|/usr/bin/bash "halt now"'])('blocks text handed on past another word or pipe %j', command => {
         expect(() => assertCommandAllowed(command)).toThrow('Command blocked by policy')
     })

@@ -57,7 +57,10 @@ export function resolveInWorkspace(agentId: string, path: string): Promise<strin
     return resolveWithinReal(workspaceDir(agentId), path)
 }
 
-const BLOCKED = [/\brm\s+-rf\s+\/(?:\s|$)/, /\bmkfs\b/, /\b(shutdown|halt|poweroff|kexec)\b/, /\b(?:tel)?init\s+[06]\b/, /sysrq-trigger/, /\bdd\s+if=/, /:\(\)\s*\{/, /\bchown\s+-R\s+\//]
+// A power verb after `name.`, `).`, `].`, `?.`, `&.` or `->` is a method, `server.shutdown()` in a script,
+// not the command of the machine (RER-2120). `/etc/rc.shutdown` and Python's `sh.shutdown()` read the same
+// and pass too: this list stops a slip, it is not a jail.
+const BLOCKED = [/\brm\s+-rf\s+\/(?:\s|$)/, /\bmkfs\b/, /(?<![\w)\]][?&]?\.|->)\b(shutdown|halt|poweroff|kexec)\b/, /\b(?:tel)?init\s+[06]\b/, /sysrq-trigger/, /\bdd\s+if=/, /:\(\)\s*\{/, /\bchown\s+-R\s+\//]
 
 // Text a command reads as data (a heredoc body, a quoted sentence) is not run by this shell: a reply
 // that mentions a trading halt is not `halt` (RER-1586). Handed to another shell, to an interpreter's
