@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({ look: null as unknown, fake: null as unknown a
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.fake.client }))
 vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn(async () => {}) }))
+vi.mock('@/lib/apps/teams/refresh', () => ({ followCoworkerInTeams: vi.fn(async () => {}) }))
 
 const { setAgentLook, setAgentPicture } = await import('./agent.service')
 

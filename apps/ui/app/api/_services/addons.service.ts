@@ -11,7 +11,9 @@ import type { Tables } from '@/app/api/database.types'
 import { byAddonOrder, type AddonAccount, type AddonAccountStatus, type AddonCost, type AddonCoworker, type AddonMember, type AddonNumber, type AddonPlace, type AddonView } from '@/components/addons/addon'
 import { slackApi } from '@/lib/apps/slack/client'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
-import { APP_SLUGS, isCoworkerAppSlug, SLOT_HOLDING_STATUSES, type AppSlug } from '@/lib/apps/types'
+import { channelsOf as teamsChannelsOf, placeName } from '@/lib/apps/teams/chats'
+import { botCredentialsOf } from '@/lib/apps/teams/connections'
+import { APP_SLUGS, isCoworkerAppSlug, SLOT_HOLDING_STATUSES, type AppSlug, type CoworkerAppSlug } from '@/lib/apps/types'
 import { accessOfRow, CHAT_ACCESS_COLUMNS, keepsChats } from '@/lib/apps/whatsapp/chat-access'
 import { coworkerEmailDomainOf, workspaceReceivesMail } from '@/lib/email/coworker-address'
 import { getAgent, listAgentTools } from '@/lib/engine/client'
@@ -269,13 +271,13 @@ export async function readMachineAddons(): Promise<AddonView[]> {
     return views.filter(view => view !== null)
 }
 
-// --- Slack channels, asked of Slack ---
+// --- The channels of Slack and Teams, asked of each ---
 
 const CHANNELS_PAGE = 200
 const CHANNELS_MAX_PAGES = 10
 type ChannelsPage = { channels?: { id: string; name?: string }[]; response_metadata?: { next_cursor?: string } }
 
-async function channelsOf(botToken: string, accountId: string): Promise<AddonPlace[]> {
+async function slackChannelsOf(botToken: string, accountId: string): Promise<AddonPlace[]> {
     const places: AddonPlace[] = []
     let cursor: string | undefined
     for (let page = 0; page < CHANNELS_MAX_PAGES; page += 1) {
@@ -287,25 +289,40 @@ async function channelsOf(botToken: string, accountId: string): Promise<AddonPla
     return places
 }
 
-/** The channels each coworker was added to in Slack. One whose app Slack turned away has none. */
-export async function readSlackChannels(): Promise<AddonPlace[]> {
+type OwnAppRow = Pick<Tables<'app_connections'>, 'id' | 'provider_account_id' | 'provider_credentials'>
+
+// The channels of each coworker's own app. One whose app its provider turned away has none.
+async function readChannels(slug: CoworkerAppSlug, channelsOf: (row: OwnAppRow) => Promise<AddonPlace[]>): Promise<AddonPlace[]> {
     const ctx = await requireWorkspaceContext()
     const reach = await paidAccountReach(actorFromContext(ctx))
     const supabase = createServiceRoleClient()
-    const { data: rows, error } = await selectMany(supabase, 'app_connections', ['id', 'provider_credentials'] as const, { workspace_id: ctx.workspace.id, app_slug: 'slack', status: 'connected' })
+    const { data: rows, error } = await selectMany(supabase, 'app_connections', ['id', 'provider_account_id', 'provider_credentials'] as const, { workspace_id: ctx.workspace.id, app_slug: slug, status: 'connected' })
     if (error) throw new Error(error.message)
     const holders = await accountHolders(supabase, reach, (rows ?? []).map(row => row.id))
     const read = await Promise.all(
         (rows ?? [])
             .filter(row => holders.inReach(row.id))
-            .map(async row => {
-                const botToken = openAppSecrets(row.provider_credentials)?.botToken
-                if (!botToken) return []
-                return channelsOf(botToken, row.id).catch(err => {
-                    console.warn('[addons] Slack channels not read', err instanceof Error ? err.message : err)
+            .map(row =>
+                channelsOf(row).catch(err => {
+                    console.warn(`[addons] ${slug} channels not read`, err instanceof Error ? err.message : err)
                     return []
-                })
-            }),
+                }),
+            ),
     )
     return read.flat()
+}
+
+export function readSlackChannels(): Promise<AddonPlace[]> {
+    return readChannels('slack', async row => {
+        const botToken = openAppSecrets(row.provider_credentials)?.botToken
+        return botToken ? slackChannelsOf(botToken, row.id) : []
+    })
+}
+
+export function readTeamsChannels(): Promise<AddonPlace[]> {
+    return readChannels('teams', async row => {
+        const bot = botCredentialsOf(row)
+        const places = bot ? await teamsChannelsOf(createServiceRoleClient(), row.id, bot) : []
+        return places.map(place => ({ id: place.channel.id, name: placeName(place), accountId: row.id }))
+    })
 }

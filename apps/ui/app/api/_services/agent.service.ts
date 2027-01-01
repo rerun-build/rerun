@@ -14,6 +14,7 @@ import {
 } from '@/lib/engine/client'
 import { removeCoworkerApps } from '@/lib/apps/coworker-apps'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
+import { followCoworkerInTeams } from '@/lib/apps/teams/refresh'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure, type TemplateKeepOff } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
@@ -497,6 +498,7 @@ export async function renameAgent(id: string, newName: string) {
     if (error) throw new Error(`Failed to rename agent: ${error.message}`)
     void emitCoworkerChange(id, 'coworker.updated', { fields: handle !== agent.handle ? ['name', 'handle'] : ['name'], handle })
     await followCoworkerInSlack(supabase, id, { profile: true }).catch(err => console.warn('[apps:slack] the Slack app keeps the old name for now', err instanceof Error ? err.message : err))
+    await followCoworkerInTeams(supabase, id)
 
     return { name: newName, handle, handleChanged: handle !== agent.handle }
 }
@@ -516,6 +518,7 @@ export async function setAgentLook(id: string, look: CoworkerLook | null) {
     const next = Object.keys(picture).length > 0 ? { ...withoutPicture(look ?? hashedBuddyLook(id)), ...picture } : look && withoutPicture(look)
     const supabase = await writeAgentLook(id, next)
     await followCoworkerInSlack(supabase, id, { look: true }).catch(err => console.warn('[apps:slack] the Slack icon keeps the old look for now', err instanceof Error ? err.message : err))
+    await followCoworkerInTeams(supabase, id)
 }
 
 // What a coworker of a white label workspace wears: `image` null shows its initials. An `upload` sent

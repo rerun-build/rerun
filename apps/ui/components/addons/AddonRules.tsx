@@ -4,6 +4,7 @@ import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { Skeleton } from '@/components/ui/skeleton'
+import { isAppSlug, isCoworkerAppSlug } from '@/lib/apps/types'
 import { CameraIcon, CircleCheckIcon, EyeIcon, MailIcon, UsersIcon } from '@/lib/icons'
 import { CoworkerFace } from '@rerun/ui/inbox'
 import { AnimatedSize } from '@rerun/ui/steps'
@@ -53,9 +54,9 @@ function PlacesRow({ addon, coworker, onChange }: AddonBlockProps & { coworker: 
 
 function PlacesRules({ addon, onChange }: AddonBlockProps) {
     const { t } = useAddonText()
-    if ((addon.slug !== 'slack' && addon.slug !== 'telegram') || addon.coworkers.length === 0) return null
+    if (!isAppSlug(addon.slug) || !isCoworkerAppSlug(addon.slug) || addon.coworkers.length === 0) return null
     return (
-        <PanelSection label={t(addon.slug === 'slack' ? 'rules.channels' : 'rules.groups')}>
+        <PanelSection label={t(addon.slug === 'telegram' ? 'rules.groups' : 'rules.channels')}>
             {addon.places ? (
                 <PanelList>
                     {addon.coworkers.map(coworker => (

@@ -7,6 +7,7 @@ import { agentRowIdOf, keepVisible, visibleAgentIds, visibleSpaceIds, type Actor
 import { assertPermissionOnAgent, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
+import { followCoworkerInTeams } from '@/lib/apps/teams/refresh'
 import { AppError } from '@/lib/i18n/action-error'
 import { lockedSlugs, TEAM_ACTIVATION_REASON } from '@/lib/services/team-activation'
 import { getAgent as engineGetAgent, listSchedules as engineListSchedules, listSkills as engineListSkills, listTriggers as engineListTriggers, patchAgent as enginePatchAgent } from '@/lib/engine/client'
@@ -303,6 +304,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
                 const supabase = createServiceRoleClient()
                 await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ description }).eq('id', agentId)
                 await followCoworkerInSlack(supabase, agentId, { profile: true }).catch(err => console.warn('[apps:slack] the Slack app keeps the old description for now', err instanceof Error ? err.message : err))
+                await followCoworkerInTeams(supabase, agentId)
             }
         }
 

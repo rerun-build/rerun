@@ -8,8 +8,9 @@ import { listedTools, readDirectory, resolveReadTool, resolveRunTool, takeAccoun
 import { runAction } from '@/lib/apps/linkup/client'
 import { linkupToolFailure } from '@/lib/apps/linkup/tool-failure'
 import { slackToolFailure } from '@/lib/apps/slack/tool-failure'
+import { teamsToolFailure } from '@/lib/apps/teams/tool-failure'
 import { telegramToolFailure } from '@/lib/apps/telegram/tool-failure'
-import { appDefinition } from '@/lib/apps/registry'
+import { appDefinition, type AppDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { accessOfRow, CHAT_ACCESS_COLUMNS, chatAccessRefusal, keepsChats, listVisibleConversations, visibleToolResult, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
@@ -41,6 +42,19 @@ async function heldAccounts(engineAgentId: string, workspaceId: number, slug: Ap
 async function chatAccessOf(supabase: ReturnType<typeof createServiceRoleClient>, agentId: string, connectionId: string): Promise<WhatsappChatAccess | null> {
     const { data, error } = await selectMaybeSingle(supabase, 'app_connection_agents', CHAT_ACCESS_COLUMNS, { agent_id: agentId, connection_id: connectionId })
     return error || !data ? null : accessOfRow(data)
+}
+
+async function toolFailure(supabase: ReturnType<typeof createServiceRoleClient>, err: unknown, app: AppDefinition, call: { toolName: string; reads?: boolean; connection: AgentConnection }): Promise<string> {
+    switch (app.provider) {
+        case 'linkup':
+            return linkupToolFailure(supabase, err, { slug: app.slug, ...call })
+        case 'slack':
+            return slackToolFailure(supabase, err, call)
+        case 'teams':
+            return teamsToolFailure(err, call.toolName)
+        case 'telegram':
+            return telegramToolFailure(supabase, err, call)
+    }
 }
 
 const ACCESS_UNCHECKED = 'Your access to this account could not be checked. Nothing was read or sent. Try again in a minute.'
@@ -148,8 +162,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         return toolResult(id, access ? visibleToolResult(tool.name, result, access) : result, notes)
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
-        const failure =
-            app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, reads: tool.reads, connection }) : app.provider === 'telegram' ? await telegramToolFailure(supabase, err, { toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
-        return toolError(id, failure)
+        return toolError(id, await toolFailure(supabase, err, app, { toolName: tool.name, reads: tool.reads, connection }))
     }
 }

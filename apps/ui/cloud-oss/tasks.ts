@@ -13,6 +13,7 @@ const RUNNERS: Record<string, () => Promise<Runner>> = {
     'seed-company-brain': async () => (await import('@/trigger/seed-company-brain')).seedCompanyBrainRun,
     'suggest-agent-ideas': async () => (await import('@/trigger/suggest-agent-ideas')).suggestAgentIdeasRun,
     'sync-agent-activation': async () => (await import('@/trigger/sync-agent-activation')).syncAgentActivationRun,
+    'teams-pro-refresh': async () => (await import('@/lib/apps/teams/refresh')).refreshTeamsRun,
     'deliver-webhook': async () => (await import('@/trigger/webhooks')).deliverWebhookRun,
 }
 
@@ -70,6 +71,7 @@ export async function globalIdempotencyKey(key: string): Promise<string> {
 const SCHEDULES: { pattern: string; run: () => Promise<unknown> }[] = [
     { pattern: '40 3 * * *', run: async () => (await import('@/trigger/purge-web-search-cache')).purgeWebSearchCache() },
     { pattern: '41 3 * * *', run: async () => (await import('@/trigger/slack-pro')).slackProDailyRun() },
+    { pattern: '44 3 * * *', run: async () => (await import('@/trigger/teams-pro')).teamsProDailyRun() },
     { pattern: '47 3 * * *', run: async () => (await import('@/trigger/telegram-pro')).telegramProDailyRun() },
     { pattern: '*/15 * * * *', run: async () => (await import('@/trigger/webhooks')).sweepWebhookDeliveries() },
 ]
