@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { endsOnUnansweredCall, hasDuplicateToolParts, historyCovers, historyExtendsLastTurn, needsReconcile } from '@/lib/chat/transcript-reconcile'
+import { endsOnUnansweredCall, hasDuplicateToolParts, historyCovers, historyExtendsLastTurn, needsReconcile, showsNewQuestion } from '@/lib/chat/transcript-reconcile'
 
 const user = { role: 'user', parts: [{ type: 'text' }] }
 const assistant = { role: 'assistant', parts: [{ type: 'text' }] }
@@ -129,5 +129,25 @@ describe('historyExtendsLastTurn', () => {
     it('leaves a card open on screen as it is', () => {
         const card = { type: 'tool-ask_user', toolCallId: 'q1', state: 'input-available' }
         expect(historyExtendsLastTurn([user, reply(card)], [user, reply(card, text('Asked.'))])).toBe(false)
+    })
+})
+
+describe('showsNewQuestion', () => {
+    it('sees a question asked from another device after the answer on screen', () => {
+        expect(showsNewQuestion([user, assistant], [user, assistant, user])).toBe(true)
+    })
+
+    it('sees the question the screen already ends on, or opens with', () => {
+        expect(showsNewQuestion([user], [user])).toBe(true)
+        expect(showsNewQuestion([], [user])).toBe(true)
+    })
+
+    it('leaves a question whose answer is only on screen yet', () => {
+        expect(showsNewQuestion([user, assistant], [user])).toBe(false)
+    })
+
+    it('sees none in a transcript that ends on an answer, or could not be read', () => {
+        expect(showsNewQuestion([user, assistant], [user, assistant, user, assistant])).toBe(false)
+        expect(showsNewQuestion([user, assistant], [])).toBe(false)
     })
 })

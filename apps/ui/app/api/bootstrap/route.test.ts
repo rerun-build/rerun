@@ -70,7 +70,7 @@ describe('GET /api/bootstrap', () => {
         expect(mocks.disk).not.toHaveBeenCalled()
     })
 
-    it.each(['', 'nothing', 'machineDisk:user-2', 'agentThreads', 'agentThreads:../x', 'agentThreads:a:b', 'agentDetail', 'vaultListing:7', 'brainPage:../x', 'machineDisk,nothing'])('refuses the parts %j', async parts => {
+    it.each(['', 'nothing', 'machineDisk:user-2', 'agentThreads', 'agentThreads:../x', 'agentThreads:a:b', 'agentDetail', 'sessionActiveRun', 'vaultListing:7', 'brainPage:../x', 'machineDisk,nothing'])('refuses the parts %j', async parts => {
         const response = await ask(parts)
         expect(response.status).toBe(400)
         expect(mocks.identity).not.toHaveBeenCalled()

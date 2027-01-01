@@ -26,6 +26,15 @@ export function historyCovers(live: readonly MessageLike[], history: readonly Me
 }
 
 /**
+ * Whether the persisted transcript ends on a question the live one lacks, or already shows unanswered.
+ * A question stored before its answer is, on its own, no new one: the live side may hold that answer.
+ */
+export function showsNewQuestion(live: readonly MessageLike[], history: readonly MessageLike[]): boolean {
+    if (history.at(-1)?.role !== 'user') return false
+    return live.at(-1)?.role !== 'assistant' || userTurns(history) > userTurns(live)
+}
+
+/**
  * A run replayed onto the message that already holds its persisted answer: the AI SDK looks up a
  * streamed `dynamic-tool` part by type and never matches the static `tool-<name>` part the history
  * gave it, so every call lands twice and the streamed copy never gets its output.

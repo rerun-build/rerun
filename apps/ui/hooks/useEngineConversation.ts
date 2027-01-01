@@ -1,7 +1,7 @@
 'use client'
 
 import { useChat } from '@ai-sdk/react'
-import { contextStatsOf, conversationTokensOf, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
+import { contextStatsOf, conversationTokensOf, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
 import type { ChatOnDataCallback, ChatOnErrorCallback, ChatOnFinishCallback, UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -14,10 +14,12 @@ import { classifyChatError, teammateRunOf, unwrapChatError } from '@/lib/chat-er
 import { lastUserText } from '@/lib/chat-payload'
 import { ReplayChatTransport, withoutStreamedReply } from '@/lib/chat/replay-transport'
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
-import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
+import { historyCovers, needsReconcile, showsNewQuestion, userTurns } from '@/lib/chat/transcript-reconcile'
 
 const HISTORY_RETRY_MS = 600
 const RECONCILE_ATTEMPTS = 5
+
+const readRun = (agentId: string, runId: string) => getRunAction(agentId, runId).catch(() => null)
 
 // The hub refused an answer sent from a card the conversation no longer waits on (RER-1510).
 const answeredElsewhere = (error: Error | undefined) => !!error && unwrapChatError(error.message) === REQUEST_ALREADY_ANSWERED
@@ -45,10 +47,12 @@ type ReconnectTools = { readHistoryOrNothing: () => Promise<UIMessage[]>; setRun
 type AttachOptions = {
     // False once the conversation the run belongs to left the screen.
     stillHere?: () => boolean
-    // What the engine says of the run, before its stream is replayed.
+    // What the engine says of the run, before its stream is replayed, and once it ended while its question was waited for.
     onRun?: (run: EngineRun | null) => void
     // A message sent from this tab meanwhile owns the transcript.
     sending?: () => boolean
+    // Started from another device or by a teammate: its question may not be on screen yet.
+    askedElsewhere?: boolean
 }
 
 type EngineConversationOptions = {
@@ -166,11 +170,16 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         clearError,
     })
 
+    // The chat stays `ready` until the stream it asked for again answers: a reply read back meanwhile
+    // would show once more under the replay.
+    const replayingRef = useRef(false)
     useTranscriptCatchUp({
         idle: status === 'ready' && !reconnecting,
         messages,
         fetchMessages: readHistory,
-        setMessages: applyHistory,
+        setMessages: read => {
+            if (!replayingRef.current) applyHistory(read)
+        },
         row: { id: conversationId, enabled: !!catchUp },
     })
 
@@ -259,17 +268,57 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         }
     }, [])
 
+    // Puts the question of a run started elsewhere on screen before its reply is replayed: replayed first,
+    // the reply would take the place of the last one this tab streamed. False when there is nothing to
+    // replay anymore: the run ended meanwhile, or this chat left it.
+    const questionShown = useCallback(
+        async (agentId: string, runId: string, { following, before, onEnded }: { following: () => boolean; before: UIMessage[]; onEnded: AttachOptions['onRun'] }): Promise<boolean> => {
+            for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
+                const quick = attempt < QUESTION_QUICK_ATTEMPTS
+                if (attempt > 0) await sleep(questionRetryMs(attempt))
+                if (!following()) return false
+                const read = await readHistoryOrNothing()
+                if (!following()) return false
+                const live = messagesRef.current
+                const asked = showsNewQuestion(live, read)
+                const replied = read.at(-1)?.role === 'assistant'
+                const answered = !asked && (userTurns(read) > userTurns(live) || (replied && live.at(-1)?.role === 'user'))
+                const last = attempt === QUESTION_ATTEMPTS - 1
+                if (asked || answered || (last && historyCovers(live, read))) applyHistory(read)
+                if (asked) return true
+                // A reply this chat did not have when it attached is stored: the run is over, or about to be.
+                const over = replied && (before.at(-1)?.role !== 'assistant' || userTurns(read) > userTurns(before))
+                const run = quick && !over ? null : await readRun(agentId, runId)
+                if (!following()) return false
+                if (run && run.status !== 'running') {
+                    onEnded?.(run)
+                    return false
+                }
+            }
+            return true
+        },
+        [readHistoryOrNothing, applyHistory]
+    )
+
     // A run already in flight when the conversation opens: its stream is replayed from the start, and
     // the transcript is read back once it is over so nothing the replay got wrong survives it. The run's
     // status decides, not its id: the replay buffer outlives the run by minutes, and replaying a
     // finished run onto its own persisted answer lands every tool call twice (the SDK matches streamed
     // `dynamic-tool` parts by type, never the static `tool-<name>` parts the history gave it).
     const attachToRun = useCallback(
-        async (agentId: string, runId: string, { stillHere = () => true, onRun, sending = () => sendingRef.current }: AttachOptions = {}) => {
-            const run = await getRunAction(agentId, runId).catch(() => null)
+        async (agentId: string, runId: string, { stillHere = () => true, onRun, sending = () => sendingRef.current, askedElsewhere = false }: AttachOptions = {}) => {
+            const before = messagesRef.current
+            const run = await readRun(agentId, runId)
             if (!mountedRef.current || !stillHere()) return
             onRun?.(run)
-            if (!run || run.status === 'running') await resumeStream().catch(() => {})
+            const running = !run || run.status === 'running'
+            const replay = running && (!askedElsewhere || (await questionShown(agentId, runId, { following: () => mountedRef.current && stillHere() && !sending(), before, onEnded: onRun })))
+            if (replay) {
+                replayingRef.current = true
+                await resumeStream()
+                    .catch(() => {})
+                    .finally(() => (replayingRef.current = false))
+            }
             // The engine writes the assistant row after its stream closed, so the transcript can lag
             // the replay by a moment. The live transcript is read after the fetch, once React has
             // rendered the replay's last write.
@@ -285,7 +334,7 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
                 await sleep(HISTORY_RETRY_MS)
             }
         },
-        [resumeStream, readHistoryOrNothing, applyHistory]
+        [resumeStream, readHistoryOrNothing, applyHistory, questionShown]
     )
 
     const credits = useWorkspaceFeature('credits')
