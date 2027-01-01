@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createUnsubscribeToken } from '@/lib/email/unsubscribeToken'
-import { ACTION_LINK_TTL_MS, actionLinkUrl, createActionLinkToken, verifyActionLinkToken, type ActionLink } from './action-link'
+import { ACTION_LINK_TTL_MS, actionLinkPath, actionLinkUrl, createActionLinkToken, verifyActionLinkToken, type ActionLink } from './action-link'
 
 const NOW = new Date('2026-12-14T12:00:00Z')
 const LINK: ActionLink = { action: 'checkout', userId: 'user-1', workspaceId: 42, expiresAt: NOW.getTime() + ACTION_LINK_TTL_MS }
@@ -33,6 +33,12 @@ describe('action links', () => {
         vi.stubEnv('UNSUBSCRIBE_SECRET', 'another')
         expect(verifyActionLinkToken(token, NOW)).toBeNull()
         expect(verifyActionLinkToken(createUnsubscribeToken('user-1'), NOW)).toBeNull()
+    })
+
+    it('goes back to its page naming its email and its failure, when there is one', () => {
+        expect(actionLinkPath('abc.DEF-1')).toBe('/go/abc.DEF-1')
+        expect(actionLinkPath('abc.DEF-1', { em: 'trial_ended' })).toBe('/go/abc.DEF-1?em=trial_ended')
+        expect(actionLinkPath('abc.DEF-1', { em: 'trial_ended', error: 'generic' })).toBe('/go/abc.DEF-1?em=trial_ended&error=generic')
     })
 
     it('writes a link to the page of the app', () => {

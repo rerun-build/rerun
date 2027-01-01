@@ -14,7 +14,10 @@ export type ActionLinkAction = (typeof ACTION_LINK_ACTIONS)[number]
 export type ActionLink = { action: ActionLinkAction; userId: string; workspaceId: number; expiresAt: number }
 
 export const ACTION_LINK_TTL_MS = 7 * 24 * 60 * 60_000
-export const ACTION_LINK_PATH = '/go'
+const ACTION_LINK_PATH = '/go'
+
+// Marks the subscription the link of an email opens, read back by `trial_started`.
+export const ACTION_LINK_SOURCE = 'action_link'
 
 const VERSION = 1
 
@@ -63,5 +66,12 @@ export function verifyActionLinkToken(token: string, now: Date = new Date()): Ac
 }
 
 export function actionLinkUrl(appUrl: string, action: ActionLinkAction, userId: string, workspaceId: number, now: Date = new Date()): string {
-    return `${appUrl}${ACTION_LINK_PATH}/${createActionLinkToken({ action, userId, workspaceId, expiresAt: now.getTime() + ACTION_LINK_TTL_MS })}`
+    return `${appUrl}${actionLinkPath(createActionLinkToken({ action, userId, workspaceId, expiresAt: now.getTime() + ACTION_LINK_TTL_MS }))}`
+}
+
+// The page of a link. On the way back to it, after a failure or a payment page left, `em` keeps naming the
+// email for the next click, without the `ref=email` that would count a second visit from it.
+export function actionLinkPath(token: string, { em, error }: { em?: string; error?: string } = {}): string {
+    const query = new URLSearchParams({ ...(em && { em }), ...(error && { error }) }).toString()
+    return `${ACTION_LINK_PATH}/${encodeURIComponent(token)}${query && `?${query}`}`
 }

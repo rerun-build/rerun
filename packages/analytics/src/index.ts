@@ -227,7 +227,11 @@ export interface AnalyticsEventMap extends WhiteLabelEvents {
     store_purchase_cancelled: StorePurchaseProps
     store_purchase_restored: { provider: StoreProviderProp; surface?: string; outcome: string }
     // `origin` is where the trial was started: the app's are all cardless, whatever the test's arm.
-    trial_started: SubscriptionLifecycleProps & { trial_type: TrialType; origin?: 'web' | 'ios' | 'android' }
+    // `source` is there only when the billing link of an email started it (`/go`).
+    trial_started: SubscriptionLifecycleProps & { trial_type: TrialType; origin?: 'web' | 'ios' | 'android'; source?: 'action_link' }
+    // The button of a billing link (`/go`), once its step went through. `sequence` is the email it came
+    // from: a link the mobile app opens (`checkout`, `credit`) or WhatsApp sends (`more_time`) has none.
+    action_link_used: { workspace_id: number; action: 'checkout' | 'trial' | 'more_time' | 'credit'; sequence?: string }
     // A lifetime code turned a workspace into the lifetime plan. `bought_on_rerun` tells a code sold on
     // rerun.build from one AppSumo or the team handed out.
     code_redeemed: { workspace_id: number; plan: string; bought_on_rerun: boolean }

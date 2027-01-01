@@ -1,13 +1,14 @@
 import 'server-only'
 
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
-import { verifyActionLinkToken, type ActionLink, type ActionLinkAction } from '@/ee/lib/billing/action-link'
+import { ACTION_LINK_SOURCE, actionLinkPath, verifyActionLinkToken, type ActionLink, type ActionLinkAction } from '@/ee/lib/billing/action-link'
 import { PLAN_SUBSCRIPTION_CONSENT } from '@/ee/lib/billing/consent'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { requestCurrency, saleCurrency } from '@/ee/lib/billing/currency'
 import { stripe } from '@/ee/lib/billing/stripe'
+import type { LifecycleSequenceKey } from '@/ee/lib/lifecycle/sequences'
 import { getAppOrigin } from '@/lib/app-origin'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { accountEmail } from '@/lib/auth/account-email'
@@ -15,6 +16,7 @@ import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { CREDIT_PACK_OFFERS_USD, CREDIT_USD_PER_PACK, type Currency } from '@rerun/contracts'
+import { reportActionLinkUsed } from '../billing-analytics.service'
 import { createCreditCheckoutSessionFor } from '../credit-purchase.service'
 import { CARD_TRIAL_SELECTION, PLAN_CARD_SETUP_KIND, PLAN_PAYMENT_METHOD_TYPES, planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { ensureStripeCustomerFor } from './customer'
@@ -81,27 +83,37 @@ export async function readActionLink(token: string): Promise<ActionLinkState> {
 
 // Where the button of a link sends its person: Stripe's own page, or the app once the trial runs.
 // Every step is idempotent on Stripe's side, so a second click costs nothing. `packs` is the pack a
-// `credit` link's button names.
-export async function runActionLink(token: string, packs?: number): Promise<string> {
+// `credit` link's button names, `sequence` the email the link came from.
+export async function runActionLink(token: string, packs?: number, sequence?: LifecycleSequenceKey): Promise<string> {
     const origin = await getAppOrigin()
     const loaded = await loadLink(token)
-    if (!loaded) return `${origin}/go/${token}`
+    if (!loaded) return `${origin}${actionLinkPath(token)}`
     const { link, workspace } = loaded
     if (!(await stepAhead(link, workspace))) return `${origin}/`
 
+    // Dated from the click: the step itself reports `trial_started`, which has to come after it.
+    const clickedAt = new Date()
+    const target = await runStep(link, workspace, { origin, token, packs, sequence })
+    await reportActionLinkUsed(link, clickedAt, sequence)
+    return target
+}
+
+async function runStep(link: ActionLink, workspace: LinkWorkspace, { origin, token, packs, sequence }: { origin: string; token: string; packs?: number; sequence?: LifecycleSequenceKey }): Promise<string> {
     // Back to its own page, which now says the days are there: the person may not be signed in here.
     if (link.action === 'more_time') {
         await claimMoreTime(workspace.id, link.userId)
-        return `${origin}/go/${token}`
+        return `${origin}${actionLinkPath(token)}`
     }
 
+    // The mobile app opens a `checkout` link too, which names no email: its trial is not one an email started.
+    const mark: Record<string, string> = sequence ? { source: ACTION_LINK_SOURCE } : {}
     const email = await accountEmail(createServiceRoleClient(), link.userId)
     if (link.action === 'trial') {
-        await startCardlessTrialFor(workspace.id, 'web', email)
+        await startCardlessTrialFor(workspace.id, 'web', email, mark)
         return `${origin}/`
     }
 
-    const back = `${origin}/go/${token}`
+    const back = `${origin}${actionLinkPath(token, { em: sequence })}`
     if (link.action === 'credit' && (!packs || !ACTION_LINK_CREDIT_PACKS.includes(packs))) throw new AppError('invalidAddonQuantity')
     const customerId = await ensureStripeCustomerFor(workspace.id, email)
     if (link.action === 'credit') return createCreditCheckoutSessionFor(workspace.id, customerId, packs!, await saleCurrency(customerId), back)
@@ -130,7 +142,7 @@ export async function runActionLink(token: string, packs?: number): Promise<stri
         return setup.url
     }
 
-    const params = await planCheckoutParamsFor(workspace.id, customerId, {})
+    const params = await planCheckoutParamsFor(workspace.id, customerId, mark)
     const checkout = await stripe.checkout.sessions.create({
         ...params,
         ...PLAN_SUBSCRIPTION_CONSENT,

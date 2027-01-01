@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { reportSubscriptionTransition, reportTrialConverted, reportWhiteLabelCheckoutAbandoned, reportWhiteLabelTrial } from './billing-analytics.service'
+import { reportActionLinkUsed, reportSubscriptionTransition, reportTrialConverted, reportWhiteLabelCheckoutAbandoned, reportWhiteLabelTrial } from './billing-analytics.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('./billing', () => ({ findWorkspaceId: vi.fn() }))
@@ -47,6 +47,26 @@ beforeEach(() => {
     getUserById.mockResolvedValue({ data: { user: { email: 'owner@rerun.test' } } })
 })
 
+describe('reportActionLinkUsed', () => {
+    const link = { action: 'trial', userId: 'user_1', workspaceId: WORKSPACE_ID, expiresAt: 0 } as const
+    const clickedAt = new Date('2027-01-01T12:00:00Z')
+
+    it('names the step and the email it came from, under the person of the link, at the time of the click', async () => {
+        await reportActionLinkUsed(link, clickedAt, 'card_abandoned_24h')
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'action_link_used', { workspace_id: WORKSPACE_ID, action: 'trial', sequence: 'card_abandoned_24h' }, { timestamp: clickedAt })
+    })
+
+    it('leaves the sequence out of a link no email wrote', async () => {
+        await reportActionLinkUsed({ ...link, action: 'credit' }, clickedAt)
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'action_link_used', { workspace_id: WORKSPACE_ID, action: 'credit' }, { timestamp: clickedAt })
+    })
+
+    it('never fails the step it reports', async () => {
+        vi.mocked(captureServer).mockRejectedValueOnce(new Error('PostHog is down'))
+        await expect(reportActionLinkUsed(link, clickedAt)).resolves.toBeUndefined()
+    })
+})
+
 describe('reportSubscriptionTransition', () => {
     it('reports a trial started with a card', async () => {
         await reportSubscriptionTransition(subscription({ status: 'trialing' }), WORKSPACE_ID, null)
@@ -73,6 +93,13 @@ describe('reportSubscriptionTransition', () => {
     ])('reports a trial started from %s as started from %s', async (origin, reported) => {
         await reportSubscriptionTransition(subscription({ status: 'trialing', metadata: { plan: 'base', ...(origin ? { origin } : {}) } }), WORKSPACE_ID, null)
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_started', expect.objectContaining({ origin: reported }), expect.anything())
+    })
+
+    it('marks a trial the billing link of an email started, and no other', async () => {
+        await reportSubscriptionTransition(subscription({ status: 'trialing', metadata: { plan: 'base', source: 'action_link' } }), WORKSPACE_ID, null)
+        expect(captureServer).toHaveBeenLastCalledWith('owner@rerun.test', 'trial_started', expect.objectContaining({ source: 'action_link' }), expect.anything())
+        await reportSubscriptionTransition(subscription({ status: 'trialing', metadata: { plan: 'base', source: 'elsewhere' } }), WORKSPACE_ID, null)
+        expect(captureServer).toHaveBeenLastCalledWith('owner@rerun.test', 'trial_started', expect.not.objectContaining({ source: expect.anything() }), expect.anything())
     })
 
     it('reports the monthly revenue of the subscription, a legacy price included', async () => {

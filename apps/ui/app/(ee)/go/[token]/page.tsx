@@ -21,10 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The page a billing link of an email opens: what it does, for which workspace, and one button. The
 // step only runs on that click, so following the link (or a mail scanner fetching it) changes nothing.
-export default async function ActionLinkPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ error?: string }> }) {
+export default async function ActionLinkPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ error?: string; em?: string }> }) {
     if (!BILLING_ENABLED) notFound()
     const { token } = await params
-    const { error } = await searchParams
+    const { error, em } = await searchParams
     const t = await getTranslations('billing.actionLink')
     const tErrors = await getTranslations('errors')
     const locale = await getLocale()
@@ -48,13 +48,13 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
                 {state.action === 'credit' ? (
                     // The web's packs, each a button of its own: the person picks the amount, Stripe takes the payment.
                     ACTION_LINK_CREDIT_PACKS.map(packs => (
-                        <form key={packs} action={runActionLinkAction.bind(null, decodeURIComponent(token), packs)}>
+                        <form key={packs} action={runActionLinkAction.bind(null, decodeURIComponent(token), packs, em)}>
                             <ActionLinkButton label={t('credit.pack', { amount: formatAmount(creditPriceCents(packs * CREDIT_USD_PER_PACK, currency), currency, locale), credits: formatNumber(packs * CREDITS_PER_PACK, locale) })} />
                         </form>
                     ))
                 ) : (
-                    // Bound to no pack, so the form's own data never lands where a pack is read.
-                    <form action={runActionLinkAction.bind(null, decodeURIComponent(token), undefined)}>
+                    // Bound to every argument, so the form's own data never lands where one is read.
+                    <form action={runActionLinkAction.bind(null, decodeURIComponent(token), undefined, em)}>
                         <ActionLinkButton label={t(`${state.action}.button`)} />
                     </form>
                 )}

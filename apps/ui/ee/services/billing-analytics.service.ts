@@ -1,4 +1,5 @@
 import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, currencyOf, perMonthCents } from '@/ee/lib/billing/plans'
+import { ACTION_LINK_SOURCE, type ActionLink } from '@/ee/lib/billing/action-link'
 import { trialStartOf } from '@/ee/lib/billing/currency-change'
 import { storePlanInterval } from '@/ee/lib/billing/store/catalog'
 import type { StoreSubscriptionState } from '@/ee/lib/billing/store/subscription-state'
@@ -91,11 +92,22 @@ export async function reportSubscriptionTransition(subscription: Stripe.Subscrip
 
         const props = lifecycleProps(subscription, workspaceId, owner)
         const uuid = deterministicUuid(`${event}:${subscription.id}`)
-        if (event === 'trial_started') await captureServer(owner.email, event, { ...props, trial_type: subscription.trial_settings?.end_behavior?.missing_payment_method === 'cancel' ? 'no_card_5d' : 'card_required_5d', origin: trialOrigin(subscription.metadata?.origin) }, { uuid })
+        if (event === 'trial_started') await captureServer(owner.email, event, { ...props, trial_type: subscription.trial_settings?.end_behavior?.missing_payment_method === 'cancel' ? 'no_card_5d' : 'card_required_5d', origin: trialOrigin(subscription.metadata?.origin), ...(subscription.metadata?.source === ACTION_LINK_SOURCE && { source: ACTION_LINK_SOURCE }) }, { uuid })
         else if (event === 'trial_ended') await captureServer(owner.email, event, { ...props, ...(await trialCoworkerCounts(workspaceId)) }, { uuid })
         else await captureServer(owner.email, event, props, { uuid })
     } catch (err) {
         console.error('[billing analytics] subscription transition capture failed', err)
+    }
+}
+
+// Told under the person the link was written to, who may not be the owner `trial_started` is told under.
+export async function reportActionLinkUsed(link: ActionLink, clickedAt: Date, sequence?: string): Promise<void> {
+    try {
+        const email = await accountEmail(createServiceRoleClient(), link.userId)
+        if (!email) return
+        await captureServer(email, 'action_link_used', { workspace_id: link.workspaceId, action: link.action, ...(sequence && { sequence }) }, { timestamp: clickedAt })
+    } catch (err) {
+        console.error('[billing analytics] action link capture failed', err)
     }
 }
 

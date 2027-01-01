@@ -55,8 +55,9 @@ async function basePlanCheckoutParams(picked: Currency | undefined): Promise<Pla
 }
 
 // The same params for a workspace named by something other than the browser's session: the signed
-// link of an email (`/go`), which has no affiliate cookie to read.
-export async function planCheckoutParamsFor(workspaceId: number, customerId: string, referral: Record<string, string>, picked?: Currency): Promise<PlanCheckoutParams> {
+// link of an email (`/go`), which has no affiliate cookie to read. `extraMetadata` goes on the session
+// and on the subscription: the affiliate referral, or the mark of that link.
+export async function planCheckoutParamsFor(workspaceId: number, customerId: string, extraMetadata: Record<string, string>, picked?: Currency): Promise<PlanCheckoutParams> {
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'attribution', 'billing_provider'] as const, { id: workspaceId })
     // One payer for the plan: a store subscription in force is never sold a Stripe one on top.
@@ -78,12 +79,12 @@ export async function planCheckoutParamsFor(workspaceId: number, customerId: str
         // On the session because that is where Affonso looks, and on the subscription because that
         // is what bills every month after this one. The workspace id rides along so a session can be
         // read back and matched to its buyer without trusting the caller.
-        metadata: { ...referral, workspace_id: String(workspaceId) },
+        metadata: { ...extraMetadata, workspace_id: String(workspaceId) },
         // Passed explicitly, and it has to be: left out, Stripe picks the currency from the buyer's
         // IP, which is not always the one the page showed.
         currency: await saleCurrency(customerId, picked),
         subscription_data: {
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral, ...attributionMetadata(workspace?.attribution) },
+            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...extraMetadata, ...attributionMetadata(workspace?.attribution) },
             ...(trialEligible ? { trial_period_days: TRIAL_DAYS } : {}),
         },
         // Stripe's default in subscription mode, spelled out because it is the whole point: a trial
@@ -125,7 +126,7 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
 
 // The trial itself, for a workspace however it was named: the browser's session above, or the signed
 // link of an email (`/go`), which starts it without a card whatever the arm of the workspace.
-export async function startCardlessTrialFor(workspaceId: number, client: ForemanClient, email: string | null): Promise<boolean> {
+export async function startCardlessTrialFor(workspaceId: number, client: ForemanClient, email: string | null, extraMetadata: Record<string, string> = {}): Promise<boolean> {
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'organization_id', 'attribution'] as const, { id: workspaceId })
     if (!workspace) return false
@@ -145,7 +146,7 @@ export async function startCardlessTrialFor(workspaceId: number, client: Foreman
             currency,
             trial_period_days: TRIAL_DAYS,
             trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral, ...attributionMetadata(workspace.attribution) },
+            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...extraMetadata, ...referral, ...attributionMetadata(workspace.attribution) },
             // No address yet, so there is nothing to calculate: tax is switched back on when the card
             // is collected (applyCardSetupSession).
             automatic_tax: { enabled: false },

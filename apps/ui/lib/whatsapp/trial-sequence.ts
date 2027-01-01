@@ -19,7 +19,7 @@ import { workActionPhrase } from './trial-phrases'
 import { isFirstSweepOfSlot, openTrialSlot, pickTrialMessage, slotOpensAt, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { loadMoreTimeFacts, moreTimeTier } from '@/ee/lib/billing/more-time'
-import { ACTION_LINK_PATH, ACTION_LINK_TTL_MS, createActionLinkToken } from '@/ee/lib/billing/action-link'
+import { ACTION_LINK_TTL_MS, actionLinkPath, createActionLinkToken } from '@/ee/lib/billing/action-link'
 import {
     trialConnectAiMessage,
     trialConnectChannelsMessage,
@@ -136,11 +136,11 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const coworker = ctx.team[0]
             if (!coworker) return null
             const token = createActionLinkToken({ action: 'more_time', userId: ctx.userId, workspaceId: ctx.workspaceId, expiresAt: ctx.now.getTime() + ACTION_LINK_TTL_MS })
-            return trialMoreTimeMessage({ ...voice, imageUrl: board(ctx, 'working'), coworker: coworker.name, path: `${ACTION_LINK_PATH}/${token}` })
+            return trialMoreTimeMessage({ ...voice, imageUrl: board(ctx, 'working'), coworker: coworker.name, path: actionLinkPath(token) })
         }
         case 'trial_more_time_light': {
             const token = createActionLinkToken({ action: 'more_time', userId: ctx.userId, workspaceId: ctx.workspaceId, expiresAt: ctx.now.getTime() + ACTION_LINK_TTL_MS })
-            return trialMoreTimeLightMessage({ language: ctx.language, imageUrl: board(ctx, 'working'), path: `${ACTION_LINK_PATH}/${token}` })
+            return trialMoreTimeLightMessage({ language: ctx.language, imageUrl: board(ctx, 'working'), path: actionLinkPath(token) })
         }
     }
 }

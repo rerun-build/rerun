@@ -3,6 +3,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { createActionLinkToken, type ActionLinkAction } from '@/ee/lib/billing/action-link'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
+import { reportActionLinkUsed } from '../billing-analytics.service'
 import { planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { readActionLink, runActionLink } from './action-link.service'
 import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.service'
@@ -13,6 +14,7 @@ vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
+vi.mock('../billing-analytics.service', async importOriginal => ({ ...(await importOriginal<typeof import('../billing-analytics.service')>()), reportActionLinkUsed: vi.fn(async () => undefined) }))
 vi.mock('./customer', () => ({ ensureStripeCustomerFor: vi.fn(async () => 'cus_1') }))
 vi.mock('../credit-purchase.service', () => ({ createCreditCheckoutSessionFor: vi.fn(async () => 'https://checkout.stripe.test/credit') }))
 vi.mock('./more-time.service', () => ({ readMoreTimeOffer: vi.fn(async () => ({ offered: false })), moreTimeClaimed: vi.fn(async () => false), claimMoreTime: vi.fn() }))
@@ -44,7 +46,10 @@ describe('the billing link of an email', () => {
         vi.stubEnv('UNSUBSCRIBE_SECRET', 'secret')
         vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/c' } as never)
     })
-    afterEach(() => vi.unstubAllEnvs())
+    afterEach(() => {
+        vi.useRealTimers()
+        vi.unstubAllEnvs()
+    })
 
     it('offers its step to a workspace that still owes it', async () => {
         world({ subscription_status: 'canceled', trial_ends_at: '2026-12-01T00:00:00Z' })
@@ -69,12 +74,52 @@ describe('the billing link of an email', () => {
         expect(await readActionLink(token('trial'))).toEqual({ kind: 'invalid' })
         expect(await runActionLink(token('trial'))).toBe(`https://app.rerun.test/go/${token('trial')}`)
         expect(startCardlessTrialFor).not.toHaveBeenCalled()
+        expect(reportActionLinkUsed).not.toHaveBeenCalled()
     })
 
     it('starts the trial without a card, whatever the arm of the workspace', async () => {
         world({ subscription_status: null })
         expect(await runActionLink(token('trial'))).toBe('https://app.rerun.test/')
-        expect(startCardlessTrialFor).toHaveBeenCalledWith(42, 'web', 'ada@example.com')
+        expect(startCardlessTrialFor).toHaveBeenCalledWith(42, 'web', 'ada@example.com', {})
+    })
+
+    it('marks the trial the link of an email starts', async () => {
+        world({ subscription_status: null })
+        await runActionLink(token('trial'), undefined, 'card_abandoned_24h')
+        expect(startCardlessTrialFor).toHaveBeenCalledWith(42, 'web', 'ada@example.com', { source: 'action_link' })
+    })
+
+    it('reports the step once it went through, with the email it came from, dated before the trial it starts', async () => {
+        vi.useFakeTimers({ now: NOW, toFake: ['Date'] })
+        world({ subscription_status: null })
+        vi.mocked(startCardlessTrialFor).mockImplementationOnce(async () => {
+            vi.setSystemTime(NOW + 5_000)
+            return true
+        })
+        await runActionLink(token('trial'), undefined, 'card_abandoned_24h')
+        expect(reportActionLinkUsed).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ action: 'trial', userId: 'user-1', workspaceId: 42 }), new Date(NOW), 'card_abandoned_24h')
+    })
+
+    it('reports nothing for a step that failed or that is behind the workspace', async () => {
+        world({ subscription_status: null })
+        vi.mocked(startCardlessTrialFor).mockRejectedValueOnce(new Error('every machine is taken'))
+        await expect(runActionLink(token('trial'))).rejects.toThrow('every machine is taken')
+        world({ subscription_status: 'active' })
+        expect(await runActionLink(token('checkout'))).toBe('https://app.rerun.test/')
+        expect(reportActionLinkUsed).not.toHaveBeenCalled()
+    })
+
+    it('marks the subscription the checkout opens, and keeps the email of the link for a second click', async () => {
+        world({ subscription_status: null })
+        await runActionLink(token('checkout'), undefined, 'trial_ended')
+        expect(planCheckoutParamsFor).toHaveBeenCalledWith(42, 'cus_1', { source: 'action_link' })
+        expect(stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({ cancel_url: `https://app.rerun.test/go/${token('checkout')}?em=trial_ended` }))
+    })
+
+    it('leaves the mark out of the checkout the mobile app opens, which no email wrote', async () => {
+        world({ subscription_status: null })
+        await runActionLink(token('checkout'))
+        expect(planCheckoutParamsFor).toHaveBeenCalledWith(42, 'cus_1', {})
     })
 
     it('asks a trial running without a card for one, on the subscription it already has', async () => {

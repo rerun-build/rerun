@@ -5,6 +5,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { trialArm } from '@/ee/lib/billing/trial-experiment'
 import { CURRENCY_COOKIE, TRIAL_DAYS } from '@rerun/contracts'
 import { extendTrial, startCardlessTrial } from '@/ee/services/billing'
+import { planCheckoutParamsFor, startCardlessTrialFor } from '@/ee/services/billing/checkout'
 import { withRequest } from '@/test/request'
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 
@@ -132,6 +133,21 @@ describe('startCardlessTrial', () => {
             last_utm_source: 'google',
             last_gclid: 'g1',
         })
+    })
+
+    it('keeps the mark of the link that started it, under the same idempotency key', async () => {
+        useDb({ row: freshWorkspace })
+        await expect(startCardlessTrialFor(cardlessId, 'web', 'ada@example.com', { source: 'action_link' })).resolves.toBe(true)
+        expect(stripe.subscriptions.create).toHaveBeenCalledWith(
+            expect.objectContaining({ metadata: { workspace_id: String(cardlessId), plan: 'base', origin: 'web', source: 'action_link' } }),
+            { idempotencyKey: `cardless-trial-ws-${cardlessId}-usd` },
+        )
+    })
+
+    it('puts the same mark on the subscription a checkout opens', async () => {
+        useDb({ row: freshWorkspace })
+        const params = await planCheckoutParamsFor(cardlessId, 'cus_1', { source: 'action_link' })
+        expect(params.subscription_data?.metadata).toEqual({ workspace_id: String(cardlessId), plan: 'base', source: 'action_link' })
     })
 })
 
