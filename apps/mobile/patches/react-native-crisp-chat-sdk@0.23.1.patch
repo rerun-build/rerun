@@ -15,3 +15,14 @@ index c597d93d2a92983ac640e90569fd4c483fb036d4..1b3375eb343589322d4f43e28e72e597
  #import <React/RCTUtils.h>
  
  #ifdef RCT_NEW_ARCH_ENABLED
+diff --git a/react-native-crisp-chat-sdk.podspec b/react-native-crisp-chat-sdk.podspec
+index 1b2ddcb0c3946dcbf3cdb80778a26760426c6be5..0e621c83e146219c71cec8fc15293d2d4b0a4f71 100644
+--- a/react-native-crisp-chat-sdk.podspec
++++ b/react-native-crisp-chat-sdk.podspec
+@@ -21,5 +21,5 @@ Pod::Spec.new do |s|
+   install_modules_dependencies(s)
+ 
+   # Crisp dependency
+-  s.dependency "Crisp", "2.12.0"
++  s.dependency "Crisp", "2.13.0"
+ end

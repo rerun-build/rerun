@@ -46,7 +46,7 @@ patchedDependencies:
     hash: kscruienteugflsbmnvlxbqxzu
     path: apps/mobile/patches/expo-speech-recognition@58.2.0.patch
   react-native-crisp-chat-sdk@0.23.1:
-    hash: cmgv6zawzhcqpfl76cqbh67fnq
+    hash: kdllymi4ygxk6untujah76inr4
     path: apps/mobile/patches/react-native-crisp-chat-sdk@0.23.1.patch
 
 importers:
@@ -450,7 +450,7 @@ importers:
         version: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.1)(@types/react@19.2.16)(react@19.3.0)
       react-native-crisp-chat-sdk:
         specifier: 0.23.1
-        version: 0.23.1(patch_hash=cmgv6zawzhcqpfl76cqbh67fnq)(@expo/config-plugins@58.0.12)(@types/react@19.2.16)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
+        version: 0.23.1(patch_hash=kdllymi4ygxk6untujah76inr4)(@expo/config-plugins@58.0.12)(@types/react@19.2.16)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
       react-native-gesture-handler:
         specifier: ~3.3.0
         version: 3.3.0(react-native@0.88.1)(react@19.3.0)
@@ -21460,7 +21460,7 @@ packages:
       - supports-color
     dev: false
 
-  /react-native-crisp-chat-sdk@0.23.1(patch_hash=cmgv6zawzhcqpfl76cqbh67fnq)(@expo/config-plugins@58.0.12)(@types/react@19.2.16)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0):
+  /react-native-crisp-chat-sdk@0.23.1(patch_hash=kdllymi4ygxk6untujah76inr4)(@expo/config-plugins@58.0.12)(@types/react@19.2.16)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0):
     resolution: {integrity: sha512-6/dh8aGx3edgwgOYjXz7CLIT4QN8PZ+ytSxhkOx2Kcq/kXczJYWuTNaBCDqc9QVYs6JQTfYixTYrcfyb6gQavA==}
     peerDependencies:
       '@expo/config-plugins': '*'

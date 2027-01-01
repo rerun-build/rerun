@@ -8,6 +8,9 @@ import { contactSupport, forgetSupportChat, initialsOf, SHEET_CLOSE_MS, signOutC
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('react-native-crisp-chat-sdk', () => ({ configure: jest.fn(), setTokenId: jest.fn(), setUserEmail: jest.fn(), resetSession: jest.fn(), show: jest.fn() }))
 
+declare const __dirname: string
+const { readFileSync } = jest.requireActual<{ readFileSync: (path: string, encoding: 'utf8') => string }>('fs')
+
 const crisp = jest.mocked(Crisp)
 const openedUrl = () => new URL((WebBrowser.openBrowserAsync as jest.Mock).mock.calls.at(-1)[0])
 const withNativeCrisp = (present: boolean) => jest.spyOn(TurboModuleRegistry, 'get').mockImplementation(name => (name === 'NativeCrispModule' && present ? ({} as never) : null))
@@ -56,6 +59,15 @@ describe('contactSupport, in a build with the Crisp SDK', () => {
         expect(crisp.resetSession).toHaveBeenCalledTimes(1)
         expect(crisp.setTokenId.mock.invocationCallOrder[0]).toBeLessThan(crisp.resetSession.mock.invocationCallOrder[0])
     })
+})
+
+// Crisp iOS before 2.13.0 fails to open a conversation that holds a message written on the web
+// (RER-2119). The package pins an older one: our patch raises it, and an upgrade would drop the patch.
+it('builds the iPhone app with a Crisp SDK that opens a conversation started on the web', () => {
+    const podspec = readFileSync(`${__dirname}/../../../node_modules/react-native-crisp-chat-sdk/react-native-crisp-chat-sdk.podspec`, 'utf8')
+    const [major, minor] = podspec.match(/s\.dependency "Crisp", "(\d+)\.(\d+)/)!.slice(1).map(Number)
+
+    expect(major * 100 + minor).toBeGreaterThanOrEqual(213)
 })
 
 describe('contactSupport, in a development build made before the Crisp SDK', () => {
