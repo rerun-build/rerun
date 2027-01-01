@@ -193,14 +193,14 @@
         "step": "Bước {number}",
         "steps": {
             "brand": {
-                "first": "<b>Bắt đầu dùng thử</b> và cài đặt <b>theo thương hiệu bạn.</b>",
+                "first": "<b>Mở bảng điều khiển</b> và thiết lập <b>theo thương hiệu của bạn.</b>",
                 "second": "Hoặc để <b>Claude</b> hay <b>ChatGPT</b> cài đặt giúp.",
-                "alt": "Bảng điều khiển Rerun lần đầu: danh sách đặt thương hiệu, kết nối tên miền, tạo workspace đầu tiên, kèm thẻ để agent của bạn cài đặt"
+                "alt": "Bắt đầu trong bảng điều khiển Rerun: các bước đặt thương hiệu, kết nối tên miền và kích hoạt khách hàng đầu tiên, rồi một thẻ để ứng dụng AI của bạn thiết lập"
             },
             "client": {
                 "first": "<b>Đón khách đầu tiên.</b>",
                 "second": "Tạo workspace và <b>mời họ</b> trong một cú nhấp.",
-                "alt": "Workspace khách mới cho phòng khám nha trên bảng điều khiển Rerun, kèm email quản trị, rồi email mời Join Dental clinic"
+                "alt": "Khách hàng mới trong bảng điều khiển Rerun: nhập Phòng khám nha khoa cùng email của người đầu tiên, rồi khách hàng sẵn sàng mở"
             },
             "agents": {
                 "first": "<b>Dựng agent cho họ,</b> hoặc cài <b>mẫu của bạn.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Tôi bắt đầu với một khách được không?",
-                "answer": "Khi dùng thử thì được: {days} ngày với {trialWorkspaces, plural, other {# workspace khách}}, cần thẻ, {free} hôm nay. Sau đó, gói bắt đầu từ {min} workspace khách, dù bạn dùng ít hơn. Hủy trước khi hết hạn thì không bị tính phí."
+                "answer": "Khi dùng thử thì được: {days} ngày với {trialWorkspaces, plural, other {# workspace khách hàng}}, hôm nay {free}. Bạn mở bảng điều khiển không cần thẻ và thêm thẻ khi kích hoạt khách hàng đó. Sau đó, gói bắt đầu từ {min} workspace khách hàng, dù bạn dùng ít hơn. Hủy trước khi kết thúc thì không bị tính phí."
             },
             "ai": {
                 "question": "Ai trả tiền AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Tôi có hồ sơ trên trang Rerun Experts không?",
-                "answer": "Có, khi gói đã trả tiền: nhắn chúng tôi, chúng tôi đưa hồ sơ vào danh bạ Expert, nơi khách gửi dự án qua email. Dùng thử miễn phí không gồm mục này, và hồ sơ hiển thị chừng nào bạn còn trả."
+                "answer": "Có, khi gói đã được thanh toán. Bạn viết hồ sơ trong bảng điều khiển và hồ sơ hiện trong danh bạ Chuyên gia, nơi khách hàng gửi dự án qua email. Bạn có thể gửi hồ sơ khi dùng thử: hồ sơ hiển thị từ lần thanh toán đầu tiên, chừng nào bạn còn trả phí."
             }
         }
     },

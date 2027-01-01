@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Tvůj tarif {brand} se zítra obnoví} one {Tvůj tarif {brand} se obnoví za # den} few {Tvůj tarif {brand} se obnoví za # dny} many {Tvůj tarif {brand} se obnoví za # dne} other {Tvůj tarif {brand} se obnoví za # dní}}",
         "organizationCreditOut": "{workspaceName}: došly kredity",
         "expertHireRequest": "{visitor} chce spolupracovat s expertem {expert}",
-        "organizationBillingWelcome": "{organization} je na {brand} připravená",
+        "organizationBillingWelcome": "{organization}: zbývá nastavit prvního klienta",
         "organizationBillingTrialStarted": "Bezplatné zkušební období pro {organization} začalo",
         "organizationBillingTrialEnding": "Bezplatné zkušební období pro {organization} zítra končí",
+        "organizationBillingFirstPaymentFailed": "Zaplať fakturu a obnov {organization}",
         "organizationBillingPaymentFailed": "Zamítnutá platba za {organization}",
         "organizationBillingSuspended": "{organization}: pozastaveno",
         "organizationBillingDeletion": "{organization} a její pracovní prostory se smažou {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Potřebuješ víc času? Vezmi si další dny: {count}",
         "cardAbandonedReminder": "Zbývá to dokončit? Máme pro tebe dárek",
         "cardAbandonedCardless": "{brand} na {days} dní zdarma, bez karty",
-        "organizationCheckoutReminder": "{organization}: zbývá jediný krok",
-        "organizationCheckoutLastCall": "Bezplatné zkušební období pro {organization} ({days} dní) pořád čeká",
+        "organizationCheckoutReminder": "Zbývá jeden krok ke spuštění: {client}",
+        "organizationCheckoutLastCall": "Testovací klient {client} stále neběží",
         "pauseResuming": "{daysLeft, plural, =1 {Tvůj pracovní prostor {brand} se zítra vrátí} one {Tvůj pracovní prostor {brand} se vrátí {date}} few {Tvůj pracovní prostor {brand} se vrátí {date}} many {Tvůj pracovní prostor {brand} se vrátí {date}} other {Tvůj pracovní prostor {brand} se vrátí {date}}}",
         "switchToYearly": "Ušetři {percent} % na {brand} s ročním tarifem",
         "referralInvite": "Daruj příteli měsíc {brand} a získej ho taky",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Než odejdeš: nehodil by se ti {brand} White Label?",
         "trustpilotInvite": "Tvoje zpětná vazba na {brand} by nám moc pomohla",
         "connectToolAny": "Připoj LinkedIn a WhatsApp k {brand}, ať v nich můžou tvoji kolegové pracovat",
-        "moreTimeLight": "Málo času? Zkoušej dál, dny navíc: {count}"
+        "moreTimeLight": "Málo času? Zkoušej dál, dny navíc: {count}",
+        "organizationTeamInvite": "{inviter} tě zve do týmu {organization}",
+        "organizationTeamInviteUnnamed": "Pozvánka do týmu {organization}",
+        "organizationBillingTrialStartedClient": "{client}: hotovo, začalo {days}denní zkušební období",
+        "organizationCheckoutReminderNoClient": "{organization}: první klient je na dosah",
+        "organizationCheckoutLastCallNoClient": "Zkušební období {organization} ({days} dní) pořád čeká"
     },
     "reasons": {
         "mine": "Tento běh spustil tvůj účet.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Vítej v {brand}, {organization}",
-            "body": "Organizace je založená a má místo pro {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}. Přidej logo a barvu, připoj doménu, pozvi tým a pak otevři prvního klienta.",
+            "heading": "{organization}: hotovo",
+            "body": "Konzole je otevřená. Prvního klienta připravíš ve třech krocích: logo, doména a testovací klient. Zkušební období ({days} dní) začíná až s tímto klientem.",
             "button": "Otevřít konzoli"
         },
         "trialStarted": {
             "heading": "Bezplatné zkušební období začalo, {organization}",
             "body": "{organization} má na {days} dní zdarma jeden pracovní prostor klienta. {date} se ti z karty strhne {amount} měsíčně za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, bez daní, a potom každý měsíc, dokud tarif nezrušíš. Chceš skončit dřív? Zruš ho v konzoli v sekci Fakturace a nic se nestrhne.",
-            "button": "Otevřít konzoli"
+            "button": "Otevřít konzoli",
+            "headingClient": "{client}: hotovo",
+            "bodyClient": "{client} se otevírá pod tvou značkou, {days} dní zdarma. Dne {date} strhneme z karty {amount} měsíčně za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}} bez daní a pak každý měsíc, dokud plán nezrušíš. Když ho zrušíš dřív ve Fakturaci v konzoli, nic nestrhneme.",
+            "buttonClient": "Otevřít klienta"
         },
         "trialEnding": {
             "heading": "Bezplatné zkušební období zítra končí",
             "body": "{date} se ti z karty strhne {amount} za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}} organizace {organization}, bez daní, a potom každý měsíc, dokud tarif nezrušíš. Chceš skončit? Zruš ho předtím v konzoli v sekci Fakturace.",
             "button": "Spravovat fakturaci"
+        },
+        "firstPaymentFailed": {
+            "heading": "Tvoji klienti jsou pozastavení",
+            "body": "Zkušební období {organization} skončilo a částku {amount} se nepodařilo strhnout. Zaplať fakturu a klienti se hned vrátí. Nic se neztratí.",
+            "button": "Zaplatit fakturu"
         },
         "paymentFailed": {
             "heading": "Tvoje platba byla zamítnuta",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "Připraveno k otevření: {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
-            "heading": "{organization}: zbývá jediný krok",
-            "body": "Ve výběru pro {organization} máš {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}. Spusť bezplatné zkušební období na {days} dní: dnes se nic nestrhne.",
-            "button": "Otevřít {organization}",
-            "footnote": "Formulář je vyplněný tak, jak zůstal."
+            "heading": "Přidej kartu a spusť: {client}",
+            "body": "Testovací klient je vytvořený, ale chybí karta. Přidej ji a začne {days}denní zkušební období. Před jeho koncem nic nestrhneme.",
+            "button": "Dokončit aktivaci",
+            "headingNoClient": "Vytvořit prvního klienta",
+            "bodyNoClient": "Zkušební období {organization} ({days} dní) začne s prvním klientem. Před jeho koncem nic nestrhneme.",
+            "buttonNoClient": "Vytvořit prvního klienta"
         },
         "lastCall": {
-            "preview": "Do konce zkušebního období se nic nestrhne",
-            "heading": "Tvoje bezplatné zkušební období pořád čeká",
-            "body": "{organization} a {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}: vše je připravené. Spusť bezplatné zkušební období na {days} dní ještě dnes: před jeho koncem se nic nestrhne.",
-            "button": "Vyzkoušet zdarma",
-            "footnote": "Než zkušební období skončí, pošleme ti e-mail."
+            "heading": "{client} stále neběží",
+            "body": "Konzole i značka jsou uložené. Přidej kartu a {client} se spustí, {days} dní zdarma.",
+            "button": "Dokončit aktivaci",
+            "headingNoClient": "Zkušební období pořád čeká",
+            "bodyNoClient": "Vytvoř prvního klienta a začne zkušební období {organization} ({days} dní). Před jeho koncem nic nestrhneme.",
+            "buttonNoClient": "Vytvořit prvního klienta"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Dny zdarma navíc pro tebe: {count}",
         "body": "Máme pocit, že ještě neznáš všechno, co {brand} umí. Proto ti dáváme další dny zdarma ({count}), ať si {brand} ještě vyzkoušíš.",
         "button": "{count, plural, one {Přidat # den zkušebního období} few {Přidat # dny zkušebního období} many {Přidat # dne zkušebního období} other {Přidat # dní zkušebního období}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Přidej se k týmu {organization}",
+        "body": "<strong>{inviter}</strong> tě přidává do týmu <strong>{organization}</strong>. Společně spravujete pracovní prostory klientů: jejich kolegy AI, aplikace a kdo je může používat.",
+        "bodyUnnamed": "Zveme tě do týmu <strong>{organization}</strong>. Společně spravujete pracovní prostory klientů: jejich kolegy AI, aplikace a kdo je může používat.",
+        "private": "Klienti týmovou část nikdy nevidí. Odkaz platí 7 dní.",
+        "button": "Přidat se k {organization}"
     }
 }

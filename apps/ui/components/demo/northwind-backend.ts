@@ -1,4 +1,4 @@
-import { connectionsListSchema, connectionSummarySchema, type Conversation, type OpenChats, type SessionHistoryPage, type ThreadPage, type ThreadRow, type AgentHealthResult } from '@rerun/contracts'
+import { connectionsListSchema, connectionSummarySchema, DEFAULT_AI_DATA, type Conversation, type OpenChats, type SessionHistoryPage, type ThreadPage, type ThreadRow, type AgentHealthResult } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { listConversationRoutineRunsAction } from '@/app/api/_actions/conversation-routine-runs.actions'
@@ -240,6 +240,16 @@ function bootstrap(parts: string): Response {
 // The panels of a coworker opened by hand: its files, its tables and the app library, all empty. The shared
 // folder and database are the ones of the Brain.
 const READS: { [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K> } = {
+    organizationPayments: () => ({ payments: [], next: null }),
+    organizationApiKeys: () => [],
+    organizationWebhooks: () => [],
+    organizationSeatPrice: () => ({ seats: null, tiers: null }),
+    clientAccess: () => ({ profiles: [], own: null }),
+    clientModels: () => ({ profiles: [], keys: [], own: { settings: null, keyHint: null, keyError: null, spentThisMonthUsd: 0, catalog: [], defaultCapUsd: null, onKey: false }, openRouterModels: [] }),
+    clientAiData: () => ({ followsDefaults: true, settings: DEFAULT_AI_DATA }),
+    clientProApps: () => ({ apps: [], manual: false }),
+    clientReplays: () => true,
+    rerunLibrary: () => [],
     ...SHARED_READS,
     agentFiles: () => ({ entries: [], path: '' }),
     agentFile: () => ({ content: '', truncated: false }),

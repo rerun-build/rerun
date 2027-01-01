@@ -197,14 +197,14 @@
         "step": "Step {number}",
         "steps": {
             "brand": {
-                "first": "<b>Start your trial</b> and set it up <b>under your brand.</b>",
+                "first": "<b>Open your console</b> and set it up <b>under your brand.</b>",
                 "second": "Or let <b>Claude</b> or <b>ChatGPT</b> do the setup for you.",
-                "alt": "Rerun console on first visit: a checklist to set your brand, connect your domain and create your first workspace, with a card to let your agent set it up"
+                "alt": "Getting started in the Rerun console: the steps to set your brand, connect your domain and activate your first client, then a card to let your AI app set it up"
             },
             "client": {
                 "first": "<b>Welcome your first client.</b>",
                 "second": "Create their workspace and <b>invite them</b> in one click.",
-                "alt": "New client workspace for a dental clinic in the Rerun console, with the admin's email, then the invitation email Join Dental clinic"
+                "alt": "New client in the Rerun console: Dental clinic typed in with the email of its first person, then the client ready to open"
             },
             "agents": {
                 "first": "<b>Build their agents,</b> or install <b>your templates.</b>",
@@ -282,7 +282,7 @@
             },
             "oneClient": {
                 "question": "Can I start with one client?",
-                "answer": "For the trial, yes: {days} days with {trialWorkspaces, plural, one {# client workspace} other {# client workspaces}}, card required, {free} today. After the trial, the plan starts at {min} client workspaces, even if you use fewer. Cancel before the end and nothing is charged."
+                "answer": "For the trial, yes: {days} days with {trialWorkspaces, plural, one {# client workspace} other {# client workspaces}}, {free} today. You open your console without a card and add one when you activate that client. After the trial, the plan starts at {min} client workspaces, even if you use fewer. Cancel before the end and nothing is charged."
             },
             "ai": {
                 "question": "Who pays for the AI?",
@@ -340,7 +340,7 @@
             },
             "listed": {
                 "question": "Do I get a profile on the Rerun Experts page?",
-                "answer": "Yes, once your plan is paid: write to us and we put your profile in the Expert directory, where clients send you their projects by email. The free trial does not include it, and the profile is listed for as long as you pay."
+                "answer": "Yes, once your plan is paid. You write your profile in your console, and it shows in the Expert directory, where clients send you their projects by email. You can submit it during the free trial: it is listed from your first payment, for as long as you pay."
             }
         }
     },

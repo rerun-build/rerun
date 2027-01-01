@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Gói {brand} của bạn gia hạn vào ngày mai} other {Gói {brand} của bạn gia hạn sau # ngày}}",
         "organizationCreditOut": "{workspaceName} đã hết credit",
         "expertHireRequest": "{visitor} muốn làm việc với {expert}",
-        "organizationBillingWelcome": "{organization} đã sẵn sàng trên {brand}",
+        "organizationBillingWelcome": "{organization} đã sẵn sàng: thiết lập khách hàng đầu tiên",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai",
+        "organizationBillingFirstPaymentFailed": "Thanh toán hóa đơn để khôi phục {organization}",
         "organizationBillingPaymentFailed": "Thanh toán của {organization} bị từ chối",
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Cần thêm thời gian? Nhận thêm {count} ngày",
         "cardAbandonedReminder": "Chưa xong? Chúng tôi có quà cho bạn",
         "cardAbandonedCardless": "Dùng thử {brand} miễn phí {days} ngày, không cần thẻ",
-        "organizationCheckoutReminder": "{organization} chỉ còn một bước nữa",
-        "organizationCheckoutLastCall": "Bản dùng thử miễn phí {days} ngày của {organization} vẫn đang chờ bạn",
+        "organizationCheckoutReminder": "Còn một bước nữa để khởi động {client}",
+        "organizationCheckoutLastCall": "Khách hàng thử nghiệm {client} vẫn đang tắt",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
         "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
         "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
-        "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử"
+        "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử",
+        "organizationTeamInvite": "{inviter} đã mời bạn vào nhóm {organization}",
+        "organizationTeamInviteUnnamed": "Bạn được mời vào nhóm {organization}",
+        "organizationBillingTrialStartedClient": "{client} đã sẵn sàng: bản dùng thử miễn phí {days} ngày đã bắt đầu",
+        "organizationCheckoutReminderNoClient": "Còn một bước nữa là có khách hàng đầu tiên trên {organization}",
+        "organizationCheckoutLastCallNoClient": "Bản dùng thử miễn phí {days} ngày của {organization} vẫn đang chờ"
     },
     "reasons": {
         "mine": "Bạn đã bắt đầu lượt chạy này.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Chào mừng đến với {brand}, {organization}",
-            "body": "Tổ chức của bạn đã sẵn sàng, với chỗ cho {count, plural, other {# workspace khách hàng}}. Hãy thêm logo và màu của bạn, kết nối tên miền, mời nhóm của bạn, rồi mở khách hàng đầu tiên.",
+            "heading": "{organization} đã sẵn sàng",
+            "body": "Bảng điều khiển của bạn đã mở. Ba bước để khách hàng đầu tiên sẵn sàng: logo, tên miền, rồi một khách hàng thử nghiệm. Bản dùng thử miễn phí {days} ngày bắt đầu từ khách hàng đó, không sớm hơn.",
             "button": "Mở bảng điều khiển của bạn"
         },
         "trialStarted": {
             "heading": "Bản dùng thử miễn phí của bạn đã bắt đầu, {organization}",
             "body": "{organization} mở trong {days} ngày với một workspace khách hàng, miễn phí. Vào {date}, thẻ của bạn bị tính {amount} mỗi tháng cho {count, plural, other {# workspace khách hàng}}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng trước đó, hãy hủy từ Thanh toán trong bảng điều khiển: sẽ không bị tính phí.",
-            "button": "Mở bảng điều khiển của bạn"
+            "button": "Mở bảng điều khiển của bạn",
+            "headingClient": "{client} đã sẵn sàng",
+            "bodyClient": "{client} hoạt động dưới thương hiệu của bạn, miễn phí {days} ngày. Ngày {date}, thẻ của bạn bị tính {amount} mỗi tháng cho {count, plural, other {# workspace khách hàng}}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Muốn dừng trước đó, hãy hủy trong mục Thanh toán của bảng điều khiển: sẽ không tính phí gì.",
+            "buttonClient": "Mở khách hàng"
         },
         "trialEnding": {
             "heading": "Bản dùng thử miễn phí của bạn kết thúc vào ngày mai",
             "body": "Vào {date}, thẻ của bạn bị tính {amount} cho {count, plural, other {# workspace khách hàng}} của {organization}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng, hãy hủy từ Thanh toán trong bảng điều khiển trước thời điểm đó.",
             "button": "Quản lý thanh toán"
+        },
+        "firstPaymentFailed": {
+            "heading": "Khách hàng của bạn đang tạm dừng",
+            "body": "Bản dùng thử miễn phí của {organization} đã kết thúc và chúng tôi không thu được {amount}. Thanh toán hóa đơn là khách hàng quay lại ngay. Không mất gì cả.",
+            "button": "Thanh toán hóa đơn"
         },
         "paymentFailed": {
             "heading": "Thanh toán của bạn bị từ chối",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, other {# workspace khách hàng}}, sẵn sàng để mở",
-            "heading": "{organization} chỉ còn một bước nữa",
-            "body": "Bạn đã chọn {count, plural, other {# workspace khách hàng}} cho {organization}. Bắt đầu dùng thử miễn phí {days} ngày: hôm nay sẽ không bị tính phí.",
-            "button": "Mở {organization}",
-            "footnote": "Biểu mẫu đã được điền, đúng như bạn để lại."
+            "heading": "Thêm thẻ để khởi động {client}",
+            "body": "Bạn đã tạo khách hàng thử nghiệm rồi rời đi ở bước thẻ. Thêm thẻ là bản dùng thử miễn phí {days} ngày bắt đầu. Không tính phí trước khi dùng thử kết thúc.",
+            "button": "Hoàn tất kích hoạt",
+            "headingNoClient": "Tạo khách hàng đầu tiên",
+            "bodyNoClient": "Bản dùng thử miễn phí {days} ngày của {organization} bắt đầu cùng khách hàng đầu tiên. Không tính phí trước khi dùng thử kết thúc.",
+            "buttonNoClient": "Tạo khách hàng đầu tiên"
         },
         "lastCall": {
-            "preview": "Sẽ không bị tính phí trước khi hết thời gian dùng thử",
-            "heading": "Bản dùng thử miễn phí vẫn đang chờ bạn",
-            "body": "{organization} và {count, plural, other {# workspace khách hàng}} đã sẵn sàng. Bắt đầu dùng thử miễn phí {days} ngày ngay hôm nay: sẽ không bị tính phí trước khi hết hạn.",
-            "button": "Bắt đầu dùng thử miễn phí",
-            "footnote": "Chúng tôi sẽ email trước khi hết hạn."
+            "heading": "{client} vẫn đang tắt",
+            "body": "Bảng điều khiển và thương hiệu của bạn đã được lưu. Thêm thẻ là {client} khởi động, miễn phí {days} ngày.",
+            "button": "Hoàn tất kích hoạt",
+            "headingNoClient": "Bản dùng thử miễn phí vẫn đang chờ bạn",
+            "bodyNoClient": "Tạo khách hàng đầu tiên là bản dùng thử miễn phí {days} ngày của {organization} bắt đầu. Không tính phí trước khi dùng thử kết thúc.",
+            "buttonNoClient": "Tạo khách hàng đầu tiên"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Thêm {count} ngày dùng thử miễn phí dành cho bạn",
         "body": "Chúng tôi thấy bạn vẫn chưa khám phá hết tiềm năng của {brand}. Vì vậy, chúng tôi tặng bạn thêm {count} ngày miễn phí để bạn dùng thử {brand} thêm một chút.",
         "button": "{count, plural, other {Thêm # ngày nữa vào bản dùng thử của tôi}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Tham gia nhóm {organization}",
+        "body": "<strong>{inviter}</strong> đã thêm bạn vào nhóm <strong>{organization}</strong>. Cùng nhau, các bạn vận hành workspace của khách hàng: coworker AI, ứng dụng và người được dùng.",
+        "bodyUnnamed": "Bạn được mời vào nhóm <strong>{organization}</strong>. Cùng nhau, các bạn vận hành workspace của khách hàng: coworker AI, ứng dụng và người được dùng.",
+        "private": "Khách hàng không bao giờ thấy phía của nhóm. Liên kết này có hiệu lực trong 7 ngày.",
+        "button": "Tham gia {organization}"
     }
 }

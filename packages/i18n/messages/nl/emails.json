@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Je {brand}-abonnement verlengt morgen} other {Je {brand}-abonnement verlengt over # dagen}}",
         "organizationCreditOut": "{workspaceName} heeft geen tegoed meer",
         "expertHireRequest": "{visitor} wil met {expert} werken",
-        "organizationBillingWelcome": "{organization} staat klaar op {brand}",
+        "organizationBillingWelcome": "{organization} staat klaar: stel je eerste klant in",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen",
+        "organizationBillingFirstPaymentFailed": "Betaal je factuur om {organization} terug te krijgen",
         "organizationBillingPaymentFailed": "Betaling geweigerd voor {organization}",
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
         "cardAbandonedReminder": "Niet afgemaakt? We hebben een cadeautje voor je",
         "cardAbandonedCardless": "Je gratis proefperiode van {days} dagen voor {brand}, zonder kaart",
-        "organizationCheckoutReminder": "{organization} is nog één stap verwijderd",
-        "organizationCheckoutLastCall": "Je gratis proefperiode van {days} dagen voor {organization} wacht nog op je",
+        "organizationCheckoutReminder": "Nog één stap om {client} te starten",
+        "organizationCheckoutLastCall": "Je testklant {client} staat nog uit",
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Voordat je gaat: past {brand} White Label bij je?",
         "trustpilotInvite": "Je feedback over {brand} zou ons enorm helpen",
         "connectToolAny": "Koppel LinkedIn en WhatsApp aan {brand} zodat je coworkers erin kunnen werken",
-        "moreTimeLight": "Meer tijd nodig? Neem {count} extra dagen proefperiode"
+        "moreTimeLight": "Meer tijd nodig? Neem {count} extra dagen proefperiode",
+        "organizationTeamInvite": "{inviter} heeft je uitgenodigd voor het team van {organization}",
+        "organizationTeamInviteUnnamed": "Je bent uitgenodigd voor het team van {organization}",
+        "organizationBillingTrialStartedClient": "{client} staat klaar: je gratis proefperiode van {days} dagen is begonnen",
+        "organizationCheckoutReminderNoClient": "Je eerste klant op {organization} is nog maar één stap weg",
+        "organizationCheckoutLastCallNoClient": "Je gratis proefperiode van {days} dagen van {organization} wacht nog"
     },
     "reasons": {
         "mine": "Je hebt deze run gestart.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Welkom bij {brand}, {organization}",
-            "body": "Je organisatie is open, met ruimte voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}. Voeg je logo en je kleur toe, koppel je domein, nodig je team uit en open dan je eerste klant.",
+            "heading": "{organization} staat klaar",
+            "body": "Je console is open. In drie stappen staat je eerste klant klaar: je logo, je domein en dan een testklant. De gratis proefperiode van {days} dagen begint met die klant, niet eerder.",
             "button": "Je console openen"
         },
         "trialStarted": {
             "heading": "Je gratis proefperiode is gestart, {organization}",
             "body": "{organization} is {days} dagen open met één klant-workspace, gratis. Op {date} wordt {amount} per maand van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}, excl. btw, daarna elke maand tot je opzegt. Om eerder te stoppen, zeg je op via Facturatie in je console: er wordt niets afgeschreven.",
-            "button": "Je console openen"
+            "button": "Je console openen",
+            "headingClient": "{client} staat klaar",
+            "bodyClient": "{client} gaat open onder jouw merk, {days} dagen gratis. Op {date} wordt {amount} per maand van je kaart afgeschreven voor {count, plural, one {# klantworkspace} other {# klantworkspaces}}, exclusief btw, daarna elke maand tot je opzegt. Wil je eerder stoppen, zeg dan op via Facturatie in je console: er wordt niets afgeschreven.",
+            "buttonClient": "De klant openen"
         },
         "trialEnding": {
             "heading": "Je gratis proefperiode eindigt morgen",
             "body": "Op {date} wordt {amount} van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}} van {organization}, excl. btw, daarna elke maand tot je opzegt. Om te stoppen, zeg je tot dan op via Facturatie in je console.",
             "button": "Facturatie beheren"
+        },
+        "firstPaymentFailed": {
+            "heading": "Je klanten zijn gepauzeerd",
+            "body": "Je gratis proefperiode van {organization} is afgelopen en we konden {amount} niet afschrijven. Betaal de factuur en je klanten zijn meteen weer terug. Er gaat niets verloren.",
+            "button": "Factuur betalen"
         },
         "paymentFailed": {
             "heading": "Je betaling is geweigerd",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# klant-workspace} other {# klant-workspaces}}, klaar om te openen",
-            "heading": "{organization} is nog één stap verwijderd",
-            "body": "Je koos {count, plural, one {# klant-workspace} other {# klant-workspaces}} voor {organization}. Start je gratis proefperiode van {days} dagen: er wordt vandaag niets afgeschreven.",
-            "button": "Open {organization}",
-            "footnote": "Het formulier is ingevuld, zoals je het achterliet."
+            "heading": "Voeg je kaart toe om {client} te starten",
+            "body": "Je hebt je testklant aangemaakt en bent gestopt bij de kaartstap. Voeg je kaart toe en de gratis proefperiode van {days} dagen begint. Vóór het einde wordt niets afgeschreven.",
+            "button": "Activeren afronden",
+            "headingNoClient": "Maak je eerste klant aan",
+            "bodyNoClient": "Je gratis proefperiode van {days} dagen van {organization} begint met je eerste klant. Vóór het einde wordt niets afgeschreven.",
+            "buttonNoClient": "Eerste klant aanmaken"
         },
         "lastCall": {
-            "preview": "Niets afgeschreven vóór het einde van de proef",
-            "heading": "Je gratis proefperiode wacht nog op je",
-            "body": "{organization} en de {count, plural, one {# klant-workspace} other {# klant-workspaces}} staan klaar. Start vandaag je gratis proefperiode van {days} dagen: er wordt niets afgeschreven voordat die afloopt.",
-            "button": "Start mijn gratis proefperiode",
-            "footnote": "We mailen je voordat de proefperiode afloopt."
+            "heading": "{client} staat nog uit",
+            "body": "Je console en je merk zijn opgeslagen. Voeg je kaart toe en {client} start, {days} dagen gratis.",
+            "button": "Activeren afronden",
+            "headingNoClient": "Je gratis proefperiode wacht nog",
+            "bodyNoClient": "Maak je eerste klant aan en je gratis proefperiode van {days} dagen van {organization} begint. Vóór het einde wordt niets afgeschreven.",
+            "buttonNoClient": "Eerste klant aanmaken"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "{count} extra dagen gratis proefperiode voor jou",
         "body": "We denken dat je het potentieel van {brand} nog niet helemaal hebt verkend. Daarom geven we je {count} extra dagen gratis, zodat je {brand} nog wat langer kunt proberen.",
         "button": "{count, plural, one {# extra dag aan mijn proefperiode toevoegen} other {# extra dagen aan mijn proefperiode toevoegen}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Word lid van het team van {organization}",
+        "body": "<strong>{inviter}</strong> heeft je toegevoegd aan het team van <strong>{organization}</strong>. Samen beheren jullie de workspaces van je klanten: hun AI-coworkers, hun apps en wie ze mag gebruiken.",
+        "bodyUnnamed": "Je bent uitgenodigd voor het team van <strong>{organization}</strong>. Samen beheren jullie de workspaces van je klanten: hun AI-coworkers, hun apps en wie ze mag gebruiken.",
+        "private": "Je klanten zien de teamkant nooit. Deze link werkt 7 dagen.",
+        "button": "Lid worden van {organization}"
     }
 }

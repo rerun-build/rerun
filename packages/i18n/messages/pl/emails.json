@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Twój plan {brand} odnowi się jutro} one {Twój plan {brand} odnowi się za # dzień} few {Twój plan {brand} odnowi się za # dni} many {Twój plan {brand} odnowi się za # dni} other {Twój plan {brand} odnowi się za # dnia}}",
         "organizationCreditOut": "{workspaceName}: brak kredytów",
         "expertHireRequest": "{expert}: {visitor} chce nawiązać współpracę",
-        "organizationBillingWelcome": "{organization}: wszystko gotowe w {brand}",
+        "organizationBillingWelcome": "{organization}: wszystko gotowe na pierwszego klienta",
         "organizationBillingTrialStarted": "Rozpoczął się bezpłatny okres próbny {organization}",
         "organizationBillingTrialEnding": "Bezpłatny okres próbny {organization} kończy się jutro",
+        "organizationBillingFirstPaymentFailed": "Opłać fakturę, aby przywrócić {organization}",
         "organizationBillingPaymentFailed": "{organization}: płatność odrzucona",
         "organizationBillingSuspended": "{organization}: konto zawieszone",
         "organizationBillingDeletion": "{organization} i jej workspace’y usuniemy {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Potrzeba więcej czasu? Dodatkowe dni: {count}",
         "cardAbandonedReminder": "Coś zostało do dokończenia? Mamy dla ciebie prezent",
         "cardAbandonedCardless": "{days}-dniowy bezpłatny okres próbny {brand}, bez karty",
-        "organizationCheckoutReminder": "{organization}: został jeden krok",
-        "organizationCheckoutLastCall": "{days}-dniowy bezpłatny okres próbny {organization} wciąż czeka",
+        "organizationCheckoutReminder": "Został jeden krok do uruchomienia: {client}",
+        "organizationCheckoutLastCall": "Klient testowy {client} nadal nie działa",
         "pauseResuming": "{daysLeft, plural, =1 {Twój workspace {brand} wraca jutro} one {Twój workspace {brand} wraca {date}} few {Twój workspace {brand} wraca {date}} many {Twój workspace {brand} wraca {date}} other {Twój workspace {brand} wraca {date}}}",
         "switchToYearly": "Oszczędź {percent}% na {brand} w planie rocznym",
         "referralInvite": "Podaruj znajomej osobie miesiąc {brand} i zyskaj też miesiąc",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Jeszcze jedno: może przyda ci się {brand} White Label?",
         "trustpilotInvite": "Twoja opinia o {brand} bardzo nam pomoże",
         "connectToolAny": "Połącz LinkedIn i WhatsApp z {brand}, żeby coworkerzy mogli w nich pracować",
-        "moreTimeLight": "Potrzeba więcej czasu? Dodatkowe dni okresu próbnego: {count}"
+        "moreTimeLight": "Potrzeba więcej czasu? Dodatkowe dni okresu próbnego: {count}",
+        "organizationTeamInvite": "{inviter} zaprasza cię do zespołu {organization}",
+        "organizationTeamInviteUnnamed": "Zaproszenie do zespołu {organization}",
+        "organizationBillingTrialStartedClient": "{client}: gotowe, rusza {days}-dniowy okres próbny",
+        "organizationCheckoutReminderNoClient": "{organization}: do pierwszego klienta został jeden krok",
+        "organizationCheckoutLastCallNoClient": "{days}-dniowy okres próbny {organization} nadal czeka"
     },
     "reasons": {
         "mine": "Twoje uruchomienie.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Witamy w {brand}, {organization}",
-            "body": "Twoja organizacja jest otwarta i mieści {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}. Dodaj logo i kolor, podłącz domenę, zaproś zespół, a potem otwórz pierwszego klienta.",
+            "heading": "{organization}: gotowe",
+            "body": "Konsola jest otwarta. Trzy kroki przygotują pierwszego klienta: logo, domena i klient testowy. {days}-dniowy okres próbny rusza z tym klientem, nie wcześniej.",
             "button": "Otwórz konsolę"
         },
         "trialStarted": {
             "heading": "Bezpłatny okres próbny ruszył, {organization}",
             "body": "{organization} działa przez {days} dni z jednym workspace klienta, za darmo. {date} obciążymy kartę kwotą {amount} miesięcznie za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}, bez podatków, a potem co miesiąc do anulowania. Żeby zrezygnować wcześniej, anuluj w sekcji Płatności w konsoli: nic nie pobierzemy.",
-            "button": "Otwórz konsolę"
+            "button": "Otwórz konsolę",
+            "headingClient": "{client} jest gotowy",
+            "bodyClient": "{client} rusza pod twoją marką, {days} dni za darmo. Dnia {date} pobierzemy z karty {amount} miesięcznie za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}, bez podatków, a potem co miesiąc aż do anulowania. Aby przerwać wcześniej, anuluj w Płatnościach w konsoli: nic nie pobierzemy.",
+            "buttonClient": "Otwórz klienta"
         },
         "trialEnding": {
             "heading": "Bezpłatny okres próbny kończy się jutro",
             "body": "{date} obciążymy kartę kwotą {amount} za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}} {organization}, bez podatków, a potem co miesiąc do anulowania. Żeby zrezygnować, anuluj wcześniej w sekcji Płatności w konsoli.",
             "button": "Zarządzaj płatnościami"
+        },
+        "firstPaymentFailed": {
+            "heading": "Klienci są wstrzymani",
+            "body": "Okres próbny {organization} się skończył i nie udało się pobrać {amount}. Opłać fakturę, a klienci od razu wrócą. Nic nie przepada.",
+            "button": "Opłać fakturę"
         },
         "paymentFailed": {
             "heading": "Twoja płatność została odrzucona",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}: gotowe do otwarcia",
-            "heading": "{organization}: został jeden krok",
-            "body": "Twój wybór dla {organization}: {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}. Rozpocznij {days}-dniowy bezpłatny okres próbny: dziś nic nie płacisz.",
-            "button": "Otwórz {organization}",
-            "footnote": "Formularz jest wypełniony, tak jak go zostawiono."
+            "heading": "Dodaj kartę, aby uruchomić: {client}",
+            "body": "Klient testowy jest utworzony, ale karta nie została dodana. Dodaj ją, a ruszy {days}-dniowy okres próbny. Do jego końca nic nie pobierzemy.",
+            "button": "Dokończ aktywację",
+            "headingNoClient": "Utwórz pierwszego klienta",
+            "bodyNoClient": "{days}-dniowy okres próbny {organization} rusza z pierwszym klientem. Do jego końca nic nie pobierzemy.",
+            "buttonNoClient": "Utwórz pierwszego klienta"
         },
         "lastCall": {
-            "preview": "Nic nie pobierzemy przed końcem okresu próbnego",
-            "heading": "Twój bezpłatny okres próbny wciąż czeka",
-            "body": "{organization}: wszystko gotowe ({count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}). Rozpocznij dziś {days}-dniowy bezpłatny okres próbny: nic nie pobierzemy przed jego końcem.",
-            "button": "Zacznij okres próbny",
-            "footnote": "Przed końcem okresu próbnego wyślemy e-mail."
+            "heading": "{client} nadal nie działa",
+            "body": "Konsola i marka są zapisane. Dodaj kartę, a ruszy {client}: {days} dni za darmo.",
+            "button": "Dokończ aktywację",
+            "headingNoClient": "Okres próbny nadal czeka",
+            "bodyNoClient": "Utwórz pierwszego klienta, a ruszy {days}-dniowy okres próbny {organization}. Do jego końca nic nie pobierzemy.",
+            "buttonNoClient": "Utwórz pierwszego klienta"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Darmowe dni próbne dla ciebie: {count}",
         "body": "Mamy wrażenie, że potencjał {brand} to dla ciebie jeszcze nieodkryty teren. Dlatego dajemy ci dodatkowe dni za darmo ({count}), żeby można było lepiej wypróbować {brand}.",
         "button": "{count, plural, one {Dodaj jeszcze # dzień próbny} few {Dodaj jeszcze # dni próbne} many {Dodaj jeszcze # dni próbnych} other {Dodaj jeszcze # dnia próbnego}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Dołącz do zespołu {organization}",
+        "body": "<strong>{inviter}</strong> dodaje cię do zespołu <strong>{organization}</strong>. Razem prowadzicie workspace’y klientów: ich coworkerów AI, aplikacje i dostęp do nich.",
+        "bodyUnnamed": "Zapraszamy do zespołu <strong>{organization}</strong>. Razem prowadzicie workspace’y klientów: ich coworkerów AI, aplikacje i dostęp do nich.",
+        "private": "Klienci nigdy nie widzą części dla zespołu. Link działa 7 dni.",
+        "button": "Dołącz do {organization}"
     }
 }

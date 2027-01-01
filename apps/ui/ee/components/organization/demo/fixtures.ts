@@ -1,13 +1,19 @@
-import { DAY_MS, DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PERMISSION_GROUPS, RERUN_BRAND, RERUN_CATALOG_ENTRIES, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationModels, type OrganizationRoleTemplate, type PermissionKey, type WorkspaceSettings } from '@rerun/contracts'
+import { DAY_MS, DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PLAN_CURRENCY, RERUN_BRAND, RERUN_LEVELS, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationPayment, type OrganizationPaymentsPage, type OrganizationRoleTemplate } from '@rerun/contracts'
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
 
 import type { Role } from '@/components/settings/roles/permission-catalog'
+import { withPreset } from '@/ee/components/organization/access/features'
 import type { AppsState } from '@/ee/components/organization/apps/types'
-import type { BrandFields, ConsoleMachine, ConsolePerson, ConsoleTemplate, ConsoleWorkspace, CreditMovement, OrganizationIdentity, OrganizationRole } from '@/ee/components/organization/types'
+import { ROLE_STARTS } from '@/ee/components/organization/roles/roles'
+import type { Teammate } from '@/ee/components/organization/team/people'
+import type { BrandFields, ConsoleMachine, ConsolePerson, ConsoleTemplate, ConsoleWorkspace, CreditMovement, OrganizationIdentity } from '@/ee/components/organization/types'
 import type { CreditBalance, CreditUsage } from '@/ee/lib/billing/credit-usage'
 import type { PreviewSurface, PreviewTheme } from '@/ee/lib/organizations/console-routes'
+import type { ConsoleAccess } from '@/ee/services/organization-access-profiles.service'
+import type { AiModelsPage } from '@/ee/services/organization-ai-profiles.service'
 import type { OrganizationApiKeyEntry } from '@/ee/services/organization-api-keys.service'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
+import type { ClientPerson, ConsoleRoles, HeldRole } from '@/ee/services/organization-people.service'
 import type { BrandPictures } from '@/ee/services/organization-settings.service'
 import { DEMO_ROOT } from '@/lib/demo/paths'
 
@@ -124,33 +130,59 @@ export function usageOf(client: ConsoleWorkspace): { balance: CreditBalance; usa
     }
 }
 
-// The roles the agency writes once: each permission of a group up to the level the role holds there.
-const upTo = (levels: Partial<Record<(typeof PERMISSION_GROUPS)[number]['id'], number>>): PermissionKey[] => PERMISSION_GROUPS.flatMap(group => group.permissions.filter(permission => permission.tier <= (levels[group.id] ?? 0)).map(permission => permission.key))
-
-export const ROLES: OrganizationRoleTemplate[] = [
-    { id: 'front-desk', name: 'Front desk', permissions: upTo({ coworkers: 2, conversations: 2, brain: 1, boxes: 1 }), reach: { kind: 'all' }, memberCount: 9, createdAt: daysAgo(52, 10) },
-    { id: 'account-manager', name: 'Account manager', permissions: upTo({ coworkers: 3, conversations: 3, chiefOfStaff: 2, boxes: 2, brain: 3, apps: 2, publishing: 2, members: 1 }), reach: { kind: 'all' }, memberCount: 4, createdAt: daysAgo(52, 11) },
-    { id: 'reviewer', name: 'Reviewer', permissions: upTo({ coworkers: 1, conversations: 1, brain: 1 }), reach: { kind: 'all' }, memberCount: 6, createdAt: daysAgo(44, 14) },
+const ROLES: OrganizationRoleTemplate[] = [
+    { id: 'front-desk', name: 'Front desk', permissions: ROLE_STARTS.frontDesk, reach: { kind: 'all' }, memberCount: 3, createdAt: daysAgo(52, 10) },
+    { id: 'account-manager', name: 'Account manager', permissions: ROLE_STARTS.accountManager, reach: { kind: 'all' }, memberCount: 2, createdAt: daysAgo(52, 11) },
+    { id: 'reviewer', name: 'Reviewer', permissions: ROLE_STARTS.reviewer, reach: { kind: 'all' }, memberCount: 1, createdAt: daysAgo(44, 14) },
 ]
 
+const holder = (workspaceId: number, name: string, ref: string, kind: HeldRole['kind'] = 'organization'): ClientPerson => ({ id: name, workspaceId, name, email: null, photo: null, role: { ref, kind, name: ROLES.find(role => role.id === ref)?.name ?? null }, lastAdmin: kind === 'admin', invited: false })
+
+export const CONSOLE_ROLES: ConsoleRoles = {
+    roles: ROLES,
+    people: [
+        holder(1, 'Lea Martin', 'admin', 'admin'),
+        holder(1, 'Marc Duval', 'front-desk'),
+        holder(1, 'Sofia Reyes', 'front-desk'),
+        holder(2, 'Noah Weber', 'admin', 'admin'),
+        holder(2, 'Ines Costa', 'account-manager'),
+        holder(3, 'Tom Fischer', 'admin', 'admin'),
+        holder(3, 'Julia Novak', 'account-manager'),
+        holder(3, 'Adam Reid', 'front-desk'),
+        holder(4, 'Clara Moreau', 'admin', 'admin'),
+        holder(4, 'Hugo Lind', 'reviewer'),
+        holder(5, 'Nina Rossi', 'admin', 'admin'),
+        holder(5, 'Paul Berger', 'member', 'default'),
+    ],
+    clients: WORKSPACES.map(({ id, name, iconUrl }) => ({ id, name, iconUrl })),
+    features: DEFAULT_WORKSPACE_SETTINGS.features,
+}
+
 export const API_KEYS: OrganizationApiKeyEntry[] = [
-    { id: 'key-crm', name: 'CRM sync', prefix: 'rko_4f2a', access: 'write', createdBy: { userId: 'sam', email: 'sam@yourbrand.com' }, createdAt: daysAgo(36), expiresAt: null, lastUsedAt: daysAgo(0, 8) },
-    { id: 'key-claude', name: 'Claude', prefix: 'rko_9c1e', access: 'read', createdBy: { userId: 'sam', email: 'sam@yourbrand.com' }, createdAt: daysAgo(20, 16), expiresAt: daysAgo(-70, 16), lastUsedAt: daysAgo(1, 17) },
+    { id: 'key-crm', name: 'CRM sync', prefix: 'rko_4f2a', access: 'write', origin: 'console', clientName: null, createdBy: { userId: 'sam', email: 'sam@yourbrand.com', name: 'Sam Carter' }, createdAt: daysAgo(36), expiresAt: null, lastUsedAt: daysAgo(0, 8) },
+    { id: 'key-claude', name: 'Claude', prefix: 'rko_9c1e', access: 'read', origin: 'mcp', clientName: 'Claude', createdBy: { userId: 'sam', email: 'sam@yourbrand.com', name: 'Sam Carter' }, createdAt: daysAgo(20, 16), expiresAt: null, lastUsedAt: daysAgo(1, 17) },
 ]
 
 // The agency's library: the teams it built once and hands to its clients, drawn awake (a template has no status).
 const saved = (coworkers: Coworker[]): ConsoleTemplate['coworkers'] => coworkers.map(({ id, name, look }) => ({ id, name, look }))
 
 export const TEMPLATES: ConsoleTemplate[] = [
-    { id: 'front-desk', name: 'Front desk team', description: 'Answers calls and messages, books appointments and sends the reminders.', coworkers: saved(WORKSPACES[0].coworkers.slice(0, 2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'all' }, installCount: 4, capturedAt: daysAgo(50, 10), chiefOfStaffInstall: null },
-    { id: 'reviews', name: 'Review booster', description: 'Asks happy customers for a review and answers every new one the same day.', coworkers: saved(WORKSPACES[0].coworkers.slice(2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'chosen', workspaceIds: [1, 2, 4] }, installCount: 3, capturedAt: daysAgo(42, 15), chiefOfStaffInstall: null },
-    { id: 'leads', name: 'Lead follow-up', description: 'Replies to every new lead within minutes and books the first visit.', coworkers: saved(WORKSPACES[2].coworkers.slice(0, 2)), source: { id: 3, name: 'Real estate agency' }, reach: { kind: 'all' }, installCount: 2, capturedAt: daysAgo(23), chiefOfStaffInstall: null },
-    { id: 'intake', name: 'Client intake', description: 'Collects the documents a new file needs and keeps them in order.', coworkers: saved(WORKSPACES[4].coworkers), source: { id: 5, name: 'Law firm' }, reach: { kind: 'internal' }, installCount: 0, capturedAt: daysAgo(9, 11), chiefOfStaffInstall: null },
+    { id: 'front-desk', name: 'Front desk team', description: 'Answers calls and messages, books appointments and sends the reminders.', coworkers: saved(WORKSPACES[0].coworkers.slice(0, 2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'all' }, installedIn: [1, 2, 3, 4], installs: [], originTemplateId: null, capturedAt: daysAgo(50, 10), chiefOfStaffInstall: null },
+    { id: 'reviews', name: 'Review booster', description: 'Asks happy customers for a review and answers every new one the same day.', coworkers: saved(WORKSPACES[0].coworkers.slice(2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'chosen', workspaceIds: [1, 2, 4] }, installedIn: [1, 2, 4], installs: [], originTemplateId: null, capturedAt: daysAgo(42, 15), chiefOfStaffInstall: null },
+    { id: 'leads', name: 'Lead follow-up', description: 'Replies to every new lead within minutes and books the first visit.', coworkers: saved(WORKSPACES[2].coworkers.slice(0, 2)), source: { id: 3, name: 'Real estate agency' }, reach: { kind: 'all' }, installedIn: [3, 5], installs: [], originTemplateId: null, capturedAt: daysAgo(23), chiefOfStaffInstall: null },
+    { id: 'intake', name: 'Client intake', description: 'Collects the documents a new file needs and keeps them in order.', coworkers: saved(WORKSPACES[4].coworkers), source: { id: 5, name: 'Law firm' }, reach: { kind: 'internal' }, installedIn: [], installs: [], originTemplateId: null, capturedAt: daysAgo(9, 11), chiefOfStaffInstall: null },
 ]
 
-export const ACCESS: WorkspaceSettings = DEFAULT_WORKSPACE_SETTINGS
+const USE_ONLY_CLIENTS = [2, 4]
+export const ACCESS: ConsoleAccess = {
+    profiles: [
+        { id: 'standard', name: 'Standard', isDefault: true, settings: { features: withPreset('standard', DEFAULT_WORKSPACE_SETTINGS.features) }, workspaceIds: WORKSPACES.map(workspace => workspace.id).filter(id => !USE_ONLY_CLIENTS.includes(id)) },
+        { id: 'chat-only', name: 'Chat only', isDefault: false, settings: { features: withPreset('useOnly', DEFAULT_WORKSPACE_SETTINGS.features) }, workspaceIds: USE_ONLY_CLIENTS },
+    ],
+    custom: [],
+}
 
-export const MODELS: OrganizationModels = { source: 'rerun_credit', keyHint: null, keyError: null, tiers: {}, catalog: RERUN_CATALOG_ENTRIES, monthlyCapUsd: null }
+export const AI_MODELS: AiModelsPage = { profiles: [{ id: 'standard', name: 'Standard', isDefault: true, levels: RERUN_LEVELS, workspaceIds: WORKSPACES.map(workspace => workspace.id) }], keys: [], monthlyCapUsd: null, customClients: [] }
 
 export const MOVEMENTS: CreditMovement[] = [
     { id: 'm-4', kind: 'allocation', workspaceName: 'Law firm', actorName: 'Sam Carter', note: null, micros: -credits(1_000), reversed: false, reversalOf: null, createdAt: daysAgo(3, 10) },
@@ -165,10 +197,10 @@ export const BRAND_PICTURES: BrandPictures = { wordmarkLight: null, wordmarkDark
 export const APPS: AppsState = { kind: 'offer', manual: false }
 
 // The agency's own team: they open every client's workspace and never show among its members.
-export const TEAM: ConsolePerson<OrganizationRole>[] = [
-    { userId: 'sam', name: 'Sam Carter', email: 'sam@yourbrand.com', photo: null, role: 'owner', isSelf: true },
-    { userId: 'nina', name: 'Nina Park', email: 'nina@yourbrand.com', photo: null, role: 'admin', isSelf: false },
-    { userId: 'omar', name: 'Omar Haddad', email: 'omar@yourbrand.com', photo: null, role: 'admin', isSelf: false },
+export const TEAM: Teammate[] = [
+    { userId: 'sam', name: 'Sam Carter', email: 'sam@yourbrand.com', photo: null, role: 'owner', isSelf: true, joinedAt: daysAgo(60) },
+    { userId: 'nina', name: 'Nina Park', email: 'nina@yourbrand.com', photo: null, role: 'admin', isSelf: false, joinedAt: daysAgo(44) },
+    { userId: 'omar', name: 'Omar Haddad', email: 'omar@yourbrand.com', photo: null, role: 'admin', isSelf: false, joinedAt: daysAgo(12) },
 ]
 
 export const BILLING_SEATS = MAX_WORKSPACES
@@ -195,7 +227,19 @@ export const BILLING: OrganizationBilling = {
     deletionAt: null,
     scheduledSeats: null,
     autoTopUp: { enabled: true, pausedAt: null, threshold: 2, batch: 5, max: 40 },
+    invoiceUrl: null,
     card: { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2028 },
+}
+
+const paid = (id: string, at: string, cents: number, what: OrganizationPayment['what']): OrganizationPayment => ({ id, at, kind: 'payment', what, cents, currency: PLAN_CURRENCY, status: 'paid', card: { brand: 'visa', last4: '4242' }, retryAt: null, documentUrl: null, payUrl: null })
+
+export const PAYMENTS: OrganizationPaymentsPage = {
+    payments: [
+        paid('plan', daysAgo(20), whiteLabelMonthlyCents(MAX_WORKSPACES), { kind: 'plan', workspaces: MAX_WORKSPACES, from: daysAgo(20), to: DEMO_PERIOD_END, proApps: false, machines: false }),
+        paid('credits', daysAgo(22, 8), 10_000, { kind: 'credits', credits: 10_000 }),
+        paid('first', daysAgo(50), whiteLabelMonthlyCents(MAX_WORKSPACES), { kind: 'firstMonth', workspaces: MAX_WORKSPACES, from: daysAgo(50), to: daysAgo(20), proApps: false, machines: false }),
+    ],
+    next: null,
 }
 
 // Rerun Cloud's regions as the console lists them (`listWorkspaceRegions` reads them off its pool).

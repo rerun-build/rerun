@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Paket {brand} Anda diperpanjang besok} other {Paket {brand} Anda diperpanjang dalam # hari}}",
         "organizationCreditOut": "Kredit {workspaceName} habis",
         "expertHireRequest": "{visitor} ingin bekerja sama dengan {expert}",
-        "organizationBillingWelcome": "{organization} sudah siap di {brand}",
+        "organizationBillingWelcome": "{organization} sudah siap: siapkan klien pertama Anda",
         "organizationBillingTrialStarted": "Uji coba gratis {organization} Anda sudah dimulai",
         "organizationBillingTrialEnding": "Uji coba gratis {organization} Anda berakhir besok",
+        "organizationBillingFirstPaymentFailed": "Bayar tagihan Anda untuk mengaktifkan kembali {organization}",
         "organizationBillingPaymentFailed": "Pembayaran {organization} ditolak",
         "organizationBillingSuspended": "{organization} ditangguhkan",
         "organizationBillingDeletion": "{organization} dan workspace-nya dihapus pada {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Perlu waktu lagi? Ambil {count} hari tambahan",
         "cardAbandonedReminder": "Belum selesai? Ada hadiah untuk Anda",
         "cardAbandonedCardless": "Uji coba gratis {brand} {days} hari Anda, tanpa kartu",
-        "organizationCheckoutReminder": "{organization} tinggal selangkah lagi",
-        "organizationCheckoutLastCall": "Uji coba gratis {organization} {days} hari Anda masih menunggu",
+        "organizationCheckoutReminder": "Tinggal satu langkah untuk memulai {client}",
+        "organizationCheckoutLastCall": "Klien uji coba Anda {client} masih belum aktif",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} Anda kembali besok} other {Workspace {brand} Anda kembali pada {date}}}",
         "switchToYearly": "Hemat {percent}% untuk {brand} dengan paket tahunan",
         "referralInvite": "Beri teman satu bulan {brand}, dapatkan juga satu",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Sebelum pergi: apakah {brand} White Label cocok untuk Anda?",
         "trustpilotInvite": "Masukan Anda tentang {brand} sangat membantu kami",
         "connectToolAny": "Hubungkan LinkedIn dan WhatsApp ke {brand} agar coworker bisa bekerja di dalamnya",
-        "moreTimeLight": "Perlu waktu lagi? Ambil {count} hari uji coba tambahan"
+        "moreTimeLight": "Perlu waktu lagi? Ambil {count} hari uji coba tambahan",
+        "organizationTeamInvite": "{inviter} mengundang Anda ke tim {organization}",
+        "organizationTeamInviteUnnamed": "Anda diundang ke tim {organization}",
+        "organizationBillingTrialStartedClient": "{client} sudah siap: uji coba gratis {days} hari Anda sudah dimulai",
+        "organizationCheckoutReminderNoClient": "Klien pertama Anda di {organization} tinggal selangkah lagi",
+        "organizationCheckoutLastCallNoClient": "Uji coba gratis {days} hari {organization} masih menunggu Anda"
     },
     "reasons": {
         "mine": "Anda yang memulai eksekusi ini.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Selamat datang di {brand}, {organization}",
-            "body": "Organisasi Anda sudah dibuka, dengan tempat untuk {count, plural, other {# workspace klien}}. Tambahkan logo dan warna, hubungkan domain, undang tim, lalu buka klien pertama Anda.",
+            "heading": "{organization} sudah siap",
+            "body": "Konsol Anda sudah terbuka. Tiga langkah untuk menyiapkan klien pertama: logo, domain, lalu klien uji coba. Uji coba gratis {days} hari dimulai bersama klien itu, bukan sebelumnya.",
             "button": "Buka konsol Anda"
         },
         "trialStarted": {
             "heading": "Uji coba gratis Anda sudah dimulai, {organization}",
             "body": "{organization} dibuka selama {days} hari dengan satu workspace klien, gratis. Pada {date} kartu Anda ditagih {amount} per bulan untuk {count, plural, other {# workspace klien}}, belum termasuk pajak, lalu tiap bulan sampai Anda membatalkan. Untuk berhenti sebelumnya, batalkan dari Penagihan di konsol: tidak ada tagihan.",
-            "button": "Buka konsol Anda"
+            "button": "Buka konsol Anda",
+            "headingClient": "{client} sudah siap",
+            "bodyClient": "{client} dibuka dengan merek Anda, gratis selama {days} hari. Pada {date} kartu Anda ditagih {amount} per bulan untuk {count, plural, other {# workspace klien}}, belum termasuk pajak, lalu tiap bulan sampai Anda membatalkannya. Untuk berhenti sebelumnya, batalkan dari Penagihan di konsol: tidak ada yang ditagih.",
+            "buttonClient": "Buka klien"
         },
         "trialEnding": {
             "heading": "Uji coba gratis Anda berakhir besok",
             "body": "Pada {date} kartu Anda ditagih {amount} untuk {count, plural, other {# workspace klien}} milik {organization}, belum termasuk pajak, lalu tiap bulan sampai Anda membatalkan. Untuk berhenti, batalkan dari Penagihan di konsol sebelum itu.",
             "button": "Kelola penagihan"
+        },
+        "firstPaymentFailed": {
+            "heading": "Klien Anda dijeda",
+            "body": "Uji coba gratis {organization} sudah berakhir dan kami tidak dapat menagih {amount}. Bayar tagihannya dan klien Anda langsung kembali. Tidak ada yang hilang.",
+            "button": "Bayar tagihan"
         },
         "paymentFailed": {
             "heading": "Pembayaran Anda ditolak",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, other {# workspace klien}}, siap dibuka",
-            "heading": "{organization} tinggal selangkah lagi",
-            "body": "Anda memilih {count, plural, other {# workspace klien}} untuk {organization}. Mulai uji coba gratis {days} hari: hari ini tidak ada tagihan.",
-            "button": "Buka {organization}",
-            "footnote": "Formulir sudah terisi, seperti saat Anda tinggalkan."
+            "heading": "Tambahkan kartu untuk memulai {client}",
+            "body": "Anda sudah membuat klien uji coba, lalu berhenti di langkah kartu. Tambahkan kartu dan uji coba gratis {days} hari dimulai. Tidak ada yang ditagih sebelum berakhir.",
+            "button": "Selesaikan aktivasi",
+            "headingNoClient": "Buat klien pertama Anda",
+            "bodyNoClient": "Uji coba gratis {days} hari {organization} dimulai dengan klien pertama. Tidak ada yang ditagih sebelum berakhir.",
+            "buttonNoClient": "Buat klien pertama"
         },
         "lastCall": {
-            "preview": "Tidak ada tagihan sebelum uji coba berakhir",
-            "heading": "Uji coba gratis Anda masih menunggu",
-            "body": "{organization} dan {count, plural, other {# workspace klien}} sudah siap. Mulai hari ini, gratis selama {days} hari: tidak ada tagihan sebelum uji coba berakhir.",
-            "button": "Mulai uji coba gratis",
-            "footnote": "Kami mengirim email sebelum uji coba berakhir."
+            "heading": "{client} masih belum aktif",
+            "body": "Konsol dan merek Anda tersimpan. Tambahkan kartu dan {client} dimulai, gratis selama {days} hari.",
+            "button": "Selesaikan aktivasi",
+            "headingNoClient": "Uji coba gratis Anda masih menunggu",
+            "bodyNoClient": "Buat klien pertama dan uji coba gratis {days} hari {organization} dimulai. Tidak ada yang ditagih sebelum berakhir.",
+            "buttonNoClient": "Buat klien pertama"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "{count} hari uji coba gratis tambahan untuk Anda",
         "body": "Sepertinya Anda belum menjelajahi semua potensi {brand}. Karena itu kami memberi {count} hari tambahan gratis, agar Anda bisa mencoba {brand} lebih lama.",
         "button": "{count, plural, other {Tambah # hari ke uji coba saya}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Gabung tim {organization}",
+        "body": "<strong>{inviter}</strong> menambahkan Anda ke tim <strong>{organization}</strong>. Bersama-sama Anda mengelola workspace klien: coworker AI, aplikasi, dan siapa yang dapat memakainya.",
+        "bodyUnnamed": "Anda diundang ke tim <strong>{organization}</strong>. Bersama-sama Anda mengelola workspace klien: coworker AI, aplikasi, dan siapa yang dapat memakainya.",
+        "private": "Klien tidak pernah melihat sisi tim. Link ini berlaku 7 hari.",
+        "button": "Gabung {organization}"
     }
 }

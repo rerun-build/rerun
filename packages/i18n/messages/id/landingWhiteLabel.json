@@ -193,14 +193,14 @@
         "step": "Langkah {number}",
         "steps": {
             "brand": {
-                "first": "<b>Mulai uji coba</b> dan atur <b>dengan merek Anda.</b>",
+                "first": "<b>Buka konsol Anda</b> dan siapkan <b>dengan merek Anda.</b>",
                 "second": "Atau biar <b>Claude</b> atau <b>ChatGPT</b> yang menyiapkannya.",
-                "alt": "Konsol Rerun pertama kali: daftar periksa untuk mengatur merek, hubungkan domain, dan buat workspace pertama, dengan kartu agar agen Anda menyiapkannya"
+                "alt": "Langkah awal di konsol Rerun: mengatur merek, menghubungkan domain, dan mengaktifkan klien pertama, lalu kartu agar aplikasi AI Anda yang menyiapkannya"
             },
             "client": {
                 "first": "<b>Sambut klien pertama.</b>",
                 "second": "Buat workspace mereka dan <b>undang</b> sekali klik.",
-                "alt": "Workspace klien baru untuk klinik gigi di konsol Rerun, dengan email admin, lalu email undangan Join Dental clinic"
+                "alt": "Klien baru di konsol Rerun: Klinik gigi diketik dengan email orang pertamanya, lalu klien siap dibuka"
             },
             "agents": {
                 "first": "<b>Buat agen mereka,</b> atau pasang <b>template Anda.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Bisa mulai dengan satu klien?",
-                "answer": "Untuk uji coba, bisa: {days} hari dengan {trialWorkspaces, plural, other {# workspace klien}}, perlu kartu, {free} hari ini. Setelahnya, paket mulai dari {min} workspace klien, walau dipakai lebih sedikit. Batalkan sebelum usai, tak ditagih."
+                "answer": "Untuk uji coba, ya: {days} hari dengan {trialWorkspaces, plural, other {# workspace klien}}, {free} hari ini. Anda membuka konsol tanpa kartu dan menambahkannya saat mengaktifkan klien itu. Setelah itu paket mulai dari {min} workspace klien, meski Anda memakai lebih sedikit. Batalkan sebelum berakhir dan tidak ada tagihan."
             },
             "ai": {
                 "question": "Siapa yang bayar AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Apa saya dapat profil di halaman Rerun Experts?",
-                "answer": "Ya, setelah paket dibayar: hubungi kami, profil Anda masuk direktori Expert, tempat klien mengirim proyek lewat email. Uji coba gratis tak mencakupnya, dan profil tampil selama Anda membayar."
+                "answer": "Ya, setelah paket Anda dibayar. Anda menulis profil di konsol, lalu tampil di direktori Pakar, tempat klien mengirim proyek lewat email. Anda bisa mengirimnya saat uji coba gratis: profil tampil sejak pembayaran pertama, selama Anda membayar."
             }
         }
     },

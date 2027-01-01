@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {תוכנית {brand} שלך מתחדשת מחר} one {תוכנית {brand} שלך מתחדשת מחר} two {תוכנית {brand} שלך מתחדשת בעוד יומיים} other {תוכנית {brand} שלך מתחדשת בעוד # ימים}}",
         "organizationCreditOut": "הקרדיטים של {workspaceName} נגמרו",
         "expertHireRequest": "{visitor} רוצה לעבוד עם {expert}",
-        "organizationBillingWelcome": "{organization} מוכן ב-{brand}",
+        "organizationBillingWelcome": "{organization} מוכן: להקים את הלקוח הראשון",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר",
+        "organizationBillingFirstPaymentFailed": "לשלם את החשבונית כדי להחזיר את {organization}",
         "organizationBillingPaymentFailed": "התשלום של {organization} נדחה",
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
@@ -76,8 +77,8 @@
         "moreTime": "צריך עוד זמן? קח עוד {count} ימים",
         "cardAbandonedReminder": "לא סיימת? יש לנו מתנה בשבילך",
         "cardAbandonedCardless": "ניסיון חינם של {days} ימים ב-{brand}, בלי כרטיס",
-        "organizationCheckoutReminder": "{organization} במרחק צעד אחד",
-        "organizationCheckoutLastCall": "תקופת הניסיון החינמית שלך בת {days} ימים ל-{organization} עדיין מחכה לך",
+        "organizationCheckoutReminder": "עוד צעד אחד להפעלת {client}",
+        "organizationCheckoutLastCall": "לקוח הניסיון שלך {client} עדיין כבוי",
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "לפני שאתה הולך: האם {brand} White Label מתאים לך?",
         "trustpilotInvite": "המשוב שלך על {brand} יעזור לנו מאוד",
         "connectToolAny": "חבר את LinkedIn ואת WhatsApp ל-{brand} כדי שהעמיתים שלך יעבדו בתוכם",
-        "moreTimeLight": "צריך עוד זמן? קח עוד {count} ימי ניסיון"
+        "moreTimeLight": "צריך עוד זמן? קח עוד {count} ימי ניסיון",
+        "organizationTeamInvite": "{inviter} הזמין אותך לצוות {organization}",
+        "organizationTeamInviteUnnamed": "הוזמנת לצוות {organization}",
+        "organizationBillingTrialStartedClient": "{client} מוכן: תקופת הניסיון של {days} ימים התחילה",
+        "organizationCheckoutReminderNoClient": "הלקוח הראשון שלך ב-{organization} במרחק צעד",
+        "organizationCheckoutLastCallNoClient": "תקופת הניסיון של {days} ימים של {organization} עדיין מחכה"
     },
     "reasons": {
         "mine": "אתה התחלת את ההרצה הזו.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "ברוכים הבאים ל-{brand}, {organization}",
-            "body": "הארגון שלך פתוח, עם מקום ל{count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}. להוסיף את הלוגו והצבע שלך, לחבר את הדומיין, להזמין את הצוות ואז לפתוח את הלקוח הראשון.",
+            "heading": "{organization} מוכן",
+            "body": "הקונסולה פתוחה. שלושה צעדים מכינים את הלקוח הראשון: הלוגו, הדומיין ואז לקוח ניסיון. תקופת הניסיון של {days} ימים מתחילה עם אותו לקוח, לא לפני כן.",
             "button": "לפתוח את הקונסולה"
         },
         "trialStarted": {
             "heading": "ניסיון החינם שלך התחיל, {organization}",
             "body": "{organization} פתוח ל-{days} ימים עם סביבת עבודה אחת של לקוח, בחינם. ב-{date} הכרטיס שלך יחויב ב-{amount} לחודש עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור לפני כן, לבטל דרך חיובים בקונסולה: לא יחויב דבר.",
-            "button": "לפתוח את הקונסולה"
+            "button": "לפתוח את הקונסולה",
+            "headingClient": "{client} מוכן",
+            "bodyClient": "{client} נפתח תחת המותג שלך, בחינם ל-{days} ימים. ב-{date} הכרטיס יחויב ב-{amount} לחודש עבור {count, plural, one {סביבת לקוח אחת} two {שתי סביבות לקוחות} other {# סביבות לקוחות}}, לא כולל מסים, ואז בכל חודש עד לביטול. כדי לעצור לפני כן, לבטל דרך חיובים בקונסולה: לא יחויב דבר.",
+            "buttonClient": "לפתוח את הלקוח"
         },
         "trialEnding": {
             "heading": "ניסיון החינם שלך מסתיים מחר",
             "body": "ב-{date} הכרטיס שלך יחויב ב-{amount} עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}} של {organization}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור, לבטל דרך חיובים בקונסולה לפני כן.",
             "button": "לנהל חיובים"
+        },
+        "firstPaymentFailed": {
+            "heading": "הלקוחות שלך מושהים",
+            "body": "תקופת הניסיון של {organization} הסתיימה ולא הצלחנו לחייב {amount}. לשלם את החשבונית והלקוחות חוזרים מיד. שום דבר לא אבד.",
+            "button": "לשלם את החשבונית"
         },
         "paymentFailed": {
             "heading": "התשלום שלך נדחה",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}}, מוכנות לפתיחה",
-            "heading": "{organization} במרחק צעד אחד",
-            "body": "בחרת {count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}} עבור {organization}. התחל את תקופת הניסיון החינמית בת {days} ימים: לא יחויב דבר היום.",
-            "button": "פתיחת {organization}",
-            "footnote": "הטופס מלא, בדיוק כפי שהשארת אותו."
+            "heading": "להוסיף כרטיס כדי להפעיל את {client}",
+            "body": "יצרת לקוח ניסיון ועצרת בשלב הכרטיס. להוסיף כרטיס ותקופת הניסיון של {days} ימים מתחילה. שום חיוב לפני שתסתיים.",
+            "button": "לסיים את ההפעלה",
+            "headingNoClient": "ליצור את הלקוח הראשון",
+            "bodyNoClient": "תקופת הניסיון של {days} ימים של {organization} מתחילה עם הלקוח הראשון. שום חיוב לפני שתסתיים.",
+            "buttonNoClient": "ליצור את הלקוח הראשון"
         },
         "lastCall": {
-            "preview": "לא יחויב דבר לפני סיום תקופת הניסיון",
-            "heading": "תקופת הניסיון החינמית שלך עדיין מחכה",
-            "body": "{organization} ו{count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}} מוכנות. התחל היום את תקופת הניסיון החינמית בת {days} ימים: לא יחויב דבר לפני סיומה.",
-            "button": "התחלת תקופת הניסיון החינמית",
-            "footnote": "נשלח לך אימייל לפני סיום תקופת הניסיון."
+            "heading": "{client} עדיין כבוי",
+            "body": "הקונסולה והמותג שלך שמורים. להוסיף כרטיס ו-{client} מתחיל, בחינם ל-{days} ימים.",
+            "button": "לסיים את ההפעלה",
+            "headingNoClient": "תקופת הניסיון עדיין מחכה",
+            "bodyNoClient": "ליצור את הלקוח הראשון ותקופת הניסיון של {days} ימים של {organization} מתחילה. שום חיוב לפני שתסתיים.",
+            "buttonNoClient": "ליצור את הלקוח הראשון"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "עוד {count} ימי ניסיון חינם בשבילך",
         "body": "נראה לנו שעדיין לא גילית את כל הפוטנציאל של {brand}. לכן אנחנו נותנים לך עוד {count} ימים בחינם, כדי שתוכל לנסות את {brand} עוד קצת.",
         "button": "{count, plural, one {הוסף עוד יום אחד לניסיון שלי} two {הוסף עוד יומיים לניסיון שלי} other {הוסף עוד # ימים לניסיון שלי}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "להצטרף לצוות {organization}",
+        "body": "<strong>{inviter}</strong> הוסיף אותך לצוות <strong>{organization}</strong>. יחד מנהלים את סביבות העבודה של הלקוחות: עמיתי ה-AI, האפליקציות ומי יכול להשתמש בהם.",
+        "bodyUnnamed": "הוזמנת לצוות <strong>{organization}</strong>. יחד מנהלים את סביבות העבודה של הלקוחות: עמיתי ה-AI, האפליקציות ומי יכול להשתמש בהם.",
+        "private": "הלקוחות לעולם לא רואים את צד הצוות. הקישור תקף ל-7 ימים.",
+        "button": "להצטרף ל-{organization}"
     }
 }

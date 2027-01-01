@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {{brand} planınız yarın yenileniyor} other {{brand} planınız # gün içinde yenileniyor}}",
         "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı",
         "expertHireRequest": "{visitor}, {expert} ile çalışmak istiyor",
-        "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
+        "organizationBillingWelcome": "{organization} hazır: ilk müşterinizi kurun",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor",
+        "organizationBillingFirstPaymentFailed": "{organization} geri gelsin: faturanızı ödeyin",
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
@@ -76,8 +77,8 @@
         "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
         "cardAbandonedReminder": "Bitiremediniz mi? Size bir hediyemiz var",
         "cardAbandonedCardless": "{brand} {days} günlük ücretsiz deneme, kart gerekmez",
-        "organizationCheckoutReminder": "{organization} için son bir adım kaldı",
-        "organizationCheckoutLastCall": "{organization} için {days} günlük ücretsiz denemeniz sizi bekliyor",
+        "organizationCheckoutReminder": "{client} için son bir adım kaldı",
+        "organizationCheckoutLastCall": "Test müşteriniz {client} hâlâ kapalı",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
         "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
         "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
         "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
-        "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın"
+        "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın",
+        "organizationTeamInvite": "{inviter} sizi {organization} ekibine davet etti",
+        "organizationTeamInviteUnnamed": "{organization} ekibine davet edildiniz",
+        "organizationBillingTrialStartedClient": "{client} hazır: {days} günlük ücretsiz denemeniz başladı",
+        "organizationCheckoutReminderNoClient": "{organization}: ilk müşterinize bir adım kaldı",
+        "organizationCheckoutLastCallNoClient": "{organization} için {days} günlük ücretsiz deneme hâlâ sizi bekliyor"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "{brand}'a hoş geldiniz, {organization}",
-            "body": "Kuruluşunuz açıldı ve {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için yeriniz var. Logonuzu ve rengenizi ekleyin, alan adınızı bağlayın, ekibinizi davet edin, ardından ilk müşterinizi açın.",
+            "heading": "{organization} hazır",
+            "body": "Konsolunuz açık. İlk müşteriniz üç adımda hazır olur: logonuz, alan adınız, sonra bir test müşterisi. {days} günlük ücretsiz deneme bu müşteriyle başlar, daha önce değil.",
             "button": "Konsolunuzu açın"
         },
         "trialStarted": {
             "heading": "Ücretsiz denemeniz başladı, {organization}",
             "body": "{organization}, bir müşteri çalışma alanıyla {days} gün boyunca ücretsiz açık. {date} tarihinde kartınızdan {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için aylık {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Öncesinde durdurmak için konsolunuzda Faturalandırma bölümünden iptal edin: hiçbir şey tahsil edilmez.",
-            "button": "Konsolunuzu açın"
+            "button": "Konsolunuzu açın",
+            "headingClient": "{client} hazır",
+            "bodyClient": "{client} sizin markanızla açılıyor, {days} gün ücretsiz. {date} tarihinde kartınızdan {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için aylık {amount} (vergiler hariç) çekilir ve iptal edene kadar her ay tekrarlanır. Daha önce durdurmak için konsolunuzdaki Faturalandırma'dan iptal edin: hiçbir ücret alınmaz.",
+            "buttonClient": "Müşteriyi aç"
         },
         "trialEnding": {
             "heading": "Ücretsiz denemeniz yarın bitiyor",
             "body": "{date} tarihinde kartınızdan {organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} karşılığında {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Durdurmak için o tarihten önce konsolunuzda Faturalandırma bölümünden iptal edin.",
             "button": "Faturalandırmayı yönet"
+        },
+        "firstPaymentFailed": {
+            "heading": "Müşterileriniz duraklatıldı",
+            "body": "{organization} ücretsiz denemesi sona erdi ve {amount} tutarını çekemedik. Faturayı ödeyin, müşterileriniz hemen geri gelsin. Hiçbir şey kaybolmaz.",
+            "button": "Faturayı öde"
         },
         "paymentFailed": {
             "heading": "Ödemeniz reddedildi",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, açılmaya hazır",
-            "heading": "{organization} için son bir adım kaldı",
-            "body": "{organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} seçtiniz. {days} günlük ücretsiz denemenizi başlatın: bugün hiçbir ücret alınmaz.",
-            "button": "Aç: {organization}",
-            "footnote": "Form bıraktığınız gibi doldurulmuş durumda."
+            "heading": "{client} için kartınızı ekleyin",
+            "body": "Test müşterinizi oluşturdunuz ama kart adımında ayrıldınız. Kartınızı ekleyin, {days} günlük ücretsiz deneme başlasın. Deneme bitmeden ücret alınmaz.",
+            "button": "Etkinleştirmeyi tamamlayın",
+            "headingNoClient": "İlk müşterinizi oluşturun",
+            "bodyNoClient": "{organization} için {days} günlük ücretsiz deneme ilk müşterinizle başlar. Deneme bitmeden ücret alınmaz.",
+            "buttonNoClient": "İlk müşterinizi oluşturun"
         },
         "lastCall": {
-            "preview": "Deneme bitmeden hiçbir ücret alınmaz",
-            "heading": "Ücretsiz denemeniz sizi bekliyor",
-            "body": "{organization} ve {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} hazır. {days} günlük ücretsiz denemenizi bugün başlatın: deneme bitmeden hiçbir ücret alınmaz.",
-            "button": "Ücretsiz denememi başlat",
-            "footnote": "Deneme bitmeden önce size e-posta göndeririz."
+            "heading": "{client} hâlâ kapalı",
+            "body": "Konsolunuz ve markanız kayıtlı. Kartınızı ekleyin, {client} başlasın: {days} gün ücretsiz.",
+            "button": "Etkinleştirmeyi tamamlayın",
+            "headingNoClient": "Ücretsiz denemeniz hâlâ sizi bekliyor",
+            "bodyNoClient": "İlk müşterinizi oluşturun, {organization} için {days} günlük ücretsiz deneme başlasın. Deneme bitmeden ücret alınmaz.",
+            "buttonNoClient": "İlk müşterinizi oluşturun"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Size {count} gün daha ücretsiz deneme",
         "body": "{brand} platformunun potansiyelini henüz tam olarak keşfetmediğinizi düşünüyoruz. Bu yüzden {brand} platformunu biraz daha denemeniz için size ücretsiz olarak {count} gün daha veriyoruz.",
         "button": "{count, plural, one {Denememe # gün daha ekle} other {Denememe # gün daha ekle}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "{organization} ekibine katılın",
+        "body": "<strong>{inviter}</strong> sizi <strong>{organization}</strong> ekibine ekledi. Müşterilerinizin çalışma alanlarını birlikte yönetirsiniz: yapay zeka coworker'ları, uygulamaları ve bunları kimlerin kullanabileceği.",
+        "bodyUnnamed": "<strong>{organization}</strong> ekibine davet edildiniz. Müşterilerinizin çalışma alanlarını birlikte yönetirsiniz: yapay zeka coworker'ları, uygulamaları ve bunları kimlerin kullanabileceği.",
+        "private": "Müşterileriniz ekip tarafını hiç görmez. Bu bağlantı 7 gün geçerlidir.",
+        "button": "Katıl: {organization}"
     }
 }

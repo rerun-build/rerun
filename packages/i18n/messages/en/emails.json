@@ -24,7 +24,12 @@
         "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app.",
         "subjects.connectToolAny": "Subject of the \"connect a tool\" email when the person ticked no tool at sign-up: it names LinkedIn and WhatsApp.",
         "agencyWhiteLabel.button": "\"White Label\" is the product name, kept in English.",
-        "moreTimeLight.body": "Sent on the last day of a trial to someone who launched a coworker but came back only once or twice. Signed by the team (\"we\"), not by a person."
+        "moreTimeLight.body": "Sent on the last day of a trial to someone who launched a coworker but came back only once or twice. Signed by the team (\"we\"), not by a person.",
+        "organizationTeamInvite": "To someone invited to the team of an agency that resells the product to its own clients: the team runs the clients' workspaces. {inviter} is a person's name or address and {organization} the agency's name, both kept as is.",
+        "subjects.organizationBillingTrialStartedClient": "{client} is the name of the agency's first client, kept as is. \"Ready\", not \"live\": the client's people have not joined yet.",
+        "organizationBilling.trialStarted.headingClient": "{client} is the name of the agency's first client, kept as is.",
+        "organizationCheckoutAbandoned": "To an agency that opened its console on Rerun but whose free trial has not started: it starts with its first client, once a card is added. {client} is that client's name and {organization} the agency's, both kept as is.",
+        "organizationCheckoutAbandoned.lastCall.heading": "\"Off\": the client's workspace is not running yet."
     },
     "common": {
         "footer": {
@@ -85,9 +90,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Your {brand} plan renews tomorrow} other {Your {brand} plan renews in # days}}",
         "organizationCreditOut": "{workspaceName} is out of credits",
         "expertHireRequest": "{visitor} wants to work with {expert}",
-        "organizationBillingWelcome": "{organization} is ready on {brand}",
+        "organizationBillingWelcome": "{organization} is ready: get your first client set up",
         "organizationBillingTrialStarted": "Your free trial of {organization} has started",
         "organizationBillingTrialEnding": "Your free trial of {organization} ends tomorrow",
+        "organizationBillingFirstPaymentFailed": "Pay your invoice to bring {organization} back",
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
         "organizationBillingSuspended": "{organization} is suspended",
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
@@ -103,8 +109,8 @@
         "moreTime": "Need more time? Take {count} more days",
         "cardAbandonedReminder": "Didn't finish? We have a gift for you",
         "cardAbandonedCardless": "Your {days}-day {brand} free trial, no card needed",
-        "organizationCheckoutReminder": "{organization} is one step away",
-        "organizationCheckoutLastCall": "Your {days}-day free trial of {organization} is still waiting",
+        "organizationCheckoutReminder": "One step left to start {client}",
+        "organizationCheckoutLastCall": "Your test client {client} is still off",
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
         "referralInvite": "Give a friend a month of {brand}, get one too",
@@ -114,7 +120,12 @@
         "agencyWhiteLabelCancelled": "Before you go: could {brand} White Label be a fit?",
         "trustpilotInvite": "Your feedback on {brand} would help us a ton",
         "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them",
-        "moreTimeLight": "Need more time? Take {count} more days of trial"
+        "moreTimeLight": "Need more time? Take {count} more days of trial",
+        "organizationTeamInvite": "{inviter} invited you to the {organization} team",
+        "organizationTeamInviteUnnamed": "You're invited to the {organization} team",
+        "organizationBillingTrialStartedClient": "{client} is ready: your {days}-day free trial has started",
+        "organizationCheckoutReminderNoClient": "Your first client on {organization} is one step away",
+        "organizationCheckoutLastCallNoClient": "Your {days}-day free trial of {organization} is still waiting"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -371,19 +382,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Welcome to {brand}, {organization}",
-            "body": "Your organization is open, with room for {count, plural, one {# client workspace} other {# client workspaces}}. Add your logo and your colour, connect your domain, invite your team, then open your first client.",
+            "heading": "{organization} is ready",
+            "body": "Your console is open. Three steps get your first client ready: your logo, your domain, then a test client. The {days}-day free trial starts with that client, not before.",
             "button": "Open your console"
         },
         "trialStarted": {
             "heading": "Your free trial has started, {organization}",
             "body": "{organization} is open for {days} days with one client workspace, free. On {date} your card is charged {amount} a month for {count, plural, one {# client workspace} other {# client workspaces}}, taxes excluded, then every month until you cancel. To stop before, cancel from Billing in your console: nothing is charged.",
-            "button": "Open your console"
+            "button": "Open your console",
+            "headingClient": "{client} is ready",
+            "bodyClient": "{client} opens under your brand, free for {days} days. On {date} your card is charged {amount} a month for {count, plural, one {# client workspace} other {# client workspaces}}, taxes excluded, then every month until you cancel. To stop before, cancel from Billing in your console: nothing is charged.",
+            "buttonClient": "Open the client"
         },
         "trialEnding": {
             "heading": "Your free trial ends tomorrow",
             "body": "On {date} your card is charged {amount} for {count, plural, one {# client workspace} other {# client workspaces}} of {organization}, taxes excluded, then every month until you cancel. To stop, cancel from Billing in your console before then.",
             "button": "Manage billing"
+        },
+        "firstPaymentFailed": {
+            "heading": "Your clients are paused",
+            "body": "Your free trial of {organization} ended and we could not charge {amount}. Pay the invoice and your clients come back right away. Nothing is lost.",
+            "button": "Pay the invoice"
         },
         "paymentFailed": {
             "heading": "Your payment was declined",
@@ -499,18 +518,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# client workspace} other {# client workspaces}}, ready to open",
-            "heading": "{organization} is one step away",
-            "body": "You chose {count, plural, one {# client workspace} other {# client workspaces}} for {organization}. Start your {days}-day free trial: nothing is charged today.",
-            "button": "Open {organization}",
-            "footnote": "The form is filled in, as you left it."
+            "heading": "Add your card to start {client}",
+            "body": "You created your test client, then left at the card step. Add your card and the {days}-day free trial starts. Nothing is charged before it ends.",
+            "button": "Finish activating",
+            "headingNoClient": "Create your first client",
+            "bodyNoClient": "Your {days}-day free trial of {organization} starts with your first client. Nothing is charged before it ends.",
+            "buttonNoClient": "Create your first client"
         },
         "lastCall": {
-            "preview": "Nothing is charged before the trial ends",
-            "heading": "Your free trial is still waiting",
-            "body": "{organization} and its {count, plural, one {# client workspace} other {# client workspaces}} are ready. Start your {days}-day free trial today: nothing is charged before it ends.",
-            "button": "Start my free trial",
-            "footnote": "We email you before the trial ends."
+            "heading": "{client} is still off",
+            "body": "Your console and your brand are saved. Add your card and {client} starts, free for {days} days.",
+            "button": "Finish activating",
+            "headingNoClient": "Your free trial is still waiting",
+            "bodyNoClient": "Create your first client and your {days}-day free trial of {organization} starts. Nothing is charged before it ends.",
+            "buttonNoClient": "Create your first client"
         }
     },
     "pauseResuming": {
@@ -602,5 +623,12 @@
         "heading": "{count} more days of free trial for you",
         "body": "We feel like you haven't fully explored {brand}'s potential yet. That's why we're giving you {count} more days for free, so you can try {brand} some more.",
         "button": "{count, plural, one {Add # more day to my trial} other {Add # more days to my trial}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Join the {organization} team",
+        "body": "<strong>{inviter}</strong> added you to the <strong>{organization}</strong> team. Together you run your clients' workspaces: their AI coworkers, their apps and who can use them.",
+        "bodyUnnamed": "You're invited to the <strong>{organization}</strong> team. Together you run your clients' workspaces: their AI coworkers, their apps and who can use them.",
+        "private": "Your clients never see the team side. This link works for 7 days.",
+        "button": "Join {organization}"
     }
 }

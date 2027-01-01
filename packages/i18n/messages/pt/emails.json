@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Seu plano {brand} renova amanhã} one {Seu plano {brand} renova em # dia} other {Seu plano {brand} renova em # dias}}",
         "organizationCreditOut": "{workspaceName} ficou sem créditos",
         "expertHireRequest": "{visitor} quer trabalhar com {expert}",
-        "organizationBillingWelcome": "{organization} está pronta na {brand}",
+        "organizationBillingWelcome": "{organization} está pronta: configure seu primeiro cliente",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã",
+        "organizationBillingFirstPaymentFailed": "Pague a fatura para reativar {organization}",
         "organizationBillingPaymentFailed": "Pagamento recusado para {organization}",
         "organizationBillingSuspended": "{organization} está suspensa",
         "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Precisa de mais tempo? Leve mais {count} dias",
         "cardAbandonedReminder": "Não terminou? Temos um presente para você",
         "cardAbandonedCardless": "Seu teste grátis de {days} dias do {brand}, sem cartão",
-        "organizationCheckoutReminder": "{organization} está a um passo",
-        "organizationCheckoutLastCall": "Seu teste gratuito de {days} dias de {organization} ainda está esperando",
+        "organizationCheckoutReminder": "Falta um passo para começar {client}",
+        "organizationCheckoutLastCall": "Seu cliente de teste {client} ainda está desligado",
         "pauseResuming": "{daysLeft, plural, =1 {Seu workspace do {brand} volta amanhã} other {Seu workspace do {brand} volta em {date}}}",
         "switchToYearly": "Economize {percent}% no {brand} com o plano anual",
         "referralInvite": "Dê um mês de {brand} a um amigo e ganhe um também",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Antes de ir: o {brand} White Label pode fazer sentido para você?",
         "trustpilotInvite": "Sua opinião sobre o {brand} nos ajudaria muito",
         "connectToolAny": "Conecte LinkedIn e WhatsApp ao {brand} para seus coworkers trabalharem dentro",
-        "moreTimeLight": "Precisa de mais tempo? Leve mais {count} dias de teste"
+        "moreTimeLight": "Precisa de mais tempo? Leve mais {count} dias de teste",
+        "organizationTeamInvite": "{inviter} convidou você para a equipe {organization}",
+        "organizationTeamInviteUnnamed": "Você foi convidado para a equipe {organization}",
+        "organizationBillingTrialStartedClient": "{client} está pronto: seu teste grátis de {days} dias começou",
+        "organizationCheckoutReminderNoClient": "Falta um passo para o primeiro cliente de {organization}",
+        "organizationCheckoutLastCallNoClient": "Seu teste grátis de {days} dias de {organization} ainda está esperando"
     },
     "reasons": {
         "mine": "Você iniciou esta execução.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Boas-vindas à {brand}, {organization}",
-            "body": "Sua organização está aberta, com espaço para {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}. Adicione seu logo e sua cor, conecte seu domínio, convide sua equipe e abra seu primeiro cliente.",
+            "heading": "{organization} está pronta",
+            "body": "Seu console está aberto. Três passos deixam seu primeiro cliente pronto: seu logo, seu domínio e um cliente de teste. O teste grátis de {days} dias começa com esse cliente, não antes.",
             "button": "Abrir seu console"
         },
         "trialStarted": {
             "heading": "Seu teste grátis começou, {organization}",
             "body": "{organization} está aberta por {days} dias com um workspace de cliente, grátis. Em {date}, seu cartão é cobrado em {amount} por mês por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, sem impostos, e depois todo mês até você cancelar. Para parar antes, cancele em Cobrança no seu console: nada é cobrado.",
-            "button": "Abrir seu console"
+            "button": "Abrir seu console",
+            "headingClient": "{client} está pronto",
+            "bodyClient": "{client} abre com a sua marca, grátis por {days} dias. Em {date}, seu cartão é cobrado em {amount} por mês por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, sem impostos, e depois todo mês até você cancelar. Para parar antes, cancele em Cobrança no seu console: nada é cobrado.",
+            "buttonClient": "Abrir o cliente"
         },
         "trialEnding": {
             "heading": "Seu teste grátis termina amanhã",
             "body": "Em {date}, seu cartão é cobrado em {amount} por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}} de {organization}, sem impostos, e depois todo mês até você cancelar. Para parar, cancele em Cobrança no seu console antes disso.",
             "button": "Gerenciar cobrança"
+        },
+        "firstPaymentFailed": {
+            "heading": "Seus clientes estão pausados",
+            "body": "Seu teste grátis de {organization} terminou e não conseguimos cobrar {amount}. Pague a fatura e seus clientes voltam na hora. Nada se perde.",
+            "button": "Pagar a fatura"
         },
         "paymentFailed": {
             "heading": "Seu pagamento foi recusado",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# workspace de cliente} other {# workspaces de cliente}}, pronto para abrir",
-            "heading": "{organization} está a um passo",
-            "body": "Você escolheu {count, plural, one {# workspace de cliente} other {# workspaces de cliente}} para {organization}. Comece seu teste gratuito de {days} dias: nada é cobrado hoje.",
-            "button": "Abrir {organization}",
-            "footnote": "O formulário está como você deixou."
+            "heading": "Adicione seu cartão para começar {client}",
+            "body": "Você criou seu cliente de teste e saiu na etapa do cartão. Adicione seu cartão e o teste grátis de {days} dias começa. Nada é cobrado antes do fim.",
+            "button": "Concluir a ativação",
+            "headingNoClient": "Crie seu primeiro cliente",
+            "bodyNoClient": "Seu teste grátis de {days} dias de {organization} começa com seu primeiro cliente. Nada é cobrado antes do fim.",
+            "buttonNoClient": "Criar seu primeiro cliente"
         },
         "lastCall": {
-            "preview": "Nada é cobrado antes do fim do teste",
-            "heading": "Seu teste gratuito ainda está esperando",
-            "body": "{organization} e seus {count, plural, one {# workspace de cliente} other {# workspaces de cliente}} estão prontos. Comece hoje seu teste gratuito de {days} dias: nada é cobrado antes do fim.",
-            "button": "Começar meu teste gratuito",
-            "footnote": "Avisamos por e-mail antes do fim do teste."
+            "heading": "{client} ainda está desligado",
+            "body": "Seu console e sua marca estão salvos. Adicione seu cartão e {client} começa, grátis por {days} dias.",
+            "button": "Concluir a ativação",
+            "headingNoClient": "Seu teste grátis ainda está esperando",
+            "bodyNoClient": "Crie seu primeiro cliente e o teste grátis de {days} dias de {organization} começa. Nada é cobrado antes do fim.",
+            "buttonNoClient": "Criar seu primeiro cliente"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Mais {count} dias de teste grátis para você",
         "body": "Achamos que você ainda não explorou todo o potencial do {brand}. Por isso, estamos dando mais {count} dias, de graça, para você continuar testando o {brand}.",
         "button": "{count, plural, one {Adicionar mais # dia ao meu teste} other {Adicionar mais # dias ao meu teste}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Entre na equipe {organization}",
+        "body": "<strong>{inviter}</strong> adicionou você à equipe <strong>{organization}</strong>. Juntos, vocês gerenciam os workspaces dos clientes: os coworkers de IA, os apps e quem pode usá-los.",
+        "bodyUnnamed": "Você foi convidado para a equipe <strong>{organization}</strong>. Juntos, vocês gerenciam os workspaces dos clientes: os coworkers de IA, os apps e quem pode usá-los.",
+        "private": "Seus clientes nunca veem a parte da equipe. Este link vale por 7 dias.",
+        "button": "Entrar em {organization}"
     }
 }

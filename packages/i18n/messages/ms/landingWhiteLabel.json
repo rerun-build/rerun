@@ -193,14 +193,14 @@
         "step": "Langkah {number}",
         "steps": {
             "brand": {
-                "first": "<b>Mulakan percubaan</b> dan sediakannya <b>atas jenama anda.</b>",
+                "first": "<b>Buka konsol anda</b> dan sediakannya <b>di bawah jenama anda.</b>",
                 "second": "Atau biar <b>Claude</b> atau <b>ChatGPT</b> buat persediaan untuk anda.",
-                "alt": "Konsol Rerun pada lawatan pertama: senarai semak untuk tetapkan jenama, sambung domain dan cipta ruang kerja pertama, dengan kad untuk biar ejen anda menyediakannya"
+                "alt": "Bermula di konsol Rerun: langkah untuk menetapkan jenama, menyambung domain dan mengaktifkan klien pertama, kemudian kad untuk aplikasi AI anda menyediakannya"
             },
             "client": {
                 "first": "<b>Sambut pelanggan pertama anda.</b>",
                 "second": "Cipta ruang kerja mereka dan <b>jemput</b> dengan satu klik.",
-                "alt": "Ruang kerja pelanggan baharu untuk klinik gigi dalam konsol Rerun, dengan e-mel admin, kemudian e-mel jemputan Sertai Klinik gigi"
+                "alt": "Klien baharu di konsol Rerun: Klinik gigi ditaip dengan e-mel orang pertamanya, kemudian klien sedia dibuka"
             },
             "agents": {
                 "first": "<b>Bina ejen mereka,</b> atau pasang <b>templat anda.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Boleh mula dengan seorang pelanggan?",
-                "answer": "Untuk percubaan, boleh: {days} hari dengan {trialWorkspaces, plural, other {# ruang kerja pelanggan}}, kad diperlukan, {free} hari ini. Selepas itu, pelan bermula pada {min} ruang kerja pelanggan, walaupun anda guna kurang. Batal sebelum tamat, tiada caj."
+                "answer": "Untuk percubaan, ya: {days} hari dengan {trialWorkspaces, plural, other {# ruang kerja klien}}, {free} hari ini. Anda buka konsol tanpa kad dan tambah kad apabila mengaktifkan klien itu. Selepas itu pelan bermula pada {min} ruang kerja klien, walaupun anda guna kurang. Batalkan sebelum tamat dan tiada caj."
             },
             "ai": {
                 "question": "Siapa bayar AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Dapat profil di halaman Rerun Experts?",
-                "answer": "Ya, selepas pelan anda dibayar: tulis kepada kami dan kami letak profil anda dalam direktori Expert, tempat pelanggan e-mel projek mereka. Percubaan percuma tidak termasuk, dan profil disenaraikan selagi anda membayar."
+                "answer": "Ya, selepas pelan anda dibayar. Anda tulis profil dalam konsol dan ia muncul dalam direktori Pakar, tempat klien menghantar projek melalui e-mel. Anda boleh menghantarnya semasa percubaan percuma: ia disenaraikan dari bayaran pertama, selagi anda membayar."
             }
         }
     },

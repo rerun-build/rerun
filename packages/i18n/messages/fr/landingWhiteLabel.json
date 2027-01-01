@@ -193,14 +193,14 @@
         "step": "Étape {number}",
         "steps": {
             "brand": {
-                "first": "<b>Démarrez l’essai</b> et mettez-le <b>à votre marque.</b>",
+                "first": "<b>Ouvrez votre console</b> et mettez-la <b>à votre marque.</b>",
                 "second": "Ou laissez <b>Claude</b> ou <b>ChatGPT</b> tout configurer pour vous.",
-                "alt": "Console Rerun à la première visite : une liste pour définir votre marque, connecter votre domaine et créer votre premier workspace, avec une carte pour laisser votre agent le faire"
+                "alt": "Premiers pas dans la console Rerun : les étapes pour définir votre marque, connecter votre domaine et activer votre premier client, puis une carte pour laisser votre app IA le faire"
             },
             "client": {
                 "first": "<b>Accueillez votre premier client.</b>",
                 "second": "Créez son workspace et <b>invitez-le</b> en un clic.",
-                "alt": "Nouveau workspace client pour un cabinet dentaire dans la console Rerun, avec l’e-mail de l’admin, puis l’e-mail d’invitation Rejoindre le cabinet dentaire"
+                "alt": "Nouveau client dans la console Rerun : Cabinet dentaire saisi avec l’e-mail de sa première personne, puis le client prêt à ouvrir"
             },
             "agents": {
                 "first": "<b>Créez ses agents</b> ou installez <b>vos modèles.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Puis-je commencer avec un seul client ?",
-                "answer": "Pour l’essai, oui : {days} jours avec {trialWorkspaces, plural, one {# workspace client} other {# workspaces clients}}, carte requise, {free} aujourd’hui. Ensuite, l’offre démarre à {min} workspaces clients, même si vous en utilisez moins. Annulez avant la fin et rien n’est débité."
+                "answer": "Pour l’essai, oui : {days} jours avec {trialWorkspaces, plural, one {# workspace client} other {# workspaces clients}}, {free} aujourd’hui. Vous ouvrez votre console sans carte et en ajoutez une en activant ce client. Ensuite, l’offre démarre à {min} workspaces clients, même si vous en utilisez moins. Annulez avant la fin et rien n’est débité."
             },
             "ai": {
                 "question": "Qui paie l’IA ?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Ai-je un profil sur la page Rerun Experts ?",
-                "answer": "Oui, une fois l’offre payée : écrivez-nous et nous mettons votre profil dans l’annuaire Expert, où les clients vous envoient leurs projets par e-mail. L’essai gratuit ne l’inclut pas, et le profil reste en ligne tant que vous payez."
+                "answer": "Oui, une fois l’offre payée. Vous écrivez votre profil dans votre console et il apparaît dans l’annuaire Expert, où les clients vous envoient leurs projets par e-mail. Vous pouvez l’envoyer pendant l’essai gratuit : il est en ligne dès votre premier paiement, tant que vous payez."
             }
         }
     },

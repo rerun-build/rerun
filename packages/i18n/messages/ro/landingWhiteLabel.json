@@ -193,14 +193,14 @@
         "step": "Pasul {number}",
         "steps": {
             "brand": {
-                "first": "<b>Începeți proba</b> și configurați-o <b>sub brandul dvs.</b>",
+                "first": "<b>Deschideți consola</b> și configurați-o <b>sub brandul dvs.</b>",
                 "second": "Sau lăsați <b>Claude</b> ori <b>ChatGPT</b> să facă setarea pentru dvs.",
-                "alt": "Consola Rerun la prima vizită: o listă pentru a seta brandul, a conecta domeniul și a crea primul spațiu de lucru, cu o fișă pentru a lăsa agentul dvs. să o configureze"
+                "alt": "Primii pași în consola Rerun: setarea brandului, conectarea domeniului și activarea primului client, apoi un card prin care aplicația dvs. AI face configurarea"
             },
             "client": {
                 "first": "<b>Întâmpinați primul client.</b>",
                 "second": "Îi creați spațiul de lucru și <b>îl invitați</b> dintr-un clic.",
-                "alt": "Spațiu de lucru client nou pentru o clinică dentară în consola Rerun, cu e-mailul administratorului, apoi e-mailul de invitație Alăturați-vă la Clinică dentară"
+                "alt": "Client nou în consola Rerun: Clinică dentară introdusă cu e-mailul primei persoane, apoi clientul gata de deschis"
             },
             "agents": {
                 "first": "<b>Creați-le agenții</b> sau instalați <b>șabloanele dvs.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Pot începe cu un singur client?",
-                "answer": "La probă, da: {days} zile cu {trialWorkspaces, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, cu card, {free} azi. Apoi planul începe la {min} spații client, chiar dacă folosiți mai puține. Anulați până la final și nu plătiți nimic."
+                "answer": "Pentru probă, da: {days} zile cu {trialWorkspaces, plural, one {# workspace de client} few {# workspace-uri de client} other {# de workspace-uri de client}}, {free} azi. Deschideți consola fără card și adăugați unul când activați clientul. Apoi planul începe de la {min} workspace-uri de client, chiar dacă folosiți mai puține. Anulați înainte de final și nu plătiți nimic."
             },
             "ai": {
                 "question": "Cine plătește AI-ul?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Primesc un profil pe pagina Rerun Experts?",
-                "answer": "Da, după ce planul e plătit: scrieți-ne și vă punem profilul în directorul Expert, unde clienții vă trimit proiecte prin e-mail. Proba gratuită nu îl include, iar profilul rămâne listat cât timp plătiți."
+                "answer": "Da, după ce planul este plătit. Scrieți profilul în consolă, iar el apare în directorul de experți, unde clienții vă trimit proiecte prin e-mail. Îl puteți trimite din perioada de probă: apare de la prima plată, cât timp plătiți."
             }
         }
     },

@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {{brand}のプランは明日更新されます} other {{brand}のプランは#日後に更新されます}}",
         "organizationCreditOut": "{workspaceName}のクレジットがなくなりました",
         "expertHireRequest": "{visitor}さんが{expert}への依頼を希望しています",
-        "organizationBillingWelcome": "{brand}で{organization}の準備ができました",
+        "organizationBillingWelcome": "{organization}の準備ができました。最初のクライアントを設定しましょう",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します",
+        "organizationBillingFirstPaymentFailed": "請求書を支払って{organization}を再開",
         "organizationBillingPaymentFailed": "{organization}のお支払いが拒否されました",
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
@@ -76,8 +77,8 @@
         "moreTime": "もっと時間が必要ですか？あと{count}日分をどうぞ",
         "cardAbandonedReminder": "まだ途中ですか？プレゼントがあります",
         "cardAbandonedCardless": "{brand}の{days}日間無料トライアル、カード不要",
-        "organizationCheckoutReminder": "{organization}まであと一歩です",
-        "organizationCheckoutLastCall": "{organization}の{days}日間無料トライアルがお待ちです",
+        "organizationCheckoutReminder": "{client}の開始まであと一歩です",
+        "organizationCheckoutLastCall": "テストクライアント{client}はまだ停止中です",
         "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
         "switchToYearly": "年間プランなら{brand}が{percent}%お得",
         "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "お帰りになる前に：{brand} White Labelは合いそうですか？",
         "trustpilotInvite": "{brand}についてのご意見が、私たちの大きな助けになります",
         "connectToolAny": "LinkedInとWhatsAppを{brand}に接続して、コワーカーがその中で働けるようにしましょう",
-        "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ"
+        "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ",
+        "organizationTeamInvite": "{inviter}さんが{organization}チームに招待しています",
+        "organizationTeamInviteUnnamed": "{organization}チームに招待されています",
+        "organizationBillingTrialStartedClient": "{client}の準備完了：{days}日間の無料トライアルが始まりました",
+        "organizationCheckoutReminderNoClient": "{organization}の最初のクライアントまであと一歩です",
+        "organizationCheckoutLastCallNoClient": "{organization}の{days}日間無料トライアルが待っています"
     },
     "reasons": {
         "mine": "あなたが開始した実行です。",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "{brand}へようこそ、{organization}",
-            "body": "組織の準備ができました。{count, plural, other {クライアントワークスペースを#件}}まで作成できます。ロゴとカラーを追加し、ドメインを接続してチームを招待したら、最初のクライアントを開きましょう。",
+            "heading": "{organization}の準備ができました",
+            "body": "コンソールが開設されました。3ステップで最初のクライアントを準備できます：ロゴ、ドメイン、そしてテストクライアントです。{days}日間の無料トライアルはそのクライアントから始まり、それより前には始まりません。",
             "button": "コンソールを開く"
         },
         "trialStarted": {
             "heading": "無料トライアルが始まりました、{organization}",
             "body": "{organization}は{days}日間、クライアントのワークスペース1件で無料でご利用いただけます。{date}にカードへ月額{amount}が請求されます（{count, plural, other {クライアントのワークスペース#件}}、税抜）。以降は解約するまで毎月請求されます。それより前に止めるには、コンソールの請求から解約してください。請求は発生しません。",
-            "button": "コンソールを開く"
+            "button": "コンソールを開く",
+            "headingClient": "{client}の準備ができました",
+            "bodyClient": "{client}はお客様のブランドで開設され、{days}日間無料です。{date}に{count, plural, other {#件のクライアントワークスペース}}分の{amount}（税別）がカードに請求され、解約するまで毎月請求されます。停止するには、それより前にコンソールの請求から解約してください。料金は発生しません。",
+            "buttonClient": "クライアントを開く"
         },
         "trialEnding": {
             "heading": "無料トライアルは明日終了します",
             "body": "{date}に、{organization}の{count, plural, other {クライアントのワークスペース#件}}の分として{amount}がカードに請求されます（税抜）。以降は解約するまで毎月請求されます。止めるには、それまでにコンソールの請求から解約してください。",
             "button": "請求を管理"
+        },
+        "firstPaymentFailed": {
+            "heading": "クライアントは一時停止中です",
+            "body": "{organization}の無料トライアルが終了しましたが、{amount}を請求できませんでした。請求書を支払うと、クライアントはすぐに再開します。何も失われません。",
+            "button": "請求書を支払う"
         },
         "paymentFailed": {
             "heading": "お支払いが拒否されました",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, other {クライアントのワークスペース#件}}、開く準備ができています",
-            "heading": "{organization}まであと一歩です",
-            "body": "{organization}用に{count, plural, other {クライアントのワークスペース#件}}を選択されました。{days}日間の無料トライアルを開始してください。本日は料金は発生しません。",
-            "button": "{organization}を開く",
-            "footnote": "フォームは、お客様が離れたときの状態で入力済みです。"
+            "heading": "カードを追加して{client}を開始",
+            "body": "テストクライアントを作成した後、カードの手順で離れました。カードを追加すると{days}日間の無料トライアルが始まります。終了まで請求はありません。",
+            "button": "有効化を完了",
+            "headingNoClient": "最初のクライアントを作成",
+            "bodyNoClient": "{organization}の{days}日間無料トライアルは、最初のクライアントから始まります。終了まで請求はありません。",
+            "buttonNoClient": "最初のクライアントを作成"
         },
         "lastCall": {
-            "preview": "トライアル終了前に料金は発生しません",
-            "heading": "無料トライアルがお待ちです",
-            "body": "{organization}と{count, plural, other {クライアントのワークスペース#件}}の準備ができています。{days}日間の無料トライアルを今日開始してください。終了前に料金は発生しません。",
-            "button": "無料トライアルを開始",
-            "footnote": "トライアル終了前にメールでお知らせします。"
+            "heading": "{client}はまだ停止中です",
+            "body": "コンソールとブランドは保存されています。カードを追加すると{client}が開始し、{days}日間無料です。",
+            "button": "有効化を完了",
+            "headingNoClient": "無料トライアルが待っています",
+            "bodyNoClient": "最初のクライアントを作成すると、{organization}の{days}日間無料トライアルが始まります。終了まで請求はありません。",
+            "buttonNoClient": "最初のクライアントを作成"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "トライアルを無料であと{count}日分",
         "body": "{brand}の可能性をまだ十分に試せていないようです。そこで、{brand}をもう少し試していただけるよう、無料であと{count}日分をご用意しました。",
         "button": "{count, plural, other {トライアルをさらに#日延長する}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "{organization}チームに参加",
+        "body": "<strong>{inviter}</strong>さんがあなたを<strong>{organization}</strong>チームに追加しました。クライアントのワークスペース（AIコワーカー、アプリ、利用者）を一緒に運営します。",
+        "bodyUnnamed": "<strong>{organization}</strong>チームに招待されています。クライアントのワークスペース（AIコワーカー、アプリ、利用者）を一緒に運営します。",
+        "private": "チーム側はクライアントには表示されません。このリンクは7日間有効です。",
+        "button": "{organization}に参加"
     }
 }

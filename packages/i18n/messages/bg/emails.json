@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Планът ти за {brand} се подновява утре} other {Планът ти за {brand} се подновява след # дни}}",
         "organizationCreditOut": "{workspaceName} остана без кредити",
         "expertHireRequest": "{visitor} иска да работи с {expert}",
-        "organizationBillingWelcome": "{organization} е готова в {brand}",
+        "organizationBillingWelcome": "{organization} е на разположение: настрой първия си клиент",
         "organizationBillingTrialStarted": "Безплатният пробен период на {organization} започна",
         "organizationBillingTrialEnding": "Безплатният пробен период на {organization} свършва утре",
+        "organizationBillingFirstPaymentFailed": "Плати фактурата, за да върнеш {organization}",
         "organizationBillingPaymentFailed": "Отказано плащане за {organization}",
         "organizationBillingSuspended": "{organization} е спряна",
         "organizationBillingDeletion": "{organization} и пространствата ѝ се изтриват на {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Трябва ти време? Вземи още {count} дни",
         "cardAbandonedReminder": "Не довърши? Имаме подарък за теб",
         "cardAbandonedCardless": "Твоите {days} дни безплатно в {brand}, без карта",
-        "organizationCheckoutReminder": "{organization} е на една стъпка",
-        "organizationCheckoutLastCall": "Твоите {days} безплатни дни за {organization} още чакат",
+        "organizationCheckoutReminder": "Остава една стъпка до старта на {client}",
+        "organizationCheckoutLastCall": "Тестовият клиент {client} още не работи",
         "pauseResuming": "{daysLeft, plural, =1 {Пространството ти в {brand} се връща утре} other {Пространството ти в {brand} се връща на {date}}}",
         "switchToYearly": "Спести {percent}% от {brand} с годишния план",
         "referralInvite": "Подари на приятел месец {brand} и вземи и ти",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Преди да си тръгнеш: подхожда ли ти {brand} White Label?",
         "trustpilotInvite": "Отзивът ти за {brand} ще ни помогне много",
         "connectToolAny": "Свържи LinkedIn и WhatsApp с {brand}, за да работят колегите ти в тях",
-        "moreTimeLight": "Трябва ти време? Вземи още {count} дни пробен период"
+        "moreTimeLight": "Трябва ти време? Вземи още {count} дни пробен период",
+        "organizationTeamInvite": "{inviter} те покани в екипа на {organization}",
+        "organizationTeamInviteUnnamed": "Имаш покана за екипа на {organization}",
+        "organizationBillingTrialStartedClient": "{client} вече работи: {days}-дневният безплатен период започна",
+        "organizationCheckoutReminderNoClient": "Първият клиент в {organization} е на една стъпка",
+        "organizationCheckoutLastCallNoClient": "{days}-дневният безплатен период на {organization} те чака"
     },
     "reasons": {
         "mine": "Ти започна това изпълнение.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Добре дошли в {brand}, {organization}",
-            "body": "Организацията ти е отворена, с място за {count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}}. Добави логото и цвета си, свържи домейна си, покани екипа си, после отвори първия си клиент.",
+            "heading": "{organization} вече работи",
+            "body": "Конзолата ти е отворена. Три стъпки подготвят първия клиент: лого, домейн и тестов клиент. {days}-дневният безплатен период започва с този клиент, не преди това.",
             "button": "Отваряне на конзолата"
         },
         "trialStarted": {
             "heading": "Безплатният ти пробен период започна, {organization}",
             "body": "{organization} е отворена за {days} дни с едно клиентско работно пространство, безплатно. На {date} от картата ти се таксуват {amount} на месец за {count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}}, без данъци, след това всеки месец, докато не се откажеш. За да спреш по-рано, откажи се от Фактуриране в конзолата си: нищо не се таксува.",
-            "button": "Отваряне на конзолата"
+            "button": "Отваряне на конзолата",
+            "headingClient": "{client} вече работи",
+            "bodyClient": "{client} се отваря под твоята марка, безплатно {days} дни. На {date} картата ти се таксува с {amount} на месец за {count, plural, one {# клиентско пространство} other {# клиентски пространства}}, без данъци, и после всеки месец, докато не се откажеш. За да спреш преди това, откажи се от Фактуриране в конзолата: нищо не се таксува.",
+            "buttonClient": "Отваряне на клиента"
         },
         "trialEnding": {
             "heading": "Безплатният период свършва утре",
             "body": "На {date} от картата ти се таксуват {amount} за {count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}} на {organization}, без данъци, след това всеки месец, докато не се откажеш. За да спреш, откажи се от Фактуриране в конзолата си преди тази дата.",
             "button": "Управление на плащането"
+        },
+        "firstPaymentFailed": {
+            "heading": "Клиентите ти са на пауза",
+            "body": "Безплатният период на {organization} приключи и не успяхме да таксуваме {amount}. Плати фактурата и клиентите се връщат веднага. Нищо не се губи.",
+            "button": "Плащане на фактурата"
         },
         "paymentFailed": {
             "heading": "Плащането ти беше отказано",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}}, готови за отваряне",
-            "heading": "{organization} е на една стъпка",
-            "body": "Избра {count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}} за {organization}. Започни {days}-дневния си безплатен пробен период: днес нищо не се таксува.",
-            "button": "Отваряне на {organization}",
-            "footnote": "Формулярът е попълнен, както го остави."
+            "heading": "Добави карта, за да стартираш {client}",
+            "body": "Създаде тестов клиент и спря на стъпката с картата. Добави карта и {days}-дневният безплатен период започва. Нищо не се таксува преди края му.",
+            "button": "Довършване",
+            "headingNoClient": "Създай първия си клиент",
+            "bodyNoClient": "{days}-дневният безплатен период на {organization} започва с първия клиент. Нищо не се таксува преди края му.",
+            "buttonNoClient": "Създаване на първи клиент"
         },
         "lastCall": {
-            "preview": "Нищо не се таксува преди края на пробния период",
-            "heading": "Безплатният ти пробен период още те чака",
-            "body": "{organization} и нейните {count, plural, one {# клиентско работно пространство} other {# клиентски работни пространства}} са готови. Започни {days}-дневния си безплатен пробен период днес: нищо не се таксува, преди да приключи.",
-            "button": "Започване на безплатния период",
-            "footnote": "Изпращаме ти имейл преди края на пробния период."
+            "heading": "{client} още не работи",
+            "body": "Конзолата и марката ти са запазени. Добави карта и {client} стартира, безплатно {days} дни.",
+            "button": "Довършване",
+            "headingNoClient": "Безплатният период те чака",
+            "bodyNoClient": "Създай първия си клиент и {days}-дневният безплатен период на {organization} започва. Нищо не се таксува преди края му.",
+            "buttonNoClient": "Създаване на първи клиент"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Още {count} дни безплатен пробен период за теб",
         "body": "Струва ни се, че пълният потенциал на {brand} още не е разгърнат. Затова ти даваме още {count} дни безплатно, за да изпробваш {brand} още малко.",
         "button": "{count, plural, one {Добавяне на още # ден към пробния период} other {Добавяне на още # дни към пробния период}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Влез в екипа на {organization}",
+        "body": "<strong>{inviter}</strong> те добави в екипа на <strong>{organization}</strong>. Заедно управлявате пространствата на клиентите: техните ИИ колеги, приложенията им и кой може да ги ползва.",
+        "bodyUnnamed": "Имаш покана за екипа на <strong>{organization}</strong>. Заедно управлявате пространствата на клиентите: техните ИИ колеги, приложенията им и кой може да ги ползва.",
+        "private": "Клиентите никога не виждат екипната част. Връзката важи 7 дни.",
+        "button": "Влез в {organization}"
     }
 }

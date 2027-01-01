@@ -8,6 +8,8 @@ export type { OrganizationCreditOutProps } from "../emails/organization-credit-o
 
 export { default as OrganizationBilling, organizationBillingSubject } from "../emails/organization-billing";
 export type { OrganizationBillingKind, OrganizationBillingProps } from "../emails/organization-billing";
+export { default as OrganizationTeamInvite, organizationTeamInviteSubject } from "../emails/organization-team-invite";
+export type { OrganizationTeamInviteProps } from "../emails/organization-team-invite";
 export { default as ExpertHireRequest } from "../emails/expert-hire-request";
 export type { ExpertHireRequestProps } from "../emails/expert-hire-request";
 export { default as MachineDisk } from "../emails/machine-disk";
@@ -47,7 +49,7 @@ export type { ConnectToolProps } from "../emails/connect-tool";
 export { default as MoreTime } from "../emails/more-time";
 export { default as CardAbandoned } from "../emails/card-abandoned";
 export type { CardAbandonedProps } from "../emails/card-abandoned";
-export { default as OrganizationCheckoutAbandoned } from "../emails/organization-checkout-abandoned";
+export { default as OrganizationCheckoutAbandoned, organizationCheckoutAbandonedSubject } from "../emails/organization-checkout-abandoned";
 export type { OrganizationCheckoutAbandonedProps } from "../emails/organization-checkout-abandoned";
 export type { MoreTimeProps } from "../emails/more-time";
 export type { ConnectAiProps } from "../emails/connect-ai";

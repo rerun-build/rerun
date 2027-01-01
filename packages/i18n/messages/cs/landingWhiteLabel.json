@@ -193,14 +193,14 @@
         "step": "Krok {number}",
         "steps": {
             "brand": {
-                "first": "<b>Spusť zkoušku</b> a nastav ji <b>pod svou značkou.</b>",
+                "first": "<b>Otevřete si konzoli</b> a nastavte ji <b>pod svou značkou.</b>",
                 "second": "Nebo nech nastavení na <b>Claude</b> či <b>ChatGPT.</b>",
-                "alt": "Konzole Rerun při první návštěvě: seznam kroků pro značku, doménu a první prostor, s kartou, která to svěří tvému agentovi"
+                "alt": "První kroky v konzoli Rerun: nastavení značky, připojení domény a aktivace prvního klienta, vedle karta, ať to nastaví vaše AI aplikace"
             },
             "client": {
                 "first": "<b>Přivítej prvního klienta.</b>",
                 "second": "Vytvoř mu pracovní prostor a <b>pozvi ho</b> jedním klikem.",
-                "alt": "Nový pracovní prostor zubní kliniky v konzoli Rerun s e-mailem správce, pak pozvánkový e-mail Připoj se: Dental clinic"
+                "alt": "Nový klient v konzoli Rerun: Zubní klinika zadaná s e-mailem první osoby, pak klient připravený k otevření"
             },
             "agents": {
                 "first": "<b>Postav jim agenty,</b> nebo nainstaluj <b>své šablony.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Můžu začít s jedním klientem?",
-                "answer": "Ve zkoušce ano: {days} dní a {trialWorkspaces, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, s kartou, dnes {free}. Po zkoušce plán začíná na {min} prostorech klientů, i když jich využiješ méně. Zruš před koncem a nic se nestrhne."
+                "answer": "Pro zkušební dobu ano: {days} dní s {trialWorkspaces, plural, one {# klientským workspacem} few {# klientskými workspacy} many {# klientskými workspacy} other {# klientskými workspacy}}, dnes {free}. Konzoli otevřete bez karty a přidáte ji při aktivaci klienta. Poté plán začíná na {min} klientských workspacech, i když jich využijete méně. Zrušte to před koncem a nic neplatíte."
             },
             "ai": {
                 "question": "Kdo platí AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Dostanu profil na stránce Rerun Experts?",
-                "answer": "Ano, po zaplacení plánu: napiš nám a zařadíme tvůj profil do adresáře Expert, kde ti klienti posílají projekty e-mailem. Zkouška zdarma to nezahrnuje a profil je zveřejněný, dokud platíš."
+                "answer": "Ano, jakmile je plán zaplacený. Profil napíšete v konzoli a objeví se v adresáři expertů, kde vám klienti posílají projekty e-mailem. Odeslat ho můžete už ve zkušební době: zveřejní se s první platbou, dokud platíte."
             }
         }
     },

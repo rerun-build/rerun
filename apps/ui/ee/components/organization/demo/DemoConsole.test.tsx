@@ -34,13 +34,13 @@ const open = async (params: Record<string, string>, node: () => React.ReactNode)
 
 describe('the demo of the console', () => {
     it.each(DEMO_CONSOLE_PAGES)('opens %s without asking the network', async page => {
-        await open({ page, id: '1' }, () => <DemoConsole invitation="<p>You're invited</p>" fontCatalog={['Inter']} />)
+        await open({ page, id: '1' }, () => <DemoConsole fontCatalog={['Inter']} />)
         expect(text().length).toBeGreaterThan(40)
         expect(requests).toEqual([])
     })
 
     it('opens a client from the list and goes back to the tabs, on the console’s own links', async () => {
-        await open({}, () => <DemoConsole invitation="" fontCatalog={[]} />)
+        await open({}, () => <DemoConsole fontCatalog={[]} />)
         expect(text()).toContain(ORGANIZATION.name)
         const client = document.querySelector<HTMLAnchorElement>('a[href="/organization/workspaces/2"]')
         expect(client).toBeTruthy()
@@ -53,17 +53,28 @@ describe('the demo of the console', () => {
     })
 })
 
+it('goes nowhere on a link that leaves the console', async () => {
+    await open({}, () => <DemoConsole fontCatalog={[]} />)
+    const away = [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].filter(link => !link.getAttribute('href')!.startsWith('/organization'))
+    for (const link of away) {
+        const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+        await act(async () => void link.dispatchEvent(event))
+        expect(event.defaultPrevented, link.href).toBe(true)
+    }
+    expect(text()).toContain(ORGANIZATION.name)
+})
+
 describe('the steps of the white label page', () => {
     it.each(DEMO_STEPS)('opens %s without asking the network', async step => {
-        await open({ step }, () => <DemoSteps invitation="<p>You're invited</p>" />)
+        await open({ step }, () => <DemoSteps />)
         expect(text().length).toBeGreaterThan(40)
         expect(requests).toEqual([])
     })
 
     it('fills the new client by the form’s ids, whatever the language of its labels', async () => {
-        await open({ step: 'new', play: 'still' }, () => <DemoSteps invitation="" />)
+        await open({ step: 'new', play: 'still' }, () => <DemoSteps />)
         await act(() => new Promise(resolve => setTimeout(resolve, 600)))
-        expect(document.querySelector<HTMLInputElement>('#new-workspace-name')?.value).toBe('Dental clinic')
-        expect(document.querySelector<HTMLInputElement>('#new-workspace-email')?.value).toBe('lea@yourclient.com')
+        expect(document.querySelector<HTMLInputElement>('#new-client-name')?.value).toBe('Dental clinic')
+        expect(document.querySelector<HTMLInputElement>('#new-client-email-1')?.value).toBe('lea@yourclient.com')
     })
 })

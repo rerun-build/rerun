@@ -193,14 +193,14 @@
         "step": "Paso {number}",
         "steps": {
             "brand": {
-                "first": "<b>Empieza la prueba</b> y ponla <b>con tu marca.</b>",
+                "first": "<b>Abre tu consola</b> y ponla <b>con tu marca.</b>",
                 "second": "O deja que <b>Claude</b> o <b>ChatGPT</b> lo configuren por ti.",
-                "alt": "Consola de Rerun en la primera visita: una lista para definir tu marca, conectar tu dominio y crear tu primer workspace, con una tarjeta para que tu agente lo configure"
+                "alt": "Primeros pasos en la consola de Rerun: los pasos para definir tu marca, conectar tu dominio y activar tu primer cliente, y una tarjeta para que tu app de IA lo configure"
             },
             "client": {
                 "first": "<b>Da la bienvenida a tu primer cliente.</b>",
                 "second": "Crea su workspace e <b>invítalo</b> con un clic.",
-                "alt": "Nuevo workspace de cliente para una clínica dental en la consola de Rerun, con el correo del admin, y luego el correo de invitación Unirse a Clínica dental"
+                "alt": "Nuevo cliente en la consola de Rerun: Clínica dental escrita con el email de su primera persona, y luego el cliente listo para abrir"
             },
             "agents": {
                 "first": "<b>Crea sus agentes</b> o instala <b>tus plantillas.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "¿Puedo empezar con un solo cliente?",
-                "answer": "En la prueba, sí: {days} días con {trialWorkspaces, plural, one {# workspace de cliente} other {# workspaces de cliente}}, con tarjeta, {free} hoy. Después, el plan empieza en {min} workspaces de cliente, aunque uses menos. Cancela antes del final y no se cobra nada."
+                "answer": "Para la prueba, sí: {days} días con {trialWorkspaces, plural, one {# workspace de cliente} other {# workspaces de clientes}}, {free} hoy. Abres tu consola sin tarjeta y la añades al activar ese cliente. Después, el plan empieza en {min} workspaces de clientes, aunque uses menos. Cancela antes del final y no se cobra nada."
             },
             "ai": {
                 "question": "¿Quién paga la IA?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "¿Tendré un perfil en la página Rerun Experts?",
-                "answer": "Sí, cuando el plan esté pagado: escríbenos y ponemos tu perfil en el directorio Expert, donde los clientes te envían sus proyectos por correo. La prueba gratis no lo incluye, y el perfil se publica mientras pagues."
+                "answer": "Sí, cuando tu plan esté pagado. Escribes tu perfil en tu consola y aparece en el directorio de expertos, donde los clientes te envían sus proyectos por email. Puedes enviarlo durante la prueba gratuita: se publica desde tu primer pago y mientras pagues."
             }
         }
     },

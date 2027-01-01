@@ -193,14 +193,14 @@
         "step": "Stap {number}",
         "steps": {
             "brand": {
-                "first": "<b>Start je proef</b> en richt hem in <b>onder je eigen merk.</b>",
+                "first": "<b>Open je console</b> en richt hem in <b>onder je eigen merk.</b>",
                 "second": "Of laat <b>Claude</b> of <b>ChatGPT</b> de setup doen.",
-                "alt": "Rerun-console bij het eerste bezoek: een checklist voor je merk, domein en eerste workspace, met een kaart om je agent de setup te laten doen"
+                "alt": "Aan de slag in de Rerun-console: de stappen om je merk in te stellen, je domein te koppelen en je eerste klant te activeren, en een kaart om je AI-app het te laten doen"
             },
             "client": {
                 "first": "<b>Verwelkom je eerste klant.</b>",
                 "second": "Maak de workspace en <b>nodig ze uit</b> met één klik.",
-                "alt": "Nieuwe klantworkspace voor een tandartspraktijk in de Rerun-console, met het e-mailadres van de beheerder, dan de uitnodigingsmail Join Dental clinic"
+                "alt": "Nieuwe klant in de Rerun-console: Tandartspraktijk ingevuld met het e-mailadres van de eerste persoon, daarna de klant klaar om te openen"
             },
             "agents": {
                 "first": "<b>Bouw hun agents,</b> of installeer <b>je sjablonen.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Kan ik met één klant beginnen?",
-                "answer": "Voor de proef wel: {days} dagen met {trialWorkspaces, plural, one {# klantworkspace} other {# klantworkspaces}}, kaart nodig, vandaag {free}. Daarna start het abonnement bij {min} klantworkspaces, ook als je er minder gebruikt. Zeg op vóór het einde en er wordt niets afgeschreven."
+                "answer": "Voor de proef wel: {days} dagen met {trialWorkspaces, plural, one {# klantworkspace} other {# klantworkspaces}}, vandaag {free}. Je opent je console zonder kaart en voegt er een toe als je die klant activeert. Daarna start het abonnement bij {min} klantworkspaces, ook als je er minder gebruikt. Zeg op voor het einde en je betaalt niets."
             },
             "ai": {
                 "question": "Wie betaalt de AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Krijg ik een profiel op de Rerun Experts-pagina?",
-                "answer": "Ja, zodra je abonnement betaald is: mail ons en we zetten je profiel in de Expert-gids, waar klanten hun projecten mailen. De gratis proef hoort er niet bij, en je staat erin zolang je betaalt."
+                "answer": "Ja, zodra je abonnement betaald is. Je schrijft je profiel in je console en het verschijnt in de Expert-gids, waar klanten je projecten mailen. Je kunt het al tijdens de gratis proef indienen: het staat online vanaf je eerste betaling, zolang je betaalt."
             }
         }
     },

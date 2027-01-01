@@ -193,14 +193,14 @@
         "step": "Schritt {number}",
         "steps": {
             "brand": {
-                "first": "<b>Starte deine Testphase</b> und richte sie <b>unter deiner Marke ein.</b>",
+                "first": "<b>Öffne deine Konsole</b> und richte sie <b>unter deiner Marke ein.</b>",
                 "second": "Oder <b>Claude</b> bzw. <b>ChatGPT</b> richten es für dich ein.",
-                "alt": "Rerun-Konsole beim ersten Besuch: eine Checkliste für Marke, Domain und ersten Workspace, mit einer Karte, um deinen Agenten das Setup machen zu lassen"
+                "alt": "Erste Schritte in der Rerun-Konsole: Marke festlegen, Domain verbinden und ersten Kunden aktivieren, dazu eine Karte, um das Setup deiner KI-App zu überlassen"
             },
             "client": {
                 "first": "<b>Begrüße den ersten Kunden.</b>",
                 "second": "Erstelle seinen Workspace und <b>lade ihn</b> mit einem Klick ein.",
-                "alt": "Neuer Kunden-Workspace für eine Zahnarztpraxis in der Rerun-Konsole, mit Admin-E-Mail, dann die Einladungsmail Join Dental clinic"
+                "alt": "Neuer Kunde in der Rerun-Konsole: Zahnarztpraxis mit der E-Mail der ersten Person eingegeben, dann der Kunde startbereit"
             },
             "agents": {
                 "first": "<b>Bau ihre Agenten</b> oder installiere <b>deine Vorlagen.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Kann ich mit einem Kunden starten?",
-                "answer": "In der Testphase ja: {days} Tage mit {trialWorkspaces, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, mit Karte, heute {free}. Danach startet der Tarif bei {min} Kunden-Workspaces, auch wenn du weniger nutzt. Kündige vorher und es wird nichts belastet."
+                "answer": "In der Testphase ja: {days} Tage mit {trialWorkspaces, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, heute {free}. Du öffnest deine Konsole ohne Karte und gibst sie an, wenn du diesen Kunden aktivierst. Danach startet der Tarif bei {min} Kunden-Workspaces, auch wenn du weniger nutzt. Kündige vorher und es wird nichts belastet."
             },
             "ai": {
                 "question": "Wer bezahlt die KI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Bekomme ich ein Profil auf der Rerun-Experts-Seite?",
-                "answer": "Ja, sobald dein Tarif bezahlt ist: Schreib uns, und wir listen dich im Expert-Verzeichnis, wo Kunden dir Projekte per E-Mail schicken. In der kostenlosen Testphase nicht enthalten, gelistet bist du, solange du zahlst."
+                "answer": "Ja, sobald dein Tarif bezahlt ist. Du schreibst dein Profil in der Konsole, und es erscheint im Expert-Verzeichnis, wo Kunden dir Projekte per E-Mail schicken. Einreichen kannst du es schon in der Testphase: Gelistet ist es ab der ersten Zahlung, solange du zahlst."
             }
         }
     },

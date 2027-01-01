@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {تتجدد خطة {brand} غدًا} zero {تتجدد خطة {brand} اليوم} one {تتجدد خطة {brand} غدًا} two {تتجدد خطة {brand} خلال يومين} few {تتجدد خطة {brand} خلال # أيام} many {تتجدد خطة {brand} خلال # يومًا} other {تتجدد خطة {brand} خلال # يوم}}",
         "organizationCreditOut": "نفدت أرصدة {workspaceName}",
         "expertHireRequest": "{visitor} يريد العمل مع {expert}",
-        "organizationBillingWelcome": "{organization} جاهزة على {brand}",
+        "organizationBillingWelcome": "{organization} جاهزة: أعدّ أول عميل لك",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا",
+        "organizationBillingFirstPaymentFailed": "ادفع فاتورتك لإعادة {organization}",
         "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
         "organizationBillingSuspended": "تم تعليق {organization}",
         "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}",
@@ -76,8 +77,8 @@
         "moreTime": "تحتاج وقتًا أكثر؟ خذ {count} أيام إضافية",
         "cardAbandonedReminder": "لم تكمل؟ لدينا هدية لك",
         "cardAbandonedCardless": "تجربة {brand} المجانية لمدة {days} أيام، بدون بطاقة",
-        "organizationCheckoutReminder": "{organization} على بعد خطوة واحدة",
-        "organizationCheckoutLastCall": "تجربتك المجانية لمدة {days} يومًا لـ {organization} لا تزال بانتظارك",
+        "organizationCheckoutReminder": "خطوة واحدة لبدء {client}",
+        "organizationCheckoutLastCall": "عميلك التجريبي {client} ما زال متوقفًا",
         "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
         "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
         "referralInvite": "أهدِ صديقًا شهرًا من {brand} واحصل أنت أيضًا على شهر",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "قبل أن تغادر: هل يناسبك {brand} White Label؟",
         "trustpilotInvite": "رأيك في {brand} سيساعدنا كثيرًا",
         "connectToolAny": "اربط LinkedIn وWhatsApp بـ{brand} ليعمل زملاؤك داخلهما",
-        "moreTimeLight": "تحتاج وقتًا أكثر؟ خذ {count} أيام تجربة إضافية"
+        "moreTimeLight": "تحتاج وقتًا أكثر؟ خذ {count} أيام تجربة إضافية",
+        "organizationTeamInvite": "دعاك {inviter} إلى فريق {organization}",
+        "organizationTeamInviteUnnamed": "تمت دعوتك إلى فريق {organization}",
+        "organizationBillingTrialStartedClient": "{client} جاهز: بدأت تجربتك المجانية لمدة {days} يومًا",
+        "organizationCheckoutReminderNoClient": "أول عميل لك على {organization} على بُعد خطوة",
+        "organizationCheckoutLastCallNoClient": "تجربتك المجانية لـ {organization} لمدة {days} يومًا ما زالت في انتظارك"
     },
     "reasons": {
         "mine": "أنت من بدأ هذا التشغيل.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "مرحبًا بك في {brand}، {organization}",
-            "body": "منظمتك مفتوحة، وتتسع لـ{count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}}. أضف شعارك ولونك، واربط نطاقك، وادعُ فريقك، ثم افتح أول عميل لك.",
+            "heading": "{organization} جاهزة",
+            "body": "لوحة التحكم مفتوحة. ثلاث خطوات لتجهيز أول عميل: الشعار، ثم النطاق، ثم عميل تجريبي. تبدأ التجربة المجانية لمدة {days} يومًا مع ذلك العميل، لا قبله.",
             "button": "افتح وحدة التحكم"
         },
         "trialStarted": {
             "heading": "بدأت تجربتك المجانية، {organization}",
             "body": "{organization} مفتوحة مجانًا لمدة {days} أيام مع مساحة عمل واحدة للعملاء. في {date} يُخصم من بطاقتك {amount} شهريًا عن {count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}}، دون احتساب الضرائب، ثم كل شهر حتى تلغي. للتوقف قبل ذلك، ألغِ من الفوترة في وحدة التحكم: لن يُخصم أي مبلغ.",
-            "button": "افتح وحدة التحكم"
+            "button": "افتح وحدة التحكم",
+            "headingClient": "{client} جاهز",
+            "bodyClient": "يُفتح {client} تحت علامتك، مجانًا لمدة {days} يومًا. في {date} تُخصم {amount} شهريًا من بطاقتك مقابل {count, plural, zero {لا مساحات عملاء} one {مساحة عميل واحدة} two {مساحتا عميل} few {# مساحات عملاء} many {# مساحة عميل} other {# مساحة عميل}}، دون الضرائب، ثم كل شهر حتى تلغي. للتوقف قبل ذلك، ألغِ من الفوترة في لوحة التحكم: لن يُخصم شيء.",
+            "buttonClient": "فتح العميل"
         },
         "trialEnding": {
             "heading": "تنتهي تجربتك المجانية غدًا",
             "body": "في {date} يُخصم من بطاقتك {amount} عن {count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}} في {organization}، دون احتساب الضرائب، ثم كل شهر حتى تلغي. للتوقف، ألغِ من الفوترة في وحدة التحكم قبل ذلك.",
             "button": "إدارة الفوترة"
+        },
+        "firstPaymentFailed": {
+            "heading": "عملاؤك متوقفون مؤقتًا",
+            "body": "انتهت تجربتك المجانية لـ {organization} وتعذّر خصم {amount}. ادفع الفاتورة ويعود عملاؤك فورًا. لم يُفقد شيء.",
+            "button": "دفع الفاتورة"
         },
         "paymentFailed": {
             "heading": "تم رفض الدفع",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, zero {# مساحات عمل للعملاء} one {مساحة عمل واحدة للعميل} two {مساحتا عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}}، جاهزة للفتح",
-            "heading": "{organization} على بعد خطوة واحدة",
-            "body": "اخترت {count, plural, zero {# مساحات عمل للعملاء} one {مساحة عمل واحدة للعميل} two {مساحتا عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}} لـ {organization}. ابدأ تجربتك المجانية لمدة {days} يومًا: لن يُخصم أي مبلغ اليوم.",
-            "button": "افتح {organization}",
-            "footnote": "النموذج معبأ كما تركته."
+            "heading": "أضف بطاقتك لبدء {client}",
+            "body": "أنشأت عميلك التجريبي ثم توقفت عند خطوة البطاقة. أضف بطاقتك وتبدأ التجربة المجانية لمدة {days} يومًا. لن يُخصم شيء قبل انتهائها.",
+            "button": "إكمال التفعيل",
+            "headingNoClient": "أنشئ أول عميل لك",
+            "bodyNoClient": "تبدأ تجربتك المجانية لـ {organization} لمدة {days} يومًا مع أول عميل. لن يُخصم شيء قبل انتهائها.",
+            "buttonNoClient": "إنشاء أول عميل"
         },
         "lastCall": {
-            "preview": "لن يُخصم أي مبلغ قبل انتهاء التجربة",
-            "heading": "تجربتك المجانية لا تزال بانتظارك",
-            "body": "{organization} و{count, plural, zero {# مساحات عمل للعملاء} one {مساحة عمل واحدة للعميل} two {مساحتا عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}} جاهزة. ابدأ تجربتك المجانية لمدة {days} يومًا اليوم: لن يُخصم أي مبلغ قبل انتهائها.",
-            "button": "ابدأ تجربتي المجانية",
-            "footnote": "سنراسلك قبل انتهاء التجربة."
+            "heading": "{client} ما زال متوقفًا",
+            "body": "تم حفظ لوحة التحكم وعلامتك. أضف بطاقتك ويبدأ {client}، مجانًا لمدة {days} يومًا.",
+            "button": "إكمال التفعيل",
+            "headingNoClient": "تجربتك المجانية ما زالت في انتظارك",
+            "bodyNoClient": "أنشئ أول عميل لتبدأ تجربتك المجانية لـ {organization} لمدة {days} يومًا. لن يُخصم شيء قبل انتهائها.",
+            "buttonNoClient": "إنشاء أول عميل"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "{count} أيام تجربة مجانية إضافية لك",
         "body": "نشعر أنك لم تستكشف بعد كامل إمكانات {brand}. لهذا نمنحك {count} أيام إضافية مجانًا لتواصل تجربة {brand}.",
         "button": "{count, plural, zero {أضف # يوم إضافي إلى تجربتي} one {أضف يومًا إضافيًا إلى تجربتي} two {أضف يومين إضافيين إلى تجربتي} few {أضف # أيام إضافية إلى تجربتي} many {أضف # يومًا إضافيًا إلى تجربتي} other {أضف # يوم إضافي إلى تجربتي}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "انضم إلى فريق {organization}",
+        "body": "أضافك <strong>{inviter}</strong> إلى فريق <strong>{organization}</strong>. تديرون معًا مساحات عمل عملائكم: زملاء AI وتطبيقاتهم ومن يمكنه استخدامها.",
+        "bodyUnnamed": "تمت دعوتك إلى فريق <strong>{organization}</strong>. تديرون معًا مساحات عمل عملائكم: زملاء AI وتطبيقاتهم ومن يمكنه استخدامها.",
+        "private": "لا يرى عملاؤك جانب الفريق أبدًا. هذا الرابط صالح 7 أيام.",
+        "button": "الانضمام إلى {organization}"
     }
 }

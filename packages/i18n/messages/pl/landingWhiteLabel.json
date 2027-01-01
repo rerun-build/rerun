@@ -193,14 +193,14 @@
         "step": "Krok {number}",
         "steps": {
             "brand": {
-                "first": "<b>Zacznij okres próbny</b> i ustaw wszystko <b>pod swoją marką.</b>",
+                "first": "<b>Otwórz konsolę</b> i ustaw ją <b>pod swoją marką.</b>",
                 "second": "Albo zleć konfigurację <b>Claude</b> lub <b>ChatGPT</b>.",
-                "alt": "Konsola Rerun przy pierwszej wizycie: lista kroków, by ustawić markę, podłączyć domenę i utworzyć pierwszy workspace, z kartą, by zlecić to swojemu agentowi"
+                "alt": "Pierwsze kroki w konsoli Rerun: ustawienie marki, podłączenie domeny i aktywacja pierwszego klienta, a obok karta, by zrobiła to Twoja aplikacja AI"
             },
             "client": {
                 "first": "<b>Przywitaj pierwszego klienta.</b>",
                 "second": "Utwórz mu workspace i <b>zaproś go</b> jednym kliknięciem.",
-                "alt": "Nowy workspace klienta dla gabinetu dentystycznego w konsoli Rerun, z e-mailem administratora, a potem e-mail z zaproszeniem Dołącz do Gabinet dentystyczny"
+                "alt": "Nowy klient w konsoli Rerun: Gabinet stomatologiczny wpisany z e-mailem pierwszej osoby, potem klient gotowy do otwarcia"
             },
             "agents": {
                 "first": "<b>Zbuduj mu agentów</b> albo zainstaluj <b>swoje szablony.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Czy mogę zacząć od jednego klienta?",
-                "answer": "Na próbę tak: {days} dni, mając {trialWorkspaces, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}, z kartą, dziś {free}. Potem plan startuje od {min} workspace’ów klientów, nawet gdy używasz mniej. Anuluj przed końcem i nic nie płacisz."
+                "answer": "W okresie próbnym tak: {days} dni z {trialWorkspaces, plural, one {# workspace’em klienta} few {# workspace’ami klientów} many {# workspace’ami klientów} other {# workspace’ami klientów}}, dziś {free}. Otwierasz konsolę bez karty i dodajesz ją, gdy aktywujesz tego klienta. Potem plan zaczyna się od {min} workspace’ów klientów, nawet jeśli używasz mniej. Anuluj przed końcem, a nic nie zapłacisz."
             },
             "ai": {
                 "question": "Kto płaci za AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Czy dostanę profil na stronie Rerun Experts?",
-                "answer": "Tak, po opłaceniu planu: napisz do nas, a dodamy twój profil do katalogu Expert, gdzie klienci wysyłają ci projekty e-mailem. Okres próbny tego nie obejmuje, a profil jest widoczny, dopóki płacisz."
+                "answer": "Tak, gdy plan jest opłacony. Piszesz profil w konsoli, a on trafia do katalogu ekspertów, gdzie klienci wysyłają Ci projekty e-mailem. Możesz go zgłosić już w okresie próbnym: jest widoczny od pierwszej płatności, dopóki płacisz."
             }
         }
     },

@@ -193,14 +193,14 @@
         "step": "{number}. adım",
         "steps": {
             "brand": {
-                "first": "<b>Denemeyi başlatın,</b> <b>markanızla</b> kurun.",
+                "first": "<b>Konsolunuzu açın</b> ve <b>kendi markanızla</b> kurun.",
                 "second": "Ya da kurulumu <b>Claude</b> veya <b>ChatGPT</b> yapsın.",
-                "alt": "İlk girişte Rerun konsolu: markayı ayarlama, alan adı bağlama, ilk çalışma alanını açma listesi ve ajanınıza kurdurma kartı"
+                "alt": "Rerun konsolunda ilk adımlar: markanızı belirleme, alan adınızı bağlama ve ilk müşterinizi etkinleştirme, ardından kurulumu yapay zeka uygulamanıza bırakan bir kart"
             },
             "client": {
                 "first": "<b>İlk müşterinizi karşılayın.</b>",
                 "second": "Çalışma alanını açın, tek tıkla <b>davet edin.</b>",
-                "alt": "Rerun konsolunda diş kliniği için yeni müşteri alanı ve yönetici e-postası, ardından Dental clinic katılım daveti"
+                "alt": "Rerun konsolunda yeni müşteri: ilk kişinin e-postasıyla girilen Diş kliniği, ardından açılmaya hazır müşteri"
             },
             "agents": {
                 "first": "<b>Ajanlarını kurun</b> ya da <b>şablonlarınızı</b> yükleyin.",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Tek müşteriyle başlayabilir miyim?",
-                "answer": "Denemede evet: {trialWorkspaces, plural, one {# müşteri alanı} other {# müşteri alanı}} ile {days} gün, kart gerekir, bugün {free}. Sonrasında plan, daha azını kullansanız da {min} müşteri alanından başlar. Bitmeden iptal ederseniz ücret alınmaz."
+                "answer": "Deneme için evet: {trialWorkspaces, plural, one {# müşteri workspace’i} other {# müşteri workspace’i}} ile {days} gün, bugün {free}. Konsolunuzu kartsız açar, o müşteriyi etkinleştirirken kart eklersiniz. Sonrasında plan, daha azını kullansanız da {min} müşteri workspace’inden başlar. Bitmeden iptal ederseniz ücret alınmaz."
             },
             "ai": {
                 "question": "AI ücretini kim öder?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Rerun Uzmanlar sayfasında profilim olur mu?",
-                "answer": "Evet, planınız ödenince: bize yazın, profilinizi Uzman dizinine ekleyelim; müşteriler projelerini e-postayla gönderir. Ücretsiz deneme bunu içermez, profil ödediğiniz sürece listelenir."
+                "answer": "Evet, planınız ödendiğinde. Profilinizi konsolunuzda yazarsınız ve müşterilerin projelerini e-postayla gönderdiği Uzman dizininde görünür. Ücretsiz denemede gönderebilirsiniz: ilk ödemenizden itibaren, ödediğiniz sürece yayında kalır."
             }
         }
     },

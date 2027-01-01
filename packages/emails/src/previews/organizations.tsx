@@ -1,5 +1,7 @@
+import { TRIAL_DAYS } from "@rerun/contracts";
 import OrganizationCreditOut from "../../emails/organization-credit-out";
 import OrganizationBilling from "../../emails/organization-billing";
+import OrganizationTeamInvite from "../../emails/organization-team-invite";
 import ExpertHireRequest from "../../emails/expert-hire-request";
 import OrganizationCheckoutAbandoned from "../../emails/organization-checkout-abandoned";
 import { type EmailPreview, APP_URL } from "./shared";
@@ -8,14 +10,14 @@ import { type EmailPreview, APP_URL } from "./shared";
 export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
   ...(["reminder", "lastCall"] as const).map((variant) => ({
     id: `organization-checkout-abandoned/${variant}`,
-    group: "Before the organization",
-    label: { reminder: "An hour after the payment was left", lastCall: "A day after the payment was left" }[variant],
+    group: "Before the free trial",
+    label: { reminder: "An hour after the card was left", lastCall: "A day after the card was left" }[variant],
     element: (
       <OrganizationCheckoutAbandoned
         variant={variant}
         organizationName="Studio Nova"
-        workspaces={10}
-        actionUrl={`${APP_URL}/organization/start?name=Studio+Nova&workspaces=10`}
+        clientName="Globex"
+        actionUrl={`${APP_URL}/organization/workspaces/new`}
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />
@@ -34,6 +36,12 @@ export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
+    id: "organization-team-invite",
+    group: "Organization team",
+    label: "Invited to the team",
+    element: <OrganizationTeamInvite {...OrganizationTeamInvite.PreviewProps} />,
+  },
+  {
     id: "expert-hire-request",
     group: "Organization profile",
     label: "A request from its Expert profile",
@@ -47,8 +55,26 @@ export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
       <OrganizationBilling
         kind="welcome"
         organizationName="Nordlys"
+        trialDays={TRIAL_DAYS}
+        actionUrl={`${APP_URL}/organization`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/trialStarted",
+    group: "Organization billing",
+    label: "Free trial started",
+    element: (
+      <OrganizationBilling
+        kind="trialStarted"
+        organizationName="Nordlys"
+        clientName="Globex"
+        trialDays={TRIAL_DAYS}
         workspaces={10}
-        actionUrl={`${APP_URL}/organization/billing`}
+        amountLabel="$190.00"
+        trialEndLabel="5 January 2027"
+        actionUrl={`${APP_URL}/organization/workspaces/7`}
         appUrl={APP_URL}
       />
     ),

@@ -1,31 +1,33 @@
 'use client'
 
-import { ORGANIZATION_API_BASE, ORGANIZATION_MCP_PATH, sleep } from '@rerun/contracts'
+import { sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import { BrandStyle } from '@/components/brand/BrandStyle'
-import { FirstVisit } from '@/ee/components/organization/FirstVisit'
-import { NewWorkspaceView } from '@/ee/components/organization/NewWorkspaceView'
+import { ClientUsage } from '@/ee/components/organization/client/ClientUsage'
+import { ClientView } from '@/ee/components/organization/client/ClientView'
+import { AiSetupCard } from '@/ee/components/organization/getting-started/AiSetup'
+import { GettingStartedView } from '@/ee/components/organization/getting-started/GettingStartedView'
+import { ReadyDialog } from '@/ee/components/organization/newclient/ReadyDialog'
 import { OrganizationShell } from '@/ee/components/organization/OrganizationShell'
 import { PreviewPathContext } from '@/ee/components/organization/PreviewFrame'
 import { useFrameTheme } from '@/lib/frame-theme'
 import type { ConsoleSection, ConsoleWorkspace } from '@/ee/components/organization/types'
-import { WorkspaceDetailView } from '@/ee/components/organization/WorkspaceDetailView'
-import { WorkspaceUsage } from '@/ee/components/organization/WorkspaceUsage'
 import { CONSOLE_SECTIONS } from '@/ee/lib/organizations/console-routes'
+import type { OrganizationSetup } from '@/ee/lib/organizations/setup'
 import { tellSite, useSiteMessage } from '@/lib/demo/site-frame'
 
-import { APP_URL, BRAND, CLIENT_ROLES, demoPreviewPath, MEMBERS, ORGANIZATION, REGIONS, SERVER_NAME, TEMPLATES, VIEWER, WORKSPACES, machineOf, usageOf } from './fixtures'
+import { DemoNewClient } from './DemoNewClient'
+import { BRAND, CLIENT_ROLES, demoPreviewPath, MEMBERS, ORGANIZATION, TEMPLATES, VIEWER, WORKSPACES, machineOf, usageOf } from './fixtures'
 
 /**
  * The three steps of rerun.build's white label page, each the console's own page fed with the make-believe
- * agency of the console's demo (its fixtures): `?step=brand` the console's first visit, the brand set, the agent's
- * prompt offered and the client's sign-in already under the brand; `?step=new` a client's workspace typed in, created and invited; `?step=install` that client's
- * workspace receiving the agency's templates, its coworkers on its board. The site frames them as pictures and
- * drives them by message: `{ type: 'site-steps', play }`, `play` true to play in a loop while it is seen,
+ * agency of the console's demo (its fixtures): `?step=brand` Getting started, the brand set and the prompt for an AI
+ * app under its steps; `?step=new` a client typed in, created and invited; `?step=install` that client's workspace
+ * receiving the agency's templates, its coworkers on its board. The site frames them as pictures and drives them by message: `{ type: 'site-steps', play }`, `play` true to play in a loop while it is seen,
  * false to stop, `'still'` (Reduce motion) to show it without moving. It answers
  * `{ type: 'site-steps-at', phase: 'form' | 'sent' }` so the site's camera follows.
  */
@@ -101,8 +103,7 @@ function useRound(play: Play, scene: (still: boolean, stopped: () => boolean) =>
     }, [play])
 }
 
-// Step 1 has nothing to type: the camera goes from the checklist to the client's sign-in under the brand, and back.
-// Not keyed by round, so the brand's preview is not loaded again.
+// Step 1 has nothing to type: the camera goes from the steps to the prompt under them, and back.
 function useLookAround(play: Play) {
     useEffect(() => {
         if (play !== true) return
@@ -123,26 +124,30 @@ function useLookAround(play: Play) {
     }, [play])
 }
 
+const SETUP: OrganizationSetup = { brand: true, domain: 'none', client: { state: 'none' }, expert: { listing: 'incomplete', started: false, coverUrl: '' } }
+
 function BrandSet({ play }: { play: Play }) {
     useLookAround(play)
     return (
-        <OrganizationShell organization={ORGANIZATION} active="workspaces" hrefs={HREFS} viewer={VIEWER} reserveMicros={0} alerts={0}>
-            <FirstVisit
-                brand={BRAND}
-                setup={{ brand: true, domain: false, emailDomain: false, team: false }}
-                agent={{ brandName: BRAND.name, mcpUrl: `${APP_URL}${ORGANIZATION_MCP_PATH}`, restUrl: `${APP_URL}${ORGANIZATION_API_BASE}`, serverName: SERVER_NAME, onCreateKey: async () => ({ ok: true as const, key: 'rko_demo' }) }}
-            />
+        <OrganizationShell organization={ORGANIZATION} active={null} hrefs={HREFS} viewer={VIEWER} clients={0} outOfCredits={0}>
+            <GettingStartedView organization={ORGANIZATION} setup={SETUP} startsTrial trialEndsAt={null} onOpen={noop}>
+                <AiSetupCard onCopy={async () => {}} copying={false} error={null} block={null} />
+            </GettingStartedView>
         </OrganizationShell>
     )
 }
 
-// Step 2: the client typed letter by letter, « Create and invite » pressed, the invitation shown.
-function NewClient({ invitation, play, onDone }: { invitation: string; play: Play; onDone: () => void }) {
+const pressNext = () => document.querySelector<HTMLButtonElement>('#new-client button[type="submit"]')?.click()
+
+// Step 2: the client typed letter by letter, its regions and its AI left as they come, then the client ready.
+function NewClient({ play, onDone }: { play: Play; onDone: () => void }) {
+    const t = useTranslations('organization.newClient.ready')
+    const [created, setCreated] = useState(false)
     useRound(
         play,
         async (still, stopped) => {
-            const name = fieldOf('new-workspace-name')
-            const email = fieldOf('new-workspace-email')
+            const name = fieldOf('new-client-name')
+            const email = fieldOf('new-client-email-1')
             if (!name || !email) return false
             if (still) {
                 typeInto(name, CLIENT.name)
@@ -156,33 +161,25 @@ function NewClient({ invitation, play, onDone }: { invitation: string; play: Pla
                 }
                 await sleep(350)
             }
-            if (stopped()) return false
-            await sleep(500)
-            document.querySelector<HTMLButtonElement>('button[type="submit"][form="new-workspace"]')?.click()
+            for (let step = 0; step < 3; step++) {
+                await sleep(step === 0 ? 500 : 1300)
+                if (stopped()) return false
+                pressNext()
+            }
             tell('sent')
             return true
         },
         onDone,
     )
     return (
-        <div className="h-dvh overflow-hidden">
-            <NewWorkspaceView
-                brand={BRAND}
-                email={invitation}
-                reserveMicros={0}
-                limitReached={null}
-                trialing
-                block={null}
-                templates={PICKABLE}
-                regions={REGIONS}
-                autoFocus={false}
-                onCreate={async () => ({ ok: true as const, workspaceId: WORKSPACES.length + 1 })}
-            />
-        </div>
+        <OrganizationShell organization={ORGANIZATION} active="workspaces" hrefs={HREFS} viewer={VIEWER} clients={0} outOfCredits={0}>
+            <DemoNewClient reserve={0} onCreate={() => setCreated(true)} />
+            {created && <ReadyDialog client={{ workspaceId: WORKSPACES[0].id, name: CLIENT.name, invited: [CLIENT.email], inviteUrl: null, creditFailed: false }} trialEndsAt={null} backLabel={t('workspaces')} opening={false} onOpen={noop} onCopied={noop} onBack={noop} />}
+        </OrganizationShell>
     )
 }
 
-// Step 3: the client's page, « Install template », two templates ticked and installed, its coworkers on its board,
+// Step 3: the client's page, « Install templates », two templates ticked and installed, its coworkers on its board,
 // with the console's own toasts.
 function InstallInClient({ play, onDone }: { play: Play; onDone: () => void }) {
     const t = useTranslations('organization')
@@ -201,7 +198,7 @@ function InstallInClient({ play, onDone }: { play: Play; onDone: () => void }) {
     useRound(
         play,
         async (still, stopped) => {
-            buttonOf(t('detail.installTemplate'))?.click()
+            buttonOf(t('client.menu.install'))?.click()
             await sleep(still ? 300 : 900)
             for (const id of PICKS) {
                 if (stopped()) return false
@@ -221,38 +218,25 @@ function InstallInClient({ play, onDone }: { play: Play; onDone: () => void }) {
     )
 
     return (
-        <OrganizationShell organization={ORGANIZATION} active="workspaces" hrefs={HREFS} viewer={VIEWER} reserveMicros={0} alerts={0} current={{ workspace: client, workspaces: [client, ...WORKSPACES.slice(1)] }}>
-            <WorkspaceDetailView
+        <OrganizationShell organization={ORGANIZATION} active="workspaces" hrefs={HREFS} viewer={VIEWER} clients={1} outOfCredits={0}>
+            <ClientView
                 workspace={client}
                 members={MEMBERS.slice(0, 1)}
                 invitations={[]}
                 roles={CLIENT_ROLES}
                 reserveMicros={0}
                 machine={machineOf(client)}
-                usage={<WorkspaceUsage {...usageOf(client)} />}
+                usage={<ClientUsage {...usageOf(client)} />}
                 pending={null}
                 block={null}
-                onOpenWorkspace={noop}
-                onInvite={ok}
-                onRoleChange={noop}
-                onRemove={noop}
-                onRevoke={noop}
-                onResend={noop}
-                onCopyLink={noop}
-                onAllocate={ok}
-                onTakeBack={ok}
-                onRestart={noop}
-                onArchive={noop}
-                onRestore={noop}
-                onDelete={noop}
+                actions={{ onOpen: noop, onInvite: ok, onRoleChange: noop, onRemove: noop, onRevoke: noop, onResend: noop, onCopyLink: noop, onAllocate: ok, onTakeBack: ok, onRestart: noop, onArchive: noop, onRestore: noop, onDelete: noop, onInstallTemplates: install }}
                 templates={PICKABLE}
-                onInstallTemplates={install}
             />
         </OrganizationShell>
     )
 }
 
-export function DemoSteps({ invitation }: { invitation: string }) {
+export function DemoSteps() {
     const params = useSearchParams()
     const step = stepOf(params.get('step'))
     const [play, setPlay] = useState<Play>(params.get('play') === '1' ? true : params.get('play') === 'still' ? 'still' : false)
@@ -270,7 +254,7 @@ export function DemoSteps({ invitation }: { invitation: string }) {
         <PreviewPathContext.Provider value={demoPreviewPath}>
             <BrandStyle brand={BRAND} />
             <style>{'html,body{overflow:hidden}'}</style>
-            {step === 'new' && <NewClient key={round} invitation={invitation} play={play} onDone={next} />}
+            {step === 'new' && <NewClient key={round} play={play} onDone={next} />}
             {step === 'install' && <InstallInClient key={round} play={play} onDone={next} />}
             {step === 'brand' && <BrandSet play={play} />}
         </PreviewPathContext.Provider>

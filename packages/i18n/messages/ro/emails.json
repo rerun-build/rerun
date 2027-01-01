@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Planul {brand} se reînnoiește mâine} one {Planul {brand} se reînnoiește în # zi} few {Planul {brand} se reînnoiește în # zile} other {Planul {brand} se reînnoiește în # de zile}}",
         "organizationCreditOut": "{workspaceName} a rămas fără credite",
         "expertHireRequest": "{visitor} vrea să lucreze cu {expert}",
-        "organizationBillingWelcome": "{organization} este gata pe {brand}",
+        "organizationBillingWelcome": "{organization} e gata: configurați primul client",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine",
+        "organizationBillingFirstPaymentFailed": "Plătiți factura pentru a readuce {organization}",
         "organizationBillingPaymentFailed": "Plată refuzată pentru {organization}",
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Aveți nevoie de mai mult timp? Luați încă {count} zile",
         "cardAbandonedReminder": "Nu ați terminat? Avem un cadou pentru dumneavoastră",
         "cardAbandonedCardless": "Proba gratuită de {days} zile {brand}, fără card",
-        "organizationCheckoutReminder": "{organization} este la un pas distanță",
-        "organizationCheckoutLastCall": "Perioada dvs. de probă gratuită de {days} zile pentru {organization} vă așteaptă încă",
+        "organizationCheckoutReminder": "Un singur pas până la pornirea {client}",
+        "organizationCheckoutLastCall": "Clientul de test {client} este încă oprit",
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
         "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
         "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
-        "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă"
+        "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă",
+        "organizationTeamInvite": "{inviter} v-a invitat în echipa {organization}",
+        "organizationTeamInviteUnnamed": "Sunteți invitat în echipa {organization}",
+        "organizationBillingTrialStartedClient": "{client} e gata: proba gratuită de {days} zile a început",
+        "organizationCheckoutReminderNoClient": "Primul client pe {organization} e la un pas",
+        "organizationCheckoutLastCallNoClient": "Proba gratuită de {days} zile pentru {organization} vă așteaptă"
     },
     "reasons": {
         "mine": "Ați pornit această rulare.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Bun venit pe {brand}, {organization}",
-            "body": "Organizația dumneavoastră este deschisă, cu loc pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}. Adăugați logoul și culoarea, conectați domeniul, invitați echipa, apoi deschideți primul client.",
+            "heading": "{organization} e gata",
+            "body": "Consola dumneavoastră e deschisă. Trei pași pregătesc primul client: logoul, domeniul, apoi un client de test. Proba gratuită de {days} zile începe odată cu acel client, nu înainte.",
             "button": "Deschideți consola"
         },
         "trialStarted": {
             "heading": "Perioada de probă gratuită a început, {organization}",
             "body": "{organization} este deschisă timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu un spațiu de lucru pentru clienți, gratuit. Pe {date}, cardul dumneavoastră este debitat cu {amount} pe lună pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri înainte, anulați din Facturare în consolă: nu se percepe nimic.",
-            "button": "Deschideți consola"
+            "button": "Deschideți consola",
+            "headingClient": "{client} e gata",
+            "bodyClient": "{client} se deschide sub brandul dumneavoastră, gratuit {days} zile. Pe {date}, cardul este debitat cu {amount} pe lună pentru {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, fără taxe, apoi în fiecare lună până la anulare. Pentru a opri înainte, anulați din Facturare în consolă: nu se debitează nimic.",
+            "buttonClient": "Deschideți clientul"
         },
         "trialEnding": {
             "heading": "Perioada de probă gratuită se încheie mâine",
             "body": "Pe {date}, cardul dumneavoastră este debitat cu {amount} pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} ale {organization}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri, anulați din Facturare în consolă înainte de această dată.",
             "button": "Gestionați facturarea"
+        },
+        "firstPaymentFailed": {
+            "heading": "Clienți în pauză",
+            "body": "Proba gratuită pentru {organization} s-a încheiat și nu am putut debita {amount}. Plătiți factura și clienții revin imediat. Nu se pierde nimic.",
+            "button": "Plătiți factura"
         },
         "paymentFailed": {
             "heading": "Plata dumneavoastră a fost refuzată",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, gata de deschis",
-            "heading": "{organization} este la un pas distanță",
-            "body": "Ați ales {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} pentru {organization}. Începeți perioada de probă gratuită de {days} zile: astăzi nu se percepe nimic.",
-            "button": "Deschideți {organization}",
-            "footnote": "Formularul este completat, exact cum l-ați lăsat."
+            "heading": "Adăugați cardul pentru a porni {client}",
+            "body": "Ați creat clientul de test, apoi ați plecat la pasul cu cardul. Adăugați cardul și proba gratuită de {days} zile începe. Nu se debitează nimic înainte de final.",
+            "button": "Finalizați activarea",
+            "headingNoClient": "Creați primul client",
+            "bodyNoClient": "Proba gratuită de {days} zile pentru {organization} începe odată cu primul client. Nu se debitează nimic înainte de final.",
+            "buttonNoClient": "Creați primul client"
         },
         "lastCall": {
-            "preview": "Nu se percepe nimic în perioada de probă",
-            "heading": "Proba gratuită vă așteaptă încă",
-            "body": "{organization} și {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} sunt gata. Începeți astăzi perioada de probă gratuită de {days} zile: nu se percepe nimic înainte de sfârșitul ei.",
-            "button": "Începeți proba gratuită",
-            "footnote": "Vă scriem înainte de finalul probei."
+            "heading": "{client} este încă oprit",
+            "body": "Consola și brandul sunt salvate. Adăugați cardul și {client} pornește, gratuit {days} zile.",
+            "button": "Finalizați activarea",
+            "headingNoClient": "Proba gratuită vă așteaptă",
+            "bodyNoClient": "Creați primul client și proba gratuită de {days} zile pentru {organization} începe. Nu se debitează nimic înainte de final.",
+            "buttonNoClient": "Creați primul client"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "Încă {count} zile de probă gratuită pentru dumneavoastră",
         "body": "Credem că nu ați explorat încă tot potențialul {brand}. De aceea vă oferim încă {count} zile gratuit, ca să mai puteți încerca {brand}.",
         "button": "{count, plural, one {Adăugați încă # zi la proba mea} few {Adăugați încă # zile la proba mea} other {Adăugați încă # de zile la proba mea}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Alăturați-vă echipei {organization}",
+        "body": "<strong>{inviter}</strong> v-a adăugat în echipa <strong>{organization}</strong>. Împreună gestionați spațiile de lucru ale clienților: coworkerii AI, aplicațiile lor și cine le poate folosi.",
+        "bodyUnnamed": "Sunteți invitat în echipa <strong>{organization}</strong>. Împreună gestionați spațiile de lucru ale clienților: coworkerii AI, aplicațiile lor și cine le poate folosi.",
+        "private": "Clienții nu văd niciodată partea de echipă. Linkul este valabil 7 zile.",
+        "button": "Alăturați-vă {organization}"
     }
 }

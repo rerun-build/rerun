@@ -58,9 +58,10 @@
         "renewalReminder": "{daysLeft, plural, =1 {Pelan {brand} anda diperbaharui esok} other {Pelan {brand} anda diperbaharui dalam # hari}}",
         "organizationCreditOut": "{workspaceName} kehabisan kredit",
         "expertHireRequest": "{visitor} mahu bekerjasama dengan {expert}",
-        "organizationBillingWelcome": "{organization} sudah sedia di {brand}",
+        "organizationBillingWelcome": "{organization} sudah sedia: sediakan pelanggan pertama anda",
         "organizationBillingTrialStarted": "Percubaan percuma {organization} anda sudah bermula",
         "organizationBillingTrialEnding": "Percubaan percuma {organization} anda tamat esok",
+        "organizationBillingFirstPaymentFailed": "Bayar invois untuk mengaktifkan semula {organization}",
         "organizationBillingPaymentFailed": "Pembayaran ditolak untuk {organization}",
         "organizationBillingSuspended": "{organization} digantung",
         "organizationBillingDeletion": "{organization} dan ruang kerjanya dipadam pada {date}",
@@ -76,8 +77,8 @@
         "moreTime": "Perlu masa lagi? Ambil {count} hari tambahan",
         "cardAbandonedReminder": "Belum selesai? Kami ada hadiah untuk anda",
         "cardAbandonedCardless": "Percubaan percuma {brand} {days} hari, tanpa kad",
-        "organizationCheckoutReminder": "{organization} tinggal selangkah sahaja",
-        "organizationCheckoutLastCall": "Percubaan percuma {organization} {days} hari anda masih menunggu",
+        "organizationCheckoutReminder": "Selangkah lagi untuk {client}",
+        "organizationCheckoutLastCall": "Pelanggan percubaan anda {client} masih belum aktif",
         "pauseResuming": "{daysLeft, plural, =1 {Ruang kerja {brand} anda kembali esok} other {Ruang kerja {brand} anda kembali pada {date}}}",
         "switchToYearly": "Jimat {percent}% di {brand} dengan pelan tahunan",
         "referralInvite": "Beri rakan sebulan {brand}, anda pun dapat",
@@ -87,7 +88,12 @@
         "agencyWhiteLabelCancelled": "Sebelum anda pergi: mungkinkah {brand} White Label sesuai?",
         "trustpilotInvite": "Maklum balas anda tentang {brand} sangat membantu kami",
         "connectToolAny": "Sambungkan LinkedIn dan WhatsApp ke {brand} supaya coworker anda boleh bekerja di dalamnya",
-        "moreTimeLight": "Perlu masa lagi? Ambil {count} hari percubaan tambahan"
+        "moreTimeLight": "Perlu masa lagi? Ambil {count} hari percubaan tambahan",
+        "organizationTeamInvite": "{inviter} menjemput anda ke pasukan {organization}",
+        "organizationTeamInviteUnnamed": "Anda dijemput ke pasukan {organization}",
+        "organizationBillingTrialStartedClient": "{client} sudah sedia: percubaan percuma {days} hari anda telah bermula",
+        "organizationCheckoutReminderNoClient": "Pelanggan pertama di {organization} tinggal selangkah lagi",
+        "organizationCheckoutLastCallNoClient": "Percubaan percuma {days} hari {organization} masih menunggu"
     },
     "reasons": {
         "mine": "Anda memulakan pelaksanaan ini.",
@@ -344,19 +350,27 @@
     },
     "organizationBilling": {
         "welcome": {
-            "heading": "Selamat datang ke {brand}, {organization}",
-            "body": "Organisasi anda sudah dibuka, dengan ruang untuk {count, plural, other {# ruang kerja pelanggan}}. Tambah logo dan warna anda, sambungkan domain, jemput pasukan, kemudian buka pelanggan pertama anda.",
+            "heading": "{organization} sudah sedia",
+            "body": "Konsol anda sudah dibuka. Tiga langkah untuk menyediakan pelanggan pertama: logo, domain, kemudian pelanggan percubaan. Percubaan percuma {days} hari bermula dengan pelanggan itu, bukan sebelumnya.",
             "button": "Buka konsol anda"
         },
         "trialStarted": {
             "heading": "Percubaan percuma anda sudah bermula, {organization}",
             "body": "{organization} dibuka selama {days} hari dengan satu ruang kerja pelanggan, percuma. Pada {date} kad anda dicaj {amount} sebulan untuk {count, plural, other {# ruang kerja pelanggan}}, tidak termasuk cukai, kemudian setiap bulan sehingga anda batalkan. Untuk berhenti sebelum itu, batalkan dari Pengebilan dalam konsol anda: tiada caj dikenakan.",
-            "button": "Buka konsol anda"
+            "button": "Buka konsol anda",
+            "headingClient": "{client} sudah sedia",
+            "bodyClient": "{client} dibuka di bawah jenama anda, percuma selama {days} hari. Pada {date} kad anda dicaj {amount} sebulan untuk {count, plural, other {# ruang kerja pelanggan}}, tidak termasuk cukai, kemudian setiap bulan sehingga anda membatalkannya. Untuk berhenti sebelum itu, batalkan dari Pengebilan dalam konsol: tiada apa dicaj.",
+            "buttonClient": "Buka pelanggan"
         },
         "trialEnding": {
             "heading": "Percubaan percuma anda tamat esok",
             "body": "Pada {date} kad anda dicaj {amount} untuk {count, plural, other {# ruang kerja pelanggan}} {organization}, tidak termasuk cukai, kemudian setiap bulan sehingga anda batalkan. Untuk berhenti, batalkan dari Pengebilan dalam konsol anda sebelum itu.",
             "button": "Urus pengebilan"
+        },
+        "firstPaymentFailed": {
+            "heading": "Pelanggan anda dijeda",
+            "body": "Percubaan percuma {organization} telah tamat dan kami tidak dapat mengecaj {amount}. Bayar invois dan pelanggan anda kembali serta-merta. Tiada apa hilang.",
+            "button": "Bayar invois"
         },
         "paymentFailed": {
             "heading": "Pembayaran anda ditolak",
@@ -472,18 +486,20 @@
     },
     "organizationCheckoutAbandoned": {
         "reminder": {
-            "preview": "{count, plural, other {# ruang kerja pelanggan}}, sedia dibuka",
-            "heading": "{organization} tinggal selangkah sahaja",
-            "body": "Anda memilih {count, plural, other {# ruang kerja pelanggan}} untuk {organization}. Mulakan percubaan percuma {days} hari anda: tiada caj hari ini.",
-            "button": "Buka {organization}",
-            "footnote": "Borang sudah diisi, seperti anda tinggalkannya."
+            "heading": "Tambah kad untuk memulakan {client}",
+            "body": "Anda telah mencipta pelanggan percubaan, lalu berhenti di langkah kad. Tambah kad dan percubaan percuma {days} hari bermula. Tiada apa dicaj sebelum ia tamat.",
+            "button": "Selesaikan pengaktifan",
+            "headingNoClient": "Cipta pelanggan pertama anda",
+            "bodyNoClient": "Percubaan percuma {days} hari {organization} bermula dengan pelanggan pertama. Tiada apa dicaj sebelum ia tamat.",
+            "buttonNoClient": "Cipta pelanggan pertama"
         },
         "lastCall": {
-            "preview": "Tiada caj sebelum percubaan tamat",
-            "heading": "Percubaan percuma anda masih menunggu",
-            "body": "{organization} dan {count, plural, other {# ruang kerja pelanggan}} sudah sedia. Mulakan percubaan percuma {days} hari anda hari ini: tiada caj sebelum ia tamat.",
-            "button": "Mulakan percubaan percuma",
-            "footnote": "Kami e-mel sebelum percubaan tamat."
+            "heading": "{client} masih belum aktif",
+            "body": "Konsol dan jenama anda disimpan. Tambah kad dan {client} bermula, percuma selama {days} hari.",
+            "button": "Selesaikan pengaktifan",
+            "headingNoClient": "Percubaan percuma anda masih menunggu",
+            "bodyNoClient": "Cipta pelanggan pertama dan percubaan percuma {days} hari {organization} bermula. Tiada apa dicaj sebelum ia tamat.",
+            "buttonNoClient": "Cipta pelanggan pertama"
         }
     },
     "pauseResuming": {
@@ -575,5 +591,12 @@
         "heading": "{count} hari percubaan percuma tambahan untuk anda",
         "body": "Kami rasa anda belum meneroka sepenuhnya potensi {brand}. Sebab itu kami memberi anda {count} hari lagi secara percuma, supaya anda boleh mencuba {brand} dengan lebih lanjut.",
         "button": "{count, plural, other {Tambah # hari lagi pada percubaan saya}}"
+    },
+    "organizationTeamInvite": {
+        "heading": "Sertai pasukan {organization}",
+        "body": "<strong>{inviter}</strong> menambah anda ke pasukan <strong>{organization}</strong>. Bersama-sama anda mengurus ruang kerja pelanggan: coworker AI, aplikasi dan siapa boleh menggunakannya.",
+        "bodyUnnamed": "Anda dijemput ke pasukan <strong>{organization}</strong>. Bersama-sama anda mengurus ruang kerja pelanggan: coworker AI, aplikasi dan siapa boleh menggunakannya.",
+        "private": "Pelanggan tidak pernah melihat bahagian pasukan. Pautan ini sah selama 7 hari.",
+        "button": "Sertai {organization}"
     }
 }

@@ -193,14 +193,14 @@
         "step": "Passo {number}",
         "steps": {
             "brand": {
-                "first": "<b>Inizia la prova</b> e configurala <b>col tuo marchio.</b>",
+                "first": "<b>Apri la tua console</b> e configurala <b>con il tuo marchio.</b>",
                 "second": "O lascia che <b>Claude</b> o <b>ChatGPT</b> facciano il setup.",
-                "alt": "Console Rerun alla prima visita: una checklist per marchio, dominio e primo workspace, con una scheda per farlo fare al tuo agente"
+                "alt": "Primi passi nella console Rerun: i passaggi per impostare il marchio, collegare il dominio e attivare il primo cliente, poi una scheda per farlo fare alla tua app IA"
             },
             "client": {
                 "first": "<b>Accogli il primo cliente.</b>",
                 "second": "Crea il suo workspace e <b>invitalo</b> con un clic.",
-                "alt": "Nuovo workspace cliente per uno studio dentistico nella console Rerun, con l’email dell’admin, poi l’email di invito Join Dental clinic"
+                "alt": "Nuovo cliente nella console Rerun: Studio dentistico inserito con l’email della prima persona, poi il cliente pronto da aprire"
             },
             "agents": {
                 "first": "<b>Crea i suoi agenti,</b> o installa <b>i tuoi template.</b>",
@@ -278,7 +278,7 @@
             },
             "oneClient": {
                 "question": "Posso iniziare con un cliente?",
-                "answer": "In prova sì: {days} giorni con {trialWorkspaces, plural, one {# workspace cliente} other {# workspace clienti}}, con carta, {free} oggi. Dopo, il piano parte da {min} workspace clienti, anche se ne usi meno. Disdici prima della fine e non paghi nulla."
+                "answer": "Per la prova, sì: {days} giorni con {trialWorkspaces, plural, one {# workspace cliente} other {# workspace clienti}}, {free} oggi. Apri la console senza carta e ne aggiungi una quando attivi quel cliente. Poi il piano parte da {min} workspace clienti, anche se ne usi meno. Annulla prima della fine e non paghi nulla."
             },
             "ai": {
                 "question": "Chi paga l’AI?",
@@ -336,7 +336,7 @@
             },
             "listed": {
                 "question": "Avrò un profilo sulla pagina Rerun Experts?",
-                "answer": "Sì, quando il piano è pagato: scrivici e mettiamo il tuo profilo nella directory Expert, dove i clienti ti mandano progetti via email. La prova gratuita non lo include, e resta online finché paghi."
+                "answer": "Sì, una volta pagato il piano. Scrivi il tuo profilo nella console e compare nella directory degli esperti, dove i clienti ti inviano i progetti via email. Puoi inviarlo già durante la prova gratuita: è online dal primo pagamento, finché paghi."
             }
         }
     },
