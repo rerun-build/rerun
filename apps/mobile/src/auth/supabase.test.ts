@@ -20,6 +20,7 @@ jest.mock('@supabase/supabase-js', () => {
     }
 })
 jest.mock('@/auth/secure-storage', () => ({ secureStorage: {} }))
+jest.mock('@/lib/analytics', () => ({ track: jest.fn() }))
 jest.mock('@/config/environment', () => ({ environment: { supabaseUrl: 'http://127.0.0.1:54321', supabasePublishableKey: 'key' } }))
 
 const { authListeners } = jest.requireMock<{ authListeners: AuthListener[] }>('@supabase/supabase-js')

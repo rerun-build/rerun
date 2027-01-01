@@ -4,11 +4,13 @@ import { createClient } from '@supabase/supabase-js'
 import { AppState } from 'react-native'
 
 import { AUTH_FLOW_TYPE } from '@/auth/auth-flow'
+import { refreshFetch } from '@/auth/refresh-fetch'
 import { secureStorage } from '@/auth/secure-storage'
 import { environment } from '@/config/environment'
 
 export const supabase = createClient<Database>(environment.supabaseUrl, environment.supabasePublishableKey, {
     auth: { storage: secureStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, flowType: AUTH_FLOW_TYPE },
+    global: { fetch: refreshFetch((input, init) => fetch(input, init)) },
 })
 
 // supabase-js hands Realtime a new token on SIGNED_IN and TOKEN_REFRESHED only. A session raised to

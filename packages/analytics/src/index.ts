@@ -298,6 +298,9 @@ export interface AnalyticsEventMap {
     // A provider sign-in that came back failed. Supabase sends these returns to `/`, not to
     // `/auth/callback`: `bad_oauth_state` is a state older than its five minutes.
     oauth_sign_in_failed: { code: string; provider: SignupMethod | null }
+    // The mobile app asked Supabase for a fresh session and got something else. `refused` signs the person
+    // out, `retried` keeps them in and asks again. Once per answer and per launch (RER-2106).
+    session_refresh_failed: { outcome: 'refused' | 'retried'; status: number; code: string | null }
     signup_field_error: { field: string; error_type: string }
     email_verification_sent: Record<string, never>
     // A "Send code" by email that sent nothing, the counterpart of `phone_verification_failed`:
