@@ -37,8 +37,11 @@ import { SkeletonRows } from '@/components/ui/skeleton'
 import { useBoardStore } from '@/stores/board.store'
 import { RoutineList } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { bestEffort, nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
+import { bestEffort, nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTask, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
 import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptNotifyToggle, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
+import { RoutineTaskFields } from '@/components/teach/RoutineTaskFields'
+import { valuesFor } from '@/components/teach/taught-step'
+import { useTaughtTasks } from '@/hooks/useTaughtTasks'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -137,7 +140,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
 
     const openEditor = (routine: WorkspaceRoutine) => setView({ mode: 'edit', slug: routine.slug })
     const placeOf = (routine: WorkspaceRoutine) => {
-        if (routine.kind !== 'script') return undefined
+        if (routine.kind !== 'script' || routine.runsTask) return undefined
         if (!routine.runsOn) return tPlace('workspaceMachine')
         // Unread, the list would call every computer unlinked.
         if (!computers) return undefined
@@ -177,7 +180,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
                         onRename={list.rename}
                         onCancelRename={list.cancelRename}
                         renderMenu={routine => <RoutineMenu routine={routine} canRename={list.canRename && canManage} onRename={() => list.startRename(routine)} onEdit={() => openEditor(routine)} onRunNow={() => list.runNow(routine)} />}
-                        renderLeading={routine => (routine.kind === 'script' ? <ScriptGlyph /> : <CoworkerGlyph agentId={agentId} />)}
+                        renderLeading={routine => (routine.kind === 'script' ? <ScriptGlyph task={routine.runsTask} /> : <CoworkerGlyph agentId={agentId} />)}
                         renderFooter={routine =>
                             routine.kind === 'script' ? <ScriptOutcomeFooter outcome={outcomes[outcomeKey('schedule', routine.slug)]} /> : <TaskOutcomeFooter outcome={outcomes[outcomeKey('schedule', routine.slug)]} lastStartedAt={routine.lastRunAt} />
                         }
@@ -205,6 +208,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const t = useTranslations('agent.agentPanelScheduled.editor')
     const tScript = useTranslations('agent.agentPanelScheduled.script')
     const tErrors = useTranslations('errors')
+    const tTeach = useTranslations('desktop.teach')
     const errorText = useErrorText()
     const isEdit = !!slug
     const { pick, setPick, availableGroups, providerFor, agentModel, smartRoutingAvailable } = useRunModel(agentId)
@@ -226,8 +230,12 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const [body, setBody] = useState('')
     // The instruction and the command are kept apart, so switching back and forth loses neither.
     const [command, setCommand] = useState('')
-    const [kind, setKind] = useState<ScheduleKind>('instruction')
+    const [kind, setKind] = useState<ScheduleKind | 'task'>('instruction')
     const [script, setScript] = useState<ScriptDraft>(newScriptDraft)
+    const [task, setTask] = useState<RoutineTask | null>(null)
+    const shown = useTaughtTasks(agentId)
+    const savedTasks = useMemo(() => (shown.data ?? []).filter(each => each.saved), [shown.data])
+    const taskVersion = savedTasks.find(each => each.slug === task?.slug)?.saved
     const [saving, setSaving] = useState(false)
     const [deleting, setDeleting] = useState(false)
     const [testing, setTesting] = useState(false)
@@ -264,8 +272,12 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                     setEnabled(s.enabled ?? true)
                     setSavedEnabled(s.enabled ?? true)
                     setPick({ connectionId: s.connectionId ?? null, model: s.model, smartRoute: s.smartRoute })
-                    setKind(s.kind)
-                    if (s.kind === 'script') {
+                    setKind(s.script?.task ? 'task' : s.kind)
+                    if (s.script?.task) {
+                        const { task: runs, ...settings } = s.script
+                        setTask(runs)
+                        setScript(settings)
+                    } else if (s.kind === 'script') {
                         setCommand(s.body ?? '')
                         setScript(s.script ?? newScriptDraft())
                     } else setBody(s.body ?? '')
@@ -306,7 +318,8 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
               ? { cron: timing.cron.trim(), runAt: undefined, everyWeeks: timing.everyWeeks ?? 1, weeksFrom: timing.weeksFrom }
               : { runAt: runAtIso(timing.runAtLocal, timezone) ?? '', cron: undefined }
         // A script runs no model: it carries its command and its settings instead.
-        const run = kind === 'script' ? { kind, script, body: command, connectionId: null, provider: null, model: null } : { kind, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
+        const withoutModel = { kind: 'script' as const, connectionId: null, provider: null, model: null }
+        const run = kind === 'task' && task && taskVersion ? { ...withoutModel, script: { ...script, runsOn: null, task: { slug: task.slug, values: valuesFor(taskVersion, task.values) } }, body: '' } : kind === 'script' ? { ...withoutModel, script, body: command } : { kind: 'instruction' as const, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
         const result = isEdit
             ? await updateScheduleAction(agentId, slug!, { name: canRename ? name.trim() : undefined, description, timezone: timezone.trim() || undefined, enabled, ...run, ...scheduling })
             : await createScheduleAction(agentId, { name, description, timezone: timezone.trim() || undefined, ...run, ...scheduling })
@@ -314,7 +327,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
         if (result.success) useBoardStore.getState().requestSchedulesRefresh()
         if (result.success) onDone()
         else setError(errorText(result, t('saveFailed')))
-    }, [agentId, slug, isEdit, canRename, name, description, timing, retimed, timezone, enabled, pick, body, command, kind, script, onDone, providerFor, t, errorText])
+    }, [agentId, slug, isEdit, canRename, name, description, timing, retimed, timezone, enabled, pick, body, command, kind, script, task, taskVersion, onDone, providerFor, t, errorText])
 
     const handleTest = useCallback(async () => {
         if (!slug) return
@@ -327,7 +340,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 return
             }
             if (!result.sessionId) {
-                onShowHistory?.(kind === 'script')
+                onShowHistory?.(kind !== 'instruction')
                 return
             }
             const title = name.trim() || slug
@@ -358,8 +371,10 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
         )
     }
 
-    const isScript = kind === 'script'
-    const canSave = name.trim() && (isScript ? command.trim() : body.trim()) && (timing.mode === 'cron' ? timing.cron.trim() : !retimed || nextRunOf(timing, timezone, now))
+    const isScript = kind !== 'instruction'
+    const problem = error ?? (kind === 'task' && shown.data && !taskVersion ? tErrors('taughtTaskGone') : null)
+    const runs = { instruction: body.trim(), script: command.trim(), task: taskVersion }[kind]
+    const canSave = name.trim() && runs && (timing.mode === 'cron' ? timing.cron.trim() : !retimed || nextRunOf(timing, timezone, now))
     // Mirrors the engine, which refuses a manual run of a task still paused for the install: that run
     // would get the install prompt and ask its questions a second time.
     const waitingForSetup = setup.pending && !savedEnabled
@@ -374,7 +389,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 )}
             </PanelEditorHeader>
             <PanelEditorBody>
-                {error && <p className="text-xs text-destructive">{error}</p>}
+                {problem && <p className="text-xs text-destructive">{problem}</p>}
                 {slug && isScript && onShowHistory && <ScriptLastRunCard agentId={agentId} slug={slug} onShowHistory={() => onShowHistory(true)} />}
                 <Input label={t('name')} helperText={isEdit && !canRename ? t('nameLockedHelper') : undefined} hideRequired value={name} onChange={e => setName(e.target.value)} disabled={!canManage || (isEdit && !canRename)} maxLength={120} placeholder={t('namePlaceholder')} className="h-8 text-sm" />
                 <Input label={t('description')} hideRequired value={description} onChange={e => setDescription(e.target.value)} disabled={!canManage} placeholder={t('descriptionPlaceholder')} className="h-8 text-sm" />
@@ -387,7 +402,20 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
 
                 {isScript ? (
                     <>
-                        <ScriptFields script={script} onScript={setScript} command={command} onCommand={setCommand} disabled={!canManage} onInstructionInstead={() => setKind('instruction')} />
+                        {kind === 'script' ? (
+                            <ScriptFields script={script} onScript={setScript} command={command} onCommand={setCommand} disabled={!canManage} onInstructionInstead={() => setKind('instruction')} />
+                        ) : (
+                            <>
+                                {shown.data ? (
+                                    savedTasks.length > 0 && <RoutineTaskFields tasks={savedTasks} slug={task?.slug ?? ''} values={task?.values ?? {}} onChange={setTask} disabled={!canManage} />
+                                ) : shown.error ? (
+                                    <ReadError error={shown.error} onRetry={shown.retry} />
+                                ) : (
+                                    <SkeletonRows rows={2} />
+                                )}
+                                <ModeLink label={tScript('instructionInstead')} onClick={() => setKind('instruction')} disabled={!canManage} />
+                            </>
+                        )}
                         <PanelList>
                             <ScriptNotifyToggle script={script} onScript={setScript} disabled={!canManage} />
                             {isEdit && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
@@ -408,6 +436,16 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                         <TooltipDisabledReason reason={canScript === false ? tErrors('scriptRoutineNeedsUpdate') : undefined} className="self-start">
                             <ModeLink label={tScript('runInstead')} onClick={() => setKind('script')} disabled={!canManage || canScript !== true} />
                         </TooltipDisabledReason>
+                        {savedTasks.length > 0 && (
+                            <ModeLink
+                                label={tTeach('taskInstead')}
+                                onClick={() => {
+                                    setKind('task')
+                                    setTask(current => current ?? { slug: savedTasks[0]!.slug, values: {} })
+                                }}
+                                disabled={!canManage}
+                            />
+                        )}
                     </>
                 )}
 

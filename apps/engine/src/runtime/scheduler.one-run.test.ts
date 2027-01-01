@@ -196,6 +196,19 @@ describe('one run of a routine at a time', () => {
         expect(state.scriptRuns.map(run => run.slug)).toEqual(['sync'])
     })
 
+    // It runs in the coworker's browser, on the one screen a live run may be using.
+    it('holds a routine that runs a shown task until the coworker is free', async () => {
+        const task = schedule('weekly-entry', { kind: 'script', script: { runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures', task: { slug: 'create', values: {} } } })
+        const { registerRunAbort, unregisterRunAbort } = await import('./run-control.js')
+        registerRunAbort('chat-run', 'on')
+        await expect(fireSchedule('on', task)).rejects.toMatchObject({ code: 'coworker_busy' })
+        await expect(fireSchedule('on', task, { manual: true })).rejects.toThrow('is using its screen')
+        expect(state.markFired).not.toHaveBeenCalled()
+        unregisterRunAbort('chat-run')
+        await fireSchedule('on', task)
+        expect(state.scriptRuns.map(run => run.slug)).toEqual(['weekly-entry'])
+    })
+
     it('wakes the Chief of Staff once for a promise however many ticks it takes', async () => {
         state.agents.foreman = { id: 'foreman', config: { enabled: true, kind: 'foreman' } }
         const release = holdStartOf('come-back')

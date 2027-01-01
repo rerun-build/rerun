@@ -27,7 +27,9 @@ const runModel = vi.hoisted(() => ({ pick: { connectionId: null, model: null }, 
 vi.mock('@/components/agent/RunModelField', () => ({ RunModelField: () => null, useRunModel: () => runModel }))
 vi.mock('@/components/agent/TaskNotifyField', () => ({ TaskNotifyField: () => null }))
 vi.mock('@/components/agent/TaskOutcomeFooter', () => ({ TaskOutcomeFooter: () => null }))
-vi.mock('@/components/agent/ScriptRoutine', () => ({ ModeLink: () => null, newScriptDraft: () => null, ScriptFields: () => null, ScriptGlyph: () => null, ScriptNotifyToggle: () => null, ScriptLastRunCard: () => null, ScriptOutcomeFooter: () => null, ScriptRunHistory: () => null }))
+vi.mock('@/components/agent/ScriptRoutine', () => ({ ModeLink: ({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) => h('button', { type: 'button', onClick, disabled }, label), newScriptDraft: () => ({ runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures' }), ScriptFields: () => null, ScriptGlyph: () => null, ScriptNotifyToggle: () => null, ScriptLastRunCard: () => null, ScriptOutcomeFooter: () => null, ScriptRunHistory: () => null }))
+const shown = vi.hoisted(() => ({ tasks: null as unknown }))
+vi.mock('@/hooks/useTaughtTasks', () => ({ useTaughtTasks: () => ({ data: shown.tasks, error: null, loading: false, retry: () => {}, update: () => {} }) }))
 vi.mock('@/components/agent/TimezoneCombobox', () => ({ TimezoneCombobox: ({ value }: { value: string }) => h('output', { 'data-zone': value }) }))
 vi.mock('@/components/routines/RoutineMenu', () => ({ RoutineMenu: () => null }))
 vi.mock('@/components/routines/useRoutines', () => ({ useRoutines: () => ({ routines: null, reload: () => {} }) }))
@@ -96,6 +98,7 @@ async function saved() {
 beforeEach(() => {
     actions.update.mockReset().mockResolvedValue({ success: true })
     actions.parse.mockReset()
+    shown.tasks = null
 })
 afterEach(() => {
     act(() => root.unmount())
@@ -174,5 +177,41 @@ describe('the time of a routine', () => {
     it('shows no next run for a cron with no zone of its own', async () => {
         await open({ cron: '0 8 * * *', timezone: null })
         expect(container.textContent).not.toContain('Next run')
+    })
+})
+
+describe('a routine that runs a shown task', () => {
+    const version = { changing: ['s2'], steps: [{ id: 's1', kind: 'open', target: 'site.example', url: 'https://site.example' }, { id: 's2', kind: 'fill', target: 'Name', value: 'Alex' }, { id: 's3', kind: 'fill', target: 'Team', value: 'Sales' }] }
+    const task = { slug: 'create', name: 'Create', saved: version, draft: null, createdAt: '', updatedAt: '' }
+    const script = { runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures' } as const
+
+    it('is offered only once the coworker has a saved task', async () => {
+        shown.tasks = [{ ...task, saved: null, draft: version }]
+        await open({ cron: '0 8 * * *' })
+        expect(container.textContent).not.toContain('Run a task you showed instead')
+    })
+
+    it('replaces the instruction, with the value of each field that changes', async () => {
+        shown.tasks = [task]
+        await open({ cron: '0 8 * * *' })
+        await press('Run a task you showed instead')
+        expect(container.querySelector('input[value="Sales"]')).toBeNull()
+        await type('input[value="Alex"]', 'Sam')
+        expect(await saved()).toMatchObject({ kind: 'script', body: '', model: null, script: { ...script, task: { slug: 'create', values: { Name: 'Sam' } } } })
+    })
+
+    it('opens on the values it has, and goes back to an instruction', async () => {
+        shown.tasks = [task]
+        await open({ cron: '0 8 * * *', kind: 'script', body: 'exit 1', script: { ...script, task: { slug: 'create', values: { Name: 'Kim' } } } })
+        expect(container.querySelector('input[value="Kim"]')).not.toBeNull()
+        await press('Write an instruction instead')
+        expect(button('Save changes').hasAttribute('disabled')).toBe(true)
+    })
+
+    it('says so when its task was deleted, and is not saved as it is', async () => {
+        shown.tasks = []
+        await open({ cron: '0 8 * * *', kind: 'script', body: 'exit 1', script: { ...script, task: { slug: 'create', values: {} } } })
+        expect(container.textContent).toContain('This task no longer exists.')
+        expect(button('Save changes').hasAttribute('disabled')).toBe(true)
     })
 })

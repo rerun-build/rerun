@@ -587,6 +587,54 @@
                             }
                         },
                         "description": "A shell command run as it is, with no model and no credit, for a fixed job that needs no judgement (a script, a backup, a sync) on the coworker whose files it runs; the team hears only of a failure."
+                    },
+                    "task": {
+                        "type": "object",
+                        "properties": {
+                            "timeoutMinutes": {
+                                "description": "Stopped after this long and counted as failed (exit 124): 1, 5, 15, 60. Default 5.",
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                            },
+                            "notifyOnSuccess": {
+                                "description": "Also notify the team when it succeeds. Left out, they hear only of a failure.",
+                                "type": "boolean"
+                            },
+                            "slug": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200,
+                                "description": "The task, by its slug."
+                            },
+                            "values": {
+                                "description": "What to put at every run in each field that changes, a date in full with its year. Left out on an update, they stay as they were.",
+                                "maxItems": 300,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "field": {
+                                            "type": "string",
+                                            "maxLength": 320,
+                                            "description": "The name of the field."
+                                        },
+                                        "value": {
+                                            "type": "string",
+                                            "maxLength": 20000
+                                        }
+                                    },
+                                    "required": [
+                                        "field",
+                                        "value"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "slug"
+                        ],
+                        "description": "Run a task the user showed this coworker on its screen, in its browser, as it was shown, with no model and no credit. Leave `body`, `script`, `model`, `connectionId` and `effort` out. It sends for real at every run, with the same values, and stops with a failure the team hears of at the first step the site does not allow. A value nobody gave you is asked for, never made up. On an update, it changes the values and the settings of a task that already runs one."
                     }
                 },
                 "required": [

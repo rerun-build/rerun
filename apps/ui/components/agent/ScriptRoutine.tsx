@@ -19,7 +19,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { ComputerSelect } from '@/components/computers/ComputerSelect'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import type { EngineRun } from '@/lib/engine/types'
-import { CalendarClockIcon, ChevronRightIcon, TerminalIcon, TimerIcon } from '@/lib/icons'
+import { CalendarClockIcon, ChevronRightIcon, GraduationCapIcon, TerminalIcon, TimerIcon } from '@/lib/icons'
 import type { TaskOutcome } from '@/lib/schedules/outcomes'
 import { cn } from '@/lib/utils'
 
@@ -47,10 +47,11 @@ function RunStatusIcon({ run }: { run: RunEnd }) {
     return <GlassStatus tone="success" />
 }
 
-export function ScriptGlyph() {
+export function ScriptGlyph({ task = false }: { task?: boolean }) {
+    const Icon = task ? GraduationCapIcon : TerminalIcon
     return (
         <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-            <TerminalIcon className="size-3.5" />
+            <Icon className="size-3.5" />
         </span>
     )
 }

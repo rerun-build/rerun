@@ -1,8 +1,9 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import matter from 'gray-matter'
-import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, everyWeeksOf, isValidWeeksFrom, providerSchema, scheduleScriptSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
+import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, everyWeeksOf, isValidWeeksFrom, providerSchema, routineTaskSchema, scheduleScriptSchema, TASK_ROUTINE_COMMAND, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
 import { parseFrontmatter } from '../lib/frontmatter.js'
 import { firstWeekOf } from './cron.js'
 import { scheduleFile, schedulesDir } from '../config/paths.js'
@@ -88,7 +89,8 @@ function toScript(data: Record<string, unknown>): ScheduleScript {
         const parsed = shape[key].safeParse(value ?? undefined)
         return (parsed.success ? parsed.data : shape[key].parse(undefined)) as ScheduleScript[K]
     }
-    return { runsOn: field('runsOn', str(data.runsOn)), folder: field('folder', data.folder), timeoutSec: field('timeoutSec', data.timeoutSec), notify: field('notify', data.notify) }
+    const task = routineTaskSchema.safeParse(data.task)
+    return { runsOn: field('runsOn', str(data.runsOn)), folder: field('folder', data.folder), timeoutSec: field('timeoutSec', data.timeoutSec), notify: field('notify', data.notify), ...(task.success ? { task: task.data } : {}) }
 }
 
 // A script runs no model and is never a check-in: whatever an older file or a caller says about those
@@ -96,7 +98,8 @@ function toScript(data: Record<string, unknown>): ScheduleScript {
 function normalized(schedule: Schedule): Schedule {
     const timed = withWeeks(schedule)
     if (timed.kind !== 'script') return { ...timed, script: null }
-    return { ...timed, script: timed.script ?? scheduleScriptSchema.parse({}), connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, conversationId: null }
+    const script = timed.script ?? scheduleScriptSchema.parse({})
+    return { ...timed, script, body: script.task ? TASK_ROUTINE_COMMAND : timed.body, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, conversationId: null }
 }
 
 // A cadence belongs to a cron: a one-off, or an interval of one week, keeps neither field.
@@ -190,10 +193,20 @@ function serialize(schedule: Schedule): string {
         ...(schedule.checkIn ? { checkIn: true } : {}),
         ...(schedule.conversationId ? { conversation: schedule.conversationId } : {}),
         ...(schedule.kind === 'script' && schedule.script
-            ? { kind: 'script', runsOn: schedule.script.runsOn, folder: schedule.script.folder, timeoutSec: schedule.script.timeoutSec, notify: schedule.script.notify }
+            ? { kind: 'script', runsOn: schedule.script.runsOn, folder: schedule.script.folder, timeoutSec: schedule.script.timeoutSec, notify: schedule.script.notify, ...(schedule.script.task ? { task: schedule.script.task } : {}) }
             : {}),
         createdAt: schedule.createdAt,
     })
+}
+
+// How a list tells it from an instruction, the kind most routines are.
+export const routineKindText = ({ kind, script }: Pick<Schedule, 'kind' | 'script'>): string => (script?.task ? `shown task ${script.task.slug}, ` : kind === 'script' ? 'script, ' : '')
+
+// What an export carries of a routine that runs a shown task: not the values its owner gives it, which the copy
+// asks for again. Null for any other routine, which travels as it is.
+export function scheduleForArchive(schedule: Schedule): string | null {
+    const { script } = schedule
+    return script?.task ? serialize({ ...schedule, script: { ...script, task: { ...script.task, values: {} } } }) : null
 }
 
 export function scheduleExists(agentId: string, slug: string): boolean {
@@ -341,7 +354,7 @@ export async function deleteFiredOneOff(agentId: string, fired: Schedule, firedA
     return withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
         if (!current.runAt || current.cron || current.enabled || current.lastRunAt !== firedAt) return false
-        if (current.runAt !== fired.runAt || current.body !== fired.body) return false
+        if (current.runAt !== fired.runAt || current.body !== fired.body || !isDeepStrictEqual(current.script?.task, fired.script?.task)) return false
         await rm(scheduleFile(agentId, slug), { force: true })
         return true
     })

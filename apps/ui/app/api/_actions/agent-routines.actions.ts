@@ -12,6 +12,7 @@ import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.ser
 import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import {
+    EngineRequestError,
     type ScheduleCreateParams,
     type ScheduleUpdateParams,
     type TriggerCreateParams,
@@ -24,6 +25,7 @@ import {
     supportsForemanCoworker,
     supportsScheduleRename,
     supportsScriptRoutines,
+    supportsTaskRoutines,
     supportsScheduleWeeks,
     supportsTriggerJwt,
     listRuns as engineListRuns,
@@ -35,8 +37,8 @@ import {
 import { type ParsedSchedule, parseSchedule } from '@/lib/ai/parse-schedule'
 import type { EngineConnection, EngineRun, EngineSchedule, EngineTrigger } from '@/lib/engine/types'
 import { isSetupPending } from '@/lib/engine/setup-pending'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
-import { refusal, refusalOf, type ActionRefusal, type SuccessResult } from '@/lib/i18n/action-error'
+import { FOREMAN_AGENT_ID, isRecord } from '@rerun/contracts'
+import { refusal, refusalOf, type ActionRefusal, type ErrorCode, type SuccessResult } from '@/lib/i18n/action-error'
 import { nextRunAt } from '@/lib/schedules/cron'
 import { latestOutcomes, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -52,6 +54,8 @@ import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 export type WorkspaceRoutine = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'everyWeeks' | 'weeksFrom' | 'enabled' | 'lastRunAt' | 'kind'> & {
     // The linked computer a script routine runs on, null on the workspace machine or for an instruction.
     runsOn: string | null
+    // A routine that runs a task its coworker was shown.
+    runsTask: boolean
     agentId: string
     nextRunAt: string | null
     runningSince: string | null
@@ -121,6 +125,7 @@ async function routinesOf(conn: EngineConnection, agentId: string, engineAgentId
         lastRunAt: schedule.lastRunAt,
         kind: schedule.kind,
         runsOn: schedule.script?.runsOn ?? null,
+        runsTask: !!schedule.script?.task,
         nextRunAt: nextRunAt(schedule, now),
         runningSince: scheduledRuns.find(run => run.triggerSlug === schedule.slug)?.startedAt ?? null,
         setupPending,
@@ -155,6 +160,20 @@ export async function supportsScriptRoutinesAction(agentId: string): Promise<boo
     }
 }
 
+// An engine older than the kind of routine asked for would run something else in its place.
+async function runsRoutinesOf(conn: EngineConnection, { kind, script }: Pick<ScheduleUpdateParams, 'kind' | 'script'>): Promise<boolean> {
+    if (script?.task) return supportsTaskRoutines(conn)
+    return kind !== 'script' || supportsScriptRoutines(conn)
+}
+
+function routineRefusalOf(err: unknown, fallback: ErrorCode, { script }: Pick<ScheduleUpdateParams, 'script'> = {}): ActionRefusal {
+    if (err instanceof EngineRequestError) {
+        if (script?.task && err.status === 400) return refusal('taughtTaskChanged')
+        if (isRecord(err.body) && err.body.code === 'screen_busy') return refusal('coworkerScreenBusy')
+    }
+    return refusalOf(err, fallback)
+}
+
 async function followAsCaller(agentId: string): Promise<void> {
     const { user, workspace, membership } = await getServerSession()
     if (user && workspace) await followCoworker(participantIdOf({ userId: user.id, organizationStaff: membership?.organization_staff }), workspace.id, agentId)
@@ -169,13 +188,13 @@ export async function createScheduleAction(agentId: string, input: ScheduleCreat
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
-        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (!(await runsRoutinesOf(conn, input))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
         if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
         const schedule = await engineCreateSchedule(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
         return { success: true, schedule }
     } catch (err) {
-        return { success: false, ...refusalOf(err, 'createScheduleFailed') }
+        return { success: false, ...routineRefusalOf(err, 'createScheduleFailed', input) }
     }
 }
 
@@ -183,14 +202,14 @@ export async function updateScheduleAction(agentId: string, slug: string, input:
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
-        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (!(await runsRoutinesOf(conn, input))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
         if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
         const patch = await withAutomationRoute(conn, engineAgentId, input)
         const schedule = await engineUpdateSchedule(conn, engineAgentId, slug, patch)
         if (renameDropped(patch.name, schedule)) return { success: false, ...refusal('renameRoutineNeedsUpdate') }
         return { success: true, schedule }
     } catch (err) {
-        return { success: false, ...refusalOf(err, 'updateScheduleFailed') }
+        return { success: false, ...routineRefusalOf(err, 'updateScheduleFailed', input) }
     }
 }
 
@@ -210,7 +229,7 @@ export async function testScheduleAction(agentId: string, slug: string): Promise
         const { runId, sessionId } = await engineRunScheduleNow(conn, engineAgentId, slug)
         return { success: true, runId, sessionId }
     } catch (err) {
-        return { success: false, ...refusalOf(err, 'runScheduleFailed') }
+        return { success: false, ...routineRefusalOf(err, 'runScheduleFailed') }
     }
 }
 

@@ -1,11 +1,12 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { engineSlug, agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
-import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
+import { engineSlug, agentScriptInputSchema, agentTaskInputSchema, providerSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type AgentTaskInput, type ScheduleScript } from '@rerun/contracts'
+import { deleteSchedule, listSchedules, readSchedule, routineKindText, scheduleExists, updateScheduleAt, writeSchedule, type Schedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
 import { computerSettingsRefusal, coworkerView } from '../../remote/policy.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
+import { routineTaskRefusal } from '../../schedules/task-routine.js'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { refusedCommand } from '../../remote/command-policy.js'
 import { listComputerViews } from '../../remote/registry.js'
@@ -55,6 +56,20 @@ const checkInCreateInput = createInput.pick({ name: true, description: true, bod
 const foremanCreateInput = createInput.extend({
     checkIn: z.boolean().optional().describe('true for a promise to come back to something: when it fires you wake in a check-in, which only reads, and you write to the person only if there is something to say. The body says what you will look at and for whom.'),
 })
+
+const TASK_INPUT = agentTaskInputSchema
+    .optional()
+    .describe('Run a task the user showed you, in your browser, with no model and no credit, instead of an instruction: leave body empty. It sends for real at every run, with the same values, and stops with a failure the team hears of at the first step the site does not allow. A value you were not given is asked for, never made up.')
+
+type Runs = 'is an instruction' | 'runs a command' | 'runs a shown task'
+const runsOf = ({ kind, script }: Pick<Schedule, 'kind' | 'script'>): Runs => (script?.task ? 'runs a shown task' : kind === 'script' ? 'runs a command' : 'is an instruction')
+
+async function settledTask(agentId: string, input: AgentTaskInput, current: ScheduleScript | null): Promise<{ script: ScheduleScript } | { refusal: string }> {
+    const script = scriptOfTaskInput(input, current)
+    if ('error' in script) return { refusal: `${script.error}; nothing changed.` }
+    const refused = script.task ? await routineTaskRefusal(agentId, script.task) : null
+    return refused ? { refusal: `${refused} Nothing changed.` } : { script }
+}
 
 // A script runs what the coworker could run itself: its own shell on the workspace machine, its
 // tools of a linked computer there, where the owner's settings still decide at each run.
@@ -108,12 +123,15 @@ async function computerLabel(runsOn: string): Promise<string> {
 }
 
 // `checkInsOnly`: the organization switched routines off, and the Chief of Staff still keeps its
-// promises to come back to something. It reads its routines and creates nothing else.
-export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { checkInsOnly?: boolean } = {}): ToolSet {
+// promises to come back to something. It reads its routines and creates nothing else. `runsTasks`: the user
+// showed it a task a routine can run.
+export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks = false }: { checkInsOnly?: boolean; runsTasks?: boolean } = {}): ToolSet {
     const id = ctx.agent.id
+    // The type keeps it optional: a coworker shown nothing is not told of it.
+    const taskField = (runsTasks ? { task: TASK_INPUT } : {}) as { task: typeof TASK_INPUT }
     const foreman = ctx.agent.config.kind === 'foreman'
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
-    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script, inThisConversation }: z.infer<typeof foremanCreateInput>) => {
+    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script, task, inThisConversation }: z.infer<typeof foremanCreateInput> & { task?: AgentTaskInput }) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
         if (cron && runAt) return BOTH_TIMINGS
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
@@ -121,6 +139,8 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
         if (weeksError) return weeksError
         if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
         if (givenTimezone && !isValidTimezone(givenTimezone)) return `Invalid timezone: ${givenTimezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
+        if (task && (provider || model || checkIn || script)) return 'A shown task runs with no model and no command: leave provider, model, checkIn and script out. Nothing changed.'
+        if (!task && !body.trim()) return 'Give the body: what to run when it fires.'
         const slug = engineSlug(name)
         // A script never runs a model: a script block next to one is a field the model filled, not a command.
         const namesModel = Boolean(provider || model || checkIn)
@@ -130,7 +150,14 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
         const existing = scheduleExists(id, slug) ? await readSchedule(id, slug) : null
         // A routine created again under the same name keeps its zone: only a new one takes the workspace's.
         const timezone = givenTimezone || (existing ? undefined : workspaceTimezone)
-        if (existing && existing.kind !== (scriptInput ? 'script' : 'instruction')) return `A routine called ${name} already exists (${slug}) and ${existing.kind === 'script' ? 'runs a command' : 'is an instruction'}: change it with schedule_update, or pick another name.`
+        const runs: Runs = task ? 'runs a shown task' : scriptInput ? 'runs a command' : 'is an instruction'
+        if (existing && runsOf(existing) !== runs) return `A routine called ${name} already exists (${slug}) and ${runsOf(existing)}: change it with schedule_update, or pick another name.`
+        if (task) {
+            const settled = await settledTask(id, task, existing?.script ?? null)
+            if ('refusal' in settled) return settled.refusal
+            const schedule = await writeSchedule(id, { name, description, body: '', cron, runAt, timezone, everyWeeks, weeksFrom, kind: 'script', script: settled.script }, ctx.author)
+            return `Created schedule ${schedule.slug}: it runs the shown task ${task.slug} in your browser, with no model`
+        }
         if (scriptInput) {
             const settled = await settledScript(ctx, body, scriptInput, existing?.script ?? null)
             if ('refusal' in settled) return settled.refusal
@@ -163,7 +190,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
                     .map(s => {
                         const trigger = scheduleTimingText(s)
                         const state = s.enabled ? `next ${nextRunAt(s, now) ?? 'never'}` : 'disabled'
-                        return `- ${s.name} (${s.slug}): ${s.kind === 'script' ? 'script, ' : ''}${trigger}, ${state}`
+                        return `- ${s.name} (${s.slug}): ${routineKindText(s)}${trigger}, ${state}`
                     })
                     .join('\n')
             },
@@ -186,16 +213,17 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
                     schedule.model ? `Model: ${schedule.model}${schedule.provider ? ` (${schedule.provider})` : ''}` : '',
                     schedule.conversationId ? 'Runs in the conversation it was created from' : '',
                     schedule.checkIn && !schedule.conversationId ? 'Wakes you in a check-in' : '',
-                    schedule.script
+                    schedule.script?.task ? `Runs the shown task ${schedule.script.task.slug} in your browser without a model, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}` : '',
+                    schedule.script && !schedule.script.task
                         ? `Runs a command without a model, on ${schedule.script.runsOn ? `the linked computer ${await computerLabel(schedule.script.runsOn)}` : 'the workspace machine'}, in ${schedule.script.folder || 'its working folder'}, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}`
                         : '',
                     '',
-                    schedule.script ? `Command: ${schedule.body}` : schedule.body,
+                    schedule.script?.task ? `Values it gives: ${JSON.stringify(schedule.script.task.values)}` : schedule.script ? `Command: ${schedule.body}` : schedule.body,
                 ]
                 return lines.filter(Boolean).join('\n')
             },
         }),
-        schedule_create: foreman ? tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: foremanCreateInput, execute: create }) : tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: createInput, execute: create }),
+        schedule_create: foreman ? tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: foremanCreateInput.extend(taskField), execute: create }) : tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: createInput.extend(taskField), execute: create }),
         schedule_update: tool({
             description:
                 'Update an existing scheduled task (name, description, cron, runAt, timezone, everyWeeks, provider, model, script settings, or enable/disable it). To rename a routine, pass name here: it keeps its slug and its runs. Never delete and recreate it to rename it. An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
@@ -213,8 +241,9 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
                 provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
                 model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one."),
                 script: agentScriptInputSchema.optional().describe('Change where and how a script runs. Only on a script.'),
+                ...taskField,
             }),
-            execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script }) => {
+            execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script, task }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 if (cron && runAt) return BOTH_TIMINGS
                 if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
@@ -228,9 +257,16 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
                 if (weeksError) return weeksError
                 if (current.kind === 'script' && (model !== undefined || provider !== undefined)) return 'A script runs no model: leave provider and model out. Nothing changed.'
                 if (current.kind !== 'script' && script) return `${slug} is an instruction: to run a command instead, delete it and create a script. Nothing changed.`
+                const runs = runsOf(current)
+                if (task && runs !== 'runs a shown task') return `${slug} ${runs}: to run a shown task instead, delete it and create it again with task. Nothing changed.`
+                if (runs === 'runs a shown task' && (script || body !== undefined)) return `${slug} runs a shown task: change it with task, and leave body and script out. Nothing changed.`
                 let warning: string | null = null
                 let nextScript: ScheduleScript | undefined
-                if (current.kind === 'script' && (script || body !== undefined)) {
+                if (task) {
+                    const settled = await settledTask(id, task, current.script)
+                    if ('refusal' in settled) return settled.refusal
+                    nextScript = settled.script
+                } else if (current.kind === 'script' && (script || body !== undefined)) {
                     const settled = await settledScript(ctx, body ?? current.body, script ?? {}, current.script)
                     if ('refusal' in settled) return settled.refusal
                     warning = settled.warning
@@ -256,6 +292,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { check
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 if (oldString === newString) return 'oldString and newString are identical; nothing to do.'
                 const current = await readSchedule(id, slug)
+                if (current.script?.task) return `${slug} runs a shown task and has no body to edit: change its values with schedule_update.`
                 const occurrences = current.body.split(oldString).length - 1
                 if (occurrences === 0) return `oldString not found in ${slug}. Call schedule_get to read the current body, then retry with an exact excerpt of it. Never fall back to rewriting the whole body from memory.`
                 if (occurrences > 1 && !replaceAll) return `oldString matches ${occurrences} times in ${slug}; pass replaceAll or provide a more specific string.`

@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, MAX_TEXT_WRITE_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
+import { agentScriptInputSchema, agentTaskInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, MAX_TEXT_WRITE_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONNECTOR_TOOL_DEFS } from './connector-tools'
 import { DATABASE_TOOL_DEFS } from './database-tools'
@@ -66,6 +66,14 @@ const SCRIPT_PROPERTY = {
     additionalProperties: scriptAdditional,
     description:
         'Run `body` as a shell command, as it is, with no model and no credit: for a fixed command that needs no judgement (a Python script, a backup, a sync). Never with `model`, `connectionId` or `effort`. Each run keeps its exit code and its output, and the team hears of a failure. On the workspace machine it runs with the coworker\'s rights; on a linked computer, only what its owner lets through without anyone in a chat. On an update, it changes where and how a script runs: a task stays an instruction or a script, delete and recreate to change that.',
+}
+
+const { $schema: _taskDialect, ...taskSchema } = z.toJSONSchema(agentTaskInputSchema, { io: 'input' })
+
+const TASK_PROPERTY = {
+    ...taskSchema,
+    description:
+        "Run a task the user showed this coworker on its screen, in its browser, as it was shown, with no model and no credit. Leave `body`, `script`, `model`, `connectionId` and `effort` out. It sends for real at every run, with the same values, and stops with a failure the team hears of at the first step the site does not allow. A value nobody gave you is asked for, never made up. On an update, it changes the values and the settings of a task that already runs one.",
 }
 
 // Every key listed, never `additionalProperties: { type: 'boolean' }`: the engine's AI SDK closes each object it
@@ -371,6 +379,7 @@ export const AGENT_TOOL_DEFS = [
                 enabled: { type: 'boolean' },
                 ...AUTOMATION_MODEL_PIN_PROPERTIES,
                 script: SCRIPT_PROPERTY,
+                task: TASK_PROPERTY,
             },
             required: ['agentId'],
         },

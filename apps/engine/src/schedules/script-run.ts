@@ -17,6 +17,7 @@ import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/r
 import { assertCommandAllowed } from '../tools/sandbox.js'
 import { deleteFiredOneOff, markFired, type Schedule } from './loader.js'
 import { runOnComputer } from './script-remote.js'
+import { runTaskRoutine } from './task-routine.js'
 import { failure, keepTail, settleAndAnnounce, timeoutLabel, SCRIPT_OUTPUT_MAX_CHARS, type CommandResult } from './script-result.js'
 
 const KILL_GRACE_MS = 5_000
@@ -108,6 +109,14 @@ export function runShellCommand({ command, cwd, env, timeoutMs, abort }: { comma
     })
 }
 
+type FiredScript = { agent: LoadedAgent; schedule: Schedule; script: ScheduleScript; runId: string; abort: AbortSignal }
+
+function execute({ agent, schedule, script, runId, abort }: FiredScript): Promise<CommandResult> {
+    if (script.task) return runTaskRoutine(agent, script.task, script.timeoutSec, abort)
+    if (script.runsOn) return runOnComputer(agent, schedule.body, script, { runId, slug: schedule.slug, name: schedule.name, abort })
+    return runOnWorkspaceMachine(agent, schedule.body, script, abort)
+}
+
 async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script: ScheduleScript, abort: AbortSignal): Promise<CommandResult> {
     const { cwd: workspace, env } = agentProcessEnv(agent)
     const cwd = scriptFolderPath(workspace, script.folder)
@@ -133,10 +142,9 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const run = await startScriptRun(agent.id, schedule.slug, opts?.runId)
     bestEffort(sendNotification({ event: 'agent.run.started', kind: 'info', agentId: agent.id, sessionId: null, runId: run.id, message: 'schedule', metadata: { starter: { kind: 'schedule', id: schedule.slug }, script: true }, source: 'schedule', title: schedule.name }), 'script routine start notification failed', { agent: agent.id, run: run.id })
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
-    logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace' }, 'script routine fired')
+    logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace', task: script.task?.slug }, 'script routine fired')
 
-    const execute = script.runsOn ? runOnComputer(agent, schedule.body, script, { runId: run.id, slug: schedule.slug, name: schedule.name, abort: signal }) : runOnWorkspaceMachine(agent, schedule.body, script, signal)
-    const settled = execute
+    const settled = execute({ agent, schedule, script, runId: run.id, abort: signal })
         .catch((err: unknown) => failure(errorMessage(err)))
         .then(async result => {
             if (!script.runsOn) await fileRunWrites({ agentId: agent.id, author: fileAuthorOf(agent.config.name, schedule.name), sinceMs: Date.parse(firedAt) })

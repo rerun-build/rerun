@@ -13,6 +13,7 @@ import { sweepMemoriesIfDue } from '../memory/maintenance.js'
 import { maintainBrainIfDue } from '../brain/maintenance.js'
 import { announceEndingSignInsIfDue } from '../connections/claude-sign-in-end.js'
 import { sweepCodexHomesIfDue } from '../connections/codex-sweep.js'
+import { screenInUse } from '../desktop/screen-turn.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import { startHeadlessRun } from './headless-run.js'
 import { resumeDueRuns } from './limit-resume.js'
@@ -28,7 +29,7 @@ import { newId, nowIso } from '../lib/ids.js'
 import { PROMISE_DAILY_CAP, checkinInFlight, promisesInLastDay, refuseLatchedCheckin, startCheckin } from '../checkins/run.js'
 import { announcePendingCheckins } from '../checkins/settle.js'
 import { runPulseIfDue } from '../checkins/pulse.js'
-import { agentDisabled, checkinBusy, conversationInUse, coworkerBusy, HttpError, promiseCapReached } from '../lib/errors.js'
+import { agentDisabled, checkinBusy, conversationInUse, coworkerBusy, HttpError, promiseCapReached, screenBusy } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 
 const TICK_MS = 30_000
@@ -67,8 +68,10 @@ async function startRoutine(agentId: string, schedule: Schedule, runId: string, 
     // The chat the routine carries on comes before a check-in: the Chief of Staff answers there as any coworker.
     const conversationId = await carriedOnConversation(agentId, schedule, opts)
     if (!conversationId && agent.config.kind === 'foreman' && schedule.checkIn) return firePromise(schedule, opts)
-    // A script runs no model and drives no screen: no budget, subscription or busy coworker holds it.
+    // A script runs no model: no budget nor subscription holds it, and no busy coworker unless it runs a shown
+    // task, which takes the coworker's screen.
     if (schedule.kind === 'script') {
+        if (schedule.script?.task && (agentHasLiveRun(agentId) || routineStarting(agentId, runId) || screenInUse(agentId))) throw opts?.manual ? screenBusy() : coworkerBusy()
         await fireScript(agent, schedule, { ...opts, runId })
         return { runId, sessionId: SCRIPT_RUN_SESSION_ID }
     }

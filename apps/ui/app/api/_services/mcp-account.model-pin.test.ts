@@ -2,7 +2,7 @@ import type { ModelRoute, ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, deleteSchedule, getAgent, getSchedule, getTrigger, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, deleteSchedule, getAgent, getSchedule, getTrigger, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, supportsTaskRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
@@ -509,6 +509,30 @@ describe('dispatchAccountTool, a scheduled script', () => {
         await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', script: {} })).rejects.toThrow(/daily is an instruction/)
         vi.mocked(supportsScriptRoutines).mockResolvedValue(false)
         await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', body: 'x', cron: '0 2 * * *', script: {} })).rejects.toThrow(/engine too old/)
+        expect(createSchedule).not.toHaveBeenCalled()
+        expect(updateSchedule).not.toHaveBeenCalled()
+    })
+
+    it('runs a shown task with its values, and keeps them when the update leaves them out', async () => {
+        vi.mocked(supportsTaskRoutines).mockResolvedValue(true)
+        await dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'Weekly entry', cron: '0 9 * * 1', task: { slug: 'create', values: [{ field: 'Name', value: 'Sam' }] } })
+        const saved = { ...script, task: { slug: 'create', values: { Name: 'Sam' } } }
+        expect(createSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', expect.objectContaining({ body: '', kind: 'script', script: saved }))
+        vi.mocked(getSchedule).mockResolvedValue({ kind: 'script', script: saved } as never)
+        await dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', slug: 'weekly-entry', task: { slug: 'create', notifyOnSuccess: true } })
+        expect(updateSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', 'weekly-entry', expect.objectContaining({ script: { ...saved, notify: 'always' } }))
+    })
+
+    it('never mixes a shown task with a command, an instruction or a model', async () => {
+        vi.mocked(supportsTaskRoutines).mockResolvedValue(true)
+        const task = { slug: 'create' }
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', cron: '0 2 * * *', task, script: {} })).rejects.toThrow(/no command and no model/)
+        vi.mocked(getSchedule).mockResolvedValue({ kind: 'script', script: { ...script, task: { slug: 'create', values: {} } } } as never)
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', slug: 'weekly-entry', script: {} })).rejects.toThrow(/runs a shown task/)
+        vi.mocked(getSchedule).mockResolvedValue({ kind: 'instruction', script: null } as never)
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', task })).rejects.toThrow(/does not run a shown task/)
+        vi.mocked(supportsTaskRoutines).mockResolvedValue(false)
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', cron: '0 2 * * *', task })).rejects.toThrow(/engine too old/)
         expect(createSchedule).not.toHaveBeenCalled()
         expect(updateSchedule).not.toHaveBeenCalled()
     })

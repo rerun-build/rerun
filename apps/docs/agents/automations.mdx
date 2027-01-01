@@ -115,6 +115,16 @@ On a linked computer, nobody is in the chat to approve the command: it runs only
 
 A coworker or the [Chief of Staff](/chief-of-staff) can set one up too when you ask: "run `python3 sync.py` every morning". A coworker sets up a command on the workspace machine only when its shell is on, and on a linked computer only when it reaches the linked computers; it can change the command later with the same checks. The Chief of Staff sets one up on a coworker you can manage. The script shows in the coworker's list like one you created.
 
+### Run a task you showed
+
+A scheduled task can also run a task you [showed the coworker](/agents/configure#show-it-a-task) on its screen, with no model and no credit. Under **Task prompt**, click **Run a task you showed instead**, pick the **Task**, and give the values it types every time. The link shows once the coworker has a saved task.
+
+Each run does the same steps with the same values, the final click included. It stops at the first step the site does not allow, or after 5 minutes, and the run fails with the reason. **Notify only when it fails** and **History** work as they do for a script, and the output of a run lists its steps.
+
+It waits its turn: while the coworker is working, or someone is using its screen, a scheduled run starts once both are free. **Run now** says the screen is in use instead of waiting. A task that was deleted makes the run fail: pick another one. An export of the coworker leaves out the values you gave: give them again where it is imported.
+
+A coworker or the [Chief of Staff](/chief-of-staff) can set one up when you ask. It asks you for a value you did not give.
+
 ### Follow-ups in the chat
 
 When you ask a coworker or the Chief of Staff in a chat to set up a task, it decides where the runs go:

@@ -67,6 +67,7 @@ vi.mock('@/lib/engine/client', () => ({
     fetchSkillArchive: vi.fn(async () => new Uint8Array([1, 2, 3]).buffer),
     supportsScheduleRename: vi.fn(async () => true),
     supportsScriptRoutines: vi.fn(async () => true),
+    supportsTaskRoutines: vi.fn(async () => true),
     supportsScheduleWeeks: vi.fn(async () => true),
     supportsBrowserAllowedSites: vi.fn(async () => true),
     supportsBrowserKeepConsentBanners: vi.fn(async () => true),
@@ -439,6 +440,12 @@ describe('a script routine on an engine that predates them', () => {
         await expect(routineActions.updateScheduleAction(AGENT, 'sync', { kind: 'script', script, body: 'python3 sync.py' })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
         expect(engine.createSchedule).not.toHaveBeenCalled()
         expect(engine.updateSchedule).not.toHaveBeenCalled()
+    })
+
+    it('is refused for a shown task too, which only a newer engine runs', async () => {
+        vi.mocked(engine.supportsTaskRoutines).mockResolvedValueOnce(false)
+        await expect(routineActions.createScheduleAction(AGENT, { name: 'Weekly entry', body: '', cron: '0 9 * * 1', kind: 'script', script: { ...script, task: { slug: 'create', values: {} } } })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
+        expect(engine.createSchedule).not.toHaveBeenCalled()
     })
 
     it('still lets an instruction through', async () => {

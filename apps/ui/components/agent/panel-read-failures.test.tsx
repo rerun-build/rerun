@@ -81,7 +81,7 @@ const { ForemanCheckinsRow, ForemanCheckinsScreen } = await import('@/components
 const { useAddonsStore } = await import('@/stores/addons.store')
 const { ForemanRoutines } = await import('@/components/foreman/ForemanRoutines')
 
-const routine = { agentId: 'scout', slug: 'digest', name: 'Morning digest', enabled: true, cron: '0 8 * * *', runAt: null, timezone: 'UTC', everyWeeks: null, weeksFrom: null, lastRunAt: null, kind: 'instruction', runsOn: null }
+const routine = { agentId: 'scout', slug: 'digest', name: 'Morning digest', enabled: true, cron: '0 8 * * *', runAt: null, timezone: 'UTC', everyWeeks: null, weeksFrom: null, lastRunAt: null, kind: 'instruction', runsOn: null, runsTask: false }
 const boardView = { id: 'by-stage', name: 'By stage', layout: 'board', groupBy: 'stage', fields: { title: 'company' } }
 
 const slack = { slug: 'slack', connected: true, accounts: [{ id: 'a1', name: 'Team Slack', status: 'active' }], coworkers: [{ id: 'scout', name: 'Scout', accountId: 'a1', events: ['mention'] }], team: [], rules: {}, cost: null }

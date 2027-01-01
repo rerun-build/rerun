@@ -5,6 +5,7 @@ import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateSche
 import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
+import { routineTaskRefusal } from '../../schedules/task-routine.js'
 import { fireSchedule } from '../../runtime/scheduler.js'
 import { getAgent } from '../../agents/registry.js'
 import { hasPendingSetup } from '../../agents/setup.js'
@@ -24,6 +25,9 @@ async function withComputerId(script: ScheduleScript, kept: string | null = null
     return script.runsOn === kept ? script : null
 }
 
+// A shown task runs in the coworker's own browser, whatever computer the script names.
+const onOwnBrowser = (script: ScheduleScript): ScheduleScript => (script.task ? { ...script, runsOn: null } : script)
+
 const UNKNOWN_COMPUTER = 'no linked computer has this handle, name or id'
 
 // Null or 1 is every week.
@@ -33,7 +37,7 @@ const createSchema = z
     .object({
         name: z.string().min(1),
         description: z.string().default(''),
-        body: z.string().min(1),
+        body: z.string().default(''),
         cron: z.string().optional(),
         runAt: z.string().optional(),
         timezone: z.string().optional(),
@@ -51,6 +55,7 @@ const createSchema = z
         kind: scheduleKindSchema.default('instruction'),
         script: scheduleScriptSchema.nullable().optional(),
     })
+    .refine(d => Boolean(d.body) || Boolean(d.kind === 'script' && d.script?.task), { message: 'Provide a body' })
     .refine(d => Boolean(d.cron) !== Boolean(d.runAt), { message: 'Provide exactly one of cron or runAt' })
     .refine(d => d.kind !== 'script' || (!d.provider && !d.model && !d.connectionId && !d.effort), { message: 'A script runs no model' })
     .refine(d => !d.script || validScriptFolder(d.script), { message: 'The folder must be inside shared/ or workspace/' })
@@ -68,7 +73,9 @@ scheduleRoutes.post('/', async c => {
     const body = createSchema.parse(await c.req.json())
     const weeksError = weeksRefusal(body, Boolean(body.cron))
     if (weeksError) return c.json({ error: weeksError }, 400)
-    const script = body.script ? await withComputerId(body.script) : body.script
+    const taskError = body.kind === 'script' && body.script?.task ? await routineTaskRefusal(agentId, body.script.task) : null
+    if (taskError) return c.json({ error: taskError }, 400)
+    const script = body.script ? await withComputerId(onOwnBrowser(body.script)) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
     // Only a new routine takes the workspace's zone: one written again under its name keeps its own.
     const timezone = body.timezone || (scheduleExists(agentId, engineSlug(body.name)) ? undefined : validTimeZone((await getAgent(agentId)).config.timezone))
@@ -116,7 +123,12 @@ scheduleRoutes.patch('/:slug', async c => {
     if (body.effort && body.kind !== 'instruction' && current.kind === 'script') return c.json({ error: 'a script runs no model' }, 400)
     const weeksError = weeksRefusal(body, body.runAt ? false : Boolean(body.cron ?? current.cron))
     if (weeksError) return c.json({ error: weeksError }, 400)
-    const script = body.script ? await withComputerId(body.script, current.script?.runsOn) : body.script
+    const taskError = body.script?.task ? await routineTaskRefusal(agentId, body.script.task) : null
+    if (taskError) return c.json({ error: taskError }, 400)
+    if (current.script?.task && body.body && body.script === undefined && body.kind === undefined) return c.json({ error: 'this routine runs a shown task: change it with script.task' }, 400)
+    const leavesTask = body.kind === 'instruction' || (body.script !== undefined && !body.script?.task)
+    if (current.script?.task && leavesTask && !body.body) return c.json({ error: 'this routine runs a shown task: provide what it runs instead in body' }, 400)
+    const script = body.script ? await withComputerId(onOwnBrowser(body.script), current.script?.runsOn) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
     const schedule = await updateScheduleAt(agentId, slug, { ...body, script })
     return c.json(schedule)

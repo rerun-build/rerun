@@ -25,6 +25,7 @@ import { serializeEnv } from './env.js'
 import { listSkills } from '../skills/loader.js'
 import { listSchedules } from '../schedules/loader.js'
 import { isSafeSlug as isSafeTriggerSlug, listTriggers, readTrigger, redactTriggerForArchive } from '../triggers/loader.js'
+import { readSchedule, scheduleForArchive } from '../schedules/loader.js'
 import { readTaughtTask, taughtTaskForArchive } from '../taught-tasks/store.js'
 import { checkpointAgentDb } from '../db/agentDb.js'
 import { buildCommit } from '../runtime/build-info.js'
@@ -59,6 +60,7 @@ const CONFIG_PATH = 'config.json'
 const INSTALL_PATH = 'INSTALL.md'
 const TRIGGERS_PREFIX = 'triggers/'
 const TAUGHT_TASKS_PREFIX = 'taught-tasks/'
+const SCHEDULES_PREFIX = 'schedules/'
 const REGISTRY_PATH = 'workspace/.rerun/services.json'
 export const MANIFEST_PATH = '.rerun-capture.json'
 
@@ -271,6 +273,11 @@ async function redactionFor(id: string, path: string, agent: LoadedAgent): Promi
         const task = await readTaughtTask(id, path.slice(TAUGHT_TASKS_PREFIX.length).replace(/\.json$/, ''))
         const content = task && taughtTaskForArchive(task)
         return content ? { content, reason: 'the values that change each time and the account it signs in with are cleared' } : LEFT_OUT
+    }
+
+    if (path.startsWith(SCHEDULES_PREFIX) && path.endsWith('.md')) {
+        const content = scheduleForArchive(await readSchedule(id, path.slice(SCHEDULES_PREFIX.length, -'.md'.length)))
+        return content ? { content, reason: 'the values it gives the task it runs are cleared' } : null
     }
 
     if (path === REGISTRY_PATH) {

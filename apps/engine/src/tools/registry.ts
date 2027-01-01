@@ -120,8 +120,8 @@ function ownsWebSearch(ctx: RunContext): boolean {
 }
 
 // With routines off, no coworker keeps any; the Chief of Staff still keeps its promises to come back.
-function routineTools(ctx: RunContext): ToolSet {
-    if (boxHasRoutines()) return scheduleTools(ctx)
+function routineTools(ctx: RunContext, { runsTasks = false }: { runsTasks?: boolean } = {}): ToolSet {
+    if (boxHasRoutines()) return scheduleTools(ctx, { runsTasks })
     return ctx.agent.config.kind === 'foreman' ? scheduleTools(ctx, { checkInsOnly: true }) : {}
 }
 
@@ -238,7 +238,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (config.selfImprovement.enabled) add('self', selfTools(ctx))
     if (!tools.request_mcp_sign_in && offersVaultSignIn(ctx.agent, { inChat: !ctx.unattended && !ctx.called })) Object.assign(tools, mcpSignInTool(ctx))
     const shownTasks = offersTakeover(config) ? await listTaughtTasks(ctx.agent.id) : []
-    if (cfg.schedule) add('schedule', routineTools(ctx))
+    if (cfg.schedule) add('schedule', routineTools(ctx, { runsTasks: !config.readOnly && shownTasks.some(task => task.saved) }))
     if (cfg.trigger && boxHasTriggers()) add('trigger', triggerTools(ctx))
     if (cfg.delegate) add('delegate', delegateTools(ctx, await delegationRoutes(ctx.agent)))
     if (cfg.callAgent && ctx.callTargets?.length) add('callAgent', callAgentTools(ctx))

@@ -14,9 +14,11 @@ vi.mock('../../remote/registry.js', async importOriginal => ({
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-schedules-'))
 process.env.RERUN_DATA_DIR = dataDir
 
-const { describe, expect, it, beforeEach } = await import('vitest')
+const { describe, expect, it, beforeAll, beforeEach } = await import('vitest')
 const { scheduleTools } = await import('./schedule.js')
-const { markFired, readSchedule, scheduleExists, writeSchedule } = await import('../../schedules/loader.js')
+const { deleteSchedule, markFired, readSchedule, scheduleExists, writeSchedule } = await import('../../schedules/loader.js')
+const { keepDraft, saveTaughtTask } = await import('../../taught-tasks/store.js')
+const { asSchema } = await import('ai')
 const { engineSlug } = await import('@rerun/contracts')
 const { createSession } = await import('../../db/repos/sessions.js')
 
@@ -405,5 +407,44 @@ describe('the check-ins left while routines are off', () => {
         expect(await run('schedule_create', { name: 'Look at the launch', description: 'Promise', body: 'Check the launch numbers for Ana.', runAt: '2027-01-04T09:00:00.000Z', model: 'claude-opus-4-8', script: { folder: 'shared' }, inThisConversation: true }, checkIns)).toContain('it wakes you in a check-in')
         const saved = await readSchedule('checkins-only', engineSlug('Look at the launch'))
         expect([saved.checkIn, saved.conversationId, saved.kind, saved.model]).toEqual([true, null, 'instruction', null])
+    })
+})
+
+describe('a routine that runs a shown task', () => {
+    const shown = scheduleTools(ctx, { runsTasks: true })
+    const task = { slug: 'create', values: [{ field: 'Name', value: 'Sam' }] }
+    const asked = { name: 'Weekly entry', description: 'Adds the entry', body: '', cron: '0 9 * * 1', task }
+
+    beforeAll(async () => {
+        const kept = await keepDraft(id, [
+            { id: 's1', kind: 'open', target: 'site.example', url: 'https://site.example/new' },
+            { id: 's2', kind: 'fill', target: 'Name', value: 'Alex' },
+        ])
+        task.slug = (await saveTaughtTask(id, kept.task.slug, { name: 'Create', changing: ['s2'] })).slug
+    })
+    beforeEach(() => deleteSchedule(id, 'weekly-entry'))
+
+    it('is offered only to a coworker shown a task, its values as a list the model can fill', async () => {
+        const fieldsOf = async (from: typeof tools) => ((await asSchema(from.schedule_create.inputSchema).jsonSchema) as { properties: Record<string, { properties?: Record<string, unknown> }> }).properties
+        expect(await fieldsOf(tools)).not.toHaveProperty('task')
+        expect((await fieldsOf(shown)).task!.properties!.values).toMatchObject({ type: 'array', items: { properties: { field: {}, value: {} } } })
+    })
+
+    it('is created with its values, read back and changed through them', async () => {
+        expect(await run('schedule_create', asked, shown)).toContain('runs the shown task')
+        expect((await readSchedule(id, 'weekly-entry')).script?.task).toEqual({ slug: task.slug, values: { Name: 'Sam' } })
+        expect(await run('schedule_get', { slug: 'weekly-entry' }, shown)).toContain('{"Name":"Sam"}')
+        expect(await run('schedule_list', {}, shown)).toContain(`shown task ${task.slug}`)
+        await run('schedule_update', { slug: 'weekly-entry', task: { slug: task.slug, notifyOnSuccess: true } }, shown)
+        expect((await readSchedule(id, 'weekly-entry')).script).toMatchObject({ notify: 'always', task: { values: { Name: 'Sam' } } })
+    })
+
+    it('is refused without the values the task takes, and never edited as a text', async () => {
+        expect(await run('schedule_create', { ...asked, task: { slug: task.slug } }, shown)).toBe('Give a value for "Name". Nothing changed.')
+        expect(scheduleExists(id, 'weekly-entry')).toBe(false)
+        await run('schedule_create', asked, shown)
+        expect(await run('schedule_edit', { slug: 'weekly-entry', oldString: 'exit 1', newString: 'exit 0' }, shown)).toContain('no body to edit')
+        expect(await run('schedule_update', { slug: 'weekly-entry', body: 'echo hi' }, shown)).toContain('runs a shown task')
+        expect(await run('schedule_update', { slug, task }, shown)).toContain('is an instruction')
     })
 })

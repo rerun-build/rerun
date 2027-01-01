@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { providerSchema } from './agent.js'
 import { automationRouteSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { namedValuesSchema, taughtValuesSchema, valuesByField } from './taught-task.js'
 
 export const scheduleKindSchema = z.enum(['instruction', 'script'])
 export type ScheduleKind = z.infer<typeof scheduleKindSchema>
@@ -15,6 +16,13 @@ export const SCRIPT_TIMEOUT_EXIT_CODE = 124
 export const scriptNotifySchema = z.enum(['failures', 'always'])
 export type ScriptNotify = z.infer<typeof scriptNotifySchema>
 
+// A task a person showed the coworker, with the values the routine gives it every time.
+export const routineTaskSchema = z.object({ slug: z.string().min(1).max(200), values: taughtValuesSchema.default({}) })
+export type RoutineTask = z.infer<typeof routineTaskSchema>
+
+// The command a routine keeps next to its `task`, for an engine that only knows commands: it fails and says why.
+export const TASK_ROUTINE_COMMAND = 'echo "This routine runs a task shown on the screen, which this engine is too old for: update it." >&2; exit 1'
+
 // A routine that runs a command as it is, with no model. `runsOn` is a linked computer's id, null for
 // the workspace machine.
 export const scheduleScriptSchema = z.object({
@@ -26,6 +34,8 @@ export const scheduleScriptSchema = z.object({
         .refine(value => (SCRIPT_TIMEOUT_CHOICES_SEC as readonly number[]).includes(value), 'unsupported timeout')
         .default(SCRIPT_DEFAULT_TIMEOUT_SEC),
     notify: scriptNotifySchema.default('failures'),
+    // Runs this task in the coworker's browser instead of the command.
+    task: routineTaskSchema.optional(),
 })
 export type ScheduleScript = z.infer<typeof scheduleScriptSchema>
 
@@ -90,4 +100,17 @@ export function scriptOfInput(input: AgentScriptInput, current: ScheduleScript |
     const notify = input.notifyOnSuccess === undefined ? (current?.notify ?? 'failures') : input.notifyOnSuccess ? 'always' : 'failures'
     const folder = input.folder ?? (current && current.runsOn === runsOn ? current.folder : runsOn ? '' : SCRIPT_DEFAULT_FOLDER)
     return { runsOn, folder, timeoutSec, notify }
+}
+
+export const agentTaskInputSchema = agentScriptInputSchema.pick({ timeoutMinutes: true, notifyOnSuccess: true }).extend({
+    slug: z.string().min(1).max(200).describe('The task, by its slug.'),
+    values: namedValuesSchema.optional().describe('What to put at every run in each field that changes, a date in full with its year. Left out on an update, they stay as they were.'),
+})
+export type AgentTaskInput = z.infer<typeof agentTaskInputSchema>
+
+export function scriptOfTaskInput({ slug, values, ...limits }: AgentTaskInput, current: ScheduleScript | null): ScheduleScript | { error: string } {
+    const script = scriptOfInput(limits, current?.task ? current : null, null)
+    if ('error' in script) return script
+    const kept = current?.task?.slug === slug ? current.task.values : {}
+    return { ...script, task: { slug, values: values ? valuesByField(values) : kept } }
 }

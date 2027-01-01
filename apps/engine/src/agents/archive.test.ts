@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { scanTextForSecrets, type McpServer } from '@rerun/contracts'
@@ -13,6 +13,7 @@ const { agentConfigSchema } = await import('./types.js')
 const { mkdir, readFile, writeFile } = await import('node:fs/promises')
 const { agentDir } = await import('../config/paths.js')
 const { migrate } = await import('../db/migrate.js')
+const { writeSchedule } = await import('../schedules/loader.js')
 const { insertAgentIndex } = await import('../db/repos/agents.js')
 const { list } = await import('tar')
 
@@ -81,6 +82,11 @@ beforeAll(async () => {
         resolve(root, 'triggers/leaky.md'),
         '---\nname: Leaky\nenabled: true\ntoken: 0000000000000000\nmethods:\n  - POST\ncreatedAt: \'2026-01-01T00:00:00.000Z\'\n---\n\nCall the API with sk-ant-DDDDDDDDDDDDDDDDDDDDDD and report.',
     )
+    await mkdir(resolve(root, 'taught-tasks'), { recursive: true })
+    await writeFile(resolve(root, 'taught-tasks/leave.json'), JSON.stringify({ slug: 'leave', name: 'Add a leave', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', draft: null, saved: { changing: ['s1'], steps: [{ id: 's1', kind: 'fill', target: 'Name', value: 'Jane Doe' }, { id: 's2', kind: 'choose', target: 'Calendar', value: 'Team' }, { id: 's3', kind: 'fill', target: 'Email', value: 'jane@acme.com', signIn: true }] } }))
+    await writeFile(resolve(root, 'taught-tasks/not-saved.json'), JSON.stringify({ slug: 'not-saved', name: 'Not saved', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', saved: null, draft: { changing: [], steps: [{ id: 's1', kind: 'fill', target: 'Name', value: 'Jane Doe' }] } }))
+    await writeSchedule(AGENT_ID, { name: 'Monday leave', body: '', cron: '0 9 * * 1', kind: 'script', script: { runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures', task: { slug: 'leave', values: { Name: 'Jane Doe' } } } })
+    await writeFile(resolve(root, 'taught-tasks/broken.json'), '{"name": "Jane Doe')
     await writeFile(resolve(root, 'workspace/brief.md'), 'A reference brief.')
     await writeFile(resolve(root, 'workspace/.rerun/paid-data/people.email.find-2026-10-15-call_1.json'), JSON.stringify({ output: { email: 'jane@acme.com' } }))
     await writeFile(resolve(root, 'workspace/.rerun/pages/acme.com/index.served.html'), '<html><body>Acme</body></html>')
@@ -247,7 +253,7 @@ describe('planArchive', () => {
         const plan = await planArchive(AGENT_ID)
         expect(plan.connectorSlugs).toEqual(['fal', 'gmail', 'google-indexing'])
         expect(plan.skills).toEqual([{ slug: 'research', name: 'Research', description: 'Looks things up' }])
-        expect(plan.schedules).toEqual([{ slug: 'daily', name: 'Daily', cron: '0 9 * * *' }])
+        expect(plan.schedules).toEqual([{ slug: 'daily', name: 'Daily', cron: '0 9 * * *' }, { slug: 'monday-leave', name: 'Monday leave', cron: '0 9 * * 1' }])
         expect(plan.strippedConfigKeys).toHaveLength(2)
     })
 
@@ -347,6 +353,15 @@ describe('buildArchive', () => {
         expect(trigger).toContain('enabled: false')
         expect(trigger).toContain('A Stripe refund event arrives, record it.')
         expect(trigger).toContain('fireCount: 0')
+
+        const task = await readFile(resolve(staged, 'taught-tasks/leave.json'), 'utf8')
+        expect(task).not.toContain('Jane Doe')
+        expect(JSON.parse(task).saved.steps).toMatchObject([{ target: 'Name', value: '' }, { target: 'Calendar', value: 'Team' }, { target: 'Email', value: '' }])
+        expect(existsSync(resolve(staged, 'taught-tasks/not-saved.json'))).toBe(false)
+        const routine = await readFile(resolve(staged, 'schedules/monday-leave.md'), 'utf8')
+        expect(routine).not.toContain('Jane Doe')
+        expect(routine).toContain('slug: leave')
+        expect(existsSync(resolve(staged, 'taught-tasks/broken.json'))).toBe(false)
 
         const manifest = JSON.parse(await readFile(resolve(staged, '.rerun-capture.json'), 'utf8')) as { envKeys: string[]; sourceAgentId: string }
         expect(manifest.sourceAgentId).toBe(AGENT_ID)

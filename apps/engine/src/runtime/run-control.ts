@@ -77,7 +77,8 @@ export function routineStarting(agentId: string, exceptRunId: string): boolean {
 }
 
 // `script`: the run of a script routine. It is live like any other, so an update of the engine waits
-// for it and a cancel finds it, but it runs no model and drives no screen: its coworker stays free.
+// for it and a cancel finds it, but it runs no model: its coworker stays free. One that runs a shown task
+// takes the screen for itself, as `screenInUse` tells.
 export function registerRunAbort(runId: string, agentId: string, { script = false, chain = [] }: { script?: boolean; chain?: string[] } = {}): AbortController {
     const controller = new AbortController()
     const handle: RunHandle = { controller, agentId, script, chain }

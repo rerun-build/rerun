@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
+import { agentScriptInputSchema, agentTaskInputSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, type ScheduleScript } from '@rerun/contracts'
 import { z } from 'zod'
 
 import {
@@ -10,6 +10,7 @@ import {
     supportsScheduleRename,
     supportsScheduleWeeks,
     supportsScriptRoutines,
+    supportsTaskRoutines,
     updateSchedule as engineUpdateSchedule,
 } from '@/lib/engine/client'
 import { mcpArg, parseArgs, requireConfirmation, requireString } from '@/lib/mcp/args'
@@ -19,26 +20,32 @@ import { followCoworker } from '../notification-audience.service'
 import { agentIdArgs, agentSlugArgs, type AccountToolHandler } from './context'
 import { automationEffort, checkedModelPin, namesModelPin } from './model-pin'
 
-function readScriptInput(value: unknown): AgentScriptInput | undefined {
-    if (value === undefined || value === null) return undefined
-    const parsed = agentScriptInputSchema.safeParse(value)
-    if (!parsed.success) throw new Error(`script: ${parsed.error.issues.map(issue => `${issue.path.join('.') || 'value'} ${issue.message}`).join('; ')}`)
-    return parsed.data
-}
+const readObject =
+    <T>(name: string, schema: z.ZodType<T>) =>
+    (value: unknown): T | undefined => {
+        if (value === undefined || value === null) return undefined
+        const parsed = schema.safeParse(value)
+        if (!parsed.success) throw new Error(`${name}: ${parsed.error.issues.map(issue => `${issue.path.join('.') || 'value'} ${issue.message}`).join('; ')}`)
+        return parsed.data
+    }
 
-function scriptOf(input: AgentScriptInput, current: ScheduleScript | null): ScheduleScript {
-    const script = scriptOfInput(input, current, scriptRunsOnRef(input, current))
-    if ('error' in script) throw new Error(`script: ${script.error}`)
+type RoutineRun = Pick<z.infer<typeof upsertScheduleArgs>, 'script' | 'task'>
+
+// What a routine without a model runs: a command, or a task shown to its coworker. Undefined for an instruction.
+function scriptOf({ script: scriptInput, task }: RoutineRun, current: ScheduleScript | null): ScheduleScript | undefined {
+    if (!task && !scriptInput) return undefined
+    const script = task ? scriptOfTaskInput(task, current) : scriptOfInput(scriptInput!, current, scriptRunsOnRef(scriptInput!, current))
+    if ('error' in script) throw new Error(`${task ? 'task' : 'script'}: ${script.error}`)
     return script
 }
-
 
 // A name and a body are required only to create a task, so they are checked once the call is known
 // to create one.
 const upsertScheduleArgs = z.object({
     agentId: mcpArg.required('agentId'),
     slug: mcpArg.string(),
-    script: mcpArg.read(readScriptInput),
+    script: mcpArg.read(readObject('script', agentScriptInputSchema)),
+    task: mcpArg.read(readObject('task', agentTaskInputSchema)),
     everyWeeks: mcpArg.number(),
     name: mcpArg.string(),
     description: mcpArg.string(),
@@ -59,8 +66,10 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
     },
 
     upsert_schedule: async ({ actor, workspaceId, args, followerId, listConnections }) => {
-        const { agentId, slug, script: scriptInput, everyWeeks, name, description, body, cron, runAt, timezone, weeksFrom, enabled } = parseArgs(upsertScheduleArgs, args)
+        const { agentId, slug, script: scriptInput, task, everyWeeks, name, description, body, cron, runAt, timezone, weeksFrom, enabled } = parseArgs(upsertScheduleArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
+        if (task && (scriptInput || body || namesModelPin(args) || args.effort !== undefined)) throw new Error('A shown task runs no command and no model: leave script, body, model, connectionId and effort out.')
+        if (task && !(await supportsTaskRoutines(conn))) throw new Error('This workspace runs an engine too old to run a shown task on a schedule: update it first.')
         if (scriptInput && (namesModelPin(args) || args.effort !== undefined)) throw new Error('A script runs no model: leave model, connectionId and effort out.')
         // An engine older than script routines would keep the command as an instruction for a model.
         if (scriptInput && !(await supportsScriptRoutines(conn))) throw new Error('This workspace runs an engine too old to run a command without a model: update it first.')
@@ -79,27 +88,30 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
         const shared = { ...checked?.pin, ...(effort !== undefined ? { effort } : {}), name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled }
 
         if (slug) {
-            if (!scriptInput) return await engineUpdateSchedule(conn, engineAgentId, slug, shared)
+            if (!scriptInput && !task) return await engineUpdateSchedule(conn, engineAgentId, slug, shared)
             const current = await engineGetSchedule(conn, engineAgentId, slug)
-            if (current.kind !== 'script') throw new Error(`${slug} is an instruction: to run a command instead, delete it and create it again with script.`)
-            return await engineUpdateSchedule(conn, engineAgentId, slug, { ...shared, script: scriptOf(scriptInput, current.script) })
+            const runsTask = !!current.script?.task
+            if (runsTask !== !!task) throw new Error(runsTask ? `${slug} runs a shown task: change it with task, and leave body and script out.` : `${slug} does not run a shown task: to run one instead, delete it and create it again with task.`)
+            if (scriptInput && current.kind !== 'script') throw new Error(`${slug} is an instruction: to run a command instead, delete it and create it again with script.`)
+            return await engineUpdateSchedule(conn, engineAgentId, slug, { ...shared, script: scriptOf({ script: scriptInput, task }, current.script) })
         }
 
         if (!cron && !runAt) throw new Error('A new scheduled task needs either cron (recurring) or runAt (one-off)')
 
+        const script = scriptOf({ script: scriptInput, task }, null)
         const schedule = await engineCreateSchedule(conn, engineAgentId, {
             ...checked?.pin,
             ...(effort !== undefined ? { effort } : {}),
             name: requireString(name, 'name'),
             description,
-            body: requireString(body, 'body'),
+            body: task ? '' : requireString(body, 'body'),
             cron,
             runAt,
             timezone,
             everyWeeks,
             weeksFrom,
             enabled,
-            ...(scriptInput ? { kind: 'script' as const, script: scriptOf(scriptInput, null) } : {}),
+            ...(script ? { kind: 'script' as const, script } : {}),
         })
         await followCoworker(followerId, workspaceId, agentId)
         return schedule

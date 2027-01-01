@@ -315,3 +315,36 @@ describe('running a schedule while the install is pending', () => {
         expect(fired.at(-1)).toMatchObject({ agentId: installing, slug: 'weekly-digest' })
     })
 })
+
+describe('a routine that runs a shown task', () => {
+    const script = (values: Record<string, string>, slug = 'create') => ({ runsOn: 'gone-computer', task: { slug, values } })
+    const timing = { cron: '0 9 * * 1', kind: 'script' }
+
+    beforeAll(async () => {
+        const { keepDraft, saveTaughtTask } = await import('../../taught-tasks/store.js')
+        const { task } = await keepDraft(id, [
+            { id: 's1', kind: 'open', target: 'site.example', url: 'https://site.example/new' },
+            { id: 's2', kind: 'fill', target: 'Name', value: 'Alex' },
+            { id: 's3', kind: 'click', target: 'Create' },
+        ])
+        await saveTaughtTask(id, task.slug, { name: 'Create', changing: ['s2'] })
+    })
+
+    it('needs no body, and runs in the browser of its coworker', async () => {
+        const saved = (await create({ ...timing, name: 'Weekly entry', script: script({ Name: 'Sam' }) })) as Schedule & { script: unknown }
+        expect(saved.script).toMatchObject({ runsOn: null, task: { slug: 'create', values: { Name: 'Sam' } } })
+    })
+
+    it('is refused without a value the task takes, or for a task that is gone', async () => {
+        for (const refused of [script({}), script({}, 'other')]) expect((await send('POST', '', { ...timing, name: 'Refused', script: refused })).status).toBe(400)
+        expect((await send('PATCH', '/weekly-entry', { script: script({ Nom: 'Sam' }) })).status).toBe(400)
+        expect((await send('POST', '', { cron: '0 9 * * 1', name: 'No body' })).status).toBe(400)
+    })
+
+    it('turns into something else only with what it runs instead', async () => {
+        expect((await send('PATCH', '/weekly-entry', { kind: 'instruction', script: null })).status).toBe(400)
+        expect((await send('PATCH', '/weekly-entry', { script: { folder: 'shared/' } })).status).toBe(400)
+        expect((await send('PATCH', '/weekly-entry', { body: 'echo hi' })).status).toBe(400)
+        expect(await patch('weekly-entry', { kind: 'instruction', script: null, body: 'Add the entry of the week.' })).toMatchObject({ kind: 'instruction', script: null, body: 'Add the entry of the week.' })
+    })
+})
