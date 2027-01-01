@@ -7,9 +7,10 @@ import { AppText } from '@/components/ui/AppText'
 import { GlassStatus } from '@/components/ui/GlassStatus'
 import { useTheme } from '@/theme/theme'
 import { EASE_OUT, MOTION } from '@/theme/motion'
+import { brand } from '@/theme/tokens'
 
 const BAR = 6
-const DOT = 16
+const DOT = 20
 
 // The months earned on the 1 · 3 · 6 · 12 track: a bar that fills, a dot reached at each milestone.
 export function MonthsTrack({ earned, cap, milestones }: { earned: number; cap: number; milestones: number[] }) {
@@ -22,9 +23,9 @@ export function MonthsTrack({ earned, cap, milestones }: { earned: number; cap: 
     const filled = useAnimatedStyle(() => ({ width: `${fill.value * 100}%` }))
 
     return (
-        <View accessible accessibilityLabel={t('monthsLabel', { earned, cap })} style={{ paddingTop: (DOT - BAR) / 2, paddingBottom: 22, marginHorizontal: DOT / 2 }}>
+        <View accessible accessibilityLabel={t('monthsLabel', { earned, cap })} style={{ paddingTop: (DOT - BAR) / 2, paddingBottom: 24, marginHorizontal: DOT / 2 }}>
             <View style={{ height: BAR, borderRadius: BAR / 2, backgroundColor: theme.muted, overflow: 'hidden' }}>
-                <Animated.View style={[{ height: BAR, borderRadius: BAR / 2, backgroundColor: theme.brandText }, filled]} />
+                <Animated.View style={[{ height: BAR, borderRadius: BAR / 2, backgroundColor: brand.base }, filled]} />
             </View>
             {milestones.map(step => {
                 const left = `${(step / cap) * 100}%` as const

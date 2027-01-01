@@ -1,4 +1,5 @@
-// The status tile the web kit and the mobile app draw alike (`GlassStatus`): its tones, sizes and glyphs.
+// The status tile of the web kit and of the mobile app (`GlassStatus`): its tones, sizes and glyphs. The
+// app draws it bigger and filled, with pixels of its own.
 export type GlassStatusTone = 'success' | 'brand' | 'info' | 'warning' | 'attention' | 'destructive' | 'neutral'
 export type GlassStatusGlyph = 'check' | 'cross' | 'exclamation' | 'info' | 'question' | 'dots' | 'minus'
 export type GlassStatusSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'

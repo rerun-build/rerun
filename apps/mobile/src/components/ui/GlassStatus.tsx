@@ -1,11 +1,10 @@
-import { GLASS_STATUS_DEFAULT_GLYPH, GLASS_STATUS_GLYPHS, GLASS_STATUS_PIXELS, glassStatusStrokeWidth, type GlassStatusGlyph, type GlassStatusSize, type GlassStatusTone } from '@rerun/contracts'
+import { GLASS_STATUS_DEFAULT_GLYPH, GLASS_STATUS_GLYPHS, glassStatusStrokeWidth, type GlassStatusGlyph, type GlassStatusSize, type GlassStatusTone } from '@rerun/contracts'
 import { useEffect } from 'react'
-import { View } from 'react-native'
 import Animated, { Easing, interpolate, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { useTheme } from '@/theme/theme'
-import { brand, withAlpha } from '@/theme/tokens'
+import { brand, palette } from '@/theme/tokens'
 
 const FADE_MS = 200
 const DRAW_MS = 320
@@ -14,17 +13,27 @@ const STROKE_GAP_MS = 120
 const DOT_MS = 150
 const DOT_GAP_MS = 100
 
+// The phone is read at arm's length: its small tiles are a step up from the web's.
+const PHONE_PIXELS: Record<GlassStatusSize, number> = { xs: 16, sm: 20, md: 24, lg: 28, xl: 56 }
+
 const AnimatedPath = Animated.createAnimatedComponent(Path)
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
 
-function toneColors(tone: GlassStatusTone, theme: ReturnType<typeof useTheme>) {
+const INK = '#ffffff'
+// The theme's own attention orange is too light under a white glyph, even in the light theme.
+const ATTENTION_FILL = '#f54900'
+
+// The light theme's colours in both themes: the dark theme's are too pale to carry a white glyph.
+function toneColor(tone: GlassStatusTone) {
     switch (tone) {
         case 'brand':
-            return { color: brand.base, ink: theme.brandText }
+            return brand.base
         case 'neutral':
-            return { color: theme.mutedForeground, ink: theme.mutedForeground }
+            return palette.light.mutedForeground
+        case 'attention':
+            return ATTENTION_FILL
         default:
-            return { color: theme[tone], ink: theme[tone] }
+            return palette.light[tone]
     }
 }
 
@@ -38,7 +47,7 @@ function FadingDot({ cx, cy, r, color, clock, start }: { cx: number; cy: number;
     return <AnimatedCircle cx={cx} cy={cy} r={r} fill={color} animatedProps={props} />
 }
 
-// The one way the app says how something went, as on the web: a small glass tile tinted by the status.
+// The one way the app says how something went: a small disc filled with the colour of the status.
 // Still by default; `animated` fades the tile in and draws the glyph, and a new `replayKey` plays it again.
 export function GlassStatus({
     tone = 'brand',
@@ -59,9 +68,9 @@ export function GlassStatus({
     const dark = theme.scheme === 'dark'
     const reducedMotion = useReducedMotion()
     const play = animated && !reducedMotion
-    const pixels = GLASS_STATUS_PIXELS[size]
+    const pixels = PHONE_PIXELS[size]
     const { strokes, dots } = GLASS_STATUS_GLYPHS[glyph ?? GLASS_STATUS_DEFAULT_GLYPH[tone]]
-    const { color, ink } = toneColors(tone, theme)
+    const color = toneColor(tone)
     const strokeWidth = glassStatusStrokeWidth(pixels)
     const total = DELAY_MS + strokes.length * STROKE_GAP_MS + DRAW_MS + dots.length * DOT_GAP_MS + DOT_MS
     const clock = useSharedValue(total)
@@ -95,21 +104,18 @@ export function GlassStatus({
                     overflow: 'hidden',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: withAlpha(color, dark ? 0.14 : 0.1),
-                    borderWidth: 1,
-                    borderColor: withAlpha(color, 0.45),
+                    backgroundColor: color,
                     boxShadow: dark ? 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 3px rgba(0, 0, 0, 0.4)' : 'inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.08)',
                 },
                 tile,
             ]}
         >
-            <View style={{ position: 'absolute', left: '16%', right: '16%', top: '5%', height: '42%', borderRadius: pixels, backgroundColor: dark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(255, 255, 255, 0.55)' }} />
             <Svg width={pixels * 0.64} height={pixels * 0.64} viewBox="0 0 16 16">
                 {strokes.map((stroke, index) => (
-                    <DrawnStroke key={stroke.d} d={stroke.d} length={stroke.length} color={ink} width={strokeWidth} clock={clock} start={DELAY_MS + index * STROKE_GAP_MS} />
+                    <DrawnStroke key={stroke.d} d={stroke.d} length={stroke.length} color={INK} width={strokeWidth} clock={clock} start={DELAY_MS + index * STROKE_GAP_MS} />
                 ))}
                 {dots.map(([cx, cy], index) => (
-                    <FadingDot key={`${cx}-${cy}`} cx={cx} cy={cy} r={strokeWidth * 0.62} color={ink} clock={clock} start={DELAY_MS + (strokes.length + index) * DOT_GAP_MS} />
+                    <FadingDot key={`${cx}-${cy}`} cx={cx} cy={cy} r={strokeWidth * 0.62} color={INK} clock={clock} start={DELAY_MS + (strokes.length + index) * DOT_GAP_MS} />
                 ))}
             </Svg>
         </Animated.View>

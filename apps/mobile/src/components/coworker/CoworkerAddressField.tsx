@@ -76,8 +76,8 @@ export function CoworkerAddressField({ value, onChange, domain, availability, di
                 <AppText variant="callout" tone="muted" numberOfLines={1} style={{ fontFamily: fonts.mono, flexShrink: 1, maxWidth: '55%' }}>
                     @{domain}
                 </AppText>
-                <View accessible={statusLabel !== null} accessibilityLabel={statusLabel ?? undefined} style={{ width: 16, height: 16, alignItems: 'center', justifyContent: 'center' }}>
-                    <Animated.View key={availability.status} entering={FADE_IN} exiting={FADE_OUT}>
+                <View accessible={statusLabel !== null} accessibilityLabel={statusLabel ?? undefined} style={{ width: 20, height: 20, alignItems: 'center', justifyContent: 'center' }}>
+                    <Animated.View key={availability.status} entering={FADE_IN}>
                         {availability.status === 'checking' && <ActivityIndicator size="small" color={theme.mutedForeground} />}
                         {availability.status === 'available' && <GlassStatus size="sm" tone="success" animated />}
                         {availability.status === 'taken' && <GlassStatus size="sm" tone="destructive" animated />}
