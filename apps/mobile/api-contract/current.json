@@ -25594,6 +25594,28 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "backup": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "done": {
+                                                    "type": "boolean"
+                                                },
+                                                "minutesLeft": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "progress": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "done",
+                                                "minutesLeft",
+                                                "progress"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "machine": {
                                             "nullable": true,
                                             "properties": {
@@ -25606,7 +25628,6 @@
                                                         "memory",
                                                         "disk",
                                                         "full",
-                                                        "backup",
                                                         "updating",
                                                         "restarting",
                                                         "archived",
@@ -25681,7 +25702,6 @@
                                             "properties": {
                                                 "kind": {
                                                     "enum": [
-                                                        "backup",
                                                         "updating",
                                                         "restarting",
                                                         "archived",

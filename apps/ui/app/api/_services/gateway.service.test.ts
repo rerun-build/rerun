@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn(), spaceAccessMap: vi.fn(), findWorkspaceEngine: vi.fn(), getMachineResources: vi.fn(), readMachinePressure: vi.fn(), readMachineRestart: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn(), requestMachineUpdate: vi.fn(), getEngineHealth: vi.fn() }))
+const mocks = vi.hoisted(() => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn(), spaceAccessMap: vi.fn(), findWorkspaceEngine: vi.fn(), getMachineResources: vi.fn(), readMachineBackup: vi.fn(), readMachinePressure: vi.fn(), readMachineRestart: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn(), requestMachineUpdate: vi.fn(), getEngineHealth: vi.fn() }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany, selectMaybeSingle: mocks.selectMaybeSingle }))
 vi.mock('@/app/api/_auth/access', () => ({ spaceAccessMap: mocks.spaceAccessMap }))
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine }))
-vi.mock('@rerun/cloud/engines', () => ({ readMachinePressure: mocks.readMachinePressure, readMachineRestart: mocks.readMachineRestart, readMachineTransition: mocks.readMachineTransition, readMachineUpdate: mocks.readMachineUpdate, requestMachineUpdate: mocks.requestMachineUpdate }))
+vi.mock('@rerun/cloud/engines', () => ({ readMachineBackup: mocks.readMachineBackup, readMachinePressure: mocks.readMachinePressure, readMachineRestart: mocks.readMachineRestart, readMachineTransition: mocks.readMachineTransition, readMachineUpdate: mocks.readMachineUpdate, requestMachineUpdate: mocks.requestMachineUpdate }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), getMachineResources: mocks.getMachineResources, getEngineHealth: mocks.getEngineHealth }))
 
 const { checkAllAgentsHealth, forgetEngineReading, startMachineUpdate } = await import('./gateway.service')
@@ -26,6 +26,7 @@ describe('checkAllAgentsHealth', () => {
         )
         mocks.findWorkspaceEngine.mockResolvedValue(null)
         mocks.readMachineTransition.mockReset().mockResolvedValue(null)
+        mocks.readMachineBackup.mockReset().mockResolvedValue(null)
         mocks.readMachinePressure.mockReset().mockResolvedValue(null)
         mocks.readMachineUpdate.mockReset().mockResolvedValue(null)
         mocks.readMachineRestart.mockReset().mockResolvedValue(null)
@@ -33,7 +34,7 @@ describe('checkAllAgentsHealth', () => {
     })
 
     it('answers only for the coworkers of the Boxes the caller reaches, and names those Boxes', async () => {
-        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: { seen: 'offline' }, links: [], spaceIds: ['open', 'managed'], machine: { resources: null, saturated: false, transition: null, update: null, restart: null, foremanWorking: false } })
+        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: { seen: 'offline' }, links: [], spaceIds: ['open', 'managed'], machine: { resources: null, saturated: false, transition: null, backup: null, update: null, restart: null, foremanWorking: false } })
     })
 
     it('still names the Boxes and reads the machine when no Box the caller reaches holds a coworker', async () => {
@@ -42,7 +43,7 @@ describe('checkAllAgentsHealth', () => {
         mocks.getMachineResources.mockResolvedValue(null)
         mocks.readMachineRestart.mockResolvedValueOnce('waiting')
         vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [] }))))
-        const machine = { resources: null, saturated: false, transition: null, update: null, foremanWorking: false }
+        const machine = { resources: null, saturated: false, transition: null, backup: null, update: null, foremanWorking: false }
         await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: {}, links: [], spaceIds: ['open', 'managed'], machine: { ...machine, restart: 'waiting' } })
         await forgetEngineReading(1)
         await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { ...machine, restart: null } })
@@ -62,7 +63,7 @@ describe('checkAllAgentsHealth', () => {
         const resources = { sampledAt: '2026-11-30T12:00:00Z', isolated: true, memory: { state: 'full', usedMb: 6700, limitMb: 6912, availableMb: 300, pressure: 40, oomKills: 1 }, cpu: { state: 'ok', pressure: 5 }, disk: { state: 'ok', freeMb: 9000, totalMb: 19000 }, top: [{ agentId: 'e2', memoryMb: 4100, processes: 12, browserProcesses: 9 }, { agentId: 'e1', memoryMb: 3200, processes: 9, browserProcesses: 7 }] }
         mocks.getMachineResources.mockResolvedValue(resources)
         const result = await checkAllAgentsHealth(member)
-        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[1], agentId: 'seen' }] }, saturated: false, transition: null, update: null, restart: null, foremanWorking: false })
+        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[1], agentId: 'seen' }] }, saturated: false, transition: null, backup: null, update: null, restart: null, foremanWorking: false })
         expect(mocks.readMachinePressure).not.toHaveBeenCalled()
         expect(mocks.readMachineTransition).not.toHaveBeenCalled()
         vi.unstubAllGlobals()
@@ -85,12 +86,43 @@ describe('checkAllAgentsHealth', () => {
         vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('timeout') }))
         mocks.getMachineResources.mockRejectedValue(new Error('timeout'))
         mocks.readMachinePressure.mockResolvedValue(null)
-        mocks.readMachineTransition.mockResolvedValue({ kind: 'backup', startedAt: new Date(Date.now() - 3 * 60_000).toISOString(), expectedMs: 9 * 60_000 })
+        mocks.readMachineTransition.mockResolvedValue({ kind: 'updating', startedAt: new Date(Date.now() - 3 * 60_000).toISOString(), expectedMs: 9 * 60_000 })
         const result = await checkAllAgentsHealth(member)
-        expect(result.machine?.transition).toMatchObject({ kind: 'backup', progress: expect.closeTo(1 / 3, 2) })
+        expect(result.machine?.transition).toMatchObject({ kind: 'updating', progress: expect.closeTo(1 / 3, 2) })
         expect(result.machine?.transition?.minutesLeft).toBeCloseTo(6, 1)
         mocks.readMachineTransition.mockResolvedValue(null)
         await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { saturated: false, transition: null } })
+        vi.unstubAllGlobals()
+    })
+
+    it('says a backup runs while the engine keeps answering, without anything away', async () => {
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-backup.test', apiKey: 'k' } })
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'idle' }] }))))
+        mocks.getMachineResources.mockResolvedValue(null)
+        mocks.readMachineBackup.mockResolvedValueOnce({ done: false, startedAt: new Date(Date.now() - 3 * 60_000).toISOString(), expectedMs: 9 * 60_000 })
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ statuses: { seen: 'idle' }, machine: { transition: null, backup: { done: false, minutesLeft: expect.closeTo(6, 1), progress: expect.closeTo(1 / 3, 2) } } })
+        vi.unstubAllGlobals()
+    })
+
+    it('holds for a while that no backup runs, and reads a running or failed one again each time', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-no-backup.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [] }))))
+        const readsAfter = async (ms: number) => {
+            vi.setSystemTime(Date.now() + ms)
+            await checkAllAgentsHealth(member)
+            return mocks.readMachineBackup.mock.calls.length
+        }
+        expect(await readsAfter(0)).toBe(1)
+        expect(await readsAfter(10_000)).toBe(1)
+        mocks.readMachineBackup.mockResolvedValue({ done: false, startedAt: new Date().toISOString(), expectedMs: null })
+        expect(await readsAfter(20_000)).toBe(2)
+        expect(await readsAfter(10_000)).toBe(3)
+        mocks.readMachineBackup.mockRejectedValue(new Error('away'))
+        expect(await readsAfter(10_000)).toBe(4)
+        expect(await readsAfter(10_000)).toBe(5)
+        vi.useRealTimers()
         vi.unstubAllGlobals()
     })
 

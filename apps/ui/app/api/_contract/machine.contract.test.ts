@@ -6,12 +6,13 @@ import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
 // The banner of the mobile Home: what the machine of the workspace has left, read as the app reads it.
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, health: null as unknown, reading: null as unknown, pressure: null as unknown, transition: null as unknown, update: null as unknown, started: [] as number[], starts: true, restart: null as 'waiting' | 'starting' | null, asked: [] as unknown[] }))
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, health: null as unknown, reading: null as unknown, pressure: null as unknown, transition: null as unknown, backup: null as unknown, update: null as unknown, started: [] as number[], starts: true, restart: null as 'waiting' | 'starting' | null, asked: [] as unknown[] }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@rerun/cloud/engines', () => ({
     readMachine: async () => state.reading,
+    readMachineBackup: async () => state.backup,
     readMachinePressure: async () => state.pressure,
     readMachineTransition: async () => state.transition,
     readMachineUpdate: async () => state.update,
@@ -55,6 +56,7 @@ describe('the machine banner of the mobile app', () => {
         state.reading = { size: 'small', diskGib: 20, usedDiskGib: 9 }
         state.pressure = null
         state.transition = null
+        state.backup = null
         state.update = null
         state.started = []
         state.starts = true
@@ -69,6 +71,7 @@ describe('the machine banner of the mobile app', () => {
         expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({
             alert: null,
             transition: null,
+            backup: null,
             machine: { mood: 'running', size: 'small', diskGib: 20, usedDiskGib: 9, usage: { usedMemoryGib: 2, memoryGib: 8, cpuShare: 0.3, vcpus: 2 } },
             update: null,
             restart: { waiting: false, working: false },
@@ -78,7 +81,7 @@ describe('the machine banner of the mobile app', () => {
     it('reads a machine without a plan or a host as no line at all', async () => {
         state.reading = null
         const { GET } = await import('@/app/api/v1/machine/route')
-        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null, transition: null, machine: null, update: null, restart: null })
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null, transition: null, backup: null, machine: null, update: null, restart: null })
     })
 
     it('names a full memory with what the coworkers share', async () => {
@@ -86,6 +89,7 @@ describe('the machine banner of the mobile app', () => {
         const { GET } = await import('@/app/api/v1/machine/route')
         expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({
             transition: null,
+            backup: null,
             alert: { kind: 'memory', diskLevel: null, diskUsedGib: null, diskGib: null, memoryLimitGb: 6.8 },
             machine: { mood: 'full', size: 'small', diskGib: 20, usedDiskGib: 9, usage: null },
             update: null,
@@ -98,6 +102,7 @@ describe('the machine banner of the mobile app', () => {
         const { GET } = await import('@/app/api/v1/machine/route')
         expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({
             transition: null,
+            backup: null,
             alert: { kind: 'disk', diskLevel: 'full', diskUsedGib: 18.5, diskGib: 20, memoryLimitGb: null },
             machine: { mood: 'full', size: 'small', diskGib: 20, usedDiskGib: 18.5, usage: null },
             update: null,
@@ -119,9 +124,18 @@ describe('the machine banner of the mobile app', () => {
 
     it('says what stopped a silent machine its host does not see saturated', async () => {
         state.health = new Error('timeout')
-        state.transition = { kind: 'backup', startedAt: new Date(Date.now() - 60_000).toISOString(), expectedMs: 4 * 60_000 }
+        state.transition = { kind: 'updating', startedAt: new Date(Date.now() - 60_000).toISOString(), expectedMs: 4 * 60_000 }
         const { GET } = await import('@/app/api/v1/machine/route')
-        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ alert: null, transition: { kind: 'backup', minutesLeft: expect.closeTo(3, 1) }, machine: { mood: 'backup' } })
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ alert: null, transition: { kind: 'updating', minutesLeft: expect.closeTo(3, 1) }, machine: { mood: 'updating' } })
+    })
+
+    it('says a backup runs while the machine answers, then that it is done', async () => {
+        const { GET } = await import('@/app/api/v1/machine/route')
+        const startedAt = new Date(Date.now() - 60_000).toISOString()
+        state.backup = { done: false, startedAt, expectedMs: 4 * 60_000 }
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ transition: null, backup: { done: false, minutesLeft: expect.closeTo(3, 1) }, machine: { mood: 'running' } })
+        state.backup = { done: true, startedAt, expectedMs: null }
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ transition: null, backup: { done: true, minutesLeft: null, progress: null } })
     })
 
     it('says an archived machine waits for its plan, and comes back once the workspace pays again', async () => {

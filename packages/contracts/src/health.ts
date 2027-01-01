@@ -385,7 +385,7 @@ export const machineTransitionViewSchema = z.object({
 export type MachineTransitionView = z.infer<typeof machineTransitionViewSchema>
 
 // A restart is only what is left when nothing on record explains a silent engine: one missed read is
-// not one yet. A backup or an update is on record, and shows at once.
+// not one yet. An update is on record, and shows at once.
 const RESTART_STRIKES = 2
 
 // What the app shows after a fresh read of the machine: a first unexplained silence keeps what it
@@ -398,6 +398,20 @@ export function settleMachineTransition(
     const strikes = reading?.kind === 'restarting' ? restartStrikes + 1 : 0
     const unsure = reading?.kind === 'restarting' && strikes < RESTART_STRIKES
     return { transition: unsure ? shown : reading, restartStrikes: strikes }
+}
+
+// The backup the machine is sending while its coworkers keep working, with an estimate of what is left
+// (null when nobody can tell). `done` for a moment once it ended well.
+export const machineBackupSchema = z.object({ done: z.boolean(), minutesLeft: z.number().nullable(), progress: z.number().nullable() })
+export type MachineBackup = z.infer<typeof machineBackupSchema>
+export type MachineBackupView = Pick<MachineBackup, 'minutesLeft' | 'progress'> | 'done'
+
+// What the app shows after a fresh read of the backup. Only someone who saw it run is told it is done,
+// and whoever shows `done` takes it away after a moment: the next reads neither cut it nor bring it back.
+export function settleMachineBackup(reading: MachineBackup | null, shown: MachineBackupView | null): MachineBackupView | null {
+    if (reading && !reading.done) return { minutesLeft: reading.minutesLeft, progress: reading.progress }
+    if (shown === 'done') return 'done'
+    return reading && shown ? 'done' : null
 }
 
 // A newer engine the workspace can put on its machine: `available`, `waiting` once someone asked for it
@@ -441,6 +455,8 @@ export function welcomeAwake(stage: WelcomeStage, total: number): number {
 export const machineHealthViewSchema = z.object({
     // What stopped the machine, while it is away. Optional for the builds of the hub before it.
     transition: machineTransitionViewSchema.nullable().optional(),
+    // Null while no backup runs; left out by the hubs before it, and by the machines that are off.
+    backup: machineBackupSchema.nullable().optional(),
     // Set while the workspace wakes from its sleep, beside a `transition` of `restoring` for the builds
     // before it. Left out otherwise.
     welcome: z.enum(RESTORE_STAGES).nullable().optional(),

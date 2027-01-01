@@ -4,10 +4,9 @@ import { environVar, procSource, SAMPLE_INTERVAL_MS, type ProcSource } from './m
 import { rememberLeftCommands } from './stopped-commands.js'
 
 // A coworker's `nohup python3 crawl.py &` outlives the turn that started it, but not the engine: on a
-// restart systemd stops the whole cgroup of the service, and the update and the nightly backup restart
-// it as soon as no run is in flight (RER-780). Such a command holds a restart back like a run, up to
-// BACKGROUND_COMMAND_HOLD_MS: one that never ends (a bot, a server) must not keep a machine off every
-// update and every backup.
+// restart systemd stops the whole cgroup of the service, and the update restarts it as soon as no run is
+// in flight (RER-780). Such a command holds a restart back like a run, up to BACKGROUND_COMMAND_HOLD_MS:
+// one that never ends (a bot, a server) must not keep a machine off every update.
 export const BACKGROUND_COMMAND_HOLD_MS = 12 * 60 * 60 * 1000
 
 // USER_HZ, the unit of the start time in /proc/<pid>/stat: 100 on every Linux the engine runs on.

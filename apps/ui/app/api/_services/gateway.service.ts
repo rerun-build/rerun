@@ -1,13 +1,13 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
-import { FOREMAN_AGENT_ID, isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources, type MachineRestartState, type MachineUpdate } from '@rerun/contracts'
-import { readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate, requestMachineUpdate } from '@rerun/cloud/engines'
+import { FOREMAN_AGENT_ID, isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineBackupReading, type MachineResources, type MachineRestartState, type MachineUpdate } from '@rerun/contracts'
+import { readMachineBackup, readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate, requestMachineUpdate } from '@rerun/cloud/engines'
 import { getEngineHealth, getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
 import type { EngineConnection, EngineRun } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMany } from '@/supabase/supabase-helpers'
 import { findWorkspaceEngine } from './workspace-engine.service'
 import { sitsInABox } from '@/lib/agents/in-box'
-import { RESTARTING, transitionView } from '@/lib/machine/machine-transition'
+import { RESTARTING, backupView, transitionView } from '@/lib/machine/machine-transition'
 
 // Result of verifying that a Space points at a real, reachable rerun-engine whose
 // RERUN_API_KEY we hold. Used at Space creation time to block invalid Spaces.
@@ -80,23 +80,36 @@ function statusFromEngine(statuses: Map<string, EngineAgent> | null, engineAgent
 // What the workspace's machine says, the same for every member who asks: read once every few
 // seconds however many tabs poll, and filtered for each of them afterwards. An engine slow to answer
 // is shown as it last answered, for a short while, rather than as off.
-type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null>; update: MachineUpdate | null; restart: MachineRestartState | null; foremanWorking: boolean }
+type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null>; update: MachineUpdate | null; restart: MachineRestartState | null; backup: MachineBackupReading | null; foremanWorking: boolean }
 
 const READING_TTL_MS = 5000
 const LAST_KNOWN_MS = 60_000
 const MAX_READINGS = 5000
+const NO_BACKUP_TTL_MS = 30_000
 const readings = new Map<string, { at: number; reading: Promise<EngineReading> }>()
 const lastKnown = new Map<string, { at: number; statuses: Map<string, EngineAgent> }>()
+const noBackupAt = new Map<string, number>()
 
 const runningCommit = (conn: EngineConnection): Promise<string | null> => getEngineHealth(conn).then(health => health.commit ?? null, () => null)
 
+// A machine is backed up once a night: that none runs is held for a while. A failed read is not held, it
+// would take the ring of a running backup away for as long.
+async function readBackup(key: string, workspaceId: number): Promise<MachineBackupReading | null> {
+    if (Date.now() - (noBackupAt.get(key) ?? 0) < NO_BACKUP_TTL_MS) return null
+    const backup = await readMachineBackup(workspaceId)
+    if (backup) noBackupAt.delete(key)
+    else noBackupAt.set(key, Date.now())
+    return backup
+}
+
 async function readEngine(key: string, workspaceId: number, conn: EngineConnection): Promise<EngineReading> {
     const health = getEngineHealth(conn).catch(() => null)
-    const [answer, sample, update, restart, foremanWorking] = await Promise.all([
+    const [answer, sample, update, restart, backup, foremanWorking] = await Promise.all([
         fetchEngineStatuses(conn),
         getMachineResources(conn).catch(() => null),
         health.then(read => readMachineUpdate(workspaceId, read?.commit ?? null)).catch(() => null),
         readMachineRestart(workspaceId).catch(() => null),
+        readBackup(key, workspaceId).catch(() => null),
         health.then(read => read !== null && read.activeRuns !== 0 && isForemanWorking(conn)),
     ])
     let statuses: Map<string, EngineAgent> | null = null
@@ -116,7 +129,7 @@ async function readEngine(key: string, workspaceId: number, conn: EngineConnecti
             })
         )
     }
-    return { statuses, sample, callers, update, restart, foremanWorking }
+    return { statuses, sample, callers, update, restart, backup, foremanWorking }
 }
 
 const readingKey = (workspaceId: number, conn: EngineConnection) => `${workspaceId} ${conn.baseUrl}`
@@ -127,6 +140,7 @@ function engineReading(workspaceId: number, conn: EngineConnection): Promise<Eng
     if (held && Date.now() - held.at < READING_TTL_MS) return held.reading
     if (readings.size >= MAX_READINGS) readings.clear()
     if (lastKnown.size >= MAX_READINGS) lastKnown.clear()
+    if (noBackupAt.size >= MAX_READINGS) noBackupAt.clear()
     const reading = readEngine(key, workspaceId, conn)
     readings.set(key, { at: Date.now(), reading })
     reading.catch(() => readings.delete(key))
@@ -216,6 +230,7 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
         resources,
         saturated,
         transition: transition ? transitionView(transition) : null,
+        backup: reading?.backup ? backupView(reading.backup) : null,
         update: reading?.update ?? null,
         restart: reading?.restart ?? null,
         foremanWorking: reading?.foremanWorking ?? false,

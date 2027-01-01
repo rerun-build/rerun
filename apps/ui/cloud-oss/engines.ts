@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { MachinePressure, MachineReading, MachineRestartMode, MachineRestartState, MachineSaturationSamples, MachineTransitionReading, MachineUpdate, OrganizationRegion } from '@rerun/contracts'
+import type { MachineBackupReading, MachinePressure, MachineReading, MachineRestartMode, MachineRestartState, MachineSaturationSamples, MachineTransitionReading, MachineUpdate, OrganizationRegion } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -93,9 +93,13 @@ export async function readMachinePressure(_workspaceId: number): Promise<Machine
     return null
 }
 
-// Nothing outside a self-hosted server records its backups, updates or restarts: a silent engine is
-// only silent.
+// Nothing outside a self-hosted server records its updates or restarts: a silent engine is only silent.
 export async function readMachineTransition(_workspaceId: number): Promise<MachineTransitionReading | null> {
+    return null
+}
+
+// Nor does anything here take its backups.
+export async function readMachineBackup(_workspaceId: number): Promise<MachineBackupReading | null> {
     return null
 }
 

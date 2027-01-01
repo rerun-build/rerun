@@ -3,16 +3,15 @@ import { connect } from 'node:net'
 
 import { diskAlertLevel, engineHasWork, isMachineSaturated, machineMood, type MachineHealthView, type MachineReading, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
 import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
-import { readMachine, readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate } from '@rerun/cloud/engines'
+import { readMachine, readMachineBackup, readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate } from '@rerun/cloud/engines'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { readRestoreStage } from '@/app/api/_services/workspace-restore.service'
 import { getEngineHealth } from '@/lib/engine/client'
 import { pickMachineAlert } from '@/lib/machine/machine-alert'
-import { RESTARTING, transitionView } from '@/lib/machine/machine-transition'
+import { RESTARTING, UNKNOWN_TIME, backupView, transitionView } from '@/lib/machine/machine-transition'
 
-const UNKNOWN_TIME = { minutesLeft: null, progress: null }
 const PROBE_TIMEOUT_MS = 2000
 // As long as the board shows a slow engine as it last answered: past it, a silent engine is away.
 const BUSY_AT_MOST_MS = 60_000
@@ -67,7 +66,7 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace), machine: null }
     if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null, machine: null }
     const workspaceId = ctx.workspace.id
-    const [machine, engine, asked] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null), readMachineRestart(workspaceId).catch(() => null)])
+    const [machine, engine, asked, sending] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null), readMachineRestart(workspaceId).catch(() => null), readMachineBackup(workspaceId).catch(() => null)])
     const { health, timedOut } = engine ? await getEngineHealth(engine.conn).then(health => ({ health, timedOut: false }), (err: unknown) => ({ health: null, timedOut: isTimeout(err) })) : { health: null, timedOut: false }
     const silent = engine !== null && health === null
     if (!silent) silentSince.delete(workspaceId)
@@ -80,13 +79,15 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     const disk = machine && diskLevel ? { level: diskLevel, usedGib: machine.usedDiskGib ?? 0, diskGib: machine.diskGib, canAddStorage: false } : null
     const reading = starting ? RESTARTING : silent && !saturated && !busy ? await readMachineTransition(workspaceId).catch(() => null) : null
     const transition = reading ? transitionView(reading) : null
+    const backup = sending ? backupView(sending) : null
     const kind = pickMachineAlert(resources, saturated, disk)
     const line = machineLine(machine, resources, saturated, transition)
     const update = engine ? await readMachineUpdate(workspaceId, health?.commit ?? null).catch(() => null) : null
     const restart = machine ? { waiting: asked === 'waiting', working: health !== null && engineHasWork(health) } : null
-    if (!kind) return { alert: null, transition, machine: line, update, restart }
+    if (!kind) return { alert: null, transition, backup, machine: line, update, restart }
     return {
         transition,
+        backup,
         machine: line,
         update,
         restart,

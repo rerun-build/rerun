@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { agentDetailSchema } from './agent.js'
 import { brandWordmarkSchema } from './brand.js'
 import { coworkerLookSchema } from './coworker-look.js'
-import type { MachineResources, MachineRestartState, MachineTransitionView, MachineUpdate } from './health.js'
+import type { MachineBackup, MachineResources, MachineRestartState, MachineTransitionView, MachineUpdate } from './health.js'
 import { workspaceFeaturesSchema } from './workspace-features.js'
 
 // A member of the workspace. Admins run it (billing, members, keys, AI providers).
@@ -111,10 +111,10 @@ export type AgentHealthResult = {
     // its access having been taken away since it loaded.
     spaceIds: string[]
     // What the machine has left (the engine's sample), whether its host sees it saturated while the
-    // engine does not answer, and otherwise what stopped it (a backup, an update, a restart) and when
-    // it comes back, the newer engine it could run, the restart someone asked for, and whether the Chief
-    // of Staff works, whoever it works for. Absent while the machine is off or archived.
-    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null; update: MachineUpdate | null; restart: MachineRestartState | null; foremanWorking: boolean }
+    // engine does not answer, and otherwise what stopped it (an update, a restart) and when it comes
+    // back, the backup it is sending meanwhile, the newer engine it could run, the restart
+    // someone asked for, and whether the Chief of Staff works, whoever it works for. Absent while the machine is off or archived.
+    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null; backup: MachineBackup | null; update: MachineUpdate | null; restart: MachineRestartState | null; foremanWorking: boolean }
 }
 
 // `agents.disabled_reason` when the plan had no slot for it (null is an older row of that same cause).
