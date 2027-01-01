@@ -1,39 +1,17 @@
-import type { Provider } from '@rerun/contracts'
+import { CLAUDE_ORANGE, GOOGLE_LOGO, OPENCODE_LOGO, PROVIDER_LOGO_PATHS, type Provider } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import Svg, { Path } from 'react-native-svg'
 
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 
-// Same marks as packages/ui/src/beams/provider-icons.tsx. Rerun is the app icon, Claude, Anthropic and Google
+// The marks of the web (packages/ui/src/beams/provider-icons.tsx), from the same paths.
+// Rerun is the app icon, Claude, Anthropic and Google
 // keep their brand colours, OpenAI, OpenRouter, OpenCode, xAI and Moonshot follow the text colour so they read in both
 // themes. The subscription wears the Claude burst, the API keeps the Anthropic wordmark.
-const CLAUDE_PATH = 'm4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z'
-const ANTHROPIC_PATH = 'M13.827 3.52h3.603L24 20.48h-3.603l-6.57-16.96zm-7.258 0h3.767l6.57 16.96H13.34l-1.343-3.461H5.143l-1.342 3.46H0l6.57-16.96zm4.428 10.234L8.736 7.928l-2.262 5.826h4.523z'
-// The Gemini mark, for a Google AI plan, in the text colour like xAI's.
-const GEMINI_PATH = 'M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81'
-const OPENROUTER_PATH = 'M18.654 3.521c2.81 0 5.087 2.278 5.087 5.087s-2.278 5.087 -5.087 5.087l5.046 5.046c0.641 0.641 0.187 1.737 -0.719 1.737h-14.502c-4.683 0 -8.479 -3.796 -8.479 -8.479S3.796 3.521 8.479 3.521h10.175ZM8.479 6.913c-2.81 0 -5.087 2.278 -5.087 5.087s2.278 5.087 5.087 5.087 5.087 -2.278 5.087 -5.087 -2.278 -5.087 -5.087 -5.087Z'
-const OPENAI_PATH = 'M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z'
-
-const GROK_PATH = 'M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815'
-
-// Moonshot's mark, for a Kimi Code plan (packages/ui/src/beams/model-logos.ts).
-const MOONSHOT_PATH = 'm1.053 16.91 9.538 2.55a21 20.981 0 0 0 .06 2.031l5.956 1.592a12 11.99 0 0 1-15.554-6.172m-1.02-5.79 11.352 3.035a21 20.981 0 0 0-.469 2.01l10.817 2.89a12 11.99 0 0 1-1.845 2.004L.658 15.918a12 11.99 0 0 1-.625-4.796m1.593-5.146L13.573 9.17a21 20.981 0 0 0-1.01 1.874l11.297 3.02a21 20.981 0 0 1-.67 2.362l-11.55-3.087L.125 10.26a12 11.99 0 0 1 1.499-4.285ZM6.067 1.58l11.285 3.016a21 20.981 0 0 0-1.688 1.719l7.824 2.091a21 20.981 0 0 1 .513 2.664L2.107 5.218a12 11.99 0 0 1 3.96-3.638M21.68 4.866 7.222 1.003A12 11.99 0 0 1 21.68 4.866'
-
-// Microsoft Azure's "A" and Microsoft's four squares, in the text colour like xAI's, as on the web.
-const AZURE_PATHS = [
-    'M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z',
-    'M8.295.857c-.477 0-.9.304-1.053.756L.495 21.605a1.11 1.11 0 001.052 1.466h5.43c.477 0 .9-.304 1.053-.755l1.341-3.975-2.318-2.163a.51.51 0 01.347-.882h3L15.271.857H8.295z',
-    'M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z',
-]
-const MICROSOFT_PATHS = ['M2 2h9.5v9.5H2z', 'M12.5 2H22v9.5h-9.5z', 'M2 12.5h9.5V22H2z', 'M12.5 12.5H22V22h-9.5z']
-
 const APP_ICON = require('../../../assets/images/icon.png')
 // iOS's continuous corner, the share of the side the app icon's own rounding takes.
 const ICON_CORNER_SHARE = 0.2237
-
-const OPENCODE_FRAME_PATH = 'M384 416H128V96H384V416ZM320 160H192V352H320V160Z'
-const OPENCODE_CORE_PATH = 'M320 224V352H192V224H320Z'
 
 // `color` repaints the marks that follow the text colour, for a logo sitting on a filled button.
 export function ProviderLogo({ provider, size = 16, color }: { provider: Provider; size?: number; color?: string }) {
@@ -45,43 +23,43 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
     if (provider === 'claude') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={CLAUDE_PATH} fill="#D97757" />
+                <Path d={PROVIDER_LOGO_PATHS.claude[0]} fill={CLAUDE_ORANGE} />
             </Svg>
         )
     }
     if (provider === 'anthropic') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={ANTHROPIC_PATH} fill="#D97757" />
+                <Path d={PROVIDER_LOGO_PATHS.anthropic[0]} fill={CLAUDE_ORANGE} />
             </Svg>
         )
     }
     if (provider === 'openrouter') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={OPENROUTER_PATH} fill={ink} />
+                <Path d={PROVIDER_LOGO_PATHS.openrouter[0]} fill={ink} />
             </Svg>
         )
     }
     if (provider === 'opencode') {
         return (
-            <Svg width={size} height={size} viewBox="80 80 352 352">
-                <Path d={OPENCODE_CORE_PATH} fill={ink} opacity={0.4} />
-                <Path fillRule="evenodd" clipRule="evenodd" d={OPENCODE_FRAME_PATH} fill={ink} />
+            <Svg width={size} height={size} viewBox={OPENCODE_LOGO.viewBox}>
+                <Path d={OPENCODE_LOGO.core} fill={ink} opacity={OPENCODE_LOGO.coreOpacity} />
+                <Path fillRule="evenodd" clipRule="evenodd" d={OPENCODE_LOGO.frame} fill={ink} />
             </Svg>
         )
     }
     if (provider === 'antigravity') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={GEMINI_PATH} fill={ink} />
+                <Path d={PROVIDER_LOGO_PATHS.gemini[0]} fill={ink} />
             </Svg>
         )
     }
     if (provider === 'azure' || provider === 'microsoft') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                {(provider === 'azure' ? AZURE_PATHS : MICROSOFT_PATHS).map(d => (
+                {PROVIDER_LOGO_PATHS[provider].map(d => (
                     <Path key={d} d={d} fill={ink} fillRule="evenodd" />
                 ))}
             </Svg>
@@ -90,14 +68,14 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
     if (provider === 'grok') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={GROK_PATH} fill={ink} fillRule="evenodd" />
+                <Path d={PROVIDER_LOGO_PATHS.grok[0]} fill={ink} fillRule="evenodd" />
             </Svg>
         )
     }
     if (provider === 'kimi') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={MOONSHOT_PATH} fill={ink} />
+                <Path d={PROVIDER_LOGO_PATHS.moonshot[0]} fill={ink} />
             </Svg>
         )
     }
@@ -106,16 +84,15 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
     if (provider === 'codex' || provider === 'openai') {
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
-                <Path d={OPENAI_PATH} fill={ink} />
+                <Path d={PROVIDER_LOGO_PATHS.openai[0]} fill={ink} />
             </Svg>
         )
     }
     return (
         <Svg width={size} height={size} viewBox="0 0 24 24">
-            <Path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
-            <Path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z" />
-            <Path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z" />
-            <Path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z" />
+            {GOOGLE_LOGO.map(({ fill, d }) => (
+                <Path key={fill} fill={fill} d={d} />
+            ))}
         </Svg>
     )
 }

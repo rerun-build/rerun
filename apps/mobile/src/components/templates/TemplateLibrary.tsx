@@ -22,6 +22,7 @@ import { webHost } from '@/config/environment'
 import { loadHub } from '@/data/hub-store'
 import { boardKey } from '@/data/useBoard'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 import { useUpgrade } from '@/store/useStoreBilling'
 import { FADE_IN } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
@@ -105,7 +106,7 @@ export function TemplateLibrary() {
         } catch (err) {
             setInstalling(false)
             if (err instanceof ApiError && err.code && NEEDS_A_PLAN.has(err.code) && upgrade) return upgrade()
-            Alert.alert(t('failed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+            alertRefused(t('failed'), err)
         }
     }
 

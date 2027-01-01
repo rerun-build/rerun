@@ -14,6 +14,7 @@ import { promptText } from '@/components/ui/system-dialogs'
 import { cachedBoard, loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
 import { foremanLabel, setForemanName, useForemanName } from '@/data/useForemanName'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
+import { alertRefused } from '@/lib/refused-alert'
 
 import { ProfileContext, type CoworkerProfile } from './profile-context'
 import { ProfileScreen } from './ProfileScreen'
@@ -26,7 +27,6 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.details')
     const tCommon = useTranslations('mobileCommon')
-    const errorText = (err: unknown) => (err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
     // Opens on what the last visit read, every value is replaced as the hub answers.
     const [kept] = useState(() => (me ? readCoworkerDetails(me.workspace.id, agentId) : {}))
     const [view, setView] = useState<AgentView | null>(kept.view ?? null)
@@ -86,7 +86,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
                     setForemanName(caller.workspaceId, next)
                     renameCoworker(caller, agentId, next).catch(err => {
                         setForemanName(caller.workspaceId, previous)
-                        Alert.alert(t('renameFailed'), errorText(err))
+                        alertRefused(t('renameFailed'), err)
                     })
                     return
                 }
@@ -94,7 +94,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
                 setName(next)
                 renameCoworker(caller, agentId, next).catch(err => {
                     setName(previous)
-                    Alert.alert(t('renameFailed'), errorText(err))
+                    alertRefused(t('renameFailed'), err)
                 })
             },
         })
@@ -110,7 +110,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
                 onPress: () =>
                     deleteCoworker(caller, agentId)
                         .then(() => router.dismissTo('/'))
-                        .catch(err => Alert.alert(t('deleteFailed'), errorText(err))),
+                        .catch(err => alertRefused(t('deleteFailed'), err)),
             },
         ])
     }
@@ -127,7 +127,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
             () => loadCoworkerDetail(caller.workspaceId, agentId, 'view', () => fetchAgentView(caller, agentId)).then(setView, () => {}),
             err => {
                 setView(current => (current && !current.lastError ? { ...current, lastError: shownError, agent: { ...current.agent, status: shownStatus } } : current))
-                Alert.alert(t('clearErrorFailed'), errorText(err))
+                alertRefused(t('clearErrorFailed'), err)
             }
         )
     }

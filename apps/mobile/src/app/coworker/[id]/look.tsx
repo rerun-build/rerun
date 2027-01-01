@@ -1,7 +1,6 @@
 import type { CoworkerLook } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fetchBoard } from '@/api/board'
@@ -14,6 +13,7 @@ import { cachedBoard } from '@/data/local-cache'
 import { useStickerIcons } from '@/data/sticker-icons'
 import { boardKey } from '@/data/useBoard'
 import { useCoworkerManageLock } from '@/data/useCoworkerAccess'
+import { alertRefused } from '@/lib/refused-alert'
 
 // A coworker's appearance, from its card: saved where the web saves it, so every buddy of the board,
 // the web and the other phones wears it once the board is read again.
@@ -32,7 +32,7 @@ export default function CoworkerLookSheet() {
         let current = true
         fetchSavedCoworkerLook({ accessToken, workspaceId }, agentId).then(
             look => current && setSaved({ look }),
-            err => current && Alert.alert(t('readFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'), [{ text: t('close'), onPress: () => router.back() }]),
+            err => current && alertRefused(t('readFailed'), err, [{ text: t('close'), onPress: () => router.back() }]),
         )
         return () => {
             current = false
@@ -54,7 +54,7 @@ export default function CoworkerLookSheet() {
             .then(() => router.back())
             .catch(err => {
                 setSaving(false)
-                Alert.alert(t('saveFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+                alertRefused(t('saveFailed'), err)
             })
     }
 

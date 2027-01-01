@@ -1,11 +1,11 @@
 import type { Conversation } from '@rerun/contracts'
 import { useCallback, useState } from 'react'
-import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { renameConversation } from '@/api/chat'
 import { useAuth } from '@/auth/AuthProvider'
 import { promptText } from '@/components/ui/system-dialogs'
+import { alertRefused } from '@/lib/refused-alert'
 
 // Renames a thread from the chat's header. The name typed shows at once in the pill and the menu,
 // stays until the list read again holds it, and goes back to the former one if the hub refuses it.
@@ -37,7 +37,7 @@ export function useConversationRename(reload: () => Promise<unknown>) {
                     .then(() => forget(id))
                     .catch((err: unknown) => {
                         forget(id)
-                        Alert.alert(t('renameFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+                        alertRefused(t('renameFailed'), err)
                     })
             },
         })

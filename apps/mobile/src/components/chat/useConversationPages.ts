@@ -1,12 +1,12 @@
 import { reportBestEffortFailure, type ResumeChat } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { markConversationUnread } from '@/api/chat'
 import { markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
+import { alertRefused } from '@/lib/refused-alert'
 import { useReloadOnReturn } from '@/lib/reload-on-return'
 
 import type { HeaderConversation } from './ChatHeader'
@@ -41,7 +41,6 @@ type PagesOptions = {
  */
 export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false }: PagesOptions) {
     const t = useTranslations('mobileChat.header')
-    const tCommon = useTranslations('mobileCommon')
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -117,7 +116,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
             await reload()
         } catch (err) {
             setMarked(current => (current.id === id ? { ...current, id: null } : current))
-            Alert.alert(t('markUnreadFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+            alertRefused(t('markUnreadFailed'), err)
         }
     }
 

@@ -13,6 +13,7 @@ import { Card, CardFooter, CheckRow, Rows } from '@/components/ui/GroupedList'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 import { FADE_IN } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
@@ -32,7 +33,7 @@ export function CoworkerEmailSheet({ agentId }: { agentId: string }) {
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null
     const [email, setEmail] = useState<CoworkerEmailView | null>(null)
     const [busy, setBusy] = useState(false)
-    const failed = (err: unknown) => Alert.alert(t('failed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+    const failed = (err: unknown) => alertRefused(t('failed'), err)
 
     useEffect(() => {
         if (!accessToken || !workspaceId) return

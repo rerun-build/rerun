@@ -17,6 +17,7 @@ import { GlassButton } from '@/components/ui/GlassButton'
 import { Card, SettingsRow } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { TextField } from '@/components/ui/TextField'
+import { alertRefused } from '@/lib/refused-alert'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
@@ -68,7 +69,6 @@ export default function EditRoutineScreen() {
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null
-    const errorText = (err: unknown) => (err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
 
     useEffect(() => {
         if (!accessToken || !workspaceId || !kind) return
@@ -102,7 +102,7 @@ export default function EditRoutineScreen() {
             router.back()
         } catch (err) {
             setSaving(false)
-            Alert.alert(t('saveFailed'), errorText(err))
+            alertRefused(t('saveFailed'), err)
         }
     }
 
@@ -116,7 +116,7 @@ export default function EditRoutineScreen() {
                 onPress: () =>
                     deleteRoutine(caller, agentId, kind, slug)
                         .then(() => router.back())
-                        .catch(err => Alert.alert(t('deleteFailed'), errorText(err))),
+                        .catch(err => alertRefused(t('deleteFailed'), err)),
             },
         ])
     }

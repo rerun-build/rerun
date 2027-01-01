@@ -1,10 +1,10 @@
 import { reportBestEffortFailure, type ThreadFolder } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import type { Caller } from '@/api/client'
 import { createThreadFolder, deleteThreadFolder, fetchThreadFolders, fileConversation, renameThreadFolder } from '@/api/thread-folders'
+import { alertRefused } from '@/lib/refused-alert'
 
 export type ThreadFolderBook = {
     available: boolean
@@ -27,7 +27,6 @@ type Read = { agentId: string; available: boolean; folders: ThreadFolder[] }
  */
 export function useThreadFolders(caller: Caller | null, agentId: string, opened: boolean, members: string): ThreadFolderBook {
     const t = useTranslations('mobileChat.panel.folders')
-    const tCommon = useTranslations('mobileCommon')
     const [read, setRead] = useState<Read | null>(null)
     // Read when the panel opens: a token refreshed meanwhile is not a new list.
     const callerRef = useRef(caller)
@@ -54,9 +53,9 @@ export function useThreadFolders(caller: Caller | null, agentId: string, opened:
     const refused = useCallback(
         (before: ThreadFolder[]) => (err: unknown) => {
             change(() => before)
-            Alert.alert(t('failed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+            alertRefused(t('failed'), err)
         },
-        [change, t, tCommon]
+        [change, t]
     )
 
     const create = async (parentId: string | null, name: string) => {

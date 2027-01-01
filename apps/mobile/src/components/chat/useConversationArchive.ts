@@ -4,6 +4,7 @@ import { useTranslations } from 'use-intl'
 import { archiveConversation, deleteConversation } from '@/api/chat'
 import { useAuth } from '@/auth/AuthProvider'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 
 // Archives or deletes the thread on screen from the chat's header. Its page leaves the row once the
 // hub took it, the way closing it does; a refusal says why and leaves it there.
@@ -22,7 +23,7 @@ export function useConversationArchive({ onGone, reload }: { onGone: (id: string
                 onGone(id)
                 return reload()
             })
-            .catch((err: unknown) => Alert.alert(failedTitle, err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
+            .catch((err: unknown) => alertRefused(failedTitle, err))
     }
 
     const archive = (id: string) => settle(id, archiveConversation, t('archiveFailed'))

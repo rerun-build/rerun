@@ -1,7 +1,6 @@
 import type { AddonsPart, AddonSummary } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useMemo, useRef } from 'react'
-import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fetchAddOns } from '@/api/addons'
@@ -13,6 +12,7 @@ import * as Haptics from '@/lib/haptics'
 
 import { addOnLogoPath } from './AddOnLogo'
 import { mergeAddOns } from './add-ons'
+import { alertRefused } from '@/lib/refused-alert'
 
 const keyOf = (workspaceId: number, part: AddonsPart) => `add-ons:${workspaceId}:${part}`
 
@@ -24,7 +24,6 @@ let waiting = 0
 // `unknown`: the hub could not say, one older than this page included.
 export function useAddOns() {
     const t = useTranslations('mobileSettings.addOns')
-    const tCommon = useTranslations('mobileCommon')
     const caller = useCaller()
     const hub = useHub(caller && keyOf(caller.workspaceId, 'hub'), () => fetchAddOns(caller!, 'hub'))
     const readsMachine = !!hub.value?.some(addOn => addOn.machine === 'loading')
@@ -56,7 +55,7 @@ export function useAddOns() {
         waiting += 1
         saving = saving
             .then(() => save(caller))
-            .catch((err: unknown) => Alert.alert(t('saveFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
+            .catch((err: unknown) => alertRefused(t('saveFailed'), err))
             .then(() => {
                 waiting -= 1
                 if (waiting === 0) void held.reload()

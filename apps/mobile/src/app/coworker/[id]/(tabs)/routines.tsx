@@ -11,12 +11,12 @@ import { CoworkerRoutines, routineKey } from '@/components/coworker/CoworkerRout
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
 import { useProfileOfTab } from '@/components/coworker/profile/profile-context'
 import { useCoworkerManageLock } from '@/data/useCoworkerAccess'
+import { alertRefused } from '@/lib/refused-alert'
 
 export default function CoworkerRoutinesScreen() {
     const { agentId, name } = useProfileOfTab()
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.routines')
-    const tCommon = useTranslations('mobileCommon')
     const [routines, setRoutines] = useState<RoutineView[] | null>(() => (me ? (readCoworkerDetails(me.workspace.id, agentId).routines ?? null) : null))
     // A switch flips what the hub holds: it waits for the hub's copy, never the one kept from the last visit.
     const [fresh, setFresh] = useState(false)
@@ -55,7 +55,7 @@ export default function CoworkerRoutinesScreen() {
         updateRoutine({ accessToken, workspaceId }, agentId, routine.kind, routine.slug, { enabled })
             .catch(err => {
                 setRoutines(withEnabled(key, !enabled))
-                Alert.alert(enabled ? t('turnOnFailed', { name: routine.name }) : t('turnOffFailed', { name: routine.name }), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+                alertRefused(enabled ? t('turnOnFailed', { name: routine.name }) : t('turnOffFailed', { name: routine.name }), err)
             })
             .finally(() => setSavingKeys(keys => keys.filter(saving => saving !== key)))
     }
@@ -71,7 +71,7 @@ export default function CoworkerRoutinesScreen() {
                 if (!sessionId) return Alert.alert(t('runStarted', { name: routine.name }))
                 router.push({ pathname: '/chat/[id]', params: agentId === FOREMAN_AGENT_ID ? { id: sessionId } : { id: sessionId, to: agentId } })
             })
-            .catch(err => Alert.alert(t('runFailed', { name: routine.name }), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
+            .catch(err => alertRefused(t('runFailed', { name: routine.name }), err))
             .finally(() => setRunningKeys(keys => keys.filter(running => running !== key)))
     }
 

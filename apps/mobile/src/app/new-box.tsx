@@ -1,7 +1,7 @@
 import { bestEffort } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useState } from 'react'
-import { Alert, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -17,6 +17,7 @@ import { TextField } from '@/components/ui/TextField'
 import { loadHub } from '@/data/hub-store'
 import { boardKey } from '@/data/useBoard'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
@@ -29,7 +30,6 @@ export default function NewBox() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileHome.boxes.create')
-    const tCommon = useTranslations('mobileCommon')
     const tAccess = useTranslations('mobileCoworker.access')
     const allowed = useCan('boxes.create')
     const [name, setName] = useState('')
@@ -51,7 +51,7 @@ export default function NewBox() {
             router.replace({ pathname: '/box/[id]', params: { id: box.id } })
         } catch (err) {
             setCreating(false)
-            Alert.alert(t('failed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+            alertRefused(t('failed'), err)
         }
     }
 

@@ -1,7 +1,7 @@
 import { bestEffort, localPartFromName, settledLocalPart, type Box, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Keyboard, ScrollView, type ScrollViewInstance, View } from 'react-native'
+import { Keyboard, ScrollView, type ScrollViewInstance, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -23,6 +23,7 @@ import { webHost } from '@/config/environment'
 import { loadHub } from '@/data/hub-store'
 import { boardKey } from '@/data/useBoard'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
@@ -102,7 +103,7 @@ export default function NewCoworker() {
             router.replace({ pathname: '/chat/[id]', params: { id: created.sessionId ?? 'new', to: created.agentId } })
         } catch (err) {
             setCreating(false)
-            Alert.alert(t('failed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+            alertRefused(t('failed'), err)
         }
     }
 

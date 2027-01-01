@@ -1,7 +1,6 @@
 import { HITL_CANCELLED, pendingTakeover, serializeTakeoverResult, type PendingHitl } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useRef, useState } from 'react'
-import { Alert } from 'react-native'
 
 import { finishTakeover } from '@/api/desktop'
 import { useCaller } from '@/auth/useCaller'
@@ -9,6 +8,7 @@ import { awaitHandBack, handBack } from '@/desktop/hand-back'
 import { translatorFor } from '@/i18n/translator'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
 import * as Haptics from '@/lib/haptics'
+import { alertRefused } from '@/lib/refused-alert'
 import { hostOf } from '@/lib/url'
 
 export type TakeoverRequestState = {
@@ -64,7 +64,7 @@ export function useTakeoverRequest(agentId: string, coworkerName: string, pendin
             handBack(callId, left)
             answer(serializeTakeoverResult(left))
         } catch (err) {
-            Alert.alert(translatorFor('mobileChat')('screen.handBackFailed'), err instanceof Error ? err.message : translatorFor('mobileCommon')('errors.tryAgainShortly'))
+            alertRefused(translatorFor('mobileChat')('screen.handBackFailed'), err)
         } finally {
             setFinishing(false)
         }

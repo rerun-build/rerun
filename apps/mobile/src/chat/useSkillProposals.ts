@@ -1,10 +1,11 @@
 import { bestEffort, nextPinnedIds, RELEASE_DELAY_MS, settledPinnedIds, type SkillProposal, type SkillProposalDecision } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, AppState } from 'react-native'
+import { AppState } from 'react-native'
 
 import { decideSkillProposal, fetchSkillProposals } from '@/api/chat'
 import { useCaller } from '@/auth/useCaller'
 import { translatorFor } from '@/i18n/translator'
+import { alertRefused } from '@/lib/refused-alert'
 
 // The writing job is bounded on the engine, so the poll can follow it to the end: quick at first,
 // then relaxed for the minutes a CLI provider can take. The web's values.
@@ -126,7 +127,7 @@ export function useSkillProposals(sessionId: string | null, busy: boolean) {
                 const proposal = await decideSkillProposal(caller, sessionId, proposalId, decision)
                 setLoaded(previous => (previous.sessionId === sessionId ? reload(previous, sessionId, new Map(previous.proposals).set(proposal.id, proposal)) : previous))
             } catch (error) {
-                Alert.alert(translatorFor('mobileChat')('skillUpdateFailed'), error instanceof Error ? error.message : translatorFor('mobileCommon')('errors.tryAgainShortly'))
+                alertRefused(translatorFor('mobileChat')('skillUpdateFailed'), error)
                 bestEffort(refresh(), 'mobile.skillProposals.refresh')
             } finally {
                 setPendingId(null)
