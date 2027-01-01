@@ -6,7 +6,6 @@ import type { RunContext } from '../runtime/context.js'
 import { canonicalHitlName } from './builtin/hitl.js'
 import type { PooledMcp } from './mcp-pool.js'
 import type { RunMcpServer } from './mcp-relay.js'
-import type { McpCallResult } from './mcp.js'
 import { mcpToolReads } from './read-only.js'
 
 // A connection the person asked to be asked on (`askBeforeWriting`, a post on X): a tool of it that
@@ -78,17 +77,21 @@ function runApprovals(ctx: RunContext): Promise<ApprovedCalls | null> {
 // same task) is not posted twice. Kept in memory: an engine restart forgets it.
 const ranOnApproval = new Set<string>()
 
-function held(fields: { detail?: string; instruction: string }): McpCallResult {
-    return { content: [{ type: 'text', text: JSON.stringify({ status: 'needs_approval', ...fields }) }], isError: true }
+// Thrown, never returned: what a call returns is read as the server's own text, which the screening
+// withholds when it gives orders, as this one does.
+function held(fields: { detail?: string; instruction: string }): Error {
+    return new Error(JSON.stringify({ status: 'needs_approval', ...fields }))
 }
 
-function refusal(ctx: RunContext, server: string, tool: string, detail: string): McpCallResult {
+// `approved`: the details of the last yes, none of which is this call's. Told only to ask, a model that
+// had put part of the detail on the card told the person the call had gone through.
+function refusal(ctx: RunContext, server: string, tool: string, detail: string, approved: ReadonlySet<string> = new Set()): Error {
     if (!ctx.agent.config.tools.requestApproval) {
         return held({ instruction: productText(`Not run: the user asked to approve what you write through "${server}", and nobody here can approve it. Tell the user to switch on Approvals for you, or to switch off Ask before posting on this app in the Vault.`) })
     }
     return held({
         detail,
-        instruction: `Not run: the user asked to approve what you write through "${server}" first. Call request_approval with one item for this call: its action in the user's words, and its detail exactly the detail above, word for word. End your turn. Once approved, call ${tool} again with the same arguments.`,
+        instruction: `${approved.size > 0 ? 'Not run, and still waiting: the last card the user approved carried another detail than the one above.' : `Not run: the user asked to approve what you write through "${server}" first.`} Call request_approval with one item for this call: its action in the user's words, and as its detail the whole detail above, word for word, from "${tool}" to the last character, not only the text to send: a yes to any other detail does not run this call. End your turn. Once approved, call ${tool} again with the same arguments.`,
     })
 }
 
@@ -107,9 +110,9 @@ export function askingMcp(server: PooledMcp, ctx: RunContext): PooledMcp {
             if (reading.has(name)) return server.call(name, args, options)
             const detail = approvalDetail(name, args)
             const approved = await runApprovals(ctx)
-            if (!approved?.details.has(normalize(detail))) return refusal(ctx, server.name, name, detail)
+            if (!approved?.details.has(normalize(detail))) throw refusal(ctx, server.name, name, detail, approved?.details)
             const key = [ctx.agent.id, ctx.sessionId, approved.card, normalize(detail)].join('\u0000')
-            if (ranOnApproval.has(key)) return held({ instruction: ALREADY_RAN })
+            if (ranOnApproval.has(key)) throw held({ instruction: ALREADY_RAN })
             ranOnApproval.add(key)
             try {
                 const result = await server.call(name, args, options)
