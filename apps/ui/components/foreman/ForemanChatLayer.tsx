@@ -21,6 +21,8 @@ import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
+import { LiveTaskRun, useLiveTaskRun } from '@/components/teach/LiveTaskRun'
+import { TaskConversationContext } from '@/components/teach/task-conversation'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import type { FileAccess } from '@/components/chat/FileCard'
@@ -171,6 +173,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const mentions = useMemo(() => mentionTokensOf(mentionAgents, []), [mentionAgents])
     const foremanConversationId = useForemanStore(state => state.sessionId)
     const featureRequestConversation = useMemo(() => ({ sessionId: foremanConversationId, scope: 'foreman' as const }), [foremanConversationId])
+    const taskConversation = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, sessionId: foremanConversationId }), [foremanConversationId])
     const pendingRef = useArriveByTop(conversationRef, onWidgetAnswer && pending ? pending.toolCallId : null)
     const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
     const engineHitl = onWidgetAnswer && pending && isEngineHitl(pending.toolName) ? pending : null
@@ -235,13 +238,15 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     // An empty stack before the server conversation has arrived means it is still in flight: say it
     // with the shape of what is coming.
     // A General nobody spoke in yet, whose threads were all opened from "New conversation", shows them.
-    const empty = visible.length === 0 && !error && threadRows.leading.length === 0
+    const liveTaskRun = useLiveTaskRun(foremanConversationId, messages)
+    const empty = visible.length === 0 && !error && !liveTaskRun && threadRows.leading.length === 0
     const restoring = empty && !restored
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
     const notice = error ? <ForemanErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onContinue, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
 
     return (
+        <TaskConversationContext.Provider value={taskConversation}>
         <FeatureRequestConversationProvider value={featureRequestConversation}>
             <div ref={setRoot} data-chat-scrolled={portrait && scrollEdges.top > 0 ? '' : undefined} className={cn('pointer-events-auto relative w-full', portrait && PORTRAIT_HOST, className)} style={{ contain: 'paint' }}>
                 <Conversation className="relative z-10 h-full" contextRef={conversationRef}>
@@ -306,6 +311,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                 ])
                             )}
                             {!empty && routineRuns?.filter(routine => !routine.enabled).map(routine => <RoutineStatusLine key={routine.slug} name={routine.name} status="paused" />)}
+                            {liveTaskRun && foremanConversationId && !restoring && <LiveTaskRun key={liveTaskRun.toolCallId} run={liveTaskRun} sessionId={foremanConversationId} />}
                             {engineHitl && onWidgetAnswer && !takeoverAsk && (
                                 <motion.div key={engineHitl.toolCallId} ref={pendingRef} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
                                     <EngineRequestBlock request={engineHitl} answerAttachments={answerAttachments} onAnswer={text => onWidgetAnswer(engineHitl.toolName, engineHitl.toolCallId, text)} onDismiss={onWidgetDismiss && (() => onWidgetDismiss(engineHitl.toolCallId))} />
@@ -340,6 +346,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                 )}
             </div>
         </FeatureRequestConversationProvider>
+        </TaskConversationContext.Provider>
     )
 }
 

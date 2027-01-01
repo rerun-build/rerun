@@ -26,6 +26,7 @@ import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatCom
 import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
 import { ChatScreen, useChatScreenSlot } from '@/components/chat/ChatScreen'
 import { ChatTranscript } from '@/components/chat/ChatTranscript'
+import { useLiveTaskRun } from '@/components/teach/LiveTaskRun'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
 import { ConversationErrorNotice } from '@/components/chat/ConversationErrorNotice'
 import { FeatureRequestConversationProvider } from '@/components/chat/feature-request/FeatureRequestConversation'
@@ -53,6 +54,7 @@ import { useMemberProfiles } from '@/hooks/useMemberProfiles'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
+import { useShowTaskCommand } from '@/hooks/useShowTaskCommand'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
@@ -129,7 +131,7 @@ type AgentChatProps = {
     call?: { id: string; onEnd: () => void; onReveal: () => void } | null
 }
 
-const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
+const NO_COMMANDS: MentionSlashCommand[] = []
 
 export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, onAlertSeen, body, opening, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
@@ -160,11 +162,13 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     }, [])
     const mentionComputers = useMentionComputers()
     const side = useSideQuestion({ kind: 'coworker', agentId, sessionId, pick: () => readAgentModel(agentId, sessionIdRef.current ?? draftConversationId(uid)) }, agentName)
-    const sideCommands = useSideQuestionCommands(side)
-    // `/btw` only where the composer holds the field: a pending question's answer shares it, with no
+    const sideQuestionCommands = useSideQuestionCommands(side)
+    const showTaskCommands = useShowTaskCommand({ agentId, name: agentName, sessionId, active })
+    const composerCommands = useMemo(() => [...showTaskCommands, ...sideQuestionCommands], [showTaskCommands, sideQuestionCommands])
+    // The commands only where the composer holds the field: a pending question's answer shares it, with no
     // strip nor card to show for it. Set below, once the pending question is known.
     const [sideOffered, setSideOffered] = useState(true)
-    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncMentionTarget, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? sideCommands : NO_SIDE_COMMANDS, mentionPeople)
+    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncMentionTarget, mentionComputers.computers, mentionComputers.refresh, undefined, sideOffered ? composerCommands : NO_COMMANDS, mentionPeople)
 
     // The field is the composer in the footer or a pending question's answer in the thread, so the
     // menu is placed against the whole chat and sits on the field wherever it is.
@@ -436,6 +440,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     const modelSlot = <ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} {...models.selectorReports} />
     const switchModelAndContinue = features.modelPicker ? models.switchModelAndContinue : undefined
     const dockedMeeting = latestStartedMeeting(messages)
+    const liveTaskRun = useLiveTaskRun(sessionId, messages)
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
@@ -484,7 +489,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                     profileOf={profileOf}
                                     routineRuns={routineRuns}
                                 />
-                                {messages.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !historyAwaited && !showInstallGate && (
+                                {messages.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !liveTaskRun && !historyAwaited && !showInstallGate && (
                                     <CoworkerEmptyState agentId={agentId} onSuggestion={text => sendMessage({ text })} />
                                 )}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && <AgentChatPendingHitl key={pendingHitl.toolCallId} pending={pendingHitl} agentId={agentId} agentName={agentName} sessionId={sessionId} blockRef={pendingHitlRef} questionFormRef={questionFormRef} textareaRef={inputRef} textareaProps={mentionTextareaProps} send={sendMessage} submitSpend={submitSpend} dismiss={dismissHitl} />}

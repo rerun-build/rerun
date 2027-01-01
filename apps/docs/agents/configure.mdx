@@ -313,7 +313,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | Files & data | **Database** | `db` | Its own private SQLite database |
 | Files & data | **Shared database** | `sharedDb` | The database shared by every coworker of the workspace |
 | Web & apps | **Web search** | `web` | Search the web, fetch pages, download files |
-| Web & apps | **Browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
+| Web & apps | **Browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, fill in their forms, run the [tasks you showed it](#show-it-a-task), take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
 | Web & apps | **Apps & publishing** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
 | Web & apps | **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
 | Computers | **Commands** | `shell` | Run bash commands in its folder, behind a denylist of destructive commands |
@@ -447,6 +447,22 @@ An HTML file the coworker wrote in its workspace, such as a preview before you p
 Its browser asks sites for the [language](/teams#languages) and runs in the [time zone](/teams#time-zone) of your workspace, wherever its machine runs. It is Chromium, and takes extensions from the [Chrome Web Store](https://chromewebstore.google.com). Open its computer, click the browser in the dock at the bottom of its screen, then open the extension's page on the store and click **Add to Chrome**, then **Add extension**. Ignore the store's banner asking you to switch to Chrome. Sign in to the extension from the puzzle menu of the toolbar, where you can also pin it or remove it. The extension stays in that coworker's browser, also runs when the coworker browses on its own, and uses memory on the [machine](#what-is-its-own-what-is-shared) every coworker of the workspace shares. It does not update on its own: to get its latest version, remove it, add it again from the store, then sign in again.
 
 When a coworker needs you on its screen (a sign-in, a captcha), it asks for a browser takeover: see [Human in the loop](/agents/human-in-the-loop#the-pauses).
+
+### Show it a task
+
+Show a coworker a task once, in its browser, and it does it on its own from then on: an entry in a calendar, a form in a tool that has no API. Type `/show` in its conversation and pick **Show a task**, or click **Show a task** in its **Skills** tab or on its desktop. Its screen opens and notes each step as you do it: the fields you fill in, the choices, the boxes and the buttons. Click **Stop** when you are done, or **Discard** to keep nothing.
+
+Then press each value that changes from one time to the next, such as a title or a date, and click **Save task**. The other values stay the same every time. The task also leaves a card in the conversation: if you left the screen before saving, save it from there.
+
+- **Run** does the task right away, with no model and no credit. It asks for the values that change first. The steps appear in the conversation as they are done.
+- The coworker can run it when you ask for what it does: "book Friday's review at 3 pm". It fills in the values from your message.
+- A [scheduled task](/agents/automations#run-a-task-you-showed) can run it at set times.
+
+A run does the final click too: what it sends is sent for real. It stops at the first step the site does not allow, instead of guessing, and says why: a field that is gone, a session that expired, a site outside the [allowed sites](#allowed-sites). When nothing left the page, it says so. Click **Sign in** to sign in again on its screen, or **Show again** to show the same task on the site as it is now. The new version replaces the old one once you save it.
+
+A password and a card number are never kept. The task notes that one was typed, not what it was. While the coworker is still signed in, the steps that sign in are skipped. A task that needs a card number stops there.
+
+The tasks you showed are listed under **Tasks shown** in the **Skills** tab. Open one to rename it, to change which values vary or to delete it. A task has up to 300 steps. Showing and running a task needs **Browser** on, a coworker that is not read only, and the right to use its computer. A duplicate keeps every task as it is. An export leaves out the ones you never saved, and empties the values that change and those typed to sign in.
 
 ### How long it works on its screen
 

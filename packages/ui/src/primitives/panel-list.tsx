@@ -87,10 +87,10 @@ export function PanelListHeader({ count, noun, countLabel, children, className }
     return (
         <div className={cn('flex items-center justify-between gap-2 border-b border-border px-3 py-2', className)}>
             {countLabel !== undefined ? (
-                <p className="text-xs text-muted-foreground">{countLabel}</p>
+                <p className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">{countLabel}</p>
             ) : (
                 count !== undefined && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">
                         {count} {noun}
                         {count !== 1 ? 's' : ''}
                     </p>

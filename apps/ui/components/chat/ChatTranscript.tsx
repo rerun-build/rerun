@@ -13,6 +13,8 @@ import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
 import { MessageView } from '@/components/chat/MessageView'
 import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
 import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
+import { LiveTaskRun, useLiveTaskRun } from '@/components/teach/LiveTaskRun'
+import { TaskConversationContext } from '@/components/teach/task-conversation'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
@@ -23,7 +25,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
+import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, shownTaskOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
 import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
@@ -155,7 +157,7 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
 const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, coworkerBelow, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     // The web draws a published file as its card, out of the steps.
-    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part) || !!conversationLinksOf(part)), [messages])
+    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part) || !!conversationLinksOf(part) || !!shownTaskOf(part)), [messages])
     const endedOnAnswer = messages.at(-1)?.role === 'assistant' && endsOnAnswer(messages.at(-1))
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
@@ -183,7 +185,11 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
     const stopScreen = useCallback(() => (sessionId ? stopScreenControlAction(sessionId) : Promise.resolve(false)), [sessionId])
     const readCapture = useCallback((captureId: string) => (sessionId ? screenCaptureAction(sessionId, captureId) : Promise.resolve(null)), [sessionId])
 
+    const taskConversation = useMemo(() => ({ agentId, sessionId }), [agentId, sessionId])
+    const liveRun = useLiveTaskRun(sessionId, messages)
+
     return (
+        <TaskConversationContext.Provider value={taskConversation}>
         <ScreenCaptureReader.Provider value={readCapture}>
             {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
             {firstMessage === 0 && !olderLeft && <RoutineRunLines lines={runLines?.get(-1)} />}
@@ -204,7 +210,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             isActive={isActive}
                             settled={!isLast || !showLoader}
                             carriesCoworker={mi === coworkerAt}
-                            coworkerBelow={mi === coworkerAt && coworkerBelow}
+                            coworkerBelow={mi === coworkerAt && (coworkerBelow || !!liveRun)}
                             restAct={mi !== coworkerAt ? 'rest' : hitlPending ? 'waiting' : !showLoader && endedOnAnswer ? 'done' : 'rest'}
                             agentId={agentId}
                             pendingHitlToolCallId={pendingHitlToolCallId}
@@ -256,6 +262,8 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                 )
             })}
             {!historyAwaited && routineRuns?.filter(routine => !routine.enabled).map(routine => <RoutineStatusLine key={routine.slug} name={routine.name} status="paused" />)}
+            {liveRun && sessionId && !historyAwaited && <LiveTaskRun key={liveRun.toolCallId} run={liveRun} sessionId={sessionId} face />}
         </ScreenCaptureReader.Provider>
+        </TaskConversationContext.Provider>
     )
 })

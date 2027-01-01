@@ -17,6 +17,9 @@ import { pageStepItems } from '@/components/chat/computer/page-step-items'
 import { NeedsAuthCard, NotificationCard, SetupCompleteCard } from '@/components/chat/SetupEventCards'
 import { McpServerCard } from '@/components/chat/McpServerCard'
 import { TableCard } from '@/components/chat/TableCard'
+import { ShownTaskCard } from '@/components/teach/ShownTaskCard'
+import { TaskConversationContext } from '@/components/teach/task-conversation'
+import { TaskRunOutcome } from '@/components/teach/TaskRunOutcome'
 import { OpenTableContext, TouchedTablesContext } from '@/components/chat/TableLinks'
 import { useStableTableRefs } from '@/hooks/useTablesByTurn'
 import { ComputerJobCard } from '@/components/chat/computer/ComputerJobCard'
@@ -68,16 +71,16 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, shownTaskOf, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, stoppedTaskOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
-import { Fragment, isValidElement, memo, useMemo, type ReactNode } from 'react'
+import { Fragment, isValidElement, memo, useContext, useMemo, type ReactNode } from 'react'
 
 type RenderStep =
     | ({ kind: 'group-item' } & StepGroupItem)
-    | { kind: 'group-items'; items: StepGroupItem[] }
+    | { kind: 'group-items'; items: StepGroupItem[]; notice?: { key: string; node: ReactNode } }
     | { kind: 'standalone'; key: string; node: ReactNode; trace?: boolean }
     | { kind: 'text'; key: string; node: ReactNode; markdown: string; streaming: boolean }
     | { kind: 'under-text'; key: string; node: ReactNode }
@@ -221,6 +224,7 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
+    const taskConversation = useContext(TaskConversationContext)
     const ownTables = useMemo(() => (message.role === 'assistant' ? tableRefsOfParts(message.parts as Parameters<typeof tableRefsOfParts>[0]) : []), [message.role, message.parts])
     const touchedTables = useStableTableRefs(turnTables ?? ownTables)
     const sources = message.role === 'assistant' ? messageSources(message) : []
@@ -325,6 +329,8 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                 if (published) return { kind: 'standalone', key, node: <PublishedChatCard agentId={agentId} card={published} /> }
                 const links = conversationLinksOf(toolPart)
                 if (links) return { kind: 'standalone', key, node: <ConversationLinkCard links={links} onOpen={link => (link.coworker ? openCoworkerConversation(link.coworker.agentId, link.id, link.title) : onOpenThread?.(link.id, link.title))} /> }
+                const shownTask = taskConversation && shownTaskOf(toolPart)
+                if (shownTask) return { kind: 'standalone', key, node: <ShownTaskCard conversation={taskConversation} slug={shownTask.slug} /> }
                 const job = startedComputerJobOf(toolPart)
                 if (job) return { kind: 'standalone', key, node: <ComputerJobCard {...job} /> }
                 const meeting = startedMeetingOf(toolPart)
@@ -365,9 +371,10 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                     return { kind: 'group-item', key, iconProps: summary.iconProps, node: <ScreenStep input={toolPart.input} output={toolPart.output} running={running} />, status: summary.status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: toolName }), act: toolGestureOf(toolName, toolPart.input) }
                 }
                 const pageLines = progress || status === 'error' ? [] : pageStepLines(toolName, toolPart.input, toolPart.output)
-                if (pageLines.length > 0) {
+                const stopped = taskConversation && status !== 'error' ? stoppedTaskOf(toolName, toolPart.input, toolPart.output) : null
+                if (pageLines.length > 0 || stopped) {
                     const items = pageStepItems(pageLines, { key, runningLabel: toolActivityOf(toolName, toolPart.input, tTools), act: toolGestureOf(toolName, toolPart.input), t: tTools })
-                    return { kind: 'group-items', items }
+                    return { kind: 'group-items', items, ...(stopped && taskConversation ? { notice: { key: `${key}-stop`, node: <TaskRunOutcome conversation={taskConversation} {...stopped} /> } } : {}) }
                 }
                 const node = progress ? (
                     <SubRunBlock toolName={toolName} agentId={agentId} state={state} output={toolPart.output} errorText={toolPart.errorText} progress={progress} onStopTask={onStopTask} dense />
@@ -401,7 +408,12 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
             const step = classify(part, i)
             if (!step) return
             if (step.kind === 'group-item') run.push(step)
-            else if (step.kind === 'group-items') run.push(...step.items)
+            else if (step.kind === 'group-items') {
+                run.push(...step.items)
+                if (!step.notice) return
+                flush()
+                rendered.push({ kind: 'block', ...step.notice })
+            }
             else if (step.kind === 'under-text') heldUnderText.push({ key: step.key, node: step.node })
             else if (step.kind === 'text') {
                 flush()

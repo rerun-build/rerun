@@ -12,6 +12,7 @@ const engine = vi.hoisted(() => ({
     listings: [] as (() => Promise<Listing[] | null>)[],
 }))
 const editor = vi.hoisted(() => ({ onDone: null as (() => void) | null }))
+const teaching = vi.hoisted(() => ({ tasks: null as unknown, allowed: true }))
 const skillOf = (slug: string): Listing => ({ slug, name: slug, description: '', body: '', files: [], fromConnector: slug === 'github-usage' })
 const answer = (slugs: string[]) => () => Promise.resolve(slugs.map(skillOf))
 
@@ -28,9 +29,10 @@ vi.mock('@/app/api/_actions/brain.actions', () => ({
     listBrainSkillsAction: vi.fn(async () => ({ skills: [], boxes: [], coworkers: [], available: false, audienceAvailable: false })),
     setCoworkerUsesBrainSkillAction: vi.fn(),
 }))
+vi.mock('@/app/api/_actions/taught-tasks.actions', () => ({ listTaughtTasksAction: vi.fn(async () => teaching.tasks), runTaughtTaskAction: vi.fn(), saveTaughtTaskAction: vi.fn(), deleteTaughtTaskAction: vi.fn() }))
 vi.mock('next-intl', () => ({ useTranslations: () => translate }))
 vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => errorText }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => true }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: (permission: string) => permission !== 'computers.use' || teaching.allowed }))
 vi.mock('@/hooks/useBoxManageReason', () => ({ useAgentPermissionReason: () => undefined }))
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: () => openBrainSkill }))
 vi.mock('@/components/agent/skills/SkillEditor', () => ({
@@ -49,6 +51,7 @@ const { AgentPanelSkills } = await import('./AgentPanelSkills')
 const { invalidateAgentSkillSummaries } = await import('@/hooks/useAgentSkillSummaries')
 
 const SEVENTEEN = ['github-usage', ...Array.from({ length: 16 }, (_, i) => `saas-${i}`)]
+const button = (label: string) => [...container.querySelectorAll('button')].find(b => b.textContent?.includes(label))
 const flush = () => act(async () => await new Promise(resolve => setTimeout(resolve, 0)))
 
 let root: Root | null = null
@@ -65,6 +68,8 @@ afterEach(() => {
     act(() => root?.unmount())
     root = null
     editor.onDone = null
+    teaching.tasks = null
+    teaching.allowed = true
 })
 
 describe('AgentPanelSkills', () => {
@@ -144,5 +149,27 @@ describe('AgentPanelSkills', () => {
         await flush()
 
         expect(container.textContent).toContain('17 skills')
+    })
+
+    it('lists the tasks it was shown and counts them, even with no skill', async () => {
+        engine.listings = [answer([])]
+        teaching.tasks = [{ slug: 'new-event', name: 'New event', saved: { steps: [{ id: 'create', kind: 'click', target: 'Create' }], changing: [] }, draft: null, createdAt: '', updatedAt: '' }]
+        await mount('taught')
+
+        expect(container.textContent).toContain('1 skills')
+        expect(container.textContent).toContain('New event')
+        expect(container.textContent).not.toContain('emptyTitle')
+        expect(button('showTask')?.disabled).toBe(false)
+    })
+
+    it('offers to show a task only on a machine that can be shown one, and to who may use its computer', async () => {
+        engine.listings = [answer(['github-usage'])]
+        await mount('older-machine')
+        expect(button('showTask')).toBeUndefined()
+
+        act(() => root?.unmount())
+        teaching.allowed = false
+        await mount('no-right')
+        expect(button('showTask')?.disabled).toBe(true)
     })
 })

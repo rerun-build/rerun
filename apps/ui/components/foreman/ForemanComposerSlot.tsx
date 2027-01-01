@@ -2,7 +2,7 @@
 
 import { clippedWhileMoving, MOTION } from '@rerun/ui/motion'
 import { AnimatePresence, motion } from 'motion/react'
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
 
 import { mentionMenuBox, useMentionAutocomplete, type MentionMenuBox } from '@/components/chat/MentionAutocomplete'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
@@ -13,6 +13,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { readAgentModel } from '@/hooks/useAgentModel'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useShowTaskCommand } from '@/hooks/useShowTaskCommand'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { useTranslations } from 'next-intl'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -62,8 +63,10 @@ function ComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDo
     const tView = useTranslations('workspaceView.foreman')
     const foremanName = tView('name', useForemanName())
     const side = useSideQuestion({ kind: 'foreman', sessionId, pick: () => readAgentModel(FOREMAN_AGENT_ID) }, foremanName)
-    const sideCommands = useSideQuestionCommands(side)
-    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, sideCommands)
+    const sideQuestionCommands = useSideQuestionCommands(side)
+    const showTaskCommands = useShowTaskCommand({ agentId: FOREMAN_AGENT_ID, name: foremanName, sessionId })
+    const composerCommands = useMemo(() => [...showTaskCommands, ...sideQuestionCommands], [showTaskCommands, sideQuestionCommands])
+    const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, composerCommands)
     const composerShown = !aside
     useEffect(() => {
         if (fieldRef) fieldRef.current = inputRef.current

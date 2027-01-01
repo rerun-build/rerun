@@ -8,16 +8,21 @@ import { SkillEditor } from '@/components/agent/skills/SkillEditor'
 import { AddFromBrain, BrainSkillOrigin, RemoveFromBrainSkill } from '@/components/agent/skills/AgentBrainSkills'
 import { ShareSkillToBrainDialog, type SkillToShare } from '@/components/brain/ShareSkillToBrainDialog'
 import type { AudienceDirectory } from '@/components/brain/SkillAudiencePicker'
+import { TaughtTaskSection } from '@/components/teach/TaughtTaskSection'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ReadError } from '@/components/ui/read-error'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useTaughtTasks } from '@/hooks/useTaughtTasks'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { EngineSkillWithSource } from '@/lib/engine/types'
 import { usesSkill, type AudienceMember } from '@/lib/brain/skill-audience'
+import { useDesktopStore } from '@/stores/desktop.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { BrainSkill } from '@rerun/contracts'
-import { BlocksIcon, BrainIcon, FileTextIcon, FolderUpIcon, Layers, Loader2Icon, PlusIcon, Share2Icon, UploadIcon } from '@/lib/icons'
+import { BlocksIcon, BrainIcon, FileTextIcon, FolderUpIcon, GraduationCapIcon, Layers, Loader2Icon, PlusIcon, Share2Icon, UploadIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
@@ -45,6 +50,13 @@ type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string
 
 export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsumed }: AgentPanelSkillsProps) {
     const t = useTranslations('agent.agentPanelSkills')
+    const tTeach = useTranslations('desktop.teach')
+    const openTeach = useDesktopStore(s => s.openTeach)
+    const computerOn = useWorkspaceFeature('computer')
+    const canTeach = useCanOnAgent('computers.use', agentId)
+    const teachReason = useAgentPermissionReason('computers.use', agentId)
+    const taughtTasks = useTaughtTasks(canTeach ? agentId : null)
+    const tasks = taughtTasks.data ?? []
     const openBrainSkill = useWorkspaceSettingsStore(s => s.openBrainSkill)
     const errorText = useErrorText()
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
@@ -188,6 +200,13 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
 
     const actionButtons = (
         <div className="flex flex-wrap items-center gap-1.5">
+            {(taughtTasks.data || (computerOn && !canTeach)) && (
+                <TooltipDisabledReason reason={canTeach ? undefined : teachReason}>
+                    <Button size="sm" disabled={!canTeach} onClick={() => openTeach(agentId)}>
+                        <GraduationCapIcon className="size-3.5" /> {tTeach('showTask')}
+                    </Button>
+                </TooltipDisabledReason>
+            )}
             {brainAvailable && audienceAvailable && <AddFromBrain agentName={agentName} skills={notUsedYet} directory={directory} disabledReason={manageReason} pending={changing !== null} onAdd={skill => void setUses(skill, true)} />}
             <DropdownMenu>
                 <TooltipDisabledReason reason={manageReason}>
@@ -243,13 +262,13 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
             <div className="flex flex-col h-full">
                 <input ref={fileInputRef} type="file" accept=".md,.markdown" className="hidden" onChange={handleUploadFile} />
                 <input ref={folderInputRef} type="file" multiple className="hidden" onChange={handleUploadFolder} {...{ webkitdirectory: '' }} />
-                <PanelListHeader countLabel={t('count', { count: skills.length + brainSkills.length })}>
+                <PanelListHeader countLabel={t('count', { count: skills.length + brainSkills.length + tasks.length })}>
                     {actionButtons}
                 </PanelListHeader>
                 {importError && <p className="px-3 py-2 text-xs text-destructive border-b border-border whitespace-pre-line">{importError}</p>}
                 {importNotice && <p className="px-3 py-2 text-xs text-muted-foreground border-b border-border">{importNotice}</p>}
 
-                {skills.length === 0 && brainSkills.length === 0 ? (
+                {skills.length === 0 && brainSkills.length === 0 && tasks.length === 0 && !taughtTasks.error ? (
                     <EmptyState
                         icon={Layers}
                         title={t('emptyTitle')}
@@ -258,6 +277,8 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                     />
                 ) : (
                     <PanelScroller className="space-y-5">
+                        {!!taughtTasks.error && !taughtTasks.data && <ReadError error={taughtTasks.error} onRetry={taughtTasks.retry} />}
+                        {tasks.length > 0 && <TaughtTaskSection agentId={agentId} tasks={tasks} />}
                         {skills.length > 0 && (
                             <PanelSection label={t('ownGroup', { name: agentName })}>
                                 <PanelList>

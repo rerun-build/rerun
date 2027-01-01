@@ -52,6 +52,14 @@ export function openCoworkerConversation(agentId: string, sessionId: string, tit
     useBoardStore.getState().setPendingOpenSession({ agentId, sessionId, runId: null, title })
 }
 
+// A conversation of a coworker or of the Chief of Staff, by the hub's row.
+export function openAgentConversation(agentId: string, sessionId: string, title?: string): void {
+    if (agentId !== FOREMAN_AGENT_ID) return openCoworkerConversation(agentId, sessionId, title)
+    const store = useForemanStore.getState()
+    store.setTab('assistant')
+    store.openThread(sessionId)
+}
+
 // A notification names its conversation by the engine's id; the hub tracks it by its own row.
 export async function resolveSessionId(agentId: string, engineSessionId: string): Promise<string | null> {
     const { data } = await selectMaybeSingle(createClient(), 'sessions', ['id'] as const, {

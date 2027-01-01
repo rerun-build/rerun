@@ -13,7 +13,7 @@ import { LockIcon, MessageCircleQuestionIcon } from '@/lib/icons'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentType, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react'
 
 /** `hint` disambiguates two agents sharing a name, e.g. the Box each one lives in. `preferred` opens the list, e.g. the agents that share the Box of the conversation being typed in. An `orb` (the Chief of Staff) opens it before them. */
 export type MentionAgent = { id: string; name: string; handle: string | null; hint?: string; preferred?: boolean; look?: AgentKindPolicy['look'] }
@@ -22,7 +22,7 @@ export type MentionSkill = { slug: string; name: string; description?: string }
 export type MentionComputer = { id: string; name: string; handle: string; os: RemoteOs; status: ComputerStatus }
 
 /** A command of the composer, listed above the skills after `/`: picking it runs it rather than typing it. */
-export type MentionSlashCommand = { token: string; name: string; description: string; run: () => void }
+export type MentionSlashCommand = { token: string; name: string; description: string; icon?: ComponentType<{ className?: string }>; run: () => void }
 
 /** The teammates of a conversation `@` also offers, under the coworkers: a mention notifies them. `boxName` says why one the Box is closed to cannot be picked; `selfId`, the person typing, is never offered but is a mention in a message. */
 export type MentionPeople = { members: MentionMember[]; boxName: string; selfId: string | null }
@@ -268,10 +268,10 @@ export function MentionCommandsButton({ commands: { triggers, onPick, actions } 
                 </PromptInputButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="end" className="w-72" onCloseAutoFocus={e => e.preventDefault()}>
-                {actions.map(action => (
+                {actions.map(({ icon: Glyph = MessageCircleQuestionIcon, ...action }) => (
                     <CommandItem
                         key={action.token}
-                        glyph={<MessageCircleQuestionIcon className="size-4" />}
+                        glyph={<Glyph className="size-4" />}
                         title={
                             <>
                                 {action.name}
@@ -362,7 +362,7 @@ function MentionMenu({ trigger, items, listRead, highlight, people, onHover, onP
                                     {item.kind === 'agent' && (item.look === 'orb' ? <Orb size={20} paused facing="right" /> : <AgentBuddy agentId={item.id} size={20} animated={false} facing="right" />)}
                                     {item.kind === 'member' && <MemberAvatar name={item.name} photo={item.avatarUrl} />}
                                     {item.kind === 'computer' && <OsTile os={item.os} size="sm" />}
-                                    {item.kind === 'command' && <MessageCircleQuestionIcon className="size-4 shrink-0 text-muted-foreground" />}
+                                    {item.kind === 'command' && <CommandIcon icon={item.icon} />}
                                     <span className="flex-1 min-w-0">
                                         <span className="block truncate">
                                             {item.name}
@@ -383,6 +383,10 @@ function MentionMenu({ trigger, items, listRead, highlight, people, onHover, onP
             )}
         </div>
     )
+}
+
+function CommandIcon({ icon: Icon = MessageCircleQuestionIcon }: Pick<MentionSlashCommand, 'icon'>) {
+    return <Icon className="size-4 shrink-0 text-muted-foreground" />
 }
 
 // A teammate the Box is closed to: greyed out with a lock, skipped by the keys and the mouse, and the
