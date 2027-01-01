@@ -242,6 +242,11 @@
             "analyticsReporting": "분석 및 리포팅",
             "fineTuning": "파인튜닝",
             "noCodeAutomation": "노코드 자동화"
+        },
+        "profile": {
+            "book": "통화 예약",
+            "video": "소개 영상",
+            "playVideo": "소개 영상 재생"
         }
     },
     "foreman": {

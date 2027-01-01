@@ -242,6 +242,11 @@
             "analyticsReporting": "分析とレポート",
             "fineTuning": "ファインチューニング",
             "noCodeAutomation": "ノーコード自動化"
+        },
+        "profile": {
+            "book": "通話を予約",
+            "video": "紹介動画",
+            "playVideo": "紹介動画を再生"
         }
     },
     "foreman": {

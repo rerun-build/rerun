@@ -242,6 +242,11 @@
             "analyticsReporting": "Analytics en rapportage",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "No-code-automatisering"
+        },
+        "profile": {
+            "book": "Gesprek inplannen",
+            "video": "Introvideo",
+            "playVideo": "Introvideo afspelen"
         }
     },
     "foreman": {

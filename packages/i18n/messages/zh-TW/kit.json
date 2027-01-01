@@ -242,6 +242,11 @@
             "analyticsReporting": "分析與報表",
             "fineTuning": "微調",
             "noCodeAutomation": "無程式碼自動化"
+        },
+        "profile": {
+            "book": "預約通話",
+            "video": "介紹影片",
+            "playVideo": "播放介紹影片"
         }
     },
     "foreman": {

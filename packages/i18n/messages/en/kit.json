@@ -339,6 +339,11 @@
             "analyticsReporting": "Analytics & Reporting",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "No-code Automation"
+        },
+        "profile": {
+            "book": "Book a call",
+            "video": "Intro video",
+            "playVideo": "Play the intro video"
         }
     },
     "foreman": {

@@ -2557,6 +2557,206 @@
         "none": "Chưa có coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "expert": {
+        "title": "Hồ sơ chuyên gia của bạn",
+        "lead": "Gửi hồ sơ khi có gói trả phí để được liệt kê trên trang Experts của Rerun, nơi người dùng mới tìm người giúp thiết lập coworker AI.",
+        "back": "Bắt đầu",
+        "mode": {
+            "label": "Xem",
+            "edit": "Sửa",
+            "preview": "Xem trước"
+        },
+        "edit": "Sửa: {section}",
+        "strength": {
+            "caption": "hoàn thành",
+            "contact": "Liên hệ chúng tôi",
+            "submit": "Gửi hồ sơ",
+            "incomplete": {
+                "title": "Chưa có trên trang Experts",
+                "line": "Để gửi, hãy điền: {details}.",
+                "trialLine": "Ẩn cho đến khi gói bắt đầu vào {date}. Điền và gửi ngay, hồ sơ sẽ hiện khi đó."
+            },
+            "ready": {
+                "title": "Sẵn sàng gửi",
+                "live": "Gửi đi là hồ sơ hiện trên trang Experts.",
+                "waiting": "Gửi ngay. Hồ sơ hiện khi gói bắt đầu.",
+                "onRequest": "Gửi đi, rồi liên hệ chúng tôi để được liệt kê.",
+                "held": "Gửi ngay. Hồ sơ hiện khi thanh toán ổn thỏa."
+            },
+            "waitingPlan": {
+                "title": "Đã gửi",
+                "line": "Hồ sơ hiện trên trang Experts khi gói bắt đầu.",
+                "dateLine": "Hồ sơ hiện trên trang Experts khi gói bắt đầu vào {date}.",
+                "cta": "Bắt đầu gói"
+            },
+            "onRequest": {
+                "title": "Đã gửi",
+                "line": "Liên hệ chúng tôi để được liệt kê trên trang Experts."
+            },
+            "live": {
+                "title": "Bạn đang có trên trang Experts",
+                "line": "Cập nhật skill và thời gian rảnh của bạn.",
+                "cta": "Xem hồ sơ của tôi",
+                "hide": "Gỡ khỏi trang Experts"
+            },
+            "off": {
+                "title": "Đã gỡ khỏi trang Experts",
+                "line": "Bạn đã gỡ hồ sơ. Gửi lại để hiện trở lại."
+            },
+            "late": {
+                "title": "Đang ẩn khỏi trang Experts",
+                "line": "Lần thanh toán gần nhất không thành công. Thanh toán để hồ sơ hiện lại.",
+                "cta": "Mở Thanh toán"
+            },
+            "lapsed": {
+                "title": "Đang ẩn khỏi trang Experts",
+                "line": "Gói đã kết thúc. Khởi động lại để hồ sơ hiện lại.",
+                "cta": "Khởi động lại gói"
+            },
+            "suspended": {
+                "title": "Đang ẩn khỏi trang Experts",
+                "line": "Tổ chức của bạn đang bị tạm ngưng."
+            },
+            "declined": {
+                "title": "Không đưa lên trang Experts",
+                "line": "Tổ chức của bạn đã yêu cầu không được liệt kê. Liên hệ chúng tôi để đưa hồ sơ trở lại."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Ảnh bìa",
+            "headline": "Tiêu đề",
+            "bio": "Giới thiệu",
+            "work": "Một dự án",
+            "skills": "Skill",
+            "languages": "Ngôn ngữ"
+        },
+        "preview": {
+            "line": "Cách khách hàng thấy hồ sơ của bạn trên trang Experts.",
+            "hidden": "Chưa có trên trang Experts",
+            "live": "Đang hiển thị",
+            "back": "Quay lại chỉnh sửa"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "Kèm gói của bạn"
+        },
+        "sections": {
+            "video": "Video giới thiệu",
+            "about": "Giới thiệu",
+            "work": "Dự án",
+            "links": "Liên kết",
+            "skills": "Skill",
+            "languages": "Ngôn ngữ"
+        },
+        "empty": {
+            "headline": "Thêm tiêu đề: bạn làm gì, cho ai",
+            "video": "Thêm video giới thiệu từ YouTube.",
+            "links": "Thêm liên kết: trang web, YouTube, LinkedIn, trang đặt lịch.",
+            "about": "Cho khách hàng biết bạn làm gì, cho ai và làm thế nào.",
+            "work": "Thêm dự án đầu tiên: ảnh, tên, một dòng.",
+            "skills": "Thêm skill bạn cung cấp cho khách hàng.",
+            "languages": "Thêm ngôn ngữ bạn làm việc."
+        },
+        "side": {
+            "title": "Làm việc với {name}",
+            "budget": "Ngân sách thường gặp",
+            "availability": "Thời gian nhận việc",
+            "hire": "Thuê {name}",
+            "note": "Yêu cầu đến hộp thư của bạn.",
+            "publicNote": "Tin nhắn của bạn gửi đến {name} qua email.",
+            "noBudget": "Chưa đặt"
+        },
+        "intro": {
+            "title": "Tên và tiêu đề",
+            "description": "Những dòng đầu khách hàng đọc, trên trang Experts và hồ sơ của bạn.",
+            "logo": "Logo",
+            "logoHint": "Logo thương hiệu của bạn.",
+            "ownLogoHint": "Ảnh chỉ hồ sơ này dùng.",
+            "openBrand": "Mở trang Thương hiệu",
+            "useBrandLogo": "Dùng logo thương hiệu",
+            "name": "Tên",
+            "headline": "Tiêu đề",
+            "headlineHint": "Bạn làm gì, cho ai.",
+            "location": "Địa điểm",
+            "locationPlaceholder": "Thành phố, quốc gia",
+            "type": "Loại"
+        },
+        "cover": {
+            "title": "Ảnh bìa",
+            "description": "Ảnh trải ngang đầu hồ sơ của bạn.",
+            "upload": "Tải ảnh lên",
+            "uploadHint": "Ảnh ngang, ít nhất 1500 × 500 px.",
+            "pick": "Hoặc chọn ảnh có sẵn",
+            "choice": "Ảnh bìa {number}"
+        },
+        "video": {
+            "title": "Video giới thiệu",
+            "description": "Video ngắn về bạn hoặc công việc của bạn, ở đầu hồ sơ.",
+            "label": "Liên kết YouTube",
+            "hint": "Công khai hoặc không công khai, để khách hàng phát được.",
+            "invalid": "Đây không phải liên kết video YouTube. Sao chép từ nút Chia sẻ của video.",
+            "remove": "Xóa video"
+        },
+        "links": {
+            "title": "Liên kết",
+            "description": "Trang web và kênh của bạn hiện thành nút trên hồ sơ. Liên kết Calendly hoặc Cal.com thêm nút Đặt lịch gọi.",
+            "add": "Thêm liên kết",
+            "placeholder": "Dán liên kết",
+            "remove": "Xóa liên kết",
+            "pending": "Chưa phải liên kết",
+            "max": "Tối đa {max} liên kết."
+        },
+        "about": {
+            "title": "Giới thiệu",
+            "description": "Bạn làm gì, cho ai và làm thế nào.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Thêm dự án",
+            "editTitle": "Sửa dự án",
+            "description": "Ảnh kết quả, tên và nó đã giúp gì cho khách hàng.",
+            "image": "Ảnh",
+            "imageHint": "Ảnh chụp màn hình hoặc ảnh của kết quả.",
+            "drop": "Thả ảnh vào hoặc nhấp để chọn",
+            "replace": "Thay thế",
+            "name": "Tên dự án",
+            "line": "Đã giúp gì cho khách hàng",
+            "remove": "Xóa dự án"
+        },
+        "skills": {
+            "title": "Skill và ngôn ngữ",
+            "description": "Bạn cung cấp gì và làm việc bằng ngôn ngữ nào."
+        },
+        "terms": {
+            "title": "Ngân sách và thời gian nhận việc",
+            "description": "Hiện cạnh hồ sơ, bên nút Thuê."
+        },
+        "takeOff": {
+            "title": "Gỡ hồ sơ khỏi trang Experts?",
+            "description": "Khách hàng không tìm hay thuê được bạn ở đó cho đến khi bạn gửi lại.",
+            "confirm": "Gỡ xuống"
+        },
+        "toast": {
+            "savedHidden": "Đã lưu. Chưa có trên trang Experts.",
+            "savedLive": "Đã lưu. Hồ sơ đang hiển thị.",
+            "submittedLive": "Đã gửi. Hồ sơ đang hiển thị trên trang Experts.",
+            "submittedWaiting": "Đã gửi. Hồ sơ hiện khi gói bắt đầu.",
+            "submitted": "Đã gửi hồ sơ.",
+            "takenOff": "Hồ sơ đã gỡ khỏi trang Experts."
+        },
+        "step": {
+            "title": "Thiết lập hồ sơ chuyên gia",
+            "line": "Người dùng Rerun cần giúp về coworker AI có thể tìm và thuê bạn trên trang Experts.",
+            "cta": "Tạo hồ sơ",
+            "resume": "Hoàn thiện hồ sơ",
+            "live": "Đang hiển thị trên trang Experts.",
+            "waiting": "Đã gửi. Hồ sơ hiện khi gói bắt đầu.",
+            "onRequest": "Đã gửi. Liên hệ chúng tôi để được liệt kê.",
+            "hidden": "Đang ẩn khỏi trang Experts.",
+            "off": "Đã gỡ khỏi trang Experts."
+        }
+    },
     "gettingStarted": {
         "title": "Bắt đầu",
         "lead": "{count, plural, other {# bước}}: khách hàng đầu tiên hoạt động dưới thương hiệu của bạn, rồi hồ sơ trên trang Experts của Rerun.",

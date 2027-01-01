@@ -242,6 +242,11 @@
             "analyticsReporting": "التحليلات والتقارير",
             "fineTuning": "الضبط الدقيق",
             "noCodeAutomation": "الأتمتة دون برمجة"
+        },
+        "profile": {
+            "book": "حجز مكالمة",
+            "video": "فيديو تعريفي",
+            "playVideo": "تشغيل الفيديو التعريفي"
         }
     },
     "foreman": {

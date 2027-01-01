@@ -242,6 +242,11 @@
             "analyticsReporting": "Analytika a reporting",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "Automatizace bez kódu"
+        },
+        "profile": {
+            "book": "Domluvit hovor",
+            "video": "Úvodní video",
+            "playVideo": "Přehrát úvodní video"
         }
     },
     "foreman": {

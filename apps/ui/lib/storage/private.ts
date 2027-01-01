@@ -41,6 +41,11 @@ export async function downloadPrivateFile(supabase: SupabaseClient<Database>, bu
     }
 }
 
+export async function copyPrivateFile(supabase: SupabaseClient<Database>, bucket: string, from: string, to: string): Promise<void> {
+    const { error } = await supabase.storage.from(bucket).copy(from, to)
+    if (error) throw new Error(error.message)
+}
+
 export async function removePrivateFiles(supabase: SupabaseClient<Database>, bucket: string, paths: string[]): Promise<void> {
     if (paths.length === 0) return
     const { error } = await supabase.storage.from(bucket).remove(paths)

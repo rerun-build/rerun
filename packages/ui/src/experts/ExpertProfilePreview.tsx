@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { Badge, Button, ScrollFade } from '../primitives'
-import { Markdown } from '../markdown'
+import { Markdown, WITHOUT_IMAGES } from '../markdown'
 import { ExpertAvatar } from './ExpertAvatar'
 import { ExpertAvailability } from './ExpertAvailability'
 import { ChipList, SocialLinks } from './expert-profile-parts'
@@ -48,7 +48,7 @@ export function ExpertProfilePreview({ expert, action }: { expert: Expert; actio
                         {subtitle && <p className="mt-1 text-sm text-foreground/50">{subtitle}</p>}
                     </div>
 
-                    {expert.bio && <Markdown content={expert.bio} className="text-sm text-foreground/70" />}
+                    {expert.bio && <Markdown content={expert.bio} components={WITHOUT_IMAGES} className="text-sm text-foreground/70" />}
 
                     <ChipList title={t('experts.wizard.skills')} items={expert.skills.map(labels.skill)} />
                     <ChipList title={t('experts.wizard.languages')} items={expert.languages.map(labels.language)} />

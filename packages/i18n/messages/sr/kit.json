@@ -242,6 +242,11 @@
             "analyticsReporting": "Аналитика и извештаји",
             "fineTuning": "Fine-tuning модела",
             "noCodeAutomation": "No-code аутоматизација"
+        },
+        "profile": {
+            "book": "Закажи позив",
+            "video": "Видео представљање",
+            "playVideo": "Пусти видео представљање"
         }
     },
     "foreman": {

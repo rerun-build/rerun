@@ -2557,6 +2557,206 @@
         "none": "尚無同事",
         "coworkers": "{count, plural, other {# 位同事}}"
     },
+    "expert": {
+        "title": "您的專家檔案",
+        "lead": "付費方案使用者提交檔案後，即可列入 Rerun 專家頁面，新使用者在此尋找協助設定 AI 同事的人。",
+        "back": "開始使用",
+        "mode": {
+            "label": "檢視",
+            "edit": "編輯",
+            "preview": "預覽"
+        },
+        "edit": "編輯：{section}",
+        "strength": {
+            "caption": "已完成",
+            "contact": "聯絡我們",
+            "submit": "提交檔案",
+            "incomplete": {
+                "title": "尚未列入專家頁面",
+                "line": "如需提交，請填寫：{details}。",
+                "trialLine": "方案於 {date} 開始前維持隱藏。現在填寫並提交，屆時上線。"
+            },
+            "ready": {
+                "title": "可以提交",
+                "live": "提交後即在專家頁面上線。",
+                "waiting": "現在提交。方案開始後上線。",
+                "onRequest": "提交後請聯絡我們列出。",
+                "held": "現在提交。帳務正常後上線。"
+            },
+            "waitingPlan": {
+                "title": "已提交",
+                "line": "方案開始後會在專家頁面上線。",
+                "dateLine": "方案於 {date} 開始時會在專家頁面上線。",
+                "cta": "開始方案"
+            },
+            "onRequest": {
+                "title": "已提交",
+                "line": "請聯絡我們將其列入專家頁面。"
+            },
+            "live": {
+                "title": "您已列入專家頁面",
+                "line": "請持續更新技能和可接案時間。",
+                "cta": "查看檔案",
+                "hide": "從專家頁面下架"
+            },
+            "off": {
+                "title": "已從專家頁面下架",
+                "line": "您已下架檔案。重新提交即可恢復。"
+            },
+            "late": {
+                "title": "已從專家頁面隱藏",
+                "line": "上次付款未成功。付款即可恢復檔案。",
+                "cta": "開啟帳務"
+            },
+            "lapsed": {
+                "title": "已從專家頁面隱藏",
+                "line": "您的方案已結束。重新啟用即可恢復檔案。",
+                "cta": "重啟方案"
+            },
+            "suspended": {
+                "title": "已從專家頁面隱藏",
+                "line": "您的組織已停用。"
+            },
+            "declined": {
+                "title": "未列入專家頁面",
+                "line": "您的組織要求不列出。請聯絡我們恢復檔案。"
+            }
+        },
+        "details": {
+            "logo": "標誌",
+            "cover": "封面",
+            "headline": "標語",
+            "bio": "簡介",
+            "work": "一個專案",
+            "skills": "技能",
+            "languages": "語言"
+        },
+        "preview": {
+            "line": "客戶在專家頁面看到的您的檔案。",
+            "hidden": "未列入專家頁面",
+            "live": "已上線",
+            "back": "返回編輯"
+        },
+        "badge": {
+            "name": "Rerun 專家",
+            "locked": "隨方案提供"
+        },
+        "sections": {
+            "video": "介紹影片",
+            "about": "簡介",
+            "work": "作品",
+            "links": "連結",
+            "skills": "技能",
+            "languages": "語言"
+        },
+        "empty": {
+            "headline": "新增標語：您建置什麼、為誰建置",
+            "video": "新增 YouTube 介紹影片。",
+            "links": "新增連結：網站、YouTube、LinkedIn、預約頁面。",
+            "about": "告訴客戶您建置什麼、為誰、如何工作。",
+            "work": "新增第一個專案：圖片、名稱、一句話。",
+            "skills": "新增您為客戶提供的技能。",
+            "languages": "新增您的工作語言。"
+        },
+        "side": {
+            "title": "與 {name} 合作",
+            "budget": "常見預算",
+            "availability": "可接案時間",
+            "hire": "聘用 {name}",
+            "note": "請求會寄到您的收件匣。",
+            "publicNote": "您的訊息將以電子郵件寄給 {name}。",
+            "noBudget": "未設定"
+        },
+        "intro": {
+            "title": "名稱和標語",
+            "description": "客戶在專家頁面和您的檔案上最先讀到的內容。",
+            "logo": "標誌",
+            "logoHint": "您的品牌標誌。",
+            "ownLogoHint": "僅此檔案使用的圖片。",
+            "openBrand": "開啟「品牌」頁面",
+            "useBrandLogo": "使用我的品牌標誌",
+            "name": "名稱",
+            "headline": "標語",
+            "headlineHint": "您建置什麼、為誰建置。",
+            "location": "所在地",
+            "locationPlaceholder": "城市，國家/地區",
+            "type": "類型"
+        },
+        "cover": {
+            "title": "封面",
+            "description": "檔案頂端的橫幅圖片。",
+            "upload": "上傳圖片",
+            "uploadHint": "寬幅圖片，至少 1500 × 500 px。",
+            "pick": "或選用我們的圖片",
+            "choice": "封面 {number}"
+        },
+        "video": {
+            "title": "介紹影片",
+            "description": "關於您或您作品的短影片，置於檔案頂端。",
+            "label": "YouTube 連結",
+            "hint": "公開或不公開列出，客戶才能播放。",
+            "invalid": "這不是 YouTube 影片連結。請從影片的「分享」按鈕複製。",
+            "remove": "移除影片"
+        },
+        "links": {
+            "title": "連結",
+            "description": "您的網站和頻道會以按鈕顯示在檔案上。新增 Calendly 或 Cal.com 連結會增加「預約通話」按鈕。",
+            "add": "新增連結",
+            "placeholder": "貼上連結",
+            "remove": "移除連結",
+            "pending": "尚非連結",
+            "max": "最多 {max} 個連結。"
+        },
+        "about": {
+            "title": "簡介",
+            "description": "您建置什麼、為誰、如何工作。",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "新增專案",
+            "editTitle": "編輯專案",
+            "description": "成果圖片、名稱，以及它為客戶帶來了什麼。",
+            "image": "圖片",
+            "imageHint": "成果的螢幕截圖或照片。",
+            "drop": "拖放圖片或點選選擇",
+            "replace": "取代",
+            "name": "專案名稱",
+            "line": "它為客戶帶來了什麼",
+            "remove": "移除專案"
+        },
+        "skills": {
+            "title": "技能和語言",
+            "description": "您提供什麼，以及您的工作語言。"
+        },
+        "terms": {
+            "title": "預算和可接案時間",
+            "description": "顯示在檔案旁，緊鄰「聘用」按鈕。"
+        },
+        "takeOff": {
+            "title": "將檔案從專家頁面下架？",
+            "description": "重新提交前，客戶無法在此找到或聘用您。",
+            "confirm": "下架"
+        },
+        "toast": {
+            "savedHidden": "已儲存。尚未列入專家頁面。",
+            "savedLive": "已儲存。您的檔案已上線。",
+            "submittedLive": "已提交。您的檔案已在專家頁面上線。",
+            "submittedWaiting": "已提交。方案開始後上線。",
+            "submitted": "檔案已提交。",
+            "takenOff": "您的檔案已從專家頁面下架。"
+        },
+        "step": {
+            "title": "設定您的專家檔案",
+            "line": "需要 AI 同事協助的 Rerun 使用者可在專家頁面找到並聘用您。",
+            "cta": "建立檔案",
+            "resume": "完成檔案",
+            "live": "已在專家頁面上線。",
+            "waiting": "已提交。方案開始後上線。",
+            "onRequest": "已提交。請聯絡我們列出。",
+            "hidden": "已從專家頁面隱藏。",
+            "off": "已從專家頁面下架。"
+        }
+    },
     "gettingStarted": {
         "title": "開始使用",
         "lead": "{count, plural, other {# 個步驟}}：讓第一位客戶以您的品牌上線，然後在 Rerun 專家頁面發布檔案。",

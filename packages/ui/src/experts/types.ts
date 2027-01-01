@@ -1,4 +1,5 @@
 import type { ExpertAvailability, ExpertBadge, ExpertStatus, ExpertType } from './options'
+import type { ExpertProject } from './profile'
 
 export type Expert = {
     id: string
@@ -7,7 +8,10 @@ export type Expert = {
     type: ExpertType
     badge: ExpertBadge
     location: string | null
+    headline: string | null
     bio: string | null
+    videoUrl: string | null
+    projects: ExpertProject[]
     budget: string | null
     availability: ExpertAvailability
     avatarUrl: string | null
@@ -15,6 +19,7 @@ export type Expert = {
     initials: string
     skills: string[]
     languages: string[]
+    links: string[]
     xUrl: string | null
     linkedinUrl: string | null
     githubUrl: string | null

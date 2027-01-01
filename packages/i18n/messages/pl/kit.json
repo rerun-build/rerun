@@ -242,6 +242,11 @@
             "analyticsReporting": "Analityka i raporty",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "Automatyzacja no-code"
+        },
+        "profile": {
+            "book": "Umów rozmowę",
+            "video": "Film powitalny",
+            "playVideo": "Odtwórz film powitalny"
         }
     },
     "foreman": {

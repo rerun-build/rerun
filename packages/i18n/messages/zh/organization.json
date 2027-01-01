@@ -2557,6 +2557,206 @@
         "none": "尚无同事",
         "coworkers": "{count, plural, other {# 位同事}}"
     },
+    "expert": {
+        "title": "您的专家资料",
+        "lead": "付费套餐用户提交资料后，即可列入 Rerun 专家页面，新用户在此寻找帮助设置 AI 同事的人。",
+        "back": "入门指南",
+        "mode": {
+            "label": "视图",
+            "edit": "编辑",
+            "preview": "预览"
+        },
+        "edit": "编辑：{section}",
+        "strength": {
+            "caption": "已完成",
+            "contact": "联系我们",
+            "submit": "提交资料",
+            "incomplete": {
+                "title": "尚未列入专家页面",
+                "line": "如需提交，请填写：{details}。",
+                "trialLine": "套餐于 {date} 开始前保持隐藏。现在填写并提交，届时上线。"
+            },
+            "ready": {
+                "title": "可以提交",
+                "live": "提交后即在专家页面上线。",
+                "waiting": "现在提交。套餐开始后上线。",
+                "onRequest": "提交后请联系我们列出。",
+                "held": "现在提交。账单正常后上线。"
+            },
+            "waitingPlan": {
+                "title": "已提交",
+                "line": "套餐开始后将在专家页面上线。",
+                "dateLine": "套餐于 {date} 开始时将在专家页面上线。",
+                "cta": "开始套餐"
+            },
+            "onRequest": {
+                "title": "已提交",
+                "line": "请联系我们将其列入专家页面。"
+            },
+            "live": {
+                "title": "您已列入专家页面",
+                "line": "请保持技能和可用时间更新。",
+                "cta": "查看资料",
+                "hide": "从专家页面撤下"
+            },
+            "off": {
+                "title": "已从专家页面撤下",
+                "line": "您已撤下资料。重新提交即可恢复。"
+            },
+            "late": {
+                "title": "已从专家页面隐藏",
+                "line": "上次付款未成功。付款即可恢复资料。",
+                "cta": "打开账单"
+            },
+            "lapsed": {
+                "title": "已从专家页面隐藏",
+                "line": "您的套餐已结束。重启即可恢复资料。",
+                "cta": "重启套餐"
+            },
+            "suspended": {
+                "title": "已从专家页面隐藏",
+                "line": "您的组织已停用。"
+            },
+            "declined": {
+                "title": "未列入专家页面",
+                "line": "您的组织要求不列出。请联系我们恢复资料。"
+            }
+        },
+        "details": {
+            "logo": "徽标",
+            "cover": "封面",
+            "headline": "标题语",
+            "bio": "简介",
+            "work": "一个项目",
+            "skills": "技能",
+            "languages": "语言"
+        },
+        "preview": {
+            "line": "客户在专家页面看到的您的资料。",
+            "hidden": "未列入专家页面",
+            "live": "已上线",
+            "back": "返回编辑"
+        },
+        "badge": {
+            "name": "Rerun 专家",
+            "locked": "随套餐提供"
+        },
+        "sections": {
+            "video": "介绍视频",
+            "about": "简介",
+            "work": "作品",
+            "links": "链接",
+            "skills": "技能",
+            "languages": "语言"
+        },
+        "empty": {
+            "headline": "添加标题语：您搭建什么、为谁搭建",
+            "video": "添加 YouTube 介绍视频。",
+            "links": "添加链接：网站、YouTube、LinkedIn、预约页面。",
+            "about": "告诉客户您搭建什么、为谁、如何工作。",
+            "work": "添加第一个项目：图片、名称、一句话。",
+            "skills": "添加您为客户提供的技能。",
+            "languages": "添加您的工作语言。"
+        },
+        "side": {
+            "title": "与 {name} 合作",
+            "budget": "常见预算",
+            "availability": "可用时间",
+            "hire": "聘用 {name}",
+            "note": "请求会发到您的收件箱。",
+            "publicNote": "您的消息将通过邮件发给 {name}。",
+            "noBudget": "未设置"
+        },
+        "intro": {
+            "title": "名称和标题语",
+            "description": "客户在专家页面和您的资料上最先读到的内容。",
+            "logo": "徽标",
+            "logoHint": "您的品牌徽标。",
+            "ownLogoHint": "仅此资料使用的图片。",
+            "openBrand": "打开“品牌”页面",
+            "useBrandLogo": "使用我的品牌徽标",
+            "name": "名称",
+            "headline": "标题语",
+            "headlineHint": "您搭建什么、为谁搭建。",
+            "location": "所在地",
+            "locationPlaceholder": "城市，国家/地区",
+            "type": "类型"
+        },
+        "cover": {
+            "title": "封面",
+            "description": "资料顶部的横幅图片。",
+            "upload": "上传图片",
+            "uploadHint": "宽幅图片，至少 1500 × 500 px。",
+            "pick": "或选用我们的图片",
+            "choice": "封面 {number}"
+        },
+        "video": {
+            "title": "介绍视频",
+            "description": "关于您或您作品的短视频，置于资料顶部。",
+            "label": "YouTube 链接",
+            "hint": "公开或不公开列出，以便客户播放。",
+            "invalid": "这不是 YouTube 视频链接。请从视频的“分享”按钮复制。",
+            "remove": "移除视频"
+        },
+        "links": {
+            "title": "链接",
+            "description": "您的网站和频道会以按钮显示在资料上。添加 Calendly 或 Cal.com 链接会增加“预约通话”按钮。",
+            "add": "添加链接",
+            "placeholder": "粘贴链接",
+            "remove": "移除链接",
+            "pending": "还不是链接",
+            "max": "最多 {max} 个链接。"
+        },
+        "about": {
+            "title": "简介",
+            "description": "您搭建什么、为谁、如何工作。",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "添加项目",
+            "editTitle": "编辑项目",
+            "description": "成果图片、名称，以及它为客户带来了什么。",
+            "image": "图片",
+            "imageHint": "成果的截图或照片。",
+            "drop": "拖放图片或点击选择",
+            "replace": "替换",
+            "name": "项目名称",
+            "line": "它为客户带来了什么",
+            "remove": "移除项目"
+        },
+        "skills": {
+            "title": "技能和语言",
+            "description": "您提供什么，以及您的工作语言。"
+        },
+        "terms": {
+            "title": "预算和可用时间",
+            "description": "显示在资料旁，紧邻“聘用”按钮。"
+        },
+        "takeOff": {
+            "title": "将资料从专家页面撤下？",
+            "description": "重新提交前，客户无法在此找到或聘用您。",
+            "confirm": "撤下"
+        },
+        "toast": {
+            "savedHidden": "已保存。尚未列入专家页面。",
+            "savedLive": "已保存。您的资料已上线。",
+            "submittedLive": "已提交。您的资料已在专家页面上线。",
+            "submittedWaiting": "已提交。套餐开始后上线。",
+            "submitted": "资料已提交。",
+            "takenOff": "您的资料已从专家页面撤下。"
+        },
+        "step": {
+            "title": "设置您的专家资料",
+            "line": "需要 AI 同事帮助的 Rerun 用户可在专家页面找到并聘用您。",
+            "cta": "创建资料",
+            "resume": "完成资料",
+            "live": "已在专家页面上线。",
+            "waiting": "已提交。套餐开始后上线。",
+            "onRequest": "已提交。请联系我们列出。",
+            "hidden": "已从专家页面隐藏。",
+            "off": "已从专家页面撤下。"
+        }
+    },
     "gettingStarted": {
         "title": "入门指南",
         "lead": "{count, plural, other {# 步}}：让第一个客户以您的品牌上线，然后在 Rerun 专家页面发布资料。",

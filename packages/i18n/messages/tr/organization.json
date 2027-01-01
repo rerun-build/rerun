@@ -2557,6 +2557,206 @@
         "none": "Henüz coworker yok",
         "coworkers": "{count, plural, one {# coworker} other {# coworker}}"
     },
+    "expert": {
+        "title": "Uzman profiliniz",
+        "lead": "Profilinizi ücretli bir planla gönderin; yeni kullanıcıların yapay zeka coworker'larını kurmak için yardım aradığı Rerun Uzmanlar sayfasında listelenin.",
+        "back": "Başlarken",
+        "mode": {
+            "label": "Görünüm",
+            "edit": "Düzenle",
+            "preview": "Önizleme"
+        },
+        "edit": "Düzenle: {section}",
+        "strength": {
+            "caption": "tamamlandı",
+            "contact": "Bize ulaşın",
+            "submit": "Profilimi gönder",
+            "incomplete": {
+                "title": "Henüz Uzmanlar sayfasında değil",
+                "line": "Göndermek için şunları doldurun: {details}.",
+                "trialLine": "Planınız {date} tarihinde başlayana kadar gizli. Şimdi doldurup gönderin, o gün yayına girer."
+            },
+            "ready": {
+                "title": "Göndermeye hazır",
+                "live": "Gönderin, Uzmanlar sayfasında yayına girsin.",
+                "waiting": "Şimdi gönderin. Planınız başlayınca yayına girer.",
+                "onRequest": "Gönderin, sonra listelenmesi için bize ulaşın.",
+                "held": "Şimdi gönderin. Ödemeleriniz düzelince yayına girer."
+            },
+            "waitingPlan": {
+                "title": "Gönderildi",
+                "line": "Planınız başlayınca Uzmanlar sayfasında yayına girer.",
+                "dateLine": "Planınız {date} tarihinde başlayınca Uzmanlar sayfasında yayına girer.",
+                "cta": "Planımı başlat"
+            },
+            "onRequest": {
+                "title": "Gönderildi",
+                "line": "Uzmanlar sayfasında listelenmesi için bize ulaşın."
+            },
+            "live": {
+                "title": "Uzmanlar sayfasındasınız",
+                "line": "Skill'lerinizi ve müsaitliğinizi güncel tutun.",
+                "cta": "Profilimi gör",
+                "hide": "Uzmanlar sayfasından kaldır"
+            },
+            "off": {
+                "title": "Uzmanlar sayfasında değil",
+                "line": "Profilinizi kaldırdınız. Geri getirmek için tekrar gönderin."
+            },
+            "late": {
+                "title": "Uzmanlar sayfasında gizli",
+                "line": "Son ödemeniz gerçekleşmedi. Profilinizi geri getirmek için ödeyin.",
+                "cta": "Faturalandırmayı aç"
+            },
+            "lapsed": {
+                "title": "Uzmanlar sayfasında gizli",
+                "line": "Planınız sona erdi. Profilinizi geri getirmek için yeniden başlatın.",
+                "cta": "Planımı yeniden başlat"
+            },
+            "suspended": {
+                "title": "Uzmanlar sayfasında gizli",
+                "line": "Kuruluşunuz askıda."
+            },
+            "declined": {
+                "title": "Uzmanlar sayfasının dışında bırakıldı",
+                "line": "Kuruluşunuz listelenmemeyi istedi. Profilini geri getirmek için bize ulaşın."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Kapak",
+            "headline": "Başlık",
+            "bio": "Hakkımızda",
+            "work": "Bir proje",
+            "skills": "Skill'ler",
+            "languages": "Diller"
+        },
+        "preview": {
+            "line": "Müşteriler profilinizi Uzmanlar sayfasında böyle görür.",
+            "hidden": "Uzmanlar sayfasında değil",
+            "live": "Canlı",
+            "back": "Düzenlemeye dön"
+        },
+        "badge": {
+            "name": "Rerun Uzmanı",
+            "locked": "Planınıza dahil"
+        },
+        "sections": {
+            "video": "Tanıtım videosu",
+            "about": "Hakkımızda",
+            "work": "İş",
+            "links": "Bağlantılar",
+            "skills": "Skill'ler",
+            "languages": "Diller"
+        },
+        "empty": {
+            "headline": "Bir başlık ekleyin: ne kuruyorsunuz, kimler için",
+            "video": "YouTube'dan bir tanıtım videosu ekleyin.",
+            "links": "Bağlantılarınızı ekleyin: site, YouTube, LinkedIn, randevu sayfası.",
+            "about": "Müşterilere ne kurduğunuzu, kimler için ve nasıl çalıştığınızı anlatın.",
+            "work": "İlk projenizi ekleyin: bir görsel, bir ad, bir satır.",
+            "skills": "Müşterilere sunduğunuz skill'leri ekleyin.",
+            "languages": "Çalıştığınız dilleri ekleyin."
+        },
+        "side": {
+            "title": "Birlikte çalışın: {name}",
+            "budget": "Tipik bütçe",
+            "availability": "Müsaitlik",
+            "hire": "{name} ile anlaşın",
+            "note": "Talepler gelen kutunuza gelir.",
+            "publicNote": "Mesajınız e-postayla şu alıcıya gider: {name}.",
+            "noBudget": "Belirlenmedi"
+        },
+        "intro": {
+            "title": "Ad ve başlık",
+            "description": "Müşterilerin Uzmanlar sayfasında ve profilinizde ilk okuduğu satırlar.",
+            "logo": "Logo",
+            "logoHint": "Marka logonuz.",
+            "ownLogoHint": "Yalnızca bu profilde kullanılan bir görsel.",
+            "openBrand": "Marka sayfasını aç",
+            "useBrandLogo": "Marka logomu kullan",
+            "name": "Ad",
+            "headline": "Başlık",
+            "headlineHint": "Ne kuruyorsunuz, kimler için.",
+            "location": "Konum",
+            "locationPlaceholder": "Şehir, ülke",
+            "type": "Tür"
+        },
+        "cover": {
+            "title": "Kapak",
+            "description": "Profilinizin üstündeki görsel.",
+            "upload": "Görsel yükle",
+            "uploadHint": "Geniş görsel, en az 1500 × 500 px.",
+            "pick": "Ya da bizimkilerden seçin",
+            "choice": "Kapak {number}"
+        },
+        "video": {
+            "title": "Tanıtım videosu",
+            "description": "Profilinizin üstünde siz veya işiniz hakkında kısa bir video.",
+            "label": "YouTube bağlantısı",
+            "hint": "Herkese açık veya liste dışı olmalı.",
+            "invalid": "Bu bir YouTube video bağlantısı değil. Videonun Paylaş düğmesinden kopyalayın.",
+            "remove": "Videoyu kaldır"
+        },
+        "links": {
+            "title": "Bağlantılar",
+            "description": "Siteniz ve kanallarınız profilinizde düğme olarak görünür. Calendly veya Cal.com bağlantısı bir Görüşme ayarlayın düğmesi ekler.",
+            "add": "Bağlantı ekle",
+            "placeholder": "Bir bağlantı yapıştırın",
+            "remove": "Bağlantıyı kaldır",
+            "pending": "Henüz bağlantı değil",
+            "max": "En fazla {max} bağlantı."
+        },
+        "about": {
+            "title": "Hakkımızda",
+            "description": "Ne kurduğunuz, kimler için ve nasıl çalıştığınız.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Proje ekle",
+            "editTitle": "Projeyi düzenle",
+            "description": "Sonucun görseli, adı ve müşteriye sağladığı.",
+            "image": "Görsel",
+            "imageHint": "Sonucun ekran görüntüsü veya fotoğrafı.",
+            "drop": "Görsel sürükleyin veya seçmek için tıklayın",
+            "replace": "Değiştir",
+            "name": "Proje adı",
+            "line": "Müşteriye sağladığı",
+            "remove": "Projeyi kaldır"
+        },
+        "skills": {
+            "title": "Skill'ler ve diller",
+            "description": "Sunduklarınız ve çalıştığınız diller."
+        },
+        "terms": {
+            "title": "Bütçe ve müsaitlik",
+            "description": "Profilinizin yanında, İşe al düğmesinin yanında gösterilir."
+        },
+        "takeOff": {
+            "title": "Profiliniz Uzmanlar sayfasından kaldırılsın mı?",
+            "description": "Tekrar gönderene kadar müşteriler orada sizi bulamaz veya işe alamaz.",
+            "confirm": "Kaldır"
+        },
+        "toast": {
+            "savedHidden": "Kaydedildi. Henüz Uzmanlar sayfasında değil.",
+            "savedLive": "Kaydedildi. Profiliniz yayında.",
+            "submittedLive": "Gönderildi. Profiliniz Uzmanlar sayfasında yayında.",
+            "submittedWaiting": "Gönderildi. Planınız başlayınca yayına girer.",
+            "submitted": "Profil gönderildi.",
+            "takenOff": "Profiliniz Uzmanlar sayfasından kaldırıldı."
+        },
+        "step": {
+            "title": "Uzman profilinizi oluşturun",
+            "line": "Yapay zeka coworker'ları için yardıma ihtiyaç duyan Rerun kullanıcıları sizi Rerun Uzmanlar sayfasında bulup işe alabilir.",
+            "cta": "Profilimi oluştur",
+            "resume": "Profilimi tamamla",
+            "live": "Uzmanlar sayfasında yayında.",
+            "waiting": "Gönderildi. Planınız başlayınca yayına girer.",
+            "onRequest": "Gönderildi. Listelenmesi için bize ulaşın.",
+            "hidden": "Uzmanlar sayfasında gizli.",
+            "off": "Uzmanlar sayfasından kaldırıldı."
+        }
+    },
     "gettingStarted": {
         "title": "Başlarken",
         "lead": "{count, plural, one {# adım} other {# adım}}: önce ilk müşteriniz markanız altında canlı, sonra Rerun Uzmanlar sayfasında profiliniz.",

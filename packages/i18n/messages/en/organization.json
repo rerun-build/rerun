@@ -2732,6 +2732,206 @@
         "none": "No coworker yet",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "expert": {
+        "title": "Your expert profile",
+        "lead": "Submit your profile with a paid plan and you're listed on Rerun's Experts page, where new users look for help setting up their AI coworkers.",
+        "back": "Getting started",
+        "mode": {
+            "label": "View",
+            "edit": "Edit",
+            "preview": "Preview"
+        },
+        "edit": "Edit: {section}",
+        "strength": {
+            "caption": "complete",
+            "contact": "Contact us",
+            "submit": "Submit my profile",
+            "incomplete": {
+                "title": "Not on the Experts page yet",
+                "line": "To submit it, fill in: {details}.",
+                "trialLine": "Hidden until your plan starts on {date}. Fill it in and submit it now, and it goes live then."
+            },
+            "ready": {
+                "title": "Ready to submit",
+                "live": "Submit it and it goes live on the Experts page.",
+                "waiting": "Submit it now. It goes live when your plan starts.",
+                "onRequest": "Submit it, then contact us to have it listed.",
+                "held": "Submit it now. It goes live once your billing is in order."
+            },
+            "waitingPlan": {
+                "title": "Submitted",
+                "line": "It goes live on the Experts page when your plan starts.",
+                "dateLine": "It goes live on the Experts page when your plan starts on {date}.",
+                "cta": "Start my plan"
+            },
+            "onRequest": {
+                "title": "Submitted",
+                "line": "Contact us to have it listed on the Experts page."
+            },
+            "live": {
+                "title": "You're on the Experts page",
+                "line": "Keep your skills and availability up to date.",
+                "cta": "View my profile",
+                "hide": "Take it off the Experts page"
+            },
+            "off": {
+                "title": "Off the Experts page",
+                "line": "You took your profile off. Submit it again to bring it back."
+            },
+            "late": {
+                "title": "Hidden from the Experts page",
+                "line": "Your last payment didn't go through. Pay it to bring your profile back.",
+                "cta": "Open Billing"
+            },
+            "lapsed": {
+                "title": "Hidden from the Experts page",
+                "line": "Your plan ended. Restart it to bring your profile back.",
+                "cta": "Restart my plan"
+            },
+            "suspended": {
+                "title": "Hidden from the Experts page",
+                "line": "Your organization is suspended."
+            },
+            "declined": {
+                "title": "Left out of the Experts page",
+                "line": "Your organization asked not to be listed. Contact us to bring its profile back."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Cover",
+            "headline": "Headline",
+            "bio": "About",
+            "work": "A project",
+            "skills": "Skills",
+            "languages": "Languages"
+        },
+        "preview": {
+            "line": "How clients see your profile on the Experts page.",
+            "hidden": "Not on the Experts page",
+            "live": "Live",
+            "back": "Back to editing"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "With your plan"
+        },
+        "sections": {
+            "video": "Intro video",
+            "about": "About",
+            "work": "Work",
+            "links": "Links",
+            "skills": "Skills",
+            "languages": "Languages"
+        },
+        "empty": {
+            "headline": "Add a headline: what you build, and for whom",
+            "video": "Add an intro video from YouTube.",
+            "links": "Add your links: site, YouTube, LinkedIn, booking page.",
+            "about": "Tell clients what you build, for whom, and how you work.",
+            "work": "Add your first project: a picture, a name, one line.",
+            "skills": "Add the skills you offer clients.",
+            "languages": "Add the languages you work in."
+        },
+        "side": {
+            "title": "Work with {name}",
+            "budget": "Typical budget",
+            "availability": "Availability",
+            "hire": "Hire {name}",
+            "note": "Requests reach your inbox.",
+            "publicNote": "Your message goes to {name} by email.",
+            "noBudget": "Not set"
+        },
+        "intro": {
+            "title": "Name and headline",
+            "description": "The first lines clients read, on the Experts page and your profile.",
+            "logo": "Logo",
+            "logoHint": "Your brand logo.",
+            "ownLogoHint": "A picture only this profile uses.",
+            "openBrand": "Open the Brand page",
+            "useBrandLogo": "Use my brand logo",
+            "name": "Name",
+            "headline": "Headline",
+            "headlineHint": "What you build, and for whom.",
+            "location": "Location",
+            "locationPlaceholder": "City, country",
+            "type": "Type"
+        },
+        "cover": {
+            "title": "Cover",
+            "description": "The picture across the top of your profile.",
+            "upload": "Upload an image",
+            "uploadHint": "Wide image, at least 1500 × 500 px.",
+            "pick": "Or pick one of ours",
+            "choice": "Cover {number}"
+        },
+        "video": {
+            "title": "Intro video",
+            "description": "A short video of you or your work, at the top of your profile.",
+            "label": "YouTube link",
+            "hint": "Public or unlisted, so clients can play it.",
+            "invalid": "This isn't a YouTube video link. Copy it from the video's Share button.",
+            "remove": "Remove video"
+        },
+        "links": {
+            "title": "Links",
+            "description": "Your site and channels show as buttons on your profile. A Calendly or Cal.com link adds a Book a call button.",
+            "add": "Add a link",
+            "placeholder": "Paste a link",
+            "remove": "Remove link",
+            "pending": "Not a link yet",
+            "max": "Up to {max} links."
+        },
+        "about": {
+            "title": "About",
+            "description": "What you build, for whom, and how you work.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Add a project",
+            "editTitle": "Edit project",
+            "description": "A picture of the result, its name, and what it did for the client.",
+            "image": "Picture",
+            "imageHint": "A screenshot or a photo of the result.",
+            "drop": "Drop a picture or click to choose",
+            "replace": "Replace",
+            "name": "Project name",
+            "line": "What it did for the client",
+            "remove": "Remove project"
+        },
+        "skills": {
+            "title": "Skills and languages",
+            "description": "What you offer, and the languages you work in."
+        },
+        "terms": {
+            "title": "Budget and availability",
+            "description": "Shown beside your profile, next to the Hire button."
+        },
+        "takeOff": {
+            "title": "Take your profile off the Experts page?",
+            "description": "Clients can't find or hire you there until you submit it again.",
+            "confirm": "Take it off"
+        },
+        "toast": {
+            "savedHidden": "Saved. Not on the Experts page yet.",
+            "savedLive": "Saved. Your profile is live.",
+            "submittedLive": "Submitted. Your profile is live on the Experts page.",
+            "submittedWaiting": "Submitted. It goes live when your plan starts.",
+            "submitted": "Profile submitted.",
+            "takenOff": "Your profile is off the Experts page."
+        },
+        "step": {
+            "title": "Set up your expert profile",
+            "line": "Rerun users who need help with their AI coworkers can find and hire you on Rerun's Experts page.",
+            "cta": "Build my profile",
+            "resume": "Finish my profile",
+            "live": "Live on the Experts page.",
+            "waiting": "Submitted. It goes live when your plan starts.",
+            "onRequest": "Submitted. Contact us to have it listed.",
+            "hidden": "Hidden from the Experts page.",
+            "off": "Taken off the Experts page."
+        }
+    },
     "gettingStarted": {
         "title": "Getting started",
         "lead": "{count, plural, one {# step} other {# steps}}: your first client live under your brand, then your profile on Rerun's Experts page.",

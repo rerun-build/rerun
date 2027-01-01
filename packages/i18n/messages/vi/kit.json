@@ -242,6 +242,11 @@
             "analyticsReporting": "Phân tích và báo cáo",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "Tự động hóa no-code"
+        },
+        "profile": {
+            "book": "Đặt lịch gọi",
+            "video": "Video giới thiệu",
+            "playVideo": "Phát video giới thiệu"
         }
     },
     "foreman": {

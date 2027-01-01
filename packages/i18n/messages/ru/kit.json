@@ -242,6 +242,11 @@
             "analyticsReporting": "Аналитика и отчёты",
             "fineTuning": "Дообучение моделей",
             "noCodeAutomation": "No-code автоматизация"
+        },
+        "profile": {
+            "book": "Записаться на звонок",
+            "video": "Видео о нас",
+            "playVideo": "Включить видео о нас"
         }
     },
     "foreman": {

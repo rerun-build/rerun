@@ -242,6 +242,11 @@
             "analyticsReporting": "Analitik & pelaporan",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "Otomatisasi tanpa kode"
+        },
+        "profile": {
+            "book": "Jadwalkan panggilan",
+            "video": "Video perkenalan",
+            "playVideo": "Putar video perkenalan"
         }
     },
     "foreman": {

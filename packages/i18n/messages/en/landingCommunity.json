@@ -13,7 +13,8 @@
         "visuals.memory.files": "Unit shown right after an animated number of files attached to a skill.",
         "visuals.memory.cards.invoiceChasing.lines": "Lines of a markdown document: keep the leading markers (##, 1., -) exactly.",
         "visuals.triggers.status.triggered": "Lowercase status badge on an automation card.",
-        "visuals.monitor.status.subtitle": "Number of coworkers working right now."
+        "visuals.monitor.status.subtitle": "Number of coworkers working right now.",
+        "profile.work": "Heading of the projects an expert shows on their profile, in pictures."
     },
     "metadata": {
         "layout": {
@@ -462,5 +463,11 @@
                 }
             }
         }
+    },
+    "profile": {
+        "video": "Intro video",
+        "work": "Work",
+        "availability": "Availability",
+        "book": "Book a call"
     }
 }

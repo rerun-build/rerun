@@ -242,6 +242,11 @@
             "analyticsReporting": "Анализи и отчети",
             "fineTuning": "Фина настройка",
             "noCodeAutomation": "No-code автоматизация"
+        },
+        "profile": {
+            "book": "Запази разговор",
+            "video": "Видео за представяне",
+            "playVideo": "Пусни видеото за представяне"
         }
     },
     "foreman": {

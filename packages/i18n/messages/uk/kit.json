@@ -242,6 +242,11 @@
             "analyticsReporting": "Аналітика й звітність",
             "fineTuning": "Файнтюнінг",
             "noCodeAutomation": "No-code автоматизація"
+        },
+        "profile": {
+            "book": "Записатися на дзвінок",
+            "video": "Відео про нас",
+            "playVideo": "Увімкнути відео про нас"
         }
     },
     "foreman": {

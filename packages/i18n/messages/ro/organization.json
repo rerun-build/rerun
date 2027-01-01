@@ -2557,6 +2557,206 @@
         "none": "Niciun coworker încă",
         "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
     },
+    "expert": {
+        "title": "Profilul de expert",
+        "lead": "Trimiteți profilul cu un plan plătit și apăreți pe pagina Experți Rerun, unde utilizatorii noi caută ajutor pentru configurarea coworkerilor AI.",
+        "back": "Primii pași",
+        "mode": {
+            "label": "Vizualizare",
+            "edit": "Editare",
+            "preview": "Previzualizare"
+        },
+        "edit": "Editați: {section}",
+        "strength": {
+            "caption": "completat",
+            "contact": "Contactați-ne",
+            "submit": "Trimiteți profilul",
+            "incomplete": {
+                "title": "Încă nu apare pe pagina Experți",
+                "line": "Pentru trimitere, completați: {details}.",
+                "trialLine": "Ascuns până începe planul pe {date}. Completați-l și trimiteți-l acum, iar atunci devine public."
+            },
+            "ready": {
+                "title": "Gata de trimis",
+                "live": "Trimiteți-l și apare pe pagina Experți.",
+                "waiting": "Trimiteți-l acum. Devine public când începe planul.",
+                "onRequest": "Trimiteți-l, apoi contactați-ne pentru listare.",
+                "held": "Trimiteți-l acum. Devine public când facturarea este în regulă."
+            },
+            "waitingPlan": {
+                "title": "Trimis",
+                "line": "Apare pe pagina Experți când începe planul.",
+                "dateLine": "Apare pe pagina Experți când începe planul pe {date}.",
+                "cta": "Începeți planul"
+            },
+            "onRequest": {
+                "title": "Trimis",
+                "line": "Contactați-ne pentru a fi listat pe pagina Experți."
+            },
+            "live": {
+                "title": "Sunteți pe pagina Experți",
+                "line": "Țineți la zi skill-urile și disponibilitatea.",
+                "cta": "Vedeți profilul",
+                "hide": "Scoateți din pagina Experți"
+            },
+            "off": {
+                "title": "Scos din pagina Experți",
+                "line": "Ați retras profilul. Trimiteți-l din nou pentru a-l readuce."
+            },
+            "late": {
+                "title": "Ascuns de pe pagina Experți",
+                "line": "Ultima plată nu a trecut. Plătiți pentru a readuce profilul.",
+                "cta": "Deschideți Facturare"
+            },
+            "lapsed": {
+                "title": "Ascuns de pe pagina Experți",
+                "line": "Planul s-a încheiat. Reporniți-l pentru a readuce profilul.",
+                "cta": "Reporniți planul"
+            },
+            "suspended": {
+                "title": "Ascuns de pe pagina Experți",
+                "line": "Organizația este suspendată."
+            },
+            "declined": {
+                "title": "Exclus de pe pagina Experți",
+                "line": "Organizația a cerut să nu fie listată. Contactați-ne pentru a readuce profilul."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Copertă",
+            "headline": "Titlu",
+            "bio": "Despre",
+            "work": "Un proiect",
+            "skills": "Skill-uri",
+            "languages": "Limbi"
+        },
+        "preview": {
+            "line": "Cum văd clienții profilul pe pagina Experți.",
+            "hidden": "Nu apare pe pagina Experți",
+            "live": "Public",
+            "back": "Înapoi la editare"
+        },
+        "badge": {
+            "name": "Expert Rerun",
+            "locked": "Cu planul"
+        },
+        "sections": {
+            "video": "Videoclip de prezentare",
+            "about": "Despre",
+            "work": "Proiecte",
+            "links": "Linkuri",
+            "skills": "Skill-uri",
+            "languages": "Limbi"
+        },
+        "empty": {
+            "headline": "Adăugați un titlu: ce construiți și pentru cine",
+            "video": "Adăugați un videoclip YouTube.",
+            "links": "Adăugați linkurile: site, YouTube, LinkedIn, pagina de programări.",
+            "about": "Spuneți clienților ce construiți, pentru cine și cum lucrați.",
+            "work": "Adăugați primul proiect: o imagine, un nume, un rând.",
+            "skills": "Adăugați skill-urile oferite clienților.",
+            "languages": "Adăugați limbile în care lucrați."
+        },
+        "side": {
+            "title": "Lucrați cu {name}",
+            "budget": "Buget tipic",
+            "availability": "Disponibilitate",
+            "hire": "Angajați {name}",
+            "note": "Cererile ajung în inbox.",
+            "publicNote": "Mesajul ajunge la {name} prin e-mail.",
+            "noBudget": "Nesetat"
+        },
+        "intro": {
+            "title": "Nume și titlu",
+            "description": "Primele rânduri citite de clienți, pe pagina Experți și în profil.",
+            "logo": "Logo",
+            "logoHint": "Logoul brandului.",
+            "ownLogoHint": "O imagine folosită doar de acest profil.",
+            "openBrand": "Deschideți pagina Brand",
+            "useBrandLogo": "Folosiți logoul brandului",
+            "name": "Nume",
+            "headline": "Titlu",
+            "headlineHint": "Ce construiți și pentru cine.",
+            "location": "Locație",
+            "locationPlaceholder": "Oraș, țară",
+            "type": "Tip"
+        },
+        "cover": {
+            "title": "Copertă",
+            "description": "Imaginea din partea de sus a profilului.",
+            "upload": "Încărcați o imagine",
+            "uploadHint": "Imagine lată, minimum 1500 × 500 px.",
+            "pick": "Sau alegeți una de-a noastră",
+            "choice": "Coperta {number}"
+        },
+        "video": {
+            "title": "Videoclip de prezentare",
+            "description": "Un videoclip scurt despre dvs. sau munca dvs., sus în profil.",
+            "label": "Link YouTube",
+            "hint": "Public sau nelistat, ca să poată fi redat de clienți.",
+            "invalid": "Acesta nu este un link către un videoclip YouTube. Copiați-l din butonul Share al videoclipului.",
+            "remove": "Eliminați videoclipul"
+        },
+        "links": {
+            "title": "Linkuri",
+            "description": "Site-ul și canalele apar ca butoane pe profil. Un link Calendly sau Cal.com adaugă butonul Programați un apel.",
+            "add": "Adăugați un link",
+            "placeholder": "Lipiți un link",
+            "remove": "Eliminați linkul",
+            "pending": "Încă nu e un link",
+            "max": "Cel mult {max} linkuri."
+        },
+        "about": {
+            "title": "Despre",
+            "description": "Ce construiți, pentru cine și cum lucrați.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Adăugați un proiect",
+            "editTitle": "Editați proiectul",
+            "description": "O imagine a rezultatului, numele și ce a adus clientului.",
+            "image": "Imagine",
+            "imageHint": "O captură de ecran sau o fotografie a rezultatului.",
+            "drop": "Trageți o imagine sau alegeți-o",
+            "replace": "Înlocuiți",
+            "name": "Numele proiectului",
+            "line": "Ce a adus clientului",
+            "remove": "Eliminați proiectul"
+        },
+        "skills": {
+            "title": "Skill-uri și limbi",
+            "description": "Ce oferiți și limbile în care lucrați."
+        },
+        "terms": {
+            "title": "Buget și disponibilitate",
+            "description": "Afișate lângă profil, alături de butonul Angajare."
+        },
+        "takeOff": {
+            "title": "Scoateți profilul din pagina Experți?",
+            "description": "Clienții nu vă mai pot găsi sau angaja acolo până îl trimiteți din nou.",
+            "confirm": "Scoateți"
+        },
+        "toast": {
+            "savedHidden": "Salvat. Încă nu apare pe pagina Experți.",
+            "savedLive": "Salvat. Profilul este public.",
+            "submittedLive": "Trimis. Profilul apare pe pagina Experți.",
+            "submittedWaiting": "Trimis. Devine public când începe planul.",
+            "submitted": "Profil trimis.",
+            "takenOff": "Profilul a fost scos din pagina Experți."
+        },
+        "step": {
+            "title": "Configurați profilul de expert",
+            "line": "Utilizatorii Rerun care au nevoie de ajutor cu coworkerii AI vă pot găsi și angaja pe pagina Experți Rerun.",
+            "cta": "Creați profilul",
+            "resume": "Finalizați profilul",
+            "live": "Activ pe pagina Experți.",
+            "waiting": "Trimis. Devine public când începe planul.",
+            "onRequest": "Trimis. Contactați-ne pentru listare.",
+            "hidden": "Ascuns de pe pagina Experți.",
+            "off": "Scos din pagina Experți."
+        }
+    },
     "gettingStarted": {
         "title": "Primii pași",
         "lead": "{count, plural, one {# pas} few {# pași} other {# de pași}}: primul client activ sub brandul dumneavoastră, apoi profilul pe pagina Experți Rerun.",

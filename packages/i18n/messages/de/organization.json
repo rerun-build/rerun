@@ -2557,6 +2557,206 @@
         "none": "Noch kein Coworker",
         "coworkers": "{count, plural, one {# Coworker} other {# Coworker}}"
     },
+    "expert": {
+        "title": "Dein Expertenprofil",
+        "lead": "Reiche dein Profil mit einem bezahlten Tarif ein und du stehst auf der Experten-Seite von Rerun, wo neue Nutzer Hilfe beim Einrichten ihrer KI-Coworker suchen.",
+        "back": "Erste Schritte",
+        "mode": {
+            "label": "Ansicht",
+            "edit": "Bearbeiten",
+            "preview": "Vorschau"
+        },
+        "edit": "Bearbeiten: {section}",
+        "strength": {
+            "caption": "vollständig",
+            "contact": "Kontakt",
+            "submit": "Profil einreichen",
+            "incomplete": {
+                "title": "Noch nicht auf der Experten-Seite",
+                "line": "Zum Einreichen fülle aus: {details}.",
+                "trialLine": "Ausgeblendet, bis dein Tarif am {date} startet. Jetzt ausfüllen und einreichen, dann geht es live."
+            },
+            "ready": {
+                "title": "Bereit zum Einreichen",
+                "live": "Reiche es ein und es geht auf der Experten-Seite live.",
+                "waiting": "Jetzt einreichen. Es geht live, sobald dein Tarif startet.",
+                "onRequest": "Reiche es ein und kontaktiere uns, damit es gelistet wird.",
+                "held": "Jetzt einreichen. Es geht live, sobald deine Abrechnung in Ordnung ist."
+            },
+            "waitingPlan": {
+                "title": "Eingereicht",
+                "line": "Es geht auf der Experten-Seite live, sobald dein Tarif startet.",
+                "dateLine": "Es geht auf der Experten-Seite live, wenn dein Tarif am {date} startet.",
+                "cta": "Tarif starten"
+            },
+            "onRequest": {
+                "title": "Eingereicht",
+                "line": "Kontaktiere uns, damit es auf der Experten-Seite gelistet wird."
+            },
+            "live": {
+                "title": "Du stehst auf der Experten-Seite",
+                "line": "Halte deine Skills und Verfügbarkeit aktuell.",
+                "cta": "Mein Profil ansehen",
+                "hide": "Von der Experten-Seite nehmen"
+            },
+            "off": {
+                "title": "Nicht auf der Experten-Seite",
+                "line": "Du hast dein Profil entfernt. Reiche es erneut ein, um es zurückzuholen."
+            },
+            "late": {
+                "title": "Auf der Experten-Seite ausgeblendet",
+                "line": "Deine letzte Zahlung ging nicht durch. Bezahle sie, um dein Profil zurückzuholen.",
+                "cta": "Abrechnung öffnen"
+            },
+            "lapsed": {
+                "title": "Auf der Experten-Seite ausgeblendet",
+                "line": "Dein Tarif ist beendet. Starte ihn neu, um dein Profil zurückzuholen.",
+                "cta": "Tarif neu starten"
+            },
+            "suspended": {
+                "title": "Auf der Experten-Seite ausgeblendet",
+                "line": "Deine Organisation ist gesperrt."
+            },
+            "declined": {
+                "title": "Nicht auf der Experten-Seite gelistet",
+                "line": "Deine Organisation wollte nicht gelistet werden. Kontaktiere uns, um ihr Profil zurückzuholen."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Titelbild",
+            "headline": "Schlagzeile",
+            "bio": "Über uns",
+            "work": "Ein Projekt",
+            "skills": "Skills",
+            "languages": "Sprachen"
+        },
+        "preview": {
+            "line": "So sehen Kunden dein Profil auf der Experten-Seite.",
+            "hidden": "Nicht auf der Experten-Seite",
+            "live": "Live",
+            "back": "Zurück zum Bearbeiten"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "Mit deinem Tarif"
+        },
+        "sections": {
+            "video": "Vorstellungsvideo",
+            "about": "Über uns",
+            "work": "Arbeiten",
+            "links": "Links",
+            "skills": "Skills",
+            "languages": "Sprachen"
+        },
+        "empty": {
+            "headline": "Schlagzeile hinzufügen: was du baust und für wen",
+            "video": "YouTube-Video hinzufügen.",
+            "links": "Füge deine Links hinzu: Website, YouTube, LinkedIn, Buchungsseite.",
+            "about": "Erzähl Kunden, was du baust, für wen und wie du arbeitest.",
+            "work": "Füge dein erstes Projekt hinzu: ein Bild, ein Name, eine Zeile.",
+            "skills": "Füge die Skills hinzu, die du Kunden bietest.",
+            "languages": "Füge deine Sprachen hinzu."
+        },
+        "side": {
+            "title": "Mit {name} arbeiten",
+            "budget": "Übliches Budget",
+            "availability": "Verfügbarkeit",
+            "hire": "{name} beauftragen",
+            "note": "Anfragen landen in deinem Postfach.",
+            "publicNote": "Deine Nachricht geht per E-Mail an {name}.",
+            "noBudget": "Nicht angegeben"
+        },
+        "intro": {
+            "title": "Name und Schlagzeile",
+            "description": "Die ersten Zeilen, die Kunden lesen, auf der Experten-Seite und in deinem Profil.",
+            "logo": "Logo",
+            "logoHint": "Dein Markenlogo.",
+            "ownLogoHint": "Ein Bild, das nur dieses Profil nutzt.",
+            "openBrand": "Seite Deine Marke öffnen",
+            "useBrandLogo": "Mein Markenlogo verwenden",
+            "name": "Name",
+            "headline": "Schlagzeile",
+            "headlineHint": "Was du baust und für wen.",
+            "location": "Standort",
+            "locationPlaceholder": "Stadt, Land",
+            "type": "Typ"
+        },
+        "cover": {
+            "title": "Titelbild",
+            "description": "Das Bild oben in deinem Profil.",
+            "upload": "Bild hochladen",
+            "uploadHint": "Breites Bild, mindestens 1500 × 500 px.",
+            "pick": "Oder wähle eines von uns",
+            "choice": "Titelbild {number}"
+        },
+        "video": {
+            "title": "Vorstellungsvideo",
+            "description": "Ein kurzes Video von dir oder deiner Arbeit, oben in deinem Profil.",
+            "label": "YouTube-Link",
+            "hint": "Öffentlich oder nicht gelistet, zum Abspielen.",
+            "invalid": "Das ist kein YouTube-Videolink. Kopiere ihn über den Teilen-Button des Videos.",
+            "remove": "Video entfernen"
+        },
+        "links": {
+            "title": "Links",
+            "description": "Deine Website und Kanäle erscheinen als Buttons in deinem Profil. Ein Calendly- oder Cal.com-Link fügt den Button Gespräch buchen hinzu.",
+            "add": "Link hinzufügen",
+            "placeholder": "Link einfügen",
+            "remove": "Link entfernen",
+            "pending": "Noch kein Link",
+            "max": "Bis zu {max} Links."
+        },
+        "about": {
+            "title": "Über uns",
+            "description": "Was du baust, für wen und wie du arbeitest.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Projekt hinzufügen",
+            "editTitle": "Projekt bearbeiten",
+            "description": "Ein Bild des Ergebnisses, sein Name und was es dem Kunden gebracht hat.",
+            "image": "Bild",
+            "imageHint": "Ein Screenshot oder Foto des Ergebnisses.",
+            "drop": "Bild ablegen oder zum Wählen klicken",
+            "replace": "Ersetzen",
+            "name": "Projektname",
+            "line": "Was es dem Kunden gebracht hat",
+            "remove": "Projekt entfernen"
+        },
+        "skills": {
+            "title": "Skills und Sprachen",
+            "description": "Was du bietest und in welchen Sprachen du arbeitest."
+        },
+        "terms": {
+            "title": "Budget und Verfügbarkeit",
+            "description": "Neben deinem Profil, beim Beauftragen-Button."
+        },
+        "takeOff": {
+            "title": "Profil von der Experten-Seite nehmen?",
+            "description": "Kunden finden und beauftragen dich dort erst wieder, wenn du es erneut einreichst.",
+            "confirm": "Entfernen"
+        },
+        "toast": {
+            "savedHidden": "Gespeichert. Noch nicht auf der Experten-Seite.",
+            "savedLive": "Gespeichert. Dein Profil ist live.",
+            "submittedLive": "Eingereicht. Dein Profil ist auf der Experten-Seite live.",
+            "submittedWaiting": "Eingereicht. Es geht live, sobald dein Tarif startet.",
+            "submitted": "Profil eingereicht.",
+            "takenOff": "Dein Profil ist nicht mehr auf der Experten-Seite."
+        },
+        "step": {
+            "title": "Richte dein Expertenprofil ein",
+            "line": "Rerun-Nutzer, die Hilfe mit ihren KI-Coworkern brauchen, finden und beauftragen dich auf der Experten-Seite von Rerun.",
+            "cta": "Profil erstellen",
+            "resume": "Profil fertigstellen",
+            "live": "Live auf der Experten-Seite.",
+            "waiting": "Eingereicht. Es geht live, sobald dein Tarif startet.",
+            "onRequest": "Eingereicht. Kontaktiere uns, damit es gelistet wird.",
+            "hidden": "Auf der Experten-Seite ausgeblendet.",
+            "off": "Von der Experten-Seite genommen."
+        }
+    },
     "gettingStarted": {
         "title": "Erste Schritte",
         "lead": "{count, plural, one {# Schritt} other {# Schritte}}: dein erster Kunde live unter deiner Marke, dann dein Profil auf der Experten-Seite von Rerun.",

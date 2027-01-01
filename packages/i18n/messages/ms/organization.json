@@ -2557,6 +2557,206 @@
         "none": "Belum ada coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "expert": {
+        "title": "Profil pakar anda",
+        "lead": "Hantar profil dengan pelan berbayar dan anda disenaraikan di halaman Pakar Rerun, tempat pengguna baharu mencari bantuan menyediakan coworker AI.",
+        "back": "Bermula",
+        "mode": {
+            "label": "Paparan",
+            "edit": "Edit",
+            "preview": "Pratonton"
+        },
+        "edit": "Edit: {section}",
+        "strength": {
+            "caption": "lengkap",
+            "contact": "Hubungi kami",
+            "submit": "Hantar profil saya",
+            "incomplete": {
+                "title": "Belum di halaman Pakar",
+                "line": "Untuk menghantarnya, isi: {details}.",
+                "trialLine": "Tersembunyi sehingga pelan bermula pada {date}. Isi dan hantar sekarang, ia tersiar ketika itu."
+            },
+            "ready": {
+                "title": "Sedia dihantar",
+                "live": "Hantar dan ia tersiar di halaman Pakar.",
+                "waiting": "Hantar sekarang. Ia tersiar apabila pelan bermula.",
+                "onRequest": "Hantar, kemudian hubungi kami untuk disenaraikan.",
+                "held": "Hantar sekarang. Ia tersiar setelah pengebilan beres."
+            },
+            "waitingPlan": {
+                "title": "Dihantar",
+                "line": "Ia tersiar di halaman Pakar apabila pelan bermula.",
+                "dateLine": "Ia tersiar di halaman Pakar apabila pelan bermula pada {date}.",
+                "cta": "Mulakan pelan saya"
+            },
+            "onRequest": {
+                "title": "Dihantar",
+                "line": "Hubungi kami untuk disenaraikan di halaman Pakar."
+            },
+            "live": {
+                "title": "Anda di halaman Pakar",
+                "line": "Pastikan kemahiran dan ketersediaan anda terkini.",
+                "cta": "Lihat profil saya",
+                "hide": "Turunkan dari halaman Pakar"
+            },
+            "off": {
+                "title": "Tiada di halaman Pakar",
+                "line": "Anda menurunkan profil. Hantar semula untuk mengembalikannya."
+            },
+            "late": {
+                "title": "Disembunyikan dari halaman Pakar",
+                "line": "Bayaran terakhir gagal. Bayar untuk mengembalikan profil.",
+                "cta": "Buka Pengebilan"
+            },
+            "lapsed": {
+                "title": "Disembunyikan dari halaman Pakar",
+                "line": "Pelan anda tamat. Mulakan semula untuk mengembalikan profil.",
+                "cta": "Mulakan semula pelan saya"
+            },
+            "suspended": {
+                "title": "Disembunyikan dari halaman Pakar",
+                "line": "Organisasi anda digantung."
+            },
+            "declined": {
+                "title": "Tidak dimasukkan di halaman Pakar",
+                "line": "Organisasi anda meminta tidak disenaraikan. Hubungi kami untuk mengembalikan profilnya."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Muka depan",
+            "headline": "Tajuk ringkas",
+            "bio": "Perihal",
+            "work": "Satu projek",
+            "skills": "Kemahiran",
+            "languages": "Bahasa"
+        },
+        "preview": {
+            "line": "Cara pelanggan melihat profil anda di halaman Pakar.",
+            "hidden": "Tiada di halaman Pakar",
+            "live": "Aktif",
+            "back": "Kembali mengedit"
+        },
+        "badge": {
+            "name": "Pakar Rerun",
+            "locked": "Dengan pelan anda"
+        },
+        "sections": {
+            "video": "Video pengenalan",
+            "about": "Perihal",
+            "work": "Kerja",
+            "links": "Pautan",
+            "skills": "Kemahiran",
+            "languages": "Bahasa"
+        },
+        "empty": {
+            "headline": "Tambah tajuk ringkas: apa anda bina, dan untuk siapa",
+            "video": "Tambah video pengenalan dari YouTube.",
+            "links": "Tambah pautan: laman web, YouTube, LinkedIn, halaman tempahan.",
+            "about": "Beritahu pelanggan apa anda bina, untuk siapa dan cara anda bekerja.",
+            "work": "Tambah projek pertama: gambar, nama, satu baris.",
+            "skills": "Tambah kemahiran yang anda tawarkan.",
+            "languages": "Tambah bahasa kerja anda."
+        },
+        "side": {
+            "title": "Bekerja dengan {name}",
+            "budget": "Bajet biasa",
+            "availability": "Ketersediaan",
+            "hire": "Upah {name}",
+            "note": "Permintaan masuk ke peti masuk anda.",
+            "publicNote": "Mesej anda dihantar kepada {name} melalui e-mel.",
+            "noBudget": "Belum ditetapkan"
+        },
+        "intro": {
+            "title": "Nama dan tajuk ringkas",
+            "description": "Baris pertama yang pelanggan baca, di halaman Pakar dan profil anda.",
+            "logo": "Logo",
+            "logoHint": "Logo jenama anda.",
+            "ownLogoHint": "Gambar khusus untuk profil ini.",
+            "openBrand": "Buka halaman Jenama",
+            "useBrandLogo": "Guna logo jenama saya",
+            "name": "Nama",
+            "headline": "Tajuk ringkas",
+            "headlineHint": "Apa anda bina, dan untuk siapa.",
+            "location": "Lokasi",
+            "locationPlaceholder": "Bandar, negara",
+            "type": "Jenis"
+        },
+        "cover": {
+            "title": "Muka depan",
+            "description": "Gambar di bahagian atas profil anda.",
+            "upload": "Muat naik imej",
+            "uploadHint": "Imej lebar, sekurang-kurangnya 1500 × 500 px.",
+            "pick": "Atau pilih daripada kami",
+            "choice": "Muka depan {number}"
+        },
+        "video": {
+            "title": "Video pengenalan",
+            "description": "Video pendek tentang anda atau kerja anda, di atas profil.",
+            "label": "Pautan YouTube",
+            "hint": "Awam atau tidak tersenarai.",
+            "invalid": "Ini bukan pautan video YouTube. Salin daripada butang Kongsi video.",
+            "remove": "Buang video"
+        },
+        "links": {
+            "title": "Pautan",
+            "description": "Laman web dan saluran dipaparkan sebagai butang pada profil. Pautan Calendly atau Cal.com menambah butang Tempah panggilan.",
+            "add": "Tambah pautan",
+            "placeholder": "Tampal pautan",
+            "remove": "Buang pautan",
+            "pending": "Belum pautan",
+            "max": "Sehingga {max} pautan."
+        },
+        "about": {
+            "title": "Perihal",
+            "description": "Apa anda bina, untuk siapa dan cara anda bekerja.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Tambah projek",
+            "editTitle": "Edit projek",
+            "description": "Gambar hasil, namanya dan apa manfaatnya untuk pelanggan.",
+            "image": "Gambar",
+            "imageHint": "Tangkapan skrin atau foto hasil.",
+            "drop": "Lepaskan gambar atau klik untuk pilih",
+            "replace": "Ganti",
+            "name": "Nama projek",
+            "line": "Manfaatnya untuk pelanggan",
+            "remove": "Buang projek"
+        },
+        "skills": {
+            "title": "Kemahiran dan bahasa",
+            "description": "Apa anda tawarkan, dan bahasa kerja anda."
+        },
+        "terms": {
+            "title": "Bajet dan ketersediaan",
+            "description": "Dipaparkan di sisi profil, sebelah butang Upah."
+        },
+        "takeOff": {
+            "title": "Turunkan profil dari halaman Pakar?",
+            "description": "Pelanggan tidak dapat mencari atau mengupah anda di situ sehingga anda hantar semula.",
+            "confirm": "Turunkan"
+        },
+        "toast": {
+            "savedHidden": "Disimpan. Belum di halaman Pakar.",
+            "savedLive": "Disimpan. Profil anda tersiar.",
+            "submittedLive": "Dihantar. Profil anda tersiar di halaman Pakar.",
+            "submittedWaiting": "Dihantar. Ia tersiar apabila pelan bermula.",
+            "submitted": "Profil dihantar.",
+            "takenOff": "Profil anda diturunkan dari halaman Pakar."
+        },
+        "step": {
+            "title": "Sediakan profil pakar anda",
+            "line": "Pengguna Rerun yang perlukan bantuan coworker AI boleh mencari dan mengupah anda di halaman Pakar Rerun.",
+            "cta": "Bina profil saya",
+            "resume": "Siapkan profil saya",
+            "live": "Tersiar di halaman Pakar.",
+            "waiting": "Dihantar. Ia tersiar apabila pelan bermula.",
+            "onRequest": "Dihantar. Hubungi kami untuk disenaraikan.",
+            "hidden": "Disembunyikan dari halaman Pakar.",
+            "off": "Diturunkan dari halaman Pakar."
+        }
+    },
     "gettingStarted": {
         "title": "Bermula",
         "lead": "{count, plural, other {# langkah}}: pelanggan pertama aktif di bawah jenama anda, kemudian profil anda di halaman Pakar Rerun.",

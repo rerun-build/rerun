@@ -242,6 +242,11 @@
             "analyticsReporting": "Analitik ve raporlama",
             "fineTuning": "İnce ayar",
             "noCodeAutomation": "Kodsuz otomasyon"
+        },
+        "profile": {
+            "book": "Görüşme ayarlayın",
+            "video": "Tanıtım videosu",
+            "playVideo": "Tanıtım videosunu oynat"
         }
     },
     "foreman": {

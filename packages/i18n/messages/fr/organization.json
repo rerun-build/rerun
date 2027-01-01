@@ -2557,6 +2557,206 @@
         "none": "Aucun coworker",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "expert": {
+        "title": "Votre profil d’expert",
+        "lead": "Envoyez votre profil avec une offre payante : vous figurez sur la page Experts de Rerun, où les nouveaux utilisateurs cherchent de l’aide pour configurer leurs coworkers IA.",
+        "back": "Premiers pas",
+        "mode": {
+            "label": "Affichage",
+            "edit": "Modifier",
+            "preview": "Aperçu"
+        },
+        "edit": "Modifier : {section}",
+        "strength": {
+            "caption": "complet",
+            "contact": "Nous contacter",
+            "submit": "Envoyer mon profil",
+            "incomplete": {
+                "title": "Pas encore sur la page Experts",
+                "line": "Pour l’envoyer, renseignez : {details}.",
+                "trialLine": "Masqué jusqu’au début de votre offre le {date}. Remplissez-le et envoyez-le maintenant, il sera alors publié."
+            },
+            "ready": {
+                "title": "Prêt à envoyer",
+                "live": "Envoyez-le et il paraît sur la page Experts.",
+                "waiting": "Envoyez-le maintenant. Il paraîtra au début de votre offre.",
+                "onRequest": "Envoyez-le, puis contactez-nous pour le publier.",
+                "held": "Envoyez-le maintenant. Il paraîtra une fois la facturation en règle."
+            },
+            "waitingPlan": {
+                "title": "Envoyé",
+                "line": "Il paraîtra sur la page Experts au début de votre offre.",
+                "dateLine": "Il paraîtra sur la page Experts au début de votre offre, le {date}.",
+                "cta": "Démarrer mon offre"
+            },
+            "onRequest": {
+                "title": "Envoyé",
+                "line": "Contactez-nous pour le publier sur la page Experts."
+            },
+            "live": {
+                "title": "Vous êtes sur la page Experts",
+                "line": "Gardez vos compétences et disponibilités à jour.",
+                "cta": "Voir mon profil",
+                "hide": "Retirer de la page Experts"
+            },
+            "off": {
+                "title": "Retiré de la page Experts",
+                "line": "Vous avez retiré votre profil. Renvoyez-le pour le republier."
+            },
+            "late": {
+                "title": "Masqué de la page Experts",
+                "line": "Votre dernier paiement n’est pas passé. Payez-le pour republier votre profil.",
+                "cta": "Ouvrir Facturation"
+            },
+            "lapsed": {
+                "title": "Masqué de la page Experts",
+                "line": "Votre offre est terminée. Relancez-la pour republier votre profil.",
+                "cta": "Relancer mon offre"
+            },
+            "suspended": {
+                "title": "Masqué de la page Experts",
+                "line": "Votre organisation est suspendue."
+            },
+            "declined": {
+                "title": "Écarté de la page Experts",
+                "line": "Votre organisation a demandé à ne pas figurer. Contactez-nous pour rétablir son profil."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Couverture",
+            "headline": "Accroche",
+            "bio": "À propos",
+            "work": "Un projet",
+            "skills": "Compétences",
+            "languages": "Langues"
+        },
+        "preview": {
+            "line": "Comment les clients voient votre profil sur la page Experts.",
+            "hidden": "Absent de la page Experts",
+            "live": "En ligne",
+            "back": "Revenir à la modification"
+        },
+        "badge": {
+            "name": "Expert Rerun",
+            "locked": "Avec votre offre"
+        },
+        "sections": {
+            "video": "Vidéo de présentation",
+            "about": "À propos",
+            "work": "Réalisations",
+            "links": "Liens",
+            "skills": "Compétences",
+            "languages": "Langues"
+        },
+        "empty": {
+            "headline": "Ajoutez une accroche : ce que vous créez, et pour qui",
+            "video": "Ajoutez une vidéo de présentation YouTube.",
+            "links": "Ajoutez vos liens : site, YouTube, LinkedIn, page de réservation.",
+            "about": "Dites aux clients ce que vous créez, pour qui et comment vous travaillez.",
+            "work": "Ajoutez votre premier projet : une image, un nom, une ligne.",
+            "skills": "Ajoutez vos compétences.",
+            "languages": "Ajoutez vos langues de travail."
+        },
+        "side": {
+            "title": "Travailler avec {name}",
+            "budget": "Budget habituel",
+            "availability": "Disponibilité",
+            "hire": "Engager {name}",
+            "note": "Demandes reçues par email.",
+            "publicNote": "Votre message part à {name} par email.",
+            "noBudget": "Non défini"
+        },
+        "intro": {
+            "title": "Nom et accroche",
+            "description": "Les premières lignes lues par les clients, sur la page Experts et votre profil.",
+            "logo": "Logo",
+            "logoHint": "Le logo de votre marque.",
+            "ownLogoHint": "Une image propre à ce profil.",
+            "openBrand": "Ouvrir la page Marque",
+            "useBrandLogo": "Utiliser mon logo de marque",
+            "name": "Nom",
+            "headline": "Accroche",
+            "headlineHint": "Ce que vous créez, et pour qui.",
+            "location": "Lieu",
+            "locationPlaceholder": "Ville, pays",
+            "type": "Type"
+        },
+        "cover": {
+            "title": "Couverture",
+            "description": "L’image en haut de votre profil.",
+            "upload": "Importer une image",
+            "uploadHint": "Image large, au moins 1500 × 500 px.",
+            "pick": "Ou prenez l’une des nôtres",
+            "choice": "Couverture {number}"
+        },
+        "video": {
+            "title": "Vidéo de présentation",
+            "description": "Une courte vidéo de vous ou de votre travail, en haut du profil.",
+            "label": "Lien YouTube",
+            "hint": "Publique ou non répertoriée, pour que les clients la lisent.",
+            "invalid": "Ce n’est pas un lien de vidéo YouTube. Copiez-le depuis le bouton Partager.",
+            "remove": "Retirer la vidéo"
+        },
+        "links": {
+            "title": "Liens",
+            "description": "Votre site et vos chaînes apparaissent en boutons sur le profil. Un lien Calendly ou Cal.com ajoute Réserver un appel.",
+            "add": "Ajouter un lien",
+            "placeholder": "Collez un lien",
+            "remove": "Retirer le lien",
+            "pending": "Pas encore un lien",
+            "max": "Jusqu’à {max} liens."
+        },
+        "about": {
+            "title": "À propos",
+            "description": "Ce que vous créez, pour qui et comment vous travaillez.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Ajouter un projet",
+            "editTitle": "Modifier le projet",
+            "description": "Une image du résultat, son nom et ce qu’il a apporté au client.",
+            "image": "Image",
+            "imageHint": "Une capture ou une photo du résultat.",
+            "drop": "Déposez une image ou cliquez",
+            "replace": "Remplacer",
+            "name": "Nom du projet",
+            "line": "Ce qu’il a apporté au client",
+            "remove": "Retirer le projet"
+        },
+        "skills": {
+            "title": "Compétences et langues",
+            "description": "Ce que vous proposez, et vos langues de travail."
+        },
+        "terms": {
+            "title": "Budget et disponibilité",
+            "description": "Affichés à côté du profil, près du bouton Engager."
+        },
+        "takeOff": {
+            "title": "Retirer votre profil de la page Experts ?",
+            "description": "Les clients ne vous y trouveront plus avant un nouvel envoi.",
+            "confirm": "Retirer"
+        },
+        "toast": {
+            "savedHidden": "Enregistré. Pas encore sur la page Experts.",
+            "savedLive": "Enregistré. Votre profil est en ligne.",
+            "submittedLive": "Envoyé. Votre profil est en ligne sur la page Experts.",
+            "submittedWaiting": "Envoyé. Il paraîtra au début de votre offre.",
+            "submitted": "Profil envoyé.",
+            "takenOff": "Votre profil n’est plus sur la page Experts."
+        },
+        "step": {
+            "title": "Créez votre profil d’expert",
+            "line": "Les utilisateurs de Rerun qui ont besoin d’aide avec leurs coworkers IA peuvent vous trouver sur la page Experts.",
+            "cta": "Créer mon profil",
+            "resume": "Terminer mon profil",
+            "live": "En ligne sur la page Experts.",
+            "waiting": "Envoyé. Il paraîtra au début de votre offre.",
+            "onRequest": "Envoyé. Contactez-nous pour le publier.",
+            "hidden": "Masqué de la page Experts.",
+            "off": "Retiré de la page Experts."
+        }
+    },
     "gettingStarted": {
         "title": "Premiers pas",
         "lead": "{count, plural, one {# étape} other {# étapes}} : votre premier client en ligne sous votre marque, puis votre profil sur la page Experts de Rerun.",

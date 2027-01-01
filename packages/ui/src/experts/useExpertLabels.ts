@@ -4,7 +4,7 @@ import { displayNames } from '@rerun/i18n/display-names'
 import { useMemo } from 'react'
 
 import { useKitTranslations, useUiLocale } from '../locale'
-import { EXPERT_TYPE_LABELS, EXPERT_TYPES, type ExpertBadge, type LANGUAGE_OPTIONS, type SKILL_OPTIONS } from './options'
+import { EXPERT_TYPE_LABELS, EXPERT_TYPES, type ExpertAvailability, type ExpertBadge, type LANGUAGE_OPTIONS, type SKILL_OPTIONS } from './options'
 
 const SKILL_KEYS = {
     'Agent Design': 'agentDesign',
@@ -89,6 +89,7 @@ export function useExpertLabels() {
                 const type = EXPERT_TYPES.find(candidate => EXPERT_TYPE_LABELS[candidate] === badge)
                 return type ? t(`experts.types.${type}.title`) : badge
             },
+            availability: (availability: ExpertAvailability) => t(`experts.availability.${availability}.label`),
             skill: (skill: string) => (isKeyOf(SKILL_KEYS, skill) ? t(`experts.skills.${SKILL_KEYS[skill]}`) : skill),
             language: (language: string) => {
                 const name = languageNames && isKeyOf(LANGUAGE_CODES, language) ? languageNames.of(LANGUAGE_CODES[language]) : undefined

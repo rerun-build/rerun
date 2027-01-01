@@ -2557,6 +2557,206 @@
         "none": "Zatím žádný kolega",
         "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}"
     },
+    "expert": {
+        "title": "Tvůj profil experta",
+        "lead": "Odešli profil s placeným tarifem a budeš na stránce expertů Rerun, kde noví uživatelé hledají pomoc s nastavením kolegů AI.",
+        "back": "Začínáme",
+        "mode": {
+            "label": "Zobrazení",
+            "edit": "Upravit",
+            "preview": "Náhled"
+        },
+        "edit": "Upravit: {section}",
+        "strength": {
+            "caption": "hotovo",
+            "contact": "Kontaktuj nás",
+            "submit": "Odeslat profil",
+            "incomplete": {
+                "title": "Zatím není na stránce expertů",
+                "line": "Pro odeslání vyplň: {details}.",
+                "trialLine": "Skrytý do spuštění tarifu {date}. Vyplň ho a odešli hned, zveřejní se pak."
+            },
+            "ready": {
+                "title": "Připraveno k odeslání",
+                "live": "Odešli ho a zveřejní se na stránce expertů.",
+                "waiting": "Odešli ho hned. Zveřejní se, až začne tarif.",
+                "onRequest": "Odešli ho a potom nás kontaktuj, ať ho zařadíme.",
+                "held": "Odešli ho hned. Zveřejní se, až bude fakturace v pořádku."
+            },
+            "waitingPlan": {
+                "title": "Odesláno",
+                "line": "Zveřejní se na stránce expertů, až začne tarif.",
+                "dateLine": "Zveřejní se na stránce expertů, až {date} začne tarif.",
+                "cta": "Spustit tarif"
+            },
+            "onRequest": {
+                "title": "Odesláno",
+                "line": "Kontaktuj nás a zařadíme ho na stránku expertů."
+            },
+            "live": {
+                "title": "Jsi na stránce expertů",
+                "line": "Udržuj dovednosti a dostupnost aktuální.",
+                "cta": "Zobrazit profil",
+                "hide": "Odebrat ze stránky expertů"
+            },
+            "off": {
+                "title": "Mimo stránku expertů",
+                "line": "Profil je odebraný. Vrátíš ho novým odesláním."
+            },
+            "late": {
+                "title": "Skrytý ze stránky expertů",
+                "line": "Poslední platba neprošla. Zaplať ji a profil se vrátí.",
+                "cta": "Otevřít Fakturaci"
+            },
+            "lapsed": {
+                "title": "Skrytý ze stránky expertů",
+                "line": "Tvůj tarif skončil. Obnov ho a profil se vrátí.",
+                "cta": "Obnovit tarif"
+            },
+            "suspended": {
+                "title": "Skrytý ze stránky expertů",
+                "line": "Tvoje organizace je pozastavená."
+            },
+            "declined": {
+                "title": "Vynecháno ze stránky expertů",
+                "line": "Organizace požádala, aby nebyla uvedena. Kontaktuj nás a profil vrátíme."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Titulní obrázek",
+            "headline": "Nadpis",
+            "bio": "O nás",
+            "work": "Projekt",
+            "skills": "Dovednosti",
+            "languages": "Jazyky"
+        },
+        "preview": {
+            "line": "Takhle klienti vidí tvůj profil na stránce expertů.",
+            "hidden": "Není na stránce expertů",
+            "live": "Živě",
+            "back": "Zpět k úpravám"
+        },
+        "badge": {
+            "name": "Expert Rerun",
+            "locked": "S tvým tarifem"
+        },
+        "sections": {
+            "video": "Úvodní video",
+            "about": "O nás",
+            "work": "Práce",
+            "links": "Odkazy",
+            "skills": "Dovednosti",
+            "languages": "Jazyky"
+        },
+        "empty": {
+            "headline": "Přidej nadpis: co stavíš a pro koho",
+            "video": "Přidej úvodní video z YouTube.",
+            "links": "Přidej odkazy: web, YouTube, LinkedIn, rezervační stránku.",
+            "about": "Řekni klientům, co stavíš, pro koho a jak pracuješ.",
+            "work": "Přidej první projekt: obrázek, název a jednu větu.",
+            "skills": "Přidej dovednosti, které klientům nabízíš.",
+            "languages": "Přidej jazyky, ve kterých pracuješ."
+        },
+        "side": {
+            "title": "Spolupracuj s {name}",
+            "budget": "Obvyklý rozpočet",
+            "availability": "Dostupnost",
+            "hire": "Najmout {name}",
+            "note": "Poptávky ti přijdou do schránky.",
+            "publicNote": "Zpráva přijde e-mailem: {name}.",
+            "noBudget": "Nenastaveno"
+        },
+        "intro": {
+            "title": "Jméno a nadpis",
+            "description": "První řádky, které klienti čtou na stránce expertů a v profilu.",
+            "logo": "Logo",
+            "logoHint": "Logo tvé značky.",
+            "ownLogoHint": "Obrázek jen pro tento profil.",
+            "openBrand": "Otevřít stránku Značka",
+            "useBrandLogo": "Použít logo značky",
+            "name": "Název",
+            "headline": "Nadpis",
+            "headlineHint": "Co stavíš a pro koho.",
+            "location": "Místo",
+            "locationPlaceholder": "Město, země",
+            "type": "Typ"
+        },
+        "cover": {
+            "title": "Titulní obrázek",
+            "description": "Obrázek v horní části profilu.",
+            "upload": "Nahrát obrázek",
+            "uploadHint": "Široký obrázek, alespoň 1500 × 500 px.",
+            "pick": "Nebo vyber jeden z našich",
+            "choice": "Titulní obrázek {number}"
+        },
+        "video": {
+            "title": "Úvodní video",
+            "description": "Krátké video o tobě nebo tvé práci v horní části profilu.",
+            "label": "Odkaz na YouTube",
+            "hint": "Veřejné nebo neveřejné, aby si ho klienti mohli přehrát.",
+            "invalid": "Tohle není odkaz na video z YouTube. Zkopíruj ho tlačítkem Sdílet u videa.",
+            "remove": "Odebrat video"
+        },
+        "links": {
+            "title": "Odkazy",
+            "description": "Web a kanály se v profilu zobrazí jako tlačítka. Odkaz na Calendly nebo Cal.com přidá tlačítko Domluvit hovor.",
+            "add": "Přidat odkaz",
+            "placeholder": "Vlož odkaz",
+            "remove": "Odebrat odkaz",
+            "pending": "Zatím to není odkaz",
+            "max": "Až {max} odkazů."
+        },
+        "about": {
+            "title": "O nás",
+            "description": "Co stavíš, pro koho a jak pracuješ.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Přidat projekt",
+            "editTitle": "Upravit projekt",
+            "description": "Obrázek výsledku, jeho název a co klientovi přinesl.",
+            "image": "Obrázek",
+            "imageHint": "Snímek obrazovky nebo fotka výsledku.",
+            "drop": "Přetáhni obrázek nebo ho klikem vyber",
+            "replace": "Nahradit",
+            "name": "Název projektu",
+            "line": "Co klientovi přinesl",
+            "remove": "Odebrat projekt"
+        },
+        "skills": {
+            "title": "Dovednosti a jazyky",
+            "description": "Co nabízíš a v jakých jazycích pracuješ."
+        },
+        "terms": {
+            "title": "Rozpočet a dostupnost",
+            "description": "Zobrazí se vedle profilu u tlačítka Najmout."
+        },
+        "takeOff": {
+            "title": "Odebrat profil ze stránky expertů?",
+            "description": "Klienti tě tam nenajdou ani nenajmou, dokud profil neodešleš znovu.",
+            "confirm": "Odebrat"
+        },
+        "toast": {
+            "savedHidden": "Uloženo. Na stránce expertů zatím není.",
+            "savedLive": "Uloženo. Profil je živě.",
+            "submittedLive": "Odesláno. Profil je živě na stránce expertů.",
+            "submittedWaiting": "Odesláno. Zveřejní se, až začne tarif.",
+            "submitted": "Profil odeslán.",
+            "takenOff": "Profil už není na stránce expertů."
+        },
+        "step": {
+            "title": "Nastav si profil experta",
+            "line": "Uživatelé Rerun, kteří potřebují pomoc s kolegy AI, tě najdou a najmou na stránce expertů.",
+            "cta": "Vytvořit profil",
+            "resume": "Dokončit profil",
+            "live": "Živě na stránce expertů.",
+            "waiting": "Odesláno. Zveřejní se, až začne tarif.",
+            "onRequest": "Odesláno. Kontaktuj nás a zařadíme ho.",
+            "hidden": "Skrytý ze stránky expertů.",
+            "off": "Odebraný ze stránky expertů."
+        }
+    },
     "gettingStarted": {
         "title": "Začínáme",
         "lead": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}: první klient živě pod tvou značkou a potom profil na stránce expertů Rerun.",

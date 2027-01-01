@@ -2557,6 +2557,206 @@
         "none": "Belum ada coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "expert": {
+        "title": "Profil expert Anda",
+        "lead": "Kirim profil dengan paket berbayar dan Anda tercantum di halaman Expert Rerun, tempat pengguna baru mencari bantuan menyiapkan coworker AI.",
+        "back": "Memulai",
+        "mode": {
+            "label": "Tampilan",
+            "edit": "Edit",
+            "preview": "Pratinjau"
+        },
+        "edit": "Edit: {section}",
+        "strength": {
+            "caption": "lengkap",
+            "contact": "Hubungi kami",
+            "submit": "Kirim profil saya",
+            "incomplete": {
+                "title": "Belum ada di halaman Expert",
+                "line": "Untuk mengirimnya, isi: {details}.",
+                "trialLine": "Tersembunyi sampai paket dimulai pada {date}. Isi dan kirim sekarang, lalu tayang saat itu."
+            },
+            "ready": {
+                "title": "Siap dikirim",
+                "live": "Kirim dan profil tayang di halaman Expert.",
+                "waiting": "Kirim sekarang. Tayang saat paket dimulai.",
+                "onRequest": "Kirim, lalu hubungi kami agar dicantumkan.",
+                "held": "Kirim sekarang. Tayang setelah penagihan beres."
+            },
+            "waitingPlan": {
+                "title": "Terkirim",
+                "line": "Tayang di halaman Expert saat paket dimulai.",
+                "dateLine": "Tayang di halaman Expert saat paket dimulai pada {date}.",
+                "cta": "Mulai paket saya"
+            },
+            "onRequest": {
+                "title": "Terkirim",
+                "line": "Hubungi kami agar dicantumkan di halaman Expert."
+            },
+            "live": {
+                "title": "Anda ada di halaman Expert",
+                "line": "Perbarui terus skill dan ketersediaan Anda.",
+                "cta": "Lihat profil saya",
+                "hide": "Turunkan dari halaman Expert"
+            },
+            "off": {
+                "title": "Tidak ada di halaman Expert",
+                "line": "Anda menurunkan profil. Kirim lagi untuk menampilkannya kembali."
+            },
+            "late": {
+                "title": "Tersembunyi dari halaman Expert",
+                "line": "Pembayaran terakhir gagal. Bayar untuk menampilkan profil lagi.",
+                "cta": "Buka Penagihan"
+            },
+            "lapsed": {
+                "title": "Tersembunyi dari halaman Expert",
+                "line": "Paket Anda berakhir. Mulai lagi untuk menampilkan profil.",
+                "cta": "Mulai lagi paket saya"
+            },
+            "suspended": {
+                "title": "Tersembunyi dari halaman Expert",
+                "line": "Organisasi Anda ditangguhkan."
+            },
+            "declined": {
+                "title": "Tidak dimasukkan di halaman Expert",
+                "line": "Organisasi Anda meminta tidak dicantumkan. Hubungi kami untuk mengembalikan profilnya."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Sampul",
+            "headline": "Judul singkat",
+            "bio": "Tentang",
+            "work": "Satu proyek",
+            "skills": "Skill",
+            "languages": "Bahasa"
+        },
+        "preview": {
+            "line": "Cara klien melihat profil Anda di halaman Expert.",
+            "hidden": "Tidak ada di halaman Expert",
+            "live": "Aktif",
+            "back": "Kembali mengedit"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "Dengan paket Anda"
+        },
+        "sections": {
+            "video": "Video perkenalan",
+            "about": "Tentang",
+            "work": "Karya",
+            "links": "Link",
+            "skills": "Skill",
+            "languages": "Bahasa"
+        },
+        "empty": {
+            "headline": "Tambah judul singkat: apa yang Anda buat, dan untuk siapa",
+            "video": "Tambah video perkenalan dari YouTube.",
+            "links": "Tambah link: situs, YouTube, LinkedIn, halaman pemesanan.",
+            "about": "Ceritakan ke klien apa yang Anda buat, untuk siapa, dan cara kerja Anda.",
+            "work": "Tambah proyek pertama: gambar, nama, satu baris.",
+            "skills": "Tambah skill yang Anda tawarkan.",
+            "languages": "Tambah bahasa kerja Anda."
+        },
+        "side": {
+            "title": "Bekerja dengan {name}",
+            "budget": "Anggaran umum",
+            "availability": "Ketersediaan",
+            "hire": "Rekrut {name}",
+            "note": "Permintaan masuk ke kotak masuk Anda.",
+            "publicNote": "Pesan Anda dikirim ke {name} lewat email.",
+            "noBudget": "Belum diatur"
+        },
+        "intro": {
+            "title": "Nama dan judul singkat",
+            "description": "Baris pertama yang dibaca klien, di halaman Expert dan profil Anda.",
+            "logo": "Logo",
+            "logoHint": "Logo merek Anda.",
+            "ownLogoHint": "Gambar khusus profil ini.",
+            "openBrand": "Buka halaman Merek",
+            "useBrandLogo": "Gunakan logo merek saya",
+            "name": "Nama",
+            "headline": "Judul singkat",
+            "headlineHint": "Apa yang Anda buat, dan untuk siapa.",
+            "location": "Lokasi",
+            "locationPlaceholder": "Kota, negara",
+            "type": "Jenis"
+        },
+        "cover": {
+            "title": "Sampul",
+            "description": "Gambar di bagian atas profil.",
+            "upload": "Unggah gambar",
+            "uploadHint": "Gambar lebar, minimal 1500 × 500 px.",
+            "pick": "Atau pilih dari kami",
+            "choice": "Sampul {number}"
+        },
+        "video": {
+            "title": "Video perkenalan",
+            "description": "Video singkat tentang Anda atau karya Anda, di bagian atas profil.",
+            "label": "Link YouTube",
+            "hint": "Publik atau tidak tercantum, agar klien bisa memutarnya.",
+            "invalid": "Ini bukan link video YouTube. Salin dari tombol Bagikan pada video.",
+            "remove": "Hapus video"
+        },
+        "links": {
+            "title": "Link",
+            "description": "Situs dan channel tampil sebagai tombol di profil. Link Calendly atau Cal.com menambah tombol Jadwalkan panggilan.",
+            "add": "Tambah link",
+            "placeholder": "Tempel link",
+            "remove": "Hapus link",
+            "pending": "Belum berupa link",
+            "max": "Maksimal {max} link."
+        },
+        "about": {
+            "title": "Tentang",
+            "description": "Apa yang Anda buat, untuk siapa, dan cara kerja Anda.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Tambah proyek",
+            "editTitle": "Edit proyek",
+            "description": "Gambar hasilnya, namanya, dan manfaatnya bagi klien.",
+            "image": "Gambar",
+            "imageHint": "Tangkapan layar atau foto hasilnya.",
+            "drop": "Taruh gambar atau klik untuk memilih",
+            "replace": "Ganti",
+            "name": "Nama proyek",
+            "line": "Manfaatnya bagi klien",
+            "remove": "Hapus proyek"
+        },
+        "skills": {
+            "title": "Skill dan bahasa",
+            "description": "Yang Anda tawarkan, dan bahasa yang dipakai."
+        },
+        "terms": {
+            "title": "Anggaran dan ketersediaan",
+            "description": "Ditampilkan di samping profil, di sebelah tombol Rekrut."
+        },
+        "takeOff": {
+            "title": "Turunkan profil dari halaman Expert?",
+            "description": "Klien tidak bisa menemukan atau merekrut Anda di sana sampai dikirim lagi.",
+            "confirm": "Turunkan"
+        },
+        "toast": {
+            "savedHidden": "Disimpan. Belum ada di halaman Expert.",
+            "savedLive": "Disimpan. Profil Anda tayang.",
+            "submittedLive": "Terkirim. Profil Anda tayang di halaman Expert.",
+            "submittedWaiting": "Terkirim. Tayang saat paket dimulai.",
+            "submitted": "Profil terkirim.",
+            "takenOff": "Profil Anda diturunkan dari halaman Expert."
+        },
+        "step": {
+            "title": "Siapkan profil expert Anda",
+            "line": "Pengguna Rerun yang perlu bantuan soal coworker AI bisa menemukan dan merekrut Anda di halaman Expert Rerun.",
+            "cta": "Buat profil saya",
+            "resume": "Selesaikan profil saya",
+            "live": "Tayang di halaman Expert.",
+            "waiting": "Terkirim. Tayang saat paket dimulai.",
+            "onRequest": "Terkirim. Hubungi kami agar dicantumkan.",
+            "hidden": "Tersembunyi dari halaman Expert.",
+            "off": "Diturunkan dari halaman Expert."
+        }
+    },
     "gettingStarted": {
         "title": "Memulai",
         "lead": "{count, plural, other {# langkah}}: klien pertama aktif dengan merek Anda, lalu profil Anda di halaman Expert Rerun.",

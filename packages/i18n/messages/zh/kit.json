@@ -242,6 +242,11 @@
             "analyticsReporting": "分析与报告",
             "fineTuning": "模型微调",
             "noCodeAutomation": "无代码自动化"
+        },
+        "profile": {
+            "book": "预约通话",
+            "video": "介绍视频",
+            "playVideo": "播放介绍视频"
         }
     },
     "foreman": {

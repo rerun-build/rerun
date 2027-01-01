@@ -2557,6 +2557,206 @@
         "none": "아직 동료 없음",
         "coworkers": "{count, plural, other {동료 #명}}"
     },
+    "expert": {
+        "title": "내 전문가 프로필",
+        "lead": "유료 요금제로 프로필을 제출하면 Rerun의 Experts 페이지에 등록돼요. 새 사용자가 AI 동료 설정 도움을 찾는 곳이에요.",
+        "back": "시작하기",
+        "mode": {
+            "label": "보기",
+            "edit": "편집",
+            "preview": "미리보기"
+        },
+        "edit": "편집: {section}",
+        "strength": {
+            "caption": "완료",
+            "contact": "문의하기",
+            "submit": "프로필 제출",
+            "incomplete": {
+                "title": "아직 Experts 페이지에 없음",
+                "line": "제출하려면 다음을 입력하세요: {details}.",
+                "trialLine": "{date}에 요금제가 시작될 때까지 숨겨져요. 지금 입력해 제출하면 그때 공개돼요."
+            },
+            "ready": {
+                "title": "제출 준비 완료",
+                "live": "제출하면 Experts 페이지에 공개돼요.",
+                "waiting": "지금 제출하세요. 요금제가 시작되면 공개돼요.",
+                "onRequest": "제출한 뒤 게시를 요청하려면 문의하세요.",
+                "held": "지금 제출하세요. 결제가 정상화되면 공개돼요."
+            },
+            "waitingPlan": {
+                "title": "제출됨",
+                "line": "요금제가 시작되면 Experts 페이지에 공개돼요.",
+                "dateLine": "{date}에 요금제가 시작되면 Experts 페이지에 공개돼요.",
+                "cta": "요금제 시작"
+            },
+            "onRequest": {
+                "title": "제출됨",
+                "line": "Experts 페이지에 게시하려면 문의하세요."
+            },
+            "live": {
+                "title": "Experts 페이지에 게시 중",
+                "line": "스킬과 가능 여부를 최신 상태로 유지하세요.",
+                "cta": "내 프로필 보기",
+                "hide": "Experts 페이지에서 내리기"
+            },
+            "off": {
+                "title": "Experts 페이지에서 내림",
+                "line": "프로필을 내렸어요. 다시 올리려면 다시 제출하세요."
+            },
+            "late": {
+                "title": "Experts 페이지에서 숨겨짐",
+                "line": "최근 결제에 실패했어요. 결제하면 프로필이 돌아와요.",
+                "cta": "결제 열기"
+            },
+            "lapsed": {
+                "title": "Experts 페이지에서 숨겨짐",
+                "line": "요금제가 종료됐어요. 다시 시작하면 프로필이 돌아와요.",
+                "cta": "요금제 다시 시작"
+            },
+            "suspended": {
+                "title": "Experts 페이지에서 숨겨짐",
+                "line": "조직이 일시 중지됐어요."
+            },
+            "declined": {
+                "title": "Experts 페이지에서 제외됨",
+                "line": "조직에서 등록하지 않기를 요청했어요. 프로필을 다시 올리려면 문의하세요."
+            }
+        },
+        "details": {
+            "logo": "로고",
+            "cover": "커버",
+            "headline": "헤드라인",
+            "bio": "소개",
+            "work": "프로젝트",
+            "skills": "스킬",
+            "languages": "언어"
+        },
+        "preview": {
+            "line": "Experts 페이지에서 고객에게 보이는 내 프로필이에요.",
+            "hidden": "Experts 페이지에 없음",
+            "live": "공개 중",
+            "back": "편집으로 돌아가기"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "요금제 포함"
+        },
+        "sections": {
+            "video": "소개 영상",
+            "about": "소개",
+            "work": "작업 사례",
+            "links": "링크",
+            "skills": "스킬",
+            "languages": "언어"
+        },
+        "empty": {
+            "headline": "헤드라인 추가: 누구를 위해 무엇을 만드는지",
+            "video": "YouTube 소개 영상을 추가하세요.",
+            "links": "링크를 추가하세요: 웹사이트, YouTube, LinkedIn, 예약 페이지.",
+            "about": "누구를 위해 무엇을 만들고 어떻게 일하는지 고객에게 알려 주세요.",
+            "work": "첫 프로젝트를 추가하세요: 사진, 이름, 한 줄 설명.",
+            "skills": "고객에게 제공하는 스킬을 추가하세요.",
+            "languages": "업무에 쓰는 언어를 추가하세요."
+        },
+        "side": {
+            "title": "{name}와 함께 작업하기",
+            "budget": "일반 예산",
+            "availability": "가능 여부",
+            "hire": "{name} 채용",
+            "note": "요청은 받은편지함으로 와요.",
+            "publicNote": "메시지는 이메일로 {name}에게 전달돼요.",
+            "noBudget": "미설정"
+        },
+        "intro": {
+            "title": "이름 및 헤드라인",
+            "description": "Experts 페이지와 프로필에서 고객이 처음 읽는 문장이에요.",
+            "logo": "로고",
+            "logoHint": "내 브랜드 로고.",
+            "ownLogoHint": "이 프로필에서만 쓰는 사진.",
+            "openBrand": "브랜드 페이지 열기",
+            "useBrandLogo": "내 브랜드 로고 사용",
+            "name": "이름",
+            "headline": "헤드라인",
+            "headlineHint": "누구를 위해 무엇을 만드는지.",
+            "location": "지역",
+            "locationPlaceholder": "도시, 국가",
+            "type": "유형"
+        },
+        "cover": {
+            "title": "커버",
+            "description": "프로필 상단을 가로지르는 사진이에요.",
+            "upload": "이미지 업로드",
+            "uploadHint": "가로로 긴 이미지, 1500 × 500px 이상.",
+            "pick": "또는 기본 이미지 선택",
+            "choice": "커버 {number}"
+        },
+        "video": {
+            "title": "소개 영상",
+            "description": "프로필 상단에 표시되는 나 또는 내 작업의 짧은 영상이에요.",
+            "label": "YouTube 링크",
+            "hint": "고객이 재생할 수 있게 공개 또는 일부 공개로 설정하세요.",
+            "invalid": "YouTube 동영상 링크가 아니에요. 동영상의 공유 버튼에서 복사하세요.",
+            "remove": "영상 제거"
+        },
+        "links": {
+            "title": "링크",
+            "description": "웹사이트와 채널은 프로필에 버튼으로 표시돼요. Calendly나 Cal.com 링크를 넣으면 통화 예약 버튼이 생겨요.",
+            "add": "링크 추가",
+            "placeholder": "링크 붙여넣기",
+            "remove": "링크 제거",
+            "pending": "아직 링크가 아니에요",
+            "max": "링크는 최대 {max}개."
+        },
+        "about": {
+            "title": "소개",
+            "description": "누구를 위해 무엇을 만들고 어떻게 일하는지.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "프로젝트 추가",
+            "editTitle": "프로젝트 편집",
+            "description": "결과물 사진, 이름, 그리고 고객에게 해준 일.",
+            "image": "사진",
+            "imageHint": "결과물의 스크린샷이나 사진.",
+            "drop": "사진을 끌어다 놓거나 클릭해 선택",
+            "replace": "바꾸기",
+            "name": "프로젝트 이름",
+            "line": "고객에게 해준 일",
+            "remove": "프로젝트 제거"
+        },
+        "skills": {
+            "title": "스킬 및 언어",
+            "description": "제공하는 것과 업무에 쓰는 언어."
+        },
+        "terms": {
+            "title": "예산 및 가능 여부",
+            "description": "프로필 옆, 채용 버튼 옆에 표시돼요."
+        },
+        "takeOff": {
+            "title": "Experts 페이지에서 프로필을 내릴까요?",
+            "description": "다시 제출할 때까지 고객이 거기서 찾거나 채용할 수 없어요.",
+            "confirm": "내리기"
+        },
+        "toast": {
+            "savedHidden": "저장됨. 아직 Experts 페이지에 없어요.",
+            "savedLive": "저장됨. 프로필이 공개 중이에요.",
+            "submittedLive": "제출됨. 프로필이 Experts 페이지에 공개됐어요.",
+            "submittedWaiting": "제출됨. 요금제가 시작되면 공개돼요.",
+            "submitted": "프로필이 제출됐어요.",
+            "takenOff": "프로필이 Experts 페이지에서 내려갔어요."
+        },
+        "step": {
+            "title": "전문가 프로필 설정",
+            "line": "AI 동료 도움이 필요한 Rerun 사용자가 Experts 페이지에서 나를 찾아 채용할 수 있어요.",
+            "cta": "프로필 만들기",
+            "resume": "프로필 마치기",
+            "live": "Experts 페이지에 공개 중이에요.",
+            "waiting": "제출됨. 요금제가 시작되면 공개돼요.",
+            "onRequest": "제출됨. 게시하려면 문의하세요.",
+            "hidden": "Experts 페이지에서 숨겨져 있어요.",
+            "off": "Experts 페이지에서 내렸어요."
+        }
+    },
     "gettingStarted": {
         "title": "시작하기",
         "lead": "{count, plural, other {#단계}}: 첫 고객을 내 브랜드로 운영하고, Rerun의 Experts 페이지에 프로필을 올려요.",

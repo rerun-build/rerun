@@ -242,6 +242,11 @@
             "analyticsReporting": "אנליטיקה ודיווח",
             "fineTuning": "כוונון עדין",
             "noCodeAutomation": "אוטומציה ללא קוד"
+        },
+        "profile": {
+            "book": "לקבוע שיחה",
+            "video": "סרטון היכרות",
+            "playVideo": "לנגן את סרטון ההיכרות"
         }
     },
     "foreman": {

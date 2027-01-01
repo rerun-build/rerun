@@ -242,6 +242,11 @@
             "analyticsReporting": "Аналитика и извештаи",
             "fineTuning": "Дообучување модели",
             "noCodeAutomation": "Автоматизација без код"
+        },
+        "profile": {
+            "book": "Закажи разговор",
+            "video": "Видео за претставување",
+            "playVideo": "Пушти го видеото"
         }
     },
     "foreman": {

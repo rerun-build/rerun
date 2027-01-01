@@ -2557,6 +2557,206 @@
         "none": "Nog geen coworker",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "expert": {
+        "title": "Je expertprofiel",
+        "lead": "Dien je profiel in met een betaald abonnement en je staat op de Experts-pagina van Rerun, waar nieuwe gebruikers hulp zoeken bij het instellen van hun AI-coworkers.",
+        "back": "Aan de slag",
+        "mode": {
+            "label": "Weergave",
+            "edit": "Bewerken",
+            "preview": "Voorbeeld"
+        },
+        "edit": "Bewerken: {section}",
+        "strength": {
+            "caption": "compleet",
+            "contact": "Neem contact op",
+            "submit": "Mijn profiel indienen",
+            "incomplete": {
+                "title": "Nog niet op de Experts-pagina",
+                "line": "Vul in om in te dienen: {details}.",
+                "trialLine": "Verborgen tot je abonnement op {date} start. Vul het nu in en dien het in, dan gaat het dan live."
+            },
+            "ready": {
+                "title": "Klaar om in te dienen",
+                "live": "Dien het in en het gaat live op de Experts-pagina.",
+                "waiting": "Dien het nu in. Het gaat live als je abonnement start.",
+                "onRequest": "Dien het in en neem contact op om het te laten vermelden.",
+                "held": "Dien het nu in. Het gaat live zodra je facturatie in orde is."
+            },
+            "waitingPlan": {
+                "title": "Ingediend",
+                "line": "Het gaat live op de Experts-pagina als je abonnement start.",
+                "dateLine": "Het gaat live op de Experts-pagina als je abonnement op {date} start.",
+                "cta": "Mijn abonnement starten"
+            },
+            "onRequest": {
+                "title": "Ingediend",
+                "line": "Neem contact op om het op de Experts-pagina te laten vermelden."
+            },
+            "live": {
+                "title": "Je staat op de Experts-pagina",
+                "line": "Houd je skills en beschikbaarheid actueel.",
+                "cta": "Mijn profiel bekijken",
+                "hide": "Van de Experts-pagina halen"
+            },
+            "off": {
+                "title": "Niet op de Experts-pagina",
+                "line": "Je hebt je profiel eraf gehaald. Dien het opnieuw in om het terug te zetten."
+            },
+            "late": {
+                "title": "Verborgen op de Experts-pagina",
+                "line": "Je laatste betaling is niet gelukt. Betaal die om je profiel terug te zetten.",
+                "cta": "Facturatie openen"
+            },
+            "lapsed": {
+                "title": "Verborgen op de Experts-pagina",
+                "line": "Je abonnement is beëindigd. Start het opnieuw om je profiel terug te zetten.",
+                "cta": "Mijn abonnement herstarten"
+            },
+            "suspended": {
+                "title": "Verborgen op de Experts-pagina",
+                "line": "Je organisatie is opgeschort."
+            },
+            "declined": {
+                "title": "Niet op de Experts-pagina vermeld",
+                "line": "Je organisatie wilde niet vermeld worden. Neem contact op om het profiel terug te zetten."
+            }
+        },
+        "details": {
+            "logo": "Logo",
+            "cover": "Omslag",
+            "headline": "Kopregel",
+            "bio": "Over ons",
+            "work": "Een project",
+            "skills": "Skills",
+            "languages": "Talen"
+        },
+        "preview": {
+            "line": "Zo zien klanten je profiel op de Experts-pagina.",
+            "hidden": "Niet op de Experts-pagina",
+            "live": "Live",
+            "back": "Terug naar bewerken"
+        },
+        "badge": {
+            "name": "Rerun Expert",
+            "locked": "Bij je abonnement"
+        },
+        "sections": {
+            "video": "Introvideo",
+            "about": "Over ons",
+            "work": "Werk",
+            "links": "Links",
+            "skills": "Skills",
+            "languages": "Talen"
+        },
+        "empty": {
+            "headline": "Voeg een kopregel toe: wat je bouwt, en voor wie",
+            "video": "Voeg een introvideo van YouTube toe.",
+            "links": "Voeg je links toe: site, YouTube, LinkedIn, boekingspagina.",
+            "about": "Vertel klanten wat je bouwt, voor wie en hoe je werkt.",
+            "work": "Voeg je eerste project toe: een afbeelding, een naam, één regel.",
+            "skills": "Voeg de skills toe die je klanten biedt.",
+            "languages": "Voeg de talen toe waarin je werkt."
+        },
+        "side": {
+            "title": "Werken met {name}",
+            "budget": "Gebruikelijk budget",
+            "availability": "Beschikbaarheid",
+            "hire": "{name} inhuren",
+            "note": "Aanvragen komen in je inbox.",
+            "publicNote": "Je bericht gaat per e-mail naar {name}.",
+            "noBudget": "Niet ingevuld"
+        },
+        "intro": {
+            "title": "Naam en kopregel",
+            "description": "De eerste regels die klanten lezen, op de Experts-pagina en je profiel.",
+            "logo": "Logo",
+            "logoHint": "Je merklogo.",
+            "ownLogoHint": "Alleen voor dit profiel.",
+            "openBrand": "De pagina Merk openen",
+            "useBrandLogo": "Mijn merklogo gebruiken",
+            "name": "Naam",
+            "headline": "Kopregel",
+            "headlineHint": "Wat je bouwt, en voor wie.",
+            "location": "Locatie",
+            "locationPlaceholder": "Stad, land",
+            "type": "Type"
+        },
+        "cover": {
+            "title": "Omslag",
+            "description": "De afbeelding bovenaan je profiel.",
+            "upload": "Afbeelding uploaden",
+            "uploadHint": "Brede afbeelding, minstens 1500 × 500 px.",
+            "pick": "Of kies er een van ons",
+            "choice": "Omslag {number}"
+        },
+        "video": {
+            "title": "Introvideo",
+            "description": "Een korte video van jou of je werk, bovenaan je profiel.",
+            "label": "YouTube-link",
+            "hint": "Openbaar of verborgen, zodat klanten hem kunnen afspelen.",
+            "invalid": "Dit is geen link naar een YouTube-video. Kopieer hem via de knop Delen van de video.",
+            "remove": "Video verwijderen"
+        },
+        "links": {
+            "title": "Links",
+            "description": "Je site en kanalen staan als knoppen op je profiel. Een Calendly- of Cal.com-link voegt de knop Gesprek inplannen toe.",
+            "add": "Link toevoegen",
+            "placeholder": "Plak een link",
+            "remove": "Link verwijderen",
+            "pending": "Nog geen link",
+            "max": "Maximaal {max} links."
+        },
+        "about": {
+            "title": "Over ons",
+            "description": "Wat je bouwt, voor wie en hoe je werkt.",
+            "count": "{count, number} / {max, number}"
+        },
+        "project": {
+            "add": "Project toevoegen",
+            "editTitle": "Project bewerken",
+            "description": "Een afbeelding van het resultaat, de naam en wat het de klant opleverde.",
+            "image": "Afbeelding",
+            "imageHint": "Een screenshot of foto van het resultaat.",
+            "drop": "Sleep een afbeelding of klik om te kiezen",
+            "replace": "Vervangen",
+            "name": "Projectnaam",
+            "line": "Wat het de klant opleverde",
+            "remove": "Project verwijderen"
+        },
+        "skills": {
+            "title": "Skills en talen",
+            "description": "Wat je biedt en in welke talen je werkt."
+        },
+        "terms": {
+            "title": "Budget en beschikbaarheid",
+            "description": "Naast je profiel, bij de knop Inhuren."
+        },
+        "takeOff": {
+            "title": "Je profiel van de Experts-pagina halen?",
+            "description": "Klanten vinden of huren je daar niet tot je het opnieuw indient.",
+            "confirm": "Eraf halen"
+        },
+        "toast": {
+            "savedHidden": "Opgeslagen. Nog niet op de Experts-pagina.",
+            "savedLive": "Opgeslagen. Je profiel is live.",
+            "submittedLive": "Ingediend. Je profiel is live op de Experts-pagina.",
+            "submittedWaiting": "Ingediend. Het gaat live als je abonnement start.",
+            "submitted": "Profiel ingediend.",
+            "takenOff": "Je profiel staat niet meer op de Experts-pagina."
+        },
+        "step": {
+            "title": "Stel je expertprofiel in",
+            "line": "Rerun-gebruikers die hulp nodig hebben met hun AI-coworkers vinden en huren je op de Experts-pagina van Rerun.",
+            "cta": "Mijn profiel maken",
+            "resume": "Mijn profiel afmaken",
+            "live": "Live op de Experts-pagina.",
+            "waiting": "Ingediend. Het gaat live als je abonnement start.",
+            "onRequest": "Ingediend. Neem contact op om het te laten vermelden.",
+            "hidden": "Verborgen op de Experts-pagina.",
+            "off": "Van de Experts-pagina gehaald."
+        }
+    },
     "gettingStarted": {
         "title": "Aan de slag",
         "lead": "{count, plural, one {# stap} other {# stappen}}: je eerste klant live onder jouw merk, en dan je profiel op de Experts-pagina van Rerun.",

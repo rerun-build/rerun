@@ -242,6 +242,11 @@
             "analyticsReporting": "Analiză și raportare",
             "fineTuning": "Fine-tuning",
             "noCodeAutomation": "Automatizare no-code"
+        },
+        "profile": {
+            "book": "Programați un apel",
+            "video": "Videoclip de prezentare",
+            "playVideo": "Redați videoclipul de prezentare"
         }
     },
     "foreman": {
