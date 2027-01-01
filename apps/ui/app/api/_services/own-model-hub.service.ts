@@ -10,6 +10,7 @@ import type { BoxConnection } from '@/lib/engine/types'
 import { asString } from '@/lib/mcp/args'
 import { connectionModels, readEffort, readModelPin, servedModel } from '@/lib/mcp/model-pin'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
+import { errorMessage } from '@rerun/contracts'
 
 const SET_OWN_MODEL_TOOL = 'set_own_model'
 
@@ -45,7 +46,7 @@ export async function setOwnModel(callerAgentId: string, actor: Actor, args: Rec
     try {
         pin = readModelPin({ model, ...(connectionId ? { connectionId } : {}) }, connectionId ? connections : signedIn, current.resolvedConnectionId)
     } catch (err) {
-        throw new Error(`${err instanceof Error ? err.message : String(err)} Nothing was changed. What this workspace can run: ${availableModels(connections)}.`)
+        throw new Error(`${errorMessage(err)} Nothing was changed. What this workspace can run: ${availableModels(connections)}.`)
     }
     if (!pin?.connectionId || !pin.model) throw new Error('Pass the model to switch to, from the models ai_status lists.')
 

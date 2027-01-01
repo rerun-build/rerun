@@ -1,4 +1,4 @@
-import { DEFAULT_CONNECTION_MODELS, MICROSOFT_DEVICE_AUTHORITY, MICROSOFT_DEVICE_CLIENT_ID, MICROSOFT_DEVICE_SCOPES, PROVIDER_LABELS, type MicrosoftSignInStatus } from '@rerun/contracts'
+import { DEFAULT_CONNECTION_MODELS, MICROSOFT_DEVICE_AUTHORITY, MICROSOFT_DEVICE_CLIENT_ID, MICROSOFT_DEVICE_SCOPES, PROVIDER_LABELS, errorMessage, type MicrosoftSignInStatus } from '@rerun/contracts'
 import { copilotEndpoint } from '../agents/microsoft/endpoints.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
@@ -132,7 +132,7 @@ async function poll(session: Session): Promise<void> {
         const posted = await form('/oauth2/v2.0/token', { grant_type: 'urn:ietf:params:oauth:grant-type:device_code', device_code: session.deviceCode })
         if (!posted) continue
         if (posted.status === 200 && typeof posted.body.refresh_token === 'string') {
-            return void (await approve(session, posted.body.refresh_token).catch(err => logger.warn({ signIn: session.id, err: err instanceof Error ? err.message : String(err) }, 'microsoft sign-in approval crashed')))
+            return void (await approve(session, posted.body.refresh_token).catch(err => logger.warn({ signIn: session.id, err: errorMessage(err) }, 'microsoft sign-in approval crashed')))
         }
         const error = typeof posted.body.error === 'string' ? posted.body.error : ''
         if (error === 'authorization_pending') continue
@@ -169,7 +169,7 @@ async function prepareAccount(connection: LoadedConnection): Promise<void> {
     const served = probe.served.length ? probe.served : DEFAULT_CONNECTION_MODELS.microsoft
     recordCliModels(connection.id, served, null, false)
     const agentId = await provisionCopilotAgent(connection).catch(err => {
-        logger.warn({ connection: connection.id, err: err instanceof Error ? err.message : String(err) }, 'copilot agent not provisioned')
+        logger.warn({ connection: connection.id, err: errorMessage(err) }, 'copilot agent not provisioned')
         return null
     })
     await updateConnectionKeys(connection.id, { set: { [MICROSOFT_MODELS_KEY]: served.join(','), ...(agentId ? { [MICROSOFT_AGENT_KEY]: agentId } : {}) }, remove: [] })
@@ -180,7 +180,7 @@ async function approve(session: Session, refreshToken: string): Promise<void> {
     session.status = { state: 'connecting', connectionId: null, error: null }
     try {
         const keys = await redeemMicrosoftDeviceGrant(refreshToken).catch(error => {
-            throw error instanceof MicrosoftSignInError ? error : new MicrosoftSignInError('code_refused', error instanceof Error ? error.message : String(error))
+            throw error instanceof MicrosoftSignInError ? error : new MicrosoftSignInError('code_refused', errorMessage(error))
         })
         await assertAccountFree(keys[MICROSOFT_ACCOUNT_KEY] ?? '', session.target.connectionId)
         let connection: LoadedConnection
@@ -194,7 +194,7 @@ async function approve(session: Session, refreshToken: string): Promise<void> {
         session.status = { state: 'connected', connectionId: connection.id, error: null }
     } catch (error) {
         const code = error instanceof MicrosoftSignInError ? error.code : 'code_refused'
-        logger.warn({ signIn: session.id, code, err: error instanceof Error ? error.message : String(error) }, 'microsoft sign-in not completed')
+        logger.warn({ signIn: session.id, code, err: errorMessage(error) }, 'microsoft sign-in not completed')
         fail(session, code)
     }
 }

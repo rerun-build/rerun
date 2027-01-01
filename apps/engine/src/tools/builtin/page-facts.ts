@@ -1,4 +1,4 @@
-import { decodeEntities, elementBodies, firstClosedTag, htmlTags, outerElements, stripHtml } from '@rerun/contracts'
+import { decodeEntities, elementBodies, firstClosedTag, htmlTags, outerElements, sameSite, stripHtml } from '@rerun/contracts'
 
 import { productText } from '../../brand/brand.js'
 
@@ -35,10 +35,6 @@ function tagsNamed(html: string, name: string): Attributes[] {
 
 function relIncludes(attributes: Attributes, rel: string): boolean {
     return (attributes.rel ?? '').toLowerCase().split(/\s+/).includes(rel)
-}
-
-function sameSite(a: URL, b: URL): boolean {
-    return a.hostname.replace(/^www\./, '') === b.hostname.replace(/^www\./, '')
 }
 
 function resolveUrl(href: string, base: URL): URL | null {

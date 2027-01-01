@@ -1,7 +1,8 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, TOOL_KEYS, agentKindPolicy, type AgentConfig } from '@rerun/contracts'
-import { configPath, soulPath, workspaceDir } from '../config/paths.js'
+import { soulPath, workspaceDir } from '../config/paths.js'
 import { writeAgentConfig } from './config-write.js'
+import { readAgentConfig } from './loader.js'
 import { agentConfigSchema } from './types.js'
 import { unloadAgent } from './registry.js'
 
@@ -44,7 +45,7 @@ function foremanConfig(kept: Partial<KeptSettings>): AgentConfig {
 
 async function keptSettings(): Promise<Partial<KeptSettings>> {
     try {
-        const config: Partial<AgentConfig> = agentConfigSchema.parse(JSON.parse(await readFile(configPath(FOREMAN_AGENT_ID), 'utf8')))
+        const config: Partial<AgentConfig> = await readAgentConfig(FOREMAN_AGENT_ID)
         for (const field of FOREMAN_OWNED_FIELDS) delete config[field]
         return config
     } catch {

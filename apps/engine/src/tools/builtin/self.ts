@@ -1,14 +1,14 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import type { RemoteComputerView } from '@rerun/contracts'
 import { z } from 'zod'
 import { MCP_TRANSPORTS, mcpServerVariables } from '@rerun/contracts'
 import { remoteComputersEnabled } from '../../config/env.js'
-import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
+import { soulPath, workspaceDir } from '../../config/paths.js'
 import { readAgentConfig } from '../../agents/loader.js'
-import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type McpServer } from '../../agents/types.js'
+import { mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type McpServer } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
 import { acpServerNames } from '../../agents/acp/mcp-servers.js'
 import { withAgentLock } from '../../agents/lock.js'
@@ -43,7 +43,7 @@ export function selfTools(ctx: RunContext): ToolSet {
     const modelToolNames = (serverName: string, toolNames: string[]) => toolNames.map(toolName => mcpToolNameFor(ctx.provider, serverName, toolName)).join(', ')
     const patchServers = (patch: { upsert?: McpServer[]; remove?: string[] }) =>
         withAgentLock(id, async () => {
-            const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+            const config = await readAgentConfig(id)
             config.mcpServers = mergeMcpServers(config.mcpServers, patch)
             await writeAgentConfig(id, config)
             await reloadAgent(id)
@@ -78,7 +78,7 @@ export function selfTools(ctx: RunContext): ToolSet {
         }),
         execute: async ({ level, reason }) => {
             await withAgentLock(id, async () => {
-                const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+                const config = await readAgentConfig(id)
                 config.verbosity = level
                 await writeAgentConfig(id, config)
                 await reloadAgent(id)
@@ -188,7 +188,7 @@ export function selfTools(ctx: RunContext): ToolSet {
             execute: async ({ name }) => {
                 const elsewhere = vaultServerNote(name, ctx.agent) ?? (await catalogAppSignInNote(ctx.agent, name))
                 if (elsewhere) return elsewhere
-                const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+                const config = await readAgentConfig(id)
                 const server = config.mcpServers.find(s => s.name === name)
                 if (!server) return `No MCP server named "${name}" is registered. Register it first with mcp_register.`
                 if (!server.url) return `Server "${name}" is stdio-based and does not use OAuth sign-in.`
@@ -216,7 +216,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                     await saveToken(id, name, token)
                     await clearPending(id, name)
                     await reloadAgent(id)
-                    const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+                    const config = await readAgentConfig(id)
                     const server = config.mcpServers.find(s => s.name === name)
                     if (!server) return `Signed in to "${name}", but it is no longer registered.`
                     const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
@@ -232,7 +232,7 @@ export function selfTools(ctx: RunContext): ToolSet {
             description: 'Check the live connection status and available tools of your registered MCP servers.',
             inputSchema: z.object({}),
             execute: async () => {
-                const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+                const config = await readAgentConfig(id)
                 const servers = agentMcpServers({ ...ctx.agent, config })
                 if (servers.length === 0) return 'No MCP servers registered.'
                 const states = await agentConnectorStates(ctx.agent)

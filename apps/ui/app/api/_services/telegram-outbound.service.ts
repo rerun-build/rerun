@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { replaceTags, reportBestEffortFailure, SESSION_LINK_PARAM } from '@rerun/contracts'
+import { replaceTags, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { stripBroadcasts } from '@/lib/apps/slack/mrkdwn'
@@ -10,6 +10,7 @@ import { TELEGRAM_APP_SLUG, openBotToken } from '@/lib/apps/telegram/connections
 import { parseConversationKey, type TelegramAddress } from '@/lib/apps/telegram/events'
 import { telegramMessages } from '@/lib/apps/telegram/html'
 import { brandAppUrl } from '@/lib/brand/urls'
+import { conversationUrl } from '@/lib/webhooks/payload'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { getRun } from '@/lib/engine/client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
@@ -34,8 +35,8 @@ async function telegramRelayOf(supabase: Client, workspaceId: number, agentId: s
     if (!connection || !token) return null
     const { data: chat } = await selectMaybeSingle(supabase, 'app_connection_chats', ['woken_by_message_id'] as const, { connection_id: connection.id, chat_id: address.chatId, topic_id: address.topicId })
     const brand = await workspaceBrand(workspaceId)
-    const conversationUrl = `${brandAppUrl(brand).replace(/\/$/, '')}/?${new URLSearchParams({ agent: agentId, [SESSION_LINK_PARAM]: conversationId })}`
-    return { token, connectionId: connection.id, address, wokenBy: chat?.woken_by_message_id ?? null, conversationUrl, brandName: brand.name, telegramRunId: session?.channel_run_id ?? null }
+    const origin = brandAppUrl(brand).replace(/\/$/, '')
+    return { token, connectionId: connection.id, address, wokenBy: chat?.woken_by_message_id ?? null, conversationUrl: conversationUrl(origin, agentId, conversationId), brandName: brand.name, telegramRunId: session?.channel_run_id ?? null }
 }
 
 const placeOf = (relay: TelegramRelay): TelegramPlace => ({ chatId: relay.address.chatId, topicId: relay.address.topicId })

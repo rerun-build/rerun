@@ -1,4 +1,4 @@
-import { isRecord } from '@rerun/contracts'
+import { errorMessage, isRecord } from '@rerun/contracts'
 import { z } from 'zod'
 
 // Argument coercion for the MCP servers. A tool call arrives as whatever JSON the calling model
@@ -96,7 +96,7 @@ export const mcpArg = {
             try {
                 return reader(v)
             } catch (err) {
-                ctx.addIssue({ code: 'custom', message: err instanceof Error ? err.message : String(err) })
+                ctx.addIssue({ code: 'custom', message: errorMessage(err) })
                 return z.NEVER
             }
         }),

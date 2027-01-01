@@ -1,4 +1,4 @@
-import { errorMessage, mapWithConcurrency } from '@rerun/contracts'
+import { errorMessage, mapWithConcurrency, sameSite } from '@rerun/contracts'
 import { firecrawl } from '../firecrawl'
 import { linkedinPeople, socialProfiles, type SocialProfiles } from './social'
 import type { Collector } from './types'
@@ -51,10 +51,6 @@ type SiteBranding = {
     ogImage: string | null
 }
 
-function samesite(url: URL, home: URL): boolean {
-    return url.hostname.replace(/^www\./, '') === home.hostname.replace(/^www\./, '')
-}
-
 // One page per category, the shallowest one: /about beats /about/press-kit, and /fr/about loses to
 // /about when both exist.
 export function pickPages(urls: string[], homeUrl: string): { category: PageCategory; url: string }[] {
@@ -69,7 +65,7 @@ export function pickPages(urls: string[], homeUrl: string): { category: PageCate
                     return null
                 }
             })
-            .filter((url): url is URL => url !== null && samesite(url, home) && CATEGORY_PATTERNS[category].test(url.pathname))
+            .filter((url): url is URL => url !== null && sameSite(url, home) && CATEGORY_PATTERNS[category].test(url.pathname))
             .filter(url => !picked.some(page => page.url === url.toString()))
             .sort((a, b) => a.pathname.split('/').length - b.pathname.split('/').length || a.pathname.length - b.pathname.length)
         if (candidates[0]) picked.push({ category, url: candidates[0].toString() })
@@ -88,7 +84,7 @@ export function productUrlsOf(links: string[], homeUrl: string): string[] {
         } catch {
             continue
         }
-        if (!samesite(url, home) || !PRODUCT_URL.test(url.pathname)) continue
+        if (!sameSite(url, home) || !PRODUCT_URL.test(url.pathname)) continue
         urls.add(`${url.origin}${url.pathname.replace(/\/$/, '')}`)
         if (urls.size === MAX_PRODUCT_URLS) break
     }

@@ -1,5 +1,4 @@
-import { isRecord } from '@rerun/contracts'
-import { jsonOrNull } from '@/lib/json'
+import { isRecord, jsonOrNull } from '@rerun/contracts'
 
 // The JSON object an engine answered a refusal with, null for any other body.
 export function jsonObjectOf(text: string): unknown {

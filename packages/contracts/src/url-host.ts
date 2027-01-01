@@ -8,3 +8,17 @@ export function urlHost(url: string | null | undefined): string | null {
         return null
     }
 }
+
+// Read by hand: React Native's `URL` has no `hostname`. Userinfo and port are set aside, so
+// `https://stripe.com@evil.example/` names `evil.example` and nothing else.
+const URL_HOST = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?([^/?#:]+)/i
+
+export function siteOf(url: string): string | null {
+    const host = url.match(URL_HOST)?.[1]
+    return host ? host.toLowerCase().replace(/^www\./, '') : null
+}
+
+// Two pages of one site, `www.` or not. Takes parsed URLs: for code that runs on Node, not in the app.
+export function sameSite(a: URL, b: URL): boolean {
+    return a.hostname.replace(/^www\./, '') === b.hostname.replace(/^www\./, '')
+}

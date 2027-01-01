@@ -28,7 +28,7 @@ import { closeSystemDb } from '../../db/systemDb.js'
 import { closeAgentDb } from '../../db/agentDb.js'
 import { stopDesktop } from '../../desktop/session.js'
 import { finishTakeover } from '../../desktop/takeover.js'
-import { agentDir, agentMcpCredentialsDir, configPath, installPath, soulPath } from '../../config/paths.js'
+import { agentDir, agentMcpCredentialsDir, installPath, soulPath } from '../../config/paths.js'
 import { agentToolCatalog } from '../../tools/catalog.js'
 import { stopLeftCommandsOf } from '../../runtime/resources/background-commands.js'
 import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
@@ -174,14 +174,14 @@ agentRoutes.patch('/:id', async c => {
     }
     if (Array.isArray(patch.routes)) {
         // A coworker's own list starts as a copy of its Box's or the workspace's: the picks of any go through as they are.
-        const saved = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+        const saved = await readAgentConfig(id)
         const spaceId = await agentSpaceId(id)
         const boxRoutes = spaceId ? ((await readSpaceRoutes())[spaceId] ?? []) : []
         const refused = await refuseRoutes(patch.routes as ModelRoute[], [...(saved.routes ?? []), ...boxRoutes, ...(await readBoxRoutes()).routes])
         if (refused) return c.json({ error: refused.error }, refused.status)
     }
     const agent = await withAgentLock(id, async () => {
-        const current = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+        const current = await readAgentConfig(id)
         // An effort was picked for one model: a caller that moves the agent to another one without
         // naming an effort (the iPhone app, the box default) gets the new model's own default.
         const modelChanged = ('model' in patch && patch.model !== current.model) || ('connectionId' in patch && patch.connectionId !== current.connectionId)
@@ -236,7 +236,7 @@ agentRoutes.patch('/:id/mcp-servers', async c => {
     const invalid = upsert?.find(server => !MCP_SERVER_NAME_RE.test(server.name))
     if (invalid) return c.json({ error: new InvalidMcpServerNameError(invalid.name).message }, 400)
     const agent = await withAgentLock(id, async () => {
-        const current = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+        const current = await readAgentConfig(id)
         current.mcpServers = mergeMcpServers(current.mcpServers, { upsert, remove })
         await writeAgentConfig(id, current)
         return reloadAgent(id)

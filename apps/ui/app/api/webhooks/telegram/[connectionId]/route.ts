@@ -1,3 +1,4 @@
+import { isUuid } from '@rerun/contracts'
 import { after } from 'next/server'
 import { handleTelegramUpdate } from '@/app/api/_services/telegram-inbound.service'
 import { TELEGRAM_APP_SLUG } from '@/lib/apps/telegram/connections'
@@ -14,11 +15,9 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-
 export async function POST(req: Request, { params }: { params: Promise<{ connectionId: string }> }): Promise<Response> {
     const { connectionId } = await params
-    if (!UUID.test(connectionId)) return new Response('Not found', { status: 404 })
+    if (!isUuid(connectionId)) return new Response('Not found', { status: 404 })
 
     const supabase = createServiceRoleClient()
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', [...CHANNEL_CONNECTION_COLUMNS, 'provider_webhook_secret', 'connected_by'] as const, { id: connectionId, app_slug: TELEGRAM_APP_SLUG })

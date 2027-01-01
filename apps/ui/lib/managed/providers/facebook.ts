@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import type { ManagedProvider, ManagedTool } from '../types'
 import { bool, requireStr, str, strList } from './args'
 import { GRAPH_BASE, GRAPH_VERSION, GRAPH_VIDEO_BASE, MAX_PAGE_SIZE, graph, id, limit, pageToken, unixTime, uploadReelFromUrl } from './facebook-graph'
@@ -43,7 +44,7 @@ async function withAiLabel(args: Record<string, unknown>, pageAccessToken: strin
         await graph(pageAccessToken, 'POST', `/${encodeURIComponent(postId)}`, { is_ai_generated: true })
         return { ...created, aiLabel: { applied: true } }
     } catch (error) {
-        const message = error instanceof Error ? error.message : String(error)
+        const message = errorMessage(error)
         return { ...created, aiLabel: { applied: false, error: `${message}. The post was created without the label: add it with facebook_update_post.` } }
     }
 }

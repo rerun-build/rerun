@@ -1,6 +1,7 @@
 import { parseHitlReply } from './chat-hitl.js'
 import { toolNameOf } from './chat-tool-name.js'
 import { messageText } from './message-text.js'
+import { siteOf } from './url-host.js'
 
 export const SCREEN_TOOLS: ReadonlySet<string> = new Set(['computer', 'computer_open_app', 'browser_read_fields', 'browser_fill', 'task_run'])
 const NAVIGATE_TOOL = 'browser_navigate'
@@ -21,15 +22,6 @@ const runParts = (messages: readonly MessageLike[]) => currentRunMessages(messag
 
 export function runUsesScreen(messages: readonly MessageLike[]): boolean {
     return runParts(messages).some(part => SCREEN_TOOLS.has(toolNameOf(part)))
-}
-
-// Read by hand: React Native's `URL` has no `hostname`. Userinfo and port are set aside, so
-// `https://stripe.com@evil.example/` names `evil.example` and nothing else.
-const URL_HOST = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?([^/?#:]+)/i
-
-export function siteOf(url: string): string | null {
-    const host = url.match(URL_HOST)?.[1]
-    return host ? host.toLowerCase().replace(/^www\./, '') : null
 }
 
 // The site the screen is on, as far as the thread can tell: the one a takeover asks for, otherwise the

@@ -6,6 +6,7 @@ import { NewPasswordForm } from '@/components/auth/NewPasswordForm'
 import { PasswordSignInForm, type PasswordSignInError } from '@/components/auth/PasswordSignInForm'
 import { Button } from '@/components/ui/button'
 import { KeyIcon, MailIcon } from '@/lib/icons'
+import { errorMessage } from '@rerun/contracts'
 import { StepTransition } from '@rerun/ui/steps'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -83,7 +84,7 @@ export function OrganizationSignIn({
             await sendCode(email)
             go({ kind: 'reset', email })
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : String(error))
+            toast.error(errorMessage(error))
         }
     }
 

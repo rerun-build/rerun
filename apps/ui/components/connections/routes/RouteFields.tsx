@@ -9,6 +9,7 @@ import { isModelEnabled, isUsable, modelName, type RerunCredit } from '@/lib/eng
 import { connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection, BoxDefault } from '@/lib/engine/types'
+import { freeName } from '@/lib/free-name'
 import { ChevronDownIcon } from '@/lib/icons'
 import { randomUuid } from '@/lib/random-uuid'
 import { cn } from '@/lib/utils'
@@ -118,9 +119,7 @@ export function RouteNotReady({ model }: { model: ResolvedRouteModel }) {
 
 // The name as asked, or numbered when another route has it: the engine refuses two routes of one name.
 export function uniqueRouteName(name: string, takenNames: string[]): string {
-    const taken = new Set(takenNames.map(other => other.trim().toLowerCase()))
-    if (!taken.has(name.trim().toLowerCase())) return name
-    for (let n = 2; ; n++) if (!taken.has(`${name} ${n}`.toLowerCase())) return `${name} ${n}`
+    return freeName(name, takenNames, { keyOf: other => other.trim().toLowerCase() })
 }
 
 export function newRoute(fields: Partial<ModelRoute> = {}): ModelRoute {

@@ -1,17 +1,11 @@
-import { readFile } from 'node:fs/promises'
 import type { ConnectionUsage } from '@rerun/contracts'
-import { configPath } from '../config/paths.js'
-import { listAgentIdsOnDisk } from '../agents/loader.js'
+import { listAgentIdsOnDisk, readAgentConfig } from '../agents/loader.js'
 import { withAgentLock } from '../agents/lock.js'
 import { writeAgentConfig } from '../agents/config-write.js'
-import { agentConfigSchema, type AgentConfig } from '../agents/types.js'
+import type { AgentConfig } from '../agents/types.js'
 import { clearScheduleModel, listSchedules } from '../schedules/loader.js'
 import { clearTriggerModel, listTriggers } from '../triggers/loader.js'
 import { clearBoxDefault, readBoxDefault } from './default.js'
-
-async function readAgentConfig(agentId: string) {
-    return agentConfigSchema.parse(JSON.parse(await readFile(configPath(agentId), 'utf8')))
-}
 
 // What a delete moves back onto the box default model. An agent only counts when it also pinned a
 // model: a `connectionId` sitting next to a null model is a leftover, that agent already follows

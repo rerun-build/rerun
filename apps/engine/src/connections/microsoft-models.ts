@@ -1,4 +1,4 @@
-import { COPILOT_TONES } from '@rerun/contracts'
+import { COPILOT_TONES, errorMessage } from '@rerun/contracts'
 import { chathubTurn, newCopilotConversation } from '../agents/microsoft/chathub.js'
 import { logger } from '../lib/logger.js'
 import { readCliModels, recordCliModels } from './cli-models.js'
@@ -27,7 +27,7 @@ export async function probeCopilotModels(accessToken: string, models = Object.ke
             if (THROTTLED.test(detail)) return { served: [...served, ...models.slice(index)], throttled: true }
             if (!FORBIDDEN.test(detail)) served.push(model)
         } catch (err) {
-            logger.warn({ model, err: err instanceof Error ? err.message : String(err) }, 'copilot model probe failed')
+            logger.warn({ model, err: errorMessage(err) }, 'copilot model probe failed')
             served.push(model)
         }
     }

@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
-import { azureFormatOfModelFormat, isSameAzureResource, type AzureConfig } from '@rerun/contracts'
+import { azureFormatOfModelFormat, errorMessage, isSameAzureResource, type AzureConfig } from '@rerun/contracts'
 import { createAiConnection, listAiConnections, updateAiConnection, updateAiConnectionKeys } from '@/app/api/_services/ai-connection.service'
 import { ArmError, createAccount, ensureProviderRegistered, ensureResourceGroup, getAccount, listAiServicesAccounts, listCatalog, listDeployments, listKeys, listSubscriptions, listUsages, putDeployment, type ArmDeployment, type AzureAccount, type AzureSubscription, type ModelProviderData } from '@/lib/azure/arm'
 import { AZURE_RECOMMENDED_MODEL, azureOffer, isAzureChatModel, type AzureOfferModel } from '@/lib/azure/offer'
@@ -19,7 +19,7 @@ const RESOURCE_GROUP = 'rerun'
 // model's quota, `AuthorizationFailed` an account that may not write in the subscription.
 export function armRefusal(err: unknown): AppError {
     if (err instanceof AppError) return err
-    if (!(err instanceof ArmError)) return new AppError('azureSetupFailed', { reason: err instanceof Error ? err.message : String(err) })
+    if (!(err instanceof ArmError)) return new AppError('azureSetupFailed', { reason: errorMessage(err) })
     if (err.code === 'AuthorizationFailed' || err.code === 'LinkedAuthorizationFailed' || err.status === 403) return new AppError('azureForbidden')
     if (err.code === 'InsufficientQuota') return new AppError('azureNoQuota')
     if (err.status === 401) return new AppError('azureSignInExpired')

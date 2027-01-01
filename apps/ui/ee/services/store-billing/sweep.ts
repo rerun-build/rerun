@@ -9,7 +9,7 @@ import { STORE_OPTION_KINDS } from '@/lib/apps/slots-store'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
-import type { StoreProvider } from '@rerun/contracts'
+import { errorMessage, type StoreProvider } from '@rerun/contracts'
 import { applyStoreOption } from './options'
 import { applyStorePlan } from './plan'
 import { readAppleTransaction, readGoogleSubscription, type StoreReading } from './readings'
@@ -92,7 +92,7 @@ export async function sweepStoreSubscriptions(now = new Date(), { workspaceIds, 
                 await reading.afterApply()
             } else result.unchanged++
         } catch (err) {
-            result.failed.push(`${due.label}: ${err instanceof Error ? err.message : String(err)}`)
+            result.failed.push(`${due.label}: ${errorMessage(err)}`)
         }
     }
     return result

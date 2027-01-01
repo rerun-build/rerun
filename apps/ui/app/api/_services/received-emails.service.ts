@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { agentAddress, agentKindPolicy, isRecord, MESSAGE_PAGE_MAX_TURNS, parseTriggerPayload, untrusted, visibleText, type AgentKind, type TriggerPayload } from '@rerun/contracts'
+import { agentAddress, agentKindPolicy, isRecord, jsonOrNull, MESSAGE_PAGE_MAX_TURNS, parseTriggerPayload, untrusted, visibleText, type AgentKind, type TriggerPayload } from '@rerun/contracts'
 import { parsePartialJson } from 'ai'
 import { z } from 'zod'
 
@@ -11,7 +11,6 @@ import { getSessionMessagePage } from '@/lib/engine/client'
 import { EngineRequestError } from '@/lib/engine/client/errors'
 import type { EngineConnection, EngineMessage } from '@/lib/engine/types'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
-import { jsonOrNull } from '@/lib/json'
 import { truncateField } from '@/lib/mcp/truncate'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany, type Filters } from '@/supabase/supabase-helpers'

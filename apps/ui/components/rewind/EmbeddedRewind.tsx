@@ -1,6 +1,6 @@
 'use client'
 
-import { RERUN_BRAND, rewindBrandSchema, rewindYearSchema, type Brand, type RewindEmbedAction, type RewindYear } from '@rerun/contracts'
+import { RERUN_BRAND, jsonOrNull, rewindBrandSchema, rewindYearSchema, type Brand, type RewindEmbedAction, type RewindYear } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 
@@ -23,16 +23,8 @@ declare global {
 }
 
 function readEmbedded(value: unknown): Embedded | null {
-    const parsed = embeddedSchema.safeParse(typeof value === 'string' ? safeJson(value) : value)
+    const parsed = embeddedSchema.safeParse(typeof value === 'string' ? jsonOrNull(value) : value)
     return parsed.success ? { ...parsed.data, brand: { ...RERUN_BRAND, ...parsed.data.brand } } : null
-}
-
-function safeJson(text: string): unknown {
-    try {
-        return JSON.parse(text)
-    } catch {
-        return null
-    }
 }
 
 const tell = (action: RewindEmbedAction) => window.ReactNativeWebView?.postMessage(JSON.stringify({ action }))

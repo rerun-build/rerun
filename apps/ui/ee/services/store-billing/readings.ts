@@ -9,7 +9,7 @@ import { googleConsumable, googleSubscriptionState, needsAcknowledgement, needsC
 import type { StoreCreditProduct, StoreOptionProduct, StorePlanProduct } from '@/ee/lib/billing/store/catalog'
 import type { StoreConsumable } from '@/ee/lib/billing/store/consumable'
 import type { StoreSubscriptionState } from '@/ee/lib/billing/store/subscription-state'
-import { storeProduct, type StoreProduct, type StorePurchaseRequest } from '@rerun/contracts'
+import { errorMessage, storeProduct, type StoreProduct, type StorePurchaseRequest } from '@rerun/contracts'
 import { InvalidStorePurchaseError, UnknownStoreProductError } from './errors'
 
 // What the app or the store sent, read with the store: the product it is for, its state (null for a
@@ -33,7 +33,7 @@ export async function readAppleTransaction(config: AppleIapConfig, signedTransac
     try {
         verified = await verifyAppleTransaction(config, signedTransaction, options)
     } catch (err) {
-        throw new InvalidStorePurchaseError(`Apple transaction did not verify: ${err instanceof Error ? err.message : String(err)}`)
+        throw new InvalidStorePurchaseError(`Apple transaction did not verify: ${errorMessage(err)}`)
     }
     const product = productOf(verified.payload.productId)
     if (product.kind === 'credit') return { kind: 'consumable', product, consumable: appleConsumable(verified.payload, verified.environment), afterApply: NOTHING_AFTER }

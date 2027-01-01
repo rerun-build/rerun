@@ -1,4 +1,4 @@
-import { CHAT_ATTACHMENTS_DIR, hubPath, mobileApi, uniqueAttachmentName, type HubPathParams, type HubQueryValues, type HubResponse } from '@rerun/contracts'
+import { CHAT_ATTACHMENTS_DIR, hubPath, jsonOrNull, mobileApi, uniqueAttachmentName, type HubPathParams, type HubQueryValues, type HubResponse } from '@rerun/contracts'
 import { File } from 'expo-file-system'
 
 import { apiErrorOf, clientHeader, hubHeaders, readUploadAnswer, type Caller } from '@/api/client'
@@ -27,18 +27,10 @@ async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, 
     return uploadAnswer(endpoint, response.status, await response.json().catch(() => null))
 }
 
-const jsonOf = (body: string): unknown => {
-    try {
-        return JSON.parse(body)
-    } catch {
-        return null
-    }
-}
-
 // Streamed from the disk by the native side: an attachment weighs up to 100 MB, too much to hold in memory.
 async function postFile<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, file: File, signal?: AbortSignal): Promise<HubResponse<E>> {
     const { status, body } = await file.upload(uploadUrl(endpoint, query), { headers: uploadHeaders(caller), sessionType: 'foreground', signal })
-    return uploadAnswer(endpoint, status, jsonOf(body))
+    return uploadAnswer(endpoint, status, jsonOrNull(body))
 }
 
 // A photo, a video or a file goes to the coworker's own folder on its machine, under chat-uploads like

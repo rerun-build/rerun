@@ -8,11 +8,12 @@ import { RERUN_METADATA_TYPE, hopsOf, isDmChannel, parseChannelKey, type SlackAd
 import { slackCardOf } from '@/lib/apps/slack/cards'
 import { markdownToMrkdwn, splitForSlack, stripBroadcasts } from '@/lib/apps/slack/mrkdwn'
 import { brandAppUrl } from '@/lib/brand/urls'
+import { conversationUrl } from '@/lib/webhooks/payload'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { getRun } from '@/lib/engine/client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { reportBestEffortFailure, SESSION_LINK_PARAM } from '@rerun/contracts'
+import { reportBestEffortFailure } from '@rerun/contracts'
 
 type Client = SupabaseClient<Database>
 
@@ -32,8 +33,7 @@ async function slackRelayOf(supabase: Client, workspaceId: number, agentId: stri
     if (!connection || !botToken) return null
     const brand = await workspaceBrand(workspaceId)
     const origin = brandAppUrl(brand).replace(/\/$/, '')
-    const conversationUrl = `${origin}/?${new URLSearchParams({ agent: agentId, [SESSION_LINK_PARAM]: conversationId })}`
-    return { botToken, botUserId: connection.provider_member_id, address, threadTs: isDmChannel(address.channel) ? undefined : address.rootTs, conversationUrl, brandName: brand.name, slackRunId: session?.channel_run_id ?? null }
+    return { botToken, botUserId: connection.provider_member_id, address, threadTs: isDmChannel(address.channel) ? undefined : address.rootTs, conversationUrl: conversationUrl(origin, agentId, conversationId), brandName: brand.name, slackRunId: session?.channel_run_id ?? null }
 }
 
 type ThreadMessage = SlackMessageEvent & { reactions?: { name: string; users?: string[] }[] }

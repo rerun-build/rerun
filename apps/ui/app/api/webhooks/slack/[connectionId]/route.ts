@@ -1,3 +1,4 @@
+import { isUuid } from '@rerun/contracts'
 import { after } from 'next/server'
 import { handleSlackEvent, type SlackEnvelope } from '@/app/api/_services/slack-inbound.service'
 import { claimDelivery, claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/webhook-deliveries'
@@ -14,11 +15,9 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-
 export async function POST(req: Request, { params }: { params: Promise<{ connectionId: string }> }): Promise<Response> {
     const { connectionId } = await params
-    if (!UUID.test(connectionId)) return new Response('Not found', { status: 404 })
+    if (!isUuid(connectionId)) return new Response('Not found', { status: 404 })
     const rawBody = await req.text()
 
     const supabase = createServiceRoleClient()
