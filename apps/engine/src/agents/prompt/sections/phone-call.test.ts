@@ -19,6 +19,12 @@ describe('phoneCallSection', () => {
         expect(note).toContain('Before you use a tool, say in one short sentence what you are about to do')
     })
 
+    it('speaks before it loads a tool, and hears the name of an app in a word that does not fit', () => {
+        const note = render({ source: 'chat', call: { id: 'call-1' } })
+        expect(note).toContain('searching for a tool or loading it included')
+        expect(note).toContain('a word that does not fit is often one of your apps')
+    })
+
     it('picks up in the language of the app', () => {
         const note = render({ source: 'chat', call: { id: 'call-1', language: 'fr' } })
         expect(note).toContain(`A message that reads ${CALL_PICK_UP_MARKER} was sent by the app`)
