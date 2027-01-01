@@ -1,5 +1,6 @@
 {
     "close": "Fechar",
+    "infoHint": "Sobre {about}",
     "chat": {
         "actionApproval": {
             "title": "Aprovação necessária",

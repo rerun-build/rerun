@@ -1,5 +1,6 @@
 {
     "close": "Tutup",
+    "infoHint": "Perihal {about}",
     "chat": {
         "actionApproval": {
             "title": "Kelulusan diperlukan",

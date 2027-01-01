@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, GlassStatus } from '@rerun/ui/primitives'
+import { Badge, BRAND_GAUGE_GRADIENT, GlassStatus } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
@@ -24,13 +24,12 @@ export type OnGettingStartedStep = (step: GettingStartedStep) => void
 export type OnSkipGettingStartedStep = (step: GettingStartedStepId) => Promise<void>
 
 const SPRING = { type: 'spring', stiffness: 520, damping: 26 } as const
-const PROGRESS_GRADIENT = ['var(--brand)', 'color-mix(in oklab, var(--brand), white 20%)'] as const
 
 export function GettingStartedProgressMark({ progress, className }: { progress: GettingStartedProgress; className?: string }) {
     const done = doneCount(progress)
     const total = stepsOf(progress).length
     if (done === total) return <GlassStatus size="md" className={className} />
-    return <Gauge ratio={done / total} gradient={PROGRESS_GRADIENT} className={cn('size-5 text-brand', className)} />
+    return <Gauge ratio={done / total} gradient={BRAND_GAUGE_GRADIENT} className={cn('size-5 text-brand', className)} />
 }
 
 export function GettingStartedHeader({ progress, onHide, className }: { progress: GettingStartedProgress; onHide?: () => void; className?: string }) {

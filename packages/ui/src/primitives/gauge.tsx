@@ -13,6 +13,8 @@ type GaugeProps = {
     className?: string
 }
 
+export const BRAND_GAUGE_GRADIENT = ['var(--brand)', 'color-mix(in oklab, var(--brand), white 20%)'] as const
+
 export function Gauge({ ratio, complete, strokeWidth = 2, gradient, className }: GaugeProps) {
     const gradientId = useId()
     const r = 9 - strokeWidth

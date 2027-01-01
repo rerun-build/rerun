@@ -1,5 +1,6 @@
 {
     "close": "關閉",
+    "infoHint": "關於{about}",
     "chat": {
         "actionApproval": {
             "title": "需要核准",

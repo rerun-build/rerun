@@ -1,7 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, type Variants } from 'motion/react'
-import type { ReactNode } from 'react'
+import { AnimatePresence, motion, PresenceContext, type Variants } from 'motion/react'
+import { useContext, type ReactNode } from 'react'
 
 import { cn } from '../cn'
 import { MOTION } from './presets'
@@ -19,12 +19,13 @@ const ITEM: Variants = {
 
 // Items come in one after the other on the first paint, a new item rises in place, a removed one
 // fades while the others close the gap. `appearOnMount={false}` for a list already on screen
-// before (a refetch, a tab coming back).
+// before (a refetch, a tab coming back). An `AnimatePresence initial={false}` above says the same.
 export function AnimatedList({ as = 'div', appearOnMount = true, className, children }: { as?: 'div' | 'ul' | 'ol'; appearOnMount?: boolean; className?: string; children: ReactNode }) {
     const Container = motion[as]
+    const appears = useContext(PresenceContext)?.initial !== false && appearOnMount
     return (
         <Container variants={LIST} initial="hidden" animate="shown" className={cn('relative', className)}>
-            <AnimatePresence mode="popLayout" initial={appearOnMount}>
+            <AnimatePresence mode="popLayout" initial={appears}>
                 {children}
             </AnimatePresence>
         </Container>

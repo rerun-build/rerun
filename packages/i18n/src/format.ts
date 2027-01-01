@@ -14,7 +14,7 @@ function tag(locale: string, english: 'en-GB' | 'en-US'): string {
 
 // Arabic is written with Latin digits (0-9), the way the prices, counts and dates of the rest of the
 // app read, whatever numbering the reader's browser would default to.
-function intlLocale(locale: string): string {
+export function intlLocale(locale: string): string {
     return locale === 'ar' ? 'ar-u-nu-latn' : locale
 }
 

@@ -1,5 +1,6 @@
 {
     "close": "Schließen",
+    "infoHint": "Über {about}",
     "chat": {
         "actionApproval": {
             "title": "Freigabe erforderlich",

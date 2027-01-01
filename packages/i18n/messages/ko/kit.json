@@ -1,5 +1,6 @@
 {
     "close": "닫기",
+    "infoHint": "{about} 정보",
     "chat": {
         "actionApproval": {
             "title": "승인 필요",

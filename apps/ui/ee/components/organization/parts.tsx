@@ -1,6 +1,7 @@
 'use client'
 
 import { CardAvatar } from '@rerun/ui/chat'
+import { InfoHint } from '@rerun/ui/forms'
 import { TemplateBoardPreview, type BoardAgent } from '@rerun/ui/iso-grid'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -19,14 +20,13 @@ export function Face({ name, photo, className }: { name: string; photo?: string 
     return <CardAvatar src={photo} fileUrl={asIs} name={name} className={cn('size-8 shrink-0', INITIALS, className)} />
 }
 
-// `flush`: the page lays its own width and padding out, edge to edge of the panel.
-type PageProps = { width?: string; flush?: boolean; footer?: ReactNode; children: ReactNode }
+type PageProps = { width?: string; footer?: ReactNode; children: ReactNode }
 
-export function Page({ width = 'max-w-6xl', flush = false, footer, children }: PageProps) {
+export function Page({ width = 'max-w-6xl', footer, children }: PageProps) {
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <ScrollFade className="min-h-0 flex-1">
-                <div className={flush ? 'w-full' : cn('mx-auto w-full px-4 py-6 sm:px-8 sm:py-10', width)}>{children}</div>
+                <div className={cn('mx-auto w-full px-4 py-6 sm:px-8 sm:py-10', width)}>{children}</div>
             </ScrollFade>
             {footer}
         </div>
@@ -45,19 +45,28 @@ export function Heading({ title, meta, actions }: { title: ReactNode; meta?: Rea
     )
 }
 
-// The header of every group of the console, the kit's `PanelSection` with a count beside the title.
-export function Section({ title, description, meta, actions, children, className }: { title: string; description?: ReactNode; meta?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
+type SectionProps = { title: string; info?: ReactNode; onInfo?: () => void; description?: ReactNode; meta?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }
+
+// The header of every group of the console, the kit's `PanelSection` with a count and an « i » beside the title.
+export function Section({ title, info, onInfo, description, meta, actions, children, className }: SectionProps) {
     return (
         <section className={cn('flex min-w-0 flex-col gap-2.5', className)}>
-            <div className="flex min-h-8 items-center justify-between gap-3">
+            <div className="flex min-h-8 items-center justify-between gap-3 max-sm:flex-col max-sm:items-start">
                 <div className="min-w-0">
                     <h2 className="flex min-w-0 items-baseline gap-2 text-sm font-medium text-foreground">
                         <span className="truncate">{title}</span>
+                        {info && (
+                            <span className="-ms-1 self-center">
+                                <InfoHint about={title} onOpen={onInfo}>
+                                    {info}
+                                </InfoHint>
+                            </span>
+                        )}
                         {meta !== undefined && <span className="font-normal text-muted-foreground tabular-nums">{meta}</span>}
                     </h2>
-                    {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                    {description && <p className="text-xs text-pretty text-muted-foreground">{description}</p>}
                 </div>
-                {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+                {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
             </div>
             {children}
         </section>
@@ -108,7 +117,7 @@ export function ClientBoard({ workspace, maxZoom = 0.9, className }: { workspace
 
 type BoardCoworker = Pick<ConsoleWorkspace['coworkers'][number], 'id' | 'name' | 'look'> & { status?: ConsoleWorkspace['coworkers'][number]['status'] }
 
-export function CoworkersBoard({ coworkers, label, maxZoom = 0.9, className }: { coworkers: BoardCoworker[]; label: string; maxZoom?: number; className?: string }) {
+function CoworkersBoard({ coworkers, label, maxZoom = 0.9, className }: { coworkers: BoardCoworker[]; label: string; maxZoom?: number; className?: string }) {
     const { ref, near } = useNear<HTMLDivElement>()
     const agents = useMemo<BoardAgent[]>(() => coworkers.map(({ id, name, look, status }) => ({ key: id, name, look, status, connectorSlugs: [] })), [coworkers])
     return (

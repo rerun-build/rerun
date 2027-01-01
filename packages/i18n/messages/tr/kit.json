@@ -1,5 +1,6 @@
 {
     "close": "Kapat",
+    "infoHint": "Hakkında: {about}",
     "chat": {
         "actionApproval": {
             "title": "Onay gerekli",

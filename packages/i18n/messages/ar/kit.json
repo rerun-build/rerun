@@ -1,5 +1,6 @@
 {
     "close": "إغلاق",
+    "infoHint": "حول {about}",
     "chat": {
         "actionApproval": {
             "title": "الموافقة مطلوبة",

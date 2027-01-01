@@ -1,5 +1,6 @@
 {
     "_context": {
+        "infoHint": "Accessible label of the small information button beside a title. {about} is that title.",
         "close": "Accessible label of the button that closes a dialog, a sheet or a panel.",
         "chat.actionApproval.decline": "Button that refuses the action the coworker asks to run.",
         "chat.actionApproval.explain": "Small button next to the refusal: opens a field to tell the coworker why the action is refused.",
@@ -96,6 +97,7 @@
         "forms.unsavedChanges.unsaved": "Floating bar across the bottom of a settings form, shown while fields hold changes not saved yet."
     },
     "close": "Close",
+    "infoHint": "About {about}",
     "chat": {
         "actionApproval": {
             "title": "Approval required",

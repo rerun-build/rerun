@@ -11,12 +11,16 @@ export type StepperGroup = { label: string; count: number }
 
 const GAP_PX = 6
 
-export function StepperBar({ count, current, className, split, groups }: { count: number; current: number; className?: string; split?: StepperSplit; groups?: readonly StepperGroup[] }) {
+export type StepperTone = 'foreground' | 'brand'
+
+type StepperBarProps = { count: number; current: number; tone?: StepperTone; className?: string; split?: StepperSplit; groups?: readonly StepperGroup[] }
+
+export function StepperBar({ count, current, tone = 'foreground', className, split, groups }: StepperBarProps) {
     if (!groups?.length) {
         return (
             <div className={cn('flex gap-1.5', className)}>
                 {Array.from({ length: count }, (_, i) => (
-                    <Step key={i} index={i} current={current} split={split} />
+                    <Step key={i} index={i} current={current} tone={tone} split={split} />
                 ))}
             </div>
         )
@@ -42,7 +46,7 @@ export function StepperBar({ count, current, className, split, groups }: { count
                         <span className={cn('truncate text-xs font-medium transition-colors', current >= start && current < start + group.count ? 'text-foreground' : 'text-muted-foreground')}>{group.label}</span>
                         <div className="flex gap-1.5">
                             {Array.from({ length: group.count }, (_, i) => (
-                                <Step key={i} index={start + i} current={current} split={split} />
+                                <Step key={i} index={start + i} current={current} tone={tone} split={split} />
                             ))}
                         </div>
                     </div>
@@ -52,19 +56,21 @@ export function StepperBar({ count, current, className, split, groups }: { count
     )
 }
 
-function Step({ index, current, split }: { index: number; current: number; split?: StepperSplit }) {
-    if (split?.index !== index) return <Segment filled={index <= current} current={index === current} />
+function Step({ index, current, tone, split }: { index: number; current: number; tone: StepperTone; split?: StepperSplit }) {
+    if (split?.index !== index) return <Segment tone={tone} filled={index <= current} current={index === current} />
 
     return (
         <div className="flex flex-1 gap-1.5">
             {Array.from({ length: split.count }, (_, j) => (
-                <Segment key={j} filled={index < current || (index === current && j <= split.current)} current={index === current && j === split.current} />
+                <Segment key={j} tone={tone} filled={index < current || (index === current && j <= split.current)} current={index === current && j === split.current} />
             ))}
         </div>
     )
 }
 
 // The segment being walked is hatched, the way a progress bar marks the part still in progress.
-function Segment({ filled, current }: { filled: boolean; current: boolean }) {
-    return <div className={cn('h-1 flex-1 rounded-full transition-colors', filled ? 'bg-foreground' : 'bg-foreground/15', current && 'stepper-stripes')} />
+const FILLED: Record<StepperTone, string> = { foreground: 'bg-foreground', brand: 'bg-brand' }
+
+function Segment({ filled, current, tone }: { filled: boolean; current: boolean; tone: StepperTone }) {
+    return <div className={cn('h-1 flex-1 rounded-full transition-colors', filled ? FILLED[tone] : 'bg-foreground/15', current && 'stepper-stripes')} />
 }

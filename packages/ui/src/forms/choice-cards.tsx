@@ -10,6 +10,9 @@ import { SPRING } from '../motion/tokens'
 // `visual` is a flag, a logo or a band drawn above the option's text.
 export type ChoiceCardOption<Value extends string> = { value: Value; label: string; summary?: string; visual?: ReactNode }
 
+// Once one is picked, the others step back, and come forward again under the pointer.
+export const PICKED_STANDS_OUT = 'transition-[opacity,filter,box-shadow,background-color] duration-(--motion-fast) ease-standard aria-[checked=false]:opacity-45 aria-[checked=false]:grayscale aria-[checked=false]:hover:opacity-100 aria-[checked=false]:hover:grayscale-0 aria-[checked=false]:focus-visible:opacity-100 aria-[checked=false]:focus-visible:grayscale-0'
+
 // One of a few options, each a card with a title and a line under it: side by side from `sm`,
 // stacked under it. The chosen one carries the beam, which slides to the next one chosen.
 export function ChoiceCards<Value extends string>({
@@ -18,6 +21,7 @@ export function ChoiceCards<Value extends string>({
     value,
     onChange,
     disabled = false,
+    pickedStandsOut = false,
     className,
 }: {
     label: string
@@ -25,6 +29,7 @@ export function ChoiceCards<Value extends string>({
     value: Value
     onChange: (value: Value) => void
     disabled?: boolean
+    pickedStandsOut?: boolean
     className?: string
 }) {
     const beamId = useId()
@@ -40,7 +45,7 @@ export function ChoiceCards<Value extends string>({
                         aria-checked={selected}
                         disabled={disabled}
                         onClick={() => onChange(option.value)}
-                        className={cn('relative flex flex-col justify-start rounded-lg px-3 py-2.5 text-start ring-1 ring-border transition-colors duration-(--motion-fast) ease-standard disabled:opacity-50', !selected && 'enabled:hover:ring-foreground/20')}
+                        className={cn('relative flex flex-col justify-start rounded-lg px-3 py-2.5 text-start ring-1 ring-border transition-colors duration-(--motion-fast) ease-standard disabled:opacity-50', !selected && 'enabled:hover:ring-foreground/20', pickedStandsOut && PICKED_STANDS_OUT)}
                     >
                         {selected && (
                             <motion.span layoutId={beamId} transition={SPRING.snappy} aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]">

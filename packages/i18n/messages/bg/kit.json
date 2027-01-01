@@ -1,5 +1,6 @@
 {
     "close": "Затваряне",
+    "infoHint": "За {about}",
     "chat": {
         "actionApproval": {
             "title": "Нужно е одобрение",

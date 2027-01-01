@@ -1,5 +1,6 @@
 {
     "close": "Tutup",
+    "infoHint": "Tentang {about}",
     "chat": {
         "actionApproval": {
             "title": "Perlu persetujuan",

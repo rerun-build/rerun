@@ -1,5 +1,6 @@
 {
     "close": "Закрыть",
+    "infoHint": "О разделе «{about}»",
     "chat": {
         "actionApproval": {
             "title": "Нужно подтверждение",

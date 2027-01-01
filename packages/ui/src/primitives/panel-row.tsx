@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useId, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
+import { cloneElement, createContext, useContext, useId, type ComponentType, type KeyboardEvent, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '../cn'
 import { AnimatedSize } from '../steps/AnimatedSize'
@@ -48,6 +48,8 @@ type PanelRowProps = {
     meta?: ReactNode
     actions?: ReactNode
     onClick?: () => void
+    // The app's own link, empty, for a row that leads to a page: the kit knows no router.
+    link?: ReactElement<{ className?: string; children?: ReactNode }>
     // Set on a row that is one choice among several, inside a `PanelRadioGroup`: whether it is the one.
     checked?: boolean
     disabled?: boolean
@@ -55,7 +57,7 @@ type PanelRowProps = {
     children?: ReactNode
 }
 
-export function PanelRow({ title, description, footer, icon, leading, meta, actions, onClick, checked, disabled, className, children }: PanelRowProps) {
+export function PanelRow({ title, description, footer, icon, leading, meta, actions, onClick, link, checked, disabled, className, children }: PanelRowProps) {
     const layout = useContext(PanelLayoutContext)
     const choice = checked !== undefined
     // A choice is read whole before it is picked.
@@ -90,8 +92,9 @@ export function PanelRow({ title, description, footer, icon, leading, meta, acti
         </>
     )
 
-    const rootClassName = cn('group', rowFrame(layout), onClick && PANEL_ROW_HOVER, className)
+    const rootClassName = cn('group', rowFrame(layout), (onClick || link) && PANEL_ROW_HOVER, className)
 
+    if (link) return cloneElement(link, { className: cn(rootClassName, 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset') }, content)
     if (!onClick) return <div className={rootClassName}>{content}</div>
 
     // A row carrying its own buttons cannot be a <button>: nested buttons are invalid HTML. A choice is

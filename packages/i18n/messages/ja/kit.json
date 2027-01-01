@@ -1,5 +1,6 @@
 {
     "close": "閉じる",
+    "infoHint": "{about}について",
     "chat": {
         "actionApproval": {
             "title": "承認が必要です",

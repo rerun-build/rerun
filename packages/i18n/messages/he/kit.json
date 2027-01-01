@@ -1,5 +1,6 @@
 {
     "close": "לסגור",
+    "infoHint": "אודות {about}",
     "chat": {
         "actionApproval": {
             "title": "נדרש אישור",

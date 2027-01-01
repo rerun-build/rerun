@@ -1,5 +1,6 @@
 {
     "close": "Zavřít",
+    "infoHint": "Informace: {about}",
     "chat": {
         "actionApproval": {
             "title": "Vyžaduje schválení",

@@ -21,22 +21,24 @@ export function PanelList({ children, className }: { children: ReactNode; classN
 const ARROW_STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
 // One choice among several, each a `PanelRow` with `checked`: the arrows move to the next choice and pick
-// it, as a radio group does.
-export function PanelRadioGroup({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+// it, as a radio group does. `empty`: none is picked yet, so the group itself takes Tab until one is.
+export function PanelRadioGroup({ label, empty = false, children, className }: { label: string; empty?: boolean; children: ReactNode; className?: string }) {
     const move = (event: KeyboardEvent<HTMLDivElement>) => {
         const step = ARROW_STEP[event.key]
         if (!step || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
         const radios = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]:not([aria-disabled="true"])')]
-        const from = radios.indexOf(event.target as HTMLElement)
-        if (from === -1) return
-        event.preventDefault()
         const sideways = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
-        const next = radios[(from + step * (sideways ? readingSign(event.currentTarget) : 1) + radios.length) % radios.length]
+        const delta = step * (sideways ? readingSign(event.currentTarget) : 1)
+        const onGroup = event.target === event.currentTarget
+        const from = onGroup ? Math.min(-delta, 0) : radios.indexOf(event.target as HTMLElement)
+        if (radios.length === 0 || (from === -1 && !onGroup)) return
+        event.preventDefault()
+        const next = radios[(from + delta + radios.length) % radios.length]
         next.focus()
         next.click()
     }
     return (
-        <div role="radiogroup" aria-label={label} onKeyDown={move} className={cn('flex w-full', className)}>
+        <div role="radiogroup" aria-label={label} tabIndex={empty ? 0 : undefined} onKeyDown={move} className={cn('flex w-full', empty && 'rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', className)}>
             <PanelList className="w-full">{children}</PanelList>
         </div>
     )

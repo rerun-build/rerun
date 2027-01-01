@@ -1,5 +1,6 @@
 {
     "close": "Đóng",
+    "infoHint": "Giới thiệu về {about}",
     "chat": {
         "actionApproval": {
             "title": "Cần phê duyệt",

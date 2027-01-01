@@ -6,7 +6,7 @@ const CONFIRMATION_MS = 1200
 
 // A text still on its way (a link published first) is handed to the clipboard as a promise, in the
 // click itself: Safari, and Chrome after a few seconds, refuse a write once the gesture is spent.
-function writeClipboard(value: string | Promise<string>): Promise<void> {
+export function writeClipboard(value: string | Promise<string>): Promise<void> {
     if (typeof value === 'string') return navigator.clipboard.writeText(value)
     if (typeof ClipboardItem === 'undefined') return value.then(text => navigator.clipboard.writeText(text))
     const blob = value.then(text => new Blob([text], { type: 'text/plain' }))

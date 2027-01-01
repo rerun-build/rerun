@@ -1,5 +1,6 @@
 {
     "close": "Zamknij",
+    "infoHint": "O: {about}",
     "chat": {
         "actionApproval": {
             "title": "Wymagana zgoda",

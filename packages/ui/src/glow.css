@@ -1,0 +1,286 @@
+/* `GlowButton` and `GlowFrame`: a light runs around the violet pill (`.motion-orbit` of @rerun/ui/motion); the
+   pointer lights the whole rim. A touch screen has no pointer to wait for: it shows the lit state from
+   the start. The violets are written in hex because `.v2-night` redefines `--brand` on the landing's
+   black hero. */
+
+.gt {
+    --gt-h: 3.25rem;
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    border-radius: 999px;
+}
+
+.gt[data-fill] {
+    display: flex;
+    width: 100%;
+}
+
+.gt-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: var(--gt-h);
+    padding-inline: 1.6rem 0.4rem;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, #6a4dff 0%, #4d34f7 100%) padding-box,
+        conic-gradient(from var(--motion-orbit-angle), #5a3ffb 0deg, #5a3ffb 150deg, #9d8cff 220deg, #fff 270deg, #e4deff 290deg, #9d8cff 320deg, #5a3ffb 360deg) border-box;
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.3),
+        inset 0 -1px 0 rgb(30 12 120 / 0.55),
+        0 1px 2px rgb(22 9 78 / 0.45),
+        0 12px 30px -12px rgb(77 52 247 / 0.8);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    text-shadow: 0 1px 1px rgb(26 10 90 / 0.22);
+    transition: translate var(--motion-base) var(--ease-standard);
+}
+
+.gt-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(255 255 255 / 0.09);
+    opacity: 0;
+    transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.gt-button:active {
+    translate: 0 1px;
+}
+
+.gt-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+/* The pearl: a white disc lit from above, set in a faint ring. */
+.gt-disc {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--gt-h) - 1.1rem);
+    height: calc(var(--gt-h) - 1.1rem);
+    margin-inline-end: 0.15rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: radial-gradient(120% 120% at 50% 0%, #fff 0%, #f3f0ff 55%, #ddd5ff 100%);
+    box-shadow:
+        0 0 0 3px rgb(255 255 255 / 0.14),
+        inset 0 -2px 0 rgb(77 52 247 / 0.18),
+        0 2px 4px rgb(22 9 78 / 0.45);
+    color: #4d34f7;
+}
+
+/* Two arrows on one spot: the one shown leaves to the right as the next one comes in. */
+.gt-disc svg {
+    grid-area: 1 / 1;
+    transition: translate var(--motion-base) var(--ease-standard);
+}
+
+.gt-disc svg:first-child {
+    translate: -320% 0;
+}
+
+/* The store's mark stays put in the pearl: the arrows' roll does not apply to it. */
+.gt-disc-mark svg:first-child {
+    translate: 0 0;
+}
+
+/* The light's glow, behind the button, on the same angle. */
+.gt-halo {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from var(--motion-orbit-angle), transparent 0deg, transparent 190deg, rgb(157 140 255 / 0.85) 250deg, #fff 270deg, rgb(157 140 255 / 0.7) 300deg, transparent 345deg);
+    filter: blur(12px);
+    opacity: 0.35;
+    transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+/* The whole rim, lit. */
+.gt-lit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 2px solid #ddd6ff;
+    border-radius: inherit;
+    box-shadow: 0 0 18px -2px rgb(157 140 255 / 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+@media (min-width: 80rem) {
+    .gt {
+        --gt-h: 3.625rem;
+    }
+
+    .gt-button {
+        font-size: 1.0625rem;
+    }
+}
+
+/* In a narrow card (`@container/glow` around the button) the label keeps the room, without the pearl,
+   and a long one takes two lines. */
+@container glow (max-width: 14rem) {
+    .gt-button {
+        padding-inline: 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.2;
+        white-space: normal;
+        text-wrap: balance;
+    }
+
+    .gt-disc:not(.gt-disc-mark) {
+        display: none;
+    }
+}
+
+/* Lit: under the pointer, or from the start on a touch screen. */
+@media (hover: hover) {
+    .gt:hover .gt-lit,
+    .gt:hover .gt-button::after {
+        opacity: 1;
+    }
+
+    .gt:hover .gt-halo {
+        opacity: 0.9;
+    }
+
+    .gt:hover .gt-button {
+        translate: 0 -1px;
+    }
+
+    .gt:hover .gt-disc svg:first-child {
+        translate: 0 0;
+    }
+
+    .gt:hover .gt-disc:not(.gt-disc-mark) svg:last-child {
+        translate: 320% 0;
+    }
+}
+
+@media (hover: none) {
+    .gt-lit {
+        opacity: 1;
+    }
+
+    .gt-halo {
+        opacity: 0.9;
+    }
+}
+
+/* `compact`: the height of the kit's large controls, for the foot of a form. Said on `.gt.gt` to win over the
+   wide-screen height above. */
+.gt.gt[data-size='compact'] {
+    --gt-h: 2.5rem;
+}
+
+.gt[data-size='compact'] .gt-button {
+    gap: 0.5rem;
+    padding-inline: 1.1rem 0.25rem;
+    font-size: 0.875rem;
+}
+
+.gt[data-size='compact'] .gt-disc {
+    width: calc(var(--gt-h) - 0.875rem);
+    height: calc(var(--gt-h) - 0.875rem);
+}
+
+/* Said by a `<button>`, where the site's is a link. */
+.gt-button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.gt-button:disabled {
+    cursor: not-allowed;
+}
+
+.gt-button:focus-visible {
+    outline: 2px solid #9d8cff;
+    outline-offset: 3px;
+}
+
+.gt[data-busy] .gt-button {
+    cursor: progress;
+}
+
+.gt[data-busy] .gt-disc svg {
+    translate: 0 0;
+}
+
+/* Grey until the step is filled: a grey veil and a grey rim fade over the violet, the light stops. */
+.gt-button {
+    transition:
+        translate var(--motion-base) var(--ease-standard),
+        color var(--motion-base) var(--ease-standard),
+        border-color var(--motion-base) var(--ease-standard),
+        box-shadow var(--motion-base) var(--ease-standard);
+}
+
+.gt-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--muted);
+    opacity: 0;
+    transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.gt[data-inactive] .gt-button {
+    /* Plain grey, the violet rim under it would show at the curve's edge. */
+    background: var(--muted);
+    border-color: var(--muted);
+    box-shadow: none;
+    color: var(--muted-foreground);
+    text-shadow: none;
+    translate: 0 0 !important;
+    cursor: default;
+}
+
+.gt[data-inactive] .gt-button::before {
+    opacity: 1;
+}
+
+.gt[data-inactive] .gt-halo,
+.gt[data-inactive] .gt-lit,
+.gt[data-inactive] .gt-button::after {
+    opacity: 0 !important;
+}
+
+.gt[data-inactive] .gt-disc {
+    background: var(--background);
+    box-shadow: none;
+    color: var(--muted-foreground);
+}
+
+.gt[data-inactive] .gt-disc svg:first-child {
+    translate: -320% 0 !important;
+}
+
+.gt[data-inactive] .gt-disc svg:last-child {
+    translate: 0 0 !important;
+}

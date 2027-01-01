@@ -1,5 +1,6 @@
 {
     "close": "Закрити",
+    "infoHint": "Про розділ «{about}»",
     "chat": {
         "actionApproval": {
             "title": "Потрібне схвалення",
