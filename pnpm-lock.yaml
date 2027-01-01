@@ -43,7 +43,7 @@ patchedDependencies:
     hash: wozb7og7ywugm7ivphyjjrdzwm
     path: apps/engine/patches/ai-sdk-provider-codex-cli@1.3.1.patch
   expo-speech-recognition@58.2.0:
-    hash: kscruienteugflsbmnvlxbqxzu
+    hash: noepupzya5esgihvuegovpjtk4
     path: apps/mobile/patches/expo-speech-recognition@58.2.0.patch
   react-native-crisp-chat-sdk@0.23.1:
     hash: cmgv6zawzhcqpfl76cqbh67fnq
@@ -405,7 +405,7 @@ importers:
         version: 58.0.4(expo@58.0.23)
       expo-speech-recognition:
         specifier: ^58.0.1
-        version: 58.2.0(patch_hash=kscruienteugflsbmnvlxbqxzu)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
+        version: 58.2.0(patch_hash=noepupzya5esgihvuegovpjtk4)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
       expo-splash-screen:
         specifier: ~58.0.13
         version: 58.0.13(expo@58.0.23)(typescript@6.0.3)
@@ -15384,7 +15384,7 @@ packages:
       - typescript
     dev: false
 
-  /expo-speech-recognition@58.2.0(patch_hash=kscruienteugflsbmnvlxbqxzu)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0):
+  /expo-speech-recognition@58.2.0(patch_hash=noepupzya5esgihvuegovpjtk4)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0):
     resolution: {integrity: sha512-Ti/kJPB1LDCvvoa1uBcQRCl3q1mKki0fHWsf/KPeS7WD8ecTNHCDtb2L54EnlxbSff3DtOV9trxqdJ9N3xX7wA==}
     peerDependencies:
       expo: '*'

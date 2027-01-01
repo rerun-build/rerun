@@ -62,7 +62,7 @@ export class CallSession {
 
     constructor(private readonly deps: CallDeps) {
         this.speaker = new Speaker(deps.lang, (text, previous) => this.links.speech(text, previous))
-        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'blocked', () => this.links.names)
+        this.listener = new Listener(deps.lang, { onTranscript: this.onTranscript, onLevel: this.onMicLevel, onClosed: this.onMicClosed, onMicLost: () => this.set({ problem: 'recognitionFailed' }), onMicBack: this.onMicBack, onFailed: () => this.set({ phase: 'blocked', problem: 'recognitionFailed' }) }, () => this.live && !this.state.muted && this.state.phase !== 'blocked', () => this.links.names)
     }
 
     subscribe = (listener: () => void) => {
@@ -104,9 +104,10 @@ export class CallSession {
         this.beginTurn('', CALL_PICK_UP_MARKER, Date.now(), false)
     }
 
-    // What the call ends on, for the product numbers: how long, how many turns, how fast it answered.
-    summary(): { seconds: number; turns: number; medianReplyMs: number | null } {
-        return { seconds: Math.round((Date.now() - (this.state.pickedUpAt ?? this.startedAt)) / 1000), turns: this.turnCount, medianReplyMs: medianReplyMs(this.waits) }
+    // What the call ends on, for the product numbers: how long, how many turns, how fast it answered,
+    // how often the microphone failed.
+    summary(): { seconds: number; turns: number; medianReplyMs: number | null; micFailures: number } {
+        return { seconds: Math.round((Date.now() - (this.state.pickedUpAt ?? this.startedAt)) / 1000), turns: this.turnCount, medianReplyMs: medianReplyMs(this.waits), micFailures: this.listener.micFailures }
     }
 
     dispose(): void {
@@ -319,6 +320,10 @@ export class CallSession {
         if (raw < VOICE_LEVEL) return
         this.lastVoiceAt = Date.now()
         this.scheduleSilence()
+    }
+
+    private onMicBack = (): void => {
+        if (this.state.problem === 'recognitionFailed') this.set({ problem: null })
     }
 
     private onMicClosed = (): void => {

@@ -89,7 +89,7 @@ export function useCall(agentId: string, name: string, sessionId: string | null)
             const pickedUp = session.getSnapshot().pickedUpAt !== null
             session.dispose()
             const { caller: last, hubVoice: spoke } = endRef.current
-            if (pickedUp) track('call_ended', { seconds: summary.seconds, turns: summary.turns, median_reply_ms: summary.medianReplyMs, voice: spoke ? 'hub' : 'phone', foreman })
+            if (pickedUp) track('call_ended', { seconds: summary.seconds, turns: summary.turns, median_reply_ms: summary.medianReplyMs, mic_failures: summary.micFailures, voice: spoke ? 'hub' : 'phone', foreman })
             if (last) endCall(last, agentId, callId).catch(error => console.warn('[call] hang-up not sent', error))
         }
     }, [session, agentId, callId, foreman])

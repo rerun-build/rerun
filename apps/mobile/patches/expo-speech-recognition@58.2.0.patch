@@ -1,22 +1,37 @@
 diff --git a/ios/ExpoSpeechRecognizer.swift b/ios/ExpoSpeechRecognizer.swift
-index 6cde66530a204d188e17a5ac431aaa5d83ab830a..aad1615d63aef15f1d82998e5d5391ddb9b9dcc4 100644
+index 6cde66530a204d188e17a5ac431aaa5d83ab830a..568846366e8fc5e909061f3995aebc6eb547d140 100644
 --- a/ios/ExpoSpeechRecognizer.swift
 +++ b/ios/ExpoSpeechRecognizer.swift
-@@ -373,6 +373,10 @@ actor ExpoSpeechRecognizer: ObservableObject {
+@@ -1,5 +1,6 @@
+ import AVFoundation
+ import Accelerate
++import ExpoModulesCore
+ import Foundation
+ import Speech
+ import UIKit
+@@ -373,8 +374,13 @@ actor ExpoSpeechRecognizer: ObservableObject {
        throw RecognizerError.invalidAudioSource
      }
  
+-    let inputNode = audioEngine.inputNode
+-    let audioFormat = Self.getAudioFormat(forEngine: audioEngine)
 +    if options.iosVoiceProcessingEnabled == true {
 +      Self.enableVoiceProcessing(on: audioEngine)
 +    }
 +
-     let inputNode = audioEngine.inputNode
-     let audioFormat = Self.getAudioFormat(forEngine: audioEngine)
++    let (inputNode, audioFormat) = try Self.catchingAudioExceptions {
++      (audioEngine.inputNode, Self.getAudioFormat(forEngine: audioEngine))
++    }
  
-@@ -385,18 +389,6 @@ actor ExpoSpeechRecognizer: ObservableObject {
-     audioEngine.attach(mixerNode)
-     audioEngine.connect(inputNode, to: mixerNode, format: audioFormat)
+     guard !Self.audioInputIsBusy(audioFormat) else {
+       print("expo-speech-recognition: ERROR - input is busy \(audioFormat)")
+@@ -382,19 +388,9 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     }
  
+     let mixerNode = AVAudioMixerNode()
+-    audioEngine.attach(mixerNode)
+-    audioEngine.connect(inputNode, to: mixerNode, format: audioFormat)
+-
 -    // Configure voice processing if enabled
 -    if options.iosVoiceProcessingEnabled == true {
 -      do {
@@ -27,12 +42,51 @@ index 6cde66530a204d188e17a5ac431aaa5d83ab830a..aad1615d63aef15f1d82998e5d5391dd
 -          "expo-speech-recognition: WARNING - Failed to set voice processing: \(error)"
 -        )
 -      }
--    }
--
++    try Self.catchingAudioExceptions {
++      audioEngine.attach(mixerNode)
++      audioEngine.connect(inputNode, to: mixerNode, format: audioFormat)
+     }
+ 
      if options.recordingOptions?.persist == true {
-       guard let fileAudioFormat = Self.getFileAudioFormat(options: options, engine: audioEngine)
-       else {
-@@ -656,6 +648,17 @@ actor ExpoSpeechRecognizer: ObservableObject {
+@@ -543,9 +539,12 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     if audioEngine?.isRunning ?? false {
+       audioEngine?.stop()
+       audioEndTimestampMillis = Date().timeIntervalSince1970 * 1000
+-      audioEngine?.inputNode.removeTap(onBus: 0)
+-      audioEngine?.inputNode.reset()
+-      audioEngine?.reset()
++      let engine = audioEngine
++      try? Self.catchingAudioExceptions {
++        engine?.inputNode.removeTap(onBus: 0)
++        engine?.inputNode.reset()
++        engine?.reset()
++      }
+       audioEngine = nil
+     }
+ 
+@@ -565,12 +564,15 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     }
+     // map through all the attached nodes
+     // and remove the tap
+-    audioEngine?.attachedNodes.forEach(
+-      { $0.removeTap(onBus: 0) }
+-    )
+-    audioEngine?.inputNode.removeTap(onBus: 0)
+-    audioEngine?.inputNode.reset()
+-    audioEngine?.reset()
++    let engine = audioEngine
++    try? Self.catchingAudioExceptions {
++      engine?.attachedNodes.forEach(
++        { $0.removeTap(onBus: 0) }
++      )
++      engine?.inputNode.removeTap(onBus: 0)
++      engine?.inputNode.reset()
++      engine?.reset()
++    }
+     audioEngine = nil
+     for observer in [audioSessionInterruptionObserver, audioSessionRouteChangeObserver].compactMap({
+       $0
+@@ -656,6 +658,30 @@ actor ExpoSpeechRecognizer: ObservableObject {
      try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
    }
  
@@ -40,13 +94,141 @@ index 6cde66530a204d188e17a5ac431aaa5d83ab830a..aad1615d63aef15f1d82998e5d5391dd
 +  // had without voice processing and raises an NSException (uncatchable in Swift) when the two differ.
 +  private static func enableVoiceProcessing(on engine: AVAudioEngine) {
 +    do {
-+      try engine.inputNode.setVoiceProcessingEnabled(true)
-+      try engine.outputNode.setVoiceProcessingEnabled(true)
++      try catchingAudioExceptions { try engine.inputNode.setVoiceProcessingEnabled(true) }
++      try catchingAudioExceptions { try engine.outputNode.setVoiceProcessingEnabled(true) }
 +    } catch {
 +      print("expo-speech-recognition: WARNING - Failed to set voice processing: \(error)")
 +    }
 +  }
 +
++  // An input that is not ready makes AVAudioEngine raise an NSException, which `do/catch` lets through and
++  // which ends the process. Caught in Objective-C, it becomes an error like the others.
++  private static func catchingAudioExceptions<T>(_ body: @escaping () throws -> T) throws -> T {
++    var result: Result<T, Error>?
++    do {
++      try EXUtilities.catchException { result = Result(catching: body) }
++    } catch {
++      print("expo-speech-recognition: ERROR - AVAudioEngine raised \((error as NSError).domain)")
++    }
++    guard let result = result else { throw RecognizerError.audioInputBusy }
++    return try result.get()
++  }
++
    private static func audioInputIsBusy(_ recordingFormat: AVAudioFormat) -> Bool {
      guard recordingFormat.sampleRate == 0 || recordingFormat.channelCount == 0 else {
        return false
+@@ -675,7 +701,7 @@ actor ExpoSpeechRecognizer: ObservableObject {
+       throw RecognizerError.invalidAudioSource
+     }
+ 
+-    let audioFormat = Self.getAudioFormat(forEngine: audioEngine)
++    let audioFormat = try catchingAudioExceptions { Self.getAudioFormat(forEngine: audioEngine) }
+ 
+     let shouldDownsample = options.recordingOptions?.outputSampleRate != nil
+     var converter: AVAudioConverter?
+@@ -693,11 +719,7 @@ actor ExpoSpeechRecognizer: ObservableObject {
+       // converter?.channelMap = [0]
+     }
+ 
+-    mixerNode.installTap(
+-      onBus: 0,
+-      bufferSize: 1024,
+-      format: audioFormat
+-    ) {
++    let onBuffer: AVAudioNodeTapBlock = {
+       (buffer: AVAudioPCMBuffer, when: AVAudioTime) in
+       audioBufferRequest.append(buffer)
+ 
+@@ -717,6 +739,9 @@ actor ExpoSpeechRecognizer: ObservableObject {
+           downsampledFormat: outputFormat)
+       }
+     }
++    try catchingAudioExceptions {
++      mixerNode.installTap(onBus: 0, bufferSize: 1024, format: audioFormat, block: onBuffer)
++    }
+ 
+     // Install separate tap with a longer buffer size to listen for volume changes
+     if options.volumeChangeEventOptions?.enabled == true {
+@@ -725,14 +750,12 @@ actor ExpoSpeechRecognizer: ObservableObject {
+       let bufferSize = AVAudioFrameCount(audioFormat.sampleRate * desiredDuration)
+ 
+       let volumeMixerNode = AVAudioMixerNode()
+-      audioEngine.attach(volumeMixerNode)
+-      audioEngine.connect(mixerNode, to: volumeMixerNode, format: audioFormat)
+-
+-      volumeMixerNode.installTap(
+-        onBus: 0,
+-        bufferSize: bufferSize,
+-        format: audioFormat
+-      ) { buffer, when in
++      try catchingAudioExceptions {
++        audioEngine.attach(volumeMixerNode)
++        audioEngine.connect(mixerNode, to: volumeMixerNode, format: audioFormat)
++      }
++
++      let onVolumeBuffer: AVAudioNodeTapBlock = { buffer, when in
+         guard let power = Self.calculatePower(buffer: buffer) else { return }
+ 
+         let minDb: Float = -60.0
+@@ -745,10 +768,16 @@ actor ExpoSpeechRecognizer: ObservableObject {
+         // Send the volume change event
+         volumeChangeHandler?(scaledValue)
+       }
++      try catchingAudioExceptions {
++        volumeMixerNode.installTap(
++          onBus: 0, bufferSize: bufferSize, format: audioFormat, block: onVolumeBuffer)
++      }
+     }
+ 
+-    audioEngine.prepare()
+-    try audioEngine.start()
++    try catchingAudioExceptions {
++      audioEngine.prepare()
++      try audioEngine.start()
++    }
+   }
+ 
+   private func registerAudioSessionObservers() {
+@@ -825,24 +854,30 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     // Stop and clean up the old audio engine before creating a new one
+     if let oldEngine = self.audioEngine {
+       oldEngine.stop()
+-      oldEngine.inputNode.removeTap(onBus: 0)
+-      oldEngine.inputNode.reset()
+-      oldEngine.reset()
++      try? Self.catchingAudioExceptions {
++        oldEngine.inputNode.removeTap(onBus: 0)
++        oldEngine.inputNode.reset()
++        oldEngine.reset()
++      }
+     }
+ 
+     let newEngine = AVAudioEngine()
+-    let inputNode = newEngine.inputNode
+-    let audioFormat = Self.getAudioFormat(forEngine: newEngine)
+-
+-    guard !Self.audioInputIsBusy(audioFormat) else {
+-      return false
+-    }
+-
+     let mixerNode = AVAudioMixerNode()
+-    newEngine.attach(mixerNode)
+-    newEngine.connect(inputNode, to: mixerNode, format: audioFormat)
+ 
+     do {
++      let (inputNode, audioFormat) = try Self.catchingAudioExceptions {
++        (newEngine.inputNode, Self.getAudioFormat(forEngine: newEngine))
++      }
++
++      guard !Self.audioInputIsBusy(audioFormat) else {
++        return false
++      }
++
++      try Self.catchingAudioExceptions {
++        newEngine.attach(mixerNode)
++        newEngine.connect(inputNode, to: mixerNode, format: audioFormat)
++      }
++
+       try Self.prepareEngine(
+         audioEngine: newEngine,
+         mixerNode: mixerNode,

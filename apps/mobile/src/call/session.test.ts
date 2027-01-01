@@ -6,7 +6,7 @@ import type { LineEvents } from './speaker'
 import { CallSession } from './session'
 
 // The microphone and the voice are the phone's: they are replaced by fakes the test speaks through.
-const mic: { events: ListenerEvents | null; opened: number; restarts: number; paused: number; names: () => readonly string[] } = { events: null, opened: 0, restarts: 0, paused: 0, names: () => [] }
+const mic: { events: ListenerEvents | null; opened: number; restarts: number; paused: number; failures: number; names: () => readonly string[] } = { events: null, opened: 0, restarts: 0, paused: 0, failures: 0, names: () => [] }
 type FakeLine = { held: boolean; said: string; sentences: string[]; closed: boolean; events: LineEvents; idle: boolean }
 const lines: FakeLine[] = []
 
@@ -15,6 +15,9 @@ jest.mock('./listener', () => ({
         constructor(_lang: string, events: ListenerEvents, _wanted: () => boolean, names: () => readonly string[]) {
             mic.events = events
             mic.names = names
+        }
+        get micFailures() {
+            return mic.failures
         }
         start = async () => true
         resume = () => {
@@ -100,6 +103,7 @@ beforeEach(() => {
     mic.opened = 0
     mic.restarts = 0
     mic.paused = 0
+    mic.failures = 0
 })
 
 afterEach(() => {
@@ -315,6 +319,42 @@ describe('a call', () => {
         mic.events!.onTranscript('Send the report to Sarah')
         jest.advanceTimersByTime(3000)
         expect(send).toHaveBeenCalledTimes(1)
+    })
+
+    it('says the microphone is lost without ending the call, until it hears again', async () => {
+        const { session } = await pickedUp()
+        mic.events!.onMicLost()
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', problem: 'recognitionFailed' })
+        mic.events!.onTranscript('Are you there?')
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', problem: null, heard: 'Are you there?' })
+    })
+
+    it('takes the lost microphone back as soon as it holds, even while the coworker answers', async () => {
+        const { session } = await pickedUp()
+        mic.events!.onMicLost()
+        mic.events!.onMicBack()
+        expect(session.getSnapshot()).toMatchObject({ phase: 'listening', problem: null })
+        mic.events!.onTranscript('What is on my calendar?')
+        jest.advanceTimersByTime(1200)
+        expect(session.getSnapshot().phase).toBe('thinking')
+        mic.events!.onMicLost()
+        mic.events!.onMicBack()
+        expect(session.getSnapshot()).toMatchObject({ phase: 'thinking', problem: null })
+    })
+
+    it('keeps another problem on screen when the microphone comes back', async () => {
+        const { session } = await pickedUp()
+        mic.events!.onTranscript('What is on my calendar?')
+        jest.advanceTimersByTime(1200)
+        session.refused()
+        mic.events!.onMicBack()
+        expect(session.getSnapshot().problem).toBe('stillAnswering')
+    })
+
+    it('tells how often the microphone failed', async () => {
+        const { session } = await pickedUp()
+        mic.failures = 3
+        expect(session.summary().micFailures).toBe(3)
     })
 
     it('counts its turns and the wait the caller felt', async () => {
