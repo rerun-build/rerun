@@ -17,8 +17,10 @@ const MIN_MINUTES_LEFT_TO_RESEND = 5
 const MAX_SENDS_PER_CODE = 5
 // Mirrors auth.email.max_frequency, the pace Supabase itself holds a new code to.
 const MIN_RESEND_INTERVAL_MS = 60_000
-// Supabase stamps its *_sent_at once the hook has answered, so a moment after issued_at.
-const SENT_AT_SLACK_MS = 60_000
+// Supabase stamps its *_sent_at just before it calls the hook, and keeps the stamp only with the code.
+const KEPT_BEFORE_ASK_MS = 30_000
+// Under the 5 s it gives the hook: past them it drops the code, so the next one is stamped later than this.
+const KEPT_AFTER_ASK_MS = 4_000
 
 const SIGN_IN_CODE_COLUMNS = ['email', 'user_id', 'type', 'code', 'token_hash', 'issued_at', 'expires_at', 'last_sent_at', 'send_count'] as const
 
@@ -27,8 +29,9 @@ type SignInCodeRow = Pick<Database['public']['Tables']['sign_in_codes']['Row'], 
 export const signInUrlFor = (tokenHash: string, type: string, brand: Brand) => `${brandAppUrl(brand)}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}&type=${type}`
 
 // Best effort: the email is already out, and a code that is not remembered only means the next
-// request mints a new one, as it did before this table existed.
-export async function rememberSignInCode(input: { email: string; userId: string; type: string; code: string; tokenHash: string }) {
+// request mints a new one, as it did before this table existed. `askedAt` is when Supabase made the
+// code, never when it is stored: the two can be seconds apart, with another code made in between.
+export async function rememberSignInCode(input: { email: string; userId: string; type: string; code: string; tokenHash: string; askedAt: Date }) {
     try {
         const supabase = createServiceRoleClient()
         const now = new Date()
@@ -39,8 +42,8 @@ export async function rememberSignInCode(input: { email: string; userId: string;
                 type: input.type,
                 code: input.code,
                 token_hash: input.tokenHash,
-                issued_at: now.toISOString(),
-                expires_at: new Date(now.getTime() + SIGN_IN_CODE_TTL_MINUTES * 60_000).toISOString(),
+                issued_at: input.askedAt.toISOString(),
+                expires_at: new Date(input.askedAt.getTime() + SIGN_IN_CODE_TTL_MINUTES * 60_000).toISOString(),
                 last_sent_at: now.toISOString(),
                 send_count: 1,
             },
@@ -64,15 +67,17 @@ export function mailedSignInUrl(tokenHash: string, type: string, user: { email?:
 const isAfter = (date: string | undefined, time: number) => !!date && Date.parse(date) > time
 
 // Supabase never says whether a code is still good, so this reads it off the user: a sign-in since
-// the code went out spent it, and a later *_sent_at means another code replaced it without passing
-// through the hook (the admin impersonation link does).
+// the code went out spent it, no *_sent_at around it means Supabase dropped it (its hook answered too
+// late, the email being out all the same), and a later one means another code replaced it.
 function isStillLive(row: SignInCodeRow, user: User) {
     const issuedAt = Date.parse(row.issued_at)
     const address = row.type === 'email_change' ? user.new_email : user.email
     if (normalizeEmail(address ?? '') !== row.email) return false
     if (isAfter(user.last_sign_in_at, issuedAt)) return false
-    const replacedAfter = issuedAt + SENT_AT_SLACK_MS
-    return !isAfter(user.recovery_sent_at, replacedAfter) && !isAfter(user.confirmation_sent_at, replacedAfter) && !isAfter(user.email_change_sent_at, replacedAfter)
+    const stamps = [user.recovery_sent_at, user.confirmation_sent_at, user.email_change_sent_at]
+    const kept = stamps.some(sentAt => isAfter(sentAt, issuedAt - KEPT_BEFORE_ASK_MS))
+    const replaced = stamps.some(sentAt => isAfter(sentAt, issuedAt + KEPT_AFTER_ASK_MS))
+    return kept && !replaced
 }
 
 // The account a code was mailed to and not replaced since, whose next code would void it. Null for a

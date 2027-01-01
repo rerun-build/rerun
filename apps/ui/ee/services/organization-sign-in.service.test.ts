@@ -33,6 +33,7 @@ const { askInvitedSignInCode } = await import('./organization-sign-in.service')
 const BRAND: Brand = { ...RERUN_BRAND, organizationId: NORDLYS, name: 'Nordlys', appUrl: 'https://app.nordlys.no' }
 const soon = () => new Date(Date.now() + 3_600_000).toISOString()
 const past = () => new Date(Date.now() - 1000).toISOString()
+const STAMPED_AT = '2026-12-31T19:07:12.709Z'
 
 let db: MemoryDatabase
 let accounts: Record<string, string>
@@ -69,7 +70,7 @@ beforeEach(() => {
         accounts[email] = `new-${email}`
         return { data: {}, error: null }
     })
-    mocks.generateLink.mockImplementation(async ({ email }: { email: string }) => ({ data: { user: { id: accounts[email], email }, properties: { email_otp: '123456', hashed_token: 'hash', verification_type: 'magiclink' } }, error: null }))
+    mocks.generateLink.mockImplementation(async ({ email }: { email: string }) => ({ data: { user: { id: accounts[email], email, recovery_sent_at: STAMPED_AT }, properties: { email_otp: '123456', hashed_token: 'hash', verification_type: 'magiclink' } }, error: null }))
     world()
 })
 
@@ -81,8 +82,15 @@ describe('who a code is mailed to', () => {
     ])('%s', async (_who, email) => {
         expect(await ask(email)).toBe('asked')
         expect(mocks.sent).toHaveBeenCalledExactlyOnceWith({ to: email, code: '123456', signInUrl: 'https://app.nordlys.no/auth/confirm?token_hash=hash&type=magiclink', expiresInMinutes: 15, locale: 'fr', brand: BRAND })
-        expect(mocks.remember).toHaveBeenCalledWith({ email, userId: accounts[email], type: 'magiclink', code: '123456', tokenHash: 'hash' })
+        expect(mocks.remember).toHaveBeenCalledWith({ email, userId: accounts[email], type: 'magiclink', code: '123456', tokenHash: 'hash', askedAt: new Date(STAMPED_AT) })
         expect(mocks.createUser).not.toHaveBeenCalled()
+    })
+
+    it('with a code dated by the stamp of a sign-up, when Supabase made it one', async () => {
+        const email = EMAILS[CLIENT_ADMIN]
+        mocks.generateLink.mockResolvedValue({ data: { user: { id: accounts[email], email, confirmation_sent_at: STAMPED_AT }, properties: { email_otp: '123456', hashed_token: 'hash', verification_type: 'signup' } }, error: null })
+        await ask(email)
+        expect(mocks.remember).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ type: 'signup', askedAt: new Date(STAMPED_AT) }))
     })
 
     it('with a link to the default address for someone who also works elsewhere, never to a domain of the organization’s own', async () => {

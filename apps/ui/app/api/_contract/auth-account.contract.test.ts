@@ -325,7 +325,7 @@ describe('signing in from the mobile app and its account', () => {
             state.tables.sign_in_codes = [
                 { email: 'ada@atelier-nord.fr', user_id: 'user-ada', type: 'magiclink', code: '482913', token_hash: 'f3a9c1d2e4b5', issued_at: minutesFromNow(-3), expires_at: minutesFromNow(12), last_sent_at: minutesFromNow(-3), send_count: 1 },
             ] satisfies Rows<'sign_in_codes'>
-            authUsers['user-ada'] = { ...ada, last_sign_in_at: minutesFromNow(-2 * 24 * 60) }
+            authUsers['user-ada'] = { ...ada, last_sign_in_at: minutesFromNow(-2 * 24 * 60), recovery_sent_at: minutesFromNow(-3) }
             const { POST } = await import('@/app/api/v1/auth/email/code/route')
             expect(await expectContract(mobileApi.sendEmailCode, await callRoute(POST, mobileApi.sendEmailCode, { body: { email: 'ada@atelier-nord.fr' } }))).toEqual({ mailed: true })
             expect(provider.sendSignInCodeEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@atelier-nord.fr', code: '482913' }))

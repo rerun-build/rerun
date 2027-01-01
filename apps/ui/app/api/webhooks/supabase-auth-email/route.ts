@@ -6,6 +6,7 @@ import { authEmailBrand } from '@/lib/brand/workspace'
 import { normalizeEmail } from '@/lib/email'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { after } from 'next/server'
 import { Webhook } from 'standardwebhooks'
 
 type SendEmailHookPayload = {
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
         return hookError(401, 'Invalid signature')
     }
 
+    const askedAt = new Date(Number(req.headers.get('webhook-timestamp')) * 1000)
     const emails = emailsFor(payload)
     if (emails.length === 0) {
         console.warn(`[auth-email] no email sent for action ${payload.email_data.email_action_type}`)
@@ -70,7 +72,8 @@ export async function POST(req: Request) {
         const signInUrl = mailedSignInUrl(email.tokenHash, email.type, payload.user, brand)
         const sent = await sendSignInCodeEmail({ to: email.to, code: email.code, signInUrl, expiresInMinutes: SIGN_IN_CODE_TTL_MINUTES, locale, brand })
         if (!sent.ok) return hookError(502, 'We could not send the email. Please try again.')
-        await rememberSignInCode({ email: email.to, userId: payload.user.id, type: email.type, code: email.code, tokenHash: email.tokenHash })
+        // Supabase drops the code when this takes more than 5 s: only the email itself is worth its wait.
+        after(() => rememberSignInCode({ email: email.to, userId: payload.user.id, type: email.type, code: email.code, tokenHash: email.tokenHash, askedAt }))
     }
     return Response.json({})
 }

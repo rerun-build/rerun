@@ -105,8 +105,50 @@ describe('resendSignInCodeIfLive', () => {
         expect(deleteEq).toHaveBeenCalledWith('a@b.co')
     })
 
+    it('forgets a code Supabase dropped because its hook answered too late', async () => {
+        stored(row({ issued_at: minutesFromNow(-1.5), last_sent_at: minutesFromNow(-1.5) }))
+        owner(user({ recovery_sent_at: minutesFromNow(-600) }))
+        const { resendSignInCodeIfLive } = await import('./sign-in-code.service')
+
+        expect(await resendSignInCodeIfLive('a@b.co', null)).toBeNull()
+        expect(sendSignInCodeEmail).not.toHaveBeenCalled()
+        expect(deleteEq).toHaveBeenCalledWith('a@b.co')
+    })
+
+    it('forgets the code of a sign-up Supabase dropped, which left no stamp at all', async () => {
+        stored(row({ type: 'signup', issued_at: minutesFromNow(-1.5), last_sent_at: minutesFromNow(-1.5) }))
+        owner(user({ recovery_sent_at: undefined, confirmation_sent_at: undefined, last_sign_in_at: undefined }))
+        const { resendSignInCodeIfLive } = await import('./sign-in-code.service')
+
+        expect(await resendSignInCodeIfLive('a@b.co', null)).toBeNull()
+        expect(sendSignInCodeEmail).not.toHaveBeenCalled()
+    })
+
+    it('forgets a dropped code whose late hook wrote over the good one asked right after it', async () => {
+        const askedAgain = new Date(Date.parse(minutesFromNow(-3)) + 5_500).toISOString()
+        stored(row({ type: 'signup' }))
+        owner(user({ recovery_sent_at: undefined, confirmation_sent_at: askedAgain, last_sign_in_at: undefined }))
+        const { resendSignInCodeIfLive } = await import('./sign-in-code.service')
+
+        expect(await resendSignInCodeIfLive('a@b.co', null)).toBeNull()
+        expect(sendSignInCodeEmail).not.toHaveBeenCalled()
+        expect(deleteEq).toHaveBeenCalledWith('a@b.co')
+    })
+
+    it.each([
+        ['a moment before it called the hook', -2_000],
+        ['within the second the hook is dated to', 999],
+    ])('mails the code of a sign-up again when Supabase stamped it %s', async (_when, offset) => {
+        stored(row({ type: 'signup' }))
+        owner(user({ recovery_sent_at: undefined, confirmation_sent_at: new Date(Date.parse(minutesFromNow(-3)) + offset).toISOString(), last_sign_in_at: undefined }))
+        const { resendSignInCodeIfLive } = await import('./sign-in-code.service')
+
+        expect(await resendSignInCodeIfLive('a@b.co', null)).toBe('sent')
+    })
+
     it('says the code left less than a minute ago, without mailing it twice', async () => {
         stored(row({ issued_at: minutesFromNow(-0.5), last_sent_at: minutesFromNow(-0.5) }))
+        owner(user({ recovery_sent_at: minutesFromNow(-0.5) }))
         const { resendSignInCodeIfLive } = await import('./sign-in-code.service')
 
         expect(await resendSignInCodeIfLive('a@b.co', null)).toBe('held')
@@ -152,14 +194,14 @@ describe('rememberSignInCode', () => {
         for (const mock of [upsert, deleteLt]) mock.mockReset()
     })
 
-    it('stores the code under its recipient for fifteen minutes and sweeps the expired ones', async () => {
+    it('stores the code for fifteen minutes from the moment it was asked, and sweeps the expired ones', async () => {
         upsert.mockResolvedValue({ error: null })
         const { rememberSignInCode } = await import('./sign-in-code.service')
 
-        await rememberSignInCode({ email: 'A@b.co', userId: 'user-1', type: 'magiclink', code: '123456', tokenHash: 'hash1' })
+        await rememberSignInCode({ email: 'A@b.co', userId: 'user-1', type: 'magiclink', code: '123456', tokenHash: 'hash1', askedAt: new Date(NOW - 60_000) })
 
         expect(upsert).toHaveBeenCalledWith(
-            { email: 'a@b.co', user_id: 'user-1', type: 'magiclink', code: '123456', token_hash: 'hash1', issued_at: minutesFromNow(0), expires_at: minutesFromNow(15), last_sent_at: minutesFromNow(0), send_count: 1 },
+            { email: 'a@b.co', user_id: 'user-1', type: 'magiclink', code: '123456', token_hash: 'hash1', issued_at: minutesFromNow(-1), expires_at: minutesFromNow(14), last_sent_at: minutesFromNow(0), send_count: 1 },
             { onConflict: 'email' },
         )
         expect(deleteLt).toHaveBeenCalledWith(minutesFromNow(0))
@@ -169,6 +211,6 @@ describe('rememberSignInCode', () => {
         upsert.mockRejectedValue(new Error('relation "sign_in_codes" does not exist'))
         const { rememberSignInCode } = await import('./sign-in-code.service')
 
-        await expect(rememberSignInCode({ email: 'a@b.co', userId: 'user-1', type: 'magiclink', code: '1', tokenHash: 'h' })).resolves.toBeUndefined()
+        await expect(rememberSignInCode({ email: 'a@b.co', userId: 'user-1', type: 'magiclink', code: '1', tokenHash: 'h', askedAt: new Date(NOW) })).resolves.toBeUndefined()
     })
 })

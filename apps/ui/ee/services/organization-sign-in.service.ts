@@ -41,15 +41,15 @@ async function mailCode({ organizationId, brand, email, locale }: InvitedSignIn)
 
     const account = await accountFor(supabase, email, { mayOpen: invited })
     if (!account) return
-    const { user, code, tokenHash, type } = account
+    const { user, code, tokenHash, type, askedAt } = account
     // The link of the email signs in where it leads: never on a domain of the organization's own for
     // an account that also works elsewhere.
     const signInBrand = await brandReachedBy(user.id, organizationId, brand)
     const sent = await sendSignInCodeEmail({ to: email, code, signInUrl: signInUrlFor(tokenHash, type, signInBrand), expiresInMinutes: SIGN_IN_CODE_TTL_MINUTES, locale, brand: signInBrand })
-    if (sent.ok) await rememberSignInCode({ email, userId: user.id, type, code, tokenHash })
+    if (sent.ok) await rememberSignInCode({ email, userId: user.id, type, code, tokenHash, askedAt })
 }
 
-type MintedCode = { user: User; code: string; tokenHash: string; type: string }
+type MintedCode = { user: User; code: string; tokenHash: string; type: string; askedAt: Date }
 
 // The code is minted here rather than by the browser's own ask to Supabase, whose answer tells an
 // address that has an account from one that has none. Only asked for an address no live code was
@@ -65,7 +65,8 @@ async function accountFor(supabase: Client, email: string, { mayOpen }: { mayOpe
     }
     const { data, error: linkError } = await supabase.auth.admin.generateLink({ type: 'magiclink', email })
     if (linkError) throw new Error(linkError.message)
-    return { user: data.user, code: data.properties.email_otp, tokenHash: data.properties.hashed_token, type: data.properties.verification_type }
+    const askedAt = new Date(data.user.recovery_sent_at ?? data.user.confirmation_sent_at ?? Date.now())
+    return { user: data.user, code: data.properties.email_otp, tokenHash: data.properties.hashed_token, type: data.properties.verification_type, askedAt }
 }
 
 async function isInvited(supabase: Client, organizationId: string, email: string): Promise<boolean> {

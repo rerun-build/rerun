@@ -3,6 +3,12 @@ import { randomUUID } from 'node:crypto'
 import { Webhook } from 'standardwebhooks'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+const afterTasks: (() => Promise<unknown>)[] = []
+vi.mock('next/server', () => ({ after: (task: () => Promise<unknown>) => void afterTasks.push(task) }))
+const runAfterTasks = async () => {
+    for (const task of afterTasks.splice(0)) await task()
+}
+
 const sendSignInCodeEmail = vi.fn()
 vi.mock('@/app/api/_services/email.service', () => ({ sendSignInCodeEmail: (input: unknown) => sendSignInCodeEmail(input) }))
 
@@ -24,11 +30,10 @@ vi.mock('@/app/api/_services/sign-in-code.service', async importOriginal => ({
 
 const SECRET = 'v1,whsec_' + Buffer.from('a-local-test-secret-of-32-bytes!').toString('base64')
 
-async function post(body: object, secret = SECRET) {
+async function post(body: object, secret = SECRET, timestamp = new Date()) {
     const { POST } = await import('./route')
     const payload = JSON.stringify(body)
     const id = randomUUID()
-    const timestamp = new Date()
     const signature = new Webhook(secret.replace('v1,whsec_', '')).sign(id, timestamp, payload)
     return POST(
         new Request('http://localhost/api/webhooks/supabase-auth-email', {
@@ -44,6 +49,7 @@ const emailData = (overrides: object) => ({ token: '', token_hash: '', token_new
 describe('supabase send email hook', () => {
     beforeEach(() => {
         vi.stubEnv('SEND_EMAIL_HOOK_SECRET', SECRET)
+        afterTasks.length = 0
         sendSignInCodeEmail.mockReset().mockResolvedValue({ ok: true, id: 'email_1' })
         recipientLocale.mockReset().mockResolvedValue('en')
         authEmailBrand.mockReset().mockResolvedValue(RERUN_BRAND)
@@ -72,9 +78,20 @@ describe('supabase send email hook', () => {
     })
 
     it('remembers the code it mailed, so asking again can send the same one', async () => {
-        await post({ user: { id: 'user-1', email: 'a@b.co' }, email_data: emailData({ token: '123456', token_hash: 'hash1' }) })
+        const askedAt = new Date(Math.floor(Date.now() / 1000) * 1000 - 7_000)
+        await post({ user: { id: 'user-1', email: 'a@b.co' }, email_data: emailData({ token: '123456', token_hash: 'hash1' }) }, SECRET, askedAt)
+        await runAfterTasks()
 
-        expect(rememberSignInCode).toHaveBeenCalledWith({ email: 'a@b.co', userId: 'user-1', type: 'magiclink', code: '123456', tokenHash: 'hash1' })
+        expect(rememberSignInCode).toHaveBeenCalledExactlyOnceWith({ email: 'a@b.co', userId: 'user-1', type: 'magiclink', code: '123456', tokenHash: 'hash1', askedAt })
+    })
+
+    it('answers Supabase, which gives it five seconds, before it remembers the code', async () => {
+        const res = await post({ user: { id: 'user-1', email: 'a@b.co' }, email_data: emailData({ token: '123456', token_hash: 'hash1' }) })
+
+        expect(res.status).toBe(200)
+        expect(rememberSignInCode).not.toHaveBeenCalled()
+        await runAfterTasks()
+        expect(rememberSignInCode).toHaveBeenCalledOnce()
     })
 
     it('mails only the new address when an anonymous user claims an email', async () => {
@@ -95,6 +112,7 @@ describe('supabase send email hook', () => {
         const [current, next] = sendSignInCodeEmail.mock.calls.map(([input]) => input)
         expect(current).toMatchObject({ to: 'old@b.co', code: '111111' })
         expect(next).toMatchObject({ to: 'new@b.co', code: '222222' })
+        await runAfterTasks()
         expect(rememberSignInCode.mock.calls.map(([input]) => input.tokenHash)).toEqual(['hashCurrent', 'hashNew'])
     })
 
@@ -118,7 +136,7 @@ describe('supabase send email hook', () => {
 
         expect(res.status).toBe(429)
         expect(sendSignInCodeEmail).not.toHaveBeenCalled()
-        expect(rememberSignInCode).not.toHaveBeenCalled()
+        expect(afterTasks).toHaveLength(0)
     })
 
     it('rejects a payload signed with another secret', async () => {
@@ -134,6 +152,6 @@ describe('supabase send email hook', () => {
         const res = await post({ user: { email: 'a@b.co' }, email_data: emailData({ token: '123456', token_hash: 'hash1' }) })
 
         expect(res.status).toBe(502)
-        expect(rememberSignInCode).not.toHaveBeenCalled()
+        expect(afterTasks).toHaveLength(0)
     })
 })

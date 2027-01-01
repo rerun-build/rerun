@@ -13,6 +13,7 @@ import { AlertTriangle } from '@/lib/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { getCookie, setSharedCookie, track } from '@rerun/analytics/client'
 import { StepTransition } from '@rerun/ui/steps'
+import { isAuthError } from '@supabase/supabase-js'
 import { REGEXP_ONLY_DIGITS } from 'input-otp'
 import { CaptchaError } from '@/components/auth/captcha/captcha-error'
 import { useTranslations } from 'next-intl'
@@ -53,6 +54,9 @@ const analyticsMessage = (error: unknown) => (error instanceof Error ? error.mes
 // Supabase answers a wrong code and an expired one with the same error, so the copy covers both.
 const isInvalidCode = (error: unknown) => error instanceof Error && /expired|invalid/i.test(error.message)
 
+// Supabase gave up on the hub that mails the code, and dropped the code with it.
+const isSendTimeout = (error: unknown) => isAuthError(error) && (error.code === 'hook_timeout' || error.code === 'hook_timeout_after_retry')
+
 // Passwordless sign-in: an email, then the code mailed to it. The email also carries a button that
 // signs in on its own through /auth/confirm, so this form is only one of the two ways through.
 export function EmailCodeForm({
@@ -76,10 +80,12 @@ export function EmailCodeForm({
     const t = useTranslations('auth.email')
     const exampleDomain = exampleEmailDomain(useBrand())
     const tCaptcha = useTranslations('auth.captcha')
+    const tErrors = useTranslations('errors')
     const emailSchema = useMemo(() => emailSchemaFor(t), [t])
     const codeSchema = useMemo(() => codeSchemaFor(t), [t])
     const errorMessage = (error: unknown) => {
         if (error instanceof CaptchaError) return tCaptcha(error.inAppBrowser ? 'failedInApp' : 'failed')
+        if (isSendTimeout(error)) return tErrors('sendCodeFailed')
         return error instanceof Error ? error.message : t('errors.generic')
     }
     const [step, setStep] = useState<EmailCodeStep>(initialSentTo ? 'code' : 'email')
