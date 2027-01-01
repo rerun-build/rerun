@@ -53,23 +53,137 @@
         "archiving": "Archivuje se",
         "restoring": "Obnovuje se",
         "provisioning": "Nastavuje se",
-        "outOfCredit": "Bez kreditu",
-        "suspended": "Pozastaveno",
-        "waitingAdmin": "Čeká na správce"
+        "outOfCredit": "Kredity došly",
+        "suspended": "Pozastaveno"
     },
     "workspaces": {
         "title": "Pracovní prostory",
-        "count": "{count} z {max}",
         "new": "Nový pracovní prostor",
         "limitReached": "{max, plural, one {Tvoje organizace je omezená na # pracovní prostor} few {Tvoje organizace je omezená na # pracovní prostory} many {Tvoje organizace je omezená na # pracovního prostoru} other {Tvoje organizace je omezená na # pracovních prostorů}}",
-        "limitReachedTrial": "{max, plural, one {Zkušební období zahrnuje # pracovní prostor} few {Zkušební období zahrnuje # pracovní prostory} many {Zkušební období zahrnuje # pracovního prostoru} other {Zkušební období zahrnuje # pracovních prostorů}}. Další otevřeš, když zaplatíš hned ve Fakturaci.",
-        "search": "Najít pracovní prostor",
-        "noMatch": "Nic pro „{query}“",
+        "search": "Najít klienta",
+        "noMatch": "Nic pro „{query}“.",
         "showMore": "Zobrazit další",
         "board": "{count, plural, one {Nástěnka prostoru {name}, # kolega} few {Nástěnka prostoru {name}, # kolegové} many {Nástěnka prostoru {name}, # kolegy} other {Nástěnka prostoru {name}, # kolegů}}",
-        "credit": "{count, plural, one {{amount} kredit, {runway}} few {{amount} kredity, {runway}} many {{amount} kreditu, {runway}} other {{amount} kreditů, {runway}}}",
         "unnamed": "Pracovní prostor bez názvu",
-        "ownAi": "Vlastní AI · bez přiděleného kreditu"
+        "info": "Pracovní prostor klienta je jeden klient: vlastní stroj, lidé, kolegové a kredity pod tvou značkou. Každý se počítá do tarifu, dokud ho nearchivuješ.",
+        "lead": {
+            "empty": "Každý klient má vlastní pracovní prostor pod tvou značkou.",
+            "trial": "Testovací klient. Zdarma do {date}.",
+            "paying": "{count, plural, one {# klient} few {# klienti} many {# klienta} other {# klientů}}, {live} živě pod tvou značkou."
+        },
+        "used": "{max, plural, one {Využito {taken} z # pracovního prostoru} few {Využito {taken} ze # pracovních prostorů} many {Využito {taken} z # pracovního prostoru} other {Využito {taken} z # pracovních prostorů}}",
+        "moreFor": "Další možnosti: {name}",
+        "filters": {
+            "label": "Filtrovat podle stavu",
+            "all": "Vše",
+            "needs": "Čeká na tebe",
+            "setup": "Nastavuje se",
+            "live": "Živě",
+            "archived": "Archivované"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Žádný klient",
+                "line": "Archivované klienty najdeš v sekci Archivované."
+            },
+            "needs": {
+                "title": "Nic na tebe nečeká",
+                "line": "Zobrazí se tu klienti bez kreditů, s problémem stroje nebo disku nebo s pozvánkou k opětovnému odeslání."
+            },
+            "setup": {
+                "title": "Všichni klienti běží",
+                "line": "Nový klient je tady, dokud se nepřidá jeho správce a nebude mít prvního kolegu."
+            },
+            "live": {
+                "title": "Zatím žádný klient neběží",
+                "line": "Klient běží, jakmile se přidá jeho správce a má kolegu."
+            },
+            "archived": {
+                "title": "Žádný archivovaný klient",
+                "line": "Archivací klienta uvolníš jeho pracovní prostor. Data zůstanou a můžeš ho obnovit."
+            }
+        },
+        "line": {
+            "expired": "Pozvánka pro {email} vypršela",
+            "waiting": "Čeká se, až se přidá {email}",
+            "machine": "Nastavuje se stroj",
+            "noAdmin": "Zatím není pozvaný žádný správce",
+            "noCoworker": "Zatím žádný kolega",
+            "archived": "Data zůstávají uložená",
+            "archiving": "Kolegové se zastavují",
+            "restoring": "Za pár minut zpět",
+            "suspended": "Jeho lidé se nedostanou dovnitř",
+            "ownAi": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}} · Běží na vlastní AI",
+            "unspent": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}} · {count, plural, one {{amount} kredit} few {{amount} kredity} many {{amount} kreditu} other {{amount} kreditů}}, tento měsíc nic neutraceno",
+            "lasts": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}} · {count, plural, one {{amount} kredit} few {{amount} kredity} many {{amount} kreditu} other {{amount} kreditů}}, {days, plural, one {zbývá asi # den} few {zbývají asi # dny} many {zbývá asi # dne} other {zbývá asi # dní}}",
+            "long": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}} · {count, plural, one {{amount} kredit} few {{amount} kredity} many {{amount} kreditu} other {{amount} kreditů}}, vydrží měsíce"
+        },
+        "menu": {
+            "details": "Zobrazit detaily",
+            "open": "Otevřít pracovní prostor",
+            "resend": "Poslat pozvánku znovu",
+            "copyLink": "Zkopírovat odkaz pozvánky",
+            "addCredits": "Přidat kredity",
+            "machine": "Zobrazit stroj",
+            "archive": "Archivovat",
+            "restore": "Obnovit"
+        },
+        "limit": {
+            "trial": "Zkouška zahrnuje 1 prostor.",
+            "trialLine": "Nebo počkej: {date} se otevřou všechny ({count}).",
+            "trialLineShort": "Nebo počkej: ostatní se otevřou {date}.",
+            "payNow": "{count, plural, one {Zaplatit a otevřít ho} few {Zaplatit a otevřít všechny #} many {Zaplatit a otevřít všechny #} other {Zaplatit a otevřít všech #}}",
+            "payNowShort": "Zaplatit hned",
+            "member": "Všechny pracovní prostory jsou obsazené. Požádej správce o přidání dalšího.",
+            "archive": "Archivuj klienta a uvolni jeho pracovní prostor."
+        },
+        "first": {
+            "title": "Nastav prvního klienta",
+            "line": "Nastav jeden pracovní prostor klienta a prohlédni si ho pod svou značkou.",
+            "lineTrial": "Nastav jeden pracovní prostor klienta a prohlédni si ho pod svou značkou. Tam začne {days}denní zkušební období.",
+            "action": "Vytvořit klienta",
+            "actionTrial": "Vytvořit testovacího klienta",
+            "note": "Tehdy požádáme o kartu a {days} dní nic nestrhneme.",
+            "ghost": "Tvůj první klient",
+            "ghostLine": "Uvidíš tu jeho kolegy, lidi a kredity."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} čeká na tvou kartu",
+                "line": "Po jejím přidání začne {days}denní zkušební období.",
+                "action": "Přidat kartu"
+            },
+            "payment": {
+                "title": "{name} čeká na platbu",
+                "line": "Tato karta už zkušební období měla: první měsíc se platí dnes.",
+                "action": "Zaplatit první měsíc"
+            },
+            "retry": {
+                "title": "{name} zatím není vytvořený",
+                "line": "Tarif běží, ale pracovní prostor se nepodařilo vytvořit.",
+                "action": "Vytvořit {name}",
+                "done": "{name}: hotovo."
+            }
+        },
+        "golive": {
+            "title": "Spustit: {name}",
+            "trial": "Zdarma do {date}. Spustí se, až se přidá jeho správce.",
+            "line": "Spustí se, až se přidá jeho správce a bude mít kolegu.",
+            "machine": "Jeho stroj se spustí při prvním otevření aplikace.",
+            "created": "{count, plural, =0 {Pracovní prostor vytvořen} one {Pracovní prostor vytvořen, # kolega} few {Pracovní prostor vytvořen, # kolegové} many {Pracovní prostor vytvořen, # kolegy} other {Pracovní prostor vytvořen, # kolegů}}",
+            "credits": "Přidané kredity: {amount}",
+            "creditsMissing": "Kredity přidány",
+            "invited": "{email} má pozvánku",
+            "expired": "Pozvánka pro {email} vypršela",
+            "joins": "Správce se přidá",
+            "joined": "Správce je uvnitř",
+            "coworker": "První kolega najat",
+            "invite": "Pozvat správce",
+            "open": "Otevřít {name}",
+            "done": "Hotovo",
+            "progress": "{done} z {total} ke spuštění"
+        },
+        "opening": "Stále se otevírá: {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Teď tu není volný žádný stroj",
         "regionsFull": "V žádném regionu teď není volný stroj"
     },
-    "detail": {
-        "open": "Otevřít",
-        "more": "Více",
-        "notReady": "Tento prostor ještě není hotový",
-        "archived": "Nejdřív obnov tento pracovní prostor",
-        "people": "Lidé",
-        "usage": "Využití",
-        "status": "Stav",
-        "machine": "Stroj",
-        "admin": "Správce",
-        "noAdmin": "Zatím nikdo",
-        "paused": "Kolegové jsou pozastavení",
-        "noCredit": "Zatím bez kreditu",
-        "unspent": "Zatím nic neutraceno",
-        "daysLeft": "{days, plural, =0 {Zbývá méně než den} one {Zbývá asi # den} few {Zbývají asi # dny} many {Zbývá asi # dne} other {Zbývá asi # dní}}",
-        "ownAi": "Bez přiděleného kreditu: jejich kolegové běží na jejich vlastním AI.",
-        "installTemplate": "Nainstalovat šablonu"
-    },
     "people": {
         "you": "Ty",
         "unknown": "Neznámý uživatel",
@@ -108,13 +204,10 @@
         "pending": "Pozvaní",
         "revoke": "Zrušit pozvánku pro {email}",
         "lastAdmin": "V pracovním prostoru zůstává aspoň jeden správce",
-        "lastOwner": "V organizaci zůstává aspoň jeden vlastník",
-        "self": "Tvou roli může změnit jiný vlastník",
         "empty": "Zatím se nikdo nepřipojil",
         "removeConfirm": {
             "title": "Odebrat {name}?",
             "workspace": "Přijdou o přístup k tomuto pracovnímu prostoru.",
-            "team": "Přijdou o přístup k této konzoli i ke všem pracovním prostorům.",
             "confirm": "Odebrat"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Zrušit pozvánku",
             "keep": "Ponechat"
         },
-        "resent": "Pozvánka odeslána na {email}",
-        "linkCopied": "Odkaz zkopírován"
+        "resent": "Pozvánka znovu odeslána na {email}. Platí 7 dní.",
+        "linkCopied": "Odkaz pozvánky zkopírován."
     },
     "invite": {
         "workspaceTitle": "Pozvat do prostoru {name}",
@@ -146,24 +239,13 @@
         "empty": "Zatím nic neutraceno"
     },
     "machine": {
-        "states": {
-            "running": "Běží",
-            "stopped": "Zastaveno",
-            "error": "Chyba",
-            "archiving": "Archivuje se",
-            "archived": "Archivováno",
-            "restoring": "Obnovuje se",
-            "none": "Nespuštěno"
-        },
-        "notStarted": "Spustí se s prvním kolegou",
-        "restart": "Restartovat",
+        "notStarted": "Spustí se při prvním otevření aplikace",
         "restartConfirm": {
             "title": "Restartovat stroj?",
             "description": "Kolegové asi na minutu přestanou s tím, co dělají.",
             "confirm": "Restartovat"
         },
         "restarting": "Stroj se restartuje",
-        "summary": "{state}, disk {percent} %",
         "size": {
             "title": "Velikost stroje",
             "description": "Na čem běží {name}: paměť, procesory a disk.",
@@ -202,14 +284,15 @@
             "confirm": "Archivovat"
         },
         "restore": "Obnovit",
-        "delete": "Smazat",
         "deleteConfirm": {
             "title": "Smazat tento pracovní prostor?",
-            "description": "Jeho kolegové, soubory a konverzace se nenávratně smažou. Přidělený a neutracený kredit se vrátí do tvé rezervy.",
+            "description": "Jeho kolegové, soubory a konverzace se natrvalo smažou. Nevyužité kredity se vrátí do tvé rezervy.",
             "confirm": "Smazat"
         },
         "busy": "Počkej, až to doběhne",
-        "deleted": "{name}: smazáno"
+        "deleted": "{name}: smazáno",
+        "archived": "Archivováno: {name}. Máš volný pracovní prostor.",
+        "restoring": "Obnovuje se: {name}. Za pár minut bude zpět."
     },
     "credit": {
         "title": "Kredit",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, one {Nainstalován # kolega} few {Nainstalováni # kolegové} many {Nainstalováno # kolegy} other {Nainstalováno # kolegů}} do prostoru {name}"
         }
     },
-    "replays": {
-        "title": "Záznamy relací",
-        "label": "Nahrávat obrazovku"
-    },
     "proApps": {
         "title": "Aplikace Pro",
         "perMonth": "{amount} měsíčně",
@@ -1927,6 +2006,97 @@
         "label": "Zkušební · {days} d",
         "today": "Končí dnes",
         "tooltip": "Zkušební období zdarma, {days, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}. Před {date} nic nestrhneme. Otevřít Fakturaci."
+    },
+    "client": {
+        "more": "Další akce: {name}",
+        "opens": "Otevře {host}",
+        "archivedLine": "Archivovaný se nepočítá do tarifu.",
+        "restoreFirst": "Nejdřív obnov tento pracovní prostor",
+        "menu": {
+            "takeBack": "Odebrat kredity",
+            "restart": "Restartovat stroj",
+            "install": "Nainstalovat šablony",
+            "delete": "Smazat pracovní prostor"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Přidej kredity: {name}",
+                "line": "Jeho kolegové jsou pozastavení. S kredity se znovu rozběhnou.",
+                "info": "Kredity se přesunou z tvé rezervy ke klientovi. Jeho kolegové je utrácejí za AI a placená data. Zbytek si můžeš kdykoli vzít zpět."
+            },
+            "machine": {
+                "title": "Stroj neběží: {name}",
+                "line": "Jeho kolegové nemůžou běžet. Restart zachová soubory i chaty.",
+                "restart": "Restartovat stroj",
+                "support": "Kontaktovat podporu",
+                "restarting": "Restartuje se, asi minuta"
+            },
+            "archived": {
+                "title": "{state, select, archiving {Archivuje se: {name}} restoring {Obnovuje se: {name}} suspended {{name}: pozastaveno} other {{name}: archivováno}}",
+                "line": "Jeho lidé se nedostanou dovnitř a kolegové stojí. Kolegové a soubory zůstávají.",
+                "restore": "Obnovit {name}",
+                "note": "Obnovení využije jeden z tvých pracovních prostorů a trvá pár minut."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Zatím žádný kolega} one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+            "machine": "{state, select, running {Stroj běží} error {Stroj neběží} none {Stroj nespuštěn} archived {Stroj archivován} archiving {Stroj se archivuje} restoring {Stroj se obnovuje} other {Stroj zastaven}}",
+            "machineDisk": "{state, select, running {Stroj běží · disk {percent} %} error {Stroj neběží · disk {percent} %} none {Stroj nespuštěn} archived {Stroj archivován · disk {percent} %} archiving {Stroj se archivuje · disk {percent} %} restoring {Stroj se obnovuje · disk {percent} %} other {Stroj zastaven · disk {percent} %}}"
+        },
+        "credits": {
+            "added": "{count, plural, one {Přidán # kredit: {name}.} few {Přidány # kredity: {name}.} many {Přidáno # kreditu: {name}.} other {Přidáno # kreditů: {name}.}}",
+            "trial": "Kredity Rerun se otevřou se spuštěním tarifu. Do té doby jeho kolegové běží na vlastním Claude nebo ChatGPT, případně na tvém klíči OpenRouter.",
+            "ownAi": "Žádné přidělené kredity: kolegové běží na vlastní AI.",
+            "paused": "Kolegové jsou pozastavení",
+            "none": "Zatím žádné kredity",
+            "unspent": "Zatím neutraceno",
+            "daysLeft": "{days, plural, =0 {Zbývá méně než den} one {Zbývá asi # den} few {Zbývají asi # dny} many {Zbývá asi # dne} other {Zbývá asi # dní}}"
+        },
+        "usage": "Využití",
+        "people": {
+            "title": "Lidé",
+            "rerunRoles": "Role od Rerun",
+            "yourRoles": "Tvoje role",
+            "inviteRole": "Nastaveno při odeslání pozvánky"
+        },
+        "profile": {
+            "pick": "Profil pro {section}",
+            "default": "{name} · Výchozí",
+            "custom": "Vlastní",
+            "customHint": "Změněno jen pro tohoto klienta",
+            "customLine": "Vlastní · změněno jen pro tohoto klienta",
+            "only": "Profil {profile} · používá ho jen tento klient",
+            "shared": "Profil {profile} · používají ho také: {clients}",
+            "sharedMore": "Profil {profile} · používají ho také: {clients} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}",
+            "edit": "Upravit {name}",
+            "use": "Použít tento profil"
+        },
+        "ai": {
+            "title": "Modely AI",
+            "trial": "{line} · Kredity Rerun se odemknou se spuštěním tarifu",
+            "ownKeyPays": "Vlastní klíč OpenRouter",
+            "own": "Vlastní modely",
+            "ownHint": "Vyber úrovně a měsíční strop jen pro tohoto klienta",
+            "setKey": "Přidat klíč",
+            "changeKey": "Změnit"
+        },
+        "access": {
+            "title": "Přístup"
+        },
+        "privacy": {
+            "title": "Soukromí",
+            "line": "Kteří poskytovatelé AI smí dostat to, co píšou jeho lidé a kolegové, a které funkce AI může používat.",
+            "useDefaults": "Použít výchozí nastavení",
+            "summary": "{region, select, eu {Konverzace zůstávají u poskytovatelů AI v Evropě} us {Konverzace zůstávají u poskytovatelů AI ve Spojených státech} other {Konverzace mohou jít k poskytovatelům AI kdekoli na světě}} · {on, plural, =0 {funkce AI vypnuté} other {zapnuto {on} z {total} funkcí AI}}",
+            "summaryAll": "{region, select, eu {Konverzace zůstávají u poskytovatelů AI v Evropě} us {Konverzace zůstávají u poskytovatelů AI ve Spojených státech} other {Konverzace mohou jít k poskytovatelům AI kdekoli na světě}} · všechny funkce AI zapnuté"
+        },
+        "replays": {
+            "title": "Záznamy relací",
+            "label": "Nahrávat, co jeho lidé dělají v aplikaci",
+            "on": "Každá relace se nahrává, aby šla přehrát",
+            "off": "Jejich obrazovka se nenahrává"
+        },
+        "notReady": "Pracovní prostor není hotový"
     },
     "newClient": {
         "title": "Nový klient",

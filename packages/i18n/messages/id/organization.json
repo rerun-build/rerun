@@ -54,22 +54,136 @@
         "restoring": "Memulihkan",
         "provisioning": "Menyiapkan",
         "outOfCredit": "Kredit habis",
-        "suspended": "Ditangguhkan",
-        "waitingAdmin": "Menunggu admin"
+        "suspended": "Ditangguhkan"
     },
     "workspaces": {
         "title": "Workspace",
-        "count": "{count} dari {max}",
         "new": "Workspace baru",
         "limitReached": "{max, plural, other {Organisasi Anda dibatasi # workspace}}",
-        "limitReachedTrial": "{max, plural, other {Uji coba gratis memuat # workspace}}. Bayar sekarang di Penagihan untuk membuka yang lain.",
-        "search": "Cari workspace",
-        "noMatch": "Tidak cocok: “{query}”",
+        "search": "Cari klien",
+        "noMatch": "Tak ada klien “{query}”.",
         "showMore": "Selengkapnya",
         "board": "{count, plural, other {Papan {name}, # coworker}}",
-        "credit": "{count, plural, other {{amount} kredit, {runway}}}",
         "unnamed": "Workspace tanpa nama",
-        "ownAi": "AI sendiri · tanpa kredit"
+        "info": "Satu workspace klien adalah satu klien: mesin, orang, coworker, dan kreditnya sendiri, dengan merek Anda. Masing-masing dihitung dalam paket sampai Anda mengarsipkannya.",
+        "lead": {
+            "empty": "Tiap klien mendapat workspace sendiri, dengan merek Anda.",
+            "trial": "Klien uji coba Anda. Uji coba gratis sampai {date}.",
+            "paying": "{count, plural, other {# klien}}, {live} aktif dengan merek Anda."
+        },
+        "used": "{max, plural, other {{taken} dari # workspace terpakai}}",
+        "moreFor": "Lainnya untuk {name}",
+        "filters": {
+            "label": "Filter menurut status",
+            "all": "Semua",
+            "needs": "Perlu Anda",
+            "setup": "Disiapkan",
+            "live": "Aktif",
+            "archived": "Diarsipkan"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Tidak ada klien di sini",
+                "line": "Klien yang diarsipkan ada di Diarsipkan."
+            },
+            "needs": {
+                "title": "Tidak ada yang perlu Anda",
+                "line": "Klien yang kehabisan kredit, bermasalah pada mesin atau disk, atau undangannya perlu dikirim ulang muncul di sini."
+            },
+            "setup": {
+                "title": "Semua klien aktif",
+                "line": "Klien baru tampil di sini sampai adminnya bergabung dan punya coworker pertama."
+            },
+            "live": {
+                "title": "Belum ada klien aktif",
+                "line": "Klien aktif setelah adminnya bergabung dan punya coworker."
+            },
+            "archived": {
+                "title": "Tidak ada klien diarsipkan",
+                "line": "Arsipkan klien untuk membebaskan workspace-nya. Datanya tetap ada dan bisa dipulihkan."
+            }
+        },
+        "line": {
+            "expired": "Undangan ke {email} kedaluwarsa",
+            "waiting": "Menunggu {email} bergabung",
+            "machine": "Menyiapkan mesinnya",
+            "noAdmin": "Belum ada admin diundang",
+            "noCoworker": "Belum ada coworker",
+            "archived": "Datanya disimpan",
+            "archiving": "Coworker-nya sedang berhenti",
+            "restoring": "Kembali dalam beberapa menit",
+            "suspended": "Orang-orangnya tidak bisa masuk",
+            "ownAi": "{people, plural, other {# orang}} · Berjalan di AI mereka sendiri",
+            "unspent": "{people, plural, other {# orang}} · {count, plural, other {{amount} kredit}}, belum ada yang terpakai bulan ini",
+            "lasts": "{people, plural, other {# orang}} · {count, plural, other {{amount} kredit}}, {days, plural, other {sekitar # hari lagi}}",
+            "long": "{people, plural, other {# orang}} · {count, plural, other {{amount} kredit}}, cukup berbulan-bulan"
+        },
+        "menu": {
+            "details": "Lihat detail",
+            "open": "Buka workspace",
+            "resend": "Kirim ulang undangan",
+            "copyLink": "Salin link undangan",
+            "addCredits": "Tambah kredit",
+            "machine": "Lihat mesin",
+            "archive": "Arsipkan",
+            "restore": "Pulihkan"
+        },
+        "limit": {
+            "trial": "Uji coba Anda memuat 1 workspace klien.",
+            "trialLine": "Atau tunggu: semua {count} terbuka pada {date}.",
+            "trialLineShort": "Atau tunggu: yang lain terbuka pada {date}.",
+            "payNow": "{count, plural, =1 {Bayar sekarang untuk membukanya} other {Bayar sekarang untuk membuka semua #}}",
+            "payNowShort": "Bayar sekarang",
+            "member": "Semua workspace Anda terpakai. Minta admin menambah satu.",
+            "archive": "Arsipkan klien untuk membebaskan workspace-nya."
+        },
+        "first": {
+            "title": "Siapkan klien pertama Anda",
+            "line": "Siapkan satu workspace klien dan lihat dengan merek Anda.",
+            "lineTrial": "Siapkan satu workspace klien dan lihat dengan merek Anda. Uji coba gratis {days} hari dimulai di sana.",
+            "action": "Buat klien",
+            "actionTrial": "Buat klien uji coba",
+            "note": "Kami minta kartu saat itu, dan tidak menagih apa pun selama {days} hari.",
+            "ghost": "Klien pertama Anda",
+            "ghostLine": "Coworker, orang, dan kreditnya tampil di sini."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} menunggu kartu Anda",
+                "line": "Uji coba gratis {days} hari dimulai setelah kartu ditambahkan.",
+                "action": "Tambah kartu"
+            },
+            "payment": {
+                "title": "{name} menunggu pembayaran Anda",
+                "line": "Kartu ini sudah pernah dapat uji coba gratis: bulan pertama dibayar hari ini.",
+                "action": "Bayar bulan pertama"
+            },
+            "retry": {
+                "title": "{name} belum dibuat",
+                "line": "Paket Anda sudah dimulai, tetapi workspace-nya tidak dapat dibuat.",
+                "action": "Buat {name}",
+                "done": "{name} sudah siap."
+            }
+        },
+        "golive": {
+            "title": "Aktifkan {name}",
+            "trial": "Gratis sampai {date}. Aktif setelah adminnya bergabung.",
+            "line": "Aktif setelah adminnya bergabung dan punya coworker.",
+            "machine": "Mesinnya menyala saat aplikasinya pertama kali dibuka.",
+            "created": "{count, plural, =0 {Workspace dibuat} other {Workspace dibuat dengan # coworker}}",
+            "credits": "{amount} kredit ditambahkan",
+            "creditsMissing": "Kredit ditambahkan",
+            "invited": "{email} sudah menerima undangan",
+            "expired": "Undangan {email} kedaluwarsa",
+            "joins": "Adminnya bergabung",
+            "joined": "Adminnya sudah bergabung",
+            "coworker": "Coworker pertama direkrut",
+            "invite": "Undang adminnya",
+            "open": "Buka {name}",
+            "done": "Selesai",
+            "progress": "{done} dari {total} menuju aktif"
+        },
+        "opening": "Masih membuka {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Tidak ada mesin kosong di sini",
         "regionsFull": "Belum ada wilayah dengan mesin kosong"
     },
-    "detail": {
-        "open": "Buka",
-        "more": "Lainnya",
-        "notReady": "Workspace ini belum siap",
-        "archived": "Pulihkan workspace ini dulu",
-        "people": "Orang",
-        "usage": "Penggunaan",
-        "status": "Status",
-        "machine": "Mesin",
-        "admin": "Admin",
-        "noAdmin": "Belum ada",
-        "paused": "Coworker dijeda",
-        "noCredit": "Belum ada kredit",
-        "unspent": "Belum terpakai",
-        "daysLeft": "{days, plural, =0 {Tersisa kurang dari sehari} other {Tersisa sekitar # hari}}",
-        "ownAi": "Tanpa kredit: coworker berjalan dengan AI mereka sendiri.",
-        "installTemplate": "Instal template"
-    },
     "people": {
         "you": "Anda",
         "unknown": "Pengguna tidak dikenal",
@@ -108,13 +204,10 @@
         "pending": "Diundang",
         "revoke": "Batalkan undangan {email}",
         "lastAdmin": "Workspace harus punya minimal satu admin",
-        "lastOwner": "Organisasi harus punya minimal satu pemilik",
-        "self": "Pemilik lain bisa mengubah peran Anda",
         "empty": "Belum ada yang bergabung",
         "removeConfirm": {
             "title": "Keluarkan {name}?",
             "workspace": "Mereka kehilangan akses ke workspace ini.",
-            "team": "Mereka kehilangan akses ke konsol ini dan semua workspace.",
             "confirm": "Keluarkan"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Batalkan undangan",
             "keep": "Pertahankan"
         },
-        "resent": "Undangan dikirim ke {email}",
-        "linkCopied": "Link disalin"
+        "resent": "Undangan dikirim ulang ke {email}. Berlaku 7 hari.",
+        "linkCopied": "Link undangan disalin."
     },
     "invite": {
         "workspaceTitle": "Undang ke {name}",
@@ -146,24 +239,13 @@
         "empty": "Belum ada pemakaian"
     },
     "machine": {
-        "states": {
-            "running": "Berjalan",
-            "stopped": "Berhenti",
-            "error": "Kesalahan",
-            "archiving": "Mengarsipkan",
-            "archived": "Diarsipkan",
-            "restoring": "Memulihkan",
-            "none": "Belum mulai"
-        },
-        "notStarted": "Mulai bersama coworker pertama",
-        "restart": "Mulai ulang",
+        "notStarted": "Menyala saat aplikasinya pertama kali dibuka",
         "restartConfirm": {
             "title": "Mulai ulang mesin?",
             "description": "Coworker berhenti sekitar satu menit.",
             "confirm": "Mulai ulang"
         },
         "restarting": "Mesin sedang dimulai ulang",
-        "summary": "{state}, disk {percent}%",
         "size": {
             "title": "Ukuran mesin",
             "description": "Tempat {name} berjalan: memori, prosesor, dan disk.",
@@ -202,14 +284,15 @@
             "confirm": "Arsipkan"
         },
         "restore": "Pulihkan",
-        "delete": "Hapus",
         "deleteConfirm": {
             "title": "Hapus workspace ini?",
-            "description": "Coworker, file, dan percakapan dihapus permanen. Kredit yang belum terpakai kembali ke cadangan Anda.",
+            "description": "Coworker, file, dan percakapannya dihapus permanen. Kredit yang Anda berikan dan belum terpakai kembali ke cadangan Anda.",
             "confirm": "Hapus"
         },
         "busy": "Tunggu sampai selesai",
-        "deleted": "{name} dihapus"
+        "deleted": "{name} dihapus",
+        "archived": "{name} diarsipkan. Anda punya workspace kosong.",
+        "restoring": "Memulihkan {name}. Kembali dalam beberapa menit."
     },
     "credit": {
         "title": "Kredit",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, other {# coworker diinstal}} di {name}"
         }
     },
-    "replays": {
-        "title": "Rekaman sesi",
-        "label": "Rekam layar"
-    },
     "proApps": {
         "title": "Aplikasi Pro",
         "perMonth": "{amount} per bulan",
@@ -1927,6 +2006,97 @@
         "label": "Uji coba · {days}h",
         "today": "Berakhir hari ini",
         "tooltip": "Uji coba gratis, {days, plural, other {sisa # hari}}. Tidak ada yang ditagih sebelum {date}. Buka Penagihan."
+    },
+    "client": {
+        "more": "Tindakan lain untuk {name}",
+        "opens": "Membuka {host}",
+        "archivedLine": "Tidak dihitung dalam paket selama diarsipkan.",
+        "restoreFirst": "Pulihkan workspace ini dulu",
+        "menu": {
+            "takeBack": "Tarik kredit",
+            "restart": "Mulai ulang mesin",
+            "install": "Pasang template",
+            "delete": "Hapus workspace"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Tambah kredit untuk {name}",
+                "line": "Coworker-nya dijeda. Jalan lagi setelah ada kredit.",
+                "info": "Kredit pindah dari cadangan ke klien ini. Coworker-nya memakainya untuk AI dan data berbayar. Sisanya bisa ditarik kapan saja."
+            },
+            "machine": {
+                "title": "Mesin {name} mati",
+                "line": "Coworker-nya tidak bisa berjalan. Mulai ulang tetap menyimpan file dan chat.",
+                "restart": "Mulai ulang mesin",
+                "support": "Hubungi dukungan",
+                "restarting": "Memulai ulang, sekitar satu menit"
+            },
+            "archived": {
+                "title": "{state, select, archiving {Mengarsipkan {name}} restoring {Memulihkan {name}} suspended {{name} ditangguhkan} other {{name} diarsipkan}}",
+                "line": "Orang-orangnya tidak bisa masuk dan coworker-nya dihentikan. Coworker dan file tetap disimpan.",
+                "restore": "Pulihkan {name}",
+                "note": "Memulihkan memakai satu workspace Anda dan butuh beberapa menit."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Belum ada coworker} other {# coworker}}",
+            "machine": "{state, select, running {Mesin berjalan} error {Mesin mati} none {Mesin belum dimulai} archived {Mesin diarsipkan} archiving {Mesin sedang diarsipkan} restoring {Mesin sedang dipulihkan} other {Mesin berhenti}}",
+            "machineDisk": "{state, select, running {Mesin berjalan · disk {percent}%} error {Mesin mati · disk {percent}%} none {Mesin belum dimulai} archived {Mesin diarsipkan · disk {percent}%} archiving {Mesin sedang diarsipkan · disk {percent}%} restoring {Mesin sedang dipulihkan · disk {percent}%} other {Mesin berhenti · disk {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, other {# kredit ditambahkan ke {name}.}}",
+            "trial": "Kredit Rerun terbuka saat paket Anda dimulai. Sampai saat itu, coworker-nya berjalan dengan Claude atau ChatGPT sendiri, atau kunci OpenRouter Anda.",
+            "ownAi": "Tidak diberi kredit: coworker-nya berjalan di AI mereka sendiri.",
+            "paused": "Coworker dijeda",
+            "none": "Belum ada kredit",
+            "unspent": "Belum terpakai",
+            "daysLeft": "{days, plural, =0 {Kurang dari sehari} other {Sekitar # hari lagi}}"
+        },
+        "usage": "Penggunaan",
+        "people": {
+            "title": "Orang",
+            "rerunRoles": "Peran Rerun",
+            "yourRoles": "Peran Anda",
+            "inviteRole": "Ditentukan saat undangan dikirim"
+        },
+        "profile": {
+            "pick": "Profil untuk {section}",
+            "default": "{name} · Default",
+            "custom": "Kustom",
+            "customHint": "Diubah hanya untuk klien ini",
+            "customLine": "Kustom · diubah hanya untuk klien ini",
+            "only": "Profil {profile} · hanya klien ini yang memakai",
+            "shared": "Profil {profile} · dipakai juga oleh {clients}",
+            "sharedMore": "Profil {profile} · dipakai juga oleh {clients} dan {count, plural, other {# lagi}}",
+            "edit": "Edit {name}",
+            "use": "Pakai profil ini"
+        },
+        "ai": {
+            "title": "Model AI",
+            "trial": "{line} · Kredit Rerun terbuka saat paket dimulai",
+            "ownKeyPays": "Kunci OpenRouter sendiri",
+            "own": "Model sendiri",
+            "ownHint": "Pilih level dan batas bulanan khusus klien ini",
+            "setKey": "Tambah kunci",
+            "changeKey": "Ubah"
+        },
+        "access": {
+            "title": "Akses"
+        },
+        "privacy": {
+            "title": "Privasi",
+            "line": "Penyedia AI mana yang boleh menerima tulisan orang dan coworker, dan fitur AI apa yang bisa dipakai.",
+            "useDefaults": "Gunakan default Anda",
+            "summary": "{region, select, eu {Percakapan tetap di penyedia AI di Eropa} us {Percakapan tetap di penyedia AI di Amerika Serikat} other {Percakapan bisa ke penyedia AI di mana saja di dunia}} · {on, plural, =0 {fitur AI mati} other {{on} dari {total} fitur AI aktif}}",
+            "summaryAll": "{region, select, eu {Percakapan tetap di penyedia AI di Eropa} us {Percakapan tetap di penyedia AI di Amerika Serikat} other {Percakapan bisa ke penyedia AI di mana saja di dunia}} · semua fitur AI aktif"
+        },
+        "replays": {
+            "title": "Rekaman sesi",
+            "label": "Rekam aktivitas orang di aplikasi",
+            "on": "Tiap sesi direkam agar bisa diputar ulang",
+            "off": "Layar mereka tidak direkam"
+        },
+        "notReady": "Workspace ini belum siap"
     },
     "newClient": {
         "title": "Klien baru",

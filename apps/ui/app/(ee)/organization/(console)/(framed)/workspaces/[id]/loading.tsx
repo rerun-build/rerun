@@ -1,7 +1,7 @@
 'use client'
 
-import { WorkspaceDetailSkeleton } from '@/ee/components/organization/WorkspaceDetailView'
+import { ClientSkeleton } from '@/ee/components/organization/client/ClientSkeleton'
 
 export default function WorkspaceLoading() {
-    return <WorkspaceDetailSkeleton />
+    return <ClientSkeleton />
 }

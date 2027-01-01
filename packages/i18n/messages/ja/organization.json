@@ -53,23 +53,137 @@
         "archiving": "アーカイブ中",
         "restoring": "復元中",
         "provisioning": "準備中",
-        "outOfCredit": "クレジット不足",
-        "suspended": "停止中",
-        "waitingAdmin": "管理者の対応待ち"
+        "outOfCredit": "クレジット切れ",
+        "suspended": "停止中"
     },
     "workspaces": {
         "title": "ワークスペース",
-        "count": "{count}/{max}",
         "new": "新しいワークスペース",
         "limitReached": "{max, plural, other {この組織のワークスペースは#件までです}}",
-        "limitReachedTrial": "{max, plural, other {無料トライアルで使えるワークスペースは#件までです}}。ほかを開くには、請求から今すぐ支払ってください。",
-        "search": "ワークスペースを検索",
-        "noMatch": "「{query}」に一致するワークスペースはありません",
+        "search": "クライアントを検索",
+        "noMatch": "「{query}」に一致するクライアントはありません。",
         "showMore": "さらに表示",
         "board": "{count, plural, other {{name}のボード、コワーカー#人}}",
-        "credit": "{count, plural, other {{amount}クレジット、{runway}}}",
         "unnamed": "無題のワークスペース",
-        "ownAi": "独自のAI · クレジット付与なし"
+        "info": "クライアントワークスペース1件がクライアント1社です。専用のマシン、メンバー、コワーカー、クレジットを持ち、お客様のブランドで提供されます。アーカイブするまで各ワークスペースはプランの数に含まれます。",
+        "lead": {
+            "empty": "各クライアントに、お客様のブランドの専用ワークスペースがあります。",
+            "trial": "テストクライアント。{date}まで無料トライアルです。",
+            "paying": "{count, plural, other {クライアント#件}}、{live}件がお客様のブランドで稼働中です。"
+        },
+        "used": "{max, plural, other {ワークスペース#件中{taken}件を使用中}}",
+        "moreFor": "{name}のその他の操作",
+        "filters": {
+            "label": "ステータスで絞り込む",
+            "all": "すべて",
+            "needs": "要対応",
+            "setup": "設定中",
+            "live": "稼働中",
+            "archived": "アーカイブ済み"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "クライアントはありません",
+                "line": "アーカイブしたクライアントは「アーカイブ済み」にあります。"
+            },
+            "needs": {
+                "title": "要対応はありません",
+                "line": "クレジット切れ、マシンやディスクの問題、再送が必要な招待があるクライアントがここに表示されます。"
+            },
+            "setup": {
+                "title": "すべてのクライアントが稼働中です",
+                "line": "管理者が参加し最初のコワーカーができるまで、新規クライアントはここに表示されます。"
+            },
+            "live": {
+                "title": "稼働中のクライアントはまだありません",
+                "line": "管理者が参加しコワーカーがいるとクライアントは稼働中になります。"
+            },
+            "archived": {
+                "title": "アーカイブしたクライアントはありません",
+                "line": "クライアントをアーカイブするとワークスペースが空きます。データは保持され、復元できます。"
+            }
+        },
+        "line": {
+            "expired": "{email}への招待は期限切れです",
+            "waiting": "{email}の参加を待っています",
+            "machine": "マシンを設定中",
+            "noAdmin": "管理者は未招待です",
+            "noCoworker": "コワーカーはまだいません",
+            "archived": "データは保持されます",
+            "archiving": "コワーカーを停止中",
+            "restoring": "数分で復帰します",
+            "suspended": "メンバーはアクセスできません",
+            "ownAi": "{people, plural, other {#人}} · 自社のAIで実行",
+            "unspent": "{people, plural, other {#人}} · {count, plural, other {{amount}クレジット}}、今月の使用なし",
+            "lasts": "{people, plural, other {#人}} · {count, plural, other {{amount}クレジット}}、{days, plural, other {残り約#日}}",
+            "long": "{people, plural, other {#人}} · {count, plural, other {{amount}クレジット}}、数か月分"
+        },
+        "menu": {
+            "details": "詳細を見る",
+            "open": "ワークスペースを開く",
+            "resend": "招待を再送",
+            "copyLink": "招待リンクをコピー",
+            "addCredits": "クレジットを追加",
+            "machine": "マシンを見る",
+            "archive": "アーカイブ",
+            "restore": "復元"
+        },
+        "limit": {
+            "trial": "トライアルにはクライアントワークスペースが1件含まれます。",
+            "trialLine": "または待つ：{date}に{count}件すべてが利用可能になります。",
+            "trialLineShort": "または待つ：残りは{date}に利用可能になります。",
+            "payNow": "{count, plural, other {今すぐ支払って#件すべてを利用}}",
+            "payNowShort": "今すぐ支払う",
+            "member": "ワークスペースはすべて使用中です。管理者に追加を依頼してください。",
+            "archive": "クライアントをアーカイブするとワークスペースが空きます。"
+        },
+        "first": {
+            "title": "最初のクライアントを設定",
+            "line": "クライアントワークスペースを1件設定して、自社ブランドでの表示を確認します。",
+            "lineTrial": "クライアントワークスペースを1件設定して、自社ブランドでの表示を確認します。{days}日間の無料トライアルはここから始まります。",
+            "action": "クライアントを作成",
+            "actionTrial": "テストクライアントを作成",
+            "note": "その際にカードを登録いただきますが、{days}日間は請求されません。",
+            "ghost": "最初のクライアント",
+            "ghostLine": "コワーカー、メンバー、クレジットがここに表示されます。"
+        },
+        "waiting": {
+            "card": {
+                "title": "{name}はカードを待っています",
+                "line": "追加すると{days}日間の無料トライアルが始まります。",
+                "action": "カードを追加"
+            },
+            "payment": {
+                "title": "{name}は支払いを待っています",
+                "line": "このカードは無料トライアル利用済みです。初月分は本日のお支払いです。",
+                "action": "初月分を支払う"
+            },
+            "retry": {
+                "title": "{name}はまだ作成されていません",
+                "line": "プランは開始しましたが、ワークスペースを作成できませんでした。",
+                "action": "{name}を作成",
+                "done": "{name}の準備ができました。"
+            }
+        },
+        "golive": {
+            "title": "{name}を稼働させる",
+            "trial": "{date}まで無料。管理者が参加すると稼働します。",
+            "line": "管理者が参加しコワーカーがいると稼働します。",
+            "machine": "アプリが初めて開かれたときにマシンが起動します。",
+            "created": "{count, plural, =0 {ワークスペースを作成しました} other {コワーカー#人のワークスペースを作成しました}}",
+            "credits": "{amount}クレジットを追加しました",
+            "creditsMissing": "クレジットを追加しました",
+            "invited": "{email}に招待を送りました",
+            "expired": "{email}の招待は期限切れです",
+            "joins": "管理者の参加",
+            "joined": "管理者が参加しました",
+            "coworker": "最初のコワーカーを雇用しました",
+            "invite": "管理者を招待",
+            "open": "{name}を開く",
+            "done": "完了",
+            "progress": "稼働まで{total}件中{done}件"
+        },
+        "opening": "{name}を開いています…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "現在ここに空いているマシンはありません",
         "regionsFull": "現在、空いているマシンがあるリージョンはありません"
     },
-    "detail": {
-        "open": "開く",
-        "more": "その他",
-        "notReady": "このワークスペースはまだ準備ができていません",
-        "archived": "先にこのワークスペースを復元してください",
-        "people": "メンバー",
-        "usage": "使用量",
-        "status": "ステータス",
-        "machine": "マシン",
-        "admin": "管理者",
-        "noAdmin": "まだいません",
-        "paused": "コワーカーは一時停止中です",
-        "noCredit": "クレジットはまだありません",
-        "unspent": "まだ使用していません",
-        "daysLeft": "{days, plural, =0 {残り1日未満} other {残り約#日}}",
-        "ownAi": "クレジット付与なし：コワーカーはクライアント自身のAIで動きます。",
-        "installTemplate": "テンプレートをインストール"
-    },
     "people": {
         "you": "あなた",
         "unknown": "不明なユーザー",
@@ -108,13 +204,10 @@
         "pending": "招待済み",
         "revoke": "{email}への招待を取り消す",
         "lastAdmin": "ワークスペースには少なくとも1人の管理者が必要です",
-        "lastOwner": "組織には少なくとも1人のオーナーが必要です",
-        "self": "あなたのロールは別のオーナーが変更できます",
         "empty": "まだ誰も参加していません",
         "removeConfirm": {
             "title": "{name}を削除しますか？",
             "workspace": "このワークスペースにアクセスできなくなります。",
-            "team": "このコンソールとすべてのワークスペースにアクセスできなくなります。",
             "confirm": "削除"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "招待を取り消す",
             "keep": "残す"
         },
-        "resent": "{email}に招待を送りました",
-        "linkCopied": "リンクをコピーしました"
+        "resent": "{email}に招待を再送しました。7日間有効です。",
+        "linkCopied": "招待リンクをコピーしました。"
     },
     "invite": {
         "workspaceTitle": "{name}に招待",
@@ -146,24 +239,13 @@
         "empty": "まだ使用していません"
     },
     "machine": {
-        "states": {
-            "running": "稼働中",
-            "stopped": "停止",
-            "error": "エラー",
-            "archiving": "アーカイブ中",
-            "archived": "アーカイブ済み",
-            "restoring": "復元中",
-            "none": "未起動"
-        },
-        "notStarted": "最初のコワーカーとともに起動します",
-        "restart": "再起動",
+        "notStarted": "アプリが初めて開かれたときに起動します",
         "restartConfirm": {
             "title": "マシンを再起動しますか？",
             "description": "コワーカーは約1分間、作業を中断します。",
             "confirm": "再起動"
         },
         "restarting": "マシンを再起動しています",
-        "summary": "{state}、ディスク{percent}%",
         "size": {
             "title": "マシンサイズ",
             "description": "{name}が動くマシン：メモリ、プロセッサ、ディスク。",
@@ -202,14 +284,15 @@
             "confirm": "アーカイブ"
         },
         "restore": "復元",
-        "delete": "削除",
         "deleteConfirm": {
             "title": "このワークスペースを削除しますか？",
-            "description": "コワーカー、ファイル、会話は完全に消去されます。付与したクレジットのうち未使用の分は、予備に戻ります。",
+            "description": "コワーカー、ファイル、会話は完全に削除されます。付与した未使用のクレジットは予備に戻ります。",
             "confirm": "削除"
         },
         "busy": "完了するまでお待ちください",
-        "deleted": "{name}を削除しました"
+        "deleted": "{name}を削除しました",
+        "archived": "{name}をアーカイブしました。空きワークスペースがあります。",
+        "restoring": "{name}を復元中です。数分で利用できます。"
     },
     "credit": {
         "title": "クレジット",
@@ -1592,10 +1675,6 @@
             "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}"
         }
     },
-    "replays": {
-        "title": "セッションリプレイ",
-        "label": "画面を記録"
-    },
     "proApps": {
         "title": "Proアプリ",
         "perMonth": "月額{amount}",
@@ -1927,6 +2006,97 @@
         "label": "トライアル · {days}日",
         "today": "今日終了",
         "tooltip": "無料トライアル、{days, plural, other {残り#日}}。{date}まで請求はありません。請求を開きます。"
+    },
+    "client": {
+        "more": "{name}のその他の操作",
+        "opens": "{host}を開きます",
+        "archivedLine": "アーカイブ中はプランの数に含まれません。",
+        "restoreFirst": "先にこのワークスペースを復元してください",
+        "menu": {
+            "takeBack": "クレジットを回収",
+            "restart": "マシンを再起動",
+            "install": "テンプレートをインストール",
+            "delete": "ワークスペースを削除"
+        },
+        "tasks": {
+            "credits": {
+                "title": "{name}にクレジットを追加",
+                "line": "コワーカーは一時停止中です。クレジットがあれば再開します。",
+                "info": "予備からこのクライアントにクレジットを移します。コワーカーはAIと有料データに使います。残りはいつでも回収できます。"
+            },
+            "machine": {
+                "title": "{name}のマシンが停止しています",
+                "line": "コワーカーは実行できません。再起動してもファイルとチャットは残ります。",
+                "restart": "マシンを再起動",
+                "support": "サポートに連絡",
+                "restarting": "再起動中、約1分"
+            },
+            "archived": {
+                "title": "{state, select, archiving {{name}をアーカイブ中} restoring {{name}を復元中} suspended {{name}は停止中です} other {{name}はアーカイブ済みです}}",
+                "line": "メンバーはアクセスできず、コワーカーは停止しています。コワーカーとファイルは保持されます。",
+                "restore": "{name}を復元",
+                "note": "復元はワークスペース枠を1つ使い、数分かかります。"
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {コワーカーはまだいません} other {コワーカー#人}}",
+            "machine": "{state, select, running {マシン稼働中} error {マシン停止（障害）} none {マシン未起動} archived {マシンはアーカイブ済み} archiving {マシンをアーカイブ中} restoring {マシンを復元中} other {マシン停止中}}",
+            "machineDisk": "{state, select, running {マシン稼働中 · ディスク{percent}%} error {マシン停止（障害） · ディスク{percent}%} none {マシン未起動} archived {マシンはアーカイブ済み · ディスク{percent}%} archiving {マシンをアーカイブ中 · ディスク{percent}%} restoring {マシンを復元中 · ディスク{percent}%} other {マシン停止中 · ディスク{percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, other {{name}に#クレジットを追加しました。}}",
+            "trial": "Rerunクレジットはプラン開始時に使えるようになります。それまで、コワーカーは自身のClaudeかChatGPT、またはOpenRouterキーで実行します。",
+            "ownAi": "クレジット未付与：コワーカーは自社のAIで実行します。",
+            "paused": "コワーカーは一時停止中",
+            "none": "クレジットはまだありません",
+            "unspent": "未使用",
+            "daysLeft": "{days, plural, =0 {残り1日未満} other {残り約#日}}"
+        },
+        "usage": "使用状況",
+        "people": {
+            "title": "メンバー",
+            "rerunRoles": "Rerunのロール",
+            "yourRoles": "自社ロール",
+            "inviteRole": "招待送信時に設定"
+        },
+        "profile": {
+            "pick": "{section}のプロファイル",
+            "default": "{name} · デフォルト",
+            "custom": "カスタム",
+            "customHint": "このクライアントのみ変更",
+            "customLine": "カスタム · このクライアントのみ変更",
+            "only": "{profile}プロファイル · このクライアントのみ使用",
+            "shared": "{profile}プロファイル · {clients}も使用",
+            "sharedMore": "{profile}プロファイル · {clients}ほか{count, plural, other {#件}}も使用",
+            "edit": "{name}を編集",
+            "use": "このプロファイルを使う"
+        },
+        "ai": {
+            "title": "AIモデル",
+            "trial": "{line} · Rerunクレジットはプラン開始時に使えます",
+            "ownKeyPays": "独自のOpenRouterキー",
+            "own": "独自のモデル",
+            "ownHint": "このクライアントのみのレベルと月間上限を選択",
+            "setKey": "キーを追加",
+            "changeKey": "変更"
+        },
+        "access": {
+            "title": "アクセス"
+        },
+        "privacy": {
+            "title": "プライバシー",
+            "line": "メンバーやコワーカーが書く内容を受け取れるAIプロバイダーと、使えるAI機能。",
+            "useDefaults": "デフォルトを使う",
+            "summary": "{region, select, eu {会話は欧州のAIプロバイダーにのみ送られます} us {会話は米国のAIプロバイダーにのみ送られます} other {会話は世界中のAIプロバイダーに送られる場合があります}} · {on, plural, =0 {AI機能はオフ} other {AI機能{total}件中{on}件がオン}}",
+            "summaryAll": "{region, select, eu {会話は欧州のAIプロバイダーにのみ送られます} us {会話は米国のAIプロバイダーにのみ送られます} other {会話は世界中のAIプロバイダーに送られる場合があります}} · AI機能すべてオン"
+        },
+        "replays": {
+            "title": "セッションリプレイ",
+            "label": "メンバーのアプリ操作を記録する",
+            "on": "各セッションが記録され、再生できます",
+            "off": "画面は記録されません"
+        },
+        "notReady": "このワークスペースはまだ準備できていません"
     },
     "newClient": {
         "title": "新しいクライアント",

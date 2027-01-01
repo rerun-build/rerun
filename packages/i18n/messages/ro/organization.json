@@ -54,22 +54,136 @@
         "restoring": "Se restaurează",
         "provisioning": "Se configurează",
         "outOfCredit": "Fără credit",
-        "suspended": "Suspendat",
-        "waitingAdmin": "Își așteaptă administratorul"
+        "suspended": "Suspendat"
     },
     "workspaces": {
         "title": "Spații de lucru",
-        "count": "{count} din {max}",
         "new": "Spațiu de lucru nou",
         "limitReached": "{max, plural, one {Organizația este limitată la # spațiu de lucru} few {Organizația este limitată la # spații de lucru} other {Organizația este limitată la # de spații de lucru}}",
-        "limitReachedTrial": "{max, plural, one {Perioada de probă gratuită include # spațiu de lucru} few {Perioada de probă gratuită include # spații de lucru} other {Perioada de probă gratuită include # de spații de lucru}}. Plătiți acum din Facturare pentru a le deschide pe celelalte.",
-        "search": "Găsiți un spațiu de lucru",
-        "noMatch": "Niciun spațiu de lucru nu corespunde cu „{query}”",
+        "search": "Căutați un client",
+        "noMatch": "Niciun client pentru „{query}”.",
         "showMore": "Afișați mai multe",
         "board": "{count, plural, one {Panoul pentru {name}, # coworker} few {Panoul pentru {name}, # coworkeri} other {Panoul pentru {name}, # de coworkeri}}",
-        "credit": "{count, plural, one {{amount} credit, {runway}} few {{amount} credite, {runway}} other {{amount} de credite, {runway}}}",
         "unnamed": "Spațiu de lucru fără nume",
-        "ownAi": "AI propriu · fără credit acordat"
+        "info": "Un spațiu de lucru client înseamnă un client: propria mașină, persoane, coworkeri și credite, sub brandul dumneavoastră. Fiecare contează în plan până îl arhivați.",
+        "lead": {
+            "empty": "Fiecare client are spațiul lui, sub brandul dvs.",
+            "trial": "Clientul de test. Probă gratuită până pe {date}.",
+            "paying": "{count, plural, one {# client} few {# clienți} other {# de clienți}}, {live} activi sub brandul dumneavoastră."
+        },
+        "used": "{max, plural, one {{taken} din # spațiu de lucru folosit} few {{taken} din # spații de lucru folosite} other {{taken} din # de spații de lucru folosite}}",
+        "moreFor": "Mai multe pentru {name}",
+        "filters": {
+            "label": "Filtrați după stare",
+            "all": "Toate",
+            "needs": "Necesită atenție",
+            "setup": "În configurare",
+            "live": "Active",
+            "archived": "Arhivate"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Niciun client aici",
+                "line": "Clienții arhivați se află la Arhivate."
+            },
+            "needs": {
+                "title": "Nimic nu necesită atenție",
+                "line": "Aici apar clienții fără credit, cu probleme de mașină sau disc, sau cu o invitație de retrimis."
+            },
+            "setup": {
+                "title": "Toți clienții sunt activi",
+                "line": "Un client nou apare aici până când administratorul se alătură și are un prim coworker."
+            },
+            "live": {
+                "title": "Niciun client activ încă",
+                "line": "Un client devine activ când administratorul s-a alăturat și are un coworker."
+            },
+            "archived": {
+                "title": "Niciun client arhivat",
+                "line": "Arhivați un client pentru a-i elibera spațiul de lucru. Datele rămân și îl puteți restaura."
+            }
+        },
+        "line": {
+            "expired": "Invitația către {email} a expirat",
+            "waiting": "Se așteaptă ca {email} să se alăture",
+            "machine": "Se configurează mașina",
+            "noAdmin": "Niciun admin invitat",
+            "noCoworker": "Niciun coworker încă",
+            "archived": "Datele sunt păstrate",
+            "archiving": "Coworkerii se opresc",
+            "restoring": "Revine în câteva minute",
+            "suspended": "Oamenii săi nu pot intra",
+            "ownAi": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}} · Rulează pe AI-ul propriu",
+            "unspent": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}} · {count, plural, one {{amount} credit} few {{amount} credite} other {{amount} de credite}}, nimic cheltuit luna aceasta",
+            "lasts": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}} · {count, plural, one {{amount} credit} few {{amount} credite} other {{amount} de credite}}, {days, plural, one {circa # zi rămasă} few {circa # zile rămase} other {circa # de zile rămase}}",
+            "long": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}} · {count, plural, one {{amount} credit} few {{amount} credite} other {{amount} de credite}}, ajunge luni de zile"
+        },
+        "menu": {
+            "details": "Vedeți detaliile",
+            "open": "Deschideți spațiul",
+            "resend": "Retrimiteți invitația",
+            "copyLink": "Copiați linkul",
+            "addCredits": "Adăugați credit",
+            "machine": "Vedeți mașina",
+            "archive": "Arhivați",
+            "restore": "Restaurați"
+        },
+        "limit": {
+            "trial": "Proba include 1 spațiu de lucru client.",
+            "trialLine": "Sau toate {count} pe {date}.",
+            "trialLineShort": "Sau așteptați: celelalte se deschid pe {date}.",
+            "payNow": "{count, plural, one {Plătiți acum pentru a-l deschide} few {Plătiți acum pentru toate cele #} other {Plătiți acum pentru toate cele #}}",
+            "payNowShort": "Plătiți acum",
+            "member": "Toate spațiile de lucru sunt folosite. Rugați un administrator să adauge unul.",
+            "archive": "Arhivați un client pentru a face loc."
+        },
+        "first": {
+            "title": "Configurați primul client",
+            "line": "Configurați un spațiu de lucru client și vedeți-l sub brandul dumneavoastră.",
+            "lineTrial": "Configurați un spațiu de lucru client și vedeți-l sub brandul dumneavoastră. Proba gratuită de {days} zile începe acolo.",
+            "action": "Creați client",
+            "actionTrial": "Creați client de test",
+            "note": "Atunci vă cerem un card și nu debităm nimic timp de {days} zile.",
+            "ghost": "Primul client",
+            "ghostLine": "Coworkerii, persoanele și creditul apar aici."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} așteaptă cardul",
+                "line": "Proba gratuită de {days} zile începe după ce îl adăugați.",
+                "action": "Adăugați cardul"
+            },
+            "payment": {
+                "title": "{name} așteaptă plata",
+                "line": "Acest card a avut deja o probă gratuită: prima lună se plătește astăzi.",
+                "action": "Plătiți prima lună"
+            },
+            "retry": {
+                "title": "{name} nu este creat încă",
+                "line": "Planul a început, dar spațiul de lucru nu a putut fi creat.",
+                "action": "Creați {name}",
+                "done": "{name} este gata."
+            }
+        },
+        "golive": {
+            "title": "Activați {name}",
+            "trial": "Gratuit până pe {date}. Se activează când administratorul se alătură.",
+            "line": "Se activează când administratorul se alătură și are un coworker.",
+            "machine": "Mașina lui pornește la prima deschidere a aplicației.",
+            "created": "{count, plural, =0 {Spațiu de lucru creat} one {Spațiu de lucru creat cu # coworker} few {Spațiu de lucru creat cu # coworkeri} other {Spațiu de lucru creat cu # de coworkeri}}",
+            "credits": "{amount} credite adăugate",
+            "creditsMissing": "Credit adăugat",
+            "invited": "{email} a primit invitația",
+            "expired": "Invitația pentru {email} a expirat",
+            "joins": "Administratorul se alătură",
+            "joined": "Administratorul s-a alăturat",
+            "coworker": "Primul coworker angajat",
+            "invite": "Invitați administratorul",
+            "open": "Deschideți {name}",
+            "done": "Gata",
+            "progress": "{done} din {total} până la activare"
+        },
+        "opening": "Se deschide încă {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Nicio mașină liberă aici momentan",
         "regionsFull": "Nicio regiune nu are o mașină liberă momentan"
     },
-    "detail": {
-        "open": "Deschideți",
-        "more": "Mai multe",
-        "notReady": "Acest spațiu de lucru nu este încă gata",
-        "archived": "Restaurați mai întâi acest spațiu de lucru",
-        "people": "Persoane",
-        "usage": "Utilizare",
-        "status": "Stare",
-        "machine": "Mașină",
-        "admin": "Administrator",
-        "noAdmin": "Niciunul deocamdată",
-        "paused": "Coworkerii sunt în pauză",
-        "noCredit": "Niciun credit deocamdată",
-        "unspent": "Necheltuit deocamdată",
-        "daysLeft": "{days, plural, =0 {Mai puțin de o zi rămasă} one {Mai este aproximativ # zi} few {Mai sunt aproximativ # zile} other {Mai sunt aproximativ # de zile}}",
-        "ownAi": "Fără credit acordat: coworkerii lor rulează pe propriul AI.",
-        "installTemplate": "Instalați un șablon"
-    },
     "people": {
         "you": "Dumneavoastră",
         "unknown": "Utilizator necunoscut",
@@ -108,13 +204,10 @@
         "pending": "Invitat",
         "revoke": "Anulați invitația pentru {email}",
         "lastAdmin": "Un spațiu de lucru păstrează cel puțin un administrator",
-        "lastOwner": "O organizație păstrează cel puțin un proprietar",
-        "self": "Un alt proprietar vă poate schimba rolul",
         "empty": "Nu s-a alăturat nimeni deocamdată",
         "removeConfirm": {
             "title": "Eliminați {name}?",
             "workspace": "Persoana pierde accesul la acest spațiu de lucru.",
-            "team": "Persoana pierde accesul la această consolă și la toate spațiile de lucru.",
             "confirm": "Eliminați"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Anulați invitația",
             "keep": "Păstrați"
         },
-        "resent": "Invitație trimisă către {email}",
-        "linkCopied": "Link copiat"
+        "resent": "Invitație retrimisă la {email}. Este valabilă 7 zile.",
+        "linkCopied": "Link de invitație copiat."
     },
     "invite": {
         "workspaceTitle": "Invitați în {name}",
@@ -146,24 +239,13 @@
         "empty": "Nimic cheltuit deocamdată"
     },
     "machine": {
-        "states": {
-            "running": "Pornită",
-            "stopped": "Oprită",
-            "error": "Eroare",
-            "archiving": "Se arhivează",
-            "archived": "Arhivată",
-            "restoring": "Se restaurează",
-            "none": "Nepornită"
-        },
-        "notStarted": "Pornește odată cu primul coworker",
-        "restart": "Reporniți",
+        "notStarted": "Pornește la prima deschidere a aplicației",
         "restartConfirm": {
             "title": "Reporniți mașina?",
             "description": "Coworkerii se opresc din ce fac timp de aproximativ un minut.",
             "confirm": "Reporniți"
         },
         "restarting": "Mașina repornește",
-        "summary": "{state}, disc {percent}%",
         "size": {
             "title": "Dimensiunea mașinii",
             "description": "Pe ce rulează {name}: memorie, procesoare și disc.",
@@ -202,14 +284,15 @@
             "confirm": "Arhivați"
         },
         "restore": "Restaurați",
-        "delete": "Ștergeți",
         "deleteConfirm": {
             "title": "Ștergeți acest spațiu de lucru?",
-            "description": "Coworkerii, fișierele și conversațiile lui sunt șterse definitiv. Creditul acordat și necheltuit revine în rezerva dumneavoastră.",
+            "description": "Coworkerii, fișierele și conversațiile sunt șterse definitiv. Creditul acordat și necheltuit revine în rezervă.",
             "confirm": "Ștergeți"
         },
         "busy": "Așteptați să se termine",
-        "deleted": "{name} a fost șters"
+        "deleted": "{name} a fost șters",
+        "archived": "{name} este arhivat. Aveți un spațiu de lucru liber.",
+        "restoring": "Se restaurează {name}. Revine în câteva minute."
     },
     "credit": {
         "title": "Credit",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}"
         }
     },
-    "replays": {
-        "title": "Înregistrări de sesiune",
-        "label": "Înregistrează ecranul"
-    },
     "proApps": {
         "title": "Aplicații Pro",
         "perMonth": "{amount} pe lună",
@@ -1927,6 +2006,97 @@
         "label": "Probă · {days} z",
         "today": "Se termină azi",
         "tooltip": "Probă gratuită, {days, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}. Nu se debitează nimic înainte de {date}. Deschideți Facturare."
+    },
+    "client": {
+        "more": "Mai multe acțiuni pentru {name}",
+        "opens": "Deschide {host}",
+        "archivedLine": "Cât e arhivat nu contează în plan.",
+        "restoreFirst": "Restaurați mai întâi spațiul de lucru",
+        "menu": {
+            "takeBack": "Recuperați credit",
+            "restart": "Reporniți mașina",
+            "install": "Instalați șabloane",
+            "delete": "Ștergeți spațiul de lucru"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Adăugați credit pentru {name}",
+                "line": "Coworkerii sunt în pauză. Pornesc din nou când există credit.",
+                "info": "Creditul trece din rezervă la acest client. Coworkerii îl cheltuie pe AI și date plătite. Puteți recupera oricând restul."
+            },
+            "machine": {
+                "title": "Mașina {name} nu funcționează",
+                "line": "Coworkerii nu pot rula. Repornirea păstrează fișierele și conversațiile.",
+                "restart": "Reporniți mașina",
+                "support": "Contactați asistența",
+                "restarting": "Se repornește, circa un minut"
+            },
+            "archived": {
+                "title": "{state, select, archiving {Se arhivează {name}} restoring {Se restaurează {name}} suspended {{name} este suspendat} other {{name} este arhivat}}",
+                "line": "Oamenii nu pot intra, iar coworkerii sunt opriți. Coworkerii și fișierele sunt păstrate.",
+                "restore": "Restaurați {name}",
+                "note": "Restaurarea ocupă un spațiu de lucru și durează câteva minute."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Niciun coworker încă} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "machine": "{state, select, running {Mașina funcționează} error {Mașina nu funcționează} none {Mașina nepornită} archived {Mașina arhivată} archiving {Mașina se arhivează} restoring {Mașina se restaurează} other {Mașina oprită}}",
+            "machineDisk": "{state, select, running {Mașina funcționează · disc {percent}%} error {Mașina nu funcționează · disc {percent}%} none {Mașina nepornită} archived {Mașina arhivată · disc {percent}%} archiving {Mașina se arhivează · disc {percent}%} restoring {Mașina se restaurează · disc {percent}%} other {Mașina oprită · disc {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, one {# credit adăugat la {name}.} few {# credite adăugate la {name}.} other {# de credite adăugate la {name}.}}",
+            "trial": "Creditele Rerun se deschid când începe planul. Până atunci, coworkerii lui rulează pe propriul Claude sau ChatGPT, ori pe cheia dumneavoastră OpenRouter.",
+            "ownAi": "Fără credit acordat: coworkerii rulează pe AI-ul propriu.",
+            "paused": "Coworkerii sunt în pauză",
+            "none": "Niciun credit încă",
+            "unspent": "Necheltuit încă",
+            "daysLeft": "{days, plural, =0 {Sub o zi rămasă} one {Circa # zi rămasă} few {Circa # zile rămase} other {Circa # de zile rămase}}"
+        },
+        "usage": "Utilizare",
+        "people": {
+            "title": "Persoane",
+            "rerunRoles": "Rolurile Rerun",
+            "yourRoles": "Rolurile dvs.",
+            "inviteRole": "Setat la trimiterea invitației"
+        },
+        "profile": {
+            "pick": "Profil pentru {section}",
+            "default": "{name} · Implicit",
+            "custom": "Personalizat",
+            "customHint": "Modificat doar pentru acest client",
+            "customLine": "Personalizat · modificat doar pentru acest client",
+            "only": "Profil {profile} · doar acest client îl folosește",
+            "shared": "Profil {profile} · folosit și de {clients}",
+            "sharedMore": "Profil {profile} · folosit și de {clients} și {count, plural, one {încă #} few {încă #} other {încă #}}",
+            "edit": "Editați {name}",
+            "use": "Folosiți profilul"
+        },
+        "ai": {
+            "title": "Modele AI",
+            "trial": "{line} · Creditele Rerun se deblochează când începe planul",
+            "ownKeyPays": "Cheia OpenRouter proprie",
+            "own": "Modele proprii",
+            "ownHint": "Alegeți nivelurile și limita lunară doar pentru acest client",
+            "setKey": "Adăugați o cheie",
+            "changeKey": "Schimbați"
+        },
+        "access": {
+            "title": "Acces"
+        },
+        "privacy": {
+            "title": "Confidențialitate",
+            "line": "Ce furnizori AI pot primi ce scriu oamenii și coworkerii și ce funcții AI poate folosi.",
+            "useDefaults": "Folosiți implicitele",
+            "summary": "{region, select, eu {Conversațiile rămân la furnizori AI din Europa} us {Conversațiile rămân la furnizori AI din Statele Unite} other {Conversațiile pot ajunge la furnizori AI de oriunde}} · {on, plural, =0 {funcții AI oprite} one {{on} din {total} funcții AI activate} few {{on} din {total} funcții AI activate} other {{on} din {total} de funcții AI activate}}",
+            "summaryAll": "{region, select, eu {Conversațiile rămân la furnizori AI din Europa} us {Conversațiile rămân la furnizori AI din Statele Unite} other {Conversațiile pot ajunge la furnizori AI de oriunde}} · toate funcțiile AI activate"
+        },
+        "replays": {
+            "title": "Reluări de sesiuni",
+            "label": "Înregistrați ce fac oamenii în aplicație",
+            "on": "Fiecare sesiune e înregistrată, ca să o puteți relua",
+            "off": "Ecranul lor nu este înregistrat"
+        },
+        "notReady": "Spațiul de lucru nu e gata încă"
     },
     "newClient": {
         "title": "Client nou",

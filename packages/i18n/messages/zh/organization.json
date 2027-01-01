@@ -53,23 +53,137 @@
         "archiving": "归档中",
         "restoring": "恢复中",
         "provisioning": "设置中",
-        "outOfCredit": "积分不足",
-        "suspended": "已暂停",
-        "waitingAdmin": "等待其管理员"
+        "outOfCredit": "积分已用完",
+        "suspended": "已暂停"
     },
     "workspaces": {
         "title": "工作区",
-        "count": "{count} / {max}",
         "new": "新建工作区",
         "limitReached": "{max, plural, other {您的组织最多可有 # 个工作区}}",
-        "limitReachedTrial": "{max, plural, other {免费试用最多包含 # 个工作区}}。请在“账单”中立即付款，以开通其余工作区。",
-        "search": "搜索工作区",
-        "noMatch": "没有符合“{query}”的工作区",
+        "search": "查找客户",
+        "noMatch": "没有匹配“{query}”的客户。",
         "showMore": "显示更多",
         "board": "{count, plural, other {{name} 的看板，# 位同事}}",
-        "credit": "{count, plural, other {{amount} 积分，{runway}}}",
         "unnamed": "未命名工作区",
-        "ownAi": "自有 AI · 未分配积分"
+        "info": "一个客户工作区对应一个客户：独立的机器、人员、同事和积分，以您的品牌呈现。在归档之前，每个工作区都计入您的套餐。",
+        "lead": {
+            "empty": "每个客户都有自己的工作区，以您的品牌呈现。",
+            "trial": "您的测试客户。免费试用至 {date}。",
+            "paying": "{count, plural, other {# 个客户}}，{live} 个已以您的品牌上线。"
+        },
+        "used": "{max, plural, other {已使用 {taken} / # 个工作区}}",
+        "moreFor": "{name} 的更多操作",
+        "filters": {
+            "label": "按状态筛选",
+            "all": "全部",
+            "needs": "需要处理",
+            "setup": "设置中",
+            "live": "已上线",
+            "archived": "已归档"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "这里没有客户",
+                "line": "已归档的客户在“已归档”中。"
+            },
+            "needs": {
+                "title": "没有需要处理的事项",
+                "line": "积分用完、机器或磁盘有问题、或需要重发邀请的客户会显示在这里。"
+            },
+            "setup": {
+                "title": "所有客户均已上线",
+                "line": "新客户会显示在这里，直到其管理员加入并拥有第一位同事。"
+            },
+            "live": {
+                "title": "尚无客户上线",
+                "line": "管理员加入且拥有一位同事后，客户即上线。"
+            },
+            "archived": {
+                "title": "没有已归档的客户",
+                "line": "归档客户可释放其工作区。数据会保留，可随时恢复。"
+            }
+        },
+        "line": {
+            "expired": "发给 {email} 的邀请已过期",
+            "waiting": "等待 {email} 加入",
+            "machine": "正在设置机器",
+            "noAdmin": "尚未邀请管理员",
+            "noCoworker": "尚无同事",
+            "archived": "数据已保留",
+            "archiving": "其同事正在停止",
+            "restoring": "几分钟后恢复",
+            "suspended": "其人员无法进入",
+            "ownAi": "{people, plural, other {# 人}} · 使用自己的 AI 运行",
+            "unspent": "{people, plural, other {# 人}} · {count, plural, other {{amount} 积分}}，本月无支出",
+            "lasts": "{people, plural, other {# 人}} · {count, plural, other {{amount} 积分}}，{days, plural, other {约剩 # 天}}",
+            "long": "{people, plural, other {# 人}} · {count, plural, other {{amount} 积分}}，可用数月"
+        },
+        "menu": {
+            "details": "查看详情",
+            "open": "打开工作区",
+            "resend": "重新发送邀请",
+            "copyLink": "复制邀请链接",
+            "addCredits": "添加积分",
+            "machine": "查看机器",
+            "archive": "归档",
+            "restore": "恢复"
+        },
+        "limit": {
+            "trial": "您的试用包含 1 个客户工作区。",
+            "trialLine": "或等待：全部 {count} 个将于 {date} 开放。",
+            "trialLineShort": "或等待：其余将于 {date} 开放。",
+            "payNow": "{count, plural, other {立即付款开放全部 # 个}}",
+            "payNowShort": "立即付款",
+            "member": "所有工作区都在使用中。请让管理员添加。",
+            "archive": "归档客户可释放其工作区。"
+        },
+        "first": {
+            "title": "设置您的第一个客户",
+            "line": "设置一个客户工作区，查看您品牌下的效果。",
+            "lineTrial": "设置一个客户工作区，查看您品牌下的效果。您的 {days} 天免费试用从这里开始。",
+            "action": "创建客户",
+            "actionTrial": "创建测试客户",
+            "note": "届时我们会要求您提供银行卡，{days} 天内不扣款。",
+            "ghost": "您的第一个客户",
+            "ghostLine": "其同事、人员和积分会显示在这里。"
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} 正在等待您的银行卡",
+                "line": "添加后，您的 {days} 天免费试用即开始。",
+                "action": "添加银行卡"
+            },
+            "payment": {
+                "title": "{name} 正在等待您付款",
+                "line": "此卡已用过免费试用：首月费用今天支付。",
+                "action": "支付首月费用"
+            },
+            "retry": {
+                "title": "{name} 尚未创建",
+                "line": "您的套餐已开始，但其工作区无法创建。",
+                "action": "创建 {name}",
+                "done": "{name} 已就绪。"
+            }
+        },
+        "golive": {
+            "title": "让 {name} 上线",
+            "trial": "免费至 {date}。管理员加入后即上线。",
+            "line": "管理员加入且拥有一位同事后即上线。",
+            "machine": "首次打开应用时，其机器会启动。",
+            "created": "{count, plural, =0 {工作区已创建} other {工作区已创建，含 # 位同事}}",
+            "credits": "已添加 {amount} 积分",
+            "creditsMissing": "积分已添加",
+            "invited": "{email} 已收到邀请",
+            "expired": "发给 {email} 的邀请已过期",
+            "joins": "管理员加入",
+            "joined": "管理员已加入",
+            "coworker": "已雇用第一位同事",
+            "invite": "邀请其管理员",
+            "open": "打开 {name}",
+            "done": "完成",
+            "progress": "上线进度 {done} / {total}"
+        },
+        "opening": "仍在打开 {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "此处暂无空闲机器",
         "regionsFull": "所有区域暂无空闲机器"
     },
-    "detail": {
-        "open": "打开",
-        "more": "更多",
-        "notReady": "此工作区尚未就绪",
-        "archived": "请先恢复此工作区",
-        "people": "人员",
-        "usage": "用量",
-        "status": "状态",
-        "machine": "机器",
-        "admin": "管理员",
-        "noAdmin": "暂无",
-        "paused": "同事已暂停",
-        "noCredit": "还没有积分",
-        "unspent": "尚未消费",
-        "daysLeft": "{days, plural, =0 {剩余不到一天} other {约剩 # 天}}",
-        "ownAi": "未分配积分：他们的同事使用自己的 AI 运行。",
-        "installTemplate": "安装模板"
-    },
     "people": {
         "you": "您",
         "unknown": "未知用户",
@@ -108,13 +204,10 @@
         "pending": "已邀请",
         "revoke": "取消对 {email} 的邀请",
         "lastAdmin": "工作区至少保留一名管理员",
-        "lastOwner": "组织至少保留一名所有者",
-        "self": "需由其他所有者更改您的角色",
         "empty": "还没有人加入",
         "removeConfirm": {
             "title": "移除 {name}？",
             "workspace": "对方将失去此工作区的访问权限。",
-            "team": "对方将失去此控制台和所有工作区的访问权限。",
             "confirm": "移除"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "取消邀请",
             "keep": "保留"
         },
-        "resent": "已向 {email} 发送邀请",
-        "linkCopied": "链接已复制"
+        "resent": "已重新向 {email} 发送邀请。7 天内有效。",
+        "linkCopied": "邀请链接已复制。"
     },
     "invite": {
         "workspaceTitle": "邀请加入 {name}",
@@ -146,24 +239,13 @@
         "empty": "还没有消费"
     },
     "machine": {
-        "states": {
-            "running": "运行中",
-            "stopped": "已停止",
-            "error": "错误",
-            "archiving": "归档中",
-            "archived": "已归档",
-            "restoring": "恢复中",
-            "none": "未启动"
-        },
-        "notStarted": "首位同事加入时启动",
-        "restart": "重启",
+        "notStarted": "首次打开应用时启动",
         "restartConfirm": {
             "title": "重启机器？",
             "description": "同事将暂停当前工作约一分钟。",
             "confirm": "重启"
         },
         "restarting": "机器正在重启",
-        "summary": "{state}，磁盘 {percent}%",
         "size": {
             "title": "机器规格",
             "description": "{name} 的运行配置：内存、处理器和磁盘。",
@@ -202,14 +284,15 @@
             "confirm": "归档"
         },
         "restore": "恢复",
-        "delete": "删除",
         "deleteConfirm": {
             "title": "删除此工作区？",
-            "description": "其同事、文件和对话将被永久清除。您给它且尚未用完的积分会回到您的储备。",
+            "description": "其同事、文件和对话将被永久删除。您给它且未用完的积分会退回您的储备。",
             "confirm": "删除"
         },
         "busy": "请等待完成",
-        "deleted": "{name} 已删除"
+        "deleted": "{name} 已删除",
+        "archived": "{name} 已归档。您有一个空闲工作区。",
+        "restoring": "正在恢复 {name}。几分钟后即可使用。"
     },
     "credit": {
         "title": "积分",
@@ -1592,10 +1675,6 @@
             "done": "已在 {name} 中安装 {count, plural, other {# 位同事}}"
         }
     },
-    "replays": {
-        "title": "会话回放",
-        "label": "录制屏幕"
-    },
     "proApps": {
         "title": "Pro 应用",
         "perMonth": "每月 {amount}",
@@ -1927,6 +2006,97 @@
         "label": "试用 · {days} 天",
         "today": "今天结束",
         "tooltip": "免费试用，剩 {days, plural, other {# 天}}。{date} 前不扣款。打开账单。"
+    },
+    "client": {
+        "more": "{name} 的更多操作",
+        "opens": "打开 {host}",
+        "archivedLine": "归档期间不计入您的套餐。",
+        "restoreFirst": "请先恢复此工作区",
+        "menu": {
+            "takeBack": "收回积分",
+            "restart": "重启机器",
+            "install": "安装模板",
+            "delete": "删除工作区"
+        },
+        "tasks": {
+            "credits": {
+                "title": "给 {name} 添加积分",
+                "line": "其同事已暂停。有积分后重新运行。",
+                "info": "积分从您的储备转给此客户。其同事将积分用于 AI 和付费数据。剩余部分可随时收回。"
+            },
+            "machine": {
+                "title": "{name} 的机器已停机",
+                "line": "其同事无法运行。重启会保留其文件和聊天。",
+                "restart": "重启机器",
+                "support": "联系支持",
+                "restarting": "重启中，约一分钟"
+            },
+            "archived": {
+                "title": "{state, select, archiving {正在归档 {name}} restoring {正在恢复 {name}} suspended {{name} 已停用} other {{name} 已归档}}",
+                "line": "其人员无法进入，同事已停止。同事和文件会保留。",
+                "restore": "恢复 {name}",
+                "note": "恢复会占用您的一个工作区，需几分钟。"
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {尚无同事} other {# 位同事}}",
+            "machine": "{state, select, running {机器运行中} error {机器停机} none {机器未启动} archived {机器已归档} archiving {机器归档中} restoring {机器恢复中} other {机器已停止}}",
+            "machineDisk": "{state, select, running {机器运行中 · 磁盘 {percent}%} error {机器停机 · 磁盘 {percent}%} none {机器未启动} archived {机器已归档 · 磁盘 {percent}%} archiving {机器归档中 · 磁盘 {percent}%} restoring {机器恢复中 · 磁盘 {percent}%} other {机器已停止 · 磁盘 {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, other {已向 {name} 添加 # 积分。}}",
+            "trial": "套餐开始后即可使用 Rerun 积分。在此之前，其同事使用自己的 Claude 或 ChatGPT，或您的 OpenRouter 密钥。",
+            "ownAi": "未发放积分：其同事使用自己的 AI 运行。",
+            "paused": "同事已暂停",
+            "none": "暂无积分",
+            "unspent": "尚无支出",
+            "daysLeft": "{days, plural, =0 {不足一天} other {约剩 # 天}}"
+        },
+        "usage": "用量",
+        "people": {
+            "title": "人员",
+            "rerunRoles": "Rerun 的角色",
+            "yourRoles": "您的角色",
+            "inviteRole": "发送邀请时设定"
+        },
+        "profile": {
+            "pick": "{section}的配置",
+            "default": "{name} · 默认",
+            "custom": "自定义",
+            "customHint": "仅为此客户修改",
+            "customLine": "自定义 · 仅为此客户修改",
+            "only": "{profile} 配置 · 仅此客户使用",
+            "shared": "{profile} 配置 · {clients} 也在使用",
+            "sharedMore": "{profile} 配置 · {clients} 及另外 {count, plural, other {# 个}}也在使用",
+            "edit": "编辑 {name}",
+            "use": "使用此配置"
+        },
+        "ai": {
+            "title": "AI 模型",
+            "trial": "{line} · 套餐开始后解锁 Rerun 积分",
+            "ownKeyPays": "其自有 OpenRouter 密钥",
+            "own": "其自有模型",
+            "ownHint": "仅为此客户选择级别和每月上限",
+            "setKey": "添加密钥",
+            "changeKey": "更改"
+        },
+        "access": {
+            "title": "访问权限"
+        },
+        "privacy": {
+            "title": "隐私",
+            "line": "哪些 AI 提供商可接收其人员和同事写的内容，以及可使用哪些 AI 功能。",
+            "useDefaults": "使用您的默认设置",
+            "summary": "{region, select, eu {其对话仅发给欧洲的 AI 提供商} us {其对话仅发给美国的 AI 提供商} other {其对话可发给全球任意 AI 提供商}} · {on, plural, =0 {AI 功能已关闭} other {已开启 {on} / {total} 项 AI 功能}}",
+            "summaryAll": "{region, select, eu {其对话仅发给欧洲的 AI 提供商} us {其对话仅发给美国的 AI 提供商} other {其对话可发给全球任意 AI 提供商}} · 所有 AI 功能已开启"
+        },
+        "replays": {
+            "title": "会话回放",
+            "label": "录制其人员在应用中的操作",
+            "on": "每个会话都会录制，可供回放",
+            "off": "不会录制他们的屏幕"
+        },
+        "notReady": "此工作区尚未就绪"
     },
     "newClient": {
         "title": "新建客户",

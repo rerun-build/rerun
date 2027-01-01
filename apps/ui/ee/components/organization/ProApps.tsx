@@ -15,6 +15,7 @@ import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, type OrganizationAppSlug } from '@/lib/apps/types'
 
 import { CountStepper } from './CountStepper'
+import type { WriteGuard } from './frame/WriteGuard'
 import { Section } from './parts'
 import type { ConsoleResult } from './types'
 import { useMoney } from './useMoney'
@@ -26,7 +27,7 @@ function maxSlotsOf(slug: OrganizationAppSlug): number {
     return ADDON_MAX_QUANTITIES[APP_ADDON_KEYS[slug]]
 }
 
-function SaveActions({ dirty, saving, onDiscard, onSave, blockReason }: { dirty: boolean; saving: boolean; onDiscard: () => void; onSave: () => void; blockReason?: string }) {
+function SaveActions({ dirty, saving, onDiscard, onSave }: { dirty: boolean; saving: boolean; onDiscard: () => void; onSave: () => void }) {
     const t = useTranslations('organization.proApps')
     if (!dirty) return null
     return (
@@ -34,11 +35,9 @@ function SaveActions({ dirty, saving, onDiscard, onSave, blockReason }: { dirty:
             <Button variant="ghost" size="sm" disabled={saving} onClick={onDiscard}>
                 {t('discard')}
             </Button>
-            <TooltipDisabledReason reason={blockReason}>
-                <Button size="sm" loading={saving} disabled={!!blockReason} onClick={onSave}>
-                    {t('save')}
-                </Button>
-            </TooltipDisabledReason>
+            <Button size="sm" loading={saving} onClick={onSave}>
+                {t('save')}
+            </Button>
         </>
     )
 }
@@ -80,22 +79,26 @@ type WorkspaceProAppsProps = {
     apps: WorkspaceProAppLine[]
     // Billed by hand by Rerun's team: the accounts go on its invoice, not on a Stripe subscription.
     manual?: boolean
-    blockReason?: string
+    held: WriteGuard
+    // Why no account goes to this client right now.
+    unavailable?: string
     onSave: (slots: ProAppSlots) => Promise<ConsoleResult>
 }
 
-export function WorkspaceProApps({ apps, manual = false, blockReason, onSave }: WorkspaceProAppsProps) {
+export function WorkspaceProApps({ apps, manual = false, held, unavailable, onSave }: WorkspaceProAppsProps) {
     const t = useTranslations('organization.proApps')
     const money = useMoney()
     const saved = Object.fromEntries(apps.map(app => [app.slug, app.slots])) as ProAppSlots
     const draft = useDraft(saved, onSave)
+    // Leaving the field says its number again: only another one is a change.
+    const give = held.allow((slug: OrganizationAppSlug, slots: number) => draft.set({ ...draft.current, [slug]: slots }))
     const monthlyCents = apps.reduce((sum, app) => sum + (draft.current[app.slug] ?? 0) * app.slotCents, 0)
 
     return (
         <Section
             title={t('title')}
             meta={monthlyCents > 0 ? t('perMonth', { amount: money(monthlyCents) }) : undefined}
-            actions={<SaveActions dirty={draft.dirty} saving={draft.saving} blockReason={blockReason} onDiscard={draft.discard} onSave={draft.save} />}
+            actions={<SaveActions dirty={draft.dirty} saving={draft.saving} onDiscard={draft.discard} onSave={draft.save} />}
         >
             <PanelList>
                 {apps.map(app => {
@@ -112,14 +115,14 @@ export function WorkspaceProApps({ apps, manual = false, blockReason, onSave }: 
                                 </>
                             }
                             actions={
-                                <TooltipDisabledReason reason={blockReason}>
+                                <TooltipDisabledReason reason={unavailable}>
                                     <CountStepper
                                         value={draft.current[app.slug]}
                                         min={app.accounts}
                                         max={maxSlotsOf(app.slug)}
-                                        disabled={!!blockReason}
+                                        disabled={!!unavailable}
                                         labels={copy.stepper}
-                                        onChange={slots => draft.set({ ...draft.current, [app.slug]: slots })}
+                                        onChange={slots => slots !== draft.current[app.slug] && give(app.slug, slots)}
                                     />
                                 </TooltipDisabledReason>
                             }

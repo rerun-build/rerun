@@ -53,23 +53,137 @@
         "archiving": "Arşivleniyor",
         "restoring": "Geri yükleniyor",
         "provisioning": "Kuruluyor",
-        "outOfCredit": "Kredi bitti",
-        "suspended": "Askıda",
-        "waitingAdmin": "Yöneticisi bekleniyor"
+        "outOfCredit": "Kredi tükendi",
+        "suspended": "Askıda"
     },
     "workspaces": {
         "title": "Çalışma alanları",
-        "count": "{count} / {max}",
         "new": "Yeni çalışma alanı",
         "limitReached": "{max, plural, one {Kuruluşunuz # çalışma alanıyla sınırlı} other {Kuruluşunuz # çalışma alanıyla sınırlı}}",
-        "limitReachedTrial": "Ücretsiz deneme {max, plural, one {# çalışma alanı} other {# çalışma alanı}} içerir. Diğerlerini açmak için Faturalandırma bölümünden şimdi ödeyin.",
-        "search": "Çalışma alanı ara",
-        "noMatch": "“{query}” ile eşleşen çalışma alanı yok",
+        "search": "Müşteri bul",
+        "noMatch": "“{query}” ile eşleşen müşteri yok.",
         "showMore": "Daha fazla göster",
         "board": "{count, plural, one {{name} panosu, # coworker} other {{name} panosu, # coworker}}",
-        "credit": "{count, plural, one {{amount} kredi, {runway}} other {{amount} kredi, {runway}}}",
         "unnamed": "Adsız çalışma alanı",
-        "ownAi": "Kendi yapay zekâsı · kredi verilmedi"
+        "info": "Müşteri çalışma alanı tek bir müşteridir: kendi makinesi, kişileri, coworker'ları ve kredileri, sizin markanızla. Arşivleyene kadar her biri planınıza sayılır.",
+        "lead": {
+            "empty": "Her müşteri, markanız altında kendi çalışma alanını alır.",
+            "trial": "Test müşteriniz. Ücretsiz deneme bitişi: {date}.",
+            "paying": "{count, plural, one {# müşteri} other {# müşteri}}, {live} tanesi markanız altında canlı."
+        },
+        "used": "{max, plural, one {# çalışma alanından {taken} tanesi kullanılıyor} other {# çalışma alanından {taken} tanesi kullanılıyor}}",
+        "moreFor": "Diğer seçenekler: {name}",
+        "filters": {
+            "label": "Duruma göre filtrele",
+            "all": "Tümü",
+            "needs": "Sizi bekliyor",
+            "setup": "Kuruluyor",
+            "live": "Canlı",
+            "archived": "Arşivlenenler"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Burada müşteri yok",
+                "line": "Arşivlenen müşterileriniz Arşivlenenler altında."
+            },
+            "needs": {
+                "title": "Sizi bekleyen bir şey yok",
+                "line": "Kredisi biten, makine veya disk sorunu olan ya da daveti yeniden gönderilmesi gereken müşteriler burada görünür."
+            },
+            "setup": {
+                "title": "Tüm müşteriler canlı",
+                "line": "Yeni müşteri, yöneticisi katılıp ilk coworker'ı olana kadar burada görünür."
+            },
+            "live": {
+                "title": "Henüz canlı müşteri yok",
+                "line": "Müşteri, yöneticisi katılıp bir coworker'ı olunca canlı olur."
+            },
+            "archived": {
+                "title": "Arşivlenmiş müşteri yok",
+                "line": "Çalışma alanını boşaltmak için bir müşteriyi arşivleyin. Verileri kalır, geri yükleyebilirsiniz."
+            }
+        },
+        "line": {
+            "expired": "{email} davetinin süresi doldu",
+            "waiting": "{email} katılımı bekleniyor",
+            "machine": "Makinesi kuruluyor",
+            "noAdmin": "Henüz yönetici davet edilmedi",
+            "noCoworker": "Henüz coworker yok",
+            "archived": "Verileri saklanıyor",
+            "archiving": "Coworker'ları durduruluyor",
+            "restoring": "Birkaç dakika içinde geri gelir",
+            "suspended": "Kişileri giriş yapamıyor",
+            "ownAi": "{people, plural, one {# kişi} other {# kişi}} · Kendi yapay zekasıyla çalışıyor",
+            "unspent": "{people, plural, one {# kişi} other {# kişi}} · {count, plural, one {{amount} kredi} other {{amount} kredi}}, bu ay harcama yok",
+            "lasts": "{people, plural, one {# kişi} other {# kişi}} · {count, plural, one {{amount} kredi} other {{amount} kredi}}, {days, plural, one {yaklaşık # gün kaldı} other {yaklaşık # gün kaldı}}",
+            "long": "{people, plural, one {# kişi} other {# kişi}} · {count, plural, one {{amount} kredi} other {{amount} kredi}}, aylarca yeter"
+        },
+        "menu": {
+            "details": "Ayrıntıları gör",
+            "open": "Çalışma alanını aç",
+            "resend": "Daveti tekrar gönder",
+            "copyLink": "Davet bağlantısını kopyala",
+            "addCredits": "Kredi ekle",
+            "machine": "Makineyi gör",
+            "archive": "Arşivle",
+            "restore": "Geri yükle"
+        },
+        "limit": {
+            "trial": "Denemeniz 1 müşteri çalışma alanı içerir.",
+            "trialLine": "Ya da {date}: {count} alan açılır.",
+            "trialLineShort": "Ya da diğerleri {date}’de.",
+            "payNow": "{count, plural, one {Açmak için şimdi ödeyin} other {# alanın tümünü açmak için şimdi ödeyin}}",
+            "payNowShort": "Şimdi öde",
+            "member": "Tüm alanlar dolu. Yöneticiden ekleme isteyin.",
+            "archive": "Yer açmak için müşteri arşivleyin."
+        },
+        "first": {
+            "title": "İlk müşterinizi kurun",
+            "line": "Bir müşteri çalışma alanı kurun ve markanız altında görün.",
+            "lineTrial": "Bir müşteri çalışma alanı kurun ve markanız altında görün. {days} günlük ücretsiz denemeniz orada başlar.",
+            "action": "Müşteri oluştur",
+            "actionTrial": "Test müşterisi oluştur",
+            "note": "Bu aşamada kart isteriz ve {days} gün boyunca ücret almayız.",
+            "ghost": "İlk müşteriniz",
+            "ghostLine": "Coworker'ları, kişileri ve kredileri burada görünür."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} kartınızı bekliyor",
+                "line": "{days} günlük ücretsiz denemeniz kart eklenince başlar.",
+                "action": "Kartınızı ekleyin"
+            },
+            "payment": {
+                "title": "{name} ödemenizi bekliyor",
+                "line": "Bu kartla daha önce ücretsiz deneme kullanıldı: ilk ay bugün ödenir.",
+                "action": "İlk ayı ödeyin"
+            },
+            "retry": {
+                "title": "{name} henüz oluşturulmadı",
+                "line": "Planınız başladı ama çalışma alanı oluşturulamadı.",
+                "action": "Oluştur: {name}",
+                "done": "{name} hazır."
+            }
+        },
+        "golive": {
+            "title": "{name} canlıya geçsin",
+            "trial": "{date} tarihine kadar ücretsiz. Yöneticisi katılınca canlıya geçer.",
+            "line": "Yöneticisi katılıp bir coworker'ı olunca canlıya geçer.",
+            "machine": "Makinesi, uygulaması ilk kez açıldığında başlar.",
+            "created": "{count, plural, =0 {Çalışma alanı oluşturuldu} one {Çalışma alanı # coworker ile oluşturuldu} other {Çalışma alanı # coworker ile oluşturuldu}}",
+            "credits": "{amount} kredi eklendi",
+            "creditsMissing": "Kredi eklendi",
+            "invited": "Davet gönderildi: {email}",
+            "expired": "{email} davetinin süresi doldu",
+            "joins": "Yöneticisi katılır",
+            "joined": "Yöneticisi katıldı",
+            "coworker": "İlk coworker işe alındı",
+            "invite": "Yöneticisini davet edin",
+            "open": "Aç: {name}",
+            "done": "Tamamlandı",
+            "progress": "Canlıya geçiş: {done}/{total}"
+        },
+        "opening": "Hâlâ açılıyor: {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Şu anda burada boş makine yok",
         "regionsFull": "Şu anda hiçbir bölgede boş makine yok"
     },
-    "detail": {
-        "open": "Aç",
-        "more": "Daha fazla",
-        "notReady": "Bu çalışma alanı henüz hazır değil",
-        "archived": "Önce bu çalışma alanını geri yükleyin",
-        "people": "Kişiler",
-        "usage": "Kullanım",
-        "status": "Durum",
-        "machine": "Makine",
-        "admin": "Yönetici",
-        "noAdmin": "Henüz yok",
-        "paused": "Coworker'lar duraklatıldı",
-        "noCredit": "Henüz kredi yok",
-        "unspent": "Henüz harcanmadı",
-        "daysLeft": "{days, plural, =0 {Bir günden az kaldı} one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}",
-        "ownAi": "Kredi verilmedi: coworker'ları kendi yapay zekâlarıyla çalışır.",
-        "installTemplate": "Şablon yükle"
-    },
     "people": {
         "you": "Siz",
         "unknown": "Bilinmeyen kullanıcı",
@@ -108,13 +204,10 @@
         "pending": "Davet edildi",
         "revoke": "{email} davetini iptal et",
         "lastAdmin": "Bir çalışma alanında en az bir yönetici kalır",
-        "lastOwner": "Bir kuruluşta en az bir sahip kalır",
-        "self": "Rolünüzü başka bir sahip değiştirebilir",
         "empty": "Henüz kimse katılmadı",
         "removeConfirm": {
             "title": "{name} kaldırılsın mı?",
             "workspace": "Bu çalışma alanına erişimini kaybeder.",
-            "team": "Bu konsola ve tüm çalışma alanlarına erişimini kaybeder.",
             "confirm": "Kaldır"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Daveti iptal et",
             "keep": "Koru"
         },
-        "resent": "Davet gönderildi: {email}",
-        "linkCopied": "Bağlantı kopyalandı"
+        "resent": "Davet {email} adresine tekrar gönderildi. 7 gün geçerli.",
+        "linkCopied": "Davet bağlantısı kopyalandı."
     },
     "invite": {
         "workspaceTitle": "Davet et: {name}",
@@ -146,24 +239,13 @@
         "empty": "Henüz harcama yok"
     },
     "machine": {
-        "states": {
-            "running": "Çalışıyor",
-            "stopped": "Durduruldu",
-            "error": "Hata",
-            "archiving": "Arşivleniyor",
-            "archived": "Arşivlendi",
-            "restoring": "Geri yükleniyor",
-            "none": "Başlatılmadı"
-        },
-        "notStarted": "İlk coworker'ı ile başlar",
-        "restart": "Yeniden başlat",
+        "notStarted": "Uygulaması ilk kez açıldığında başlar",
         "restartConfirm": {
             "title": "Makine yeniden başlatılsın mı?",
             "description": "Coworker'lar yaklaşık bir dakika boyunca yaptıklarını durdurur.",
             "confirm": "Yeniden başlat"
         },
         "restarting": "Makine yeniden başlıyor",
-        "summary": "{state}, disk %{percent}",
         "size": {
             "title": "Makine boyutu",
             "description": "Çalışma alanı {name} bu makinede çalışır: bellek, işlemciler ve disk.",
@@ -202,14 +284,15 @@
             "confirm": "Arşivle"
         },
         "restore": "Geri yükle",
-        "delete": "Sil",
         "deleteConfirm": {
             "title": "Bu çalışma alanı silinsin mi?",
-            "description": "Coworker'ları, dosyaları ve konuşmaları kalıcı olarak silinir. Verdiğiniz ve harcanmamış kredi rezervinize döner.",
+            "description": "Coworker'ları, dosyaları ve konuşmaları kalıcı olarak silinir. Ona verip harcamadığı krediler rezervinize döner.",
             "confirm": "Sil"
         },
         "busy": "İşlem bitene kadar bekleyin",
-        "deleted": "{name} silindi"
+        "deleted": "{name} silindi",
+        "archived": "{name} arşivlendi. Boş bir çalışma alanınız var.",
+        "restoring": "{name} geri yükleniyor. Birkaç dakika içinde döner."
     },
     "credit": {
         "title": "Kredi",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, one {# coworker yüklendi} other {# coworker yüklendi}}: {name}"
         }
     },
-    "replays": {
-        "title": "Oturum kayıtları",
-        "label": "Ekranı kaydet"
-    },
     "proApps": {
         "title": "Pro uygulamalar",
         "perMonth": "Ayda {amount}",
@@ -1927,6 +2006,97 @@
         "label": "Deneme · {days}g",
         "today": "Bugün bitiyor",
         "tooltip": "Ücretsiz deneme, {days, plural, one {# gün} other {# gün}} kaldı. {date} öncesinde ücret alınmaz. Faturalandırmayı aç."
+    },
+    "client": {
+        "more": "{name} için diğer işlemler",
+        "opens": "{host} adresini açar",
+        "archivedLine": "Arşivdeyken planınıza sayılmaz.",
+        "restoreFirst": "Önce bu çalışma alanını geri yükleyin",
+        "menu": {
+            "takeBack": "Kredileri geri al",
+            "restart": "Makineyi yeniden başlat",
+            "install": "Şablon yükle",
+            "delete": "Çalışma alanını sil"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Kredi ekleyin: {name}",
+                "line": "Coworker'ları duraklatıldı. Kredisi olunca yeniden başlarlar.",
+                "info": "Krediler rezervinizden bu müşteriye geçer. Coworker'ları bunları yapay zeka ve ücretli veriler için harcar. Kalanı istediğiniz zaman geri alın."
+            },
+            "machine": {
+                "title": "{name} makinesi çalışmıyor",
+                "line": "Coworker'ları çalışamıyor. Yeniden başlatmak dosya ve sohbetlerini korur.",
+                "restart": "Makineyi yeniden başlat",
+                "support": "Destekle iletişime geç",
+                "restarting": "Yeniden başlıyor, ~1 dakika"
+            },
+            "archived": {
+                "title": "{state, select, archiving {{name} arşivleniyor} restoring {{name} geri yükleniyor} suspended {{name} askıda} other {{name} arşivde}}",
+                "line": "Kişileri giriş yapamaz ve coworker'ları durdurulmuştur. Coworker'ları ve dosyaları saklanır.",
+                "restore": "Geri yükle: {name}",
+                "note": "Geri yükleme bir çalışma alanınızı kullanır ve birkaç dakika sürer."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Henüz coworker yok} one {# coworker} other {# coworker}}",
+            "machine": "{state, select, running {Makine çalışıyor} error {Makine kapalı} none {Makine başlatılmadı} archived {Makine arşivde} archiving {Makine arşivleniyor} restoring {Makine geri yükleniyor} other {Makine durduruldu}}",
+            "machineDisk": "{state, select, running {Makine çalışıyor · disk %{percent}} error {Makine kapalı · disk %{percent}} none {Makine başlatılmadı} archived {Makine arşivde · disk %{percent}} archiving {Makine arşivleniyor · disk %{percent}} restoring {Makine geri yükleniyor · disk %{percent}} other {Makine durduruldu · disk %{percent}}}"
+        },
+        "credits": {
+            "added": "{count, plural, one {# kredi eklendi: {name}.} other {# kredi eklendi: {name}.}}",
+            "trial": "Rerun kredisi planınız başladığında açılır. O zamana kadar coworker'ları kendi Claude veya ChatGPT hesabıyla ya da sizin OpenRouter anahtarınızla çalışır.",
+            "ownAi": "Kredi verilmedi: coworker'ları kendi yapay zekasıyla çalışıyor.",
+            "paused": "Coworker'lar duraklatıldı",
+            "none": "Henüz kredi yok",
+            "unspent": "Henüz harcanmadı",
+            "daysLeft": "{days, plural, =0 {Bir günden az kaldı} one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}"
+        },
+        "usage": "Kullanım",
+        "people": {
+            "title": "Kişiler",
+            "rerunRoles": "Rerun rolleri",
+            "yourRoles": "Rolleriniz",
+            "inviteRole": "Davet gönderilirken belirlendi"
+        },
+        "profile": {
+            "pick": "{section} profili",
+            "default": "{name} · Varsayılan",
+            "custom": "Özel",
+            "customHint": "Yalnızca bu müşteri için değiştirildi",
+            "customLine": "Özel · yalnızca bu müşteri için değiştirildi",
+            "only": "{profile} profili · yalnızca bu müşteri kullanıyor",
+            "shared": "{profile} profili · ayrıca kullanan: {clients}",
+            "sharedMore": "{profile} profili · ayrıca kullanan: {clients} ve {count, plural, one {# tane daha} other {# tane daha}}",
+            "edit": "Düzenle: {name}",
+            "use": "Bu profili kullan"
+        },
+        "ai": {
+            "title": "Yapay zeka modelleri",
+            "trial": "{line} · Rerun kredisi planınız başlayınca açılır",
+            "ownKeyPays": "Kendi OpenRouter anahtarı",
+            "own": "Kendi modelleri",
+            "ownHint": "Yalnızca bu müşteri için seviyeleri ve aylık sınırı seçin",
+            "setKey": "Anahtar ekle",
+            "changeKey": "Değiştir"
+        },
+        "access": {
+            "title": "Erişim"
+        },
+        "privacy": {
+            "title": "Gizlilik",
+            "line": "Kişilerinin ve coworker'larının yazdıklarını hangi yapay zeka sağlayıcıları alabilir ve hangi yapay zeka özelliklerini kullanabilir.",
+            "useDefaults": "Varsayılanlarınızı kullanın",
+            "summary": "{region, select, eu {Konuşmaları Avrupa'daki yapay zeka sağlayıcılarında kalır} us {Konuşmaları ABD'deki yapay zeka sağlayıcılarında kalır} other {Konuşmaları dünyanın her yerindeki yapay zeka sağlayıcılarına gidebilir}} · {on, plural, =0 {yapay zeka özellikleri kapalı} other {{total} yapay zeka özelliğinden {on} tanesi açık}}",
+            "summaryAll": "{region, select, eu {Konuşmaları Avrupa'daki yapay zeka sağlayıcılarında kalır} us {Konuşmaları ABD'deki yapay zeka sağlayıcılarında kalır} other {Konuşmaları dünyanın her yerindeki yapay zeka sağlayıcılarına gidebilir}} · tüm yapay zeka özellikleri açık"
+        },
+        "replays": {
+            "title": "Oturum kayıtları",
+            "label": "Kişilerinin uygulamada yaptıklarını kaydet",
+            "on": "Her oturum, yeniden oynatabilmeniz için kaydedilir",
+            "off": "Ekranları kaydedilmez"
+        },
+        "notReady": "Bu çalışma alanı henüz hazır değil"
     },
     "newClient": {
         "title": "Yeni müşteri",

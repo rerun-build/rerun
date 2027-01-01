@@ -1,12 +1,11 @@
 'use server'
 
-import { ADDON_MAX_QUANTITIES, CURRENCIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type Currency, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings, type WorkspaceRoleEntry } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, CURRENCIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings, type WorkspaceRoleEntry, type Currency } from '@rerun/contracts'
 import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
-import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { InviteEntry, MemberEntry } from '@/app/api/_services/members.service'
-import { createOrganizationApiKey, listOrganizationApiKeys, revokeOrganizationApiKey, type OrganizationApiKeyEntry } from '@/ee/services/organization-api-keys.service'
+import { createOrganizationApiKey, revokeOrganizationApiKey } from '@/ee/services/organization-api-keys.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout } from '@/ee/services/organization-credit-purchase.service'
@@ -15,35 +14,30 @@ import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains
 import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain, type EmailDomainPurpose } from '@/ee/services/organization-email-domain.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/services/organization-overview.service'
-import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
-import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
-import { loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
-import { loadWorkspaceProApps, saveWorkspaceProApps, type ProAppSlots, type WorkspaceProAppsView } from '@/ee/services/organization-pro-apps.service'
-import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
+import { saveOrganizationModels } from '@/ee/services/organization-models.service'
+import { saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
+import { saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
+import { saveWorkspaceProApps, type ProAppSlots, type WorkspaceProAppsView } from '@/ee/services/organization-pro-apps.service'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 import { hostOrganizationImage, ORGANIZATION_IMAGE_FOLDERS } from '@/ee/services/organization-coworker-images.service'
 import { imageFileOf } from '@/lib/images/upload'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
 import { saveOrganizationTheme, type ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { openOrganizationWorkspace } from '@/ee/services/organization-staff.service'
-import { acceptTeamInvitation, inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation, setTeamMemberRole, viewTeamInvitation, type OrganizationTeam, type TeamInvitationView } from '@/ee/services/organization-team.service'
+import { inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation, setTeamMemberRole, type OrganizationTeam } from '@/ee/services/organization-team.service'
 import {
     archiveOrganizationWorkspace,
-    createOrganizationWorkspace,
     deleteOrganizationWorkspace,
     loadOrganizationWorkspace,
     restartOrganizationWorkspace,
     restoreOrganizationWorkspace,
-    type CreatedWorkspace,
     type OrganizationWorkspaceDetail,
 } from '@/ee/services/organization-workspaces.service'
-import { startWorkspaceSetup } from '@/ee/lib/organization-api/setup'
 import { readChangelogFeed, type ChangelogFeed } from '@/lib/changelog/feed.server'
 import { hostOrganizationId } from '@/lib/brand/request-site'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { refused } from './console-refusal'
-import { getAuthUser } from '@/supabase/session/getServerSession'
 
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 
@@ -55,7 +49,6 @@ const workspaceRoleSchema = z.union([z.enum(['admin', 'member']), z.guid()])
 const boxScopeSchema = z.enum(['all', 'assigned'])
 const teamRoleSchema = z.enum(['owner', 'admin'])
 const creditChangeSchema = z.object({ workspaceId: workspaceIdSchema, credits: z.number().int().min(1).max(MAX_CREDITS_PER_MOVEMENT), requestId: uuidSchema })
-const startingCreditSchema = creditChangeSchema.omit({ workspaceId: true }).optional()
 const hostnameSchema = z.string().max(300)
 const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional(), currency: z.enum(CURRENCIES).optional() })
 const stripeIdSchema = z.string().trim().min(1).max(200)
@@ -63,6 +56,8 @@ const seqSchema = z.number().int().positive().optional()
 const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
 const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema })
 const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
+// `mcp` is written by the sign-in of an AI app only (app/(ee)/auth/mcp/organization/actions.ts).
+const apiKeyOriginSchema = z.enum(['console', 'agent_setup'])
 
 function answered(result: { ok: true; inviteUrl?: string } | ActionFailure | { ok: false; code: ErrorCode }): Result<{ inviteUrl?: string }> {
     if (result.ok) return result
@@ -95,22 +90,6 @@ export async function loadOrganizationWorkspaceAction(workspaceId: number): Prom
         return { ok: true, workspace: await loadOrganizationWorkspace(ctx, workspaceIdSchema.parse(workspaceId)) }
     } catch (err) {
         return refused(err)
-    }
-}
-
-// name, adminEmail, locale, region and the logo of a workspace form (iconFile, logoFile or logoLink). The
-// templates are installed by the setup, in the background, once the workspace exists.
-// `keepOff` applies to every template picked.
-export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }, templateIds: string[] = [], keepOff: TemplateKeepOff = {}): Promise<Result<CreatedWorkspace>> {
-    try {
-        const ctx = await requireActiveOrganization()
-        const templates = z.array(uuidSchema).max(20).parse(templateIds)
-        const kept = templateKeepOffSchema.parse(keepOff)
-        const created = await createOrganizationWorkspace(ctx, z.instanceof(FormData).parse(formData), startingCreditSchema.parse(starting) ?? null)
-        if (templates.length > 0) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: [], coworkers: [], templates: templates.map(id => ({ id, ...kept })) })
-        return { ok: true, ...created }
-    } catch (err) {
-        return refused(err, 'createWorkspaceFailed')
     }
 }
 
@@ -328,22 +307,6 @@ export async function removeOrganizationTeamMemberAction(userId: string): Promis
     }
 }
 
-// Whoever holds the link reads the name and the address it was sent to, like a workspace's invitation.
-export async function loadOrganizationInvitationAction(token: string): Promise<TeamInvitationView> {
-    const parsed = linkTokenSchema.safeParse(token)
-    return parsed.success ? viewTeamInvitation(parsed.data) : { status: 'not_found' }
-}
-
-export async function acceptOrganizationInvitationAction(token: string): Promise<Result<{ organizationId: string }>> {
-    try {
-        const account = await getAuthUser()
-        if (!account?.email) throw new AuthorizationError('signInToAcceptInvitation')
-        return { ok: true, ...(await acceptTeamInvitation(account, linkTokenSchema.parse(token))) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
 export async function loadOrganizationBrandAction(): Promise<Result<OrganizationBrandSettings>> {
     try {
         return { ok: true, ...(await loadOrganizationBrandSettings(await requireOrganizationContext())) }
@@ -472,19 +435,11 @@ export async function removeOrganizationEmailDomainAction(purpose: EmailDomainPu
     }
 }
 
-export async function listOrganizationApiKeysAction(): Promise<Result<{ keys: OrganizationApiKeyEntry[] }>> {
-    try {
-        return { ok: true, keys: await listOrganizationApiKeys(await requireOrganizationContext()) }
-    } catch (err) {
-        return refused(err, 'loadApiKeysFailed')
-    }
-}
-
 // The whole key comes back here once, and is never read again.
-export async function createOrganizationApiKeyAction(input: { name: string; access: 'read' | 'write'; expiresInDays: number | null }): Promise<Result<{ key: string; id: string }>> {
+export async function createOrganizationApiKeyAction(input: { name: string; access: 'read' | 'write'; expiresInDays: number | null }, origin: 'console' | 'agent_setup' = 'console'): Promise<Result<{ key: string; id: string }>> {
     try {
         const ctx = await requireActiveOrganization('owner')
-        return { ok: true, ...(await createOrganizationApiKey(ctx, newApiKeySchema.parse(input))) }
+        return { ok: true, ...(await createOrganizationApiKey(ctx, newApiKeySchema.parse(input), { origin: apiKeyOriginSchema.parse(origin) })) }
     } catch (err) {
         return refused(err, 'createKeyFailed')
     }
@@ -501,44 +456,11 @@ export async function revokeOrganizationApiKeyAction(keyId: string): Promise<Res
     }
 }
 
-export async function loadOrganizationDefaultsAction(): Promise<Result<{ settings: WorkspaceSettings }>> {
-    try {
-        return { ok: true, settings: await loadOrganizationDefaults(await requireOrganizationContext()) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
-export async function saveOrganizationDefaultsAction(settings: WorkspaceSettings): Promise<Result<{ settings: WorkspaceSettings }>> {
-    try {
-        const ctx = await requireActiveOrganization()
-        return { ok: true, settings: await saveOrganizationDefaults(ctx, workspaceSettingsSchema.parse(settings)) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
-export async function loadWorkspaceAccessAction(workspaceId: number): Promise<Result<{ access: WorkspaceAccess }>> {
-    try {
-        return { ok: true, access: await loadWorkspaceAccess(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
 // `null` puts the workspace back on the organization's defaults.
 export async function saveWorkspaceAccessAction(workspaceId: number, settings: WorkspaceSettings | null): Promise<Result<{ access: WorkspaceAccess }>> {
     try {
         const ctx = await requireActiveOrganization()
         return { ok: true, access: await saveWorkspaceAccess(ctx, workspaceIdSchema.parse(workspaceId), workspaceSettingsSchema.nullable().parse(settings)) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
-export async function loadWorkspaceProAppsAction(workspaceId: number): Promise<Result<{ proApps: WorkspaceProAppsView }>> {
-    try {
-        return { ok: true, proApps: await loadWorkspaceProApps(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)) }
     } catch (err) {
         return refused(err)
     }
@@ -556,27 +478,10 @@ export async function saveWorkspaceProAppsAction(workspaceId: number, slots: Pro
     }
 }
 
-export async function loadOrganizationModelsAction(): Promise<Result<{ models: OrganizationModels }>> {
-    try {
-        return { ok: true, models: await loadOrganizationModels(await requireOrganizationContext()) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
 export async function saveOrganizationModelsAction(change: UpdateOrganizationModels): Promise<Result<{ models: OrganizationModels }>> {
     try {
         const ctx = await requireActiveOrganization('owner')
         return { ok: true, models: await saveOrganizationModels(ctx, updateOrganizationModelsSchema.parse(change)) }
-    } catch (err) {
-        return refused(err)
-    }
-}
-
-// What the models of one workspace look like in the console, with the model each tier runs on Rerun's own.
-export async function loadWorkspaceModelsAction(workspaceId: number): Promise<Result<{ models: WorkspaceModelsView; rerunModels: Record<RerunTier, string> }>> {
-    try {
-        return { ok: true, models: await loadWorkspaceModels(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)), rerunModels: RERUN_UPSTREAM_MODELS }
     } catch (err) {
         return refused(err)
     }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { WorkspaceDetailScreen } from '@/ee/components/organization/WorkspaceDetailScreen'
+import { ClientScreen } from '@/ee/components/organization/client/ClientScreen'
 import { openConsole, openConsoleWorkspace } from '@/ee/lib/organizations/console.server'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
 import { listOrganizationWorkspaceMembers } from '@/ee/services/organization-members.service'
@@ -24,5 +24,5 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
         return null
     })
     const [people, templates] = await Promise.all([listOrganizationWorkspaceMembers(ctx, workspace.id), pickableTemplates(ctx)])
-    return <WorkspaceDetailScreen key={workspace.id} initial={{ workspace }} initialPeople={people} usage={usage} templates={templates} />
+    return <ClientScreen key={workspace.id} initial={{ workspace }} initialPeople={people} usage={usage} templates={templates} />
 }

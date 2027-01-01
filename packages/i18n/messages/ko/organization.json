@@ -53,23 +53,137 @@
         "archiving": "보관 중",
         "restoring": "복원 중",
         "provisioning": "설정 중",
-        "outOfCredit": "크레딧 부족",
-        "suspended": "정지됨",
-        "waitingAdmin": "관리자 대기 중"
+        "outOfCredit": "크레딧 소진",
+        "suspended": "정지됨"
     },
     "workspaces": {
         "title": "워크스페이스",
-        "count": "{count}/{max}",
         "new": "새 워크스페이스",
         "limitReached": "{max, plural, other {조직의 워크스페이스는 최대 #개예요}}",
-        "limitReachedTrial": "{max, plural, other {무료 체험에서는 워크스페이스를 #개까지 쓸 수 있어요}}. 나머지를 열려면 결제에서 지금 결제하세요.",
-        "search": "워크스페이스 찾기",
-        "noMatch": "일치하는 워크스페이스가 없어요: “{query}”",
+        "search": "고객 찾기",
+        "noMatch": "“{query}”와 일치하는 고객이 없어요.",
         "showMore": "더 보기",
         "board": "{count, plural, other {{name} 보드, 동료 #명}}",
-        "credit": "{count, plural, other {크레딧 {amount}, {runway}}}",
         "unnamed": "이름 없는 워크스페이스",
-        "ownAi": "자체 AI · 크레딧 없음"
+        "info": "고객 워크스페이스는 고객 하나에 해당해요. 전용 머신, 사람, 동료, 크레딧이 내 브랜드로 제공돼요. 보관하기 전까지 각각 요금제에 포함돼요.",
+        "lead": {
+            "empty": "고객마다 내 브랜드의 전용 워크스페이스를 가져요.",
+            "trial": "테스트 고객이에요. {date}까지 무료 체험.",
+            "paying": "{count, plural, other {고객 #곳}}, 내 브랜드로 운영 중: {live}"
+        },
+        "used": "{max, plural, other {워크스페이스 #개 중 {taken}개 사용 중}}",
+        "moreFor": "{name} 더보기",
+        "filters": {
+            "label": "상태로 필터",
+            "all": "전체",
+            "needs": "확인 필요",
+            "setup": "설정 중",
+            "live": "운영 중",
+            "archived": "보관됨"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "해당 고객 없음",
+                "line": "보관한 고객은 보관됨에 있어요."
+            },
+            "needs": {
+                "title": "확인할 일이 없어요",
+                "line": "크레딧 소진, 머신이나 디스크 문제, 다시 보낼 초대가 있는 고객이 여기에 표시돼요."
+            },
+            "setup": {
+                "title": "모든 고객이 운영 중이에요",
+                "line": "새 고객은 관리자가 참여하고 첫 동료가 생길 때까지 여기에 표시돼요."
+            },
+            "live": {
+                "title": "아직 운영 중인 고객이 없어요",
+                "line": "관리자가 참여하고 동료가 생기면 고객이 운영 중이 돼요."
+            },
+            "archived": {
+                "title": "보관된 고객 없음",
+                "line": "고객을 보관하면 워크스페이스 자리가 비어요. 데이터는 유지되며 복원할 수 있어요."
+            }
+        },
+        "line": {
+            "expired": "만료된 초대: {email}",
+            "waiting": "참여 대기 중: {email}",
+            "machine": "머신 설정 중",
+            "noAdmin": "아직 초대한 관리자 없음",
+            "noCoworker": "아직 동료 없음",
+            "archived": "데이터 보관 중",
+            "archiving": "동료가 멈추는 중",
+            "restoring": "몇 분 뒤 복원 완료",
+            "suspended": "사용자가 접속할 수 없어요",
+            "ownAi": "{people, plural, other {#명}} · 자체 AI로 실행",
+            "unspent": "{people, plural, other {#명}} · {count, plural, other {{amount} 크레딧}}, 이번 달 사용 없음",
+            "lasts": "{people, plural, other {#명}} · {count, plural, other {{amount} 크레딧}}, {days, plural, other {약 #일 남음}}",
+            "long": "{people, plural, other {#명}} · {count, plural, other {{amount} 크레딧}}, 몇 달 사용 가능"
+        },
+        "menu": {
+            "details": "상세 보기",
+            "open": "워크스페이스 열기",
+            "resend": "초대 다시 보내기",
+            "copyLink": "초대 링크 복사",
+            "addCredits": "크레딧 추가",
+            "machine": "머신 보기",
+            "archive": "보관",
+            "restore": "복원"
+        },
+        "limit": {
+            "trial": "체험판에서는 고객 워크스페이스 1개를 사용할 수 있어요.",
+            "trialLine": "또는 기다리세요: {date}에 {count}개가 모두 열려요.",
+            "trialLineShort": "또는 기다리세요: {date}에 나머지가 열려요.",
+            "payNow": "{count, plural, other {지금 결제하고 #개 모두 열기}}",
+            "payNowShort": "지금 결제",
+            "member": "워크스페이스를 모두 사용 중이에요. 관리자에게 추가를 요청하세요.",
+            "archive": "고객을 보관하면 워크스페이스 자리가 비어요."
+        },
+        "first": {
+            "title": "첫 고객 설정하기",
+            "line": "고객 워크스페이스 하나를 설정하고 내 브랜드로 확인하세요.",
+            "lineTrial": "고객 워크스페이스 하나를 설정하고 내 브랜드로 확인하세요. {days}일 무료 체험은 거기서 시작돼요.",
+            "action": "고객 만들기",
+            "actionTrial": "테스트 고객 만들기",
+            "note": "그때 카드를 요청하며, {days}일 동안은 청구되지 않아요.",
+            "ghost": "첫 고객",
+            "ghostLine": "동료, 사람, 크레딧이 여기에 표시돼요."
+        },
+        "waiting": {
+            "card": {
+                "title": "카드 대기 중: {name}",
+                "line": "카드를 추가하면 {days}일 무료 체험이 시작돼요.",
+                "action": "카드 추가"
+            },
+            "payment": {
+                "title": "결제 대기 중: {name}",
+                "line": "이 카드는 이미 무료 체험을 사용했어요. 첫 달은 오늘 결제돼요.",
+                "action": "첫 달 결제"
+            },
+            "retry": {
+                "title": "아직 생성되지 않음: {name}",
+                "line": "요금제는 시작됐지만 워크스페이스를 만들지 못했어요.",
+                "action": "{name} 만들기",
+                "done": "준비 완료: {name}"
+            }
+        },
+        "golive": {
+            "title": "{name} 운영 시작하기",
+            "trial": "{date}까지 무료. 관리자가 참여하면 운영이 시작돼요.",
+            "line": "관리자가 참여하고 동료가 생기면 운영이 시작돼요.",
+            "machine": "앱을 처음 열 때 머신이 시작돼요.",
+            "created": "{count, plural, =0 {워크스페이스 생성됨} other {동료 #명과 함께 워크스페이스 생성됨}}",
+            "credits": "{amount} 크레딧 추가됨",
+            "creditsMissing": "크레딧 추가됨",
+            "invited": "초대 전달됨: {email}",
+            "expired": "만료된 초대: {email}",
+            "joins": "관리자 참여",
+            "joined": "관리자 참여 완료",
+            "coworker": "첫 동료 채용 완료",
+            "invite": "관리자 초대",
+            "open": "{name} 열기",
+            "done": "완료",
+            "progress": "운영까지 {total}단계 중 {done}단계 완료"
+        },
+        "opening": "{name} 여는 중…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "지금 이곳에는 사용 가능한 머신이 없어요",
         "regionsFull": "지금 사용 가능한 머신이 있는 지역이 없어요"
     },
-    "detail": {
-        "open": "열기",
-        "more": "더 보기",
-        "notReady": "이 워크스페이스는 아직 준비되지 않았어요",
-        "archived": "먼저 이 워크스페이스를 복원하세요",
-        "people": "사람",
-        "usage": "사용량",
-        "status": "상태",
-        "machine": "머신",
-        "admin": "관리자",
-        "noAdmin": "아직 없음",
-        "paused": "동료가 일시 중지됨",
-        "noCredit": "아직 크레딧 없음",
-        "unspent": "아직 사용 안 함",
-        "daysLeft": "{days, plural, =0 {하루도 남지 않음} other {약 #일 남음}}",
-        "ownAi": "크레딧 없음: 동료가 자체 AI로 실행돼요.",
-        "installTemplate": "템플릿 설치"
-    },
     "people": {
         "you": "나",
         "unknown": "알 수 없는 사용자",
@@ -108,13 +204,10 @@
         "pending": "초대됨",
         "revoke": "{email} 초대 취소",
         "lastAdmin": "워크스페이스에는 관리자가 한 명 이상 있어야 해요",
-        "lastOwner": "조직에는 소유자가 한 명 이상 있어야 해요",
-        "self": "다른 소유자가 내 역할을 바꿀 수 있어요",
         "empty": "아직 참여한 사람이 없어요",
         "removeConfirm": {
             "title": "{name} 님을 제거할까요?",
             "workspace": "이 워크스페이스에 더 이상 접근할 수 없어요.",
-            "team": "이 콘솔과 모든 워크스페이스에 더 이상 접근할 수 없어요.",
             "confirm": "제거"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "초대 취소",
             "keep": "유지"
         },
-        "resent": "초대를 보냈어요: {email}",
-        "linkCopied": "링크를 복사했어요"
+        "resent": "초대를 다시 보냈어요: {email}. 7일 동안 유효해요.",
+        "linkCopied": "초대 링크를 복사했어요."
     },
     "invite": {
         "workspaceTitle": "{name}에 초대",
@@ -146,24 +239,13 @@
         "empty": "아직 사용한 내역이 없어요"
     },
     "machine": {
-        "states": {
-            "running": "실행 중",
-            "stopped": "중지됨",
-            "error": "오류",
-            "archiving": "보관 중",
-            "archived": "보관됨",
-            "restoring": "복원 중",
-            "none": "시작 안 됨"
-        },
-        "notStarted": "첫 동료와 함께 시작돼요",
-        "restart": "다시 시작",
+        "notStarted": "앱을 처음 열 때 시작돼요",
         "restartConfirm": {
             "title": "머신을 다시 시작할까요?",
             "description": "동료가 1분 정도 하던 일을 멈춰요.",
             "confirm": "다시 시작"
         },
         "restarting": "머신을 다시 시작하는 중이에요",
-        "summary": "{state}, 디스크 {percent}%",
         "size": {
             "title": "머신 크기",
             "description": "{name} 실행 환경: 메모리, 프로세서, 디스크.",
@@ -202,14 +284,15 @@
             "confirm": "보관"
         },
         "restore": "복원",
-        "delete": "삭제",
         "deleteConfirm": {
             "title": "이 워크스페이스를 삭제할까요?",
             "description": "동료, 파일, 대화가 영구히 삭제돼요. 이 워크스페이스에 주었지만 쓰지 않은 크레딧은 보유분으로 돌아와요.",
             "confirm": "삭제"
         },
         "busy": "끝날 때까지 기다리세요",
-        "deleted": "{name} 삭제됨"
+        "deleted": "{name} 삭제됨",
+        "archived": "{name} 보관됨. 빈 워크스페이스가 하나 생겼어요.",
+        "restoring": "{name} 복원 중. 몇 분 뒤에 돌아와요."
     },
     "credit": {
         "title": "크레딧",
@@ -1592,10 +1675,6 @@
             "done": "{name}에 {count, plural, other {동료 #명 설치됨}}"
         }
     },
-    "replays": {
-        "title": "세션 리플레이",
-        "label": "화면 녹화"
-    },
     "proApps": {
         "title": "Pro 앱",
         "perMonth": "월 {amount}",
@@ -1927,6 +2006,97 @@
         "label": "체험 · {days}일",
         "today": "오늘 종료",
         "tooltip": "무료 체험, {days, plural, other {#일}} 남음. {date} 전에는 청구되지 않아요. 결제를 여세요."
+    },
+    "client": {
+        "more": "{name} 추가 작업",
+        "opens": "{host} 열기",
+        "archivedLine": "보관 중에는 요금제에 포함되지 않아요.",
+        "restoreFirst": "먼저 이 워크스페이스를 복원하세요",
+        "menu": {
+            "takeBack": "크레딧 회수",
+            "restart": "머신 다시 시작",
+            "install": "템플릿 설치",
+            "delete": "워크스페이스 삭제"
+        },
+        "tasks": {
+            "credits": {
+                "title": "{name}에 크레딧 추가",
+                "line": "동료가 일시 중지됐어요. 크레딧이 생기면 다시 시작해요.",
+                "info": "크레딧이 보유분에서 이 고객에게 옮겨져요. 동료가 AI와 유료 데이터에 사용해요. 남은 크레딧은 언제든 회수할 수 있어요."
+            },
+            "machine": {
+                "title": "{name}의 머신이 중단됐어요",
+                "line": "동료를 실행할 수 없어요. 다시 시작해도 파일과 채팅은 유지돼요.",
+                "restart": "머신 다시 시작",
+                "support": "지원팀 문의",
+                "restarting": "다시 시작 중, 1분 정도"
+            },
+            "archived": {
+                "title": "{state, select, archiving {{name} 보관 중} restoring {{name} 복원 중} suspended {{name} 일시 중지됨} other {{name} 보관됨}}",
+                "line": "사용자는 접속할 수 없고 동료는 중지돼요. 동료와 파일은 유지돼요.",
+                "restore": "{name} 복원",
+                "note": "복원하면 워크스페이스 하나를 사용하며 몇 분 걸려요."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {아직 동료 없음} other {동료 #명}}",
+            "machine": "{state, select, running {머신 실행 중} error {머신 중단} none {머신 시작 전} archived {머신 보관됨} archiving {머신 보관 중} restoring {머신 복원 중} other {머신 중지됨}}",
+            "machineDisk": "{state, select, running {머신 실행 중 · 디스크 {percent}%} error {머신 중단 · 디스크 {percent}%} none {머신 시작 전} archived {머신 보관됨 · 디스크 {percent}%} archiving {머신 보관 중 · 디스크 {percent}%} restoring {머신 복원 중 · 디스크 {percent}%} other {머신 중지됨 · 디스크 {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, other {{name}에 # 크레딧을 추가했어요.}}",
+            "trial": "Rerun 크레딧은 요금제가 시작되면 열려요. 그때까지 동료는 고객의 자체 Claude나 ChatGPT, 또는 내 OpenRouter 키로 실행돼요.",
+            "ownAi": "지급한 크레딧 없음: 동료는 자체 AI로 실행돼요.",
+            "paused": "동료가 일시 중지됨",
+            "none": "아직 크레딧 없음",
+            "unspent": "아직 사용 없음",
+            "daysLeft": "{days, plural, =0 {하루도 안 남음} other {약 #일 남음}}"
+        },
+        "usage": "사용량",
+        "people": {
+            "title": "사람",
+            "rerunRoles": "Rerun 역할",
+            "yourRoles": "내 역할",
+            "inviteRole": "초대를 보낼 때 지정됨"
+        },
+        "profile": {
+            "pick": "{section} 프로필",
+            "default": "{name} · 기본",
+            "custom": "사용자 지정",
+            "customHint": "이 고객에만 변경됨",
+            "customLine": "사용자 지정 · 이 고객에만 변경됨",
+            "only": "{profile} 프로필 · 이 고객만 사용",
+            "shared": "{profile} 프로필 · {clients}에서도 사용",
+            "sharedMore": "{profile} 프로필 · {clients} 외 {count, plural, other {#곳}}에서도 사용",
+            "edit": "{name} 편집",
+            "use": "이 프로필 사용"
+        },
+        "ai": {
+            "title": "AI 모델",
+            "trial": "{line} · Rerun 크레딧은 요금제가 시작되면 열려요",
+            "ownKeyPays": "자체 OpenRouter 키",
+            "own": "자체 모델",
+            "ownHint": "이 고객만의 레벨과 월 한도를 선택",
+            "setKey": "키 추가",
+            "changeKey": "변경"
+        },
+        "access": {
+            "title": "접근 권한"
+        },
+        "privacy": {
+            "title": "개인정보 보호",
+            "line": "사람과 동료가 작성한 내용을 받을 수 있는 AI 제공업체와 사용할 수 있는 AI 기능이에요.",
+            "useDefaults": "내 기본값 사용",
+            "summary": "{region, select, eu {대화가 유럽의 AI 제공업체에만 머물러요} us {대화가 미국의 AI 제공업체에만 머물러요} other {대화가 전 세계 AI 제공업체로 전달될 수 있어요}} · {on, plural, =0 {AI 기능 꺼짐} other {AI 기능 {total}개 중 {on}개 켜짐}}",
+            "summaryAll": "{region, select, eu {대화가 유럽의 AI 제공업체에만 머물러요} us {대화가 미국의 AI 제공업체에만 머물러요} other {대화가 전 세계 AI 제공업체로 전달될 수 있어요}} · 모든 AI 기능 켜짐"
+        },
+        "replays": {
+            "title": "세션 리플레이",
+            "label": "사람들이 앱에서 하는 작업 녹화",
+            "on": "세션마다 녹화해 다시 볼 수 있어요",
+            "off": "화면을 녹화하지 않아요"
+        },
+        "notReady": "이 워크스페이스는 아직 준비되지 않았어요"
     },
     "newClient": {
         "title": "새 고객",

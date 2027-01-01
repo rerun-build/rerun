@@ -1,3 +1,4 @@
+import { readClientSettings, readConsolePart, readOrganizationPayments } from '@rerun/cloud/organizations.server'
 import { rowFilterSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
@@ -8,6 +9,7 @@ import { listCatalogServicesAction, searchServicesAction } from '@/app/api/_acti
 import { readTaughtRunAction, readTaughtTaskAction } from '@/app/api/_actions/taught-tasks.actions'
 import { readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
 import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
+import { readRerunLibrary } from '@/lib/templates/rerun-library'
 
 const agentId = z.string().min(1).max(64)
 const taskSlug = z.string().min(1).max(200)
@@ -18,6 +20,7 @@ const where = z.array(rowFilterSchema).optional()
 const rowsParams = z.object({ limit: z.number().int().positive(), offset: z.number().int().min(0), sort: z.string().optional(), dir: z.enum(['asc', 'desc']).optional(), q: z.string().optional(), columns: z.array(z.string()).optional(), where })
 const groupsParams = z.object({ groupBy: z.string(), sum: z.string().optional(), q: z.string().optional(), where })
 const sourceRows = z.array(z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])))
+const clientId = z.tuple([z.number().int().positive()])
 const catalogPage = z.object({ category: z.string().optional(), limit: z.number().int().positive(), offset: z.number().int().min(0) })
 
 type HubRead = { args: z.ZodType<unknown[]>; run: (...args: never[]) => Promise<unknown> }
@@ -44,6 +47,16 @@ export const HUB_READS = {
     taughtTask: read(z.tuple([agentId, taskSlug]), readTaughtTaskAction),
     taughtRun: read(z.tuple([agentId, taskSlug, z.string().min(1).max(200)]), readTaughtRunAction),
     catalogPage: read(z.tuple([catalogPage]), listCatalogServicesAction),
+    organizationPayments: read(z.tuple([z.string().max(300).nullable()]), readOrganizationPayments),
+    organizationApiKeys: read(z.tuple([]), () => readConsolePart('apiKeys')),
+    organizationWebhooks: read(z.tuple([]), () => readConsolePart('webhooks')),
+    organizationSeatPrice: read(z.tuple([]), () => readConsolePart('seatPrice')),
+    clientAccess: read(clientId, id => readClientSettings('access', id)),
+    clientModels: read(clientId, id => readClientSettings('models', id)),
+    clientAiData: read(clientId, id => readClientSettings('aiData', id)),
+    clientProApps: read(clientId, id => readClientSettings('proApps', id)),
+    clientReplays: read(clientId, id => readClientSettings('replays', id)),
+    rerunLibrary: read(z.tuple([]), readRerunLibrary),
     catalogSearch: read(z.tuple([agentId, z.string()]), (id, query) => searchServicesAction(id, query)),
 } satisfies Record<string, HubRead>
 

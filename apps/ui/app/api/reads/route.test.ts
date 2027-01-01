@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ identity: vi.fn(), files: vi.fn(), rows: vi.fn(), views: vi.fn() }))
+const mocks = vi.hoisted(() => ({ identity: vi.fn(), files: vi.fn(), rows: vi.fn(), views: vi.fn(), payments: vi.fn(), client: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.identity }))
+vi.mock('@rerun/cloud/organizations.server', () => ({ readOrganizationPayments: mocks.payments, readClientSettings: mocks.client }))
 vi.mock('@/app/api/_actions/file.actions', () => ({ listFilesAction: mocks.files, readFileAction: vi.fn(), readFileHeadAction: vi.fn() }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ readAgentTableRowsAction: mocks.rows }))
 vi.mock('@/app/api/_actions/data-views.actions', () => ({ listTableViewsAction: mocks.views, listRowFilesAction: vi.fn(), readTableGroupsAction: vi.fn(), readTableSourcesAction: vi.fn() }))
@@ -34,6 +35,22 @@ describe('POST /api/reads', () => {
         const params = { limit: 25, offset: 50, sort: 'name', dir: 'desc', columns: ['name', 'status'], where: [{ column: 'status', equals: 'won' }] }
         expect(await (await ask({ name: 'agentTableRows', args: ['agent-1', 'clients', params] })).json()).toEqual({ data: null })
         expect(mocks.rows).toHaveBeenCalledWith('agent-1', 'clients', params)
+    })
+
+    it('reads the payments of an organization from the start or after a line, never at an address of the caller\'s own', async () => {
+        mocks.payments.mockResolvedValue({ payments: [], next: null })
+        expect(await (await ask({ name: 'organizationPayments', args: [null] })).json()).toEqual({ data: { payments: [], next: null } })
+        await ask({ name: 'organizationPayments', args: ['1798000000000_in_1'] })
+        expect(mocks.payments.mock.calls).toEqual([[null], ['1798000000000_in_1']])
+        expect((await ask({ name: 'organizationPayments', args: [{ organizationId: 'someone-else' }] })).status).toBe(400)
+    })
+
+    it('reads one part of what a client is given, for that client alone', async () => {
+        mocks.client.mockResolvedValue(true)
+        expect(await (await ask({ name: 'clientReplays', args: [7] })).json()).toEqual({ data: true })
+        await ask({ name: 'clientAccess', args: [7] })
+        expect(mocks.client.mock.calls).toEqual([['replays', 7], ['access', 7]])
+        for (const args of [[], ['7'], [-1], [1.5]]) expect((await ask({ name: 'clientModels', args })).status, JSON.stringify(args)).toBe(400)
     })
 
     it('answers nothing without a session', async () => {

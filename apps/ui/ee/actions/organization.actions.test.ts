@@ -1,7 +1,8 @@
-import { DEFAULT_ORGANIZATION_AI_DATA, DEFAULT_WORKSPACE_SETTINGS, RERUN_BRAND } from '@rerun/contracts'
+import { DEFAULT_ORGANIZATION_AI_DATA, DEFAULT_WORKSPACE_SETTINGS, RERUN_BRAND, RERUN_LEVELS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, EMAILS, HAVRE, NORDLYS, organizationWorld, OWNER, RIVAL, RIVAL_CLIENT, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
+import type { AiModelsPage } from '@/ee/services/organization-ai-profiles.service'
 import { writeMethodOf } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
@@ -25,6 +26,7 @@ vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: false, sendWorkspaceInvit
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('next/server', () => ({ after: () => {} }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
+vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationTeamInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
 vi.mock('@/lib/workspace/read-logo', () => ({ readWorkspaceLogo: async () => ({ ok: true }) }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async () => {}) }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null }))
@@ -33,8 +35,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOr
 vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
 
-// The replays of a workspace sit in a file of their own, under the same guards.
-const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')), ...(await import('./organization-ai-data.actions')) }
+// Some sit in a file of their own, under the same guards.
+const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')), ...(await import('./organization-ai-data.actions')), ...(await import('./organization-team.actions')), ...(await import('./organization-webhooks.actions')), ...(await import('./organization-access.actions')), ...(await import('./organization-ai-profiles.actions')), ...(await import('./organization-roles.actions')) }
 const { stripe } = await import('@/ee/lib/billing/stripe')
 
 type ActionName = keyof typeof actions
@@ -43,6 +45,8 @@ type Call = (workspaceId: number, person: string, invitation: string) => unknown
 const REQUEST = '00000000-0000-4000-8000-0000000f0001'
 const WORKSPACE_INVITE = '00000000-0000-4000-8000-0000000c0001'
 const TEAM_INVITE = '00000000-0000-4000-8000-0000000c0002'
+const PROFILE = '00000000-0000-4000-8000-0000000d0001'
+const ROLE = '00000000-0000-4000-8000-0000000d0002'
 
 function form(): FormData {
     const data = new FormData()
@@ -65,7 +69,6 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     loadOrganizationOverviewAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     listOrganizationChangelogAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     loadOrganizationWorkspaceAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
-    createOrganizationWorkspaceAction: { args: () => [form()], min: 'admin', workspace: false },
     archiveOrganizationWorkspaceAction: { args: id => [id], min: 'admin', workspace: true },
     restoreOrganizationWorkspaceAction: { args: id => [id], min: 'admin', workspace: true },
     restartOrganizationWorkspaceAction: { args: id => [id], min: 'admin', workspace: true },
@@ -87,6 +90,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     confirmOrganizationCreditCheckoutAction: { args: () => ['cs_paid'], reads: true, min: 'admin', workspace: false },
     listOrganizationTeamAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     inviteOrganizationTeamMemberAction: { args: () => ['new@nordlys.test', 'admin'], min: 'owner', workspace: false },
+    resendOrganizationTeamInvitationAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
     revokeOrganizationTeamInvitationAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
     setOrganizationTeamRoleAction: { args: (_id, person) => [person, 'owner'], min: 'owner', workspace: false },
     removeOrganizationTeamMemberAction: { args: (_id, person) => [person], min: 'owner', workspace: false },
@@ -102,24 +106,38 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     setOrganizationEmailDomainAction: { args: () => ['mail.acme.com'], min: 'owner', workspace: false },
     checkOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
     removeOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
-    listOrganizationApiKeysAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     createOrganizationApiKeyAction: { args: () => [{ name: 'CI', access: 'write', expiresInDays: null }], min: 'owner', workspace: false },
     revokeOrganizationApiKeyAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
-    loadOrganizationDefaultsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
-    saveOrganizationDefaultsAction: { args: () => [DEFAULT_WORKSPACE_SETTINGS], min: 'admin', workspace: false },
-    loadWorkspaceAccessAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
+    createOrganizationWebhookAction: { args: () => [{ name: 'CRM', url: 'https://hooks.example.com/rerun', events: ['run.failed'] }], min: 'owner', workspace: false },
+    deleteOrganizationWebhookAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
+    listAccessProfilesAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    createAccessProfileAction: { args: () => [{ name: 'Clinics', settings: DEFAULT_WORKSPACE_SETTINGS }], min: 'admin', workspace: false },
+    updateAccessProfileAction: { args: () => [PROFILE, { name: 'Clinics' }], min: 'admin', workspace: false },
+    deleteAccessProfileAction: { args: () => [PROFILE], min: 'admin', workspace: false },
+    // Its profile is looked up before its workspaces: see its own tests.
+    assignAccessProfileAction: { args: id => [PROFILE, [id]], min: 'admin', workspace: false },
+    listOrganizationRolesAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    createOrganizationRoleAction: { args: () => [{ name: 'Reviewer', permissions: ['brain.read'], reach: { kind: 'all' } }], min: 'admin', workspace: false },
+    updateOrganizationRoleAction: { args: () => [ROLE, { name: 'Reviewer', permissions: [], reach: { kind: 'all' } }], min: 'admin', workspace: false },
+    deleteOrganizationRoleAction: { args: () => [ROLE], min: 'admin', workspace: false },
+    giveOrganizationRoleAction: { args: (id, person) => [id, person, ROLE], min: 'admin', workspace: true },
+    resetOrganizationPersonRoleAction: { args: (id, person) => [id, person], min: 'admin', workspace: true },
     saveWorkspaceAccessAction: { args: id => [id, null], min: 'admin', workspace: true },
     loadOrganizationAiDataAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     saveOrganizationAiDataAction: { args: () => [DEFAULT_ORGANIZATION_AI_DATA], min: 'owner', workspace: false },
-    loadWorkspaceAiDataAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceAiDataAction: { args: id => [id, null], min: 'admin', workspace: true },
-    loadOrganizationModelsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    loadAiModelsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    createAiProfileAction: { args: () => [{ name: 'Clinics', levels: RERUN_LEVELS }], min: 'owner', workspace: false },
+    updateAiProfileAction: { args: () => [PROFILE, { name: 'Clinics' }], min: 'owner', workspace: false },
+    deleteAiProfileAction: { args: () => [PROFILE], min: 'owner', workspace: false },
+    // Its profile is looked up before its workspaces: see its own tests.
+    assignAiProfileAction: { args: id => [PROFILE, [id]], min: 'owner', workspace: false },
+    createModelKeyAction: { args: () => [{ name: 'Main', key: 'sk-or-v1-0123456789' }], min: 'owner', workspace: false },
+    updateModelKeyAction: { args: () => [PROFILE, { name: 'Main' }], min: 'owner', workspace: false },
+    deleteModelKeyAction: { args: () => [PROFILE], min: 'owner', workspace: false },
     saveOrganizationModelsAction: { args: () => [{ monthlyCapUsd: 50 }], min: 'owner', workspace: false },
-    loadWorkspaceModelsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceModelsAction: { args: id => [id, { settings: null }], min: 'owner', workspace: true },
-    loadWorkspaceProAppsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0 }, REQUEST], min: 'owner', workspace: true },
-    loadWorkspaceReplaysAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceReplaysAction: { args: id => [id, false], min: 'admin', workspace: true },
 }
 // Open to whoever holds the link, and to the person it was sent to.
@@ -127,7 +145,7 @@ const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationIn
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'addOrganizationPagesDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveOrganizationAiDataAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'addOrganizationPagesDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'createOrganizationWebhookAction', 'saveOrganizationModelsAction', 'createAiProfileAction', 'createModelKeyAction', 'saveOrganizationAiDataAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')
@@ -150,6 +168,7 @@ beforeEach(() => {
         ],
         workspace_invitations: [{ id: WORKSPACE_INVITE, workspace_id: RIVAL_WORKSPACE, email: 'x@rival.test', status: 'pending', role: 'member', box_scope: 'all', token: 'ws-tok', created_at: '1' }],
         organization_domains: [{ id: TEAM_INVITE, organization_id: HAVRE, kind: 'app', hostname: 'app.havre.test', status: 'active', verification_token: 'verify-x', problem: null, failing_since: null, verified_at: '1', last_checked_at: null, created_at: '1' }],
+        webhook_endpoints: [{ id: TEAM_INVITE, organization_id: HAVRE, workspace_id: null, name: 'CRM', url: 'https://hooks.havre.test', events: ['run.failed'], enabled: true, created_at: '1' }],
         organization_invitations: [{ id: TEAM_INVITE, organization_id: HAVRE, email: 'x@havre.test', status: 'pending', role: 'admin', token: 'team-tok', expires_at: new Date(Date.now() + 3_600_000).toISOString(), created_at: '1' }],
     })
     Object.assign(world.rows('workspaces').find(row => row.id === RIVAL_WORKSPACE)!, { rerun_topup_micros: 5_000_000 })
@@ -185,10 +204,12 @@ describe('another organization', () => {
     })
 
     it.each(ownerOnly.filter(name => !ON_ITSELF.includes(name)))('%s does not reach what is its', async name => {
+        // The first read of the models writes the first profile of the organization.
+        await run('loadAiModelsAction', [])
         const before = snapshot()
         const answer = await run(name, CONSOLE[name].args(CLIENT, RIVAL, TEAM_INVITE))
         expect(answer.ok).toBe(false)
-        expect(['teamMemberNotFound', 'invitationNotFound', 'domainNotFound', 'keyNotFound']).toContain(answer.code)
+        expect(['teamMemberNotFound', 'invitationNotFound', 'domainNotFound', 'keyNotFound', 'webhookNotFound', 'aiProfileNotFound', 'organizationModelKeyNotFound']).toContain(answer.code)
         expect(snapshot()).toBe(before)
     })
 
@@ -201,7 +222,7 @@ describe('another organization', () => {
     })
 
     it('shows nothing of itself in a list', async () => {
-        for (const name of ['loadOrganizationOverviewAction', 'loadOrganizationCreditAction', 'listOrganizationTeamAction', 'loadOrganizationBrandAction', 'listOrganizationDomainsAction']) expect(JSON.stringify(await run(name, []))).not.toMatch(/Rival|havre|Havre/)
+        for (const name of ['loadOrganizationOverviewAction', 'loadOrganizationCreditAction', 'listOrganizationTeamAction', 'loadOrganizationBrandAction', 'listOrganizationDomainsAction', 'listAccessProfilesAction', 'listOrganizationRolesAction', 'loadAiModelsAction']) expect(JSON.stringify(await run(name, []))).not.toMatch(/Rival|havre|Havre/)
     })
 })
 
@@ -330,9 +351,9 @@ describe('the members of a client', () => {
 
 describe('an invitation to the team', () => {
     it('is shown to whoever holds the link', async () => {
-        await expect(actions.loadOrganizationInvitationAction('team-tok')).resolves.toEqual({ status: 'ok', email: 'x@havre.test', organizationName: 'Havre' })
-        await expect(actions.loadOrganizationInvitationAction('')).resolves.toEqual({ status: 'not_found' })
-        await expect(actions.loadOrganizationInvitationAction({ $ne: '' } as never)).resolves.toEqual({ status: 'not_found' })
+        await expect(actions.loadOrganizationInvitationAction('team-tok')).resolves.toMatchObject({ status: 'signedOut', email: 'x@havre.test', organizationName: 'Havre' })
+        await expect(actions.loadOrganizationInvitationAction('')).resolves.toEqual({ status: 'notFound' })
+        await expect(actions.loadOrganizationInvitationAction({ $ne: '' } as never)).resolves.toEqual({ status: 'notFound' })
     })
 
     it('asks a visitor to sign in, and refuses someone else', async () => {
@@ -342,6 +363,37 @@ describe('an invitation to the team', () => {
         await expect(actions.acceptOrganizationInvitationAction('team-tok')).resolves.toMatchObject({ ok: false, code: 'invitationForEmail' })
         mocks.getAuthUser.mockResolvedValue({ id: STRANGER, email: 'x@havre.test', identities: [] })
         await expect(actions.acceptOrganizationInvitationAction('team-tok')).resolves.toEqual({ ok: true, organizationId: HAVRE })
+    })
+})
+
+describe('an access profile', () => {
+    const profileId = async () => ((await run('listAccessProfilesAction', [])) as unknown as { profiles: { id: string }[] }).profiles[0].id
+
+    it('is given to workspaces of its own organization alone', async () => {
+        const id = await profileId()
+        const before = snapshot()
+        expect(await run('assignAccessProfileAction', [id, [CLIENT, RIVAL_WORKSPACE]])).toMatchObject({ ok: false, code: 'workspaceNotFound' })
+        for (const bad of [[], [0], ['20'], CLIENT, null]) expect(await run('assignAccessProfileAction', [id, bad])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(snapshot()).toBe(before)
+        expect(await run('assignAccessProfileAction', [id, [CLIENT]])).toMatchObject({ ok: true })
+    })
+
+    it('takes a name and whole settings, nothing less', async () => {
+        const id = await profileId()
+        for (const name of ['', '   ', 'x'.repeat(41), null]) expect(await run('createAccessProfileAction', [{ name, settings: DEFAULT_WORKSPACE_SETTINGS }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        for (const settings of [{}, { features: {} }, { features: { ...DEFAULT_WORKSPACE_SETTINGS.features, brain: 'yes' } }]) expect(await run('updateAccessProfileAction', [id, { settings }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(await run('updateAccessProfileAction', [id, { isDefault: false }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+    })
+})
+
+describe('a key', () => {
+    const KEY = { name: 'Agent setup', access: 'write', expiresInDays: 7 }
+
+    it('says where it was made, and never claims an AI app signed in', async () => {
+        expect(await run('createOrganizationApiKeyAction', [KEY])).toMatchObject({ ok: true })
+        expect(await run('createOrganizationApiKeyAction', [KEY, 'agent_setup'])).toMatchObject({ ok: true })
+        expect(await run('createOrganizationApiKeyAction', [KEY, 'mcp'])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(world.rows('organization_api_keys').map(row => row.origin)).toEqual(['console', 'agent_setup'])
     })
 })
 
@@ -381,5 +433,32 @@ describe("the console's What's new", () => {
             ['for-agencies', true],
             ['for-everyone', true],
         ])
+    })
+})
+
+describe('an AI profile', () => {
+    const page = async () => (await run('loadAiModelsAction', [])) as unknown as AiModelsPage
+
+    it('is given to workspaces of its own organization alone', async () => {
+        const [{ id }] = (await page()).profiles
+        const before = snapshot()
+        expect(await run('assignAiProfileAction', [id, [CLIENT, RIVAL_WORKSPACE]])).toMatchObject({ ok: false, code: 'workspaceNotFound' })
+        for (const bad of [[], [0], ['20'], CLIENT, null]) expect(await run('assignAiProfileAction', [id, bad])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(snapshot()).toBe(before)
+        expect(await run('assignAiProfileAction', [id, [CLIENT]])).toMatchObject({ ok: true })
+    })
+
+    it('takes a name and at least one level', async () => {
+        const [{ id }] = (await page()).profiles
+        for (const name of ['', '   ', 'x'.repeat(41), null]) expect(await run('createAiProfileAction', [{ name, levels: RERUN_LEVELS }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        for (const levels of [[], [{}], [{ ...RERUN_LEVELS[0], keyId: 'main' }], [{ ...RERUN_LEVELS[0], model: 'no vendor' }]]) expect(await run('updateAiProfileAction', [id, { levels }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+        expect(await run('updateAiProfileAction', [id, { isDefault: false }])).toMatchObject({ ok: false, code: 'invalidRequest' })
+    })
+
+    it('is what its organization already ran on, and never carries a key in clear', async () => {
+        const read = await page()
+        expect(read.profiles).toEqual([expect.objectContaining({ isDefault: true, levels: RERUN_LEVELS })])
+        expect(read.profiles[0].workspaceIds).toContain(CLIENT)
+        expect(JSON.stringify(read)).not.toMatch(/sealed/)
     })
 })

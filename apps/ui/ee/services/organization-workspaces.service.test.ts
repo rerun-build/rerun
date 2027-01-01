@@ -12,7 +12,6 @@ const mocks = vi.hoisted(() => ({
     destroy: vi.fn(async () => {}),
     read: vi.fn(async () => null as unknown),
     readMany: vi.fn(async () => new Map<number, unknown>()),
-    readLogo: vi.fn(async () => ({ ok: true }) as unknown),
     sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })),
     stopBilling: vi.fn(async () => null as string | null),
     uninstallApps: vi.fn(async () => {}),
@@ -38,14 +37,12 @@ vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInvite
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
-vi.mock('@/lib/workspace/read-logo', () => ({ readWorkspaceLogo: mocks.readLogo }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: mocks.uninstallApps }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: mocks.stopBilling }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: mocks.sync }))
 
 const {
     archiveOrganizationWorkspace,
-    createOrganizationWorkspace,
     createOrganizationWorkspaceFor,
     deleteOrganizationWorkspace,
     listOrganizationWorkspaces,
@@ -56,6 +53,7 @@ const {
     suspendOrganization,
     updateOrganizationWorkspaceDetails,
 } = await import('./organization-workspaces.service')
+type StartingCredit = import('./organization-workspaces.service').StartingCredit
 
 let world: OrganizationWorld
 
@@ -68,11 +66,10 @@ const ctx = () => organizationContext(world)
 const workspace = (id: number) => world.rows('workspaces').find(row => row.id === id)
 const currentOf = (userId: string) => world.rows('users').find(row => row.id === userId)?.workspace_id
 
-function form(fields: Record<string, string> = {}): FormData {
-    const data = new FormData()
-    for (const [key, value] of Object.entries({ name: 'Globex', adminEmail: 'hank@globex.test', ...fields })) data.append(key, value)
-    return data
-}
+type Typed = { name?: string; adminEmail?: string; locale?: string; region?: string }
+
+const create = ({ name = 'Globex', adminEmail = 'hank@globex.test', locale, region }: Typed = {}, starting: StartingCredit | null = null) =>
+    createOrganizationWorkspaceFor(ctx(), { name, locale, region, members: [{ email: adminEmail, role: 'admin', boxScope: 'all', notify: true }] }, starting)
 
 // The deletion of a workspace takes the accounts that point at it, like `users_workspace_id_fkey`.
 function cascade(table: string, calls: readonly SupabaseCall[]) {
@@ -83,7 +80,6 @@ function cascade(table: string, calls: readonly SupabaseCall[]) {
 
 beforeEach(() => {
     vi.clearAllMocks()
-    mocks.readLogo.mockResolvedValue({ ok: true })
     mocks.stopBilling.mockResolvedValue(null)
     mocks.read.mockResolvedValue(null)
     mocks.readMany.mockResolvedValue(new Map())
@@ -97,33 +93,32 @@ const REGION = (id: string, available: boolean): WorkspaceRegion => ({ id, count
 describe('creating a workspace', () => {
     it('counts the workspaces running against the maximum, never the archived ones', async () => {
         open({ workspaces: [workspaceRow(CLIENT), workspaceRow(21), workspaceRow(22, { organization_archived_at: '2026-11-01T00:00:00Z' })] })
-        await createOrganizationWorkspace(ctx(), form())
-        await expect(createOrganizationWorkspace(ctx(), form({ name: 'One too many' }))).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        await create()
+        await expect(create({ name: 'One too many' })).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
     })
 
     it('is on the organization’s plan, active, with no credit of its own', async () => {
-        const { workspaceId } = await createOrganizationWorkspace(ctx(), form({ locale: 'fr' }))
+        const { workspaceId } = await create({ locale: 'fr' })
         expect(workspace(workspaceId)).toMatchObject({ name: 'Globex', plan: 'organization', subscription_status: 'active', organization_id: NORDLYS, rerun_budget_micros: 0, rerun_topup_micros: 0, stripe_customer_id: null, max_agents: null, max_seats: null, locale: 'fr' })
         expect(world.rows('agents')).toEqual([expect.objectContaining({ workspace_id: workspaceId, kind: 'foreman' })])
     })
 
     it('invites its first admin, with nobody of the agency named, and puts nobody in it', async () => {
-        const { workspaceId } = await createOrganizationWorkspace(ctx(), form())
+        const { workspaceId } = await create()
         expect(world.rows('workspace_invitations')).toEqual([expect.objectContaining({ workspace_id: workspaceId, email: 'hank@globex.test', role: 'admin', status: 'pending' })])
         await vi.waitFor(() => expect(mocks.sendWorkspaceInviteEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: 'hank@globex.test', workspaceName: 'Globex', invitedByEmail: undefined })))
         expect(world.rows('workspace_members').some(row => row.workspace_id === workspaceId)).toBe(false)
     })
 
-    it('starts with credit out of the reserve, and hands over the link of its invitation', async () => {
+    it('starts with credit out of the reserve', async () => {
         world.rows('organization_credit_movements').push({ id: 'm1', organization_id: NORDLYS, seq: 1, kind: 'purchase', micros: 10_000_000, balance_after: 10_000_000, request_id: 'bought' })
-        const { workspaceId, inviteUrl, creditFailed } = await createOrganizationWorkspace(ctx(), form(), { credits: 250, requestId: 'r1' })
+        const { workspaceId, creditFailed } = await create({}, { credits: 250, requestId: 'r1' })
         expect(workspace(workspaceId)).toMatchObject({ rerun_topup_micros: 2_500_000 })
-        expect(creditFailed).toBeUndefined()
-        expect(inviteUrl).toContain(`/invite/${world.rows('workspace_invitations')[0].token}`)
+        expect(creditFailed).toBe(false)
     })
 
     it('stays when the reserve does not hold that credit, and says so', async () => {
-        const { workspaceId, creditFailed } = await createOrganizationWorkspace(ctx(), form(), { credits: 250, requestId: 'r1' })
+        const { workspaceId, creditFailed } = await create({}, { credits: 250, requestId: 'r1' })
         expect(creditFailed).toBe(true)
         expect(workspace(workspaceId)).toMatchObject({ rerun_topup_micros: 0 })
         expect(world.rows('workspace_invitations')).toHaveLength(1)
@@ -136,15 +131,15 @@ describe('creating a workspace', () => {
         [{ adminEmail: '' }, 'invalidEmailShort'],
         [{ locale: 'xx' }, 'unknownLanguage'],
     ])('refuses %o before writing anything', async (fields, code) => {
-        await expect(createOrganizationWorkspace(ctx(), form(fields))).rejects.toMatchObject({ code })
+        await expect(create(fields)).rejects.toMatchObject({ code })
         expect(world.writes('workspaces')).toEqual([])
     })
 
     it('keeps the region it is made in, so its machine is only taken there', async () => {
         mocks.regions.mockResolvedValue([REGION('de', true), REGION('ca', true)])
-        const { workspaceId } = await createOrganizationWorkspace(ctx(), form({ region: 'ca' }))
+        const { workspaceId } = await create({ region: 'ca' })
         expect(workspace(workspaceId)).toMatchObject({ region: 'ca' })
-        const { workspaceId: anywhere } = await createOrganizationWorkspace(ctx(), form({ name: 'Initech' }))
+        const { workspaceId: anywhere } = await create({ name: 'Initech' })
         expect(workspace(anywhere)).toMatchObject({ region: null })
     })
 
@@ -154,47 +149,43 @@ describe('creating a workspace', () => {
         ['de', [], 'regionUnknown'],
     ])('refuses the region %s before writing anything', async (region, regions, code) => {
         mocks.regions.mockResolvedValue(regions)
-        await expect(createOrganizationWorkspace(ctx(), form({ region }))).rejects.toMatchObject({ code })
+        await expect(create({ region })).rejects.toMatchObject({ code })
         expect(world.writes('workspaces')).toEqual([])
     })
 
     it('checks the request before looking for room, which may buy some', async () => {
         world.rows('organizations')[0].max_workspaces = 1
         mocks.regions.mockResolvedValue([REGION('ca', false)])
-        await expect(createOrganizationWorkspace(ctx(), form({ region: 'ca' }))).rejects.toMatchObject({ code: 'regionUnavailable' })
+        await expect(create({ region: 'ca' })).rejects.toMatchObject({ code: 'regionUnavailable' })
     })
 
-    it('keeps the logo of the form', async () => {
-        mocks.readLogo.mockResolvedValue({ ok: true, iconUrl: 'https://cdn.test/globex.webp' })
-        const { workspaceId } = await createOrganizationWorkspace(ctx(), form())
+    it('keeps the logo already hosted', async () => {
+        const { workspaceId } = await createOrganizationWorkspaceFor(ctx(), { name: 'Globex', iconUrl: 'https://cdn.test/globex.webp', members: [] })
         expect(workspace(workspaceId)!.icon_url).toBe('https://cdn.test/globex.webp')
     })
 
-    it('leaves nothing behind when the logo is refused or the invitation could not be written', async () => {
+    it('leaves nothing behind when the invitation could not be written', async () => {
         const count = world.rows('workspaces').length
-        mocks.readLogo.mockResolvedValue({ ok: false, error: 'x', code: 'imageUnreadable' })
-        await expect(createOrganizationWorkspace(ctx(), form())).rejects.toMatchObject({ code: 'imageUnreadable' })
-        mocks.readLogo.mockResolvedValue({ ok: true })
         open({}, (table, calls) => (table === 'workspace_invitations' && writeMethodOf(calls) === 'insert' ? { error: { message: 'down' } } : undefined))
-        await expect(createOrganizationWorkspace(ctx(), form())).rejects.toThrow('down')
+        await expect(create()).rejects.toThrow('down')
         expect(world.rows('workspaces')).toHaveLength(count)
     })
 
     it('refuses past the limit', async () => {
         world.rows('organizations')[0].max_workspaces = 1
-        await expect(createOrganizationWorkspace(ctx(), form())).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 1 } })
+        await expect(create()).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 1 } })
         expect(world.writes('workspaces')).toEqual([])
     })
 
     it('gives the place of an archived workspace to a new one', async () => {
         world.rows('organizations')[0].max_workspaces = 1
         workspace(CLIENT)!.organization_archived_at = '2026-11-20T00:00:00Z'
-        await expect(createOrganizationWorkspace(ctx(), form())).resolves.toMatchObject({ workspaceId: expect.any(Number) })
+        await expect(create()).resolves.toMatchObject({ workspaceId: expect.any(Number) })
     })
 
     it('never goes past the limit from two tabs', async () => {
         world.rows('organizations')[0].max_workspaces = 2
-        const results = await Promise.allSettled([createOrganizationWorkspace(ctx(), form()), createOrganizationWorkspace(ctx(), form({ adminEmail: 'two@globex.test' })), createOrganizationWorkspace(ctx(), form({ adminEmail: 'three@globex.test' }))])
+        const results = await Promise.allSettled([create(), create({ adminEmail: 'two@globex.test' }), create({ adminEmail: 'three@globex.test' })])
         expect(world.rows('workspaces').filter(row => row.organization_id === NORDLYS).length).toBeLessThanOrEqual(2)
         for (const result of results) if (result.status === 'rejected') expect(result.reason).toMatchObject({ code: 'organizationWorkspaceLimit' })
     })
@@ -203,7 +194,7 @@ describe('creating a workspace', () => {
         open({}, (table, calls) => {
             if (table === 'workspaces' && writeMethodOf(calls) === 'insert') world.rows('organizations')[0].status = 'suspended'
         })
-        await expect(createOrganizationWorkspace(ctx(), form())).rejects.toMatchObject({ code: 'organizationSuspended' })
+        await expect(create()).rejects.toMatchObject({ code: 'organizationSuspended' })
         expect(world.rows('workspaces').filter(row => row.organization_id === NORDLYS).map(row => row.id)).toEqual([CLIENT])
     })
 })

@@ -54,22 +54,136 @@
         "restoring": "Đang khôi phục",
         "provisioning": "Đang thiết lập",
         "outOfCredit": "Hết credit",
-        "suspended": "Đã tạm ngưng",
-        "waitingAdmin": "Đang chờ quản trị viên của workspace"
+        "suspended": "Đã tạm ngưng"
     },
     "workspaces": {
         "title": "Workspace",
-        "count": "{count} trên {max}",
         "new": "Workspace mới",
         "limitReached": "{max, plural, other {Tổ chức của bạn bị giới hạn ở # workspace}}",
-        "limitReachedTrial": "{max, plural, other {Bản dùng thử miễn phí chứa # workspace}}. Hãy thanh toán ngay từ mục Thanh toán để mở các workspace còn lại.",
-        "search": "Tìm workspace",
-        "noMatch": "Không có workspace nào khớp với “{query}”",
+        "search": "Tìm khách hàng",
+        "noMatch": "Không có khách hàng nào khớp “{query}”.",
         "showMore": "Xem thêm",
         "board": "{count, plural, other {Board của {name}, # coworker}}",
-        "credit": "{count, plural, other {{amount} credit, {runway}}}",
         "unnamed": "Workspace chưa đặt tên",
-        "ownAi": "AI riêng · không cấp credit"
+        "info": "Mỗi workspace khách hàng là một khách hàng: máy riêng, con người, coworker và credit, dưới thương hiệu của bạn. Mỗi workspace được tính vào gói cho đến khi bạn lưu trữ.",
+        "lead": {
+            "empty": "Mỗi khách hàng có workspace riêng, dưới thương hiệu của bạn.",
+            "trial": "Khách thử nghiệm. Miễn phí đến {date}.",
+            "paying": "{count, plural, other {# khách hàng}}, {live} đang hoạt động dưới thương hiệu của bạn."
+        },
+        "used": "{max, plural, other {Đã dùng {taken}/# workspace}}",
+        "moreFor": "Thêm cho {name}",
+        "filters": {
+            "label": "Lọc theo trạng thái",
+            "all": "Tất cả",
+            "needs": "Cần bạn xử lý",
+            "setup": "Đang thiết lập",
+            "live": "Đang hoạt động",
+            "archived": "Đã lưu trữ"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Không có khách hàng nào",
+                "line": "Khách hàng đã lưu trữ nằm trong mục Đã lưu trữ."
+            },
+            "needs": {
+                "title": "Không có gì cần bạn",
+                "line": "Khách hàng hết credit, gặp lỗi máy hoặc ổ đĩa, hay cần gửi lại lời mời sẽ hiện ở đây."
+            },
+            "setup": {
+                "title": "Tất cả đã chạy",
+                "line": "Khách hàng mới hiện ở đây cho đến khi quản trị viên tham gia và có coworker đầu tiên."
+            },
+            "live": {
+                "title": "Chưa có khách hàng nào hoạt động",
+                "line": "Khách hàng hoạt động khi quản trị viên đã tham gia và đã có coworker."
+            },
+            "archived": {
+                "title": "Không có khách hàng đã lưu trữ",
+                "line": "Lưu trữ một khách hàng để giải phóng workspace. Dữ liệu được giữ lại và có thể khôi phục."
+            }
+        },
+        "line": {
+            "expired": "Lời mời gửi {email} đã hết hạn",
+            "waiting": "Đang chờ {email} tham gia",
+            "machine": "Đang thiết lập máy",
+            "noAdmin": "Chưa mời quản trị viên",
+            "noCoworker": "Chưa có coworker",
+            "archived": "Dữ liệu được giữ lại",
+            "archiving": "Các coworker đang dừng",
+            "restoring": "Sẽ trở lại sau vài phút",
+            "suspended": "Người dùng không vào được",
+            "ownAi": "{people, plural, other {# người}} · Chạy bằng AI riêng",
+            "unspent": "{people, plural, other {# người}} · {count, plural, other {{amount} credit}}, tháng này chưa dùng",
+            "lasts": "{people, plural, other {# người}} · {count, plural, other {{amount} credit}}, {days, plural, other {còn khoảng # ngày}}",
+            "long": "{people, plural, other {# người}} · {count, plural, other {{amount} credit}}, đủ dùng nhiều tháng"
+        },
+        "menu": {
+            "details": "Xem chi tiết",
+            "open": "Mở workspace",
+            "resend": "Gửi lại lời mời",
+            "copyLink": "Sao chép liên kết mời",
+            "addCredits": "Thêm credit",
+            "machine": "Xem máy",
+            "archive": "Lưu trữ",
+            "restore": "Khôi phục"
+        },
+        "limit": {
+            "trial": "Bản dùng thử gồm 1 workspace khách hàng.",
+            "trialLine": "Hoặc chờ: cả {count} sẽ mở vào {date}.",
+            "trialLineShort": "Hoặc chờ: các workspace còn lại mở vào {date}.",
+            "payNow": "{count, plural, other {Trả ngay để mở cả #}}",
+            "payNowShort": "Trả ngay",
+            "member": "Mọi workspace đều đang dùng. Hãy nhờ quản trị viên thêm workspace.",
+            "archive": "Lưu trữ một khách hàng để giải phóng workspace."
+        },
+        "first": {
+            "title": "Thiết lập khách hàng đầu tiên",
+            "line": "Thiết lập một workspace khách hàng và xem nó dưới thương hiệu của bạn.",
+            "lineTrial": "Thiết lập một workspace khách hàng và xem nó dưới thương hiệu của bạn. Bản dùng thử miễn phí {days} ngày bắt đầu từ đó.",
+            "action": "Tạo khách hàng",
+            "actionTrial": "Tạo khách hàng thử nghiệm",
+            "note": "Lúc đó chúng tôi hỏi thẻ và không tính phí trong {days} ngày.",
+            "ghost": "Khách hàng đầu tiên của bạn",
+            "ghostLine": "Coworker, con người và credit của khách hàng hiện ở đây."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} đang chờ thẻ của bạn",
+                "line": "Bản dùng thử miễn phí {days} ngày bắt đầu khi bạn thêm thẻ.",
+                "action": "Thêm thẻ"
+            },
+            "payment": {
+                "title": "{name} đang chờ thanh toán",
+                "line": "Thẻ này đã dùng thử miễn phí: tháng đầu được thanh toán hôm nay.",
+                "action": "Trả tháng đầu"
+            },
+            "retry": {
+                "title": "{name} chưa được tạo",
+                "line": "Gói đã bắt đầu nhưng chưa tạo được workspace.",
+                "action": "Tạo {name}",
+                "done": "{name} đã sẵn sàng."
+            }
+        },
+        "golive": {
+            "title": "Đưa {name} vào hoạt động",
+            "trial": "Miễn phí đến {date}. Hoạt động khi quản trị viên tham gia.",
+            "line": "Hoạt động khi quản trị viên tham gia và có coworker.",
+            "machine": "Máy của khách hàng khởi động khi ứng dụng được mở lần đầu.",
+            "created": "{count, plural, =0 {Đã tạo workspace} other {Đã tạo workspace với # coworker}}",
+            "credits": "Đã thêm {amount} credit",
+            "creditsMissing": "Đã thêm credit",
+            "invited": "{email} đã nhận lời mời",
+            "expired": "Lời mời của {email} đã hết hạn",
+            "joins": "Quản trị viên tham gia",
+            "joined": "Quản trị viên đã tham gia",
+            "coworker": "Đã tuyển coworker đầu tiên",
+            "invite": "Mời quản trị viên",
+            "open": "Mở {name}",
+            "done": "Xong",
+            "progress": "Đã xong {done}/{total} bước để hoạt động"
+        },
+        "opening": "Vẫn đang mở {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Hiện không có máy trống ở đây",
         "regionsFull": "Hiện không khu vực nào có máy trống"
     },
-    "detail": {
-        "open": "Mở",
-        "more": "Thêm",
-        "notReady": "Workspace này chưa sẵn sàng",
-        "archived": "Hãy khôi phục workspace này trước",
-        "people": "Thành viên",
-        "usage": "Mức dùng",
-        "status": "Trạng thái",
-        "machine": "Máy",
-        "admin": "Quản trị viên",
-        "noAdmin": "Chưa có",
-        "paused": "Các coworker đã tạm dừng",
-        "noCredit": "Chưa có credit",
-        "unspent": "Chưa dùng",
-        "daysLeft": "{days, plural, =0 {Còn chưa đến một ngày} other {Còn khoảng # ngày}}",
-        "ownAi": "Không cấp credit: coworker của họ chạy bằng AI riêng.",
-        "installTemplate": "Cài mẫu"
-    },
     "people": {
         "you": "Bạn",
         "unknown": "Người dùng không xác định",
@@ -108,13 +204,10 @@
         "pending": "Đã mời",
         "revoke": "Hủy lời mời của {email}",
         "lastAdmin": "Một workspace luôn có ít nhất một quản trị viên",
-        "lastOwner": "Một tổ chức luôn có ít nhất một chủ sở hữu",
-        "self": "Một chủ sở hữu khác có thể đổi vai trò của bạn",
         "empty": "Chưa có ai tham gia",
         "removeConfirm": {
             "title": "Xóa {name}?",
             "workspace": "Họ sẽ mất quyền truy cập vào workspace này.",
-            "team": "Họ sẽ mất quyền truy cập vào bảng điều khiển này và mọi workspace.",
             "confirm": "Xóa"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Hủy lời mời",
             "keep": "Giữ lại"
         },
-        "resent": "Đã gửi lời mời tới {email}",
-        "linkCopied": "Đã sao chép liên kết"
+        "resent": "Đã gửi lại lời mời đến {email}. Hiệu lực trong 7 ngày.",
+        "linkCopied": "Đã sao chép liên kết mời."
     },
     "invite": {
         "workspaceTitle": "Mời vào {name}",
@@ -146,24 +239,13 @@
         "empty": "Chưa chi tiêu gì"
     },
     "machine": {
-        "states": {
-            "running": "Đang chạy",
-            "stopped": "Đã dừng",
-            "error": "Lỗi",
-            "archiving": "Đang lưu trữ",
-            "archived": "Đã lưu trữ",
-            "restoring": "Đang khôi phục",
-            "none": "Chưa khởi động"
-        },
-        "notStarted": "Khởi động cùng coworker đầu tiên",
-        "restart": "Khởi động lại",
+        "notStarted": "Khởi động khi ứng dụng được mở lần đầu",
         "restartConfirm": {
             "title": "Khởi động lại máy?",
             "description": "Các coworker sẽ dừng việc đang làm trong khoảng một phút.",
             "confirm": "Khởi động lại"
         },
         "restarting": "Máy đang khởi động lại",
-        "summary": "{state}, ổ đĩa {percent}%",
         "size": {
             "title": "Kích cỡ máy",
             "description": "Máy mà {name} đang chạy: bộ nhớ, bộ xử lý và ổ đĩa.",
@@ -202,14 +284,15 @@
             "confirm": "Lưu trữ"
         },
         "restore": "Khôi phục",
-        "delete": "Xóa",
         "deleteConfirm": {
             "title": "Xóa workspace này?",
-            "description": "Các coworker, tệp và cuộc trò chuyện của workspace sẽ bị xóa vĩnh viễn. Credit bạn đã cấp mà chưa dùng sẽ quay về khoản dự trữ của bạn.",
+            "description": "Coworker, tệp và cuộc trò chuyện sẽ bị xóa vĩnh viễn. Credit bạn đã cấp mà chưa dùng sẽ quay về khoản dự trữ.",
             "confirm": "Xóa"
         },
         "busy": "Hãy đợi đến khi xong",
-        "deleted": "Đã xóa {name}"
+        "deleted": "Đã xóa {name}",
+        "archived": "Đã lưu trữ {name}. Bạn có một workspace trống.",
+        "restoring": "Đang khôi phục {name}. Sẽ trở lại sau vài phút."
     },
     "credit": {
         "title": "Credit",
@@ -1592,10 +1675,6 @@
             "done": "Đã cài {count, plural, other {# coworker}} vào {name}"
         }
     },
-    "replays": {
-        "title": "Phát lại phiên",
-        "label": "Ghi lại màn hình"
-    },
     "proApps": {
         "title": "Ứng dụng Pro",
         "perMonth": "{amount} mỗi tháng",
@@ -1927,6 +2006,97 @@
         "label": "Dùng thử · {days} ngày",
         "today": "Kết thúc hôm nay",
         "tooltip": "Dùng thử miễn phí, còn {days, plural, other {# ngày}}. Không tính phí trước {date}. Mở Thanh toán."
+    },
+    "client": {
+        "more": "Thao tác khác cho {name}",
+        "opens": "Mở {host}",
+        "archivedLine": "Không tính vào gói khi đang lưu trữ.",
+        "restoreFirst": "Hãy khôi phục workspace này trước",
+        "menu": {
+            "takeBack": "Thu hồi credit",
+            "restart": "Khởi động lại máy",
+            "install": "Cài mẫu",
+            "delete": "Xóa workspace"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Thêm credit cho {name}",
+                "line": "Coworker đang tạm dừng. Chúng chạy lại khi có credit.",
+                "info": "Credit chuyển từ khoản dự trữ sang khách hàng này. Coworker dùng cho AI và dữ liệu trả phí. Thu hồi phần còn lại bất cứ lúc nào."
+            },
+            "machine": {
+                "title": "Máy của {name} đang ngừng",
+                "line": "Coworker không chạy được. Khởi động lại vẫn giữ tệp và cuộc trò chuyện.",
+                "restart": "Khởi động lại máy",
+                "support": "Liên hệ hỗ trợ",
+                "restarting": "Đang khởi động lại, khoảng một phút"
+            },
+            "archived": {
+                "title": "{state, select, archiving {Đang lưu trữ {name}} restoring {Đang khôi phục {name}} suspended {{name} đã bị tạm ngưng} other {{name} đã lưu trữ}}",
+                "line": "Người dùng không vào được và coworker đã dừng. Coworker và tệp được giữ lại.",
+                "restore": "Khôi phục {name}",
+                "note": "Khôi phục dùng một workspace của bạn và mất vài phút."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Chưa có coworker} other {# coworker}}",
+            "machine": "{state, select, running {Máy đang chạy} error {Máy ngừng} none {Máy chưa khởi động} archived {Máy đã lưu trữ} archiving {Máy đang lưu trữ} restoring {Máy đang khôi phục} other {Máy đã dừng}}",
+            "machineDisk": "{state, select, running {Máy đang chạy · ổ đĩa {percent}%} error {Máy ngừng · ổ đĩa {percent}%} none {Máy chưa khởi động} archived {Máy đã lưu trữ · ổ đĩa {percent}%} archiving {Máy đang lưu trữ · ổ đĩa {percent}%} restoring {Máy đang khôi phục · ổ đĩa {percent}%} other {Máy đã dừng · ổ đĩa {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, other {Đã thêm # credit cho {name}.}}",
+            "trial": "Credit Rerun mở khi gói của bạn bắt đầu. Cho đến lúc đó, coworker của khách hàng chạy bằng Claude hoặc ChatGPT của họ, hoặc khóa OpenRouter của bạn.",
+            "ownAi": "Chưa cấp credit: coworker chạy bằng AI riêng.",
+            "paused": "Coworker đang tạm dừng",
+            "none": "Chưa có credit",
+            "unspent": "Chưa dùng",
+            "daysLeft": "{days, plural, =0 {Còn chưa đến một ngày} other {Còn khoảng # ngày}}"
+        },
+        "usage": "Mức sử dụng",
+        "people": {
+            "title": "Mọi người",
+            "rerunRoles": "Vai trò của Rerun",
+            "yourRoles": "Vai trò của bạn",
+            "inviteRole": "Đặt khi gửi lời mời"
+        },
+        "profile": {
+            "pick": "Hồ sơ cho {section}",
+            "default": "{name} · Mặc định",
+            "custom": "Tùy chỉnh",
+            "customHint": "Chỉ đổi cho khách hàng này",
+            "customLine": "Tùy chỉnh · chỉ đổi cho khách hàng này",
+            "only": "Hồ sơ {profile} · chỉ khách hàng này dùng",
+            "shared": "Hồ sơ {profile} · {clients} cũng dùng",
+            "sharedMore": "Hồ sơ {profile} · {clients} và {count, plural, other {# nơi khác}} cũng dùng",
+            "edit": "Sửa {name}",
+            "use": "Dùng hồ sơ này"
+        },
+        "ai": {
+            "title": "Model AI",
+            "trial": "{line} · Credit Rerun mở khi gói bắt đầu",
+            "ownKeyPays": "Khóa OpenRouter riêng",
+            "own": "Model riêng",
+            "ownHint": "Chọn cấp độ và hạn mức hằng tháng cho riêng khách hàng này",
+            "setKey": "Thêm khóa",
+            "changeKey": "Đổi"
+        },
+        "access": {
+            "title": "Quyền truy cập"
+        },
+        "privacy": {
+            "title": "Quyền riêng tư",
+            "line": "Nhà cung cấp AI nào được nhận nội dung mà người dùng và coworker viết, và tính năng AI nào được dùng.",
+            "useDefaults": "Dùng mặc định của bạn",
+            "summary": "{region, select, eu {Cuộc trò chuyện ở lại với nhà cung cấp AI tại châu Âu} us {Cuộc trò chuyện ở lại với nhà cung cấp AI tại Hoa Kỳ} other {Cuộc trò chuyện có thể đến nhà cung cấp AI ở bất kỳ đâu}} · {on, plural, =0 {Tính năng AI đã tắt} other {Bật {on}/{total} tính năng AI}}",
+            "summaryAll": "{region, select, eu {Cuộc trò chuyện ở lại với nhà cung cấp AI tại châu Âu} us {Cuộc trò chuyện ở lại với nhà cung cấp AI tại Hoa Kỳ} other {Cuộc trò chuyện có thể đến nhà cung cấp AI ở bất kỳ đâu}} · bật mọi tính năng AI"
+        },
+        "replays": {
+            "title": "Phát lại phiên",
+            "label": "Ghi lại thao tác của người dùng trong ứng dụng",
+            "on": "Mỗi phiên được ghi để bạn xem lại",
+            "off": "Màn hình của họ không bị ghi lại"
+        },
+        "notReady": "Workspace này chưa sẵn sàng"
     },
     "newClient": {
         "title": "Khách hàng mới",

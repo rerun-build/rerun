@@ -53,23 +53,137 @@
         "archiving": "Archivage",
         "restoring": "Restauration",
         "provisioning": "En création",
-        "outOfCredit": "Sans crédit",
-        "suspended": "Suspendu",
-        "waitingAdmin": "En attente de son admin"
+        "outOfCredit": "Plus de crédits",
+        "suspended": "Suspendu"
     },
     "workspaces": {
         "title": "Workspaces",
-        "count": "{count} sur {max}",
         "new": "Nouveau workspace",
         "limitReached": "{max, plural, one {Votre organisation est limitée à # workspace} other {Votre organisation est limitée à # workspaces}}",
-        "limitReachedTrial": "{max, plural, one {L’essai gratuit comprend # workspace} other {L’essai gratuit comprend # workspaces}}. Payez maintenant depuis Facturation pour ouvrir les autres.",
-        "search": "Rechercher un workspace",
-        "noMatch": "Aucun workspace ne correspond à « {query} »",
+        "search": "Chercher un client",
+        "noMatch": "Aucun client : « {query} ».",
         "showMore": "Voir plus",
         "board": "{count, plural, one {Board de {name}, # coworker} other {Board de {name}, # coworkers}}",
-        "credit": "{count, plural, one {{amount} crédit, {runway}} other {{amount} crédits, {runway}}}",
         "unnamed": "Workspace sans nom",
-        "ownAi": "Leur IA · aucun crédit donné"
+        "info": "Un workspace client, c’est un client : sa propre machine, ses personnes, ses coworkers et ses crédits, sous votre marque. Chacun compte dans votre offre tant que vous ne l’archivez pas.",
+        "lead": {
+            "empty": "Chaque client a son workspace, sous votre marque.",
+            "trial": "Votre client test. Essai gratuit jusqu’au {date}.",
+            "paying": "{count, plural, one {# client} other {# clients}}, {live} en ligne sous votre marque."
+        },
+        "used": "{max, plural, one {{taken} sur # workspace utilisé} other {{taken} sur # workspaces utilisés}}",
+        "moreFor": "Plus pour {name}",
+        "filters": {
+            "label": "Filtrer par statut",
+            "all": "Tous",
+            "needs": "À traiter",
+            "setup": "En préparation",
+            "live": "En ligne",
+            "archived": "Archivés"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Aucun client ici",
+                "line": "Vos clients archivés sont sous Archivés."
+            },
+            "needs": {
+                "title": "Rien à traiter",
+                "line": "Les clients sans crédits, avec un problème de machine ou de disque, ou une invitation à renvoyer apparaissent ici."
+            },
+            "setup": {
+                "title": "Tous les clients sont en ligne",
+                "line": "Un nouveau client reste ici jusqu’à ce que son admin rejoigne et qu’il ait un premier coworker."
+            },
+            "live": {
+                "title": "Aucun client en ligne",
+                "line": "Un client est en ligne une fois que son admin a rejoint et qu’il a un coworker."
+            },
+            "archived": {
+                "title": "Aucun client archivé",
+                "line": "Archivez un client pour libérer son workspace. Ses données restent, vous pouvez le restaurer."
+            }
+        },
+        "line": {
+            "expired": "L’invitation à {email} a expiré",
+            "waiting": "En attente de {email}",
+            "machine": "Préparation de sa machine",
+            "noAdmin": "Aucun admin invité",
+            "noCoworker": "Aucun coworker",
+            "archived": "Ses données sont conservées",
+            "archiving": "Ses coworkers s’arrêtent",
+            "restoring": "De retour dans quelques minutes",
+            "suspended": "Ses utilisateurs n’ont pas accès",
+            "ownAi": "{people, plural, one {# personne} other {# personnes}} · Tourne sur leur propre IA",
+            "unspent": "{people, plural, one {# personne} other {# personnes}} · {count, plural, one {{amount} crédit} other {{amount} crédits}}, rien dépensé ce mois-ci",
+            "lasts": "{people, plural, one {# personne} other {# personnes}} · {count, plural, one {{amount} crédit} other {{amount} crédits}}, {days, plural, one {environ # jour restant} other {environ # jours restants}}",
+            "long": "{people, plural, one {# personne} other {# personnes}} · {count, plural, one {{amount} crédit} other {{amount} crédits}}, dure des mois"
+        },
+        "menu": {
+            "details": "Voir les détails",
+            "open": "Ouvrir le workspace",
+            "resend": "Renvoyer l’invitation",
+            "copyLink": "Copier le lien d’invitation",
+            "addCredits": "Ajouter des crédits",
+            "machine": "Voir la machine",
+            "archive": "Archiver",
+            "restore": "Restaurer"
+        },
+        "limit": {
+            "trial": "Votre essai comprend 1 workspace client.",
+            "trialLine": "Ou attendez : les {count} ouvrent le {date}.",
+            "trialLineShort": "Ou attendez : les autres ouvrent le {date}.",
+            "payNow": "{count, plural, one {Payer maintenant pour l’ouvrir} other {Payer maintenant pour ouvrir les #}}",
+            "payNowShort": "Payer maintenant",
+            "member": "Tous vos workspaces sont utilisés. Demandez à un admin d’en ajouter un.",
+            "archive": "Archivez un client pour libérer son workspace."
+        },
+        "first": {
+            "title": "Préparez votre premier client",
+            "line": "Préparez un workspace client et voyez-le sous votre marque.",
+            "lineTrial": "Préparez un workspace client et voyez-le sous votre marque. Votre essai gratuit de {days} jours commence là.",
+            "action": "Créer un client",
+            "actionTrial": "Créer un client test",
+            "note": "Nous demandons alors une carte, sans rien débiter pendant {days} jours.",
+            "ghost": "Votre premier client",
+            "ghostLine": "Ses coworkers, personnes et crédits s’affichent ici."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} attend votre carte",
+                "line": "Votre essai gratuit de {days} jours commence dès son ajout.",
+                "action": "Ajouter votre carte"
+            },
+            "payment": {
+                "title": "{name} attend votre paiement",
+                "line": "Cette carte a déjà eu un essai gratuit : le premier mois est payé aujourd’hui.",
+                "action": "Payer le premier mois"
+            },
+            "retry": {
+                "title": "{name} n’est pas encore créé",
+                "line": "Votre offre a démarré, mais son workspace n’a pas pu être créé.",
+                "action": "Créer {name}",
+                "done": "{name} est prêt."
+            }
+        },
+        "golive": {
+            "title": "Mettez {name} en ligne",
+            "trial": "Gratuit jusqu’au {date}. En ligne dès que son admin rejoint.",
+            "line": "En ligne dès que son admin rejoint et qu’il a un coworker.",
+            "machine": "Sa machine démarre à la première ouverture de son app.",
+            "created": "{count, plural, =0 {Workspace créé} one {Workspace créé avec # coworker} other {Workspace créé avec # coworkers}}",
+            "credits": "{amount} crédits ajoutés",
+            "creditsMissing": "Crédits ajoutés",
+            "invited": "{email} a reçu l’invitation",
+            "expired": "L’invitation de {email} a expiré",
+            "joins": "Son admin rejoint",
+            "joined": "Son admin a rejoint",
+            "coworker": "Premier coworker recruté",
+            "invite": "Inviter son admin",
+            "open": "Ouvrir {name}",
+            "done": "Terminé",
+            "progress": "{done} sur {total} avant la mise en ligne"
+        },
+        "opening": "Ouverture de {name}…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Aucune machine libre ici pour le moment",
         "regionsFull": "Aucune région n’a de machine libre pour le moment"
     },
-    "detail": {
-        "open": "Ouvrir",
-        "more": "Plus",
-        "notReady": "Ce workspace n’est pas encore prêt",
-        "archived": "Restaurez d’abord ce workspace",
-        "people": "Personnes",
-        "usage": "Consommation",
-        "status": "Statut",
-        "machine": "Machine",
-        "admin": "Admin",
-        "noAdmin": "Pas encore",
-        "paused": "Les coworkers sont en pause",
-        "noCredit": "Pas encore de crédit",
-        "unspent": "Pas encore dépensé",
-        "daysLeft": "{days, plural, =0 {Moins d’un jour restant} one {Environ # jour restant} other {Environ # jours restants}}",
-        "ownAi": "Aucun crédit donné : leurs coworkers tournent sur leur propre IA.",
-        "installTemplate": "Installer un template"
-    },
     "people": {
         "you": "Vous",
         "unknown": "Utilisateur inconnu",
@@ -108,13 +204,10 @@
         "pending": "Invité",
         "revoke": "Annuler l’invitation de {email}",
         "lastAdmin": "Un workspace garde au moins un admin",
-        "lastOwner": "Une organisation garde au moins un propriétaire",
-        "self": "Un autre propriétaire peut changer votre rôle",
         "empty": "Personne n’a encore rejoint",
         "removeConfirm": {
             "title": "Retirer {name} ?",
             "workspace": "Cette personne perd l’accès à ce workspace.",
-            "team": "Cette personne perd l’accès à cette console et à tous les workspaces.",
             "confirm": "Retirer"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Annuler l’invitation",
             "keep": "Garder"
         },
-        "resent": "Invitation envoyée à {email}",
-        "linkCopied": "Lien copié"
+        "resent": "Invitation renvoyée à {email}. Elle est valable 7 jours.",
+        "linkCopied": "Lien d’invitation copié."
     },
     "invite": {
         "workspaceTitle": "Inviter dans {name}",
@@ -146,24 +239,13 @@
         "empty": "Rien de consommé pour l’instant"
     },
     "machine": {
-        "states": {
-            "running": "En marche",
-            "stopped": "Arrêtée",
-            "error": "Erreur",
-            "archiving": "Archivage",
-            "archived": "Archivée",
-            "restoring": "Restauration",
-            "none": "Pas démarrée"
-        },
-        "notStarted": "Démarre avec son premier coworker",
-        "restart": "Redémarrer",
+        "notStarted": "Démarre à la première ouverture de son app",
         "restartConfirm": {
             "title": "Redémarrer la machine ?",
             "description": "Les coworkers s’interrompent pendant environ une minute.",
             "confirm": "Redémarrer"
         },
         "restarting": "La machine redémarre",
-        "summary": "{state}, disque à {percent} %",
         "size": {
             "title": "Taille de la machine",
             "description": "Ce sur quoi tourne {name} : mémoire, processeurs et disque.",
@@ -202,14 +284,15 @@
             "confirm": "Archiver"
         },
         "restore": "Restaurer",
-        "delete": "Supprimer",
         "deleteConfirm": {
             "title": "Supprimer ce workspace ?",
-            "description": "Ses coworkers, fichiers et conversations sont effacés définitivement. Le crédit que vous lui avez donné et qu’il n’a pas dépensé revient dans votre réserve.",
+            "description": "Ses coworkers, fichiers et conversations sont effacés définitivement. Les crédits donnés et non dépensés retournent dans votre réserve.",
             "confirm": "Supprimer"
         },
         "busy": "Attendez que ce soit terminé",
-        "deleted": "{name} a été supprimé"
+        "deleted": "{name} a été supprimé",
+        "archived": "{name} est archivé. Vous avez un workspace libre.",
+        "restoring": "Restauration de {name}. De retour dans quelques minutes."
     },
     "credit": {
         "title": "Crédit",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, one {# coworker installé} other {# coworkers installés}} dans {name}"
         }
     },
-    "replays": {
-        "title": "Replays de session",
-        "label": "Enregistrer l'écran"
-    },
     "proApps": {
         "title": "Apps Pro",
         "perMonth": "{amount} par mois",
@@ -1927,6 +2006,97 @@
         "label": "Essai · {days} j",
         "today": "Finit aujourd’hui",
         "tooltip": "Essai gratuit, {days, plural, one {# jour restant} other {# jours restants}}. Rien n’est débité avant le {date}. Ouvrir Facturation."
+    },
+    "client": {
+        "more": "Plus d’actions pour {name}",
+        "opens": "Ouvre {host}",
+        "archivedLine": "Il ne compte pas dans votre offre tant qu’il est archivé.",
+        "restoreFirst": "Restaurez d’abord ce workspace",
+        "menu": {
+            "takeBack": "Reprendre des crédits",
+            "restart": "Redémarrer la machine",
+            "install": "Installer des templates",
+            "delete": "Supprimer le workspace"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Ajoutez des crédits à {name}",
+                "line": "Ses coworkers sont en pause. Ils repartent dès qu’il a des crédits.",
+                "info": "Les crédits passent de votre réserve à ce client. Ses coworkers les dépensent en IA et données payantes. Reprenez le reste à tout moment."
+            },
+            "machine": {
+                "title": "La machine de {name} est en panne",
+                "line": "Ses coworkers ne peuvent pas tourner. Redémarrer garde fichiers et chats.",
+                "restart": "Redémarrer la machine",
+                "support": "Contacter le support",
+                "restarting": "Redémarrage, environ une minute"
+            },
+            "archived": {
+                "title": "{state, select, archiving {Archivage de {name}} restoring {Restauration de {name}} suspended {{name} est suspendu} other {{name} est archivé}}",
+                "line": "Ses utilisateurs n’ont pas accès et ses coworkers sont arrêtés. Coworkers et fichiers sont conservés.",
+                "restore": "Restaurer {name}",
+                "note": "La restauration utilise un de vos workspaces et prend quelques minutes."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Aucun coworker} one {# coworker} other {# coworkers}}",
+            "machine": "{state, select, running {Machine en marche} error {Machine en panne} none {Machine non démarrée} archived {Machine archivée} archiving {Archivage de la machine} restoring {Restauration de la machine} other {Machine arrêtée}}",
+            "machineDisk": "{state, select, running {Machine en marche · disque {percent} %} error {Machine en panne · disque {percent} %} none {Machine non démarrée} archived {Machine archivée · disque {percent} %} archiving {Archivage de la machine · disque {percent} %} restoring {Restauration de la machine · disque {percent} %} other {Machine arrêtée · disque {percent} %}}"
+        },
+        "credits": {
+            "added": "{count, plural, one {# crédit ajouté à {name}.} other {# crédits ajoutés à {name}.}}",
+            "trial": "Les crédits Rerun ouvrent au début de votre offre. D’ici là, ses coworkers tournent sur son propre Claude ou ChatGPT, ou sur votre clé OpenRouter.",
+            "ownAi": "Aucun crédit donné : ses coworkers tournent sur leur propre IA.",
+            "paused": "Coworkers en pause",
+            "none": "Aucun crédit",
+            "unspent": "Rien dépensé",
+            "daysLeft": "{days, plural, =0 {Moins d’un jour restant} one {Environ # jour restant} other {Environ # jours restants}}"
+        },
+        "usage": "Consommation",
+        "people": {
+            "title": "Personnes",
+            "rerunRoles": "Rôles de Rerun",
+            "yourRoles": "Vos rôles",
+            "inviteRole": "Fixé à l’envoi de l’invitation"
+        },
+        "profile": {
+            "pick": "Profil pour {section}",
+            "default": "{name} · Par défaut",
+            "custom": "Personnalisé",
+            "customHint": "Modifié pour ce client seul",
+            "customLine": "Personnalisé · modifié pour ce client seul",
+            "only": "Profil {profile} · utilisé par ce client seul",
+            "shared": "Profil {profile} · aussi utilisé par {clients}",
+            "sharedMore": "Profil {profile} · aussi utilisé par {clients} et {count, plural, one {# autre} other {# autres}}",
+            "edit": "Modifier {name}",
+            "use": "Utiliser ce profil"
+        },
+        "ai": {
+            "title": "Modèles IA",
+            "trial": "{line} · Les crédits Rerun se débloquent au début de votre offre",
+            "ownKeyPays": "Sa propre clé OpenRouter",
+            "own": "Ses propres modèles",
+            "ownHint": "Choisir ses niveaux et son plafond mensuel pour ce client seul",
+            "setKey": "Ajouter une clé",
+            "changeKey": "Modifier"
+        },
+        "access": {
+            "title": "Accès"
+        },
+        "privacy": {
+            "title": "Confidentialité",
+            "line": "Quels fournisseurs IA peuvent recevoir les écrits de ses utilisateurs et coworkers, et quelles fonctions IA il utilise.",
+            "useDefaults": "Utiliser vos réglages",
+            "summary": "{region, select, eu {Ses conversations restent chez des fournisseurs IA en Europe} us {Ses conversations restent chez des fournisseurs IA aux États-Unis} other {Ses conversations peuvent aller à des fournisseurs IA partout dans le monde}} · {on, plural, =0 {Fonctions IA désactivées} other {{on} fonctions IA sur {total} activées}}",
+            "summaryAll": "{region, select, eu {Ses conversations restent chez des fournisseurs IA en Europe} us {Ses conversations restent chez des fournisseurs IA aux États-Unis} other {Ses conversations peuvent aller à des fournisseurs IA partout dans le monde}} · toutes les fonctions IA activées"
+        },
+        "replays": {
+            "title": "Replays de session",
+            "label": "Enregistrer l’activité dans l’appli",
+            "on": "Chaque session est enregistrée pour être revue",
+            "off": "Leur écran n’est pas enregistré"
+        },
+        "notReady": "Ce workspace n’est pas encore prêt"
     },
     "newClient": {
         "title": "Nouveau client",

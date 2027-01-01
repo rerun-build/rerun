@@ -16,8 +16,9 @@ import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorksp
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { assertRoomForWorkspace, settlePlacesLater } from '@/ee/services/organization-auto-top-up.service'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
-import { inviteWithRole, pendingInvitationUrl } from '@/ee/services/organization-members.service'
+import { inviteWithRole } from '@/ee/services/organization-members.service'
 import { assertOrganizationKeyReaches } from '@/ee/services/organization-ai-data.service'
+import { assertAiProfileFits } from '@/ee/services/organization-ai-profiles.service'
 import { pushOrganizationRolesInto } from '@/ee/services/organization-roles.service'
 import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
@@ -25,7 +26,6 @@ import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { AppError } from '@/lib/i18n/action-error'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
-import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
@@ -168,7 +168,7 @@ export async function loadOrganizationWorkspace(ctx: OrganizationContext, worksp
     return { ...summary, locale: workspace.locale, hardware, sizing, region }
 }
 
-function workspaceNameOf(raw: string): string {
+export function workspaceNameOf(raw: string): string {
     const name = raw.trim()
     if (!name) throw new AppError('nameRequired')
     if (name.length > WORKSPACE_NAME_MAX) throw new AppError('nameTooLong', { max: WORKSPACE_NAME_MAX })
@@ -177,7 +177,7 @@ function workspaceNameOf(raw: string): string {
 
 // Checked when the workspace is made, while its machine is taken later: a region full by then makes
 // the claim wait for the refill of that region, never take a machine elsewhere.
-async function workspaceRegionOf(raw: string | null | undefined): Promise<string | null> {
+export async function workspaceRegionOf(raw: string | null | undefined): Promise<string | null> {
     if (!raw) return null
     const region = (await listWorkspaceRegions()).find(each => each.id === raw)
     if (!region) throw new AppError('regionUnknown')
@@ -192,7 +192,6 @@ function workspaceLocaleOf(raw: string | null | undefined): string | undefined {
 }
 
 export type StartingCredit = { credits: number; requestId: string }
-export type CreatedWorkspace = { workspaceId: number; inviteUrl?: string; creditFailed?: true }
 
 // `roleId`, a role of the workspace or of the organization, wins over `role`.
 type NewWorkspaceMember = { email: string; role: WorkspaceRole; roleId?: string; boxScope: BoxScope; notify: boolean }
@@ -208,8 +207,10 @@ export type NewOrganizationWorkspace = {
     region?: string | null
     // Its route and features, when they are not the organization's default. Left out, it follows that default.
     aiData?: AiDataSettings | null
-    // The console's form, for the logo it carries (iconFile, logoFile or logoLink).
-    logoForm?: FormData
+    // Left out, it follows the organization's default profile.
+    aiProfileId?: string | null
+    // A logo already hosted.
+    iconUrl?: string | null
 }
 
 export type CreatedOrganizationWorkspace = {
@@ -221,31 +222,10 @@ export type CreatedOrganizationWorkspace = {
 
 const UNIQUE_VIOLATION = '23505'
 
-async function workspaceOfExternalId(supabase: Client, organizationId: string, externalId: string): Promise<number | null> {
+export async function workspaceOfExternalId(supabase: Client, organizationId: string, externalId: string): Promise<number | null> {
     const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['id'] as const, { organization_id: organizationId, external_id: externalId })
     if (error) throw new Error(error.message)
     return data?.id ?? null
-}
-
-// name, adminEmail, locale, region and the logo of a workspace form (iconFile, logoFile or logoLink): the
-// console's creation, its admin told by email.
-export async function createOrganizationWorkspace(ctx: OrganizationContext, formData: FormData, starting: StartingCredit | null = null): Promise<CreatedWorkspace> {
-    const adminEmail = String(formData.get('adminEmail') ?? '').trim()
-    if (!isEmailAddress(adminEmail)) throw new AppError('invalidEmailShort')
-    const created = await createOrganizationWorkspaceFor(
-        ctx,
-        {
-            name: String(formData.get('name') ?? ''),
-            locale: formData.get('locale') === null ? undefined : String(formData.get('locale')),
-            members: [{ email: adminEmail, role: 'admin', boxScope: 'all', notify: true }],
-            region: formData.get('region') === null ? null : String(formData.get('region')),
-            aiData: formData.get('aiData') === null ? null : aiDataSchema.parse(JSON.parse(String(formData.get('aiData')))),
-            logoForm: formData,
-        },
-        starting,
-    )
-    const inviteUrl = await pendingInvitationUrl(ctx, created.workspaceId, adminEmail).catch(() => null)
-    return { workspaceId: created.workspaceId, ...(inviteUrl ? { inviteUrl } : {}), ...(created.creditFailed ? { creditFailed: true as const } : {}) }
 }
 
 // The workspace, the invitations of its first people, and the credit it starts with. A failure before
@@ -265,7 +245,8 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
     }
     const region = await workspaceRegionOf(input.region)
     const aiData = input.aiData ? aiDataSchema.parse(input.aiData) : null
-    if (aiData) await assertOrganizationKeyReaches(ctx, aiData.region)
+    if (input.aiProfileId) await assertAiProfileFits(ctx, input.aiProfileId, aiData)
+    else if (aiData) await assertOrganizationKeyReaches(ctx, aiData.region)
     // Last: it may buy the places it lacks, never for a request refused anyway.
     await assertRoomForWorkspace(supabase, organization.id)
 
@@ -273,7 +254,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
         .from('workspaces')
         .insert<WorkspaceInsert>({
             name,
-            icon_url: randomBlob()?.url ?? null,
+            icon_url: input.iconUrl ?? randomBlob()?.url ?? null,
             plan: ORGANIZATION_PLAN_SLUG,
             subscription_status: 'active',
             ...organizationLimitsToColumns(),
@@ -281,6 +262,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
             external_id: externalId,
             region,
             ai_data: aiData && withSetBy(aiData, 'organization'),
+            ai_profile_id: input.aiProfileId ?? null,
             ...(locale ? { locale } : {}),
         })
         .select('id')
@@ -296,12 +278,6 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
     const invited: CreatedOrganizationWorkspace['invited'] = []
     try {
         await assertStillAllowed(supabase, organization.id)
-        if (input.logoForm) {
-            const logo = await readWorkspaceLogo(input.logoForm, workspaceId)
-            if (!logo.ok) throw new AppError(logo.code ?? 'imageUnreadable', logo.params)
-            if (logo.iconUrl) await updateWorkspace(supabase, workspaceId, { icon_url: logo.iconUrl })
-        }
-
         // Before its people, so that one may be invited with a role of the organization.
         await pushOrganizationRolesInto(ctx, workspaceId)
         const workspace = { id: workspaceId, name, max_seats: null }

@@ -53,23 +53,137 @@
         "archiving": "Archiveren",
         "restoring": "Herstellen",
         "provisioning": "Instellen",
-        "outOfCredit": "Tegoed op",
-        "suspended": "Opgeschort",
-        "waitingAdmin": "Wacht op de admin"
+        "outOfCredit": "Geen credits meer",
+        "suspended": "Opgeschort"
     },
     "workspaces": {
         "title": "Workspaces",
-        "count": "{count} van {max}",
         "new": "Nieuwe workspace",
         "limitReached": "{max, plural, one {Je organisatie is beperkt tot # workspace} other {Je organisatie is beperkt tot # workspaces}}",
-        "limitReachedTrial": "{max, plural, one {De gratis proefperiode bevat # workspace} other {De gratis proefperiode bevat # workspaces}}. Betaal nu via Facturatie om de andere te openen.",
-        "search": "Workspace zoeken",
-        "noMatch": "Geen workspace gevonden voor “{query}”",
+        "search": "Klant zoeken",
+        "noMatch": "Geen klant komt overeen met “{query}”.",
         "showMore": "Meer tonen",
         "board": "{count, plural, one {Bord van {name}, # coworker} other {Bord van {name}, # coworkers}}",
-        "credit": "{count, plural, one {{amount} credit, {runway}} other {{amount} credits, {runway}}}",
         "unnamed": "Naamloze workspace",
-        "ownAi": "Eigen AI · geen tegoed gegeven"
+        "info": "Een klantworkspace is één klant: een eigen machine, mensen, coworkers en credits, onder jouw merk. Elke telt mee voor je abonnement tot je hem archiveert.",
+        "lead": {
+            "empty": "Elke klant krijgt een eigen workspace, onder jouw merk.",
+            "trial": "Je testklant. Gratis proefperiode tot {date}.",
+            "paying": "{count, plural, one {# klant} other {# klanten}}, {live} live onder jouw merk."
+        },
+        "used": "{max, plural, one {{taken} van # workspace in gebruik} other {{taken} van # workspaces in gebruik}}",
+        "moreFor": "Meer voor {name}",
+        "filters": {
+            "label": "Filteren op status",
+            "all": "Alle",
+            "needs": "Actie nodig",
+            "setup": "Wordt ingesteld",
+            "live": "Live",
+            "archived": "Gearchiveerd"
+        },
+        "filterEmpty": {
+            "all": {
+                "title": "Geen klant hier",
+                "line": "Je gearchiveerde klanten staan onder Gearchiveerd."
+            },
+            "needs": {
+                "title": "Niets vraagt je aandacht",
+                "line": "Klanten zonder credits, met een machine- of schijfprobleem of een uitnodiging die opnieuw moet, staan hier."
+            },
+            "setup": {
+                "title": "Alle klanten zijn live",
+                "line": "Een nieuwe klant staat hier tot de admin lid is geworden en er een eerste coworker is."
+            },
+            "live": {
+                "title": "Nog geen klant is live",
+                "line": "Een klant is live zodra de admin lid is geworden en er een coworker is."
+            },
+            "archived": {
+                "title": "Geen gearchiveerde klant",
+                "line": "Archiveer een klant om de workspace vrij te maken. De gegevens blijven bewaard en je kunt hem herstellen."
+            }
+        },
+        "line": {
+            "expired": "De uitnodiging voor {email} is verlopen",
+            "waiting": "Wachten tot {email} lid wordt",
+            "machine": "Machine wordt ingesteld",
+            "noAdmin": "Nog geen admin uitgenodigd",
+            "noCoworker": "Nog geen coworker",
+            "archived": "De gegevens blijven bewaard",
+            "archiving": "De coworkers worden gestopt",
+            "restoring": "Over een paar minuten terug",
+            "suspended": "De mensen kunnen er niet in",
+            "ownAi": "{people, plural, one {# persoon} other {# mensen}} · Draait op eigen AI",
+            "unspent": "{people, plural, one {# persoon} other {# mensen}} · {count, plural, one {{amount} credit} other {{amount} credits}}, deze maand niets gebruikt",
+            "lasts": "{people, plural, one {# persoon} other {# mensen}} · {count, plural, one {{amount} credit} other {{amount} credits}}, {days, plural, one {nog ongeveer # dag} other {nog ongeveer # dagen}}",
+            "long": "{people, plural, one {# persoon} other {# mensen}} · {count, plural, one {{amount} credit} other {{amount} credits}}, nog maanden"
+        },
+        "menu": {
+            "details": "Details bekijken",
+            "open": "Workspace openen",
+            "resend": "Opnieuw",
+            "copyLink": "Uitnodigingslink kopiëren",
+            "addCredits": "Credits toevoegen",
+            "machine": "Machine bekijken",
+            "archive": "Archiveren",
+            "restore": "Herstellen"
+        },
+        "limit": {
+            "trial": "Je proefperiode bevat 1 klantworkspace.",
+            "trialLine": "Of wacht: alle {count} gaan open op {date}.",
+            "trialLineShort": "Of wacht: de andere gaan open op {date}.",
+            "payNow": "{count, plural, one {Nu betalen om te openen} other {Nu betalen om alle # te openen}}",
+            "payNowShort": "Nu betalen",
+            "member": "Al je workspaces zijn in gebruik. Vraag een admin om er een toe te voegen.",
+            "archive": "Archiveer een klant om de workspace vrij te maken."
+        },
+        "first": {
+            "title": "Stel je eerste klant in",
+            "line": "Stel één klantworkspace in en bekijk hem onder jouw merk.",
+            "lineTrial": "Stel één klantworkspace in en bekijk hem onder jouw merk. Daar begint je gratis proefperiode van {days} dagen.",
+            "action": "Klant aanmaken",
+            "actionTrial": "Testklant aanmaken",
+            "note": "We vragen dan om een kaart en schrijven {days} dagen niets af.",
+            "ghost": "Je eerste klant",
+            "ghostLine": "Coworkers, mensen en credits verschijnen hier."
+        },
+        "waiting": {
+            "card": {
+                "title": "{name} wacht op je kaart",
+                "line": "Je gratis proefperiode van {days} dagen begint zodra die is toegevoegd.",
+                "action": "Kaart toevoegen"
+            },
+            "payment": {
+                "title": "{name} wacht op je betaling",
+                "line": "Deze kaart had al een gratis proefperiode: de eerste maand wordt vandaag betaald.",
+                "action": "Eerste maand betalen"
+            },
+            "retry": {
+                "title": "{name} is nog niet aangemaakt",
+                "line": "Je abonnement is gestart, maar de workspace kon niet worden aangemaakt.",
+                "action": "{name} aanmaken",
+                "done": "{name} staat klaar."
+            }
+        },
+        "golive": {
+            "title": "{name} live zetten",
+            "trial": "Gratis tot {date}. Hij gaat live zodra de admin lid wordt.",
+            "line": "Hij gaat live zodra de admin lid wordt en er een coworker is.",
+            "machine": "De machine start zodra de app voor het eerst wordt geopend.",
+            "created": "{count, plural, =0 {Workspace aangemaakt} one {Workspace aangemaakt met # coworker} other {Workspace aangemaakt met # coworkers}}",
+            "credits": "{amount} credits toegevoegd",
+            "creditsMissing": "Credits toegevoegd",
+            "invited": "{email} heeft de uitnodiging",
+            "expired": "De uitnodiging van {email} is verlopen",
+            "joins": "De admin wordt lid",
+            "joined": "De admin is lid geworden",
+            "coworker": "Eerste coworker aangenomen",
+            "invite": "Admin uitnodigen",
+            "open": "{name} openen",
+            "done": "Klaar",
+            "progress": "{done} van {total} om live te gaan"
+        },
+        "opening": "{name} wordt nog geopend…"
     },
     "create": {
         "addPlace": {
@@ -81,24 +195,6 @@
         "regionFull": "Hier is nu geen machine vrij",
         "regionsFull": "In geen enkele regio is nu een machine vrij"
     },
-    "detail": {
-        "open": "Openen",
-        "more": "Meer",
-        "notReady": "Deze workspace is nog niet klaar",
-        "archived": "Herstel deze workspace eerst",
-        "people": "Mensen",
-        "usage": "Gebruik",
-        "status": "Status",
-        "machine": "Machine",
-        "admin": "Admin",
-        "noAdmin": "Nog geen",
-        "paused": "Coworkers zijn gepauzeerd",
-        "noCredit": "Nog geen tegoed",
-        "unspent": "Nog niets uitgegeven",
-        "daysLeft": "{days, plural, =0 {Minder dan een dag over} one {Nog ongeveer # dag} other {Nog ongeveer # dagen}}",
-        "ownAi": "Geen tegoed gegeven: hun coworkers draaien op hun eigen AI.",
-        "installTemplate": "Template installeren"
-    },
     "people": {
         "you": "Jij",
         "unknown": "Onbekende gebruiker",
@@ -108,13 +204,10 @@
         "pending": "Uitgenodigd",
         "revoke": "Uitnodiging van {email} intrekken",
         "lastAdmin": "Een workspace houdt minstens één admin",
-        "lastOwner": "Een organisatie houdt minstens één eigenaar",
-        "self": "Een andere eigenaar kan je rol wijzigen",
         "empty": "Nog niemand is lid geworden",
         "removeConfirm": {
             "title": "{name} verwijderen?",
             "workspace": "Diegene verliest de toegang tot deze workspace.",
-            "team": "Diegene verliest de toegang tot deze console en tot elke workspace.",
             "confirm": "Verwijderen"
         },
         "revokeConfirm": {
@@ -123,8 +216,8 @@
             "confirm": "Uitnodiging intrekken",
             "keep": "Behouden"
         },
-        "resent": "Uitnodiging verstuurd naar {email}",
-        "linkCopied": "Link gekopieerd"
+        "resent": "Uitnodiging opnieuw gestuurd naar {email}. Ze werkt 7 dagen.",
+        "linkCopied": "Uitnodigingslink gekopieerd."
     },
     "invite": {
         "workspaceTitle": "Uitnodigen voor {name}",
@@ -146,24 +239,13 @@
         "empty": "Nog niets uitgegeven"
     },
     "machine": {
-        "states": {
-            "running": "Actief",
-            "stopped": "Gestopt",
-            "error": "Fout",
-            "archiving": "Archiveren",
-            "archived": "Gearchiveerd",
-            "restoring": "Herstellen",
-            "none": "Niet gestart"
-        },
-        "notStarted": "Start met de eerste coworker",
-        "restart": "Herstarten",
+        "notStarted": "Start zodra de app voor het eerst wordt geopend",
         "restartConfirm": {
             "title": "Machine herstarten?",
             "description": "Coworkers stoppen ongeveer een minuut met wat ze aan het doen zijn.",
             "confirm": "Herstarten"
         },
         "restarting": "De machine wordt herstart",
-        "summary": "{state}, schijf {percent}%",
         "size": {
             "title": "Machinegrootte",
             "description": "Waar {name} op draait: geheugen, processors en schijf.",
@@ -202,14 +284,15 @@
             "confirm": "Archiveren"
         },
         "restore": "Herstellen",
-        "delete": "Verwijderen",
         "deleteConfirm": {
             "title": "Deze workspace verwijderen?",
-            "description": "De coworkers, bestanden en gesprekken worden definitief gewist. Tegoed dat je hebt gegeven en dat nog niet is uitgegeven, gaat terug naar je reserve.",
+            "description": "De coworkers, bestanden en gesprekken worden definitief gewist. Credits die je hebt gegeven en die niet zijn gebruikt, gaan terug naar je reserve.",
             "confirm": "Verwijderen"
         },
         "busy": "Wacht tot het klaar is",
-        "deleted": "{name} is verwijderd"
+        "deleted": "{name} is verwijderd",
+        "archived": "{name} is gearchiveerd. Je hebt een vrije workspace.",
+        "restoring": "{name} wordt hersteld. Hij is over een paar minuten terug."
     },
     "credit": {
         "title": "Tegoed",
@@ -1592,10 +1675,6 @@
             "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}"
         }
     },
-    "replays": {
-        "title": "Sessie-opnames",
-        "label": "Scherm opnemen"
-    },
     "proApps": {
         "title": "Pro-apps",
         "perMonth": "{amount} per maand",
@@ -1927,6 +2006,97 @@
         "label": "Proef · {days}d",
         "today": "Loopt vandaag af",
         "tooltip": "Gratis proefperiode, nog {days, plural, one {# dag} other {# dagen}}. Vóór {date} wordt niets afgeschreven. Facturatie openen."
+    },
+    "client": {
+        "more": "Meer acties voor {name}",
+        "opens": "Opent {host}",
+        "archivedLine": "Gearchiveerd telt hij niet mee voor je abonnement.",
+        "restoreFirst": "Herstel eerst deze workspace",
+        "menu": {
+            "takeBack": "Credits terugnemen",
+            "restart": "Machine herstarten",
+            "install": "Templates installeren",
+            "delete": "Workspace verwijderen"
+        },
+        "tasks": {
+            "credits": {
+                "title": "Voeg credits toe aan {name}",
+                "line": "De coworkers zijn gepauzeerd. Ze starten weer zodra er credits zijn.",
+                "info": "Credits gaan van je reserve naar deze klant. De coworkers geven ze uit aan AI en betaalde data. Neem de rest altijd terug."
+            },
+            "machine": {
+                "title": "De machine van {name} ligt plat",
+                "line": "De coworkers kunnen niet draaien. Herstarten behoudt hun bestanden en chats.",
+                "restart": "Machine herstarten",
+                "support": "Contact met support",
+                "restarting": "Herstarten, ongeveer een minuut"
+            },
+            "archived": {
+                "title": "{state, select, archiving {{name} archiveren} restoring {{name} herstellen} suspended {{name} is opgeschort} other {{name} is gearchiveerd}}",
+                "line": "De mensen kunnen er niet in en de coworkers zijn gestopt. Coworkers en bestanden blijven bewaard.",
+                "restore": "{name} herstellen",
+                "note": "Herstellen gebruikt een van je workspaces en duurt een paar minuten."
+            }
+        },
+        "board": {
+            "coworkers": "{count, plural, =0 {Nog geen coworker} one {# coworker} other {# coworkers}}",
+            "machine": "{state, select, running {Machine draait} error {Machine ligt plat} none {Machine niet gestart} archived {Machine gearchiveerd} archiving {Machine wordt gearchiveerd} restoring {Machine wordt hersteld} other {Machine gestopt}}",
+            "machineDisk": "{state, select, running {Machine draait · schijf {percent}%} error {Machine ligt plat · schijf {percent}%} none {Machine niet gestart} archived {Machine gearchiveerd · schijf {percent}%} archiving {Machine wordt gearchiveerd · schijf {percent}%} restoring {Machine wordt hersteld · schijf {percent}%} other {Machine gestopt · schijf {percent}%}}"
+        },
+        "credits": {
+            "added": "{count, plural, one {# credit toegevoegd aan {name}.} other {# credits toegevoegd aan {name}.}}",
+            "trial": "Rerun-credits komen beschikbaar als je abonnement start. Tot dan draaien de coworkers op hun eigen Claude of ChatGPT, of op je OpenRouter-sleutel.",
+            "ownAi": "Geen credits gegeven: de coworkers draaien op eigen AI.",
+            "paused": "Coworkers zijn gepauzeerd",
+            "none": "Nog geen credits",
+            "unspent": "Nog niets gebruikt",
+            "daysLeft": "{days, plural, =0 {Minder dan een dag over} one {Nog ongeveer # dag} other {Nog ongeveer # dagen}}"
+        },
+        "usage": "Verbruik",
+        "people": {
+            "title": "Mensen",
+            "rerunRoles": "Rollen van Rerun",
+            "yourRoles": "Je rollen",
+            "inviteRole": "Ingesteld bij de uitnodiging"
+        },
+        "profile": {
+            "pick": "Profiel voor {section}",
+            "default": "{name} · Standaard",
+            "custom": "Aangepast",
+            "customHint": "Alleen voor deze klant gewijzigd",
+            "customLine": "Aangepast · alleen voor deze klant gewijzigd",
+            "only": "Profiel {profile} · alleen deze klant gebruikt het",
+            "shared": "Profiel {profile} · ook gebruikt door {clients}",
+            "sharedMore": "Profiel {profile} · ook gebruikt door {clients} en {count, plural, one {nog #} other {nog #}}",
+            "edit": "{name} bewerken",
+            "use": "Dit profiel gebruiken"
+        },
+        "ai": {
+            "title": "AI-modellen",
+            "trial": "{line} · Rerun-credits komen vrij als je abonnement start",
+            "ownKeyPays": "Eigen OpenRouter-sleutel",
+            "own": "Eigen modellen",
+            "ownHint": "Kies niveaus en maandlimiet alleen voor deze klant",
+            "setKey": "Sleutel toevoegen",
+            "changeKey": "Wijzigen"
+        },
+        "access": {
+            "title": "Toegang"
+        },
+        "privacy": {
+            "title": "Privacy",
+            "line": "Welke AI-providers mogen ontvangen wat mensen en coworkers schrijven, en welke AI-functies beschikbaar zijn.",
+            "useDefaults": "Je standaarden gebruiken",
+            "summary": "{region, select, eu {Gesprekken blijven bij AI-providers in Europa} us {Gesprekken blijven bij AI-providers in de Verenigde Staten} other {Gesprekken kunnen naar AI-providers overal ter wereld gaan}} · {on, plural, =0 {AI-functies uit} other {{on} van {total} AI-functies aan}}",
+            "summaryAll": "{region, select, eu {Gesprekken blijven bij AI-providers in Europa} us {Gesprekken blijven bij AI-providers in de Verenigde Staten} other {Gesprekken kunnen naar AI-providers overal ter wereld gaan}} · alle AI-functies aan"
+        },
+        "replays": {
+            "title": "Sessie-opnames",
+            "label": "Opnemen wat de mensen in de app doen",
+            "on": "Elke sessie wordt opgenomen zodat je hem kunt terugkijken",
+            "off": "Hun scherm wordt niet opgenomen"
+        },
+        "notReady": "Deze workspace is nog niet klaar"
     },
     "newClient": {
         "title": "Nieuwe klant",
