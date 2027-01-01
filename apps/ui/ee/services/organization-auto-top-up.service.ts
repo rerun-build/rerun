@@ -5,7 +5,7 @@ import { after } from 'next/server'
 
 import type { Database } from '@/app/api/database.types'
 import { autoTopUpOf, seatsAfterTopUp, topsUpAt, type AutoTopUpChange, type AutoTopUpRule } from '@/ee/lib/billing/auto-top-up'
-import { isUnpaidTrial, organizationBillingStatus } from '@/ee/lib/billing/white-label'
+import { isPlanNotStarted, isUnpaidTrial, organizationBillingStatus } from '@/ee/lib/billing/white-label'
 import { noticeAutoTopUpBought, noticeAutoTopUpLimit, noticeAutoTopUpRefused } from '@/ee/services/organization-billing-notices.service'
 import { countActiveWorkspaces } from '@/ee/services/organization-context.service'
 import { fitScheduledCut, monthlyCentsAt, raiseSeats, readBillingRow, refreshSeats, requireEditableSeats, withSeatsLock, type BillingRow, type EditableSeats } from '@/ee/services/organization-seats.service'
@@ -21,7 +21,7 @@ type OrganizationUpdate = Database['public']['Tables']['organizations']['Update'
 // Nothing is bought during the trial, on a payment to settle, nor for an organization that is leaving.
 function buysAlone(row: BillingRow): boolean {
     if (row.billing !== 'stripe' || row.status !== 'active' || !row.auto_top_up_enabled || row.auto_top_up_paused_at || isUnpaidTrial(row)) return false
-    return organizationBillingStatus({ subscriptionStatus: row.subscription_status, cancelAt: row.cancel_at, endedAt: row.ended_at }) === 'active'
+    return organizationBillingStatus(row) === 'active'
 }
 
 type Purchase = { seats: number; added: number; chargedCents: number; monthlyCents: number | null; currency: Currency }
@@ -90,7 +90,9 @@ export async function assertRoomForWorkspace(supabase: Client, organizationId: s
     if (await hasRoom(supabase, organizationId, counted)) return
     await topUp(supabase, organizationId).catch(err => reportBestEffortFailure(err, 'organizations.auto-top-up', { organizationId }))
     if (await hasRoom(supabase, organizationId, counted)) return
-    throw new AppError('organizationWorkspaceLimit', { max: (await readBillingRow(supabase, organizationId)).max_workspaces })
+    const row = await readBillingRow(supabase, organizationId)
+    if (isPlanNotStarted(row)) throw new AppError('organizationPlanNotStarted')
+    throw new AppError('organizationWorkspaceLimit', { max: row.max_workspaces })
 }
 
 async function hasRoom(supabase: Client, organizationId: string, counted: boolean): Promise<boolean> {

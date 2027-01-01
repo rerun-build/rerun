@@ -7,8 +7,10 @@ import { useRouter } from 'next/navigation'
 import { changeOrganizationCurrencyAction, keepOrganizationSeatsAction, keepOrganizationSubscriptionAction, loadOrganizationBillingAction, openOrganizationPortalAction, quoteOrganizationSeatsAction, renewOrganizationAction, saveAutoTopUpAction } from '@/ee/actions/organization-billing.actions'
 import { runOrganizationSeatsChange } from '@/ee/lib/billing/plan-payment'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 
-import { BillingView } from './BillingView'
+import { BillingView } from './billing/BillingView'
+import type { BillingPending } from './billing/types'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
@@ -17,15 +19,9 @@ export function BillingScreen({ initial }: { initial: { billing: OrganizationBil
     const router = useRouter()
     const block = useWriteBlock('owner')
     const { pickCurrency } = usePreferredCurrency()
-    const { reload: reloadConsole } = useConsole()
+    const { brand, workspaces, viewer, reload: reloadConsole } = useConsole()
     const { data, reload } = useConsoleData(initial, loadOrganizationBillingAction)
-    const { submit } = useConsoleChange(() => Promise.all([reload(), reloadConsole()]))
-
-    const leaveFor = async (send: () => Promise<{ ok: true; url: string } | { ok: false; error: string }>) => {
-        const result = await send()
-        if (result.ok) window.location.assign(result.url)
-        return result
-    }
+    const { pending, run, leaveFor, submit } = useConsoleChange<BillingPending>(() => Promise.all([reload(), reloadConsole()]))
 
     // Over, nothing is billed: the choice is the person's own, for the subscription that starts again.
     const changeCurrency = async (currency: Currency) => {
@@ -43,14 +39,21 @@ export function BillingScreen({ initial }: { initial: { billing: OrganizationBil
     return (
         <BillingView
             billing={data.billing}
+            brand={brand}
+            clients={workspaces}
+            viewerEmail={viewer.email}
             block={block}
+            actions={{
+                pending,
+                onPortal: () => leaveFor('portal', openOrganizationPortalAction),
+                onKeep: () => run('keep', keepOrganizationSubscriptionAction),
+                onRenew: seats => leaveFor('renew', () => renewOrganizationAction(seats, data.billing.mode === 'stripe' ? data.billing.currency : DEFAULT_CURRENCY)),
+                onKeepSeats: () => run('keepSeats', keepOrganizationSeatsAction),
+            }}
             onQuote={quoteOrganizationSeatsAction}
             onChangeSeats={seats => submit(() => runOrganizationSeatsChange(seats))}
-            onPortal={() => leaveFor(openOrganizationPortalAction)}
-            onKeep={() => submit(keepOrganizationSubscriptionAction)}
-            onKeepSeats={() => submit(keepOrganizationSeatsAction)}
             onAutoTopUp={change => submit(() => saveAutoTopUpAction(change))}
-            onRenew={seats => leaveFor(() => renewOrganizationAction(seats, data.billing.mode === 'stripe' ? data.billing.currency : DEFAULT_CURRENCY))}
+            loadPayments={cursor => readFromHub('organizationPayments', cursor)}
             onCurrency={changeCurrency}
         />
     )

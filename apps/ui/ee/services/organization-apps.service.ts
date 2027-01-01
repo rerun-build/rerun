@@ -12,7 +12,7 @@ import { appsPackSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { saleCurrency } from '@/ee/lib/billing/currency'
 import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
-import { ENDED_SUBSCRIPTION_STATUSES } from '@/ee/lib/billing/white-label'
+import { ENDED_SUBSCRIPTION_STATUSES, isPlanNotStarted } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 import { noticeAppsPackStarted } from '@/ee/services/organization-billing-notices.service'
 import { forgetOrganizationBrands } from '@/ee/services/organization-brand.service'
@@ -105,6 +105,7 @@ export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unk
     if (!isAppsPack(pack) || !isBillingInterval(interval)) throw new AppError('invalidRequest')
     const row = await readPack(ctx.supabase, ctx.organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
+    if (isPlanNotStarted(ctx.organization)) throw new AppError('organizationPlanNotStarted')
     if (row.apps_pack) throw new AppError('organizationAppsPackOwned')
     // Its subscription went unpaid: paying that invoice brings the pack back, a second one would bill twice.
     if (row.apps_pack_subscription_id) throw new AppError('organizationStillSubscribed')

@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Pengebilan",
-        "plan": "White label",
-        "payment": "Bayaran",
         "status": {
             "active": "Aktif",
             "trialing": "Percubaan percuma",
             "past_due": "Bayaran perlu dibuat",
             "canceling": "Dibatalkan",
-            "ended": "Tamat"
+            "ended": "Tamat",
+            "notStarted": "Belum bermula",
+            "paymentDue": "Menunggu bayaran"
         },
-        "seats": "{count, plural, other {# ruang kerja pelanggan}}",
         "places": "{running, plural, =0 {Belum ada yang berjalan} other {# berjalan}}, tidak termasuk yang diarkibkan · {left, plural, =0 {tiada baki} other {baki #}}",
         "change": "Tukar",
         "scheduled": "{count, plural, other {# ruang kerja}} mulai {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Tiada apa dicaj. Ruang kerja pelanggan anda berhenti hari itu, kemudian dipadam 30 hari selepasnya.",
         "payNowLead": "{count, plural, other {Buka # ruang kerja pelanggan anda hari ini}}, tanpa menunggu tamat percubaan.",
         "payNow": "Bayar sekarang",
-        "pastDue": "Bayaran terakhir anda gagal",
         "endsOn": "Berakhir pada {date}",
         "deletedOn": "Dipadam pada {date}",
         "cancelHint": "Untuk membatalkan, buka Kad dan invois. Pelanggan anda kekal akses sehingga hujung bulan yang dibayar.",
         "cancelingHint": "Ruang kerja pelanggan anda berhenti hari itu, kemudian dipadam 90 hari selepasnya.",
         "endedHint": "Ruang kerja pelanggan anda dihentikan dan diarkibkan sehingga hari itu.",
-        "pastDueHint": "Kami akan cuba lagi dalam beberapa hari. Kemas kini kad anda supaya ruang kerja pelanggan terus berjalan.",
-        "settleFirst": "Selesaikan bayaran yang gagal dahulu",
-        "endedFirst": "Langgan semula dahulu",
         "card": "{cardBrand} berakhir dengan {last4}",
         "noCard": "Tiada kad disimpan",
         "portalHint": "Kad, invois, butiran pengebilan dan pembatalan anda.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Dibil oleh pasukan kami",
             "description": "Organisasi anda diinvois oleh pasukan kami. Tulis kepada <email></email> untuk menukar pelan."
+        },
+        "lead": "Pelan white label anda dan kad yang dicaj.",
+        "daysLeft": "{days, plural, =0 {Tamat hari ini} other {# hari lagi}}",
+        "band": {
+            "name": "White label",
+            "trial": "Percuma sehingga {date}, kemudian {amount} sebulan",
+            "trialUntil": "Percuma sehingga {date}",
+            "ended": "Pelan anda tamat. Ruang kerja pelanggan dihentikan.",
+            "paymentDue": "Ruang kerja pelanggan dihentikan sehingga bayaran pertama berjaya.",
+            "notStarted": "Belum ada pelan, dan tiada bayaran."
+        },
+        "sheet": {
+            "first": "Invois pertama anda",
+            "next": "Invois seterusnya",
+            "none": "Tiada invois akan datang",
+            "chargedTo": "Dicaj pada {date} ke {card}.",
+            "charged": "Dicaj pada {date}.",
+            "retried": "Kami cuba {card} semula.",
+            "retriedNoCard": "Kami cuba kad anda semula.",
+            "refused": "Kad anda ditolak.",
+            "workspaces": "{count, plural, other {# ruang kerja pelanggan}}",
+            "each": "{amount} setiap satu",
+            "proApps": "Aplikasi Pro",
+            "machines": "Mesin lebih besar",
+            "total": "Sebulan, tidak termasuk cukai",
+            "taxes": "Cukai, jika ada, bergantung pada alamat pengebilan."
+        },
+        "notStarted": {
+            "title": "Pelan anda bermula dengan pelanggan pertama",
+            "line": "Anda memilih bilangan ruang kerja dan menambah kad ketika itu. Sebelum itu, tiada apa dicaj.",
+            "action": "Sediakan pelanggan pertama"
+        },
+        "tiles": {
+            "workspaces": "Ruang kerja pelanggan",
+            "open": "{open} daripada {total}",
+            "openLabel": "dibuka",
+            "card": "Kad anda",
+            "trialLine": "{running, plural, =0 {Belum ada yang berjalan} other {# berjalan}}. {waiting, plural, other {# lagi dibuka}} pada {date}, apabila pelan bermula. Bayar sekarang untuk membukanya hari ini. Ruang kerja yang diarkibkan tidak dikira.",
+            "expires": "Luput {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Bayaran terakhir anda gagal",
+                "line": "Ruang kerja pelanggan masih berjalan sementara kami mencuba kad semula. Jika semua gagal, pelan tamat dan ia berhenti."
+            },
+            "ended": {
+                "title": "Pelan anda tamat",
+                "line": "Ruang kerja pelanggan dihentikan. Semua dipadam pada {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Bayar invois yang gagal dahulu, kemudian tukar bilangan ruang kerja.",
+            "paymentDue": "Bayar invois pertama dahulu, kemudian tukar bilangan ruang kerja.",
+            "ended": "Langgan semula dahulu. Kemudian tukar bilangan ruang kerja."
+        },
+        "history": {
+            "title": "Sejarah bayaran",
+            "line": "Semua bayaran organisasi anda: pelan, tambahan, kredit dan aplikasi. Jumlah seperti dicaj, termasuk cukai.",
+            "empty": "Bayaran anda dipaparkan di sini.",
+            "plan": "Pelan {month}",
+            "planDetail": "{count, plural, other {# ruang kerja pelanggan}}",
+            "planApps": "{count, plural, other {# ruang kerja pelanggan}}, aplikasi Pro",
+            "planMachines": "{count, plural, other {# ruang kerja pelanggan}}, mesin lebih besar",
+            "planAppsMachines": "{count, plural, other {# ruang kerja pelanggan}}, aplikasi Pro dan mesin lebih besar",
+            "trialStart": "Percubaan percuma bermula",
+            "trialStartDetail": "{count, plural, other {# ruang kerja pelanggan}} selama {days, plural, other {# hari}}. Tiada apa dicaj.",
+            "firstMonth": "Bulan pertama pelan anda",
+            "firstMonthDetail": "{count, plural, other {# ruang kerja pelanggan}}, dari {from} hingga {to}",
+            "addOns": "{addOns} ditambah",
+            "addOnsDetail": "Dicaj untuk baki bulan ini",
+            "addOn": {
+                "workspaces": "{count, plural, other {# ruang kerja pelanggan}}",
+                "app": "{count, plural, other {# akaun {app}}}",
+                "machine": "{count, plural, other {# mesin {size}}}"
+            },
+            "planChange": "Perubahan pelan",
+            "planChangeDetail": "Dilaraskan untuk baki bulan ini",
+            "credits": "Membeli {credits} kredit",
+            "creditsDetail": "Ditambah ke simpanan anda",
+            "apps": {
+                "mobile": {
+                    "yearly": "Aplikasi mudah alih, 1 tahun",
+                    "monthly": "Aplikasi mudah alih, 1 bulan"
+                },
+                "desktop": {
+                    "yearly": "Aplikasi desktop, 1 tahun",
+                    "monthly": "Aplikasi desktop, 1 bulan"
+                },
+                "pack": {
+                    "yearly": "Aplikasi mudah alih dan desktop, 1 tahun",
+                    "monthly": "Aplikasi mudah alih dan desktop, 1 bulan"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone dan Android, di bawah jenama anda",
+                "desktop": "Mac, Windows dan Linux, di bawah jenama anda",
+                "pack": "iPhone, Android, Mac, Windows dan Linux, di bawah jenama anda"
+            },
+            "appsSetup": "Bulan pertama, dengan persediaan",
+            "other": "Bayaran",
+            "refund": {
+                "plan": "Bayaran balik: pelan",
+                "credits": "Bayaran balik: kredit",
+                "apps": "Bayaran balik: apl",
+                "other": "Bayaran balik"
+            },
+            "refundDetail": "Kembali ke kad anda.",
+            "credited": {
+                "plan": "Nota kredit: pelan",
+                "credits": "Nota kredit: kredit",
+                "apps": "Nota kredit: aplikasi",
+                "other": "Nota kredit"
+            },
+            "creditedDetail": "Ditolak daripada invois seterusnya.",
+            "refused": "Kad ditolak.",
+            "refusedKeep": "Kad ditolak. Bayar untuk mengekalkan ruang kerja pelanggan.",
+            "refusedRestart": "Kad ditolak. Bayar untuk mengembalikan ruang kerja pelanggan.",
+            "retry": "Kad ditolak. Dicuba {date}.",
+            "next": "Bayaran seterusnya",
+            "nextOn": "{date}, {count, plural, other {# ruang kerja pelanggan}}",
+            "nextAfterTrial": "Bayaran pertama",
+            "nextAfterTrialOn": "{date}, apabila percubaan tamat, melainkan dibatalkan sebelumnya",
+            "taxesExcluded": "tidak termasuk cukai",
+            "invoice": "Invois",
+            "payNow": "Bayar sekarang",
+            "allInStripe": "Semua invois di Stripe",
+            "showMore": "Tunjuk lagi",
+            "status": {
+                "paid": "Dibayar",
+                "due": "Perlu dibayar",
+                "failed": "Gagal",
+                "retrying": "Mencuba semula",
+                "refunded": "Dibayar balik",
+                "partlyRefunded": "Dibayar balik sebahagian",
+                "notCharged": "Tidak dicaj",
+                "credited": "Dikreditkan",
+                "upcoming": "Akan datang"
+            },
+            "columns": {
+                "date": "Tarikh",
+                "what": "Perkara",
+                "card": "Kad",
+                "status": "Status",
+                "amount": "Jumlah"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} ruang kerja dicapai: naikkan had untuk terus membeli",
         "limitBadge": "Had dicapai",
         "onBadge": "Aktif",
-        "afterTrial": "Tersedia selepas bayaran pertama anda",
         "once": "Sekali",
         "automatic": "Automatik"
     },
@@ -1352,8 +1491,6 @@
         "title": "Ruang kerja pelanggan",
         "description": "Semua membayar harga mengikut jumlah.",
         "count": "Ruang kerja yang anda bayar",
-        "fewer": "Kurang satu ruang kerja",
-        "more": "Tambah satu ruang kerja",
         "floor": "{count} ruang kerja: arkibkan untuk turun lagi.",
         "topUpFloor": "Di bawah {count}, tambahan automatik akan membelinya semula.",
         "perWorkspace": "Setiap ruang kerja",
@@ -1363,7 +1500,6 @@
         "quoting": "Mengira harga…",
         "quoteFailed": "Harga tidak dapat dikira. Cuba lagi.",
         "unchanged": "Pilih nombor lain",
-        "max": "Lebih daripada {max}? <call>Bincang dengan pasukan kami</call>.",
         "pay": "Bayar {amount}",
         "confirm": "Sahkan"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Semakan gedung"
         },
         "offer": {
-            "title": "{name}, dalam poket pelanggan anda",
-            "lead": "Aplikasi anda di <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> dan <windows>Windows</windows>.",
+            "title": "Aplikasi anda, di bawah jenama anda",
+            "lead": "Pelanggan menemui {name} di App Store dan Google Play, dan memasangnya pada komputer.",
             "packs": {
-                "mobile": "Mudah alih",
-                "desktop": "Desktop",
-                "pack": "Mudah alih + Desktop"
+                "mobile": "Aplikasi mudah alih",
+                "desktop": "Aplikasi desktop",
+                "pack": "Aplikasi mudah alih + desktop"
             },
             "perYear": "/ tahun",
             "perMonth": "/ bulan",
@@ -2204,10 +2340,6 @@
             "buy": "Beli",
             "ask": "Tanya kami",
             "asked": "Permintaan dihantar",
-            "store": {
-                "where": "App Store",
-                "get": "Dapatkan"
-            },
             "choose": "Pilih aplikasi anda",
             "included": {
                 "ios": "Aplikasi iPhone, di App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Aplikasi Mac",
                 "windows": "Aplikasi Windows",
                 "linux": "Aplikasi Linux"
-            }
+            },
+            "info": "Rerun membina aplikasi anda dengan nama, ikon dan warna dari Jenama, dan menghantarnya ke gedung aplikasi. Akaun gedung milik anda, atas nama syarikat: panduan menunjukkan setiap langkah.",
+            "stores": "Tempat pelanggan mendapatkannya",
+            "taxes": "Tidak termasuk cukai.",
+            "contact": "Hubungi kami",
+            "contactSubject": "Aplikasi {organization}",
+            "includedTitle": "Kandungan setiap aplikasi"
+        },
+        "lead": "Pelanggan mendapat aplikasi anda pada telefon dan komputer, atas nama anda.",
+        "owned": {
+            "onTheirWay": "Aplikasi anda sedang disediakan",
+            "ready": "Aplikasi anda sedia"
+        },
+        "road": {
+            "title": "Daripada pembelian ke gedung aplikasi",
+            "line": "Tugas anda dan Rerun, satu demi satu.",
+            "choose": {
+                "title": "{step}. Pilih aplikasi anda",
+                "line": "Bulanan atau tahunan, dibayar di Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Buka akaun gedung anda",
+                "line": "Nombor D-U-N-S, akaun Apple dan Google Play atas nama syarikat, kemudian jemput Rerun. Windows menambah akaun tandatangan. Panduan menunjukkan setiap langkah."
+            },
+            "build": {
+                "title": "{step}. Rerun membina dan menghantarnya",
+                "line": "Dengan nama, ikon dan warna yang anda tetapkan di Jenama. Kami mengujinya, kemudian menghantarnya ke gedung."
+            },
+            "live": {
+                "title": "{step}. Tersiar di gedung",
+                "line": "Pelanggan memasang {name} dari App Store dan Google Play, atau memuat turunnya pada komputer."
+            },
+            "slow": "Apple boleh ambil berminggu-minggu untuk meluluskan syarikat anda. Mulakan dengan nombor D-U-N-S."
         }
     },
     "aiData": {

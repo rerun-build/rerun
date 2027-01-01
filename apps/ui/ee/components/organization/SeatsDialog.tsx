@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { Segmented } from '@rerun/ui/primitives'
@@ -9,19 +10,17 @@ import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
-import { Field } from '@/components/ui/field'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { AutoTopUp, AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
 import { useErrorText } from '@/hooks/useErrorText'
 import { LayoutGridIcon } from '@/lib/icons'
-import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 import { AutoTopUpForm } from './auto-top-up/AutoTopUpForm'
-import { CountStepper } from './CountStepper'
 import { AmountLine } from './parts'
+import { WorkspacesPicker } from './start/WorkspacesPicker'
 import type { ConsoleResult } from './types'
 import { useHeldDialog, type Hold } from './useHeldDialog'
 import { useMoney } from './useMoney'
@@ -94,7 +93,6 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
     const errorText = useErrorText()
     const topUpFloor = topUpThreshold === undefined ? 0 : Math.min(seats, floor + topUpThreshold + 1)
     const min = Math.max(WHITE_LABEL_MIN_WORKSPACES, floor, topUpFloor)
-    const floorHint = (target: number) => (target > min ? undefined : topUpFloor === min ? t('topUpFloor', { count: min }) : floor > WHITE_LABEL_MIN_WORKSPACES ? t('floor', { count: floor }) : undefined)
     const [target, setTarget] = useState(Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(min, initial ?? seats)))
     const [sending, setSending] = useState(false)
     const sendingNow = useRef(false)
@@ -102,6 +100,7 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
     const { quote, failed } = useSeatsQuote(target, endsTrial ? null : seats, onQuote)
     const money = useMoney()
 
+    const hint = target > min ? null : topUpFloor === min ? t('topUpFloor', { count: min }) : floor > WHITE_LABEL_MIN_WORKSPACES ? t('floor', { count: floor }) : null
     const unchanged = target === seats && !endsTrial
     const reason = unchanged ? t('unchanged') : !quote ? (failed ? t('quoteFailed') : t('quoting')) : undefined
 
@@ -114,8 +113,9 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
         const result = await hold(() => onChange(target))
         sendingNow.current = false
         setSending(false)
-        if (result.ok) onClose()
-        else setError(errorText(result))
+        if (!result.ok) return setError(errorText(result))
+        track('org_billing_seats_changed', { from: seats, to: target, ends_trial: endsTrial })
+        onClose()
     }
 
     return (
@@ -123,9 +123,14 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
             <DialogHeaderBar icon={LayoutGridIcon} title={t(endsTrial ? 'trial.title' : 'title')} description={t(endsTrial ? 'trial.description' : 'description')} />
             <div className="space-y-4">
                 {tabs}
-                <Field label={t('count')} htmlFor="seats-count" error={error ?? undefined} helperText={floorHint(target)}>
-                    <CountStepper id="seats-count" value={target} min={min} max={WHITE_LABEL_SELF_SERVE_MAX} labels={{ fewer: t('fewer'), more: t('more') }} onChange={next => (setTarget(next), setError(null))} />
-                </Field>
+                <WorkspacesPicker id="seats-count" question={t('count')} workspaces={target} paid={{ min, tiers }} onChange={next => (setTarget(next), setError(null))} />
+                {error ? (
+                    <p role="alert" className="text-sm text-destructive">
+                        {error}
+                    </p>
+                ) : (
+                    hint && <p className="text-xs text-pretty text-muted-foreground">{hint}</p>
+                )}
                 {(tiers || !unchanged) && (
                     <dl className={cn('space-y-2 p-3 text-sm', PANEL_CARD)}>
                         {tiers ? (
@@ -154,18 +159,6 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
                             </div>
                         )}
                     </dl>
-                )}
-                {target >= WHITE_LABEL_SELF_SERVE_MAX && (
-                    <p className="text-xs text-muted-foreground">
-                        {t.rich('max', {
-                            max: WHITE_LABEL_SELF_SERVE_MAX,
-                            call: chunks => (
-                                <a href={landingUrl('/white-label')} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
-                                    {chunks}
-                                </a>
-                            ),
-                        })}
-                    </p>
                 )}
             </div>
             <DialogFooter>

@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Facturación",
-        "plan": "White label",
-        "payment": "Pago",
         "status": {
             "active": "Activa",
             "trialing": "Prueba gratuita",
             "past_due": "Pago pendiente",
             "canceling": "Cancelada",
-            "ended": "Terminada"
+            "ended": "Terminada",
+            "notStarted": "Sin empezar",
+            "paymentDue": "Pago pendiente"
         },
-        "seats": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
         "places": "{running, plural, =0 {Ninguno en marcha todavía} one {# en marcha} other {# en marcha}}, sin contar los archivados · {left, plural, =0 {no queda ninguno} one {queda #} other {quedan #}}",
         "change": "Cambiar",
         "scheduled": "{count, plural, one {# workspace} other {# workspaces}} desde el {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "No se cobra nada. Tu workspace de cliente se detiene ese día y se elimina 30 días después.",
         "payNowLead": "{count, plural, one {Abre hoy tu # workspace de cliente} other {Abre hoy tus # workspaces de clientes}}, sin esperar al final de la prueba.",
         "payNow": "Pagar ahora",
-        "pastDue": "Tu último pago falló",
         "endsOn": "Termina el {date}",
         "deletedOn": "Se elimina el {date}",
         "cancelHint": "Para cancelar, abre Tarjeta y facturas. Tus clientes mantienen el acceso hasta el final del mes pagado.",
         "cancelingHint": "Tus workspaces de clientes se detienen ese día y se eliminan 90 días después.",
         "endedHint": "Tus workspaces de clientes están detenidos y archivados hasta ese día.",
-        "pastDueHint": "Lo intentaremos de nuevo en los próximos días. Actualiza tu tarjeta para que tus workspaces de clientes sigan funcionando.",
-        "settleFirst": "Salda primero el pago fallido",
-        "endedFirst": "Suscríbete de nuevo primero",
         "card": "{cardBrand} terminada en {last4}",
         "noCard": "Sin tarjeta registrada",
         "portalHint": "Tu tarjeta, tus facturas, tus datos de facturación y la cancelación.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Facturado por nuestro equipo",
             "description": "Tu organización la factura nuestro equipo. Escribe a <email></email> para cambiar tu plan."
+        },
+        "lead": "Tu plan de marca blanca y la tarjeta en la que se cobra.",
+        "daysLeft": "{days, plural, =0 {Termina hoy} one {Queda # día} other {Quedan # días}}",
+        "band": {
+            "name": "Marca blanca",
+            "trial": "Gratis hasta el {date}, luego {amount} al mes",
+            "trialUntil": "Gratis hasta el {date}",
+            "ended": "Tu plan terminó. Tus workspaces de clientes están detenidos.",
+            "paymentDue": "Tus workspaces de clientes están detenidos hasta que se complete tu primer pago.",
+            "notStarted": "Aún sin plan y nada que pagar."
+        },
+        "sheet": {
+            "first": "Tu primera factura",
+            "next": "Tu próxima factura",
+            "none": "No hay facturas próximas",
+            "chargedTo": "Se cobra el {date} en {card}.",
+            "charged": "Se cobra el {date}.",
+            "retried": "Volvemos a intentar con {card}.",
+            "retriedNoCard": "Volvemos a intentar con tu tarjeta.",
+            "refused": "Tu tarjeta fue rechazada.",
+            "workspaces": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
+            "each": "{amount} cada uno",
+            "proApps": "Apps Pro",
+            "machines": "Máquinas más grandes",
+            "total": "Al mes, sin impuestos",
+            "taxes": "Los impuestos dependen de tu dirección."
+        },
+        "notStarted": {
+            "title": "Tu plan empieza con tu primer cliente",
+            "line": "Entonces eliges el número de workspaces y añades tu tarjeta. Hasta ese día no se cobra nada.",
+            "action": "Configurar tu primer cliente"
+        },
+        "tiles": {
+            "workspaces": "Workspaces de clientes",
+            "open": "{open} de {total}",
+            "openLabel": "abiertos",
+            "card": "Tu tarjeta",
+            "trialLine": "{running, plural, =0 {Aún ninguno en marcha} one {# en marcha} other {# en marcha}}. {waiting, plural, one {Se abre # más} other {Se abren # más}} el {date}, cuando empieza tu plan. Paga ahora para abrirlos hoy. Los workspaces archivados no cuentan.",
+            "expires": "Caduca el {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Tu último pago falló",
+                "line": "Tus workspaces de clientes siguen en marcha mientras reintentamos tu tarjeta. Si fallan todos los intentos, tu plan termina y se detienen."
+            },
+            "ended": {
+                "title": "Tu plan terminó",
+                "line": "Tus workspaces de clientes están detenidos. Todo se eliminará el {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Paga primero la factura fallida y luego cambia el número de workspaces.",
+            "paymentDue": "Paga primero tu primera factura y luego cambia el número de workspaces.",
+            "ended": "Vuelve a suscribirte primero. Luego cambia el número de workspaces."
+        },
+        "history": {
+            "title": "Historial de pagos",
+            "line": "Todos los pagos de tu organización: plan, complementos, créditos y apps. Importes cobrados, impuestos incluidos.",
+            "empty": "Aquí verás tus pagos.",
+            "plan": "Plan de {month}",
+            "planDetail": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
+            "planApps": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, apps Pro",
+            "planMachines": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, máquinas más grandes",
+            "planAppsMachines": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, apps Pro y máquinas más grandes",
+            "trialStart": "Prueba gratis iniciada",
+            "trialStartDetail": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}} durante {days, plural, one {# día} other {# días}}. No se cobró nada.",
+            "firstMonth": "Primer mes de tu plan",
+            "firstMonthDetail": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, del {from} al {to}",
+            "addOns": "Se añadió: {addOns}",
+            "addOnsDetail": "Cobrado por el resto del mes",
+            "addOn": {
+                "workspaces": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
+                "app": "{count, plural, one {# cuenta de {app}} other {# cuentas de {app}}}",
+                "machine": "{count, plural, one {# máquina {size}} other {# máquinas {size}}}"
+            },
+            "planChange": "Cambio de plan",
+            "planChangeDetail": "Ajustado para el resto del mes",
+            "credits": "Compra de {credits} créditos",
+            "creditsDetail": "Añadidos a tu reserva",
+            "apps": {
+                "mobile": {
+                    "yearly": "Apps móviles, 1 año",
+                    "monthly": "Apps móviles, 1 mes"
+                },
+                "desktop": {
+                    "yearly": "Apps de escritorio, 1 año",
+                    "monthly": "Apps de escritorio, 1 mes"
+                },
+                "pack": {
+                    "yearly": "Apps móviles y de escritorio, 1 año",
+                    "monthly": "Apps móviles y de escritorio, 1 mes"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone y Android, con tu marca",
+                "desktop": "Mac, Windows y Linux, con tu marca",
+                "pack": "iPhone, Android, Mac, Windows y Linux, con tu marca"
+            },
+            "appsSetup": "Primer mes, con la puesta en marcha",
+            "other": "Pago",
+            "refund": {
+                "plan": "Reembolso: plan",
+                "credits": "Reembolso: créditos",
+                "apps": "Reembolso: apps",
+                "other": "Reembolso"
+            },
+            "refundDetail": "Devuelto a tu tarjeta.",
+            "credited": {
+                "plan": "Nota de crédito: plan",
+                "credits": "Nota de crédito: créditos",
+                "apps": "Nota de crédito: apps",
+                "other": "Nota de crédito"
+            },
+            "creditedDetail": "Se descuenta de tu próxima factura.",
+            "refused": "Tarjeta rechazada.",
+            "refusedKeep": "Tarjeta rechazada. Paga para conservar tus workspaces de clientes.",
+            "refusedRestart": "Tarjeta rechazada. Paga para recuperar tus workspaces de clientes.",
+            "retry": "Tarjeta rechazada. Próximo intento el {date}.",
+            "next": "Próximo pago",
+            "nextOn": "{date}, {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
+            "nextAfterTrial": "Primer pago",
+            "nextAfterTrialOn": "{date}, al terminar la prueba, salvo que canceles antes",
+            "taxesExcluded": "sin impuestos",
+            "invoice": "Factura",
+            "payNow": "Pagar ahora",
+            "allInStripe": "Todas las facturas en Stripe",
+            "showMore": "Ver más",
+            "status": {
+                "paid": "Pagado",
+                "due": "Por pagar",
+                "failed": "Fallido",
+                "retrying": "Reintentando",
+                "refunded": "Reembolsado",
+                "partlyRefunded": "Reembolsado en parte",
+                "notCharged": "No cobrado",
+                "credited": "Abonado",
+                "upcoming": "Próximo"
+            },
+            "columns": {
+                "date": "Fecha",
+                "what": "Concepto",
+                "card": "Tarjeta",
+                "status": "Estado",
+                "amount": "Importe"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} workspaces alcanzados: sube el límite para seguir comprando",
         "limitBadge": "Límite alcanzado",
         "onBadge": "Activada",
-        "afterTrial": "Disponible tras tu primer pago",
         "once": "Una vez",
         "automatic": "Automática"
     },
@@ -1352,8 +1491,6 @@
         "title": "Workspaces de clientes",
         "description": "Todos pagan el precio que alcanza el total.",
         "count": "Workspaces que pagas",
-        "fewer": "Un workspace menos",
-        "more": "Un workspace más",
         "floor": "Gestionas {count} workspaces: archiva algunos para bajar.",
         "topUpFloor": "Bajo {count}, se recomprarían solos.",
         "perWorkspace": "Por workspace",
@@ -1363,7 +1500,6 @@
         "quoting": "Calculando el precio…",
         "quoteFailed": "No se pudo calcular el precio. Inténtalo de nuevo.",
         "unchanged": "Elige otro número",
-        "max": "¿Más de {max}? <call>Habla con nuestro equipo</call>.",
         "pay": "Pagar {amount}",
         "confirm": "Confirmar"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Revisión de las tiendas"
         },
         "offer": {
-            "title": "{name}, en el bolsillo de tus clientes",
-            "lead": "Tus apps en <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> y <windows>Windows</windows>.",
+            "title": "Tus apps, con tu marca",
+            "lead": "Tus clientes encuentran {name} en App Store y Google Play, y la instalan en su ordenador.",
             "packs": {
-                "mobile": "Móvil",
-                "desktop": "Escritorio",
-                "pack": "Móvil + Escritorio"
+                "mobile": "Apps móviles",
+                "desktop": "Apps de escritorio",
+                "pack": "Apps móviles y de escritorio"
             },
             "perYear": "/ año",
             "perMonth": "/ mes",
@@ -2204,10 +2340,6 @@
             "buy": "Comprar",
             "ask": "Contáctanos",
             "asked": "Solicitud enviada",
-            "store": {
-                "where": "App Store",
-                "get": "Obtener"
-            },
             "choose": "Elige tus apps",
             "included": {
                 "ios": "App de iPhone, en la App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "App de Mac",
                 "windows": "App de Windows",
                 "linux": "App de Linux"
-            }
+            },
+            "info": "Rerun compila tus apps con el nombre, icono y color de Marca, y las envía a las tiendas. Las cuentas de las tiendas son tuyas, a nombre de tu empresa: la guía muestra cada paso.",
+            "stores": "Dónde la consiguen tus clientes",
+            "taxes": "Sin impuestos.",
+            "contact": "Contáctanos",
+            "contactSubject": "Apps de {organization}",
+            "includedTitle": "Qué incluye cada app"
+        },
+        "lead": "Tus clientes tienen tu app en su teléfono y ordenador, con tu nombre.",
+        "owned": {
+            "onTheirWay": "Tus apps están en camino",
+            "ready": "Tus apps están listas"
+        },
+        "road": {
+            "title": "De la compra a las tiendas",
+            "line": "Lo que haces tú y lo que hace Rerun, paso a paso.",
+            "choose": {
+                "title": "{step}. Elige tus apps",
+                "line": "Mensual o anual, pagado en Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Abre tus cuentas en las tiendas",
+                "line": "Tu número D-U-N-S y tus cuentas de Apple y Google Play a nombre de tu empresa; luego invita a Rerun. Windows suma una cuenta de firma. La guía muestra cada paso."
+            },
+            "build": {
+                "title": "{step}. Rerun las compila y las envía",
+                "line": "Con el nombre, icono y color que definas en Marca. Las probamos y las enviamos a las tiendas."
+            },
+            "live": {
+                "title": "{step}. Publicadas en las tiendas",
+                "line": "Tus clientes instalan {name} desde App Store y Google Play, o la descargan en su ordenador."
+            },
+            "slow": "Apple puede tardar semanas en aprobar tu empresa. Empieza por tu número D-U-N-S."
         }
     },
     "aiData": {

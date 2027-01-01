@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Faturalandırma",
-        "plan": "White label",
-        "payment": "Ödeme",
         "status": {
             "active": "Etkin",
             "trialing": "Ücretsiz deneme",
             "past_due": "Ödeme bekleniyor",
             "canceling": "İptal edildi",
-            "ended": "Sona erdi"
+            "ended": "Sona erdi",
+            "notStarted": "Başlamadı",
+            "paymentDue": "Ödeme bekleniyor"
         },
-        "seats": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
         "places": "{running, plural, =0 {Henüz çalışan yok} one {# çalışıyor} other {# çalışıyor}}, arşivlenenler hariç · {left, plural, =0 {boş yok} other {# boş}}",
         "change": "Değiştir",
         "scheduled": "{date} tarihinden itibaren {count, plural, one {# çalışma alanı} other {# çalışma alanı}}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Hiçbir şey tahsil edilmez. Müşteri çalışma alanınız o gün durur, 30 gün sonra silinir.",
         "payNowLead": "Denemenin bitmesini beklemeden {count, plural, one {# müşteri çalışma alanınızı} other {# müşteri çalışma alanınızı}} bugün açın.",
         "payNow": "Şimdi öde",
-        "pastDue": "Son ödemeniz başarısız oldu",
         "endsOn": "{date} tarihinde sona erer",
         "deletedOn": "{date} tarihinde silinir",
         "cancelHint": "İptal etmek için Kart ve faturalar'ı açın. Müşterileriniz ödenen ayın sonuna kadar erişimini korur.",
         "cancelingHint": "Müşteri çalışma alanlarınız o gün durur, 90 gün sonra silinir.",
         "endedHint": "Müşteri çalışma alanlarınız o güne kadar durdurulur ve arşivlenir.",
-        "pastDueHint": "Önümüzdeki günlerde yeniden deneriz. Müşteri çalışma alanlarınızın çalışmaya devam etmesi için kartınızı güncelleyin.",
-        "settleFirst": "Önce başarısız ödemeyi tamamlayın",
-        "endedFirst": "Önce yeniden abone olun",
         "card": "{cardBrand}, son hanesi {last4}",
         "noCard": "Kayıtlı kart yok",
         "portalHint": "Kartınız, faturalarınız, fatura bilgileriniz ve iptal işlemi.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Faturaları ekibimiz düzenliyor",
             "description": "Kuruluşunuzun faturalarını ekibimiz düzenliyor. Planınızı değiştirmek için <email></email> adresine yazın."
+        },
+        "lead": "Beyaz etiket planınız ve ücretin çekildiği kart.",
+        "daysLeft": "{days, plural, =0 {Bugün bitiyor} one {# gün kaldı} other {# gün kaldı}}",
+        "band": {
+            "name": "Beyaz etiket",
+            "trial": "{date} tarihine kadar ücretsiz, sonra aylık {amount}",
+            "trialUntil": "Ücretsiz: {date}'e kadar",
+            "ended": "Planınız sona erdi. Müşteri çalışma alanlarınız durduruldu.",
+            "paymentDue": "İlk ödemeniz gerçekleşene kadar müşteri çalışma alanlarınız durdurulur.",
+            "notStarted": "Henüz plan yok, ödenecek bir şey de yok."
+        },
+        "sheet": {
+            "first": "İlk faturanız",
+            "next": "Sonraki faturanız",
+            "none": "Yaklaşan fatura yok",
+            "chargedTo": "{date}: {card} kartından.",
+            "charged": "{date} tarihinde çekilir.",
+            "retried": "{card} ile tekrar deneyeceğiz.",
+            "retriedNoCard": "Kartınızı tekrar deneyeceğiz.",
+            "refused": "Kartınız reddedildi.",
+            "workspaces": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
+            "each": "tanesi {amount}",
+            "proApps": "Pro uygulamalar",
+            "machines": "Daha büyük makineler",
+            "total": "Aylık, vergiler hariç",
+            "taxes": "Varsa vergiler fatura adresinize bağlıdır."
+        },
+        "notStarted": {
+            "title": "Planınız ilk müşterinizle başlar",
+            "line": "Çalışma alanı sayısını ve kartınızı o gün seçip eklersiniz. O güne kadar ücret alınmaz.",
+            "action": "İlk müşterinizi kurun"
+        },
+        "tiles": {
+            "workspaces": "Müşteri çalışma alanları",
+            "open": "{open} / {total}",
+            "openLabel": "açık",
+            "card": "Kartınız",
+            "trialLine": "{running, plural, =0 {Henüz çalışan yok} one {# çalışıyor} other {# çalışıyor}}. {waiting, plural, one {# tane daha} other {# tane daha}} {date} tarihinde planınız başlayınca açılır. Bugün açmak için şimdi ödeyin. Arşivlenen çalışma alanları sayılmaz.",
+            "expires": "Son kullanma: {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Son ödemeniz başarısız oldu",
+                "line": "Kartınızı tekrar denerken müşteri çalışma alanlarınız çalışmaya devam eder. Tüm denemeler başarısız olursa planınız sona erer ve dururlar."
+            },
+            "ended": {
+                "title": "Planınız sona erdi",
+                "line": "Müşteri çalışma alanlarınız durduruldu. Her şey {date} tarihinde silinir."
+            }
+        },
+        "locked": {
+            "past_due": "Önce başarısız faturayı ödeyin, sonra çalışma alanı sayısını değiştirin.",
+            "paymentDue": "Önce ilk faturanızı ödeyin, sonra çalışma alanı sayısını değiştirin.",
+            "ended": "Önce yeniden abone olun. Sonra çalışma alanı sayısını değiştirin."
+        },
+        "history": {
+            "title": "Ödeme geçmişi",
+            "line": "Kuruluşunuzun tüm ödemeleri: plan, eklentiler, krediler ve uygulamalar. Tutarlar çekildiği gibi, vergiler dahil.",
+            "empty": "Ödemeleriniz burada görünür.",
+            "plan": "{month} planı",
+            "planDetail": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
+            "planApps": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, Pro uygulamalar",
+            "planMachines": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, daha büyük makineler",
+            "planAppsMachines": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, Pro uygulamalar ve daha büyük makineler",
+            "trialStart": "Ücretsiz deneme başladı",
+            "trialStartDetail": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, {days, plural, one {# gün} other {# gün}} boyunca. Ücret alınmadı.",
+            "firstMonth": "Planınızın ilk ayı",
+            "firstMonthDetail": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, {from} - {to}",
+            "addOns": "Eklendi: {addOns}",
+            "addOnsDetail": "Ayın geri kalanı için çekildi",
+            "addOn": {
+                "workspaces": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
+                "app": "{count, plural, one {# {app} hesabı} other {# {app} hesabı}}",
+                "machine": "{count, plural, one {# {size} makine} other {# {size} makine}}"
+            },
+            "planChange": "Plan değişikliği",
+            "planChangeDetail": "Ayın geri kalanı için düzeltme",
+            "credits": "{credits} kredi satın alındı",
+            "creditsDetail": "Rezervinize eklendi",
+            "apps": {
+                "mobile": {
+                    "yearly": "Mobil uygulamalar, 1 yıl",
+                    "monthly": "Mobil uygulamalar, 1 ay"
+                },
+                "desktop": {
+                    "yearly": "Masaüstü uygulamaları, 1 yıl",
+                    "monthly": "Masaüstü uygulamaları, 1 ay"
+                },
+                "pack": {
+                    "yearly": "Mobil ve masaüstü uygulamaları, 1 yıl",
+                    "monthly": "Mobil ve masaüstü uygulamaları, 1 ay"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone ve Android, markanız altında",
+                "desktop": "Mac, Windows ve Linux, markanız altında",
+                "pack": "iPhone, Android, Mac, Windows ve Linux, markanız altında"
+            },
+            "appsSetup": "Kurulumla birlikte ilk ay",
+            "other": "Ödeme",
+            "refund": {
+                "plan": "İade: plan",
+                "credits": "İade: kredi",
+                "apps": "İade: uygulamalar",
+                "other": "İade"
+            },
+            "refundDetail": "Kartınıza geri döner.",
+            "credited": {
+                "plan": "Alacak dekontu: plan",
+                "credits": "Alacak dekontu: kredi",
+                "apps": "Alacak dekontu: uygulamalar",
+                "other": "Alacak dekontu"
+            },
+            "creditedDetail": "Sonraki faturanızdan düşülür.",
+            "refused": "Kart reddedildi.",
+            "refusedKeep": "Kart reddedildi. Müşteri çalışma alanlarınızı korumak için ödeyin.",
+            "refusedRestart": "Kart reddedildi. Müşteri çalışma alanlarınızı geri getirmek için ödeyin.",
+            "retry": "Kart reddedildi. Sonraki deneme: {date}.",
+            "next": "Sonraki ödeme",
+            "nextOn": "{date}, {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
+            "nextAfterTrial": "İlk ödeme",
+            "nextAfterTrialOn": "{date}, deneme bittiğinde; daha önce iptal etmezseniz",
+            "taxesExcluded": "vergiler hariç",
+            "invoice": "Fatura",
+            "payNow": "Şimdi öde",
+            "allInStripe": "Stripe'taki tüm faturalar",
+            "showMore": "Daha fazla göster",
+            "status": {
+                "paid": "Ödendi",
+                "due": "Ödenecek",
+                "failed": "Başarısız",
+                "retrying": "Tekrar deneniyor",
+                "refunded": "İade edildi",
+                "partlyRefunded": "Kısmen iade edildi",
+                "notCharged": "Çekilmedi",
+                "credited": "Alacak kaydedildi",
+                "upcoming": "Yaklaşan"
+            },
+            "columns": {
+                "date": "Tarih",
+                "what": "Ne için",
+                "card": "Kart",
+                "status": "Durum",
+                "amount": "Tutar"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} çalışma alanına ulaşıldı: almaya devam etmek için sınırı yükseltin",
         "limitBadge": "Sınıra ulaşıldı",
         "onBadge": "Açık",
-        "afterTrial": "İlk ödemenizden sonra kullanılabilir",
         "once": "Bir kez",
         "automatic": "Otomatik"
     },
@@ -1352,8 +1491,6 @@
         "title": "Müşteri çalışma alanları",
         "description": "Herkes toplamın ulaştığı fiyatı öder.",
         "count": "Ödediğiniz çalışma alanları",
-        "fewer": "Bir çalışma alanı daha az",
-        "more": "Bir çalışma alanı daha fazla",
         "floor": "{count} çalışma alanı yönetiyorsunuz: daha aşağı inmek için bazılarını arşivleyin.",
         "topUpFloor": "{count} altında, otomatik ekleme onları geri satın alır.",
         "perWorkspace": "Çalışma alanı başına",
@@ -1363,7 +1500,6 @@
         "quoting": "Fiyat hesaplanıyor…",
         "quoteFailed": "Fiyat hesaplanamadı. Tekrar deneyin.",
         "unchanged": "Başka bir sayı seçin",
-        "max": "{max} üzerinde mi? <call>Ekibimizle görüşün</call>.",
         "pay": "{amount} öde",
         "confirm": "Onayla"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Mağaza incelemesi"
         },
         "offer": {
-            "title": "{name}, müşterilerinizin cebinde",
-            "lead": "Uygulamalarınız <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> ve <windows>Windows</windows> üzerinde.",
+            "title": "Kendi markanızla uygulamalarınız",
+            "lead": "Müşterileriniz {name} uygulamasını App Store ve Google Play'de bulur ve bilgisayarlarına yükler.",
             "packs": {
-                "mobile": "Mobil",
-                "desktop": "Masaüstü",
-                "pack": "Mobil + Masaüstü"
+                "mobile": "Mobil uygulamalar",
+                "desktop": "Masaüstü uygulamaları",
+                "pack": "Mobil + Masaüstü uygulamaları"
             },
             "perYear": "/ yıl",
             "perMonth": "/ ay",
@@ -2204,10 +2340,6 @@
             "buy": "Satın al",
             "ask": "Bize sorun",
             "asked": "Talep gönderildi",
-            "store": {
-                "where": "App Store",
-                "get": "Edinin"
-            },
             "choose": "Uygulamalarınızı seçin",
             "included": {
                 "ios": "App Store'da iPhone uygulaması",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac uygulaması",
                 "windows": "Windows uygulaması",
                 "linux": "Linux uygulaması"
-            }
+            },
+            "info": "Rerun, uygulamalarınızı Marka'daki ad, simge ve renkle oluşturur ve mağazalara gönderir. Mağaza hesapları şirketiniz adına sizindir: kılavuz her adımı gösterir.",
+            "stores": "Müşterilerinizin indireceği yerler",
+            "taxes": "Vergiler hariç.",
+            "contact": "Bize ulaşın",
+            "contactSubject": "{organization} uygulamaları",
+            "includedTitle": "Her uygulamada neler var"
+        },
+        "lead": "Müşterileriniz uygulamanızı telefon ve bilgisayarlarında sizin adınızla alır.",
+        "owned": {
+            "onTheirWay": "Uygulamalarınız yolda",
+            "ready": "Uygulamalarınız hazır"
+        },
+        "road": {
+            "title": "Satın almadan mağazalara",
+            "line": "Sizin ve Rerun'un yaptıkları, adım adım.",
+            "choose": {
+                "title": "{step}. Uygulamalarınızı seçin",
+                "line": "Aylık veya yıllık, Stripe üzerinden ödenir."
+            },
+            "accounts": {
+                "title": "{step}. Mağaza hesaplarınızı açın",
+                "line": "D-U-N-S numaranız, şirketiniz adına Apple ve Google Play hesaplarınız, ardından Rerun'u davet edin. Windows için bir imzalama hesabı da gerekir. Kılavuz her adımı gösterir."
+            },
+            "build": {
+                "title": "{step}. Rerun oluşturup gönderir",
+                "line": "Marka'da belirlediğiniz ad, simge ve renkle. Test ederiz, sonra mağazalara göndeririz."
+            },
+            "live": {
+                "title": "{step}. Mağazalarda yayında",
+                "line": "Müşterileriniz {name} uygulamasını App Store ve Google Play'den yükler veya bilgisayarlarına indirir."
+            },
+            "slow": "Apple'ın şirketinizi onaylaması haftalar sürebilir. D-U-N-S numaranızla başlayın."
         }
     },
     "aiData": {

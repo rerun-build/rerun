@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Facturare",
-        "plan": "White label",
-        "payment": "Plată",
         "status": {
             "active": "Activ",
             "trialing": "Probă gratuită",
             "past_due": "Plată restantă",
             "canceling": "Anulat",
-            "ended": "Încheiat"
+            "ended": "Încheiat",
+            "notStarted": "Neînceput",
+            "paymentDue": "Plată scadentă"
         },
-        "seats": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}",
         "places": "{running, plural, =0 {Niciunul activ deocamdată} one {# activ} few {# active} other {# de active}}, fără cele arhivate · {left, plural, =0 {niciunul rămas} one {# rămas} few {# rămase} other {# de rămase}}",
         "change": "Modificați",
         "scheduled": "{count, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}} din {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Nu se percepe nimic. Spațiul de lucru pentru clienți se oprește în acea zi, apoi este șters după 30 de zile.",
         "payNowLead": "{count, plural, one {Deschideți astăzi # spațiu de lucru pentru clienți} few {Deschideți astăzi # spații de lucru pentru clienți} other {Deschideți astăzi # de spații de lucru pentru clienți}}, fără să așteptați sfârșitul perioadei de probă.",
         "payNow": "Plătiți acum",
-        "pastDue": "Ultima plată a eșuat",
         "endsOn": "Se încheie pe {date}",
         "deletedOn": "Șters pe {date}",
         "cancelHint": "Pentru anulare, deschideți Card și facturi. Clienții păstrează accesul până la sfârșitul lunii plătite.",
         "cancelingHint": "Spațiile de lucru ale clienților se opresc în acea zi, apoi sunt șterse după 90 de zile.",
         "endedHint": "Spațiile de lucru ale clienților sunt oprite și arhivate până în acea zi.",
-        "pastDueHint": "Reîncercăm în următoarele zile. Actualizați cardul ca spațiile de lucru ale clienților să funcționeze în continuare.",
-        "settleFirst": "Achitați mai întâi plata eșuată",
-        "endedFirst": "Abonați-vă mai întâi din nou",
         "card": "{cardBrand} care se termină în {last4}",
         "noCard": "Niciun card salvat",
         "portalHint": "Cardul, facturile, datele de facturare și anularea.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Facturat de echipa noastră",
             "description": "Organizația este facturată de echipa noastră. Scrieți la <email></email> ca să schimbați abonamentul."
+        },
+        "lead": "Planul white label și cardul debitat.",
+        "daysLeft": "{days, plural, =0 {Se termină azi} one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}",
+        "band": {
+            "name": "White label",
+            "trial": "Gratuit până pe {date}, apoi {amount} pe lună",
+            "trialUntil": "Gratuit până pe {date}",
+            "ended": "Planul s-a încheiat. Spațiile de lucru ale clienților sunt oprite.",
+            "paymentDue": "Spațiile de lucru ale clienților sunt oprite până trece prima plată.",
+            "notStarted": "Niciun plan încă și nimic de plătit."
+        },
+        "sheet": {
+            "first": "Prima factură",
+            "next": "Următoarea factură",
+            "none": "Nicio factură viitoare",
+            "chargedTo": "Debitat pe {date} din {card}.",
+            "charged": "Debitat pe {date}.",
+            "retried": "Încercăm din nou {card}.",
+            "retriedNoCard": "Încercăm din nou cardul.",
+            "refused": "Cardul a fost refuzat.",
+            "workspaces": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+            "each": "{amount} fiecare",
+            "proApps": "Aplicații Pro",
+            "machines": "Mașini mai mari",
+            "total": "Pe lună, fără taxe",
+            "taxes": "Eventualele taxe depind de adresa de facturare."
+        },
+        "notStarted": {
+            "title": "Planul începe cu primul client",
+            "line": "Atunci alegeți numărul de spații și adăugați cardul. Până atunci nu se debitează nimic.",
+            "action": "Configurați primul client"
+        },
+        "tiles": {
+            "workspaces": "Spații de lucru client",
+            "open": "{open} din {total}",
+            "openLabel": "deschise",
+            "card": "Cardul dumneavoastră",
+            "trialLine": "{running, plural, =0 {Niciunul activ încă} one {# activ} few {# active} other {# de active}}. {waiting, plural, one {Încă # se deschide} few {Încă # se deschid} other {Încă # de spații se deschid}} pe {date}, când începe planul. Plătiți acum pentru a le deschide azi. Spațiile arhivate nu contează.",
+            "expires": "Expiră {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Ultima plată a eșuat",
+                "line": "Spațiile de lucru ale clienților rulează în continuare cât încercăm din nou cardul. Dacă toate încercările eșuează, planul se încheie și ele se opresc."
+            },
+            "ended": {
+                "title": "Planul s-a încheiat",
+                "line": "Spațiile de lucru ale clienților sunt oprite. Totul se șterge pe {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Plătiți mai întâi factura eșuată, apoi schimbați numărul de spații.",
+            "paymentDue": "Plătiți mai întâi prima factură, apoi schimbați numărul de spații.",
+            "ended": "Reabonați-vă mai întâi. Apoi schimbați numărul de spații."
+        },
+        "history": {
+            "title": "Istoricul plăților",
+            "line": "Toate plățile organizației: plan, suplimente, credit și aplicații. Sume așa cum au fost debitate, cu taxe.",
+            "empty": "Plățile apar aici.",
+            "plan": "Plan {month}",
+            "planDetail": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+            "planApps": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, aplicații Pro",
+            "planMachines": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, mașini mai mari",
+            "planAppsMachines": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, aplicații Pro și mașini mai mari",
+            "trialStart": "Probă gratuită începută",
+            "trialStartDetail": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}} pentru {days, plural, one {# zi} few {# zile} other {# de zile}}. Nimic debitat.",
+            "firstMonth": "Prima lună a planului",
+            "firstMonthDetail": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, de la {from} la {to}",
+            "addOns": "Adăugate: {addOns}",
+            "addOnsDetail": "Debitat pentru restul lunii",
+            "addOn": {
+                "workspaces": "{count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+                "app": "{count, plural, one {# cont {app}} few {# conturi {app}} other {# de conturi {app}}}",
+                "machine": "{count, plural, one {# mașină {size}} few {# mașini {size}} other {# de mașini {size}}}"
+            },
+            "planChange": "Modificare de plan",
+            "planChangeDetail": "Ajustat pentru restul lunii",
+            "credits": "{credits} credite cumpărate",
+            "creditsDetail": "Adăugate în rezervă",
+            "apps": {
+                "mobile": {
+                    "yearly": "Aplicații mobile, 1 an",
+                    "monthly": "Aplicații mobile, 1 lună"
+                },
+                "desktop": {
+                    "yearly": "Aplicații desktop, 1 an",
+                    "monthly": "Aplicații desktop, 1 lună"
+                },
+                "pack": {
+                    "yearly": "Aplicații mobile și desktop, 1 an",
+                    "monthly": "Aplicații mobile și desktop, 1 lună"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone și Android, sub brandul dumneavoastră",
+                "desktop": "Mac, Windows și Linux, sub brandul dumneavoastră",
+                "pack": "iPhone, Android, Mac, Windows și Linux, sub brandul dumneavoastră"
+            },
+            "appsSetup": "Prima lună, cu configurarea",
+            "other": "Plată",
+            "refund": {
+                "plan": "Rambursare: plan",
+                "credits": "Rambursare: credit",
+                "apps": "Rambursare: aplicații",
+                "other": "Rambursare"
+            },
+            "refundDetail": "Înapoi pe card.",
+            "credited": {
+                "plan": "Notă de credit: plan",
+                "credits": "Notă de credit: credit",
+                "apps": "Notă de credit: aplicații",
+                "other": "Notă de credit"
+            },
+            "creditedDetail": "Scăzut din următoarea factură.",
+            "refused": "Card refuzat.",
+            "refusedKeep": "Card refuzat. Plătiți pentru a păstra spațiile de lucru ale clienților.",
+            "refusedRestart": "Card refuzat. Plătiți pentru a readuce spațiile de lucru ale clienților.",
+            "retry": "Card refuzat. Următoarea încercare pe {date}.",
+            "next": "Următoarea plată",
+            "nextOn": "{date}, {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}",
+            "nextAfterTrial": "Prima plată",
+            "nextAfterTrialOn": "{date}, la finalul probei, dacă nu anulați înainte",
+            "taxesExcluded": "fără taxe",
+            "invoice": "Factură",
+            "payNow": "Plătiți acum",
+            "allInStripe": "Toate facturile în Stripe",
+            "showMore": "Afișați mai multe",
+            "status": {
+                "paid": "Plătită",
+                "due": "De plată",
+                "failed": "Eșuată",
+                "retrying": "Se reîncearcă",
+                "refunded": "Rambursată",
+                "partlyRefunded": "Rambursată parțial",
+                "notCharged": "Nedebitată",
+                "credited": "Creditată",
+                "upcoming": "Viitoare"
+            },
+            "columns": {
+                "date": "Data",
+                "what": "Obiect",
+                "card": "Card",
+                "status": "Stare",
+                "amount": "Sumă"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "Limita de {max} a fost atinsă: măriți-o ca să cumpărați în continuare",
         "limitBadge": "Limită atinsă",
         "onBadge": "Activată",
-        "afterTrial": "Disponibilă după prima plată",
         "once": "O dată",
         "automatic": "Automat"
     },
@@ -1352,8 +1491,6 @@
         "title": "Spații de lucru pentru clienți",
         "description": "Toți plătesc prețul la care ajunge totalul.",
         "count": "Spații de lucru plătite",
-        "fewer": "Cu un spațiu de lucru mai puțin",
-        "more": "Cu un spațiu de lucru în plus",
         "floor": "Aveți {count, plural, one {# spațiu de lucru activ} few {# spații de lucru active} other {# de spații de lucru active}}: arhivați câteva ca să coborâți.",
         "topUpFloor": "Sub {count}, cumpărarea automată le-ar cumpăra din nou.",
         "perWorkspace": "Per spațiu de lucru",
@@ -1363,7 +1500,6 @@
         "quoting": "Se calculează prețul…",
         "quoteFailed": "Prețul nu a putut fi calculat. Încercați din nou.",
         "unchanged": "Alegeți alt număr",
-        "max": "Mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
         "pay": "Plătiți {amount}",
         "confirm": "Confirmați"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Verificare în magazin"
         },
         "offer": {
-            "title": "{name}, în buzunarul clienților dumneavoastră",
-            "lead": "Aplicațiile dumneavoastră pe <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> și <windows>Windows</windows>.",
+            "title": "Aplicații sub brandul dvs.",
+            "lead": "Clienții găsesc {name} în App Store și Google Play și îl instalează pe computer.",
             "packs": {
-                "mobile": "Mobil",
-                "desktop": "Desktop",
-                "pack": "Mobil + Desktop"
+                "mobile": "Aplicații mobile",
+                "desktop": "Aplicații desktop",
+                "pack": "Aplicații mobile + desktop"
             },
             "perYear": "/ an",
             "perMonth": "/ lună",
@@ -2204,10 +2340,6 @@
             "buy": "Cumpărați",
             "ask": "Contactați-ne",
             "asked": "Cerere trimisă",
-            "store": {
-                "where": "App Store",
-                "get": "Obțineți"
-            },
             "choose": "Alegeți aplicațiile",
             "included": {
                 "ios": "Aplicație iPhone, pe App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Aplicație Mac",
                 "windows": "Aplicație Windows",
                 "linux": "Aplicație Linux"
-            }
+            },
+            "info": "Rerun construiește aplicațiile cu numele, pictograma și culoarea din Brand și le trimite în magazine. Conturile de magazin sunt ale dumneavoastră, pe numele companiei: ghidul arată fiecare pas.",
+            "stores": "De unde le obțin clienții",
+            "taxes": "Fără taxe.",
+            "contact": "Contactați-ne",
+            "contactSubject": "Aplicații {organization}",
+            "includedTitle": "Ce conține fiecare aplicație"
+        },
+        "lead": "Clienții primesc aplicația pe telefon și computer, sub numele dumneavoastră.",
+        "owned": {
+            "onTheirWay": "Aplicațiile sunt pe drum",
+            "ready": "Aplicațiile sunt gata"
+        },
+        "road": {
+            "title": "De la cumpărare la magazine",
+            "line": "Ce faceți dumneavoastră și ce face Rerun, pas cu pas.",
+            "choose": {
+                "title": "{step}. Alegeți aplicațiile",
+                "line": "Lunar sau anual, plătit pe Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Deschideți conturile de magazin",
+                "line": "Numărul D-U-N-S, conturile Apple și Google Play pe numele companiei, apoi invitați Rerun. Windows cere și un cont de semnare. Ghidul arată fiecare pas."
+            },
+            "build": {
+                "title": "{step}. Rerun le construiește și le trimite",
+                "line": "Cu numele, pictograma și culoarea setate în Brand. Le testăm, apoi le trimitem în magazine."
+            },
+            "live": {
+                "title": "{step}. Active în magazine",
+                "line": "Clienții instalează {name} din App Store și Google Play sau îl descarcă pe computer."
+            },
+            "slow": "Apple poate avea nevoie de săptămâni pentru aprobarea companiei. Începeți cu numărul D-U-N-S."
         }
     },
     "aiData": {

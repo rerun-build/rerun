@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "账单",
-        "plan": "白标",
-        "payment": "付款",
         "status": {
             "active": "生效中",
             "trialing": "免费试用",
             "past_due": "待付款",
             "canceling": "已取消",
-            "ended": "已结束"
+            "ended": "已结束",
+            "notStarted": "未开始",
+            "paymentDue": "待付款"
         },
-        "seats": "{count, plural, other {# 个客户工作区}}",
         "places": "{running, plural, =0 {暂无运行中} other {# 个运行中}}，不含已归档 · {left, plural, =0 {无剩余} other {剩 # 个}}",
         "change": "更改",
         "scheduled": "自 {date} 起 {count, plural, other {# 个工作区}}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "不会收取任何费用。您的客户工作区将在当天停止，30 天后删除。",
         "payNowLead": "{count, plural, other {今天就开通您的 # 个客户工作区}}，无需等到试用结束。",
         "payNow": "立即付款",
-        "pastDue": "您上一次付款失败",
         "endsOn": "将于 {date} 结束",
         "deletedOn": "将于 {date} 删除",
         "cancelHint": "如需取消，请打开“银行卡和账单”。您的客户可使用至已付费月份结束。",
         "cancelingHint": "您的客户工作区将在当天停止，90 天后删除。",
         "endedHint": "您的客户工作区已停止并归档，保留至当天。",
-        "pastDueHint": "我们会在接下来几天再次尝试。请更新您的银行卡，以保持客户工作区正常运行。",
-        "settleFirst": "请先结清失败的付款",
-        "endedFirst": "请先重新订阅",
         "card": "{cardBrand} 尾号 {last4}",
         "noCard": "未绑定银行卡",
         "portalHint": "您的银行卡、账单、账单信息和取消订阅。",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "由我们的团队开具账单",
             "description": "您的组织由我们的团队开具账单。如需更改方案，请写信至 <email></email>。"
+        },
+        "lead": "您的白标套餐及扣款银行卡。",
+        "daysLeft": "{days, plural, =0 {今天结束} other {剩 # 天}}",
+        "band": {
+            "name": "白标",
+            "trial": "免费至 {date}，之后每月 {amount}",
+            "trialUntil": "免费至 {date}",
+            "ended": "您的套餐已结束。客户工作区已停用。",
+            "paymentDue": "首笔付款成功前，客户工作区保持停用。",
+            "notStarted": "尚无套餐，无需付款。"
+        },
+        "sheet": {
+            "first": "您的首张账单",
+            "next": "您的下一张账单",
+            "none": "暂无待出账单",
+            "chargedTo": "{date} 从 {card} 扣款。",
+            "charged": "{date} 扣款。",
+            "retried": "我们会重试 {card}。",
+            "retriedNoCard": "我们会重试您的银行卡。",
+            "refused": "您的银行卡被拒。",
+            "workspaces": "{count, plural, other {# 个客户工作区}}",
+            "each": "每个 {amount}",
+            "proApps": "Pro 应用",
+            "machines": "更大的机器",
+            "total": "每月（不含税）",
+            "taxes": "如需缴税，金额取决于您的账单地址。"
+        },
+        "notStarted": {
+            "title": "套餐从第一个客户开始",
+            "line": "届时选择工作区数量并添加银行卡。在此之前不扣任何费用。",
+            "action": "设置第一个客户"
+        },
+        "tiles": {
+            "workspaces": "客户工作区",
+            "open": "{open} / {total}",
+            "openLabel": "已开放",
+            "card": "您的银行卡",
+            "trialLine": "{running, plural, =0 {尚无运行中} other {# 个运行中}}。{date} 套餐开始时再开放 {waiting, plural, other {# 个}}。立即付款可今天开放。已归档工作区不计入。",
+            "expires": "{date} 到期"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "上次付款失败",
+                "line": "我们重试扣款期间，客户工作区继续运行。如全部重试失败，套餐将终止，工作区停用。"
+            },
+            "ended": {
+                "title": "您的套餐已结束",
+                "line": "您的客户工作区已停用。所有数据将于 {date} 删除。"
+            }
+        },
+        "locked": {
+            "past_due": "请先支付失败的账单，再更改工作区数量。",
+            "paymentDue": "请先支付首张账单，再更改工作区数量。",
+            "ended": "请先重新订阅，再更改工作区数量。"
+        },
+        "history": {
+            "title": "付款记录",
+            "line": "您组织的每笔付款：套餐、附加项、积分和应用。金额为实际扣款额，含税。",
+            "empty": "您的付款会显示在这里。",
+            "plan": "{month}套餐",
+            "planDetail": "{count, plural, other {# 个客户工作区}}",
+            "planApps": "{count, plural, other {# 个客户工作区}}、Pro 应用",
+            "planMachines": "{count, plural, other {# 个客户工作区}}、更大的机器",
+            "planAppsMachines": "{count, plural, other {# 个客户工作区}}、Pro 应用和更大的机器",
+            "trialStart": "免费试用已开始",
+            "trialStartDetail": "{count, plural, other {# 个客户工作区}}，为期 {days, plural, other {# 天}}。未扣款。",
+            "firstMonth": "套餐首月",
+            "firstMonthDetail": "{count, plural, other {# 个客户工作区}}，{from} 至 {to}",
+            "addOns": "已添加 {addOns}",
+            "addOnsDetail": "按本月剩余时间扣款",
+            "addOn": {
+                "workspaces": "{count, plural, other {# 个客户工作区}}",
+                "app": "{count, plural, other {# 个 {app} 账号}}",
+                "machine": "{count, plural, other {# 台 {size} 机器}}"
+            },
+            "planChange": "套餐变更",
+            "planChangeDetail": "按本月剩余时间调整",
+            "credits": "购买 {credits} 积分",
+            "creditsDetail": "已加入您的储备",
+            "apps": {
+                "mobile": {
+                    "yearly": "移动应用，1 年",
+                    "monthly": "移动应用，1 个月"
+                },
+                "desktop": {
+                    "yearly": "桌面应用，1 年",
+                    "monthly": "桌面应用，1 个月"
+                },
+                "pack": {
+                    "yearly": "移动和桌面应用，1 年",
+                    "monthly": "移动和桌面应用，1 个月"
+                }
+            },
+            "appsDetail": {
+                "mobile": "以您的品牌提供 iPhone 和 Android 版",
+                "desktop": "以您的品牌提供 Mac、Windows 和 Linux 版",
+                "pack": "以您的品牌提供 iPhone、Android、Mac、Windows 和 Linux 版"
+            },
+            "appsSetup": "首月，含开通设置",
+            "other": "付款",
+            "refund": {
+                "plan": "退款：套餐",
+                "credits": "退款：积分",
+                "apps": "退款：应用",
+                "other": "退款"
+            },
+            "refundDetail": "已退回您的银行卡。",
+            "credited": {
+                "plan": "贷项通知单：套餐",
+                "credits": "贷项通知单：积分",
+                "apps": "贷项通知单：应用",
+                "other": "贷项通知单"
+            },
+            "creditedDetail": "从下一张账单中抵扣。",
+            "refused": "银行卡被拒。",
+            "refusedKeep": "银行卡被拒。付款可保留客户工作区。",
+            "refusedRestart": "银行卡被拒。付款可恢复客户工作区。",
+            "retry": "银行卡被拒。{date} 再次尝试。",
+            "next": "下次付款",
+            "nextOn": "{date}，{count, plural, other {# 个客户工作区}}",
+            "nextAfterTrial": "首次付款",
+            "nextAfterTrialOn": "{date}，试用结束时，除非您提前取消",
+            "taxesExcluded": "不含税",
+            "invoice": "账单",
+            "payNow": "立即付款",
+            "allInStripe": "Stripe 中的所有账单",
+            "showMore": "显示更多",
+            "status": {
+                "paid": "已付款",
+                "due": "待付款",
+                "failed": "失败",
+                "retrying": "重试中",
+                "refunded": "已退款",
+                "partlyRefunded": "部分退款",
+                "notCharged": "未扣款",
+                "credited": "已抵扣",
+                "upcoming": "即将到来"
+            },
+            "columns": {
+                "date": "日期",
+                "what": "项目",
+                "card": "银行卡",
+                "status": "状态",
+                "amount": "金额"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "已达 {max} 个工作区：请提高上限以继续购买",
         "limitBadge": "已达上限",
         "onBadge": "已开启",
-        "afterTrial": "首次付款后可用",
         "once": "一次性",
         "automatic": "自动"
     },
@@ -1352,8 +1491,6 @@
         "title": "客户工作区",
         "description": "所有工作区都按总数对应的价格计费。",
         "count": "您付费的工作区数量",
-        "fewer": "减少一个工作区",
-        "more": "增加一个工作区",
         "floor": "您正在运行 {count} 个工作区：请先归档部分工作区再降低数量。",
         "topUpFloor": "低于 {count} 个时，自动增购会重新买回。",
         "perWorkspace": "每个工作区",
@@ -1363,7 +1500,6 @@
         "quoting": "正在计算价格…",
         "quoteFailed": "无法计算价格。请重试。",
         "unchanged": "请选择其他数量",
-        "max": "超过 {max} 个？<call>联系我们的团队</call>。",
         "pay": "支付 {amount}",
         "confirm": "确认"
     },
@@ -2184,12 +2320,12 @@
             "submit": "商店审核"
         },
         "offer": {
-            "title": "{name}，装进客户的口袋",
-            "lead": "您的应用将上架 <appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac> 和 <windows>Windows</windows>。",
+            "title": "您品牌下的专属应用",
+            "lead": "客户可在 App Store 和 Google Play 找到 {name}，并安装到电脑上。",
             "packs": {
-                "mobile": "移动端",
-                "desktop": "桌面端",
-                "pack": "移动端 + 桌面端"
+                "mobile": "移动应用",
+                "desktop": "桌面应用",
+                "pack": "移动 + 桌面应用"
             },
             "perYear": "/ 年",
             "perMonth": "/ 月",
@@ -2204,10 +2340,6 @@
             "buy": "购买",
             "ask": "联系我们",
             "asked": "请求已发送",
-            "store": {
-                "where": "App Store",
-                "get": "获取"
-            },
             "choose": "选择您的应用",
             "included": {
                 "ios": "App Store 上的 iPhone 应用",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac 应用",
                 "windows": "Windows 应用",
                 "linux": "Linux 应用"
-            }
+            },
+            "info": "Rerun 使用“品牌”中的名称、图标和颜色构建您的应用，并提交到应用商店。商店账号归您所有，以您公司的名义开设：指南会展示每一步。",
+            "stores": "客户获取渠道",
+            "taxes": "不含税。",
+            "contact": "联系我们",
+            "contactSubject": "{organization} 应用",
+            "includedTitle": "每个应用包含什么"
+        },
+        "lead": "客户在手机和电脑上使用以您名称推出的应用。",
+        "owned": {
+            "onTheirWay": "您的应用正在制作中",
+            "ready": "您的应用已就绪"
+        },
+        "road": {
+            "title": "从购买到上架",
+            "line": "您和 Rerun 分别做什么，逐步说明。",
+            "choose": {
+                "title": "{step}. 选择您的应用",
+                "line": "按月或按年，通过 Stripe 支付。"
+            },
+            "accounts": {
+                "title": "{step}. 开设商店账号",
+                "line": "准备 D-U-N-S 编号，以公司名义开设 Apple 和 Google Play 账号，然后邀请 Rerun。Windows 还需签名账号。指南会展示每一步。"
+            },
+            "build": {
+                "title": "{step}. Rerun 构建并提交",
+                "line": "使用您在“品牌”中设置的名称、图标和颜色。我们测试后提交到应用商店。"
+            },
+            "live": {
+                "title": "{step}. 在商店上架",
+                "line": "客户从 App Store 和 Google Play 安装 {name}，或下载到电脑。"
+            },
+            "slow": "Apple 审核您的公司可能需要数周。请先从 D-U-N-S 编号开始。"
         }
     },
     "aiData": {

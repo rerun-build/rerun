@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "결제",
-        "plan": "White label",
-        "payment": "결제 수단",
         "status": {
             "active": "활성",
             "trialing": "무료 체험",
             "past_due": "결제 필요",
             "canceling": "취소됨",
-            "ended": "종료됨"
+            "ended": "종료됨",
+            "notStarted": "시작 전",
+            "paymentDue": "결제 필요"
         },
-        "seats": "{count, plural, other {고객 워크스페이스 #개}}",
         "places": "{running, plural, =0 {아직 실행 중인 것 없음} other {#개 실행 중}}, 보관된 것 제외 · {left, plural, =0 {남은 것 없음} other {#개 남음}}",
         "change": "변경",
         "scheduled": "{date}부터 {count, plural, other {워크스페이스 #개}}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "청구되는 금액은 없어요. 그날 고객 워크스페이스가 중지되고, 30일 뒤 삭제돼요.",
         "payNowLead": "체험이 끝나길 기다리지 않고 {count, plural, other {고객 워크스페이스 #개}}를 오늘 열어요.",
         "payNow": "지금 결제",
-        "pastDue": "마지막 결제에 실패했어요",
         "endsOn": "{date} 종료",
         "deletedOn": "{date} 삭제",
         "cancelHint": "취소하려면 카드 및 청구서를 여세요. 결제한 달이 끝날 때까지 고객은 계속 이용할 수 있어요.",
         "cancelingHint": "그날 고객 워크스페이스가 중지되고, 90일 뒤 삭제돼요.",
         "endedHint": "그날까지 고객 워크스페이스는 중지되고 보관돼요.",
-        "pastDueHint": "며칠 동안 다시 시도할 예정이에요. 고객 워크스페이스를 계속 운영하려면 카드를 업데이트하세요.",
-        "settleFirst": "먼저 실패한 결제를 처리하세요",
-        "endedFirst": "먼저 다시 구독하세요",
         "card": "{cardBrand} 카드, 끝자리 {last4}",
         "noCard": "등록된 카드가 없어요",
         "portalHint": "카드, 청구서, 청구 정보, 구독 취소를 관리해요.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "저희 팀이 청구해요",
             "description": "조직은 저희 팀이 직접 청구해요. 요금제를 바꾸려면 <email></email>로 문의하세요."
+        },
+        "lead": "White label 요금제와 청구 카드예요.",
+        "daysLeft": "{days, plural, =0 {오늘 종료} other {#일 남음}}",
+        "band": {
+            "name": "White label",
+            "trial": "{date}까지 무료, 이후 월 {amount}",
+            "trialUntil": "{date}까지 무료",
+            "ended": "요금제가 종료됐어요. 고객 워크스페이스가 중지됐어요.",
+            "paymentDue": "첫 결제가 완료될 때까지 고객 워크스페이스가 중지돼요.",
+            "notStarted": "아직 요금제가 없고 결제할 것도 없어요."
+        },
+        "sheet": {
+            "first": "첫 청구서",
+            "next": "다음 청구서",
+            "none": "예정된 청구서 없음",
+            "chargedTo": "{date}에 {card}에 청구돼요.",
+            "charged": "{date}에 청구돼요.",
+            "retried": "{card}로 다시 시도해요.",
+            "retriedNoCard": "카드로 다시 시도해요.",
+            "refused": "카드가 거절됐어요.",
+            "workspaces": "{count, plural, other {고객 워크스페이스 #개}}",
+            "each": "개당 {amount}",
+            "proApps": "Pro 앱",
+            "machines": "더 큰 머신",
+            "total": "월 기준, 세금 별도",
+            "taxes": "세금이 있다면 청구지 주소에 따라 달라져요."
+        },
+        "notStarted": {
+            "title": "요금제는 첫 고객부터 시작돼요",
+            "line": "그때 워크스페이스 수를 선택하고 카드를 추가해요. 그 전까지는 청구되지 않아요.",
+            "action": "첫 고객 설정하기"
+        },
+        "tiles": {
+            "workspaces": "고객 워크스페이스",
+            "open": "{total}개 중 {open}개",
+            "openLabel": "열림",
+            "card": "내 카드",
+            "trialLine": "{running, plural, =0 {아직 실행 중 없음} other {#개 실행 중}}. 요금제가 시작되는 {date}에 {waiting, plural, other {#개가 더 열려요}}. 오늘 열려면 지금 결제하세요. 보관된 워크스페이스는 포함되지 않아요.",
+            "expires": "{date} 만료"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "최근 결제에 실패했어요",
+                "line": "카드 결제를 다시 시도하는 동안 고객 워크스페이스는 계속 실행돼요. 모두 실패하면 요금제가 종료되고 중지돼요."
+            },
+            "ended": {
+                "title": "요금제가 종료됐어요",
+                "line": "고객 워크스페이스가 중지됐어요. {date}에 모든 것이 삭제돼요."
+            }
+        },
+        "locked": {
+            "past_due": "실패한 청구서를 먼저 결제한 뒤 워크스페이스 수를 바꾸세요.",
+            "paymentDue": "첫 청구서를 먼저 결제한 뒤 워크스페이스 수를 바꾸세요.",
+            "ended": "먼저 다시 구독한 뒤 워크스페이스 수를 바꾸세요."
+        },
+        "history": {
+            "title": "결제 내역",
+            "line": "조직의 모든 결제: 요금제, 추가 옵션, 크레딧, 앱. 청구된 금액이며 세금이 포함돼요.",
+            "empty": "결제 내역이 여기에 표시돼요.",
+            "plan": "{month} 요금제",
+            "planDetail": "{count, plural, other {고객 워크스페이스 #개}}",
+            "planApps": "{count, plural, other {고객 워크스페이스 #개}}, Pro 앱",
+            "planMachines": "{count, plural, other {고객 워크스페이스 #개}}, 더 큰 머신",
+            "planAppsMachines": "{count, plural, other {고객 워크스페이스 #개}}, Pro 앱 및 더 큰 머신",
+            "trialStart": "무료 체험 시작",
+            "trialStartDetail": "{count, plural, other {고객 워크스페이스 #개}}, {days, plural, other {#일}}. 청구 없음.",
+            "firstMonth": "요금제 첫 달",
+            "firstMonthDetail": "{count, plural, other {고객 워크스페이스 #개}}, {from}~{to}",
+            "addOns": "추가됨: {addOns}",
+            "addOnsDetail": "이번 달 남은 기간 청구",
+            "addOn": {
+                "workspaces": "{count, plural, other {고객 워크스페이스 #개}}",
+                "app": "{count, plural, other {{app} 계정 #개}}",
+                "machine": "{count, plural, other {{size} 머신 #대}}"
+            },
+            "planChange": "요금제 변경",
+            "planChangeDetail": "이번 달 남은 기간 조정",
+            "credits": "{credits} 크레딧 구매",
+            "creditsDetail": "보유분에 추가됨",
+            "apps": {
+                "mobile": {
+                    "yearly": "모바일 앱, 1년",
+                    "monthly": "모바일 앱, 1개월"
+                },
+                "desktop": {
+                    "yearly": "데스크톱 앱, 1년",
+                    "monthly": "데스크톱 앱, 1개월"
+                },
+                "pack": {
+                    "yearly": "모바일 및 데스크톱 앱, 1년",
+                    "monthly": "모바일 및 데스크톱 앱, 1개월"
+                }
+            },
+            "appsDetail": {
+                "mobile": "내 브랜드의 iPhone 및 Android",
+                "desktop": "내 브랜드의 Mac, Windows, Linux",
+                "pack": "내 브랜드의 iPhone, Android, Mac, Windows, Linux"
+            },
+            "appsSetup": "첫 달, 설정 포함",
+            "other": "결제",
+            "refund": {
+                "plan": "환불: 요금제",
+                "credits": "환불: 크레딧",
+                "apps": "환불: 앱",
+                "other": "환불"
+            },
+            "refundDetail": "카드로 환급돼요.",
+            "credited": {
+                "plan": "크레딧 노트: 요금제",
+                "credits": "크레딧 노트: 크레딧",
+                "apps": "크레딧 노트: 앱",
+                "other": "크레딧 노트"
+            },
+            "creditedDetail": "다음 청구서에서 차감돼요.",
+            "refused": "카드 거절됨.",
+            "refusedKeep": "카드가 거절됐어요. 고객 워크스페이스를 유지하려면 결제하세요.",
+            "refusedRestart": "카드가 거절됐어요. 고객 워크스페이스를 되살리려면 결제하세요.",
+            "retry": "카드가 거절됐어요. 다음 시도: {date}.",
+            "next": "다음 결제",
+            "nextOn": "{date}, {count, plural, other {고객 워크스페이스 #개}}",
+            "nextAfterTrial": "첫 결제",
+            "nextAfterTrialOn": "{date}, 체험 종료 시(그 전에 해지하지 않는 경우)",
+            "taxesExcluded": "세금 별도",
+            "invoice": "청구서",
+            "payNow": "지금 결제",
+            "allInStripe": "Stripe의 모든 청구서",
+            "showMore": "더 보기",
+            "status": {
+                "paid": "결제됨",
+                "due": "미결제",
+                "failed": "실패",
+                "retrying": "재시도 중",
+                "refunded": "환불됨",
+                "partlyRefunded": "부분 환불됨",
+                "notCharged": "청구 없음",
+                "credited": "크레딧 처리됨",
+                "upcoming": "예정"
+            },
+            "columns": {
+                "date": "날짜",
+                "what": "항목",
+                "card": "카드",
+                "status": "상태",
+                "amount": "금액"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "워크스페이스 {max}개 도달: 계속 구매하려면 한도를 올리세요",
         "limitBadge": "한도 도달",
         "onBadge": "켜짐",
-        "afterTrial": "첫 결제 후 사용 가능",
         "once": "한 번",
         "automatic": "자동"
     },
@@ -1352,8 +1491,6 @@
         "title": "고객 워크스페이스",
         "description": "모두 합계에 해당하는 가격을 내요.",
         "count": "결제 중인 워크스페이스",
-        "fewer": "워크스페이스 하나 줄이기",
-        "more": "워크스페이스 하나 늘리기",
         "floor": "워크스페이스 {count}개를 운영 중이에요. 더 줄이려면 일부를 보관하세요.",
         "topUpFloor": "{count}개 미만이면 자동 추가 구매로 다시 사게 돼요.",
         "perWorkspace": "워크스페이스당",
@@ -1363,7 +1500,6 @@
         "quoting": "가격 계산 중…",
         "quoteFailed": "가격을 계산하지 못했어요. 다시 시도하세요.",
         "unchanged": "다른 숫자를 선택하세요",
-        "max": "{max}개가 넘나요? <call>팀에 문의하세요</call>.",
         "pay": "{amount} 결제",
         "confirm": "확인"
     },
@@ -2184,12 +2320,12 @@
             "submit": "스토어 심사"
         },
         "offer": {
-            "title": "{name}, 고객의 주머니 속으로",
-            "lead": "내 앱을 <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac>, <windows>Windows</windows>에서 만나보세요.",
+            "title": "내 브랜드의 내 앱",
+            "lead": "고객이 App Store와 Google Play에서 {name} 앱을 찾아 설치하고, 컴퓨터에도 설치해요.",
             "packs": {
-                "mobile": "모바일",
-                "desktop": "데스크톱",
-                "pack": "모바일 + 데스크톱"
+                "mobile": "모바일 앱",
+                "desktop": "데스크톱 앱",
+                "pack": "모바일 + 데스크톱 앱"
             },
             "perYear": "/ 년",
             "perMonth": "/ 월",
@@ -2204,10 +2340,6 @@
             "buy": "구매",
             "ask": "문의하기",
             "asked": "요청을 보냈어요",
-            "store": {
-                "where": "App Store",
-                "get": "받기"
-            },
             "choose": "앱 선택",
             "included": {
                 "ios": "iPhone 앱, App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac 앱",
                 "windows": "Windows 앱",
                 "linux": "Linux 앱"
-            }
+            },
+            "info": "Rerun이 브랜드의 이름, 아이콘, 색상으로 앱을 빌드해 스토어에 보내요. 스토어 계정은 회사 이름의 내 계정이며, 가이드가 단계별로 안내해요.",
+            "stores": "고객이 앱을 받는 곳",
+            "taxes": "세금 별도.",
+            "contact": "문의하기",
+            "contactSubject": "{organization} 앱",
+            "includedTitle": "각 앱 구성"
+        },
+        "lead": "고객이 내 이름의 앱을 휴대폰과 컴퓨터에서 사용해요.",
+        "owned": {
+            "onTheirWay": "앱을 준비 중이에요",
+            "ready": "앱이 준비됐어요"
+        },
+        "road": {
+            "title": "구매부터 스토어까지",
+            "line": "내가 할 일과 Rerun이 할 일, 단계별 안내.",
+            "choose": {
+                "title": "{step}. 앱 선택",
+                "line": "월간 또는 연간, Stripe에서 결제."
+            },
+            "accounts": {
+                "title": "{step}. 스토어 계정 개설",
+                "line": "D-U-N-S 번호, 회사 이름의 Apple 및 Google Play 계정을 만든 뒤 Rerun을 초대하세요. Windows는 서명 계정이 추가로 필요해요. 가이드가 단계별로 안내해요."
+            },
+            "build": {
+                "title": "{step}. Rerun이 빌드해 전송",
+                "line": "브랜드에서 설정한 이름, 아이콘, 색상을 사용해요. 테스트한 뒤 스토어에 보내요."
+            },
+            "live": {
+                "title": "{step}. 스토어 출시",
+                "line": "고객이 App Store와 Google Play에서 {name} 앱을 설치하거나 컴퓨터에 내려받아요."
+            },
+            "slow": "Apple의 회사 승인은 몇 주 걸릴 수 있어요. D-U-N-S 번호부터 시작하세요."
         }
     },
     "aiData": {

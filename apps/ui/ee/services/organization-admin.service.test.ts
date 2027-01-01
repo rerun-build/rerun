@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
     restore: vi.fn(async () => {}),
     archive: vi.fn(async () => {}),
     sync: vi.fn(async () => {}),
-    sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })),
+    sendInvite: vi.fn(async () => ({ ok: true, id: null })),
     subscriptions: vi.fn(async () => ({ data: [] as { status: string }[] })),
     retrieveSubscription: vi.fn(),
     updateSubscription: vi.fn(),
@@ -24,7 +24,8 @@ vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null, archiveOrganizationMachine: mocks.archive, restoreOrganizationMachine: mocks.restore, restartOrganizationMachine: vi.fn(), readOrganizationMachine: vi.fn(), readOrganizationMachines: async () => new Map() }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(), subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
-vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.delivery }, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
+vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.delivery }, sendWorkspaceInviteEmail: vi.fn(), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
+vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationTeamInviteEmail: mocks.sendInvite }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeComputers }))
@@ -111,14 +112,14 @@ describe('creating an organization', () => {
         expect(world.rows('organizations').find(row => row.id === organizationId)).toMatchObject({ name: 'Fjord', slug: 'fjord', max_workspaces: 5 })
         expect(roleOf(STRANGER, organizationId)).toBe('owner')
         expect(world.rows('organization_invitations')).toEqual([])
-        expect(mocks.sendWorkspaceInviteEmail).not.toHaveBeenCalled()
+        expect(mocks.sendInvite).not.toHaveBeenCalled()
     })
 
     it('invites an unknown address as an owner', async () => {
         const { organizationId, owner } = await create({ ownerEmail: 'new@fjord.test' })
         expect(owner).toEqual({ joined: false })
         expect(world.rows('organization_invitations')).toEqual([expect.objectContaining({ organization_id: organizationId, email: 'new@fjord.test', role: 'owner', status: 'pending', invited_by: RERUN.userId })])
-        expect(mocks.sendWorkspaceInviteEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: 'new@fjord.test', brand: expect.objectContaining({ name: 'Fjord' }) }))
+        expect(mocks.sendInvite).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: 'new@fjord.test', brand: expect.objectContaining({ name: 'Fjord' }) }))
     })
 
     it('hands the link back where no email leaves', async () => {

@@ -22,9 +22,10 @@ export function useDeepBandColors(): string[] {
 // The band that carries a form or a figure (the invitation of Members, the plan of Billing): the deep
 // grain, its glow under it, white on top. An organization's band is made of its own colour, and so is the
 // ink of what is laid on it.
-export function DeepBand({ className, children }: { className?: string; children: ReactNode }) {
+export function DeepBand({ className, colors: chosen, children }: { className?: string; colors?: string[]; children: ReactNode }) {
     const brand = useBrand()
-    const colors = useDeepBandColors()
+    const brandColors = useDeepBandColors()
+    const colors = chosen ?? brandColors
     const ink = isWhiteLabel(brand) ? ({ '--deep-band': colors[0], '--deep-band-glow': colors[1] } as CSSProperties) : undefined
     return (
         <div className="contents" style={ink}>

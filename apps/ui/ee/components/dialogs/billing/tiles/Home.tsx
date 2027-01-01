@@ -7,7 +7,7 @@ import { formatNumber } from '@rerun/i18n/format'
 import { Appear } from '@rerun/ui/motion'
 import { Badge, PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ComponentType, type ReactNode } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
@@ -37,32 +37,17 @@ import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import { LOW_CREDITS, planBillCents, tilesAccountState } from './account'
-import { billingDate, CardBrand, cardExpiry, TILE_FRAME } from './bits'
+import { billingDate, CardBrand, cardExpiry, Tile } from './bits'
 import { creditsLeftOf, creditsPercent } from './CreditsPanels'
 import { MachineUsage } from './MachineUsage'
 import { PlanBand, usePlanPause } from './PlanBand'
 import { InvoiceRows } from './PaymentPanels'
 import type { PanelProps, TilesData } from './views'
 
-type Glyph = ComponentType<{ className?: string }>
-
 const HISTORY_ROWS = 4
 
 // `onChanged` reads the plan again after a change that shows no success screen of its own.
 type HomeProps = Pick<PanelProps, 'state' | 'data' | 'go' | 'onDone'> & { onChanged: () => Promise<void> }
-
-export function Tile({ icon: TileIcon, title, children, actions }: { icon: Glyph; title: string; children: ReactNode; actions?: ReactNode }) {
-    return (
-        <section className={cn('flex min-w-0 flex-col gap-3 p-4', TILE_FRAME)}>
-            <div className="flex items-center gap-2 text-sm font-medium">
-                <TileIcon className="size-4 text-muted-foreground" />
-                {title}
-            </div>
-            <div className="flex flex-1 flex-col gap-2">{children}</div>
-            {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
-        </section>
-    )
-}
 
 // The size the workspace runs on this period, how full its disk is, and the way to another size.
 // `pending` is the smaller size it goes to at its renewal, `action` a second button beside the first.

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
 import { AMOUNT_LOCALE, amountFormat } from '@rerun/contracts'
+import { intlLocale } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
 import { CurrencyPicker, useCurrency } from '@rerun/ui/forms'
@@ -34,7 +35,7 @@ export function UsdFlow({ cents }: { cents: number }) {
 }
 
 export function CountFlow({ value }: { value: number }) {
-    return <NumberFlow value={value} locales={AMOUNT_LOCALE} />
+    return <NumberFlow value={value} locales={intlLocale(useLocale())} />
 }
 
 export function BilledFlow({ cents, interval }: { cents: number; interval: BillingInterval }) {

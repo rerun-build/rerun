@@ -1440,16 +1440,15 @@
     },
     "billing": {
         "title": "Billing",
-        "plan": "White label",
-        "payment": "Payment",
         "status": {
             "active": "Active",
             "trialing": "Free trial",
             "past_due": "Payment due",
             "canceling": "Canceled",
-            "ended": "Ended"
+            "ended": "Ended",
+            "notStarted": "Not started",
+            "paymentDue": "Payment due"
         },
-        "seats": "{count, plural, one {# client workspace} other {# client workspaces}}",
         "places": "{running, plural, =0 {None running yet} one {# running} other {# running}}, archived ones aside · {left, plural, =0 {none left} other {# left}}",
         "change": "Change",
         "scheduled": "{count, plural, one {# workspace} other {# workspaces}} from {date}",
@@ -1465,15 +1464,11 @@
         "cancelingTrialHint": "Nothing is charged. Your client workspace stops that day, then is deleted 30 days later.",
         "payNowLead": "{count, plural, one {Open your # client workspace today} other {Open your # client workspaces today}}, without waiting for the end of the trial.",
         "payNow": "Pay now",
-        "pastDue": "Your last payment failed",
         "endsOn": "Ends on {date}",
         "deletedOn": "Deleted on {date}",
         "cancelHint": "To cancel, open Card and invoices. Your clients keep access until the end of the month paid.",
         "cancelingHint": "Your client workspaces stop that day, then are deleted 90 days later.",
         "endedHint": "Your client workspaces are stopped and archived until that day.",
-        "pastDueHint": "We try again over the next days. Update your card to keep your client workspaces running.",
-        "settleFirst": "Settle the failed payment first",
-        "endedFirst": "Subscribe again first",
         "card": "{cardBrand} ending in {last4}",
         "noCard": "No card on file",
         "portalHint": "Your card, your invoices, your billing details and the cancellation.",
@@ -1485,6 +1480,151 @@
         "manual": {
             "title": "Billed by our team",
             "description": "Your organization is invoiced by our team. Write to <email></email> to change your plan."
+        },
+        "lead": "Your white label plan and the card it's charged to.",
+        "daysLeft": "{days, plural, =0 {Ends today} one {# day left} other {# days left}}",
+        "band": {
+            "name": "White label",
+            "trial": "Free until {date}, then {amount} per month",
+            "trialUntil": "Free until {date}",
+            "ended": "Your plan ended. Your client workspaces are stopped.",
+            "paymentDue": "Your client workspaces are stopped until your first payment goes through.",
+            "notStarted": "No plan yet, and nothing to pay."
+        },
+        "sheet": {
+            "first": "Your first invoice",
+            "next": "Your next invoice",
+            "none": "No upcoming invoice",
+            "chargedTo": "Charged on {date} to {card}.",
+            "charged": "Charged on {date}.",
+            "retried": "We try {card} again.",
+            "retriedNoCard": "We try your card again.",
+            "refused": "Your card was refused.",
+            "workspaces": "{count, plural, one {# client workspace} other {# client workspaces}}",
+            "each": "{amount} each",
+            "proApps": "Pro apps",
+            "machines": "Larger machines",
+            "total": "Per month, taxes excluded",
+            "taxes": "Taxes, if any, depend on your billing address."
+        },
+        "notStarted": {
+            "title": "Your plan starts with your first client",
+            "line": "You choose your number of workspaces and add your card then. Until that day, nothing is charged.",
+            "action": "Set up your first client"
+        },
+        "tiles": {
+            "workspaces": "Client workspaces",
+            "open": "{open} of {total}",
+            "openLabel": "open",
+            "card": "Your card",
+            "trialLine": "{running, plural, =0 {None running yet} one {# running} other {# running}}. {waiting, plural, one {# more opens} other {# more open}} on {date}, when your plan starts. Pay now to open them today. Archived workspaces don't count.",
+            "expires": "Expires {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Your last payment failed",
+                "line": "Your client workspaces still run while we try your card again. If every try fails, your plan ends and they stop."
+            },
+            "ended": {
+                "title": "Your plan ended",
+                "line": "Your client workspaces are stopped. Everything is deleted on {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Pay the failed invoice first, then change the number of workspaces.",
+            "paymentDue": "Pay your first invoice first, then change the number of workspaces.",
+            "ended": "Subscribe again first. Then change the number of workspaces."
+        },
+        "history": {
+            "title": "Payment history",
+            "line": "Every payment of your organization: plan, add-ons, credits and apps. Amounts as charged, taxes included.",
+            "empty": "Your payments show here.",
+            "plan": "{month} plan",
+            "planDetail": "{count, plural, one {# client workspace} other {# client workspaces}}",
+            "planApps": "{count, plural, one {# client workspace} other {# client workspaces}}, Pro apps",
+            "planMachines": "{count, plural, one {# client workspace} other {# client workspaces}}, larger machines",
+            "planAppsMachines": "{count, plural, one {# client workspace} other {# client workspaces}}, Pro apps and larger machines",
+            "trialStart": "Free trial started",
+            "trialStartDetail": "{count, plural, one {# client workspace} other {# client workspaces}} for {days, plural, one {# day} other {# days}}. Nothing charged.",
+            "firstMonth": "First month of your plan",
+            "firstMonthDetail": "{count, plural, one {# client workspace} other {# client workspaces}}, from {from} to {to}",
+            "addOns": "{addOns} added",
+            "addOnsDetail": "Charged for the rest of the month",
+            "addOn": {
+                "workspaces": "{count, plural, one {# client workspace} other {# client workspaces}}",
+                "app": "{count, plural, one {# {app} account} other {# {app} accounts}}",
+                "machine": "{count, plural, one {# {size} machine} other {# {size} machines}}"
+            },
+            "planChange": "Change to your plan",
+            "planChangeDetail": "Adjusted for the rest of the month",
+            "credits": "Bought {credits} credits",
+            "creditsDetail": "Added to your reserve",
+            "apps": {
+                "mobile": {
+                    "yearly": "Mobile apps, 1 year",
+                    "monthly": "Mobile apps, 1 month"
+                },
+                "desktop": {
+                    "yearly": "Desktop apps, 1 year",
+                    "monthly": "Desktop apps, 1 month"
+                },
+                "pack": {
+                    "yearly": "Mobile and desktop apps, 1 year",
+                    "monthly": "Mobile and desktop apps, 1 month"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone and Android, under your brand",
+                "desktop": "Mac, Windows and Linux, under your brand",
+                "pack": "iPhone, Android, Mac, Windows and Linux, under your brand"
+            },
+            "appsSetup": "First month, with the setup",
+            "other": "Payment",
+            "refund": {
+                "plan": "Refund: plan",
+                "credits": "Refund: credits",
+                "apps": "Refund: apps",
+                "other": "Refund"
+            },
+            "refundDetail": "Back to your card.",
+            "credited": {
+                "plan": "Credit note: plan",
+                "credits": "Credit note: credits",
+                "apps": "Credit note: apps",
+                "other": "Credit note"
+            },
+            "creditedDetail": "Taken off your next invoice.",
+            "refused": "Card refused.",
+            "refusedKeep": "Card refused. Pay it to keep your client workspaces.",
+            "refusedRestart": "Card refused. Pay it to bring your client workspaces back.",
+            "retry": "Card refused. Next try on {date}.",
+            "next": "Next payment",
+            "nextOn": "{date}, {count, plural, one {# client workspace} other {# client workspaces}}",
+            "nextAfterTrial": "First payment",
+            "nextAfterTrialOn": "{date}, when your trial ends, unless you cancel before",
+            "taxesExcluded": "taxes excluded",
+            "invoice": "Invoice",
+            "payNow": "Pay now",
+            "allInStripe": "All invoices in Stripe",
+            "showMore": "Show more",
+            "status": {
+                "paid": "Paid",
+                "due": "Due",
+                "failed": "Failed",
+                "retrying": "Retrying",
+                "refunded": "Refunded",
+                "partlyRefunded": "Partly refunded",
+                "notCharged": "Not charged",
+                "credited": "Credited",
+                "upcoming": "Upcoming"
+            },
+            "columns": {
+                "date": "Date",
+                "what": "What",
+                "card": "Card",
+                "status": "Status",
+                "amount": "Amount"
+            }
         }
     },
     "autoTopUp": {
@@ -1514,7 +1654,6 @@
         "limit": "{max} workspaces reached: raise the limit to keep buying",
         "limitBadge": "Limit reached",
         "onBadge": "On",
-        "afterTrial": "Available after your first payment",
         "once": "Once",
         "automatic": "Automatic"
     },
@@ -1527,8 +1666,6 @@
         "title": "Client workspaces",
         "description": "Everyone pays the price the total reaches.",
         "count": "Workspaces you pay for",
-        "fewer": "One workspace less",
-        "more": "One workspace more",
         "floor": "You run {count} workspaces: archive some to go lower.",
         "topUpFloor": "Below {count}, auto top-up would buy them back.",
         "perWorkspace": "Per workspace",
@@ -1538,7 +1675,6 @@
         "quoting": "Working out the price…",
         "quoteFailed": "The price could not be worked out. Try again.",
         "unchanged": "Pick another number",
-        "max": "More than {max}? <call>Talk to our team</call>.",
         "pay": "Pay {amount}",
         "confirm": "Confirm"
     },
@@ -2359,12 +2495,12 @@
             "submit": "Store review"
         },
         "offer": {
-            "title": "{name}, in your clients' pockets",
-            "lead": "Your apps on <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> and <windows>Windows</windows>.",
+            "title": "Your apps, under your brand",
+            "lead": "Your clients find {name} on the App Store and Google Play, and install it on their computer.",
             "packs": {
-                "mobile": "Mobile",
-                "desktop": "Desktop",
-                "pack": "Mobile + Desktop"
+                "mobile": "Mobile apps",
+                "desktop": "Desktop apps",
+                "pack": "Mobile + Desktop apps"
             },
             "perYear": "/ year",
             "perMonth": "/ month",
@@ -2379,10 +2515,6 @@
             "buy": "Buy",
             "ask": "Ask us",
             "asked": "Request sent",
-            "store": {
-                "where": "App Store",
-                "get": "Get"
-            },
             "choose": "Choose your apps",
             "included": {
                 "ios": "iPhone app, on the App Store",
@@ -2390,7 +2522,39 @@
                 "mac": "Mac app",
                 "windows": "Windows app",
                 "linux": "Linux app"
-            }
+            },
+            "info": "Rerun builds your apps with the name, icon and color from Brand, and sends them to the stores. The store accounts are yours, in your company's name: the guide shows each step.",
+            "stores": "Where your clients get it",
+            "taxes": "Taxes excluded.",
+            "contact": "Contact us",
+            "contactSubject": "{organization} apps",
+            "includedTitle": "What each app holds"
+        },
+        "lead": "Your clients get your app on their phone and computer, under your name.",
+        "owned": {
+            "onTheirWay": "Your apps are on their way",
+            "ready": "Your apps are ready"
+        },
+        "road": {
+            "title": "From purchase to the stores",
+            "line": "What you do and what Rerun does, step by step.",
+            "choose": {
+                "title": "{step}. Choose your apps",
+                "line": "Monthly or yearly, paid on Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Open your store accounts",
+                "line": "Your D-U-N-S number, your Apple and Google Play accounts in your company's name, then invite Rerun. Windows adds a signing account. The guide shows each step."
+            },
+            "build": {
+                "title": "{step}. Rerun builds and sends them",
+                "line": "With the name, icon and color you set in Brand. We test them, then send them to the stores."
+            },
+            "live": {
+                "title": "{step}. Live on the stores",
+                "line": "Your clients install {name} from the App Store and Google Play, or download it on their computer."
+            },
+            "slow": "Apple can take weeks to approve your company. Start with your D-U-N-S number."
         }
     },
     "aiData": {

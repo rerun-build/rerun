@@ -30,17 +30,17 @@ type PriceReaders = {
     legacySlotAppForPriceId: (priceId: string) => AppSlug | undefined
 }
 
-function linePriceId(line: Stripe.InvoiceLineItem): string | null {
+export function linePriceId(line: Stripe.InvoiceLineItem): string | null {
     const price = line.pricing?.price_details?.price
     if (!price) return null
     return typeof price === 'string' ? price : price.id
 }
 
-function isProration(line: Stripe.InvoiceLineItem): boolean {
+export function isProration(line: Stripe.InvoiceLineItem): boolean {
     return !!(line.parent?.subscription_item_details?.proration || line.parent?.invoice_item_details?.proration)
 }
 
-function appOfAddon(addon: AddonKey | undefined): AppSlug | undefined {
+export function appOfAddon(addon: AddonKey | undefined): AppSlug | undefined {
     return SLOT_APP_SLUGS.find(slug => APP_ADDON_KEYS[slug] === addon)
 }
 

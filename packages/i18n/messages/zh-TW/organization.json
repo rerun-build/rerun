@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "帳單",
-        "plan": "White Label",
-        "payment": "付款",
         "status": {
             "active": "使用中",
             "trialing": "免費試用",
             "past_due": "待付款",
             "canceling": "已取消",
-            "ended": "已結束"
+            "ended": "已結束",
+            "notStarted": "未開始",
+            "paymentDue": "待付款"
         },
-        "seats": "{count, plural, other {# 個客戶工作區}}",
         "places": "{running, plural, =0 {尚無運作中的工作區} other {# 個運作中}}，不含已封存的 · {left, plural, =0 {已無剩餘} other {剩 # 個}}",
         "change": "變更",
         "scheduled": "自 {date} 起 {count, plural, other {# 個工作區}}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "不會收取任何費用。您的客戶工作區會在當天停止，並於 30 天後刪除。",
         "payNowLead": "{count, plural, other {今天就開通您的 # 個客戶工作區}}，無需等到試用結束。",
         "payNow": "立即付款",
-        "pastDue": "您上一筆付款失敗",
         "endsOn": "於 {date} 結束",
         "deletedOn": "於 {date} 刪除",
         "cancelHint": "如需取消，請開啟「信用卡與帳單」。您的客戶可使用至已付費月份結束。",
         "cancelingHint": "您的客戶工作區會在當天停止，並於 90 天後刪除。",
         "endedHint": "您的客戶工作區已停止並封存，直到該日為止。",
-        "pastDueHint": "我們會在接下來幾天再次嘗試。請更新您的信用卡，讓客戶工作區持續運作。",
-        "settleFirst": "請先處理失敗的付款",
-        "endedFirst": "請先重新訂閱",
         "card": "{cardBrand} 尾號 {last4}",
         "noCard": "尚未儲存信用卡",
         "portalHint": "您的信用卡、帳單、帳單資料與取消訂閱。",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "由我們的團隊計費",
             "description": "您的組織由我們的團隊開立帳單。如需變更方案，請寫信至 <email></email>。"
+        },
+        "lead": "您的白牌方案及扣款卡片。",
+        "daysLeft": "{days, plural, =0 {今天結束} other {剩 # 天}}",
+        "band": {
+            "name": "白牌",
+            "trial": "免費至 {date}，之後每月 {amount}",
+            "trialUntil": "免費至 {date}",
+            "ended": "您的方案已結束。客戶工作區已停用。",
+            "paymentDue": "首筆款項成功支付前，客戶工作區維持停用。",
+            "notStarted": "尚無方案，無需付款。"
+        },
+        "sheet": {
+            "first": "您的首張帳單",
+            "next": "您的下一張帳單",
+            "none": "尚無待出帳單",
+            "chargedTo": "{date} 向 {card} 收款。",
+            "charged": "{date} 收款。",
+            "retried": "我們會重試 {card}。",
+            "retriedNoCard": "我們會重試您的卡片。",
+            "refused": "您的卡片遭拒。",
+            "workspaces": "{count, plural, other {# 個客戶工作區}}",
+            "each": "每個 {amount}",
+            "proApps": "Pro 應用程式",
+            "machines": "更大的機器",
+            "total": "每月（未稅）",
+            "taxes": "如需課稅，金額取決於您的帳單地址。"
+        },
+        "notStarted": {
+            "title": "方案從第一位客戶開始",
+            "line": "屆時您選擇工作區數量並新增卡片。在此之前不收任何費用。",
+            "action": "設定第一位客戶"
+        },
+        "tiles": {
+            "workspaces": "客戶工作區",
+            "open": "{open} / {total}",
+            "openLabel": "已開放",
+            "card": "您的卡片",
+            "trialLine": "{running, plural, =0 {尚無執行中} other {# 個執行中}}。{date} 方案開始時再開放 {waiting, plural, other {# 個}}。立即付款可今天開放。已封存工作區不計入。",
+            "expires": "{date} 到期"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "上次付款失敗",
+                "line": "我們重試收款期間，客戶工作區繼續運作。若全部重試失敗，方案將終止，工作區停用。"
+            },
+            "ended": {
+                "title": "您的方案已結束",
+                "line": "您的客戶工作區已停用。所有資料將於 {date} 刪除。"
+            }
+        },
+        "locked": {
+            "past_due": "請先支付失敗的帳單，再變更工作區數量。",
+            "paymentDue": "請先支付首張帳單，再變更工作區數量。",
+            "ended": "請先重新訂閱，再變更工作區數量。"
+        },
+        "history": {
+            "title": "付款紀錄",
+            "line": "您組織的每筆付款：方案、附加項目、點數和應用程式。金額為實際收取額，含稅。",
+            "empty": "您的付款會顯示在這裡。",
+            "plan": "{month}方案",
+            "planDetail": "{count, plural, other {# 個客戶工作區}}",
+            "planApps": "{count, plural, other {# 個客戶工作區}}、Pro 應用程式",
+            "planMachines": "{count, plural, other {# 個客戶工作區}}、更大的機器",
+            "planAppsMachines": "{count, plural, other {# 個客戶工作區}}、Pro 應用程式和更大的機器",
+            "trialStart": "免費試用已開始",
+            "trialStartDetail": "{count, plural, other {# 個客戶工作區}}，為期 {days, plural, other {# 天}}。未收費。",
+            "firstMonth": "方案首月",
+            "firstMonthDetail": "{count, plural, other {# 個客戶工作區}}，{from} 至 {to}",
+            "addOns": "已新增 {addOns}",
+            "addOnsDetail": "依本月剩餘天數收費",
+            "addOn": {
+                "workspaces": "{count, plural, other {# 個客戶工作區}}",
+                "app": "{count, plural, other {# 個 {app} 帳號}}",
+                "machine": "{count, plural, other {# 台 {size} 機器}}"
+            },
+            "planChange": "方案變更",
+            "planChangeDetail": "依本月剩餘天數調整",
+            "credits": "購買 {credits} 點",
+            "creditsDetail": "已加入您的儲備",
+            "apps": {
+                "mobile": {
+                    "yearly": "行動應用程式，1 年",
+                    "monthly": "行動應用程式，1 個月"
+                },
+                "desktop": {
+                    "yearly": "桌面應用程式，1 年",
+                    "monthly": "桌面應用程式，1 個月"
+                },
+                "pack": {
+                    "yearly": "行動和桌面應用程式，1 年",
+                    "monthly": "行動和桌面應用程式，1 個月"
+                }
+            },
+            "appsDetail": {
+                "mobile": "以您的品牌提供 iPhone 和 Android 版",
+                "desktop": "以您的品牌提供 Mac、Windows 和 Linux 版",
+                "pack": "以您的品牌提供 iPhone、Android、Mac、Windows 和 Linux 版"
+            },
+            "appsSetup": "首月，含開通設定",
+            "other": "付款",
+            "refund": {
+                "plan": "退款：方案",
+                "credits": "退款：點數",
+                "apps": "退款：應用程式",
+                "other": "退款"
+            },
+            "refundDetail": "已退回您的卡片。",
+            "credited": {
+                "plan": "折讓單：方案",
+                "credits": "折讓單：點數",
+                "apps": "折讓單：應用程式",
+                "other": "折讓單"
+            },
+            "creditedDetail": "將從下一張帳單扣抵。",
+            "refused": "卡片遭拒。",
+            "refusedKeep": "卡片遭拒。付款即可保留客戶工作區。",
+            "refusedRestart": "卡片遭拒。付款即可恢復客戶工作區。",
+            "retry": "卡片遭拒。{date} 再次嘗試。",
+            "next": "下次付款",
+            "nextOn": "{date}，{count, plural, other {# 個客戶工作區}}",
+            "nextAfterTrial": "首次付款",
+            "nextAfterTrialOn": "{date}，試用結束時，除非您提前取消",
+            "taxesExcluded": "未稅",
+            "invoice": "帳單",
+            "payNow": "立即付款",
+            "allInStripe": "Stripe 中的所有帳單",
+            "showMore": "顯示更多",
+            "status": {
+                "paid": "已付款",
+                "due": "待付款",
+                "failed": "失敗",
+                "retrying": "重試中",
+                "refunded": "已退款",
+                "partlyRefunded": "部分退款",
+                "notCharged": "未收費",
+                "credited": "已扣抵",
+                "upcoming": "即將到來"
+            },
+            "columns": {
+                "date": "日期",
+                "what": "項目",
+                "card": "卡片",
+                "status": "狀態",
+                "amount": "金額"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "已達 {max} 個工作區：請提高上限以繼續購買",
         "limitBadge": "已達上限",
         "onBadge": "已開啟",
-        "afterTrial": "首次付款後可用",
         "once": "一次性",
         "automatic": "自動"
     },
@@ -1352,8 +1491,6 @@
         "title": "客戶工作區",
         "description": "所有人都適用總數所達到的價格。",
         "count": "您付費的工作區",
-        "fewer": "減少一個工作區",
-        "more": "增加一個工作區",
         "floor": "您目前有 {count} 個工作區：請先封存部分工作區才能調降。",
         "topUpFloor": "低於 {count} 個時，自動加購會重新買回。",
         "perWorkspace": "每個工作區",
@@ -1363,7 +1500,6 @@
         "quoting": "正在計算價格…",
         "quoteFailed": "無法計算價格。請再試一次。",
         "unchanged": "請選擇其他數量",
-        "max": "超過 {max} 個？<call>與我們的團隊聯絡</call>。",
         "pay": "支付 {amount}",
         "confirm": "確認"
     },
@@ -2184,12 +2320,12 @@
             "submit": "商店審核"
         },
         "offer": {
-            "title": "{name}，放進客戶的口袋",
-            "lead": "您的應用程式將上架 <appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac> 與 <windows>Windows</windows>。",
+            "title": "您品牌下的專屬應用程式",
+            "lead": "客戶可在 App Store 和 Google Play 找到 {name}，並安裝到電腦上。",
             "packs": {
-                "mobile": "行動版",
-                "desktop": "桌面版",
-                "pack": "行動版 + 桌面版"
+                "mobile": "行動應用程式",
+                "desktop": "桌面應用程式",
+                "pack": "行動 + 桌面應用程式"
             },
             "perYear": "/ 年",
             "perMonth": "/ 月",
@@ -2204,10 +2340,6 @@
             "buy": "購買",
             "ask": "聯絡我們",
             "asked": "已送出請求",
-            "store": {
-                "where": "App Store",
-                "get": "取得"
-            },
             "choose": "選擇您的應用程式",
             "included": {
                 "ios": "App Store 上的 iPhone 應用程式",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac 應用程式",
                 "windows": "Windows 應用程式",
                 "linux": "Linux 應用程式"
-            }
+            },
+            "info": "Rerun 使用「品牌」中的名稱、圖示和顏色建置您的應用程式，並送交應用程式商店。商店帳號歸您所有，以您公司的名義開立：指南會說明每一步。",
+            "stores": "客戶取得管道",
+            "taxes": "未稅。",
+            "contact": "聯絡我們",
+            "contactSubject": "{organization} 應用程式",
+            "includedTitle": "每個應用程式包含什麼"
+        },
+        "lead": "客戶在手機和電腦上使用以您名稱推出的應用程式。",
+        "owned": {
+            "onTheirWay": "您的應用程式製作中",
+            "ready": "您的應用程式已就緒"
+        },
+        "road": {
+            "title": "從購買到上架",
+            "line": "您和 Rerun 分別做什麼，逐步說明。",
+            "choose": {
+                "title": "{step}. 選擇您的應用程式",
+                "line": "按月或按年，透過 Stripe 支付。"
+            },
+            "accounts": {
+                "title": "{step}. 開立商店帳號",
+                "line": "備妥 D-U-N-S 編號，以公司名義開立 Apple 和 Google Play 帳號，然後邀請 Rerun。Windows 另需簽署帳號。指南會說明每一步。"
+            },
+            "build": {
+                "title": "{step}. Rerun 建置並送交",
+                "line": "使用您在「品牌」中設定的名稱、圖示和顏色。我們測試後送交應用程式商店。"
+            },
+            "live": {
+                "title": "{step}. 在商店上架",
+                "line": "客戶從 App Store 和 Google Play 安裝 {name}，或下載到電腦。"
+            },
+            "slow": "Apple 審核您的公司可能需要數週。請先從 D-U-N-S 編號開始。"
         }
     },
     "aiData": {

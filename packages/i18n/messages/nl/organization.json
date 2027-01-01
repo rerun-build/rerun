@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Facturatie",
-        "plan": "White label",
-        "payment": "Betaling",
         "status": {
             "active": "Actief",
             "trialing": "Gratis proefperiode",
             "past_due": "Betaling openstaand",
             "canceling": "Opgezegd",
-            "ended": "Beëindigd"
+            "ended": "Beëindigd",
+            "notStarted": "Niet gestart",
+            "paymentDue": "Betaling verschuldigd"
         },
-        "seats": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
         "places": "{running, plural, =0 {Nog geen actief} one {# actief} other {# actief}}, gearchiveerde niet meegeteld · {left, plural, =0 {geen over} other {# over}}",
         "change": "Wijzigen",
         "scheduled": "{count, plural, one {# workspace} other {# workspaces}} vanaf {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Er wordt niets afgeschreven. Je klantworkspace stopt die dag en wordt 30 dagen later verwijderd.",
         "payNowLead": "{count, plural, one {Open vandaag je # klantworkspace} other {Open vandaag je # klantworkspaces}}, zonder het einde van de proefperiode af te wachten.",
         "payNow": "Nu betalen",
-        "pastDue": "Je laatste betaling is mislukt",
         "endsOn": "Eindigt op {date}",
         "deletedOn": "Verwijderd op {date}",
         "cancelHint": "Open Kaart en facturen om op te zeggen. Je klanten houden toegang tot het einde van de betaalde maand.",
         "cancelingHint": "Je klantworkspaces stoppen die dag en worden 90 dagen later verwijderd.",
         "endedHint": "Je klantworkspaces zijn tot die dag gestopt en gearchiveerd.",
-        "pastDueHint": "We proberen het de komende dagen opnieuw. Werk je kaart bij om je klantworkspaces actief te houden.",
-        "settleFirst": "Los eerst de mislukte betaling op",
-        "endedFirst": "Abonneer je eerst opnieuw",
         "card": "{cardBrand} eindigend op {last4}",
         "noCard": "Geen kaart opgeslagen",
         "portalHint": "Je kaart, je facturen, je factuurgegevens en het opzeggen.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Gefactureerd door ons team",
             "description": "Je organisatie wordt door ons team gefactureerd. Schrijf naar <email></email> om je abonnement te wijzigen."
+        },
+        "lead": "Je white-labelabonnement en de kaart waarmee het wordt betaald.",
+        "daysLeft": "{days, plural, =0 {Loopt vandaag af} one {Nog # dag} other {Nog # dagen}}",
+        "band": {
+            "name": "White label",
+            "trial": "Gratis tot {date}, daarna {amount} per maand",
+            "trialUntil": "Gratis tot {date}",
+            "ended": "Je abonnement is beëindigd. Je klantworkspaces zijn gestopt.",
+            "paymentDue": "Je klantworkspaces zijn gestopt tot je eerste betaling lukt.",
+            "notStarted": "Nog geen abonnement en niets te betalen."
+        },
+        "sheet": {
+            "first": "Je eerste factuur",
+            "next": "Je volgende factuur",
+            "none": "Geen aankomende factuur",
+            "chargedTo": "Op {date} van {card} afgeschreven.",
+            "charged": "Op {date} afgeschreven.",
+            "retried": "We proberen {card} opnieuw.",
+            "retriedNoCard": "We proberen je kaart opnieuw.",
+            "refused": "Je kaart is geweigerd.",
+            "workspaces": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+            "each": "{amount} per stuk",
+            "proApps": "Pro-apps",
+            "machines": "Grotere machines",
+            "total": "Per maand, exclusief btw",
+            "taxes": "Eventuele belastingen hangen af van je factuuradres."
+        },
+        "notStarted": {
+            "title": "Je abonnement start met je eerste klant",
+            "line": "Dan kies je het aantal workspaces en voeg je je kaart toe. Tot die dag wordt niets afgeschreven.",
+            "action": "Stel je eerste klant in"
+        },
+        "tiles": {
+            "workspaces": "Klantworkspaces",
+            "open": "{open} van {total}",
+            "openLabel": "open",
+            "card": "Je kaart",
+            "trialLine": "{running, plural, =0 {Nog geen actief} one {# actief} other {# actief}}. {waiting, plural, one {Er gaat er nog # open} other {Er gaan er nog # open}} op {date}, als je abonnement start. Betaal nu om ze vandaag te openen. Gearchiveerde workspaces tellen niet mee.",
+            "expires": "Verloopt {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Je laatste betaling is mislukt",
+                "line": "Je klantworkspaces blijven draaien terwijl we je kaart opnieuw proberen. Lukt geen enkele poging, dan eindigt je abonnement en stoppen ze."
+            },
+            "ended": {
+                "title": "Je abonnement is beëindigd",
+                "line": "Je klantworkspaces zijn gestopt. Alles wordt op {date} verwijderd."
+            }
+        },
+        "locked": {
+            "past_due": "Betaal eerst de mislukte factuur en wijzig dan het aantal workspaces.",
+            "paymentDue": "Betaal eerst je eerste factuur en wijzig dan het aantal workspaces.",
+            "ended": "Abonneer je eerst opnieuw. Wijzig dan het aantal workspaces."
+        },
+        "history": {
+            "title": "Betaalgeschiedenis",
+            "line": "Elke betaling van je organisatie: abonnement, add-ons, credits en apps. Bedragen zoals afgeschreven, inclusief btw.",
+            "empty": "Je betalingen verschijnen hier.",
+            "plan": "Abonnement {month}",
+            "planDetail": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+            "planApps": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}, Pro-apps",
+            "planMachines": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}, grotere machines",
+            "planAppsMachines": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}, Pro-apps en grotere machines",
+            "trialStart": "Gratis proefperiode gestart",
+            "trialStartDetail": "{count, plural, one {# klantworkspace} other {# klantworkspaces}} voor {days, plural, one {# dag} other {# dagen}}. Niets afgeschreven.",
+            "firstMonth": "Eerste maand van je abonnement",
+            "firstMonthDetail": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}, van {from} tot {to}",
+            "addOns": "{addOns} toegevoegd",
+            "addOnsDetail": "Berekend voor de rest van de maand",
+            "addOn": {
+                "workspaces": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+                "app": "{count, plural, one {# {app}-account} other {# {app}-accounts}}",
+                "machine": "{count, plural, one {# machine {size}} other {# machines {size}}}"
+            },
+            "planChange": "Wijziging van je abonnement",
+            "planChangeDetail": "Aangepast voor de rest van de maand",
+            "credits": "{credits} credits gekocht",
+            "creditsDetail": "Aan je reserve toegevoegd",
+            "apps": {
+                "mobile": {
+                    "yearly": "Mobiele apps, 1 jaar",
+                    "monthly": "Mobiele apps, 1 maand"
+                },
+                "desktop": {
+                    "yearly": "Desktop-apps, 1 jaar",
+                    "monthly": "Desktop-apps, 1 maand"
+                },
+                "pack": {
+                    "yearly": "Mobiele en desktop-apps, 1 jaar",
+                    "monthly": "Mobiele en desktop-apps, 1 maand"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone en Android, onder jouw merk",
+                "desktop": "Mac, Windows en Linux, onder jouw merk",
+                "pack": "iPhone, Android, Mac, Windows en Linux, onder jouw merk"
+            },
+            "appsSetup": "Eerste maand, met de installatie",
+            "other": "Betaling",
+            "refund": {
+                "plan": "Retour: plan",
+                "credits": "Terugbetaling: credits",
+                "apps": "Terugbetaling: apps",
+                "other": "Terugbetaling"
+            },
+            "refundDetail": "Terug op je kaart.",
+            "credited": {
+                "plan": "Creditnota: abonnement",
+                "credits": "Creditnota: credits",
+                "apps": "Creditnota: apps",
+                "other": "Creditnota"
+            },
+            "creditedDetail": "Verrekend met je volgende factuur.",
+            "refused": "Kaart geweigerd.",
+            "refusedKeep": "Kaart geweigerd. Betaal om je klantworkspaces te behouden.",
+            "refusedRestart": "Kaart geweigerd. Betaal om je klantworkspaces terug te krijgen.",
+            "retry": "Kaart geweigerd. Volgende poging op {date}.",
+            "next": "Volgende betaling",
+            "nextOn": "{date}, {count, plural, one {# klantworkspace} other {# klantworkspaces}}",
+            "nextAfterTrial": "Eerste betaling",
+            "nextAfterTrialOn": "{date}, als je proefperiode afloopt, tenzij je eerder opzegt",
+            "taxesExcluded": "exclusief btw",
+            "invoice": "Factuur",
+            "payNow": "Nu betalen",
+            "allInStripe": "Alle facturen in Stripe",
+            "showMore": "Meer tonen",
+            "status": {
+                "paid": "Betaald",
+                "due": "Openstaand",
+                "failed": "Mislukt",
+                "retrying": "Nieuwe poging",
+                "refunded": "Terugbetaald",
+                "partlyRefunded": "Deels terugbetaald",
+                "notCharged": "Niet afgeschreven",
+                "credited": "Gecrediteerd",
+                "upcoming": "Aankomend"
+            },
+            "columns": {
+                "date": "Datum",
+                "what": "Waarvoor",
+                "card": "Kaart",
+                "status": "Status",
+                "amount": "Bedrag"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} workspaces bereikt: verhoog de limiet om te blijven kopen",
         "limitBadge": "Limiet bereikt",
         "onBadge": "Aan",
-        "afterTrial": "Beschikbaar na je eerste betaling",
         "once": "Eenmalig",
         "automatic": "Automatisch"
     },
@@ -1352,8 +1491,6 @@
         "title": "Klantworkspaces",
         "description": "Iedereen betaalt de prijs die bij het totaal hoort.",
         "count": "Workspaces waarvoor je betaalt",
-        "fewer": "Eén workspace minder",
-        "more": "Eén workspace meer",
         "floor": "Je hebt {count} actieve workspaces: archiveer er een paar om lager te gaan.",
         "topUpFloor": "Onder {count} zou automatisch bijkopen ze terugkopen.",
         "perWorkspace": "Per workspace",
@@ -1363,7 +1500,6 @@
         "quoting": "Prijs berekenen…",
         "quoteFailed": "De prijs kon niet worden berekend. Probeer het opnieuw.",
         "unchanged": "Kies een ander aantal",
-        "max": "Meer dan {max}? <call>Praat met ons team</call>.",
         "pay": "{amount} betalen",
         "confirm": "Bevestigen"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Store-review"
         },
         "offer": {
-            "title": "{name}, in de zak van je klanten",
-            "lead": "Jouw apps op <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> en <windows>Windows</windows>.",
+            "title": "Je apps, onder jouw merk",
+            "lead": "Je klanten vinden {name} in de App Store en Google Play en installeren het op hun computer.",
             "packs": {
-                "mobile": "Mobiel",
-                "desktop": "Desktop",
-                "pack": "Mobiel + Desktop"
+                "mobile": "Mobiele apps",
+                "desktop": "Desktop-apps",
+                "pack": "Mobiele + desktop-apps"
             },
             "perYear": "/ jaar",
             "perMonth": "/ maand",
@@ -2204,10 +2340,6 @@
             "buy": "Kopen",
             "ask": "Vraag het ons",
             "asked": "Aanvraag verstuurd",
-            "store": {
-                "where": "App Store",
-                "get": "Download"
-            },
             "choose": "Kies je apps",
             "included": {
                 "ios": "iPhone-app, in de App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac-app",
                 "windows": "Windows-app",
                 "linux": "Linux-app"
-            }
+            },
+            "info": "Rerun bouwt je apps met de naam, het icoon en de kleur uit Merk en stuurt ze naar de stores. De storeaccounts zijn van jou, op naam van je bedrijf: de gids toont elke stap.",
+            "stores": "Waar je klanten hem krijgen",
+            "taxes": "Exclusief btw.",
+            "contact": "Neem contact op",
+            "contactSubject": "{organization}-apps",
+            "includedTitle": "Wat elke app bevat"
+        },
+        "lead": "Je klanten krijgen je app op hun telefoon en computer, onder jouw naam.",
+        "owned": {
+            "onTheirWay": "Je apps zijn onderweg",
+            "ready": "Je apps staan klaar"
+        },
+        "road": {
+            "title": "Van aankoop tot in de stores",
+            "line": "Wat jij doet en wat Rerun doet, stap voor stap.",
+            "choose": {
+                "title": "{step}. Kies je apps",
+                "line": "Maandelijks of jaarlijks, betaald via Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Open je storeaccounts",
+                "line": "Je D-U-N-S-nummer, je Apple- en Google Play-accounts op naam van je bedrijf, en dan Rerun uitnodigen. Windows vraagt een ondertekeningsaccount. De gids toont elke stap."
+            },
+            "build": {
+                "title": "{step}. Rerun bouwt en verstuurt ze",
+                "line": "Met de naam, het icoon en de kleur uit Merk. We testen ze en sturen ze naar de stores."
+            },
+            "live": {
+                "title": "{step}. Live in de stores",
+                "line": "Je klanten installeren {name} uit de App Store en Google Play, of downloaden het op hun computer."
+            },
+            "slow": "Apple kan weken doen over het goedkeuren van je bedrijf. Begin met je D-U-N-S-nummer."
         }
     },
     "aiData": {

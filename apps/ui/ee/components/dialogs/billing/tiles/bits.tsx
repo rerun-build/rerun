@@ -2,7 +2,7 @@
 
 import { longDate, shortDate } from '@rerun/i18n/format'
 import { useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -20,6 +20,19 @@ export function billingDate(date: Date | string, locale: string): string {
 
 // The grey surface of the Settings lists, which every billing card sits on.
 export const TILE_FRAME = 'rounded-xl bg-muted/50'
+
+export function Tile({ icon: TileIcon, title, children, actions }: { icon: ComponentType<{ className?: string }>; title: string; children: ReactNode; actions?: ReactNode }) {
+    return (
+        <section className={cn('flex min-w-0 flex-col gap-3 p-4', TILE_FRAME)}>
+            <div className="flex items-center gap-2 text-sm font-medium">
+                <TileIcon className="size-4 text-muted-foreground" />
+                {title}
+            </div>
+            <div className="flex flex-1 flex-col gap-2">{children}</div>
+            {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+        </section>
+    )
+}
 
 // A sub-page's body. Its header is the dialog's own.
 export function Panel({ children }: { children: ReactNode }) {

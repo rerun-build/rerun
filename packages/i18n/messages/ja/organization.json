@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "請求",
-        "plan": "ホワイトラベル",
-        "payment": "お支払い",
         "status": {
             "active": "有効",
             "trialing": "無料トライアル",
             "past_due": "支払い期限超過",
             "canceling": "解約済み",
-            "ended": "終了"
+            "ended": "終了",
+            "notStarted": "未開始",
+            "paymentDue": "支払い待ち"
         },
-        "seats": "{count, plural, other {#件のクライアントワークスペース}}",
         "places": "{running, plural, =0 {稼働中のものはまだありません} other {#件が稼働中}}（アーカイブ済みを除く） · {left, plural, =0 {残りなし} other {残り#件}}",
         "change": "変更",
         "scheduled": "{date}から{count, plural, other {#ワークスペース}}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "請求はありません。クライアントのワークスペースはその日に停止し、30日後に削除されます。",
         "payNowLead": "{count, plural, other {クライアントのワークスペース#件}}を、トライアルの終了を待たずに今日開きます。",
         "payNow": "今すぐ支払う",
-        "pastDue": "前回のお支払いに失敗しました",
         "endsOn": "{date}に終了",
         "deletedOn": "{date}に削除",
         "cancelHint": "解約するには「カードと請求書」を開いてください。クライアントは支払い済みの月末まで引き続き利用できます。",
         "cancelingHint": "クライアントのワークスペースはその日に停止し、90日後に削除されます。",
         "endedHint": "クライアントのワークスペースは停止され、その日までアーカイブされます。",
-        "pastDueHint": "数日以内に再度お支払いを試みます。クライアントのワークスペースを動かし続けるには、カードを更新してください。",
-        "settleFirst": "先に失敗したお支払いを完了してください",
-        "endedFirst": "先に再度ご契約ください",
         "card": "{cardBrand}（末尾{last4}）",
         "noCard": "登録済みのカードはありません",
         "portalHint": "カード、請求書、請求先情報、解約。",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "当社チームによる請求",
             "description": "この組織は当社チームから請求されます。プランを変更するには<email></email>までご連絡ください。"
+        },
+        "lead": "ホワイトラベルのプランと請求先カード。",
+        "daysLeft": "{days, plural, =0 {今日終了} other {残り#日}}",
+        "band": {
+            "name": "ホワイトラベル",
+            "trial": "{date}まで無料、以後月額{amount}",
+            "trialUntil": "{date}まで無料",
+            "ended": "プランは終了しました。クライアントワークスペースは停止しています。",
+            "paymentDue": "初回の支払いが完了するまで、クライアントワークスペースは停止します。",
+            "notStarted": "プランはまだなく、支払いもありません。"
+        },
+        "sheet": {
+            "first": "最初の請求書",
+            "next": "次回の請求書",
+            "none": "予定の請求書はありません",
+            "chargedTo": "{date}に{card}へ請求します。",
+            "charged": "{date}に請求します。",
+            "retried": "{card}で再試行します。",
+            "retriedNoCard": "カードで再試行します。",
+            "refused": "カードが拒否されました。",
+            "workspaces": "{count, plural, other {#件のクライアントワークスペース}}",
+            "each": "1件{amount}",
+            "proApps": "Proアプリ",
+            "machines": "大型マシン",
+            "total": "月額（税別）",
+            "taxes": "税金がある場合は請求先住所により異なります。"
+        },
+        "notStarted": {
+            "title": "プランは最初のクライアントから開始",
+            "line": "その際にワークスペース数を選んでカードを追加します。それまで請求はありません。",
+            "action": "最初のクライアントを設定"
+        },
+        "tiles": {
+            "workspaces": "クライアントワークスペース",
+            "open": "{open} / {total}",
+            "openLabel": "利用中",
+            "card": "カード",
+            "trialLine": "{running, plural, =0 {稼働中はありません} other {#件が稼働中}}。プランが始まる{date}にあと{waiting, plural, other {#件}}利用できます。今すぐ支払うと本日利用できます。アーカイブ済みは数えません。",
+            "expires": "{date}に期限切れ"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "前回の支払いに失敗しました",
+                "line": "カードで再試行する間もクライアントワークスペースは稼働します。すべて失敗するとプランは終了し、停止します。"
+            },
+            "ended": {
+                "title": "プランは終了しました",
+                "line": "クライアントワークスペースは停止しています。{date}にすべて削除されます。"
+            }
+        },
+        "locked": {
+            "past_due": "先に失敗した請求書を支払ってから、ワークスペース数を変更してください。",
+            "paymentDue": "先に最初の請求書を支払ってから、ワークスペース数を変更してください。",
+            "ended": "先に再度登録してから、ワークスペース数を変更してください。"
+        },
+        "history": {
+            "title": "支払い履歴",
+            "line": "組織のすべての支払い：プラン、追加項目、クレジット、アプリ。実際の請求額（税込）です。",
+            "empty": "支払いはここに表示されます。",
+            "plan": "{month}のプラン",
+            "planDetail": "{count, plural, other {#件のクライアントワークスペース}}",
+            "planApps": "{count, plural, other {#件のクライアントワークスペース}}、Proアプリ",
+            "planMachines": "{count, plural, other {#件のクライアントワークスペース}}、大型マシン",
+            "planAppsMachines": "{count, plural, other {#件のクライアントワークスペース}}、Proアプリと大型マシン",
+            "trialStart": "無料トライアル開始",
+            "trialStartDetail": "{days, plural, other {#日間}}、{count, plural, other {#件のクライアントワークスペース}}。請求なし。",
+            "firstMonth": "プランの初月",
+            "firstMonthDetail": "{count, plural, other {#件のクライアントワークスペース}}、{from}〜{to}",
+            "addOns": "{addOns}を追加",
+            "addOnsDetail": "月の残り期間分を請求",
+            "addOn": {
+                "workspaces": "{count, plural, other {#件のクライアントワークスペース}}",
+                "app": "{count, plural, other {{app}アカウント#件}}",
+                "machine": "{count, plural, other {{size}マシン#台}}"
+            },
+            "planChange": "プラン変更",
+            "planChangeDetail": "月の残り期間分を調整",
+            "credits": "{credits}クレジットを購入",
+            "creditsDetail": "予備に追加",
+            "apps": {
+                "mobile": {
+                    "yearly": "モバイルアプリ、1年",
+                    "monthly": "モバイルアプリ、1か月"
+                },
+                "desktop": {
+                    "yearly": "デスクトップアプリ、1年",
+                    "monthly": "デスクトップアプリ、1か月"
+                },
+                "pack": {
+                    "yearly": "モバイルとデスクトップアプリ、1年",
+                    "monthly": "モバイルとデスクトップアプリ、1か月"
+                }
+            },
+            "appsDetail": {
+                "mobile": "自社ブランドのiPhone版とAndroid版",
+                "desktop": "自社ブランドのMac、Windows、Linux版",
+                "pack": "自社ブランドのiPhone、Android、Mac、Windows、Linux版"
+            },
+            "appsSetup": "初月、セットアップ込み",
+            "other": "支払い",
+            "refund": {
+                "plan": "返金：プラン",
+                "credits": "返金：クレジット",
+                "apps": "返金：アプリ",
+                "other": "返金"
+            },
+            "refundDetail": "カードに返金しました。",
+            "credited": {
+                "plan": "クレジットノート：プラン",
+                "credits": "クレジットノート：クレジット",
+                "apps": "クレジットノート：アプリ",
+                "other": "クレジットノート"
+            },
+            "creditedDetail": "次回の請求書から差し引かれます。",
+            "refused": "カードが拒否されました。",
+            "refusedKeep": "カードが拒否されました。支払うとクライアントワークスペースを維持できます。",
+            "refusedRestart": "カードが拒否されました。支払うとクライアントワークスペースが再開します。",
+            "retry": "カードが拒否されました。次回の試行は{date}です。",
+            "next": "次回の支払い",
+            "nextOn": "{date}、{count, plural, other {#件のクライアントワークスペース}}",
+            "nextAfterTrial": "初回の支払い",
+            "nextAfterTrialOn": "{date}のトライアル終了時（それまでに解約した場合を除く）",
+            "taxesExcluded": "税別",
+            "invoice": "請求書",
+            "payNow": "今すぐ支払う",
+            "allInStripe": "Stripeのすべての請求書",
+            "showMore": "さらに表示",
+            "status": {
+                "paid": "支払い済み",
+                "due": "未払い",
+                "failed": "失敗",
+                "retrying": "再試行中",
+                "refunded": "返金済み",
+                "partlyRefunded": "一部返金",
+                "notCharged": "請求なし",
+                "credited": "差引済み",
+                "upcoming": "予定"
+            },
+            "columns": {
+                "date": "日付",
+                "what": "内容",
+                "card": "カード",
+                "status": "ステータス",
+                "amount": "金額"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max}ワークスペースに到達：購入を続けるには上限を引き上げてください",
         "limitBadge": "上限に到達",
         "onBadge": "オン",
-        "afterTrial": "初回のお支払い後に利用できます",
         "once": "1回のみ",
         "automatic": "自動"
     },
@@ -1352,8 +1491,6 @@
         "title": "クライアントのワークスペース",
         "description": "全ワークスペースに、合計数に応じた料金が適用されます。",
         "count": "支払い対象のワークスペース",
-        "fewer": "ワークスペースを1つ減らす",
-        "more": "ワークスペースを1つ増やす",
         "floor": "現在{count}件のワークスペースを運用中です。減らすには一部をアーカイブしてください。",
         "topUpFloor": "{count}件未満にすると、自動追加で買い戻されます。",
         "perWorkspace": "ワークスペースあたり",
@@ -1363,7 +1500,6 @@
         "quoting": "料金を計算中…",
         "quoteFailed": "料金を計算できませんでした。再試行してください。",
         "unchanged": "別の数を選んでください",
-        "max": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
         "pay": "{amount}を支払う",
         "confirm": "確定"
     },
@@ -2184,12 +2320,12 @@
             "submit": "ストア審査"
         },
         "offer": {
-            "title": "{name}を、お客様のポケットに",
-            "lead": "あなたのアプリを<appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac>、<windows>Windows</windows>で。",
+            "title": "自社ブランドのアプリ",
+            "lead": "クライアントはApp StoreとGoogle Playで{name}を見つけ、パソコンにもインストールできます。",
             "packs": {
-                "mobile": "モバイル",
-                "desktop": "デスクトップ",
-                "pack": "モバイル + デスクトップ"
+                "mobile": "モバイルアプリ",
+                "desktop": "デスクトップアプリ",
+                "pack": "モバイル + デスクトップアプリ"
             },
             "perYear": "/ 年",
             "perMonth": "/ 月",
@@ -2204,10 +2340,6 @@
             "buy": "購入",
             "ask": "問い合わせ",
             "asked": "リクエストを送信しました",
-            "store": {
-                "where": "App Store",
-                "get": "入手"
-            },
             "choose": "アプリを選択",
             "included": {
                 "ios": "iPhoneアプリ、App Storeで配信",
@@ -2215,7 +2347,39 @@
                 "mac": "Macアプリ",
                 "windows": "Windowsアプリ",
                 "linux": "Linuxアプリ"
-            }
+            },
+            "info": "Rerunは「ブランド」の名前、アイコン、色でアプリをビルドし、ストアに申請します。ストアアカウントは貴社名義でお客様のものです。ガイドで各手順を案内します。",
+            "stores": "クライアントの入手先",
+            "taxes": "税別。",
+            "contact": "お問い合わせ",
+            "contactSubject": "{organization}のアプリ",
+            "includedTitle": "各アプリの内容"
+        },
+        "lead": "クライアントはスマートフォンとパソコンで、お客様の名前のアプリを使えます。",
+        "owned": {
+            "onTheirWay": "アプリを準備中です",
+            "ready": "アプリの準備ができました"
+        },
+        "road": {
+            "title": "購入からストア公開まで",
+            "line": "お客様とRerunの作業を順に説明します。",
+            "choose": {
+                "title": "{step}. アプリを選ぶ",
+                "line": "月払いまたは年払い、Stripeで決済。"
+            },
+            "accounts": {
+                "title": "{step}. ストアアカウントを開設",
+                "line": "D-U-N-S番号を取得し、貴社名義でAppleとGoogle Playのアカウントを開設してRerunを招待します。Windowsは署名用アカウントも必要です。ガイドで各手順を案内します。"
+            },
+            "build": {
+                "title": "{step}. Rerunがビルドして申請",
+                "line": "「ブランド」で設定した名前、アイコン、色を使います。テスト後にストアに申請します。"
+            },
+            "live": {
+                "title": "{step}. ストアで公開",
+                "line": "クライアントはApp StoreとGoogle Playから{name}をインストールするか、パソコンにダウンロードします。"
+            },
+            "slow": "Appleによる企業の承認には数週間かかる場合があります。まずD-U-N-S番号を取得してください。"
         }
     },
     "aiData": {

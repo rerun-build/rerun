@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Fakturace",
-        "plan": "White label",
-        "payment": "Platba",
         "status": {
             "active": "Aktivní",
             "trialing": "Zkušební období",
             "past_due": "Po splatnosti",
             "canceling": "Zrušeno",
-            "ended": "Skončilo"
+            "ended": "Skončilo",
+            "notStarted": "Nezahájeno",
+            "paymentDue": "Po splatnosti"
         },
-        "seats": "{count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}",
         "places": "{running, plural, =0 {Zatím žádný neběží} one {# běží} few {# běží} many {# běží} other {# běží}}, bez archivovaných · {left, plural, =0 {nezbývá žádný} one {zbývá #} few {zbývají #} many {zbývá #} other {zbývá #}}",
         "change": "Změnit",
         "scheduled": "{count, plural, one {# prostor} few {# prostory} many {# prostoru} other {# prostorů}} od {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Nic se neúčtuje. Prostor klienta se ten den zastaví a po 30 dnech se smaže.",
         "payNowLead": "{count, plural, one {Otevři svůj # prostor klienta už dnes} few {Otevři své # prostory klientů už dnes} many {Otevři své # prostoru klientů už dnes} other {Otevři svých # prostorů klientů už dnes}}, bez čekání na konec zkušebního období.",
         "payNow": "Zaplatit hned",
-        "pastDue": "Poslední platba selhala",
         "endsOn": "Končí {date}",
         "deletedOn": "Smaže se {date}",
         "cancelHint": "Zrušit můžeš v sekci Karta a faktury. Klienti mají přístup do konce zaplaceného měsíce.",
         "cancelingHint": "Prostory klientů se ten den zastaví a po 90 dnech se smažou.",
         "endedHint": "Prostory klientů jsou do toho dne zastavené a archivované.",
-        "pastDueHint": "V dalších dnech to zkusíme znovu. Aktualizuj kartu, aby prostory klientů běžely dál.",
-        "settleFirst": "Nejdřív uhraď neúspěšnou platbu",
-        "endedFirst": "Nejdřív obnov předplatné",
         "card": "{cardBrand} končící na {last4}",
         "noCard": "Žádná uložená karta",
         "portalHint": "Karta, faktury, fakturační údaje a zrušení.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Fakturuje náš tým",
             "description": "Organizaci fakturuje náš tým. Pro změnu tarifu napiš na <email></email>."
+        },
+        "lead": "Tvůj white label tarif a karta, ze které se platí.",
+        "daysLeft": "{days, plural, =0 {Končí dnes} one {Zbývá # den} few {Zbývají # dny} many {Zbývá # dne} other {Zbývá # dní}}",
+        "band": {
+            "name": "White label",
+            "trial": "Zdarma do {date}, potom {amount} měsíčně",
+            "trialUntil": "Zdarma do {date}",
+            "ended": "Tvůj tarif skončil. Pracovní prostory klientů jsou zastavené.",
+            "paymentDue": "Pracovní prostory klientů stojí, dokud neprojde první platba.",
+            "notStarted": "Zatím žádný tarif a nic k úhradě."
+        },
+        "sheet": {
+            "first": "První faktura",
+            "next": "Příští faktura",
+            "none": "Žádná nadcházející faktura",
+            "chargedTo": "Strhne se {date} z karty {card}.",
+            "charged": "Strhne se {date}.",
+            "retried": "Zkusíme kartu {card} znovu.",
+            "retriedNoCard": "Zkusíme tvou kartu znovu.",
+            "refused": "Karta byla zamítnuta.",
+            "workspaces": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
+            "each": "{amount} za každý",
+            "proApps": "Aplikace Pro",
+            "machines": "Větší stroje",
+            "total": "Měsíčně, bez daní",
+            "taxes": "Případné daně závisí na fakturační adrese."
+        },
+        "notStarted": {
+            "title": "Tarif začíná s prvním klientem",
+            "line": "Tehdy vybereš počet pracovních prostorů a přidáš kartu. Do té doby nic nestrhneme.",
+            "action": "Nastav prvního klienta"
+        },
+        "tiles": {
+            "workspaces": "Prostory klientů",
+            "open": "{open} z {total}",
+            "openLabel": "otevřené",
+            "card": "Tvoje karta",
+            "trialLine": "{running, plural, =0 {Zatím žádný neběží} one {# běží} few {# běží} many {# běží} other {# běží}}. {waiting, plural, one {Další # se otevře} few {Další # se otevřou} many {Dalšího # se otevře} other {Dalších # se otevře}} {date}, až začne tarif. Zaplať hned a otevřou se dnes. Archivované prostory se nepočítají.",
+            "expires": "Platí do {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Poslední platba selhala",
+                "line": "Pracovní prostory klientů běží dál, dokud kartu zkoušíme znovu. Když selžou všechny pokusy, tarif skončí a zastaví se."
+            },
+            "ended": {
+                "title": "Tvůj tarif skončil",
+                "line": "Pracovní prostory klientů jsou zastavené. {date} se všechno smaže."
+            }
+        },
+        "locked": {
+            "past_due": "Nejdřív zaplať neúspěšnou fakturu, potom změň počet pracovních prostorů.",
+            "paymentDue": "Nejdřív zaplať první fakturu, potom změň počet pracovních prostorů.",
+            "ended": "Nejdřív obnov předplatné. Potom změň počet pracovních prostorů."
+        },
+        "history": {
+            "title": "Historie plateb",
+            "line": "Všechny platby tvé organizace: tarif, doplňky, kredity a aplikace. Částky jak byly strženy, včetně daní.",
+            "empty": "Tady se zobrazí tvoje platby.",
+            "plan": "Tarif: {month}",
+            "planDetail": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
+            "planApps": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, aplikace Pro",
+            "planMachines": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, větší stroje",
+            "planAppsMachines": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, aplikace Pro a větší stroje",
+            "trialStart": "Začalo zkušební období",
+            "trialStartDetail": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}} na {days, plural, one {# den} few {# dny} many {# dne} other {# dní}}. Nic nestrženo.",
+            "firstMonth": "První měsíc tarifu",
+            "firstMonthDetail": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, od {from} do {to}",
+            "addOns": "Přidáno: {addOns}",
+            "addOnsDetail": "Účtováno za zbytek měsíce",
+            "addOn": {
+                "workspaces": "{count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
+                "app": "{count, plural, one {# účet {app}} few {# účty {app}} many {# účtu {app}} other {# účtů {app}}}",
+                "machine": "{count, plural, one {# stroj {size}} few {# stroje {size}} many {# stroje {size}} other {# strojů {size}}}"
+            },
+            "planChange": "Změna tarifu",
+            "planChangeDetail": "Úprava za zbytek měsíce",
+            "credits": "Koupené kredity: {credits}",
+            "creditsDetail": "Přidáno do rezervy",
+            "apps": {
+                "mobile": {
+                    "yearly": "Mobilní aplikace, 1 rok",
+                    "monthly": "Mobilní aplikace, 1 měsíc"
+                },
+                "desktop": {
+                    "yearly": "Desktopové aplikace, 1 rok",
+                    "monthly": "Desktopové aplikace, 1 měsíc"
+                },
+                "pack": {
+                    "yearly": "Mobilní a desktopové aplikace, 1 rok",
+                    "monthly": "Mobilní a desktopové aplikace, 1 měsíc"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone a Android pod tvou značkou",
+                "desktop": "Mac, Windows a Linux pod tvou značkou",
+                "pack": "iPhone, Android, Mac, Windows a Linux pod tvou značkou"
+            },
+            "appsSetup": "První měsíc včetně nastavení",
+            "other": "Platba",
+            "refund": {
+                "plan": "Vrácení: tarif",
+                "credits": "Vrácení: kredity",
+                "apps": "Vrácení: aplikace",
+                "other": "Vrácení peněz"
+            },
+            "refundDetail": "Zpět na tvou kartu.",
+            "credited": {
+                "plan": "Dobropis: tarif",
+                "credits": "Dobropis: kredity",
+                "apps": "Dobropis: aplikace",
+                "other": "Dobropis"
+            },
+            "creditedDetail": "Odečte se z příští faktury.",
+            "refused": "Karta zamítnuta.",
+            "refusedKeep": "Karta zamítnuta. Zaplať, ať ti zůstanou pracovní prostory klientů.",
+            "refusedRestart": "Karta zamítnuta. Zaplať, ať se pracovní prostory klientů vrátí.",
+            "retry": "Karta zamítnuta. Další pokus {date}.",
+            "next": "Příští platba",
+            "nextOn": "{date}, {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
+            "nextAfterTrial": "První platba",
+            "nextAfterTrialOn": "{date}, až skončí zkušební období, pokud ho dřív nezrušíš",
+            "taxesExcluded": "bez daní",
+            "invoice": "Faktura",
+            "payNow": "Zaplatit hned",
+            "allInStripe": "Všechny faktury ve Stripe",
+            "showMore": "Zobrazit více",
+            "status": {
+                "paid": "Zaplaceno",
+                "due": "K úhradě",
+                "failed": "Selhalo",
+                "retrying": "Zkouší se znovu",
+                "refunded": "Vráceno",
+                "partlyRefunded": "Částečně vráceno",
+                "notCharged": "Nestrženo",
+                "credited": "Připsáno",
+                "upcoming": "Nadcházející"
+            },
+            "columns": {
+                "date": "Datum",
+                "what": "Za co",
+                "card": "Karta",
+                "status": "Stav",
+                "amount": "Částka"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "Dosaženo prostorů: {max}. Pro další nákupy zvyš limit",
         "limitBadge": "Limit dosažen",
         "onBadge": "Zapnuto",
-        "afterTrial": "Dostupné po první platbě",
         "once": "Jednorázově",
         "automatic": "Automaticky"
     },
@@ -1352,8 +1491,6 @@
         "title": "Prostory klientů",
         "description": "Všechny mají cenu podle celkového počtu.",
         "count": "Placené prostory",
-        "fewer": "O prostor méně",
-        "more": "O prostor více",
         "floor": "Prostorů v provozu: {count}. Pro nižší počet některé archivuj.",
         "topUpFloor": "Pod {count} by je automatické dokupování koupilo znovu.",
         "perWorkspace": "Za prostor",
@@ -1363,7 +1500,6 @@
         "quoting": "Počítá se cena…",
         "quoteFailed": "Cenu se nepodařilo spočítat. Zkus to znovu.",
         "unchanged": "Vyber jiný počet",
-        "max": "Víc než {max}? <call>Ozvi se našemu týmu</call>.",
         "pay": "Zaplatit {amount}",
         "confirm": "Potvrdit"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Schválení v obchodě"
         },
         "offer": {
-            "title": "{name} v kapsách tvých klientů",
-            "lead": "Tvoje aplikace v <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, na <mac>Mac</mac> a <windows>Windows</windows>.",
+            "title": "Tvoje aplikace pod tvou značkou",
+            "lead": "Klienti najdou {name} v App Store a Google Play a nainstalují si ji do počítače.",
             "packs": {
-                "mobile": "Mobil",
-                "desktop": "Počítač",
-                "pack": "Mobil + počítač"
+                "mobile": "Mobilní aplikace",
+                "desktop": "Desktopové aplikace",
+                "pack": "Mobilní a desktopové aplikace"
             },
             "perYear": "/ rok",
             "perMonth": "/ měsíc",
@@ -2204,10 +2340,6 @@
             "buy": "Koupit",
             "ask": "Napsat nám",
             "asked": "Žádost odeslána",
-            "store": {
-                "where": "App Store",
-                "get": "Získat"
-            },
             "choose": "Vyber si aplikace",
             "included": {
                 "ios": "Aplikace pro iPhone v App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Aplikace pro Mac",
                 "windows": "Aplikace pro Windows",
                 "linux": "Aplikace pro Linux"
-            }
+            },
+            "info": "Rerun sestaví tvoje aplikace s názvem, ikonou a barvou ze Značky a pošle je do obchodů. Účty v obchodech jsou tvoje, na jméno firmy: průvodce ukáže každý krok.",
+            "stores": "Kde ji tvoji klienti získají",
+            "taxes": "Bez daní.",
+            "contact": "Kontaktuj nás",
+            "contactSubject": "{organization}: aplikace",
+            "includedTitle": "Co každá aplikace obsahuje"
+        },
+        "lead": "Klienti dostanou tvou aplikaci do telefonu i počítače pod tvým názvem.",
+        "owned": {
+            "onTheirWay": "Tvoje aplikace jsou na cestě",
+            "ready": "Tvoje aplikace jsou hotové"
+        },
+        "road": {
+            "title": "Od nákupu do obchodů",
+            "line": "Co uděláš ty a co Rerun, krok za krokem.",
+            "choose": {
+                "title": "{step}. Vyber aplikace",
+                "line": "Měsíčně nebo ročně, placeno přes Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Založ si účty v obchodech",
+                "line": "Číslo D-U-N-S, účty Apple a Google Play na jméno firmy a potom pozvi Rerun. Windows přidává podpisový účet. Průvodce ukáže každý krok."
+            },
+            "build": {
+                "title": "{step}. Rerun je sestaví a odešle",
+                "line": "S názvem, ikonou a barvou, které nastavíš ve Značce. Otestujeme je a pošleme do obchodů."
+            },
+            "live": {
+                "title": "{step}. Živě v obchodech",
+                "line": "Klienti si {name} nainstalují z App Store a Google Play nebo stáhnou do počítače."
+            },
+            "slow": "Schválení tvé firmy od Apple může trvat týdny. Začni číslem D-U-N-S."
         }
     },
     "aiData": {

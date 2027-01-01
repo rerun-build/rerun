@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Thanh toán",
-        "plan": "White label",
-        "payment": "Thanh toán",
         "status": {
             "active": "Đang hoạt động",
             "trialing": "Dùng thử miễn phí",
             "past_due": "Đến hạn thanh toán",
             "canceling": "Đã hủy",
-            "ended": "Đã kết thúc"
+            "ended": "Đã kết thúc",
+            "notStarted": "Chưa bắt đầu",
+            "paymentDue": "Đến hạn thanh toán"
         },
-        "seats": "{count, plural, other {# workspace khách hàng}}",
         "places": "{running, plural, =0 {Chưa có workspace nào đang chạy} other {# đang chạy}}, không tính các workspace đã lưu trữ · {left, plural, =0 {đã hết} other {còn #}}",
         "change": "Thay đổi",
         "scheduled": "{count, plural, other {# workspace}} từ {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Không có khoản nào bị tính phí. Workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 30 ngày.",
         "payNowLead": "{count, plural, other {Mở # workspace khách hàng của bạn ngay hôm nay}}, không cần chờ hết thời gian dùng thử.",
         "payNow": "Thanh toán ngay",
-        "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
         "endsOn": "Kết thúc vào {date}",
         "deletedOn": "Bị xóa vào {date}",
         "cancelHint": "Để hủy, hãy mở Thẻ và hóa đơn. Khách hàng của bạn vẫn dùng được đến hết tháng đã thanh toán.",
         "cancelingHint": "Các workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 90 ngày.",
         "endedHint": "Các workspace khách hàng của bạn đã dừng và được lưu trữ đến ngày đó.",
-        "pastDueHint": "Chúng tôi sẽ thử lại trong những ngày tới. Hãy cập nhật thẻ để các workspace khách hàng tiếp tục chạy.",
-        "settleFirst": "Hãy xử lý khoản thanh toán thất bại trước",
-        "endedFirst": "Hãy đăng ký lại trước",
         "card": "{cardBrand} kết thúc bằng {last4}",
         "noCard": "Chưa có thẻ nào được lưu",
         "portalHint": "Thẻ, hóa đơn, thông tin thanh toán và việc hủy gói của bạn.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Do đội ngũ của chúng tôi lập hóa đơn",
             "description": "Tổ chức của bạn được đội ngũ của chúng tôi lập hóa đơn. Hãy viết thư đến <email></email> để thay đổi gói."
+        },
+        "lead": "Gói white label và thẻ dùng để tính phí.",
+        "daysLeft": "{days, plural, =0 {Kết thúc hôm nay} other {Còn # ngày}}",
+        "band": {
+            "name": "White label",
+            "trial": "Miễn phí đến {date}, sau đó {amount} mỗi tháng",
+            "trialUntil": "Miễn phí đến {date}",
+            "ended": "Gói đã kết thúc. Các workspace khách hàng đã dừng.",
+            "paymentDue": "Các workspace khách hàng dừng cho đến khi thanh toán đầu tiên thành công.",
+            "notStarted": "Chưa có gói và chưa phải trả gì."
+        },
+        "sheet": {
+            "first": "Hóa đơn đầu tiên",
+            "next": "Hóa đơn tiếp theo",
+            "none": "Không có hóa đơn sắp tới",
+            "chargedTo": "Tính phí ngày {date} vào {card}.",
+            "charged": "Tính phí ngày {date}.",
+            "retried": "Chúng tôi thử lại {card}.",
+            "retriedNoCard": "Chúng tôi thử lại thẻ của bạn.",
+            "refused": "Thẻ của bạn bị từ chối.",
+            "workspaces": "{count, plural, other {# workspace khách hàng}}",
+            "each": "{amount} mỗi cái",
+            "proApps": "Ứng dụng Pro",
+            "machines": "Máy lớn hơn",
+            "total": "Mỗi tháng, chưa gồm thuế",
+            "taxes": "Thuế, nếu có, tùy theo địa chỉ thanh toán."
+        },
+        "notStarted": {
+            "title": "Gói bắt đầu cùng khách hàng đầu tiên",
+            "line": "Lúc đó bạn chọn số workspace và thêm thẻ. Trước ngày đó, không tính phí gì.",
+            "action": "Thiết lập khách hàng đầu tiên"
+        },
+        "tiles": {
+            "workspaces": "Workspace khách hàng",
+            "open": "{open}/{total}",
+            "openLabel": "đang mở",
+            "card": "Thẻ của bạn",
+            "trialLine": "{running, plural, =0 {Chưa có cái nào đang chạy} other {# đang chạy}}. {waiting, plural, other {Thêm # cái mở}} vào {date}, khi gói bắt đầu. Trả ngay để mở hôm nay. Không tính workspace đã lưu trữ.",
+            "expires": "Hết hạn {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Lần thanh toán gần nhất thất bại",
+                "line": "Workspace khách hàng vẫn chạy trong khi chúng tôi thử lại thẻ. Nếu mọi lần đều thất bại, gói kết thúc và chúng dừng."
+            },
+            "ended": {
+                "title": "Gói đã kết thúc",
+                "line": "Workspace khách hàng đã dừng. Mọi thứ sẽ bị xóa vào {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Hãy trả hóa đơn thất bại trước, rồi đổi số workspace.",
+            "paymentDue": "Hãy trả hóa đơn đầu tiên trước, rồi đổi số workspace.",
+            "ended": "Hãy đăng ký lại trước. Sau đó đổi số workspace."
+        },
+        "history": {
+            "title": "Lịch sử thanh toán",
+            "line": "Mọi khoản thanh toán của tổ chức: gói, tiện ích thêm, credit và ứng dụng. Số tiền như đã tính, gồm thuế.",
+            "empty": "Các khoản thanh toán hiện ở đây.",
+            "plan": "Gói {month}",
+            "planDetail": "{count, plural, other {# workspace khách hàng}}",
+            "planApps": "{count, plural, other {# workspace khách hàng}}, ứng dụng Pro",
+            "planMachines": "{count, plural, other {# workspace khách hàng}}, máy lớn hơn",
+            "planAppsMachines": "{count, plural, other {# workspace khách hàng}}, ứng dụng Pro và máy lớn hơn",
+            "trialStart": "Bắt đầu dùng thử miễn phí",
+            "trialStartDetail": "{count, plural, other {# workspace khách hàng}} trong {days, plural, other {# ngày}}. Không tính phí.",
+            "firstMonth": "Tháng đầu của gói",
+            "firstMonthDetail": "{count, plural, other {# workspace khách hàng}}, từ {from} đến {to}",
+            "addOns": "Đã thêm {addOns}",
+            "addOnsDetail": "Tính phí cho phần còn lại của tháng",
+            "addOn": {
+                "workspaces": "{count, plural, other {# workspace khách hàng}}",
+                "app": "{count, plural, other {# tài khoản {app}}}",
+                "machine": "{count, plural, other {# máy {size}}}"
+            },
+            "planChange": "Thay đổi gói",
+            "planChangeDetail": "Điều chỉnh cho phần còn lại của tháng",
+            "credits": "Đã mua {credits} credit",
+            "creditsDetail": "Đã thêm vào khoản dự trữ",
+            "apps": {
+                "mobile": {
+                    "yearly": "Ứng dụng di động, 1 năm",
+                    "monthly": "Ứng dụng di động, 1 tháng"
+                },
+                "desktop": {
+                    "yearly": "Ứng dụng máy tính, 1 năm",
+                    "monthly": "Ứng dụng máy tính, 1 tháng"
+                },
+                "pack": {
+                    "yearly": "Ứng dụng di động và máy tính, 1 năm",
+                    "monthly": "Ứng dụng di động và máy tính, 1 tháng"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone và Android, dưới thương hiệu của bạn",
+                "desktop": "Mac, Windows và Linux, dưới thương hiệu của bạn",
+                "pack": "iPhone, Android, Mac, Windows và Linux, dưới thương hiệu của bạn"
+            },
+            "appsSetup": "Tháng đầu, gồm thiết lập",
+            "other": "Thanh toán",
+            "refund": {
+                "plan": "Hoàn tiền: gói",
+                "credits": "Hoàn tiền: credit",
+                "apps": "Hoàn tiền: ứng dụng",
+                "other": "Hoàn tiền"
+            },
+            "refundDetail": "Trả lại vào thẻ của bạn.",
+            "credited": {
+                "plan": "Phiếu ghi có: gói",
+                "credits": "Phiếu ghi có: credit",
+                "apps": "Phiếu ghi có: ứng dụng",
+                "other": "Phiếu ghi có"
+            },
+            "creditedDetail": "Trừ vào hóa đơn tiếp theo.",
+            "refused": "Thẻ bị từ chối.",
+            "refusedKeep": "Thẻ bị từ chối. Thanh toán để giữ workspace khách hàng.",
+            "refusedRestart": "Thẻ bị từ chối. Thanh toán để khôi phục workspace khách hàng.",
+            "retry": "Thẻ bị từ chối. Lần thử tiếp theo: {date}.",
+            "next": "Thanh toán tiếp theo",
+            "nextOn": "{date}, {count, plural, other {# workspace khách hàng}}",
+            "nextAfterTrial": "Thanh toán đầu tiên",
+            "nextAfterTrialOn": "{date}, khi dùng thử kết thúc, trừ khi bạn hủy trước",
+            "taxesExcluded": "chưa gồm thuế",
+            "invoice": "Hóa đơn",
+            "payNow": "Trả ngay",
+            "allInStripe": "Mọi hóa đơn trong Stripe",
+            "showMore": "Xem thêm",
+            "status": {
+                "paid": "Đã trả",
+                "due": "Chưa trả",
+                "failed": "Thất bại",
+                "retrying": "Đang thử lại",
+                "refunded": "Đã hoàn tiền",
+                "partlyRefunded": "Hoàn tiền một phần",
+                "notCharged": "Không tính phí",
+                "credited": "Đã ghi có",
+                "upcoming": "Sắp tới"
+            },
+            "columns": {
+                "date": "Ngày",
+                "what": "Nội dung",
+                "card": "Thẻ",
+                "status": "Trạng thái",
+                "amount": "Số tiền"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "Đã đạt {max} workspace: tăng giới hạn để mua tiếp",
         "limitBadge": "Đạt giới hạn",
         "onBadge": "Đang bật",
-        "afterTrial": "Có sau lần thanh toán đầu tiên",
         "once": "Một lần",
         "automatic": "Tự động"
     },
@@ -1352,8 +1491,6 @@
         "title": "Workspace của khách hàng",
         "description": "Mọi người trả theo mức giá mà tổng số đạt tới.",
         "count": "Số workspace bạn trả tiền",
-        "fewer": "Bớt một workspace",
-        "more": "Thêm một workspace",
         "floor": "Bạn đang chạy {count} workspace: hãy lưu trữ bớt để giảm xuống.",
         "topUpFloor": "Dưới {count}, tự động mua thêm sẽ mua lại.",
         "perWorkspace": "Mỗi workspace",
@@ -1363,7 +1500,6 @@
         "quoting": "Đang tính giá…",
         "quoteFailed": "Không tính được giá. Hãy thử lại.",
         "unchanged": "Hãy chọn một số khác",
-        "max": "Hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
         "pay": "Thanh toán {amount}",
         "confirm": "Xác nhận"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Duyệt trên store"
         },
         "offer": {
-            "title": "{name}, trong túi khách hàng của bạn",
-            "lead": "Ứng dụng của bạn trên <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> và <windows>Windows</windows>.",
+            "title": "Ứng dụng mang tên bạn",
+            "lead": "Khách hàng tìm {name} trên App Store và Google Play, và cài trên máy tính.",
             "packs": {
-                "mobile": "Di động",
-                "desktop": "Máy tính",
-                "pack": "Di động + Máy tính"
+                "mobile": "Ứng dụng di động",
+                "desktop": "Ứng dụng máy tính",
+                "pack": "Ứng dụng di động + máy tính"
             },
             "perYear": "/ năm",
             "perMonth": "/ tháng",
@@ -2204,10 +2340,6 @@
             "buy": "Mua",
             "ask": "Liên hệ chúng tôi",
             "asked": "Đã gửi yêu cầu",
-            "store": {
-                "where": "App Store",
-                "get": "Tải"
-            },
             "choose": "Chọn ứng dụng của bạn",
             "included": {
                 "ios": "Ứng dụng iPhone, trên App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Ứng dụng Mac",
                 "windows": "Ứng dụng Windows",
                 "linux": "Ứng dụng Linux"
-            }
+            },
+            "info": "Rerun dựng ứng dụng với tên, biểu tượng và màu từ Thương hiệu, rồi gửi lên cửa hàng. Tài khoản cửa hàng là của bạn, đứng tên công ty bạn: hướng dẫn chỉ từng bước.",
+            "stores": "Nơi khách hàng tải ứng dụng",
+            "taxes": "Chưa gồm thuế.",
+            "contact": "Liên hệ chúng tôi",
+            "contactSubject": "Ứng dụng của {organization}",
+            "includedTitle": "Mỗi ứng dụng gồm gì"
+        },
+        "lead": "Khách hàng dùng ứng dụng của bạn trên điện thoại và máy tính, mang tên bạn.",
+        "owned": {
+            "onTheirWay": "Ứng dụng của bạn đang được làm",
+            "ready": "Ứng dụng của bạn đã sẵn sàng"
+        },
+        "road": {
+            "title": "Từ khi mua đến khi lên cửa hàng",
+            "line": "Bạn làm gì và Rerun làm gì, từng bước.",
+            "choose": {
+                "title": "{step}. Chọn ứng dụng",
+                "line": "Theo tháng hoặc năm, thanh toán qua Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Mở tài khoản cửa hàng",
+                "line": "Số D-U-N-S, tài khoản Apple và Google Play đứng tên công ty, rồi mời Rerun. Windows cần thêm tài khoản ký số. Hướng dẫn chỉ từng bước."
+            },
+            "build": {
+                "title": "{step}. Rerun dựng và gửi đi",
+                "line": "Với tên, biểu tượng và màu bạn đặt trong Thương hiệu. Chúng tôi kiểm thử rồi gửi lên cửa hàng."
+            },
+            "live": {
+                "title": "{step}. Có mặt trên cửa hàng",
+                "line": "Khách hàng cài {name} từ App Store và Google Play, hoặc tải về máy tính."
+            },
+            "slow": "Apple có thể mất vài tuần để duyệt công ty bạn. Hãy bắt đầu với số D-U-N-S."
         }
     },
     "aiData": {

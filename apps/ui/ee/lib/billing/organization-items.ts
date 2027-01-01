@@ -29,7 +29,7 @@ export async function organizationSubscription(supabase: Client, organizationId:
     const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['billing', 'stripe_subscription_id'] as const, { id: organizationId })
     if (error) throw new Error(error.message)
     if (data?.billing !== 'stripe') return null
-    if (!data.stripe_subscription_id) throw new AppError('organizationSubscriptionMissing')
+    if (!data.stripe_subscription_id) throw new AppError('organizationPlanNotStarted')
     return stripe.subscriptions.retrieve(data.stripe_subscription_id)
 }
 

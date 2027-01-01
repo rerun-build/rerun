@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Penagihan",
-        "plan": "White label",
-        "payment": "Pembayaran",
         "status": {
             "active": "Aktif",
             "trialing": "Uji coba gratis",
             "past_due": "Perlu dibayar",
             "canceling": "Dibatalkan",
-            "ended": "Berakhir"
+            "ended": "Berakhir",
+            "notStarted": "Belum dimulai",
+            "paymentDue": "Menunggu pembayaran"
         },
-        "seats": "{count, plural, other {# workspace klien}}",
         "places": "{running, plural, =0 {Belum ada yang berjalan} other {# berjalan}}, di luar yang diarsipkan · {left, plural, =0 {tidak ada sisa} other {sisa #}}",
         "change": "Ubah",
         "scheduled": "{count, plural, other {# workspace}} mulai {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Tidak ada tagihan. Workspace klien berhenti hari itu, lalu dihapus 30 hari kemudian.",
         "payNowLead": "{count, plural, other {Buka # workspace klien Anda hari ini}}, tanpa menunggu akhir uji coba.",
         "payNow": "Bayar sekarang",
-        "pastDue": "Pembayaran terakhir gagal",
         "endsOn": "Berakhir pada {date}",
         "deletedOn": "Dihapus pada {date}",
         "cancelHint": "Untuk membatalkan, buka Kartu dan faktur. Klien tetap punya akses sampai akhir bulan yang dibayar.",
         "cancelingHint": "Workspace klien berhenti hari itu, lalu dihapus 90 hari kemudian.",
         "endedHint": "Workspace klien dihentikan dan diarsipkan sampai hari itu.",
-        "pastDueHint": "Kami coba lagi dalam beberapa hari. Perbarui kartu agar workspace klien tetap berjalan.",
-        "settleFirst": "Selesaikan dulu pembayaran yang gagal",
-        "endedFirst": "Berlangganan lagi dulu",
         "card": "{cardBrand} berakhiran {last4}",
         "noCard": "Belum ada kartu tersimpan",
         "portalHint": "Kartu, faktur, data penagihan, dan pembatalan Anda.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Ditagih oleh tim kami",
             "description": "Organisasi Anda ditagih lewat faktur dari tim kami. Tulis ke <email></email> untuk mengubah paket."
+        },
+        "lead": "Paket white label Anda dan kartu yang ditagih.",
+        "daysLeft": "{days, plural, =0 {Berakhir hari ini} other {# hari lagi}}",
+        "band": {
+            "name": "White label",
+            "trial": "Gratis sampai {date}, lalu {amount} per bulan",
+            "trialUntil": "Gratis sampai {date}",
+            "ended": "Paket Anda berakhir. Workspace klien dihentikan.",
+            "paymentDue": "Workspace klien dihentikan sampai pembayaran pertama berhasil.",
+            "notStarted": "Belum ada paket atau tagihan."
+        },
+        "sheet": {
+            "first": "Tagihan pertama Anda",
+            "next": "Tagihan berikutnya",
+            "none": "Tidak ada tagihan mendatang",
+            "chargedTo": "Ditagih pada {date} ke {card}.",
+            "charged": "Ditagih pada {date}.",
+            "retried": "Kami coba {card} lagi.",
+            "retriedNoCard": "Kami coba kartu Anda lagi.",
+            "refused": "Kartu Anda ditolak.",
+            "workspaces": "{count, plural, other {# workspace klien}}",
+            "each": "{amount} per workspace",
+            "proApps": "Aplikasi Pro",
+            "machines": "Mesin lebih besar",
+            "total": "Per bulan, belum termasuk pajak",
+            "taxes": "Pajak, jika ada, bergantung pada alamat penagihan."
+        },
+        "notStarted": {
+            "title": "Paket dimulai dengan klien pertama",
+            "line": "Anda memilih jumlah workspace dan menambah kartu saat itu. Sebelum hari itu, tidak ada yang ditagih.",
+            "action": "Siapkan klien pertama"
+        },
+        "tiles": {
+            "workspaces": "Workspace klien",
+            "open": "{open} dari {total}",
+            "openLabel": "terbuka",
+            "card": "Kartu Anda",
+            "trialLine": "{running, plural, =0 {Belum ada yang berjalan} other {# berjalan}}. {waiting, plural, other {# lagi terbuka}} pada {date}, saat paket dimulai. Bayar sekarang untuk membukanya hari ini. Workspace yang diarsipkan tidak dihitung.",
+            "expires": "Kedaluwarsa {date}"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Pembayaran terakhir gagal",
+                "line": "Workspace klien tetap berjalan selama kami mencoba kartu Anda lagi. Jika semua gagal, paket berakhir dan workspace berhenti."
+            },
+            "ended": {
+                "title": "Paket Anda berakhir",
+                "line": "Workspace klien dihentikan. Semuanya dihapus pada {date}."
+            }
+        },
+        "locked": {
+            "past_due": "Bayar tagihan yang gagal dulu, lalu ubah jumlah workspace.",
+            "paymentDue": "Bayar tagihan pertama dulu, lalu ubah jumlah workspace.",
+            "ended": "Berlangganan lagi dulu. Lalu ubah jumlah workspace."
+        },
+        "history": {
+            "title": "Riwayat pembayaran",
+            "line": "Semua pembayaran organisasi Anda: paket, tambahan, kredit, dan aplikasi. Jumlah sesuai yang ditagih, termasuk pajak.",
+            "empty": "Pembayaran Anda tampil di sini.",
+            "plan": "Paket {month}",
+            "planDetail": "{count, plural, other {# workspace klien}}",
+            "planApps": "{count, plural, other {# workspace klien}}, aplikasi Pro",
+            "planMachines": "{count, plural, other {# workspace klien}}, mesin lebih besar",
+            "planAppsMachines": "{count, plural, other {# workspace klien}}, aplikasi Pro dan mesin lebih besar",
+            "trialStart": "Uji coba gratis dimulai",
+            "trialStartDetail": "{count, plural, other {# workspace klien}} selama {days, plural, other {# hari}}. Tidak ada yang ditagih.",
+            "firstMonth": "Bulan pertama paket Anda",
+            "firstMonthDetail": "{count, plural, other {# workspace klien}}, dari {from} hingga {to}",
+            "addOns": "{addOns} ditambahkan",
+            "addOnsDetail": "Ditagih untuk sisa bulan ini",
+            "addOn": {
+                "workspaces": "{count, plural, other {# workspace klien}}",
+                "app": "{count, plural, other {# akun {app}}}",
+                "machine": "{count, plural, other {# mesin {size}}}"
+            },
+            "planChange": "Perubahan paket",
+            "planChangeDetail": "Disesuaikan untuk sisa bulan ini",
+            "credits": "Membeli {credits} kredit",
+            "creditsDetail": "Ditambahkan ke cadangan",
+            "apps": {
+                "mobile": {
+                    "yearly": "Aplikasi seluler, 1 tahun",
+                    "monthly": "Aplikasi seluler, 1 bulan"
+                },
+                "desktop": {
+                    "yearly": "Aplikasi desktop, 1 tahun",
+                    "monthly": "Aplikasi desktop, 1 bulan"
+                },
+                "pack": {
+                    "yearly": "Aplikasi seluler dan desktop, 1 tahun",
+                    "monthly": "Aplikasi seluler dan desktop, 1 bulan"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone dan Android, dengan merek Anda",
+                "desktop": "Mac, Windows, dan Linux, dengan merek Anda",
+                "pack": "iPhone, Android, Mac, Windows, dan Linux, dengan merek Anda"
+            },
+            "appsSetup": "Bulan pertama, dengan penyiapan",
+            "other": "Pembayaran",
+            "refund": {
+                "plan": "Pengembalian dana: paket",
+                "credits": "Pengembalian dana: kredit",
+                "apps": "Refund: apps",
+                "other": "Pengembalian dana"
+            },
+            "refundDetail": "Kembali ke kartu Anda.",
+            "credited": {
+                "plan": "Nota kredit: paket",
+                "credits": "Nota kredit: kredit",
+                "apps": "Nota kredit: aplikasi",
+                "other": "Nota kredit"
+            },
+            "creditedDetail": "Dipotong dari tagihan berikutnya.",
+            "refused": "Kartu ditolak.",
+            "refusedKeep": "Kartu ditolak. Bayar untuk mempertahankan workspace klien.",
+            "refusedRestart": "Kartu ditolak. Bayar untuk mengaktifkan kembali workspace klien.",
+            "retry": "Kartu ditolak. Dicoba {date}.",
+            "next": "Pembayaran berikutnya",
+            "nextOn": "{date}, {count, plural, other {# workspace klien}}",
+            "nextAfterTrial": "Pembayaran pertama",
+            "nextAfterTrialOn": "{date}, saat uji coba berakhir, kecuali Anda membatalkan sebelumnya",
+            "taxesExcluded": "belum termasuk pajak",
+            "invoice": "Tagihan",
+            "payNow": "Bayar sekarang",
+            "allInStripe": "Semua tagihan di Stripe",
+            "showMore": "Tampilkan lainnya",
+            "status": {
+                "paid": "Lunas",
+                "due": "Jatuh tempo",
+                "failed": "Gagal",
+                "retrying": "Mencoba lagi",
+                "refunded": "Dikembalikan",
+                "partlyRefunded": "Dikembalikan sebagian",
+                "notCharged": "Tidak ditagih",
+                "credited": "Dikreditkan",
+                "upcoming": "Mendatang"
+            },
+            "columns": {
+                "date": "Tanggal",
+                "what": "Keperluan",
+                "card": "Kartu",
+                "status": "Status",
+                "amount": "Jumlah"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} workspace tercapai: naikkan batas untuk terus membeli",
         "limitBadge": "Batas tercapai",
         "onBadge": "Aktif",
-        "afterTrial": "Tersedia setelah pembayaran pertama",
         "once": "Sekali",
         "automatic": "Otomatis"
     },
@@ -1352,8 +1491,6 @@
         "title": "Workspace klien",
         "description": "Semua membayar harga sesuai total.",
         "count": "Workspace yang Anda bayar",
-        "fewer": "Kurangi satu workspace",
-        "more": "Tambah satu workspace",
         "floor": "Anda menjalankan {count} workspace: arsipkan beberapa untuk mengurangi.",
         "topUpFloor": "Di bawah {count}, penambahan otomatis akan membelinya lagi.",
         "perWorkspace": "Per workspace",
@@ -1363,7 +1500,6 @@
         "quoting": "Menghitung harga…",
         "quoteFailed": "Harga tidak bisa dihitung. Coba lagi.",
         "unchanged": "Pilih angka lain",
-        "max": "Lebih dari {max}? <call>Hubungi tim kami</call>.",
         "pay": "Bayar {amount}",
         "confirm": "Konfirmasi"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Peninjauan toko"
         },
         "offer": {
-            "title": "{name}, di saku klien Anda",
-            "lead": "Aplikasi Anda di <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac>, dan <windows>Windows</windows>.",
+            "title": "Aplikasi Anda, dengan merek Anda",
+            "lead": "Klien menemukan {name} di App Store dan Google Play, dan memasangnya di komputer.",
             "packs": {
-                "mobile": "Seluler",
-                "desktop": "Desktop",
-                "pack": "Seluler + Desktop"
+                "mobile": "Aplikasi seluler",
+                "desktop": "Aplikasi desktop",
+                "pack": "Aplikasi seluler + desktop"
             },
             "perYear": "/ tahun",
             "perMonth": "/ bulan",
@@ -2204,10 +2340,6 @@
             "buy": "Beli",
             "ask": "Tanya kami",
             "asked": "Permintaan terkirim",
-            "store": {
-                "where": "App Store",
-                "get": "Dapatkan"
-            },
             "choose": "Pilih aplikasi",
             "included": {
                 "ios": "Aplikasi iPhone, di App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Aplikasi Mac",
                 "windows": "Aplikasi Windows",
                 "linux": "Aplikasi Linux"
-            }
+            },
+            "info": "Rerun membuat aplikasi Anda dengan nama, ikon, dan warna dari Merek, lalu mengirimnya ke toko aplikasi. Akun toko milik Anda, atas nama perusahaan: panduan menunjukkan tiap langkah.",
+            "stores": "Tempat klien mendapatkannya",
+            "taxes": "Belum termasuk pajak.",
+            "contact": "Hubungi kami",
+            "contactSubject": "Aplikasi {organization}",
+            "includedTitle": "Isi tiap aplikasi"
+        },
+        "lead": "Klien mendapat aplikasi Anda di ponsel dan komputer, atas nama Anda.",
+        "owned": {
+            "onTheirWay": "Aplikasi Anda sedang disiapkan",
+            "ready": "Aplikasi Anda siap"
+        },
+        "road": {
+            "title": "Dari pembelian ke toko aplikasi",
+            "line": "Yang Anda lakukan dan yang Rerun lakukan, langkah demi langkah.",
+            "choose": {
+                "title": "{step}. Pilih aplikasi Anda",
+                "line": "Bulanan atau tahunan, dibayar di Stripe."
+            },
+            "accounts": {
+                "title": "{step}. Buka akun toko Anda",
+                "line": "Nomor D-U-N-S, akun Apple dan Google Play atas nama perusahaan, lalu undang Rerun. Windows menambah akun penandatanganan. Panduan menunjukkan tiap langkah."
+            },
+            "build": {
+                "title": "{step}. Rerun membuat dan mengirimnya",
+                "line": "Dengan nama, ikon, dan warna yang Anda atur di Merek. Kami mengujinya, lalu mengirimnya ke toko."
+            },
+            "live": {
+                "title": "{step}. Tayang di toko",
+                "line": "Klien memasang {name} dari App Store dan Google Play, atau mengunduhnya di komputer."
+            },
+            "slow": "Apple bisa butuh berminggu-minggu untuk menyetujui perusahaan Anda. Mulai dari nomor D-U-N-S."
         }
     },
     "aiData": {

@@ -21,24 +21,13 @@ import {
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
 import type { SeatsQuote } from '@/ee/services/organization-seats.service'
-import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, type CheckoutReturn, type OrganizationCheckoutSession } from '@/ee/services/organization-signup.service'
-import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 const seatsSchema = z.number().int().min(1).max(1000)
 const autoTopUpChangeSchema = autoTopUpRuleSchema.extend({ enabled: z.boolean() })
-const sessionIdSchema = z.string().min(3).max(200)
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
-const startSchema = z.object({
-    name: z.string().max(200),
-    workspaces: z.coerce.number().pipe(seatsSchema),
-    trial: z.enum(['true', 'false']).transform(value => value === 'true'),
-    color: z.string().max(20).nullable(),
-    icon: z.instanceof(File).nullable(),
-    currency: z.enum(CURRENCIES),
-})
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
 async function attempt<T extends object>(work: () => Promise<T>, fallback: ErrorCode = 'generic'): Promise<Result<T>> {
@@ -50,30 +39,6 @@ async function attempt<T extends object>(work: () => Promise<T>, fallback: Error
         console.error('[organizations] billing action failed', err)
         return failure(fallback)
     }
-}
-
-// --- Signing up -----------------------------------------------------------------------------------
-
-// name, workspaces, trial, currency, and the look picked before paying: color, and `icon` when one was given.
-export async function startOrganizationAction(formData: FormData): Promise<Result<OrganizationCheckoutSession>> {
-    return attempt(async () => {
-        const form = z.instanceof(FormData).parse(formData)
-        const field = (key: string) => form.get(key)
-        const session = await createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null, currency: field('currency') }))
-        await reportRequestConversion(session.adConversion)
-        return session
-    })
-}
-
-export async function acceptOrganizationTermsAction(sessionId: string): Promise<Result> {
-    return attempt(async () => {
-        await acceptOrganizationTerms(sessionIdSchema.parse(sessionId))
-        return {}
-    })
-}
-
-export async function readOrganizationCheckoutAction(sessionId: string): Promise<Result<CheckoutReturn>> {
-    return attempt(() => readOrganizationCheckout(sessionIdSchema.parse(sessionId)))
 }
 
 // --- The console's Billing ------------------------------------------------------------------------

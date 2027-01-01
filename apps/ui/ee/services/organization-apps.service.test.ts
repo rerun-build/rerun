@@ -121,7 +121,7 @@ describe('the Apps tab', () => {
 
 describe('buying the pack', () => {
     it('opens a yearly Checkout on the organization’s customer, back to the Apps tab', async () => {
-        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys' })
+        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', stripe_subscription_id: 'sub_plan' })
         mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.stripe.test/s' })
         expect(await apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).toEqual({ url: 'https://checkout.stripe.test/s' })
         const session = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
@@ -138,7 +138,7 @@ describe('buying the pack', () => {
     })
 
     it('opens a monthly Checkout with the setup billed once and the commitment agreed to', async () => {
-        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys' })
+        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', stripe_subscription_id: 'sub_plan' })
         mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.stripe.test/s' })
         await apps.createAppsPackCheckout(organizationContext(world), 'desktop', 'monthly')
         const session = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
@@ -156,12 +156,14 @@ describe('buying the pack', () => {
     it('is refused to an agency billed by hand, a pack already held and an unknown pack', async () => {
         open()
         await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationBillingManual' })
-        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', apps_pack: 'mobile' })
+        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', stripe_subscription_id: 'sub_plan', apps_pack: 'mobile' })
         await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationAppsPackOwned' })
         await expect(apps.createAppsPackCheckout(organizationContext(world), 'tablet', 'yearly')).rejects.toMatchObject({ code: 'invalidRequest' })
         await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'weekly')).rejects.toMatchObject({ code: 'invalidRequest' })
-        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', apps_pack_subscription_id: 'sub_apps' })
+        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', stripe_subscription_id: 'sub_plan', apps_pack_subscription_id: 'sub_apps' })
         await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationStillSubscribed' })
+        open({ billing: 'stripe' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationPlanNotStarted' })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
 

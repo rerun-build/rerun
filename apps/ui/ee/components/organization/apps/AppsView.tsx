@@ -1,53 +1,68 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import type { Brand } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
+import { useEffect } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
 
-import { Heading, Page } from '../parts'
+import { useHeldBy } from '../frame/WriteGuard'
+import { ConsolePage } from '../page/ConsolePage'
+import type { WriteBlock } from '../types'
 import { AppsOffer, type AppsOfferProps } from './AppsOffer'
+import { AppsRoad } from './AppsRoad'
 import { AppsTracking } from './AppsTracking'
-import { APPS_PAGE_WIDTH, type AppsState } from './types'
+import { isDone, type AppsState } from './types'
 
-type AppsViewProps = { state: AppsState; brand: Brand; brandHref: string } & Pick<AppsOfferProps, 'blockReason' | 'pending' | 'onBuy'>
+type AppsViewProps = { state: AppsState; brand: Brand; brandHref: string; block: WriteBlock | null } & Pick<AppsOfferProps, 'asked' | 'pending' | 'onBuy'>
 
 // Without the pack, the page that sells it; with it, where its apps stand.
-export function AppsView({ state, brand, brandHref, blockReason, pending, onBuy }: AppsViewProps) {
+export function AppsView({ state, brand, brandHref, block, asked, pending, onBuy }: AppsViewProps) {
+    const t = useTranslations('organization.apps')
+    const held = useHeldBy(block)
+    const pack = state.kind === 'owned' ? state.pack : null
+    useEffect(() => track('org_apps_viewed', { pack }), [pack])
+    return (
+        <ConsolePage title={t('title')} lead={t('lead')}>
+            {state.kind === 'owned' ? (
+                <OwnedApps state={state} brand={brand} brandHref={brandHref} />
+            ) : (
+                <>
+                    <AppsOffer brand={brand} manual={state.manual} asked={asked} held={held} pending={pending} onBuy={onBuy} />
+                    <AppsRoad name={brand.name} />
+                </>
+            )}
+        </ConsolePage>
+    )
+}
+
+function OwnedApps({ state: { pack, steps, apps, usage, setupEmail, renewsAt, endsAt }, brand, brandHref }: { state: Extract<AppsState, { kind: 'owned' }>; brand: Brand; brandHref: string }) {
     const t = useTranslations('organization.apps')
     const locale = useLocale()
-    if (state.kind === 'offer') return <AppsOffer brand={brand} manual={state.manual} blockReason={blockReason} pending={pending} onBuy={onBuy} />
     return (
-        <Page width={APPS_PAGE_WIDTH}>
-            <div className="space-y-10">
-                <Heading
-                    title={t('title')}
-                    meta={
-                        <span className="flex flex-wrap items-center gap-2">
-                            <Badge size="xs" tone="brand">
-                                {t(`offer.packs.${state.pack}`)}
-                            </Badge>
-                            {state.endsAt ? t('ends', { date: longDate(state.endsAt, locale) }) : state.renewsAt && t('renews', { date: longDate(state.renewsAt, locale) })}
-                        </span>
-                    }
-                />
-                <AppsTracking brand={brand} brandHref={brandHref} pack={state.pack} steps={state.steps} apps={state.apps} usage={state.usage} setupEmail={state.setupEmail} />
-            </div>
-        </Page>
+        <PanelSection
+            label={t(steps.every(isDone) ? 'owned.ready' : 'owned.onTheirWay')}
+            description={endsAt ? t('ends', { date: longDate(endsAt, locale) }) : renewsAt && t('renews', { date: longDate(renewsAt, locale) })}
+            aside={
+                <Badge size="sm" tone="brand" glow={false}>
+                    {t(`offer.packs.${pack}`)}
+                </Badge>
+            }
+            className="gap-6"
+        >
+            <AppsTracking brand={brand} brandHref={brandHref} pack={pack} steps={steps} apps={apps} usage={usage} setupEmail={setupEmail} />
+        </PanelSection>
     )
 }
 
 export function AppsSkeleton() {
     const t = useTranslations('organization.apps')
     return (
-        <Page width={APPS_PAGE_WIDTH}>
-            <div className="space-y-8">
-                <Heading title={t('title')} />
-                <Skeleton className="h-[480px] rounded-3xl" />
-                <Skeleton className="h-72 rounded-3xl" />
-            </div>
-        </Page>
+        <ConsolePage title={t('title')} lead={t('lead')}>
+            <Skeleton className="h-[42rem] rounded-3xl" />
+        </ConsolePage>
     )
 }

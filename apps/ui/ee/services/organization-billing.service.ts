@@ -15,6 +15,7 @@ import {
     ENDED_SUBSCRIPTION_STATUSES,
     isHeldByRerun,
     isOrganizationSubscription,
+    isPlanNotStarted,
     isUnpaidTrial,
     organizationBillingStatus,
     organizationCheckoutMetadata,
@@ -85,7 +86,10 @@ async function keepInStep(supabase: Client, organization: BillingRow, subscripti
     if (converting) await reportWhiteLabelTrial('white_label_trial_converted', organization.id, subscription)
     const failed = failedFirstInvoice(subscription, trial)
     if (failed && !organization.ended_at) await reportWhiteLabelTrial('white_label_trial_failed', organization.id, subscription)
-    if (ENDED_SUBSCRIPTION_STATUSES.includes(subscription.status) || failed) await endOrganization(supabase, organization)
+    if (ENDED_SUBSCRIPTION_STATUSES.includes(subscription.status)) await endOrganization(supabase, organization)
+    // Its failed invoice tells its owners how to come back: saying it is over would send them to a second
+    // subscription.
+    else if (failed) await endOrganization(supabase, organization, { tell: false })
     else if (subscription.status === 'active' && organization.ended_at) await reopenOrganization(supabase, organization)
 }
 
@@ -121,7 +125,7 @@ export async function endOrganizationSubscription(subscription: Stripe.Subscript
 
 // Its workspaces stop and their machines are archived; 90 days later everything goes (30 for a trial never paid). Once: the date
 // it ended is what the deletion counts from, and a replay must not push it back.
-async function endOrganization(supabase: Client, organization: BillingRow): Promise<void> {
+async function endOrganization(supabase: Client, organization: BillingRow, { tell = true }: { tell?: boolean } = {}): Promise<void> {
     if (organization.ended_at) return
     const { data: claimed, error } = await supabase
         .from('organizations')
@@ -132,7 +136,7 @@ async function endOrganization(supabase: Client, organization: BillingRow): Prom
     if (error) throw new Error(error.message)
     if (!claimed?.length) return
     if (organization.status === 'active') await suspendOrganization(supabase, organization.id, 'billing')
-    await noticeOrganizationSuspended(supabase, organization.id).catch(err => console.error('[organizations] the suspension email did not leave', organization.id, err))
+    if (tell) await noticeOrganizationSuspended(supabase, organization.id).catch(err => console.error('[organizations] the suspension email did not leave', organization.id, err))
 }
 
 // The invoice Stripe gave up on was paid after all: only an organization the billing suspended comes
@@ -160,7 +164,7 @@ export async function recordOrganizationInvoice(invoice: Stripe.Invoice, outcome
     if (!organization) return true
     await keepInStep(supabase, organization, subscription)
     if (outcome === 'failed' && invoice.attempt_count <= 1) {
-        await noticeOrganizationPaymentFailed(supabase, organization.id, { amountDueCents: invoice.amount_due, currency: invoice.currency, hostedUrl: invoice.hosted_invoice_url ?? null })
+        await noticeOrganizationPaymentFailed(supabase, organization.id, { first: failedFirstInvoice(subscription, organization), amountDueCents: invoice.amount_due, currency: invoice.currency, hostedUrl: invoice.hosted_invoice_url ?? null })
     }
     return true
 }
@@ -198,6 +202,8 @@ export type OrganizationBilling =
           // A lower count asked for, in force once the month paid is over.
           scheduledSeats: { seats: number; date: string } | null
           autoTopUp: AutoTopUp
+          // Stripe's page of the invoice left to pay, for a payment that failed.
+          invoiceUrl: string | null
           // Rerun's team suspended it: subscribing again would not bring it back.
           heldByRerun?: boolean
           card: SavedCard | null
@@ -206,22 +212,22 @@ export type OrganizationBilling =
 // The card, the workspaces the subscription bills (during the trial the organization holds fewer than
 // that, so the row does not say it), the grid of its price and what holds its currency. Without a
 // subscription, a new one would be on the formula.
-type BilledSubscription = { card: SavedCard | null; seats: number | null; tiers: WhiteLabelStripeTier[] | null; pendingCurrency: PendingCurrencyChange | null; currencyLock: CurrencyLock | null }
+type BilledSubscription = { card: SavedCard | null; seats: number | null; tiers: WhiteLabelStripeTier[] | null; pendingCurrency: PendingCurrencyChange | null; currencyLock: CurrencyLock | null; invoiceUrl: string | null }
 
 async function subscriptionOf(row: BillingRow, currency: Currency): Promise<BilledSubscription> {
     const customerId = row.stripe_customer_id
-    const unread: BilledSubscription = { card: null, seats: null, tiers: null, pendingCurrency: null, currencyLock: 'pending' }
+    const unread: BilledSubscription = { card: null, seats: null, tiers: null, pendingCurrency: null, currencyLock: 'pending', invoiceUrl: null }
     if (!row.stripe_subscription_id || !customerId) return { ...unread, tiers: whiteLabelStripeTiers(currency) }
     let subscription: Stripe.Subscription
     try {
-        subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['default_payment_method', 'items.data.price.tiers', ...CURRENCY_LOCK_EXPAND] })
+        subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['default_payment_method', 'items.data.price.tiers', 'latest_invoice', ...CURRENCY_LOCK_EXPAND] })
     } catch (err) {
         console.error('[organizations] could not read the subscription of an organization', row.id, err)
         return unread
     }
     const item = seatItemOf(subscription)
     const [card, tiers, lock] = await Promise.all([savedCard(subscription.default_payment_method) ?? customerCard(row.id, customerId), priceTiersOf(item, currency), organizationCurrencyLock(row, subscription)])
-    return { seats: item?.quantity ?? null, card, tiers, pendingCurrency: pendingCurrencyChange(subscription), currencyLock: lock }
+    return { seats: item?.quantity ?? null, card, tiers, pendingCurrency: pendingCurrencyChange(subscription), currencyLock: lock, invoiceUrl: openInvoiceUrl(subscription.latest_invoice) }
 }
 
 // A lower count waiting for the end of the month would be paid for as if it had started.
@@ -233,6 +239,10 @@ async function organizationCurrencyLock(row: Pick<BillingRow, 'id' | 'scheduled_
         reportBestEffortFailure(err, 'organizations.currency-lock', { organizationId: row.id })
         return 'pending'
     }
+}
+
+function openInvoiceUrl(invoice: Stripe.Subscription['latest_invoice']): string | null {
+    return invoice && typeof invoice === 'object' && invoice.status === 'open' ? (invoice.hosted_invoice_url ?? null) : null
 }
 
 async function customerCard(organizationId: string, customerId: string): Promise<SavedCard | null> {
@@ -249,17 +259,21 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') return { mode: 'manual' }
     // Over, it is sold again: in the currency of the person who looks, unless its apps still hold another one.
-    const held = row.ended_at && row.stripe_customer_id ? await billedCurrency(row.stripe_customer_id) : null
-    const currency = row.ended_at ? (held ?? (await requestCurrency())) : currencyOf(row.billing_currency)
-    const [activeWorkspaces, { card, seats: billedSeats, tiers, pendingCurrency, currencyLock: lock }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row, currency), proAppsMonthlyCents(supabase, row.id, currency), machinesMonthlyCents(supabase, row.id, currency)])
+    const heldCurrency = row.ended_at && row.stripe_customer_id ? await billedCurrency(row.stripe_customer_id) : null
+    const currency = row.ended_at ? (heldCurrency ?? (await requestCurrency())) : currencyOf(row.billing_currency)
+    const [activeWorkspaces, { card, seats: billedSeats, tiers, invoiceUrl, pendingCurrency, currencyLock: lock }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row, currency), proAppsMonthlyCents(supabase, row.id, currency), machinesMonthlyCents(supabase, row.id, currency)])
     const trialing = row.subscription_status === 'trialing'
-    const seats = trialing ? (billedSeats ?? row.max_workspaces) : row.max_workspaces
+    const status = organizationBillingStatus(row)
+    // Until its first payment an organization holds fewer workspaces than its subscription bills, and none
+    // before its trial: the price is said for what it will pay.
+    const held = isUnpaidTrial(row) ? (billedSeats ?? row.max_workspaces) : row.max_workspaces
+    const seats = status === 'notStarted' ? WHITE_LABEL_MIN_WORKSPACES : held
     return {
         mode: 'stripe',
-        status: organizationBillingStatus({ subscriptionStatus: row.subscription_status, cancelAt: row.cancel_at, endedAt: row.ended_at }),
+        status,
         currency,
         pendingCurrency: row.ended_at ? null : pendingCurrency,
-        currencyLock: row.ended_at ? (held && 'otherSubscription') : lock,
+        currencyLock: row.ended_at ? (heldCurrency && 'otherSubscription') : lock,
         seats,
         activeWorkspaces,
         workspaceCents: tiers ? tieredWorkspaceCents(tiers, seats) : null,
@@ -274,6 +288,7 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
         deletionAt: row.ended_at ? deletionDayOf(row.ended_at, row.deletion_notice_at, retentionDaysOf(row)).toISOString() : null,
         scheduledSeats: row.scheduled_seats !== null && row.current_period_end ? { seats: row.scheduled_seats, date: row.current_period_end } : null,
         autoTopUp: autoTopUpOf(row, seats),
+        invoiceUrl,
         heldByRerun: isHeldByRerun(row),
         card,
     }
@@ -388,6 +403,10 @@ export async function createOrganizationRenewalCheckout(ctx: OrganizationContext
     const { supabase, organization, userId } = ctx
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
+    if (isPlanNotStarted(row)) throw new AppError('organizationPlanNotStarted')
+    // Stripe still tries the card: paying that invoice brings everything back, a second subscription would
+    // bill twice.
+    if (organizationBillingStatus(row) === 'paymentDue') throw new AppError('organizationInvoiceDue')
     if (!row.ended_at) throw new AppError('organizationStillSubscribed')
     if (isHeldByRerun(row)) throw new AppError('organizationSuspended')
     const activeWorkspaces = await countActiveWorkspaces(supabase, row.id)
@@ -398,7 +417,7 @@ export async function createOrganizationRenewalCheckout(ctx: OrganizationContext
     // renewal. A line of Checkout carries no metadata: the seats and the add-ons are told apart by their price.
     const [proApps, machines] = await Promise.all([proAppSlotsOf(supabase, row.id), machineCountsOf(supabase, row.id)])
     const addOnLines = [...proAppItemsFor(proApps), ...machineItemsFor(machines)].filter(item => item.quantity > 0).map(({ price, quantity }) => ({ price: price(), quantity }))
-    const metadata = organizationCheckoutMetadata({ userId, name: row.name, slug: organization.slug, workspaces, termsVersion: WHITE_LABEL_TERMS_VERSION, locale: await requestLocale(), organizationId: row.id, color: null, iconUrl: null })
+    const metadata = organizationCheckoutMetadata({ userId, name: row.name, slug: organization.slug, workspaces, termsVersion: WHITE_LABEL_TERMS_VERSION, locale: await requestLocale(), organizationId: row.id, starts: false, color: null, iconUrl: null })
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',

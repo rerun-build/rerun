@@ -358,7 +358,7 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
 
     const { error } = await supabase
         .from('workspaces')
-        .update<WorkspaceUpdate>({ organization_id: null, organization_archived_at: null, plan: BASE_PLAN_SLUG, ...baseLimitsToColumns(), rerun_budget_micros: 0, subscription_status: 'canceled' })
+        .update<WorkspaceUpdate>({ organization_id: null, access_profile_id: null, ai_profile_id: null, organization_archived_at: null, plan: BASE_PLAN_SLUG, ...baseLimitsToColumns(), rerun_budget_micros: 0, subscription_status: 'canceled' })
         .eq('id', workspaceId)
         .eq('organization_id', organization.id)
     if (error) throw new Error(error.message)

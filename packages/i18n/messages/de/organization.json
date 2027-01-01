@@ -1265,16 +1265,15 @@
     },
     "billing": {
         "title": "Abrechnung",
-        "plan": "White Label",
-        "payment": "Zahlung",
         "status": {
             "active": "Aktiv",
             "trialing": "Kostenloser Test",
             "past_due": "Zahlung fällig",
             "canceling": "Gekündigt",
-            "ended": "Beendet"
+            "ended": "Beendet",
+            "notStarted": "Nicht gestartet",
+            "paymentDue": "Zahlung fällig"
         },
-        "seats": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
         "places": "{running, plural, =0 {Noch keiner aktiv} one {# aktiv} other {# aktiv}}, archivierte nicht mitgezählt · {left, plural, =0 {keiner frei} other {# frei}}",
         "change": "Ändern",
         "scheduled": "{count, plural, one {# Workspace} other {# Workspaces}} ab {date}",
@@ -1290,15 +1289,11 @@
         "cancelingTrialHint": "Es wird nichts abgebucht. Dein Kunden-Workspace wird an diesem Tag gestoppt und 30 Tage später gelöscht.",
         "payNowLead": "{count, plural, one {Öffne heute deinen # Kunden-Workspace} other {Öffne heute deine # Kunden-Workspaces}}, ohne das Ende des Tests abzuwarten.",
         "payNow": "Jetzt bezahlen",
-        "pastDue": "Deine letzte Zahlung ist fehlgeschlagen",
         "endsOn": "Endet am {date}",
         "deletedOn": "Gelöscht am {date}",
         "cancelHint": "Zum Kündigen öffne Karte und Rechnungen. Deine Kunden behalten den Zugriff bis zum Ende des bezahlten Monats.",
         "cancelingHint": "Deine Kunden-Workspaces werden an diesem Tag gestoppt und 90 Tage später gelöscht.",
         "endedHint": "Deine Kunden-Workspaces sind bis zu diesem Tag gestoppt und archiviert.",
-        "pastDueHint": "Wir versuchen es in den nächsten Tagen erneut. Aktualisiere deine Karte, damit deine Kunden-Workspaces weiterlaufen.",
-        "settleFirst": "Begleiche zuerst die fehlgeschlagene Zahlung",
-        "endedFirst": "Schließe zuerst ein neues Abo ab",
         "card": "{cardBrand} mit Endung {last4}",
         "noCard": "Keine Karte hinterlegt",
         "portalHint": "Deine Karte, deine Rechnungen, deine Rechnungsdaten und die Kündigung.",
@@ -1310,6 +1305,151 @@
         "manual": {
             "title": "Abrechnung durch unser Team",
             "description": "Deine Organisation wird von unserem Team in Rechnung gestellt. Schreib an <email></email>, um deinen Tarif zu ändern."
+        },
+        "lead": "Dein White-Label-Tarif und die Karte, mit der er bezahlt wird.",
+        "daysLeft": "{days, plural, =0 {Endet heute} one {Noch # Tag} other {Noch # Tage}}",
+        "band": {
+            "name": "White Label",
+            "trial": "Kostenlos bis {date}, danach {amount} pro Monat",
+            "trialUntil": "Kostenlos bis {date}",
+            "ended": "Dein Tarif ist beendet. Deine Kunden-Workspaces sind gestoppt.",
+            "paymentDue": "Deine Kunden-Workspaces sind gestoppt, bis deine erste Zahlung durchgeht.",
+            "notStarted": "Noch kein Tarif, nichts zu bezahlen."
+        },
+        "sheet": {
+            "first": "Deine erste Rechnung",
+            "next": "Deine nächste Rechnung",
+            "none": "Keine anstehende Rechnung",
+            "chargedTo": "Am {date} von {card} abgebucht.",
+            "charged": "Am {date} abgebucht.",
+            "retried": "Wir versuchen {card} erneut.",
+            "retriedNoCard": "Wir versuchen deine Karte erneut.",
+            "refused": "Deine Karte wurde abgelehnt.",
+            "workspaces": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
+            "each": "je {amount}",
+            "proApps": "Pro-Apps",
+            "machines": "Größere Maschinen",
+            "total": "Pro Monat, ohne Steuern",
+            "taxes": "Etwaige Steuern hängen von deiner Rechnungsadresse ab."
+        },
+        "notStarted": {
+            "title": "Dein Tarif startet mit deinem ersten Kunden",
+            "line": "Dann wählst du die Zahl deiner Workspaces und fügst deine Karte hinzu. Bis dahin wird nichts abgebucht.",
+            "action": "Ersten Kunden einrichten"
+        },
+        "tiles": {
+            "workspaces": "Kunden-Workspaces",
+            "open": "{open} von {total}",
+            "openLabel": "offen",
+            "card": "Deine Karte",
+            "trialLine": "{running, plural, =0 {Noch keiner läuft} one {# läuft} other {# laufen}}. {waiting, plural, one {# weiterer öffnet} other {# weitere öffnen}} am {date}, wenn dein Tarif startet. Jetzt bezahlen, um sie heute zu öffnen. Archivierte Workspaces zählen nicht.",
+            "expires": "Läuft am {date} ab"
+        },
+        "tasks": {
+            "past_due": {
+                "title": "Zahlung fehlgeschlagen",
+                "line": "Deine Kunden-Workspaces laufen weiter, während wir deine Karte erneut versuchen. Scheitern alle Versuche, endet dein Tarif und sie werden gestoppt."
+            },
+            "ended": {
+                "title": "Dein Tarif ist beendet",
+                "line": "Deine Kunden-Workspaces sind gestoppt. Am {date} wird alles gelöscht."
+            }
+        },
+        "locked": {
+            "past_due": "Bezahle zuerst die fehlgeschlagene Rechnung, dann ändere die Zahl der Workspaces.",
+            "paymentDue": "Bezahle zuerst deine erste Rechnung, dann ändere die Zahl der Workspaces.",
+            "ended": "Schließe zuerst wieder ein Abo ab. Dann ändere die Zahl der Workspaces."
+        },
+        "history": {
+            "title": "Zahlungsverlauf",
+            "line": "Jede Zahlung deiner Organisation: Tarif, Zusatzoptionen, Guthaben und Apps. Beträge wie abgebucht, mit Steuern.",
+            "empty": "Deine Zahlungen erscheinen hier.",
+            "plan": "Tarif {month}",
+            "planDetail": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
+            "planApps": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Pro-Apps",
+            "planMachines": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, größere Maschinen",
+            "planAppsMachines": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Pro-Apps und größere Maschinen",
+            "trialStart": "Kostenloser Test gestartet",
+            "trialStartDetail": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} für {days, plural, one {# Tag} other {# Tage}}. Nichts abgebucht.",
+            "firstMonth": "Erster Monat deines Tarifs",
+            "firstMonthDetail": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, vom {from} bis {to}",
+            "addOns": "{addOns} hinzugefügt",
+            "addOnsDetail": "Für den Rest des Monats berechnet",
+            "addOn": {
+                "workspaces": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
+                "app": "{count, plural, one {# {app}-Konto} other {# {app}-Konten}}",
+                "machine": "{count, plural, one {# Maschine {size}} other {# Maschinen {size}}}"
+            },
+            "planChange": "Änderung an deinem Tarif",
+            "planChangeDetail": "Für den Rest des Monats angepasst",
+            "credits": "{credits} Credits gekauft",
+            "creditsDetail": "Deiner Reserve gutgeschrieben",
+            "apps": {
+                "mobile": {
+                    "yearly": "Mobile Apps, 1 Jahr",
+                    "monthly": "Mobile Apps, 1 Monat"
+                },
+                "desktop": {
+                    "yearly": "Desktop-Apps, 1 Jahr",
+                    "monthly": "Desktop-Apps, 1 Monat"
+                },
+                "pack": {
+                    "yearly": "Mobile und Desktop-Apps, 1 Jahr",
+                    "monthly": "Mobile und Desktop-Apps, 1 Monat"
+                }
+            },
+            "appsDetail": {
+                "mobile": "iPhone und Android, unter deiner Marke",
+                "desktop": "Mac, Windows und Linux, unter deiner Marke",
+                "pack": "iPhone, Android, Mac, Windows und Linux, unter deiner Marke"
+            },
+            "appsSetup": "Erster Monat, mit Einrichtung",
+            "other": "Zahlung",
+            "refund": {
+                "plan": "Erstattung: Tarif",
+                "credits": "Erstattung: Guthaben",
+                "apps": "Erstattung: Apps",
+                "other": "Erstattung"
+            },
+            "refundDetail": "Zurück auf deine Karte.",
+            "credited": {
+                "plan": "Gutschrift: Tarif",
+                "credits": "Gutschrift: Guthaben",
+                "apps": "Gutschrift: Apps",
+                "other": "Gutschrift"
+            },
+            "creditedDetail": "Von nächster Rechnung ab.",
+            "refused": "Karte abgelehnt.",
+            "refusedKeep": "Karte abgelehnt. Bezahle, um deine Kunden-Workspaces zu behalten.",
+            "refusedRestart": "Karte abgelehnt. Bezahle, um deine Kunden-Workspaces zurückzuholen.",
+            "retry": "Karte abgelehnt. Nächster Versuch am {date}.",
+            "next": "Nächste Zahlung",
+            "nextOn": "{date}, {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
+            "nextAfterTrial": "Erste Zahlung",
+            "nextAfterTrialOn": "{date}, wenn dein Test endet, außer du kündigst vorher",
+            "taxesExcluded": "ohne Steuern",
+            "invoice": "Rechnung",
+            "payNow": "Jetzt bezahlen",
+            "allInStripe": "Alle Rechnungen in Stripe",
+            "showMore": "Mehr anzeigen",
+            "status": {
+                "paid": "Bezahlt",
+                "due": "Offen",
+                "failed": "Fehlgeschlagen",
+                "retrying": "Neuer Versuch",
+                "refunded": "Erstattet",
+                "partlyRefunded": "Teilweise erstattet",
+                "notCharged": "Nicht abgebucht",
+                "credited": "Gutgeschrieben",
+                "upcoming": "Anstehend"
+            },
+            "columns": {
+                "date": "Datum",
+                "what": "Wofür",
+                "card": "Karte",
+                "status": "Status",
+                "amount": "Betrag"
+            }
         }
     },
     "autoTopUp": {
@@ -1339,7 +1479,6 @@
         "limit": "{max} Workspaces erreicht: Limit erhöhen, um weiter zu kaufen",
         "limitBadge": "Limit erreicht",
         "onBadge": "Aktiv",
-        "afterTrial": "Verfügbar nach deiner ersten Zahlung",
         "once": "Einmalig",
         "automatic": "Automatisch"
     },
@@ -1352,8 +1491,6 @@
         "title": "Kunden-Workspaces",
         "description": "Alle zahlen den Preis, den die Gesamtzahl erreicht.",
         "count": "Workspaces, für die du zahlst",
-        "fewer": "Einen Workspace weniger",
-        "more": "Einen Workspace mehr",
         "floor": "Du betreibst {count} Workspaces: Archiviere einige, um weniger zu zahlen.",
         "topUpFloor": "Unter {count} würde die Auto-Aufstockung sie zurückkaufen.",
         "perWorkspace": "Pro Workspace",
@@ -1363,7 +1500,6 @@
         "quoting": "Preis wird berechnet…",
         "quoteFailed": "Der Preis konnte nicht berechnet werden. Versuche es erneut.",
         "unchanged": "Wähle eine andere Zahl",
-        "max": "Mehr als {max}? <call>Sprich mit unserem Team</call>.",
         "pay": "{amount} bezahlen",
         "confirm": "Bestätigen"
     },
@@ -2184,12 +2320,12 @@
             "submit": "Store-Prüfung"
         },
         "offer": {
-            "title": "{name}, in der Tasche deiner Kunden",
-            "lead": "Deine Apps im <appStore>App Store</appStore>, bei <googlePlay>Google Play</googlePlay>, für <mac>Mac</mac> und <windows>Windows</windows>.",
+            "title": "Deine Apps unter deiner Marke",
+            "lead": "Deine Kunden finden {name} im App Store und bei Google Play und installieren es auf ihrem Computer.",
             "packs": {
-                "mobile": "Mobil",
-                "desktop": "Desktop",
-                "pack": "Mobil + Desktop"
+                "mobile": "Mobile Apps",
+                "desktop": "Desktop-Apps",
+                "pack": "Mobile + Desktop-Apps"
             },
             "perYear": "/ Jahr",
             "perMonth": "/ Monat",
@@ -2204,10 +2340,6 @@
             "buy": "Kaufen",
             "ask": "Frag uns",
             "asked": "Anfrage gesendet",
-            "store": {
-                "where": "App Store",
-                "get": "Laden"
-            },
             "choose": "Wähle deine Apps",
             "included": {
                 "ios": "iPhone-App im App Store",
@@ -2215,7 +2347,39 @@
                 "mac": "Mac-App",
                 "windows": "Windows-App",
                 "linux": "Linux-App"
-            }
+            },
+            "info": "Rerun baut deine Apps mit Name, Icon und Farbe aus Deine Marke und reicht sie bei den Stores ein. Die Store-Konten gehören dir, auf den Namen deiner Firma: Die Anleitung zeigt jeden Schritt.",
+            "stores": "Wo deine Kunden sie bekommen",
+            "taxes": "Ohne Steuern.",
+            "contact": "Kontakt",
+            "contactSubject": "{organization}-Apps",
+            "includedTitle": "Was jede App enthält"
+        },
+        "lead": "Deine Kunden bekommen deine App auf Handy und Computer, unter deinem Namen.",
+        "owned": {
+            "onTheirWay": "Deine Apps sind unterwegs",
+            "ready": "Deine Apps sind bereit"
+        },
+        "road": {
+            "title": "Vom Kauf bis in die Stores",
+            "line": "Was du tust und was Rerun tut, Schritt für Schritt.",
+            "choose": {
+                "title": "{step}. Apps wählen",
+                "line": "Monatlich oder jährlich, über Stripe bezahlt."
+            },
+            "accounts": {
+                "title": "{step}. Store-Konten eröffnen",
+                "line": "Deine D-U-N-S-Nummer, deine Apple- und Google-Play-Konten auf den Namen deiner Firma, dann lade Rerun ein. Windows braucht zusätzlich ein Signaturkonto. Die Anleitung zeigt jeden Schritt."
+            },
+            "build": {
+                "title": "{step}. Rerun baut und reicht sie ein",
+                "line": "Mit Name, Icon und Farbe aus Deine Marke. Wir testen sie und reichen sie bei den Stores ein."
+            },
+            "live": {
+                "title": "{step}. Live in den Stores",
+                "line": "Deine Kunden installieren {name} aus dem App Store und Google Play oder laden es auf ihren Computer."
+            },
+            "slow": "Apple kann Wochen brauchen, um deine Firma zu bestätigen. Beginne mit deiner D-U-N-S-Nummer."
         }
     },
     "aiData": {
