@@ -11,6 +11,7 @@ import { opensToolImages, type AgentConfig } from '../../agents/types.js'
 import type { Provider } from '@rerun/contracts'
 import { openDesktopApp } from '../../desktop/apps.js'
 import { ControlRefusal, captureScreen, click, controlScreen, drag, movePointer, pressKeys, scroll, typeText, type ScreenControl, type Screenshot } from '../../desktop/control.js'
+import { HUMAN_DRIVING, RUN_OVER, SCREEN_TAKEN, handsFree, holdUntilOver, screenIsLent, takeScreen } from '../../desktop/screen-turn.js'
 import { computerAvailable, holdDesktop, humanDriving } from '../../desktop/session.js'
 import { holdBrowser, holdOpenBrowser } from '../../desktop/takeover.js'
 import { withKeyedLock } from '../../lib/lock.js'
@@ -76,55 +77,8 @@ export function runOffersComputer(config: AgentConfig, provider: Provider, model
     return offersComputer(config) && modelSeesImages(provider, model, connection) && opensToolImages(provider, config, false)
 }
 
-// One screen per agent and runs of one agent can overlap (a chat, a schedule, a call from another
-// coworker): the first to touch the screen keeps it until it ends, and the others wait their turn.
-const screenOwners = new Map<string, RunContext>()
-const screenWaiters = new Map<string, Set<() => void>>()
-// Covers a whole scheduled run (one to three minutes), well inside the CLIs' one-hour tool timeout.
-const SCREEN_WAIT_MS = 5 * 60_000
-const SCREEN_TAKEN = 'Another run of this coworker is using the screen right now. Carry on without it, or tell the user to retry once that run is over.'
-const RUN_OVER = 'This run is over: its hands are off the screen.'
-
-function freeScreen(agentId: string): void {
-    screenOwners.delete(agentId)
-    for (const wake of screenWaiters.get(agentId) ?? []) wake()
-}
-
-// True when the screen was released, false when the wait ran out first.
-async function waitForScreen(agentId: string, remainingMs: number, signal: AbortSignal | undefined): Promise<boolean> {
-    const released = new AbortController()
-    const wake = () => released.abort()
-    const waiters = screenWaiters.get(agentId) ?? new Set()
-    waiters.add(wake)
-    screenWaiters.set(agentId, waiters)
-    try {
-        await sleep(remainingMs, undefined, { signal: signal ? AbortSignal.any([signal, released.signal]) : released.signal })
-        return false
-    } catch (err) {
-        if (signal?.aborted || !released.signal.aborted) throw err
-        return true
-    } finally {
-        waiters.delete(wake)
-        if (!waiters.size) screenWaiters.delete(agentId)
-    }
-}
-
-export const agentsOnScreen = (): string[] => [...screenOwners.keys()]
-
-const HUMAN_DRIVING = 'The user is driving your screen right now, so your hands are off it. Wait for them: say what you were about to do and end your turn, or carry on with work that needs no screen.'
 // Short enough that a person who takes the screen mid-sentence is not typed over for long.
 const TYPE_CHUNK = 40
-// A person who clicks once in the screen pauses the agent; only one who stays on it sends it away.
-const HANDS_OFF_WAIT_MS = 30_000
-const HANDS_OFF_POLL_MS = 500
-
-async function handsFree(agentId: string, signal: AbortSignal | undefined): Promise<boolean> {
-    for (let waited = 0; humanDriving(agentId); waited += HANDS_OFF_POLL_MS) {
-        if (waited >= HANDS_OFF_WAIT_MS) return false
-        await sleep(HANDS_OFF_POLL_MS, undefined, { signal })
-    }
-    return true
-}
 
 async function typeUnlessDriven(agentId: string, control: ScreenControl, text: string, signal: AbortSignal | undefined): Promise<void> {
     // By code point: a cut through the two halves of an emoji would type two replacement characters.
@@ -152,7 +106,7 @@ function secretValue(agent: RunContext['agent'], name: string): string {
 }
 
 // Some models fill every field of the call, so a secret next to a text is filler unless it names a variable.
-function textToType(agent: RunContext['agent'], input: ScreenAction): string {
+export function textToType(agent: RunContext['agent'], input: Pick<ScreenAction, 'action' | 'text' | 'secret'>): string {
     if (!input.secret) return need(input.text, 'text', input.action)
     if (input.text) {
         if (Object.hasOwn(agentVariables(agent), variableName(input.secret))) throw new ControlRefusal(TEXT_AND_SECRET)
@@ -229,11 +183,7 @@ export function computerTools(ctx: RunContext): { tools: ToolSet; release: () =>
     let keptStretch = 0
     let released = false
 
-    // Nothing calls `release` a second time: what a call still in flight takes after it goes back at once.
-    const holdUntilRelease = (...holds: Array<() => void>): void => {
-        if (released) for (const release of holds) release()
-        else releases.push(...holds)
-    }
+    const holdUntilRelease = holdUntilOver(releases, () => released)
 
     // Codex's bridge carries text only, and Codex reads a picture from a file with a tool of its
     // own. Every other provider gets the picture attached by the run, under the id returned here.
@@ -255,29 +205,12 @@ export function computerTools(ctx: RunContext): { tools: ToolSet; release: () =>
     const removeScreens = () => rm(screensDir, { recursive: true, force: true }).catch(() => {})
     const dropScreens = () => void removeScreens()
 
-    // The check and the claim run with no await between them, so two runs woken by the same release
-    // cannot both take the screen.
-    const takeScreen = async (signal: AbortSignal | undefined): Promise<boolean> => {
-        const deadline = Date.now() + SCREEN_WAIT_MS
-        for (;;) {
-            if (released) return false
-            const owner = screenOwners.get(id)
-            if (owner === ctx) return true
-            if (!owner) {
-                screenOwners.set(id, ctx)
-                // A browser already on the screen (handed back after a sign-in) is what the run looks at.
-                holdUntilRelease(holdDesktop(id), holdOpenBrowser(id), () => {
-                    if (screenOwners.get(id) === ctx) freeScreen(id)
-                })
-                return true
-            }
-            const remainingMs = deadline - Date.now()
-            if (remainingMs <= 0 || !(await waitForScreen(id, remainingMs, signal))) return false
-        }
-    }
+    // A browser already on the screen (handed back after a sign-in) is what the run looks at.
+    const takeTurn = (signal: AbortSignal | undefined) => takeScreen(id, ctx, { signal, isOver: () => released, onTaken: free => holdUntilRelease(holdDesktop(id), holdOpenBrowser(id), free) })
 
     const claimScreen = async (signal: AbortSignal | undefined): Promise<Refused | null> => {
-        if (!(await takeScreen(signal))) return refused(released ? RUN_OVER : SCREEN_TAKEN)
+        if (screenIsLent(id)) return refused(HUMAN_DRIVING)
+        if (!(await takeTurn(signal))) return refused(released ? RUN_OVER : SCREEN_TAKEN)
         if (humanDriving(id)) return refused(HUMAN_DRIVING)
         const noneLeft = budget.take()
         return noneLeft && refused(noScreenshotLeft(noneLeft, budget))

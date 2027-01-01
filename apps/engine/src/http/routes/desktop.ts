@@ -5,7 +5,7 @@ import { openDesktopApp } from '../../desktop/apps.js'
 import { desktopAvailable, ensureDesktop, runningDesktops } from '../../desktop/session.js'
 import { activeTakeovers, finishTakeover, handBackTakeover, startTakeover } from '../../desktop/takeover.js'
 import { notFound } from '../../lib/errors.js'
-import { agentsOnScreen } from '../../tools/builtin/computer.js'
+import { agentsOnScreen } from '../../desktop/screen-turn.js'
 
 function status(): DesktopStatus {
     const takeovers = new Set(activeTakeovers())

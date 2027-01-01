@@ -6,7 +6,7 @@ import { PAGES_DIR } from '../tools/builtin/page-file.js'
 
 export type UntrustedSourceOf = (toolName: string, input?: unknown) => UntrustedSource | null
 
-const WEB_TOOLS = new Set(['web_fetch', 'web_search', 'browser_navigate', 'api_request'])
+const WEB_TOOLS = new Set(['web_fetch', 'web_search', 'browser_navigate', 'browser_read_fields', 'browser_fill', 'task_run', 'api_request'])
 // A tool the CLI relay names `mcp__<server>__<tool>` comes from that server.
 const RELAYED_MCP = /^mcp__(.+?)__/
 // The tools that read the files of a workspace, its own or, for the Chief of Staff, a coworker's.

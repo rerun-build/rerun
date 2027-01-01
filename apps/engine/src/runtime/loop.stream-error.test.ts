@@ -36,7 +36,7 @@ const { getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { getRun } = await import('../db/repos/runs.js')
 const { createConnection } = await import('../connections/store.js')
-const { agentsOnScreen } = await import('../tools/builtin/computer.js')
+const { agentsOnScreen } = await import('../desktop/screen-turn.js')
 const { runAgent } = await import('./loop.js')
 
 const id = 'streamerroragent'

@@ -22,6 +22,7 @@ import { teamTools } from './builtin/team.js'
 import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
+import { pageFieldTools } from './builtin/page-fields.js'
 import { visionTools } from './builtin/vision.js'
 import { computerTools, runOffersComputer } from './builtin/computer.js'
 import { endRunScreenSessions } from '../remote/screen-sessions.js'
@@ -248,6 +249,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))
     if (cfg.browser) add('browser', browserTools(ctx))
     if (offersTakeover(config)) add('browser', requestTakeoverTool(ctx))
+    const pageFields = offersTakeover(config) ? pageFieldTools(ctx) : null
+    if (pageFields) add('browser', pageFields.tools)
     if (cfg.vision) add('vision', visionTools(ctx))
     const computer = runOffersComputer(config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
     if (computer) add('computer', computer.tools)
@@ -377,6 +380,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         // open: closing it here would break a run another agent still has in flight.
         close: async () => {
             computer?.release()
+            pageFields?.release()
             endRunScreenSessions(ctx)
             closeAgentDb(ctx.agent.id)
         },

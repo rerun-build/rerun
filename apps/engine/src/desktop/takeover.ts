@@ -205,6 +205,9 @@ export function joinableBrowser(agentId: string): Promise<BrowserContext | null>
     )
 }
 
+// Someone is at work in the window: its fifteen minutes start over.
+export const keepTakeoverOpen = (agentId: string): void => active.get(agentId)?.rearmExpiry()
+
 export const activeTakeovers = (): string[] => [...active.keys()]
 
 // The windows an engine restart would take from someone: a run working in it, or a person who asked

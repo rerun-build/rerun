@@ -16,6 +16,7 @@ import { withKeyedLock } from '../../lib/lock.js'
 import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
 import { EngineAddressError, WORKSPACE_PREVIEW_ORIGIN, assertOpenableUrl, isEngineAddress, isLoopbackSpelling, isWorkspacePreview } from '../url.js'
 import type { RunContext } from '../../runtime/context.js'
+import { HUMAN_DRIVING, screenIsLent } from '../../desktop/screen-turn.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
 import { pageExcerpt } from './page-excerpt.js'
@@ -141,7 +142,7 @@ function opensPageOfTab(request: PageRequest): boolean {
 
 // Null when the coworker may open the url: no list, a site of the list, an app or a file of its own
 // machine, or a page that is not on the web (about:blank, an extension).
-function outsideAllowedSites(allowedSites: readonly string[], url: string): string | null {
+export function outsideAllowedSites(allowedSites: readonly string[], url: string): string | null {
     if (allowedSites.length === 0 || !isHttpUrl(url) || isOnTheMachine(url)) return null
     const { hostname } = new URL(url)
     if (siteAllows(allowedSites, hostname)) return null
@@ -469,8 +470,8 @@ async function workspacePreviewUrl(agentId: string, path: string): Promise<strin
     }
 }
 
-const originOf = (url: string): string | null => (URL.canParse(url) ? new URL(url).origin : null)
-const withoutHash = (url: string): string => Object.assign(new URL(url), { hash: '' }).href
+export const originOf = (url: string): string | null => (URL.canParse(url) ? new URL(url).origin : null)
+export const withoutHash = (url: string): string => Object.assign(new URL(url), { hash: '' }).href
 
 // The tab stays open and loads everything: it is on the screen the agent and a person look at. A tab
 // already on the site is reused rather than doubled: a second WhatsApp Web tab takes the session from
@@ -523,6 +524,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                     const outside = outsideAllowedSites(allowedSites, visit.url)
                     if (outside) return refusedVisit(outside)
                     const fresh = visit.freshSession ?? ctx.agent.config.browserFreshSession ?? false
+                    if (!fresh && screenIsLent(id)) return refusedVisit(HUMAN_DRIVING)
                     // Nothing is awaited when there is no window to join, so the lock below is
                     // taken before a session opening right now can take it and be missed.
                     const joining = fresh ? null : joinableBrowser(id)
