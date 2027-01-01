@@ -12,9 +12,12 @@ import { getRunAction } from '@/app/api/_actions/agent.actions'
 import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useCan } from '@/hooks/useCan'
+import { useSessionRows } from '@/hooks/useSessionRows'
 import { readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useEngineConversation, type EngineConversationTransport, type RefusedSend } from '@/hooks/useEngineConversation'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
+import { readUntilAnswered } from '@/lib/reads/read-until-answered'
 import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isSubscriptionEntitled, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -84,6 +87,13 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     // behind it follows it, as in a coworker's chat.
     const [sentRunOf, setSentRunOf] = useState<{ sessionId: string; runId: string } | null>(null)
     const sentRunId = sentRunOf?.sessionId === sessionId ? sentRunOf.runId : null
+    // The last run this tab streamed or followed: the engine may still name it a moment after its stream ended.
+    const lastRun = useRef<string | null>(null)
+    useEffect(() => {
+        if (activeRunId) lastRun.current = activeRunId
+    }, [activeRunId])
+    // The last run followed because another device started it.
+    const runElsewhere = useRef<string | null>(null)
     const transport = useMemo<EngineConversationTransport>(
         () => ({
             api: ENGINE_ROUTE,
@@ -151,6 +161,8 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
         // so what the browser makes of it goes nowhere.
         onData: part => {
             if (part.type !== FOREMAN_INTENT_PART) return
+            // Asked from another device: this board stays where its person left it.
+            if (runElsewhere.current && runElsewhere.current === useForemanStore.getState().engineRunId) return
             const { tool, input } = part.data as ForemanIntent
             if (isForemanClientTool(tool)) runForemanClientTool(tool, input, gates.current)
         },
@@ -207,19 +219,25 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
         return pending?.toolCallId === dismissedCallId ? null : pending
     }, [messages, status, dismissedCallId])
 
+    // Bumped by a stop, which ends the following of a run whose stream is not open yet.
+    const stops = useRef(0)
+
     // A run already in flight when the column reopens. A thread left meanwhile stops there: resuming
     // would pick up the run the store holds for the one on screen now, and its transcript would land in it.
     const attachToRun = useCallback(
-        (conversationId: string, runId: string) =>
-            attach(FOREMAN_AGENT_ID, runId, {
-                stillHere: () => stillOnScreen(conversationId),
+        (conversationId: string, runId: string, { askedElsewhere = false } = {}) => {
+            const stopsBefore = stops.current
+            return attach(FOREMAN_AGENT_ID, runId, {
+                askedElsewhere,
+                stillHere: () => stillOnScreen(conversationId) && stops.current === stopsBefore,
                 onRun: run => {
                     // Over before the chat could attach: the thread holds no run anymore, and a message queued behind it can leave.
                     if (run && run.status !== 'running') holdRun(null)
                     if (run?.status === 'error' && run.error) setRunError(run.error)
                 },
                 sending: () => isBusy(liveStatus.current),
-            }),
+            })
+        },
         [attach, holdRun, setRunError]
     )
 
@@ -238,6 +256,30 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
         [holdRun, readHistoryOrNothing, applyHistory, attachToRun, sessionId]
     )
 
+    // A run another device starts in the conversation on screen, as on a coworker's chat: the row says so,
+    // the engine names the run, and the chat is busy from there until its reply is over.
+    const [rowStatus, setRowStatus] = useState<{ sessionId: string; status: string } | null>(null)
+    useSessionRows({
+        match: { id: sessionId },
+        enabled: surface === 'engine',
+        // Kept as new even when it says the same: a row written `working` again may be another run, when the end
+        // of the one before was never told.
+        onUpdate: row => setRowStatus({ sessionId: row.id, status: row.status }),
+        // Updates may have been missed: the engine is asked.
+        onResync: () => setRowStatus({ sessionId, status: 'unknown' }),
+        resyncOnFirstJoin: false,
+    })
+    const [followingIn, setFollowingIn] = useState<string | null>(null)
+    const following = followingIn === sessionId
+    const followFromElsewhere = useCallback(
+        (conversationId: string, runId: string) => {
+            holdRun(runId)
+            setFollowingIn(conversationId)
+            void attachToRun(conversationId, runId, { askedElsewhere: true }).finally(() => setFollowingIn(current => (current === conversationId ? null : current)))
+        },
+        [holdRun, attachToRun]
+    )
+
     // The run a stop the engine refused left going, followed again: what waits in the queue leaves
     // once it is over rather than into it.
     const [stopRefusedFor, setStopRefusedFor] = useState<string | null>(null)
@@ -249,6 +291,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const stop = useCallback(
         () =>
             stopRun(async () => {
+                stops.current++
                 await stopStream()
                 const params = new URLSearchParams({ sessionId })
                 const runId = useForemanStore.getState().engineRunId
@@ -341,18 +384,33 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
         const conversation = restored.current
         if (!conversation || conversation.sessionId !== sessionId) return
         restored.current = null
-        setMessages(conversation.messages)
+        // A message sent from here while the conversation was read keeps its place under it, once, and its
+        // own stream: the run the read names is that one.
+        const read = conversation.messages
+        const sentMeanwhile = isBusy(liveStatus.current) ? messagesRef.current : []
+        setMessages(sentMeanwhile.length > 0 && read.at(-1)?.role === 'user' ? [...read.slice(0, -1), ...sentMeanwhile] : [...read, ...sentMeanwhile])
         openOn({ olderCursor: conversation.olderCursor ?? null })
         setSeededUsage(conversation.usage ?? null)
         setRunError(conversation.lastError ?? null)
-        if (conversation.activeRunId) {
-            holdRun(conversation.activeRunId)
-            void attachToRun(conversation.sessionId, conversation.activeRunId)
-        }
+        if (conversation.activeRunId && sentMeanwhile.length === 0) followFromElsewhere(conversation.sessionId, conversation.activeRunId)
         // Marked here rather than when the fetch resolves: between the two the transcript is in
         // hand but not in the chat, and anything watching for an empty conversation would fire.
         setReadDoneFor(sessionId)
-    }, [sessionId, restoredTick, setMessages, openOn, holdRun, attachToRun, setRunError, setSeededUsage])
+    }, [sessionId, restoredTick, setMessages, messagesRef, openOn, followFromElsewhere, setRunError, setSeededUsage])
+
+    const runsElsewhere = rowStatus?.sessionId === sessionId && (rowStatus.status === 'working' || rowStatus.status === 'unknown') && restoreDone && status === 'ready' && activeRunId === null && !reconnecting
+    useEffect(() => {
+        if (!runsElsewhere) return
+        return readUntilAnswered(
+            () => readBootPartFor('sessionActiveRun', sessionId),
+            'foreman: read the run the conversation is working on',
+            runId => {
+                if (!runId || runId === lastRun.current) return
+                runElsewhere.current = runId
+                followFromElsewhere(sessionId, runId)
+            }
+        )
+    }, [runsElsewhere, rowStatus, sessionId, followFromElsewhere])
 
     const regenerate = useCallback(
         (messageId: string) => {
@@ -377,5 +435,5 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
     const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting, activeRunId, sentRunId, runLeftGoing, followRun }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting: reconnecting || following, activeRunId, sentRunId, runLeftGoing, followRun }
 }
