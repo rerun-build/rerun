@@ -52,6 +52,13 @@ describe('getStoreBilling', () => {
         expect(view.productIds).not.toContain('rerun.pro.monthly')
     })
 
+    it('lists the plan a subscriber holds, and that one alone, so Restore purchases finds it', async () => {
+        useStoreDb(workspace(1, { billing_provider: 'apple', store_subscription_id: '1', store_product_id: 'rerun.pro.monthly', subscription_status: 'active' }))
+        const view = await read()
+        expect(view.plan.offer).toBe('none')
+        expect(view.productIds.filter(id => storeProduct(id)?.kind === 'plan')).toEqual(['rerun.pro.monthly'])
+    })
+
     const kindsSold = async () => [...new Set((await read()).productIds.map(id => storeProduct(id)?.kind))]
 
     it('sells a lifetime workspace the accounts of its paid apps and credit, its machine and storage staying on the web', async () => {

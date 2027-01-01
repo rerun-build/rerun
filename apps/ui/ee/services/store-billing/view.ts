@@ -44,14 +44,18 @@ async function heldSlots(workspaceId: number): Promise<{ linkedinSlots: number; 
     return { linkedinSlots: slotsOf('linkedin'), whatsappSlots: slotsOf('whatsapp') }
 }
 
+function planHeld(workspace: StoreWorkspace, provider: StoreProvider): string[] {
+    const billedHere = workspace.billing_provider === provider && isSubscriptionEntitled(workspace.subscription_status)
+    return billedHere && workspace.store_product_id ? [workspace.store_product_id] : []
+}
+
 // The products this store bills the workspace now: its options still running, and the plan when the
 // store bills it.
 async function storeProductsHeld(workspace: StoreWorkspace, provider: StoreProvider, now: Date): Promise<string[]> {
     const { data, error } = await selectMany(createServiceRoleClient(), 'store_purchases', ['product_id', 'kind', 'expires_at'] as const, { workspace_id: workspace.id, provider, revoked_at: { isNull: true } })
     if (error) throw new Error(`Could not read the store purchases of workspace ${workspace.id}: ${error.message}`)
     const options = (data ?? []).filter(row => row.kind !== 'credit' && !!row.expires_at && Date.parse(row.expires_at) > now.getTime()).map(row => row.product_id)
-    const plan = workspace.billing_provider === provider && isSubscriptionEntitled(workspace.subscription_status) && workspace.store_product_id ? [workspace.store_product_id] : []
-    return [...plan, ...options]
+    return [...planHeld(workspace, provider), ...options]
 }
 
 // GET /api/v1/billing/store: what the app may sell this workspace through the store it was installed
@@ -66,13 +70,15 @@ export async function getStoreBilling(req: Request, ctx: WorkspaceContext, provi
     const buys = sold && contextCan(ctx, 'workspace.billing') && !creditRefusal(row)
     const entitled = isSubscriptionEntitled(row.subscription_status)
     const storeBilled = isStoreProvider(row.billing_provider) && entitled
+    // Restore purchases only knows the products listed here: a subscriber keeps the plan it holds.
+    const restorable = refusal === 'subscribed' ? planHeld(row, provider) : []
     const [budget, slots, storeProducts] = await Promise.all([getWorkspaceBudget(row.id), heldSlots(row.id), storeProductsHeld(row, provider, now)])
 
     return {
         provider,
         sold,
         accountToken: buys ? (row.store_account_token ?? (await mintAccountToken(row.id))) : null,
-        productIds: sold ? productIdsFor(row, { withPlan: !refusal }) : [],
+        productIds: sold ? [...restorable, ...productIdsFor(row, { withPlan: !refusal })] : [],
         plan: {
             offer: refusal ? 'none' : row.trial_ends_at ? 'buy' : 'trial',
             reason: refusal,
