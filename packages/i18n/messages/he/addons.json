@@ -7,6 +7,7 @@
         "email": "אימייל",
         "meetings": "פגישות",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "כתובת לכל עמית",
         "meetings": "עמיתים מצטרפים לשיחות שלך",
         "slack": "עמיתים מצטרפים ל-Slack שלך",
+        "teams": "עמיתים מצטרפים ל-Teams שלך",
         "telegram": "בוט Telegram לכל עמית",
         "x": "לפרסם ב-X"
     },

@@ -75,6 +75,7 @@
             "linkedin": "העמיתים שלך מאתרים לקוחות פוטנציאליים מחשבון ה-LinkedIn שלך. הם כותבים, מתחברים ועוקבים בשבילך.",
             "whatsapp": "העמיתים שלך עונים ממספר ה-WhatsApp שלך. הם קוראים את השיחה, משיבים ועוקבים בשבילך.",
             "slack": "העמיתים שלך מצטרפים ל-Slack שלך בשם שלהם. כל אחד יכול לתייג אותם או לשלוח להם הודעה ישירה.",
+            "teams": "אפשר לכתוב לעמית ב-Teams או לאזכר אותו בערוץ. הוא עונה בשמו.",
             "telegram": "כל עמית עונה מבוט Telegram משלו, בפרטי או בקבוצות שלך."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "היא לא תחויב עוד החל מהחידוש הבא, ונשארת זמינה עד אז.",
         "openBot": "לפתוח את @{username} ב-Telegram",
         "disconnectDescriptionSlack": "הוא יוצא מה-Slack שלך מיד.",
+        "disconnectDescriptionTeams": "הוא עוזב את Teams אצל כולם, מיד.",
         "disconnectDescriptionTelegram": "הבוט שלו מפסיק לענות מיד."
     },
     "success": {

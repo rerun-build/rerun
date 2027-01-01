@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "In Slack is de coworker een eigen app, onder zijn naam.",
         "slackOpen": "Slack instellen",
+        "teamsOwnApp": "In Teams is de coworker een eigen app, onder zijn naam.",
+        "teamsOpen": "Teams instellen",
         "telegramOwnApp": "In Telegram is de coworker een eigen bot, onder zijn naam.",
         "telegramOpen": "Telegram instellen"
     },

@@ -75,6 +75,7 @@
             "linkedin": "Deine Coworker akquirieren über dein LinkedIn-Konto. Sie schreiben, vernetzen sich und fassen für dich nach.",
             "whatsapp": "Deine Coworker antworten über deine WhatsApp-Nummer. Sie lesen die Unterhaltung, antworten und fassen für dich nach.",
             "slack": "Deine Coworker kommen unter eigenem Namen in dein Slack. Alle können sie erwähnen oder ihnen eine Direktnachricht schicken.",
+            "teams": "Schreib einem Coworker in Teams oder erwähne ihn in einem Kanal. Er antwortet unter eigenem Namen.",
             "telegram": "Jeder Coworker antwortet über seinen eigenen Telegram-Bot, privat oder in deinen Gruppen."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Ab deiner nächsten Verlängerung wird er nicht mehr berechnet und bleibt bis dahin nutzbar.",
         "openBot": "@{username} in Telegram öffnen",
         "disconnectDescriptionSlack": "Er verlässt dein Slack sofort.",
+        "disconnectDescriptionTeams": "Er verlässt Teams sofort für alle.",
         "disconnectDescriptionTelegram": "Sein Bot antwortet sofort nicht mehr."
     },
     "success": {

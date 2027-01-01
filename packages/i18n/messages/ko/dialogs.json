@@ -979,6 +979,22 @@
             "done": "완료"
         }
     },
+    "teams": {
+        "signIn": "Microsoft로 계속하기",
+        "signInAgain": "다시 로그인",
+        "account": "내 Microsoft 365",
+        "once": "Teams 관리자가 한 번만 로그인하면 돼요.",
+        "adminLink": "관리자용 링크 복사",
+        "waitingAdmin": "관리자 대기 중",
+        "waitingAdminHint": "관리자가 수락하면 이 페이지가 자동으로 바뀌어요.",
+        "expired": "동료를 추가하거나 이름을 바꾸려면 다시 로그인하세요. 이미 Teams에 있는 동료는 계속 일해요.",
+        "signInFirst": "먼저 Microsoft로 로그인하세요",
+        "coworkers": "동료",
+        "wakes": "깨우는 조건",
+        "adding": "추가하는 중…",
+        "inTeams": "Teams에 있어요",
+        "disconnectDescription": "동료 {count, plural, other {#명}}이 모든 사용자의 Teams에서 바로 나가요."
+    },
     "deleteWorkspace": {
         "title": "{name} 워크스페이스를 삭제할까요?",
         "description": "되돌릴 수 없어요.",

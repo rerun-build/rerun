@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Slack'te coworker, kendi adıyla ayrı bir uygulamadır.",
         "slackOpen": "Slack'i kurun",
+        "teamsOwnApp": "Teams'de coworker, kendi adıyla ayrı bir uygulamadır.",
+        "teamsOpen": "Teams'i kurun",
         "telegramOwnApp": "Telegram'da coworker, kendi adıyla ayrı bir bot olur.",
         "telegramOpen": "Telegram'ı kurun"
     },

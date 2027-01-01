@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Întâlniri",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "O adresă pentru fiecare coworker",
             "meetings": "Coworkerii intră în apelurile dvs.",
             "slack": "Coworkerii intră în Slack-ul dvs.",
+            "teams": "Coworkerii intră în Teams-ul dvs.",
             "telegram": "Un bot Telegram pentru fiecare coworker",
             "x": "Publicați pe X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Adresa de e-mail este dezactivată",
         "machineOff": "Mașina nu răspunde",
         "moreOnWeb": "Mai multe setări pe {host}",
-        "saveFailed": "Salvarea nu a reușit"
+        "saveFailed": "Salvarea nu a reușit",
+        "teams": {
+            "account": "Microsoft 365 al dvs.",
+            "connected": "Conectat",
+            "signIn": "Continuați cu Microsoft",
+            "signInAgain": "Conectați-vă din nou",
+            "disconnect": "Deconectați",
+            "disconnectTitle": "Deconectați {name}?",
+            "disconnectBody": "{count, plural, one {# coworker iese} few {# coworkeri ies} other {# de coworkeri ies}} din Teams pentru toată lumea, imediat.",
+            "disconnectFailed": "Nu s-a putut deconecta {name}",
+            "adminLink": "Trimiteți un link administratorului",
+            "once": "Un admin Teams se conectează o dată.",
+            "waitingAdmin": "Se așteaptă administratorul",
+            "expired": "Reconectați-vă pentru a adăuga sau redenumi coworkeri. Cei din Teams rămân activi.",
+            "loadFailed": "Nu s-a putut încărca",
+            "retry": "Reîncercați",
+            "coworkers": "Coworkeri",
+            "adding": "Se adaugă…",
+            "leaving": "Iese…",
+            "inTeams": "În Teams",
+            "leaveTitle": "Eliminați {name} din Teams?",
+            "leaveBody": "Iese din Teams pentru toată lumea, imediat.",
+            "leave": "Eliminați",
+            "joinFailed": "Nu s-a putut adăuga {name}",
+            "leaveFailed": "Nu s-a putut elimina {name}"
+        }
     },
     "email": {
         "title": "E-mail",

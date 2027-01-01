@@ -7,6 +7,7 @@
         "email": "البريد الإلكتروني",
         "meetings": "الاجتماعات",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "عنوان لكل زميل",
         "meetings": "الزملاء ينضمون إلى مكالماتك",
         "slack": "الزملاء ينضمون إلى Slack",
+        "teams": "الزملاء ينضمون إلى Teams لديك",
         "telegram": "بوت Telegram لكل زميل",
         "x": "النشر على X"
     },

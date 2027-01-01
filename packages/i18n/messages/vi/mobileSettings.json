@@ -379,6 +379,7 @@
             "email": "Email",
             "meetings": "Cuộc họp",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Mỗi coworker một địa chỉ",
             "meetings": "Coworker vào cuộc gọi của bạn",
             "slack": "Coworker vào Slack của bạn",
+            "teams": "Coworker vào Teams của bạn",
             "telegram": "Mỗi coworker một bot Telegram",
             "x": "Đăng lên X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Địa chỉ email đang tắt",
         "machineOff": "Máy không phản hồi",
         "moreOnWeb": "Thêm cài đặt trên {host}",
-        "saveFailed": "Không thể lưu"
+        "saveFailed": "Không thể lưu",
+        "teams": {
+            "account": "Microsoft 365 của bạn",
+            "connected": "Đã kết nối",
+            "signIn": "Tiếp tục với Microsoft",
+            "signInAgain": "Đăng nhập lại",
+            "disconnect": "Ngắt kết nối",
+            "disconnectTitle": "Ngắt kết nối {name}?",
+            "disconnectBody": "{count, plural, other {# coworker}} rời Teams ngay, với tất cả mọi người.",
+            "disconnectFailed": "Không thể ngắt kết nối {name}",
+            "adminLink": "Gửi liên kết cho quản trị viên",
+            "once": "Admin Teams đăng nhập một lần.",
+            "waitingAdmin": "Đang chờ quản trị viên",
+            "expired": "Đăng nhập lại để thêm hoặc đổi tên coworker. Những coworker đã ở trong Teams vẫn hoạt động.",
+            "loadFailed": "Không thể tải",
+            "retry": "Thử lại",
+            "coworkers": "Coworker",
+            "adding": "Đang thêm…",
+            "leaving": "Đang rời…",
+            "inTeams": "Trong Teams",
+            "leaveTitle": "Gỡ {name} khỏi Teams?",
+            "leaveBody": "Nó rời Teams ngay, với tất cả mọi người.",
+            "leave": "Gỡ",
+            "joinFailed": "Không thể thêm {name}",
+            "leaveFailed": "Không thể gỡ {name}"
+        }
     },
     "email": {
         "title": "Email",

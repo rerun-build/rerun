@@ -97,6 +97,27 @@ A coworker joins your [Slack](/agents/slack) as an app of its own, or answers fr
 - **The tokens are sealed** in your database with `TWO_STEP_SEAL_KEY`, or with `SUPABASE_SECRET_KEY` when it is empty. See [Sign-in](/self-host/configuration#sign-in) before you rotate either.
 - **A coworker's face is not its Slack icon** here, unlike on Rerun Cloud. Set the icon by hand in the settings of its app, at [api.slack.com/apps](https://api.slack.com/apps).
 
+## Microsoft Teams
+
+A coworker joins your organization's [Teams](/agents/teams) as an app of its own. Microsoft wants a bot behind each one, so your install creates them in your own Azure: one Entra app and one Azure Bot per coworker, on the free tier. Without the five variables below, Teams is not offered.
+
+1. In the [Microsoft Entra admin center](https://entra.microsoft.com), register an app open to accounts of any organization, with the web redirect URI `NEXT_PUBLIC_APP_URL/api/apps/teams/oauth/callback`. Create a client secret.
+2. Under **API permissions**, add Microsoft Graph `Application.ReadWrite.OwnedBy` as an application permission, and `AppCatalog.ReadWrite.All`, `User.Read`, `offline_access`, `openid` and `profile` as delegated ones. Click **Grant admin consent**.
+3. In Azure, register the `Microsoft.BotService` provider on your subscription, create a resource group, and give the app the **Contributor** role on that group only.
+4. Set the variables and restart:
+
+| Variable | What it is |
+| --- | --- |
+| `RERUN_TEAMS_CLIENT_ID` | The application (client) ID of the app |
+| `RERUN_TEAMS_CLIENT_SECRET` | Its client secret |
+| `RERUN_TEAMS_TENANT_ID` | The directory (tenant) ID the app is registered in |
+| `RERUN_TEAMS_SUBSCRIPTION_ID` | The Azure subscription the bots are created in |
+| `RERUN_TEAMS_RESOURCE_GROUP` | The name of the resource group |
+
+- **Your install needs an `https://` address** reachable from the internet, as for Slack: Teams calls it back.
+- **The app looks after them once a day.** It renews your organization's sign-in and each bot's secret, and removes what a coworker taken out left behind: keep it running.
+- **Everything is sealed** in your database with `TWO_STEP_SEAL_KEY`, or with `SUPABASE_SECRET_KEY` when it is empty.
+
 ## Paid apps
 
 LinkedIn Pro and WhatsApp Pro are paid apps of Rerun Cloud. Their rows come with the database migrations, switched off, and a paid app never installs on this build. For the same jobs, connect an MCP server or a Composio app. See [Open source and Cloud](/self-host/open-source-vs-cloud).

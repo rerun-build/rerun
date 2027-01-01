@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "在 Slack 中，同事是一個獨立的應用程式，使用自己的名字。",
         "slackOpen": "設定 Slack",
+        "teamsOwnApp": "在 Teams 中，同事是一個獨立的應用程式，使用自己的名字。",
+        "teamsOpen": "設定 Teams",
         "telegramOwnApp": "在 Telegram 中，同事是以自己名稱運作的獨立機器人。",
         "telegramOpen": "設定 Telegram"
     },

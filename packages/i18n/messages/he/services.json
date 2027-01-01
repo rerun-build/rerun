@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "ב-Slack, העמית הוא אפליקציה נפרדת, בשם שלו.",
         "slackOpen": "הגדרת Slack",
+        "teamsOwnApp": "ב-Teams העמית הוא אפליקציה נפרדת, בשמו.",
+        "teamsOpen": "להגדיר את Teams",
         "telegramOwnApp": "ב-Telegram העמית הוא בוט נפרד, בשמו שלו.",
         "telegramOpen": "הגדרת Telegram"
     },

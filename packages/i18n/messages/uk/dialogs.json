@@ -979,6 +979,22 @@
             "done": "Готово"
         }
     },
+    "teams": {
+        "signIn": "Продовжити з Microsoft",
+        "signInAgain": "Увійти знову",
+        "account": "Ваш Microsoft 365",
+        "once": "Адмін Teams входить один раз.",
+        "adminLink": "Копіювати посилання для адміністратора",
+        "waitingAdmin": "Чекаємо на адміністратора",
+        "waitingAdminHint": "Сторінка продовжить сама, щойно він дасть згоду.",
+        "expired": "Увійдіть знову, щоб додавати чи перейменовувати колег. Ті, хто вже в Teams, працюють далі.",
+        "signInFirst": "Спочатку увійдіть через Microsoft",
+        "coworkers": "Колеги",
+        "wakes": "Прокидається від",
+        "adding": "Додавання…",
+        "inTeams": "У Teams",
+        "disconnectDescription": "{count, plural, one {# колега одразу зникне} few {# колеги одразу зникнуть} many {# колег одразу зникнуть} other {# колеги одразу зникнуть}} з Teams для всіх."
+    },
     "deleteWorkspace": {
         "title": "Видалити {name}?",
         "description": "Цю дію не можна скасувати.",

@@ -7,6 +7,7 @@
         "email": "이메일",
         "meetings": "회의",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "동료마다 이메일 주소",
         "meetings": "동료가 통화에 참여",
         "slack": "동료가 Slack에 참여",
+        "teams": "동료가 Teams에 참여",
         "telegram": "동료마다 Telegram 봇",
         "x": "X에 게시"
     },

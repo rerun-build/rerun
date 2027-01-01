@@ -379,6 +379,7 @@
             "email": "Имейл",
             "meetings": "Срещи",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Адрес за всеки колега",
             "meetings": "Колегите в разговорите ти",
             "slack": "Колегите в твоя Slack",
+            "teams": "Колегите влизат в твоя Teams",
             "telegram": "Бот в Telegram за всеки колега",
             "x": "Публикуване в X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Имейл адресът е изключен",
         "machineOff": "Машината не отговаря",
         "moreOnWeb": "Още настройки на {host}",
-        "saveFailed": "Неуспешно запазване"
+        "saveFailed": "Неуспешно запазване",
+        "teams": {
+            "account": "Твоят Microsoft 365",
+            "connected": "Свързано",
+            "signIn": "Продължи с Microsoft",
+            "signInAgain": "Влез отново",
+            "disconnect": "Разкачване",
+            "disconnectTitle": "Да се разкачи ли {name}?",
+            "disconnectBody": "{count, plural, one {# колега напуска} other {# колеги напускат}} Teams за всички веднага.",
+            "disconnectFailed": "{name} не можа да се разкачи",
+            "adminLink": "Изпрати връзка на администратора",
+            "once": "Teams админ влиза веднъж.",
+            "waitingAdmin": "Чакаме администратора ти",
+            "expired": "Влез отново, за да добавяш или преименуваш колеги. Тези в Teams продължават да работят.",
+            "loadFailed": "Неуспешно зареждане",
+            "retry": "Опитай отново",
+            "coworkers": "Колеги",
+            "adding": "Добавяне…",
+            "leaving": "Напускане…",
+            "inTeams": "В Teams",
+            "leaveTitle": "Да махна ли {name} от Teams?",
+            "leaveBody": "Напуска Teams за всички веднага.",
+            "leave": "Махане",
+            "joinFailed": "{name} не можа да бъде добавен",
+            "leaveFailed": "{name} не можа да бъде махнат"
+        }
     },
     "email": {
         "title": "Имейл",

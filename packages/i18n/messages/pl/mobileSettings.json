@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Spotkania",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Adres dla każdego coworkera",
             "meetings": "Coworkerzy dołączają do spotkań",
             "slack": "Coworkerzy dołączają do Slack",
+            "teams": "Coworkerzy dołączają do Teams",
             "telegram": "Bot Telegram dla każdego coworkera",
             "x": "Publikuj na X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Adres e-mail wyłączony",
         "machineOff": "Maszyna nie odpowiada",
         "moreOnWeb": "Więcej ustawień na {host}",
-        "saveFailed": "Nie zapisano"
+        "saveFailed": "Nie zapisano",
+        "teams": {
+            "account": "Twój Microsoft 365",
+            "connected": "Połączono",
+            "signIn": "Kontynuuj z Microsoft",
+            "signInAgain": "Zaloguj się ponownie",
+            "disconnect": "Odłącz",
+            "disconnectTitle": "Odłączyć {name}?",
+            "disconnectBody": "{count, plural, one {# coworker od razu znika} few {# coworkerzy od razu znikają} many {# coworkerów od razu znika} other {# coworkera od razu znika}} z Teams u wszystkich.",
+            "disconnectFailed": "Nie udało się odłączyć: {name}",
+            "adminLink": "Wyślij link administratorowi",
+            "once": "Admin Teams loguje się raz.",
+            "waitingAdmin": "Czeka na twojego administratora",
+            "expired": "Zaloguj się ponownie, by dodawać lub zmieniać nazwy coworkerów. Obecni w Teams działają dalej.",
+            "loadFailed": "Nie udało się wczytać",
+            "retry": "Spróbuj ponownie",
+            "coworkers": "Coworkerzy",
+            "adding": "Dodawanie…",
+            "leaving": "Wychodzi…",
+            "inTeams": "W Teams",
+            "leaveTitle": "Usunąć {name} z Teams?",
+            "leaveBody": "Od razu znika z Teams u wszystkich.",
+            "leave": "Usuń",
+            "joinFailed": "Nie udało się dodać: {name}",
+            "leaveFailed": "Nie udało się usunąć: {name}"
+        }
     },
     "email": {
         "title": "E-mail",

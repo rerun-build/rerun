@@ -379,6 +379,7 @@
             "email": "E-Mail",
             "meetings": "Meetings",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Eine Adresse pro Coworker",
             "meetings": "Coworker in deinen Calls",
             "slack": "Coworker in deinem Slack",
+            "teams": "Coworker kommen in dein Teams",
             "telegram": "Ein Telegram-Bot pro Coworker",
             "x": "Auf X posten"
         },
@@ -431,7 +433,32 @@
         "unreached": "Die E-Mail-Adresse ist aus",
         "machineOff": "Die Maschine antwortet nicht",
         "moreOnWeb": "Mehr Einstellungen auf {host}",
-        "saveFailed": "Speichern fehlgeschlagen"
+        "saveFailed": "Speichern fehlgeschlagen",
+        "teams": {
+            "account": "Dein Microsoft 365",
+            "connected": "Verbunden",
+            "signIn": "Weiter mit Microsoft",
+            "signInAgain": "Erneut anmelden",
+            "disconnect": "Trennen",
+            "disconnectTitle": "{name} trennen?",
+            "disconnectBody": "{count, plural, one {# Coworker verlässt} other {# Coworker verlassen}} Teams sofort für alle.",
+            "disconnectFailed": "{name} konnte nicht getrennt werden",
+            "adminLink": "Link an deinen Admin senden",
+            "once": "Ein Teams-Admin meldet sich einmal an.",
+            "waitingAdmin": "Warten auf deinen Admin",
+            "expired": "Melde dich erneut an, um Coworker hinzuzufügen oder umzubenennen. Die in Teams arbeiten weiter.",
+            "loadFailed": "Laden fehlgeschlagen",
+            "retry": "Erneut versuchen",
+            "coworkers": "Coworker",
+            "adding": "Wird hinzugefügt…",
+            "leaving": "Wird entfernt…",
+            "inTeams": "In Teams",
+            "leaveTitle": "{name} aus Teams entfernen?",
+            "leaveBody": "Er verlässt Teams sofort für alle.",
+            "leave": "Entfernen",
+            "joinFailed": "{name} nicht hinzugefügt",
+            "leaveFailed": "{name} konnte nicht entfernt werden"
+        }
     },
     "email": {
         "title": "E-Mail",

@@ -379,6 +379,7 @@
             "email": "邮件",
             "meetings": "会议",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "每位同事一个邮箱地址",
             "meetings": "同事加入您的通话",
             "slack": "同事加入您的 Slack",
+            "teams": "同事加入您的 Teams",
             "telegram": "每位同事一个 Telegram 机器人",
             "x": "在 X 上发帖"
         },
@@ -431,7 +433,32 @@
         "unreached": "其邮箱地址已关闭",
         "machineOff": "机器无响应",
         "moreOnWeb": "更多设置请前往 {host}",
-        "saveFailed": "无法保存"
+        "saveFailed": "无法保存",
+        "teams": {
+            "account": "您的 Microsoft 365",
+            "connected": "已连接",
+            "signIn": "使用 Microsoft 继续",
+            "signInAgain": "重新登录",
+            "disconnect": "断开",
+            "disconnectTitle": "断开 {name}？",
+            "disconnectBody": "{count, plural, other {# 位同事}}会立即从 Teams 中移除，对所有人生效。",
+            "disconnectFailed": "无法断开 {name}",
+            "adminLink": "发送链接给管理员",
+            "once": "Teams 管理员只需登录一次。",
+            "waitingAdmin": "正在等待管理员",
+            "expired": "请重新登录以添加或重命名同事。已在 Teams 中的同事仍可正常使用。",
+            "loadFailed": "无法加载",
+            "retry": "重试",
+            "coworkers": "同事",
+            "adding": "正在添加…",
+            "leaving": "正在移除…",
+            "inTeams": "已在 Teams 中",
+            "leaveTitle": "将 {name} 从 Teams 中移除？",
+            "leaveBody": "它会立即从 Teams 中移除，对所有人生效。",
+            "leave": "移除",
+            "joinFailed": "无法添加 {name}",
+            "leaveFailed": "无法移除 {name}"
+        }
     },
     "email": {
         "title": "邮箱",

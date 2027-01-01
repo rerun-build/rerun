@@ -75,6 +75,7 @@
             "linkedin": "Tus coworkers prospectan desde tu cuenta de LinkedIn. Escriben, conectan y hacen seguimiento por ti.",
             "whatsapp": "Tus coworkers responden desde tu número de WhatsApp. Leen la conversación, responden y hacen seguimiento por ti.",
             "slack": "Tus coworkers se unen a tu Slack con su propio nombre. Cualquiera puede mencionarlos o enviarles un mensaje directo.",
+            "teams": "Escribe a un coworker en Teams o menciónalo en un canal. Responde con su propio nombre.",
             "telegram": "Cada coworker responde desde su propio bot de Telegram, en privado o en tus grupos."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Deja de facturarse a partir de tu próxima renovación y sigue disponible hasta entonces.",
         "openBot": "Abrir @{username} en Telegram",
         "disconnectDescriptionSlack": "Sale de tu Slack de inmediato.",
+        "disconnectDescriptionTeams": "Sale de Teams para todos, al instante.",
         "disconnectDescriptionTelegram": "Su bot deja de responder de inmediato."
     },
     "success": {

@@ -979,6 +979,22 @@
             "done": "Fertig"
         }
     },
+    "teams": {
+        "signIn": "Weiter mit Microsoft",
+        "signInAgain": "Erneut anmelden",
+        "account": "Dein Microsoft 365",
+        "once": "Ein Teams-Admin meldet sich einmal an.",
+        "adminLink": "Link für deinen Admin kopieren",
+        "waitingAdmin": "Warten auf deinen Admin",
+        "waitingAdminHint": "Diese Seite aktualisiert sich von selbst, sobald er zustimmt.",
+        "expired": "Melde dich erneut an, um Coworker hinzuzufügen oder umzubenennen. Die in Teams arbeiten weiter.",
+        "signInFirst": "Melde dich zuerst mit Microsoft an",
+        "coworkers": "Coworker",
+        "wakes": "Wacht auf bei",
+        "adding": "Wird hinzugefügt…",
+        "inTeams": "In Teams",
+        "disconnectDescription": "{count, plural, one {# Coworker verlässt} other {# Coworker verlassen}} Teams sofort für alle."
+    },
     "deleteWorkspace": {
         "title": "{name} löschen?",
         "description": "Das kann nicht rückgängig gemacht werden.",

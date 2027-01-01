@@ -48,6 +48,7 @@
               "agents/apps",
               "agents/add-ons",
               "agents/slack",
+              "agents/teams",
               "agents/telegram",
               "agents/email",
               "agents/meetings",

@@ -979,6 +979,22 @@
             "done": "Klaar"
         }
     },
+    "teams": {
+        "signIn": "Doorgaan met Microsoft",
+        "signInAgain": "Opnieuw inloggen",
+        "account": "Je Microsoft 365",
+        "once": "Een Teams-beheerder logt één keer in.",
+        "adminLink": "Link voor je admin kopiëren",
+        "waitingAdmin": "Wacht op je admin",
+        "waitingAdminHint": "Deze pagina werkt zichzelf bij zodra je admin accepteert.",
+        "expired": "Log opnieuw in om coworkers toe te voegen of te hernoemen. Wie al in Teams zit, blijft werken.",
+        "signInFirst": "Log eerst in met Microsoft",
+        "coworkers": "Coworkers",
+        "wakes": "Wordt wakker bij",
+        "adding": "Toevoegen…",
+        "inTeams": "In Teams",
+        "disconnectDescription": "{count, plural, one {# coworker verlaat} other {# coworkers verlaten}} Teams voor iedereen, meteen."
+    },
     "deleteWorkspace": {
         "title": "{name} verwijderen?",
         "description": "Dit kan niet ongedaan worden gemaakt.",

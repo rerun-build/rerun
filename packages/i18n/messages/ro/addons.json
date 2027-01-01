@@ -7,6 +7,7 @@
         "email": "E-mail",
         "meetings": "Întâlniri",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "O adresă pentru fiecare coworker",
         "meetings": "Coworkerii intră în apelurile dvs.",
         "slack": "Coworkerii intră în Slack-ul dvs.",
+        "teams": "Coworkerii intră în Teams-ul dvs.",
         "telegram": "Un bot Telegram pentru fiecare coworker",
         "x": "Publicați pe X"
     },

@@ -379,6 +379,7 @@
             "email": "Email",
             "meetings": "Riunioni",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Un indirizzo per ogni coworker",
             "meetings": "I coworker partecipano alle chiamate",
             "slack": "I coworker entrano nel tuo Slack",
+            "teams": "I coworker entrano nel tuo Teams",
             "telegram": "Un bot Telegram per ogni coworker",
             "x": "Pubblica su X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Il suo indirizzo email è disattivato",
         "machineOff": "La macchina non risponde",
         "moreOnWeb": "Altre impostazioni su {host}",
-        "saveFailed": "Impossibile salvare"
+        "saveFailed": "Impossibile salvare",
+        "teams": {
+            "account": "Il tuo Microsoft 365",
+            "connected": "Collegato",
+            "signIn": "Continua con Microsoft",
+            "signInAgain": "Accedi di nuovo",
+            "disconnect": "Disconnetti",
+            "disconnectTitle": "Disconnettere {name}?",
+            "disconnectBody": "{count, plural, one {# coworker esce} many {# coworker escono} other {# coworker escono}} da Teams per tutti, subito.",
+            "disconnectFailed": "Impossibile disconnettere {name}",
+            "adminLink": "Invia un link al tuo admin",
+            "once": "Un admin di Teams accede una volta sola.",
+            "waitingAdmin": "In attesa del tuo admin",
+            "expired": "Accedi di nuovo per aggiungere o rinominare coworker. Quelli già in Teams continuano a funzionare.",
+            "loadFailed": "Caricamento non riuscito",
+            "retry": "Riprova",
+            "coworkers": "Coworker",
+            "adding": "Aggiunta…",
+            "leaving": "Uscita…",
+            "inTeams": "In Teams",
+            "leaveTitle": "Rimuovere {name} da Teams?",
+            "leaveBody": "Esce da Teams per tutti, subito.",
+            "leave": "Rimuovi",
+            "joinFailed": "Impossibile aggiungere {name}",
+            "leaveFailed": "Impossibile rimuovere {name}"
+        }
     },
     "email": {
         "title": "Email",

@@ -379,6 +379,7 @@
             "email": "Email",
             "meetings": "Rapat",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Alamat untuk tiap coworker",
             "meetings": "Coworker ikut panggilan Anda",
             "slack": "Coworker bergabung ke Slack Anda",
+            "teams": "Coworker bergabung ke Teams Anda",
             "telegram": "Bot Telegram untuk tiap coworker",
             "x": "Posting di X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Alamat emailnya nonaktif",
         "machineOff": "Mesin tidak merespons",
         "moreOnWeb": "Pengaturan lain di {host}",
-        "saveFailed": "Tidak dapat menyimpan"
+        "saveFailed": "Tidak dapat menyimpan",
+        "teams": {
+            "account": "Microsoft 365 Anda",
+            "connected": "Terhubung",
+            "signIn": "Lanjutkan dengan Microsoft",
+            "signInAgain": "Masuk lagi",
+            "disconnect": "Putuskan",
+            "disconnectTitle": "Putuskan {name}?",
+            "disconnectBody": "{count, plural, other {# coworker}} langsung keluar dari Teams bagi semua.",
+            "disconnectFailed": "Tidak dapat memutuskan {name}",
+            "adminLink": "Kirim link ke admin",
+            "once": "Admin Teams cukup masuk sekali.",
+            "waitingAdmin": "Menunggu admin Anda",
+            "expired": "Masuk lagi untuk menambah atau mengganti nama coworker. Yang sudah di Teams tetap berjalan.",
+            "loadFailed": "Tidak dapat memuat",
+            "retry": "Coba lagi",
+            "coworkers": "Coworker",
+            "adding": "Menambahkan…",
+            "leaving": "Mengeluarkan…",
+            "inTeams": "Di Teams",
+            "leaveTitle": "Keluarkan {name} dari Teams?",
+            "leaveBody": "Langsung keluar dari Teams bagi semua.",
+            "leave": "Keluarkan",
+            "joinFailed": "Tidak dapat menambahkan {name}",
+            "leaveFailed": "Tidak dapat mengeluarkan {name}"
+        }
     },
     "email": {
         "title": "Email",

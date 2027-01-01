@@ -979,6 +979,22 @@
             "done": "Fine"
         }
     },
+    "teams": {
+        "signIn": "Continua con Microsoft",
+        "signInAgain": "Accedi di nuovo",
+        "account": "Il tuo Microsoft 365",
+        "once": "Un admin di Teams accede una volta sola.",
+        "adminLink": "Copia un link per il tuo admin",
+        "waitingAdmin": "In attesa del tuo admin",
+        "waitingAdminHint": "Questa pagina si aggiorna da sola quando accetta.",
+        "expired": "Accedi di nuovo per aggiungere o rinominare coworker. Quelli già in Teams continuano a funzionare.",
+        "signInFirst": "Prima accedi con Microsoft",
+        "coworkers": "Coworker",
+        "wakes": "Si sveglia con",
+        "adding": "Aggiunta…",
+        "inTeams": "In Teams",
+        "disconnectDescription": "{count, plural, one {# coworker esce} many {# coworker escono} other {# coworker escono}} da Teams per tutti, subito."
+    },
     "deleteWorkspace": {
         "title": "Eliminare {name}?",
         "description": "Non si può annullare.",

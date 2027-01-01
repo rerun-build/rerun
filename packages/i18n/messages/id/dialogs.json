@@ -979,6 +979,22 @@
             "done": "Selesai"
         }
     },
+    "teams": {
+        "signIn": "Lanjutkan dengan Microsoft",
+        "signInAgain": "Masuk lagi",
+        "account": "Microsoft 365 Anda",
+        "once": "Admin Teams cukup masuk sekali.",
+        "adminLink": "Salin link untuk admin",
+        "waitingAdmin": "Menunggu admin Anda",
+        "waitingAdminHint": "Halaman ini lanjut sendiri setelah admin menyetujui.",
+        "expired": "Masuk lagi untuk menambah atau mengganti nama coworker. Yang sudah di Teams tetap berjalan.",
+        "signInFirst": "Masuk dengan Microsoft dulu",
+        "coworkers": "Coworker",
+        "wakes": "Aktif saat",
+        "adding": "Menambahkan…",
+        "inTeams": "Di Teams",
+        "disconnectDescription": "{count, plural, other {# coworker}} langsung keluar dari Teams bagi semua."
+    },
     "deleteWorkspace": {
         "title": "Hapus {name}?",
         "description": "Tidak bisa dibatalkan.",

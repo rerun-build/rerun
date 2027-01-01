@@ -75,6 +75,7 @@
             "linkedin": "동료가 내 LinkedIn 계정으로 잠재 고객을 발굴해요. 메시지를 쓰고, 일촌을 맺고, 후속 연락까지 해요.",
             "whatsapp": "동료가 내 WhatsApp 번호로 답장해요. 대화를 읽고, 답하고, 후속 연락까지 해요.",
             "slack": "동료가 각자 자기 이름으로 내 Slack에 들어와요. 누구나 동료를 멘션하거나 DM을 보낼 수 있어요.",
+            "teams": "Teams에서 동료에게 메시지를 보내거나 채널에서 멘션하세요. 동료가 자기 이름으로 답해요.",
             "telegram": "동료마다 전용 Telegram 봇으로 개인 채팅이나 그룹에서 답해요."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "다음 갱신부터 청구되지 않고, 그때까지는 계속 쓸 수 있어요.",
         "openBot": "Telegram에서 @{username} 열기",
         "disconnectDescriptionSlack": "Slack에서 바로 나가요.",
+        "disconnectDescriptionTeams": "모든 사용자의 Teams에서 바로 나가요.",
         "disconnectDescriptionTelegram": "봇이 바로 답장을 멈춰요."
     },
     "success": {

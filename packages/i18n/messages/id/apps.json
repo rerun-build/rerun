@@ -75,6 +75,7 @@
             "linkedin": "Coworker mencari prospek dari akun LinkedIn Anda. Mereka menulis, terhubung, dan menindaklanjuti untuk Anda.",
             "whatsapp": "Coworker menjawab dari nomor WhatsApp Anda. Mereka membaca percakapan, membalas, dan menindaklanjuti.",
             "slack": "Coworker bergabung ke Slack Anda dengan namanya sendiri. Siapa pun bisa me-mention atau mengirimi DM.",
+            "teams": "Tulis ke coworker di Teams, atau sebut di saluran. Balasannya memakai namanya sendiri.",
             "telegram": "Tiap coworker menjawab dari bot Telegram-nya sendiri, secara pribadi atau di grup Anda."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Tidak ditagih lagi mulai perpanjangan berikutnya, dan masih bisa dipakai sampai saat itu.",
         "openBot": "Buka @{username} di Telegram",
         "disconnectDescriptionSlack": "Coworker langsung keluar dari Slack Anda.",
+        "disconnectDescriptionTeams": "Langsung keluar dari Teams bagi semua.",
         "disconnectDescriptionTelegram": "Bot coworker langsung berhenti menjawab."
     },
     "success": {

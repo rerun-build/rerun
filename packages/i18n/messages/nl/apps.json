@@ -75,6 +75,7 @@
             "linkedin": "Je coworkers prospecteren vanuit je LinkedIn-account. Ze schrijven, connecten en volgen op voor je.",
             "whatsapp": "Je coworkers antwoorden vanaf je WhatsApp-nummer. Ze lezen het gesprek, reageren en volgen op voor je.",
             "slack": "Je coworkers komen in je Slack onder hun eigen naam. Iedereen kan ze noemen of een DM sturen.",
+            "teams": "Schrijf een coworker in Teams of noem hem in een kanaal. Hij antwoordt onder zijn eigen naam.",
             "telegram": "Elke coworker antwoordt via zijn eigen Telegram-bot, privé of in je groepen."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Vanaf je volgende verlenging wordt hij niet meer gefactureerd, en tot dan kun je hem gewoon gebruiken.",
         "openBot": "@{username} openen in Telegram",
         "disconnectDescriptionSlack": "Hij verlaat je Slack meteen.",
+        "disconnectDescriptionTeams": "Hij verlaat Teams voor iedereen, meteen.",
         "disconnectDescriptionTelegram": "Zijn bot antwoordt meteen niet meer."
     },
     "success": {

@@ -7,6 +7,7 @@
         "email": "E-posta",
         "meetings": "Toplantılar",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Her coworker'a bir adres",
         "meetings": "Coworker'lar görüşmelerinize katılır",
         "slack": "Coworker'lar Slack'inize katılır",
+        "teams": "Coworker'lar Teams'inize katılır",
         "telegram": "Her coworker'a bir Telegram botu",
         "x": "X'te paylaş"
     },

@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "في Slack، الزميل تطبيق مستقل باسمه.",
         "slackOpen": "إعداد Slack",
+        "teamsOwnApp": "في Teams، الزميل تطبيق مستقل باسمه.",
+        "teamsOpen": "إعداد Teams",
         "telegramOwnApp": "في Telegram، يكون الزميل بوتًا مستقلًا باسمه الخاص.",
         "telegramOpen": "إعداد Telegram"
     },

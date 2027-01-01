@@ -979,6 +979,22 @@
             "done": "Selesai"
         }
     },
+    "teams": {
+        "signIn": "Teruskan dengan Microsoft",
+        "signInAgain": "Log masuk semula",
+        "account": "Microsoft 365 anda",
+        "once": "Pentadbir Teams log masuk sekali sahaja.",
+        "adminLink": "Salin pautan untuk pentadbir anda",
+        "waitingAdmin": "Menunggu pentadbir anda",
+        "waitingAdminHint": "Halaman ini dikemas kini sendiri sebaik sahaja mereka menerima.",
+        "expired": "Log masuk semula untuk menambah atau menamakan semula coworker. Yang sudah ada dalam Teams terus berfungsi.",
+        "signInFirst": "Log masuk dengan Microsoft dahulu",
+        "coworkers": "Coworker",
+        "wakes": "Bangun apabila",
+        "adding": "Menambah…",
+        "inTeams": "Dalam Teams",
+        "disconnectDescription": "{count, plural, other {# coworker}} keluar daripada Teams untuk semua orang, serta-merta."
+    },
     "deleteWorkspace": {
         "title": "Padam {name}?",
         "description": "Tidak boleh dibuat asal.",

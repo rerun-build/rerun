@@ -75,6 +75,7 @@
             "linkedin": "Tvoji kolegové oslovují lidi z tvého účtu LinkedIn. Píšou, navazují spojení a připomínají se za tebe.",
             "whatsapp": "Tvoji kolegové odpovídají z tvého čísla WhatsApp. Čtou konverzaci, odpovídají a připomínají se za tebe.",
             "slack": "Tvoji kolegové vstoupí do tvého Slack pod vlastním jménem. Kdokoli je může zmínit nebo jim poslat DM.",
+            "teams": "Napiš kolegovi v Teams nebo ho zmiň v kanálu. Odpovídá pod vlastním jménem.",
             "telegram": "Každý kolega odpovídá z vlastního bota na Telegram, soukromě nebo ve skupinách."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Od příštího obnovení se už neúčtuje a do té doby ho můžeš používat.",
         "openBot": "Otevřít @{username} v Telegram",
         "disconnectDescriptionSlack": "Hned zmizí z tvého Slack.",
+        "disconnectDescriptionTeams": "Z Teams hned odejde pro všechny.",
         "disconnectDescriptionTelegram": "Jeho bot hned přestane odpovídat."
     },
     "success": {

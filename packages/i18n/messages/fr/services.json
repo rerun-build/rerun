@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Dans Slack, le coworker est une app à part entière, sous son nom.",
         "slackOpen": "Configurer Slack",
+        "teamsOwnApp": "Dans Teams, le coworker est une application à part, à son nom.",
+        "teamsOpen": "Configurer Teams",
         "telegramOwnApp": "Dans Telegram, le coworker est un bot à part entière, sous son nom.",
         "telegramOpen": "Configurer Telegram"
     },

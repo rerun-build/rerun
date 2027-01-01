@@ -7,6 +7,7 @@
         "email": "Ел. пошта",
         "meetings": "Зустрічі",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Адреса у кожного колеги",
         "meetings": "Колеги на ваших дзвінках",
         "slack": "Колеги у вашому Slack",
+        "teams": "Колеги у вашому Teams",
         "telegram": "Бот Telegram у кожного колеги",
         "x": "Опублікувати в X"
     },

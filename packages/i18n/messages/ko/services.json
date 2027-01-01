@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Slack에서 동료는 자기 이름을 가진 별도의 앱이에요.",
         "slackOpen": "Slack 설정",
+        "teamsOwnApp": "Teams에서 동료는 자기 이름을 가진 별도의 앱이에요.",
+        "teamsOpen": "Teams 설정",
         "telegramOwnApp": "Telegram에서 동료는 자기 이름을 가진 독립된 봇이에요.",
         "telegramOpen": "Telegram 설정"
     },

@@ -979,6 +979,22 @@
             "done": "Готово"
         }
     },
+    "teams": {
+        "signIn": "Продолжить с Microsoft",
+        "signInAgain": "Войти снова",
+        "account": "Ваш Microsoft 365",
+        "once": "Админ Teams входит один раз.",
+        "adminLink": "Скопировать ссылку для администратора",
+        "waitingAdmin": "Ждём администратора",
+        "waitingAdminHint": "Страница продолжит сама, когда он даст согласие.",
+        "expired": "Войдите снова, чтобы добавлять или переименовывать коллег. Те, кто уже в Teams, продолжают работать.",
+        "signInFirst": "Сначала войдите через Microsoft",
+        "coworkers": "Коллеги",
+        "wakes": "Просыпается на",
+        "adding": "Добавление…",
+        "inTeams": "В Teams",
+        "disconnectDescription": "{count, plural, one {# коллега сразу исчезнет} few {# коллеги сразу исчезнут} many {# коллег сразу исчезнут} other {# коллеги сразу исчезнут}} из Teams для всех."
+    },
     "deleteWorkspace": {
         "title": "Удалить {name}?",
         "description": "Это нельзя отменить.",

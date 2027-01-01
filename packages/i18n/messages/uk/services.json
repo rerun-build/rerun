@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "У Slack колега є окремим застосунком під власним іменем.",
         "slackOpen": "Налаштувати Slack",
+        "teamsOwnApp": "У Teams колега є окремим застосунком під власним іменем.",
+        "teamsOpen": "Налаштувати Teams",
         "telegramOwnApp": "У Telegram колега працює як окремий бот зі своїм іменем.",
         "telegramOpen": "Налаштувати Telegram"
     },

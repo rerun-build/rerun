@@ -7,6 +7,7 @@
         "email": "E-Mail",
         "meetings": "Meetings",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Eine Adresse pro Coworker",
         "meetings": "Coworker in deinen Calls",
         "slack": "Coworker in deinem Slack",
+        "teams": "Coworker kommen in dein Teams",
         "telegram": "Ein Telegram-Bot pro Coworker",
         "x": "Auf X posten"
     },

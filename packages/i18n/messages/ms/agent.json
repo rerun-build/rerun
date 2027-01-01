@@ -52,6 +52,7 @@
         "moreFor": "Lagi untuk {title}",
         "loadOlderFailed": "Tidak dapat memuatkan perbualan lama. Cuba lagi",
         "fromSlack": "Dimulakan di Slack",
+        "fromTeams": "Dimulakan di Teams",
         "fromTelegram": "Dimulakan di Telegram",
         "archive": "Arkibkan",
         "stopAndArchive": "Hentikan dan arkibkan",

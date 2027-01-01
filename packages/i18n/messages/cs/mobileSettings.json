@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Schůzky",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Adresa pro každého kolegu",
             "meetings": "Kolegové se připojí k tvým hovorům",
             "slack": "Kolegové se přidají do tvého Slack",
+            "teams": "Kolegové se přidají do tvých Teams",
             "telegram": "Telegram bot pro každého kolegu",
             "x": "Příspěvky na X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Jeho e-mailová adresa je vypnutá",
         "machineOff": "Stroj neodpovídá",
         "moreOnWeb": "Další nastavení na {host}",
-        "saveFailed": "Nepodařilo se uložit"
+        "saveFailed": "Nepodařilo se uložit",
+        "teams": {
+            "account": "Tvůj Microsoft 365",
+            "connected": "Připojeno",
+            "signIn": "Pokračovat s Microsoft",
+            "signInAgain": "Přihlásit se znovu",
+            "disconnect": "Odpojit",
+            "disconnectTitle": "Odpojit {name}?",
+            "disconnectBody": "Z Teams hned {count, plural, one {odejde # kolega} few {odejdou # kolegové} many {odejde # kolegy} other {odejde # kolegů}} pro všechny.",
+            "disconnectFailed": "{name}: odpojení se nezdařilo",
+            "adminLink": "Poslat odkaz správci",
+            "once": "Správce Teams se přihlásí jen jednou.",
+            "waitingAdmin": "Čeká se na správce",
+            "expired": "Pro přidání a přejmenování kolegů se přihlas znovu. Ti v Teams fungují dál.",
+            "loadFailed": "Nepodařilo se načíst",
+            "retry": "Zkusit znovu",
+            "coworkers": "Kolegové",
+            "adding": "Přidávání…",
+            "leaving": "Odcházení…",
+            "inTeams": "V Teams",
+            "leaveTitle": "Odebrat {name} z Teams?",
+            "leaveBody": "Z Teams hned odejde pro všechny.",
+            "leave": "Odebrat",
+            "joinFailed": "{name}: přidání se nezdařilo",
+            "leaveFailed": "{name}: odebrání se nezdařilo"
+        }
     },
     "email": {
         "title": "E-mail",

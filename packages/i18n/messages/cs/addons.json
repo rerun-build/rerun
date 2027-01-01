@@ -7,6 +7,7 @@
         "email": "E-mail",
         "meetings": "Schůzky",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Adresa pro každého kolegu",
         "meetings": "Kolegové se připojí k tvým hovorům",
         "slack": "Kolegové se přidají do tvého Slack",
+        "teams": "Kolegové se přidají do tvých Teams",
         "telegram": "Telegram bot pro každého kolegu",
         "x": "Příspěvky na X"
     },

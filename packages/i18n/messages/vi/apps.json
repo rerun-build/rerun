@@ -75,6 +75,7 @@
             "linkedin": "Các coworker tìm khách hàng tiềm năng từ tài khoản LinkedIn của bạn. Họ viết tin, kết nối và theo dõi thay bạn.",
             "whatsapp": "Các coworker trả lời từ số WhatsApp của bạn. Họ đọc cuộc trò chuyện, phản hồi và theo dõi thay bạn.",
             "slack": "Các coworker tham gia Slack của bạn bằng tên riêng. Ai cũng có thể nhắc đến hoặc nhắn tin trực tiếp cho họ.",
+            "teams": "Nhắn cho coworker trong Teams, hoặc nhắc đến nó trong một kênh. Nó trả lời bằng tên riêng của mình.",
             "telegram": "Mỗi coworker trả lời bằng bot Telegram riêng, trong chat riêng hoặc trong nhóm của bạn."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Slot sẽ không bị tính phí từ kỳ gia hạn tiếp theo và vẫn dùng được đến lúc đó.",
         "openBot": "Mở @{username} trong Telegram",
         "disconnectDescriptionSlack": "Coworker rời Slack của bạn ngay.",
+        "disconnectDescriptionTeams": "Nó rời Teams ngay, với tất cả mọi người.",
         "disconnectDescriptionTelegram": "Bot của coworker ngừng trả lời ngay."
     },
     "success": {

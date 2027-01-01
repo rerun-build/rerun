@@ -979,6 +979,22 @@
             "done": "完成"
         }
     },
+    "teams": {
+        "signIn": "使用 Microsoft 繼續",
+        "signInAgain": "重新登入",
+        "account": "您的 Microsoft 365",
+        "once": "Teams 管理員只需登入一次。",
+        "adminLink": "複製連結給管理員",
+        "waitingAdmin": "正在等待管理員",
+        "waitingAdminHint": "管理員接受後，這個頁面會自動繼續。",
+        "expired": "請重新登入以新增或重新命名同事。已在 Teams 中的同事仍可正常運作。",
+        "signInFirst": "請先使用 Microsoft 登入",
+        "coworkers": "同事",
+        "wakes": "喚醒條件",
+        "adding": "正在新增…",
+        "inTeams": "已在 Teams 中",
+        "disconnectDescription": "{count, plural, other {# 位同事}}會立即從 Teams 移除，對所有人生效。"
+    },
     "deleteWorkspace": {
         "title": "要刪除 {name} 嗎？",
         "description": "此動作無法復原。",

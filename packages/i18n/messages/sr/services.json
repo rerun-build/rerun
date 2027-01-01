@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "У апликацији Slack колега је засебна апликација, под својим именом.",
         "slackOpen": "Подеси Slack",
+        "teamsOwnApp": "У апликацији Teams колега је засебна апликација, под својим именом.",
+        "teamsOpen": "Подеси Teams",
         "telegramOwnApp": "У апликацији Telegram колега је засебан бот, под својим именом.",
         "telegramOpen": "Подеси Telegram"
     },

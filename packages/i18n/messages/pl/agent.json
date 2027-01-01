@@ -52,6 +52,7 @@
         "moreFor": "Więcej opcji: {title}",
         "loadOlderFailed": "Nie udało się wczytać starszych rozmów. Spróbuj ponownie",
         "fromSlack": "Rozpoczęto w Slack",
+        "fromTeams": "Rozpoczęto w Teams",
         "fromTelegram": "Rozpoczęto w Telegram",
         "archive": "Archiwizuj",
         "stopAndArchive": "Zatrzymaj i archiwizuj",

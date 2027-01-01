@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "No Slack, o coworker é um app próprio, com o nome dele.",
         "slackOpen": "Configurar o Slack",
+        "teamsOwnApp": "No Teams, o coworker é um app próprio, com o nome dele.",
+        "teamsOpen": "Configurar o Teams",
         "telegramOwnApp": "No Telegram, o coworker é um bot próprio, com o nome dele.",
         "telegramOpen": "Configurar o Telegram"
     },

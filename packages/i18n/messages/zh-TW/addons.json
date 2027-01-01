@@ -7,6 +7,7 @@
         "email": "電子郵件",
         "meetings": "會議",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "每位同事一個信箱地址",
         "meetings": "同事加入您的通話",
         "slack": "同事加入您的 Slack",
+        "teams": "同事加入您的 Teams",
         "telegram": "每位同事一個 Telegram 機器人",
         "x": "在 X 上發文"
     },

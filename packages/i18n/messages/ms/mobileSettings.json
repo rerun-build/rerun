@@ -379,6 +379,7 @@
             "email": "E-mel",
             "meetings": "Mesyuarat",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Alamat untuk setiap coworker",
             "meetings": "Coworker sertai panggilan anda",
             "slack": "Coworker sertai Slack anda",
+            "teams": "Coworker sertai Teams anda",
             "telegram": "Bot Telegram untuk setiap coworker",
             "x": "Siarkan di X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Alamat e-melnya dimatikan",
         "machineOff": "Mesin tidak menjawab",
         "moreOnWeb": "Lagi tetapan di {host}",
-        "saveFailed": "Tidak dapat menyimpan"
+        "saveFailed": "Tidak dapat menyimpan",
+        "teams": {
+            "account": "Microsoft 365 anda",
+            "connected": "Disambungkan",
+            "signIn": "Teruskan dengan Microsoft",
+            "signInAgain": "Log masuk semula",
+            "disconnect": "Putuskan sambungan",
+            "disconnectTitle": "Putuskan sambungan {name}?",
+            "disconnectBody": "{count, plural, other {# coworker}} keluar daripada Teams untuk semua orang, serta-merta.",
+            "disconnectFailed": "Tidak dapat memutuskan sambungan {name}",
+            "adminLink": "Hantar pautan kepada pentadbir anda",
+            "once": "Pentadbir Teams log masuk sekali sahaja.",
+            "waitingAdmin": "Menunggu pentadbir anda",
+            "expired": "Log masuk semula untuk menambah atau menamakan semula coworker. Yang sudah ada dalam Teams terus berfungsi.",
+            "loadFailed": "Tidak dapat memuatkan",
+            "retry": "Cuba lagi",
+            "coworkers": "Coworker",
+            "adding": "Menambah…",
+            "leaving": "Keluar…",
+            "inTeams": "Dalam Teams",
+            "leaveTitle": "Alih keluar {name} daripada Teams?",
+            "leaveBody": "Ia keluar daripada Teams untuk semua orang, serta-merta.",
+            "leave": "Alih keluar",
+            "joinFailed": "Tidak dapat menambah {name}",
+            "leaveFailed": "Tidak dapat alih keluar {name}"
+        }
     },
     "email": {
         "title": "E-mel",

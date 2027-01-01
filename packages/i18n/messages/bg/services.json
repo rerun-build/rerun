@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "В Slack колегата е собствено приложение, под свое име.",
         "slackOpen": "Настрой Slack",
+        "teamsOwnApp": "В Teams колегата е отделно приложение със свое име.",
+        "teamsOpen": "Настрой Teams",
         "telegramOwnApp": "В Telegram колегата е собствен бот със своето име.",
         "telegramOpen": "Настрой Telegram"
     },

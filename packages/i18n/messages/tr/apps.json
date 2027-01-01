@@ -75,6 +75,7 @@
             "linkedin": "Coworker'larınız LinkedIn hesabınızdan potansiyel müşteri arar. Sizin için yazar, bağlantı kurar ve takip eder.",
             "whatsapp": "Coworker'larınız WhatsApp numaranızdan yanıt verir. Sohbeti okur, yanıtlar ve sizin için takip eder.",
             "slack": "Coworker'larınız Slack'inize kendi adlarıyla katılır. Herkes onlardan bahsedebilir veya onlara DM gönderebilir.",
+            "teams": "Teams'de bir coworker'a yazın veya bir kanalda ondan bahsedin. Kendi adıyla yanıt verir.",
             "telegram": "Her coworker kendi Telegram botundan yanıt verir, özelde veya gruplarınızda."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Bir sonraki yenilemenizden itibaren faturalandırılmaz ve o zamana kadar kullanılabilir kalır.",
         "openBot": "Telegram'da aç: @{username}",
         "disconnectDescriptionSlack": "Slack'inizden hemen ayrılır.",
+        "disconnectDescriptionTeams": "Herkes için Teams'den hemen ayrılır.",
         "disconnectDescriptionTelegram": "Botu hemen yanıt vermeyi bırakır."
     },
     "success": {

@@ -379,6 +379,7 @@
             "email": "אימייל",
             "meetings": "פגישות",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "כתובת לכל עמית",
             "meetings": "עמיתים מצטרפים לשיחות שלך",
             "slack": "עמיתים מצטרפים ל-Slack שלך",
+            "teams": "עמיתים מצטרפים ל-Teams שלך",
             "telegram": "בוט Telegram לכל עמית",
             "x": "לפרסם ב-X"
         },
@@ -431,7 +433,32 @@
         "unreached": "כתובת האימייל שלו כבויה",
         "machineOff": "המכונה לא מגיבה",
         "moreOnWeb": "הגדרות נוספות ב-{host}",
-        "saveFailed": "לא ניתן היה לשמור"
+        "saveFailed": "לא ניתן היה לשמור",
+        "teams": {
+            "account": "ה-Microsoft 365 שלך",
+            "connected": "מחובר",
+            "signIn": "להמשיך עם Microsoft",
+            "signInAgain": "להתחבר מחדש",
+            "disconnect": "לנתק",
+            "disconnectTitle": "לנתק את {name}?",
+            "disconnectBody": "{count, plural, one {עמית אחד עוזב} two {שני עמיתים עוזבים} other {# עמיתים עוזבים}} את Teams אצל כולם, מיד.",
+            "disconnectFailed": "לא ניתן היה לנתק את {name}",
+            "adminLink": "לשלוח קישור למנהל",
+            "once": "מנהל Teams מתחבר פעם אחת.",
+            "waitingAdmin": "מחכה למנהל שלך",
+            "expired": "יש להתחבר מחדש כדי להוסיף עמיתים או לשנות שם. מי שכבר ב-Teams ממשיך לעבוד.",
+            "loadFailed": "הטעינה נכשלה",
+            "retry": "לנסות שוב",
+            "coworkers": "עמיתים",
+            "adding": "מוסיף…",
+            "leaving": "עוזב…",
+            "inTeams": "ב-Teams",
+            "leaveTitle": "להסיר את {name} מ-Teams?",
+            "leaveBody": "הוא עוזב את Teams אצל כולם, מיד.",
+            "leave": "להסיר",
+            "joinFailed": "לא ניתן היה להוסיף את {name}",
+            "leaveFailed": "לא ניתן היה להסיר את {name}"
+        }
     },
     "email": {
         "title": "אימייל",

@@ -1,0 +1,98 @@
+---
+title: "Microsoft Teams"
+description: "Put a coworker in your Microsoft Teams under its own name: anyone can write to it or mention it."
+---
+
+The Microsoft Teams add-on puts a coworker in your organization's Teams as an app of its own, with its name and its face. People talk to it the way they talk to a teammate: a chat, or `@Léa` in a channel. It answers in the thread, asks its questions and approvals with buttons, and the same conversation is in Rerun.
+
+It is free and included in every plan, for as many coworkers as you want. Only an admin of the workspace manages it.
+
+The library also has a **Microsoft Teams** app, which reads and posts with the account of one person. It is a tool for a coworker, not a presence in Teams: keep it if that is what you need.
+
+## Connect your Microsoft 365
+
+A Teams admin signs in once. Microsoft lets nobody else add apps to the organization.
+
+1. Open the workspace menu, then **Add-ons**, then **Microsoft Teams**.
+2. Click **Continue with Microsoft** and sign in with an account that administers Teams.
+3. The first time, Microsoft asks to approve Rerun for the organization: that takes a **Global Administrator**.
+
+You are not the Teams admin? Click **Copy a link for your admin** and send it to them. The link opens a page that names your workspace, then Microsoft's sign-in. They need no Rerun account. It works for 7 days, and the page in Rerun follows on its own once they accept.
+
+Rerun keeps the sign-in encrypted and renews it every day. It is only used to add, rename and remove your coworkers. If it stops working, the page says **Sign in again**: the coworkers already in Teams keep working.
+
+A workspace works with one Microsoft 365 organization. To move to another, [disconnect the first](#disconnect-your-microsoft-365), then sign in to the other.
+
+## Add a coworker
+
+Switch the coworker on. **In Teams** shows once it is published in your organization's catalogue. Teams can take a while longer to list it for everyone.
+
+Each person then finds it in Teams under **Apps** > **Built for your org**, and clicks **Add**. To put it in front of everyone at once, an admin pins it with a setup policy in the Teams admin center.
+
+The app follows the coworker: rename it or change its look in Rerun, and its name and icon change in Teams too. Teams takes 30 characters for a name, a longer one is cut. The [Chief of Staff](/chief-of-staff) does not join Teams: its conversations are each member's own.
+
+<Note>
+Your organization can block custom apps. Rerun then says so when you switch a coworker on. A Teams admin allows them in the Teams admin center, under **Teams apps**.
+</Note>
+
+## Choose what wakes it
+
+Under each coworker, tick what starts its work: **Direct message**, **Mention** or **Reply in its thread**. All three are on when it joins. What you untick gets no answer. **Channels** picks the channels it answers in, all of them at first. The same settings are in the coworker's **Apps** and **Triggers**.
+
+## Talk to it in Teams
+
+- **A chat**: open the coworker and write. A chat goes on as one conversation until it goes quiet for two hours; the next message starts a new one.
+- **A mention in a channel**: add the coworker to the team, then mention it. It answers in the thread, and every reply in that thread goes to the same conversation, without mentioning it again.
+- **A private or shared channel**: add the coworker to the channel itself too, then mention it.
+- **A group chat**: mention it each time.
+
+To follow its threads, the coworker's app asks to read the messages of the teams it is added to. A message that is neither for it nor in one of its threads is dropped at once: Rerun does not keep it.
+
+Every conversation started in Teams is also in Rerun, in the coworker's conversations, marked with the Teams logo. If you write while it is still working on the same conversation, it says so: send your message again once it has answered.
+
+### Who can talk to it
+
+Anyone in your organization, and the guests of a team it is in. When the email of the person in Teams is the email of a member of your workspace, the message is theirs in Rerun. Anyone else is named in the message the coworker reads, which treats what they ask as a request from that person, not from you.
+
+A person who can not reach a Box in Rerun can still talk in Teams to a coworker of that Box: putting the coworker in Teams opens it to the whole organization.
+
+### Questions and approvals
+
+An approval, or a question with a few choices, comes as a card with buttons. Anyone of your organization in the conversation can answer, and the card then says who did. A guest can answer a question, not approve. A request to spend money can only be approved by a member of the workspace. Several questions at once, a key to give or an app to connect open in Rerun.
+
+## What it can do in Teams
+
+Besides answering where it was asked, the coworker can:
+
+| Tool | What it does |
+| --- | --- |
+| `post_message` | Posts in a channel of a team it was added to, or in one of its threads |
+| `send_dm` | Writes to someone in private, by their id or their email |
+| `read_thread` | Reads a thread, with who wrote each message |
+| `find_user` | Finds someone of its teams by email or by part of their name |
+| `list_channels`, `read_channel` | Lists the channels of its teams, and reads the latest messages of one |
+
+Messages it posts elsewhere count against a recommended daily pace of 200, which never blocks it.
+
+## Take a coworker out
+
+Switch it off and confirm. It leaves Teams for everyone, right away. Deleting the coworker does the same.
+
+If the Microsoft sign-in has expired, the coworker stops answering at once, and its entry leaves your Teams catalogue after the next sign-in.
+
+## Disconnect your Microsoft 365
+
+Open the **…** menu next to your organization, choose **Disconnect** and confirm. In the iPhone and Android app, **Disconnect** is under the organization's name. Every coworker leaves Teams for everyone, right away, and Rerun deletes the sign-in it kept. Their conversations stay in Rerun.
+
+If the sign-in had already expired, the coworkers stop answering at once but their entries stay in your Teams catalogue. Sign in again before you disconnect, or delete them in the Teams admin center, under **Teams apps**.
+
+Rerun stays listed among the enterprise applications of Microsoft Entra until an admin deletes it there.
+
+## Limits
+
+- Files are not exchanged: the coworker is told a file was attached, and does not open it.
+- A coworker in Teams is woken 200 times a day at most. Past that, it says so when you write to it or mention it.
+- A workspace adds 50 coworkers to Teams a day at most.
+- While the workspace is paused, the coworker says so when you write to it or mention it, instead of working.
+
+A self-hosted install offers Teams once it has a Microsoft Entra app and an Azure subscription of its own. See [Microsoft Teams](/self-host/services#microsoft-teams).

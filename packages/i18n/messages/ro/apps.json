@@ -75,6 +75,7 @@
             "linkedin": "Coworkerii dvs. prospectează din contul dvs. LinkedIn. Scriu, trimit invitații și revin cu mesaje în locul dvs.",
             "whatsapp": "Coworkerii dvs. răspund de pe numărul dvs. de WhatsApp. Citesc conversația, răspund și revin cu mesaje în locul dvs.",
             "slack": "Coworkerii dvs. intră în Slack-ul dvs. cu propriul nume. Oricine îi poate menționa sau le poate trimite un DM.",
+            "teams": "Scrieți unui coworker în Teams sau menționați-l într-un canal. Răspunde sub propriul nume.",
             "telegram": "Fiecare coworker răspunde din propriul bot Telegram, în privat sau în grupurile dumneavoastră."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Nu mai este facturat de la următoarea reînnoire și rămâne utilizabil până atunci.",
         "openBot": "Deschideți @{username} în Telegram",
         "disconnectDescriptionSlack": "Iese imediat din Slack-ul dvs.",
+        "disconnectDescriptionTeams": "Iese din Teams pentru toată lumea, imediat.",
         "disconnectDescriptionTelegram": "Botul său încetează imediat să răspundă."
     },
     "success": {

@@ -52,6 +52,7 @@
         "moreFor": "Још опција: {title}",
         "loadOlderFailed": "Учитавање старијих разговора није успело. Покушај поново",
         "fromSlack": "Започето у апликацији Slack",
+        "fromTeams": "Започето у апликацији Teams",
         "fromTelegram": "Започето у апликацији Telegram",
         "archive": "Архивирај",
         "stopAndArchive": "Заустави и архивирај",

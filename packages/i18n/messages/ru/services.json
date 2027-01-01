@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "В Slack коллега это отдельное приложение под своим именем.",
         "slackOpen": "Настроить Slack",
+        "teamsOwnApp": "В Teams коллега это отдельное приложение под своим именем.",
+        "teamsOpen": "Настроить Teams",
         "telegramOwnApp": "В Telegram коллега работает как отдельный бот под своим именем.",
         "telegramOpen": "Настроить Telegram"
     },

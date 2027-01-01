@@ -979,6 +979,22 @@
             "done": "Xong"
         }
     },
+    "teams": {
+        "signIn": "Tiếp tục với Microsoft",
+        "signInAgain": "Đăng nhập lại",
+        "account": "Microsoft 365 của bạn",
+        "once": "Admin Teams đăng nhập một lần.",
+        "adminLink": "Sao chép liên kết cho quản trị viên",
+        "waitingAdmin": "Đang chờ quản trị viên",
+        "waitingAdminHint": "Trang này tự chuyển tiếp khi quản trị viên chấp nhận.",
+        "expired": "Đăng nhập lại để thêm hoặc đổi tên coworker. Những coworker đã ở trong Teams vẫn hoạt động.",
+        "signInFirst": "Hãy đăng nhập bằng Microsoft trước",
+        "coworkers": "Coworker",
+        "wakes": "Thức dậy khi có",
+        "adding": "Đang thêm…",
+        "inTeams": "Trong Teams",
+        "disconnectDescription": "{count, plural, other {# coworker}} rời Teams ngay, với tất cả mọi người."
+    },
     "deleteWorkspace": {
         "title": "Xóa {name}?",
         "description": "Không thể hoàn tác.",

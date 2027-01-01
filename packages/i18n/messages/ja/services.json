@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Slackでは、コワーカーはその名前の独立したアプリになります。",
         "slackOpen": "Slackを設定",
+        "teamsOwnApp": "Teamsでは、コワーカーはその名前の独立したアプリになります。",
+        "teamsOpen": "Teamsを設定",
         "telegramOwnApp": "Telegramでは、コワーカーはその名前の専用ボットになります。",
         "telegramOpen": "Telegramを設定"
     },

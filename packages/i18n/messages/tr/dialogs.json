@@ -979,6 +979,22 @@
             "done": "Bitti"
         }
     },
+    "teams": {
+        "signIn": "Microsoft ile devam et",
+        "signInAgain": "Yeniden giriş yapın",
+        "account": "Microsoft 365 hesabınız",
+        "once": "Teams yöneticisi bir kez girer.",
+        "adminLink": "Yöneticiniz için bağlantıyı kopyalayın",
+        "waitingAdmin": "Yöneticiniz bekleniyor",
+        "waitingAdminHint": "Yöneticiniz kabul edince bu sayfa kendiliğinden devam eder.",
+        "expired": "Coworker eklemek veya yeniden adlandırmak için yeniden giriş yapın. Teams'de olanlar çalışmaya devam eder.",
+        "signInFirst": "Önce Microsoft ile giriş yapın",
+        "coworkers": "Coworker'lar",
+        "wakes": "Şunlarla uyanır",
+        "adding": "Ekleniyor…",
+        "inTeams": "Teams'de",
+        "disconnectDescription": "{count, plural, one {# coworker} other {# coworker}} herkes için Teams'den hemen ayrılır."
+    },
     "deleteWorkspace": {
         "title": "{name} silinsin mi?",
         "description": "Bu işlem geri alınamaz.",

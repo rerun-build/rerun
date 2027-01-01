@@ -379,6 +379,7 @@
             "email": "Correo",
             "meetings": "Reuniones",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Una dirección para cada coworker",
             "meetings": "Los coworkers se unen a tus llamadas",
             "slack": "Los coworkers se unen a tu Slack",
+            "teams": "Los coworkers se unen a tu Teams",
             "telegram": "Un bot de Telegram para cada coworker",
             "x": "Publica en X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Su dirección está desactivada",
         "machineOff": "La máquina no responde",
         "moreOnWeb": "Más ajustes en {host}",
-        "saveFailed": "No se pudo guardar"
+        "saveFailed": "No se pudo guardar",
+        "teams": {
+            "account": "Tu Microsoft 365",
+            "connected": "Conectado",
+            "signIn": "Continuar con Microsoft",
+            "signInAgain": "Iniciar sesión de nuevo",
+            "disconnect": "Desconectar",
+            "disconnectTitle": "¿Desconectar {name}?",
+            "disconnectBody": "{count, plural, one {# coworker sale} many {# coworkers salen} other {# coworkers salen}} de Teams para todos, al instante.",
+            "disconnectFailed": "No se pudo desconectar {name}",
+            "adminLink": "Enviar un enlace a tu administrador",
+            "once": "Un admin de Teams entra una vez.",
+            "waitingAdmin": "Esperando a tu administrador",
+            "expired": "Inicia sesión de nuevo para añadir o renombrar coworkers. Los que ya están en Teams siguen funcionando.",
+            "loadFailed": "No se pudo cargar",
+            "retry": "Reintentar",
+            "coworkers": "Coworkers",
+            "adding": "Añadiendo…",
+            "leaving": "Saliendo…",
+            "inTeams": "En Teams",
+            "leaveTitle": "¿Quitar a {name} de Teams?",
+            "leaveBody": "Sale de Teams para todos, al instante.",
+            "leave": "Quitar",
+            "joinFailed": "No se pudo añadir a {name}",
+            "leaveFailed": "No se pudo quitar {name}"
+        }
     },
     "email": {
         "title": "Correo",

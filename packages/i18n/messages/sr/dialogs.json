@@ -979,6 +979,22 @@
             "done": "Готово"
         }
     },
+    "teams": {
+        "signIn": "Настави преко Microsoft",
+        "signInAgain": "Пријави се поново",
+        "account": "Твој Microsoft 365",
+        "once": "Teams админ се пријави једном.",
+        "adminLink": "Копирај линк за администратора",
+        "waitingAdmin": "Чека се администратор",
+        "waitingAdminHint": "Ова страница се сама наставља чим администратор прихвати.",
+        "expired": "Пријави се поново да додајеш или преименујеш колеге. Они који су већ у апликацији Teams и даље раде.",
+        "signInFirst": "Прво се пријави преко Microsoft",
+        "coworkers": "Колеге",
+        "wakes": "Буди се на",
+        "adding": "Додавање…",
+        "inTeams": "У апликацији Teams",
+        "disconnectDescription": "{count, plural, one {# колега одмах напушта} few {# колеге одмах напуштају} other {# колега одмах напушта}} Teams за све."
+    },
     "deleteWorkspace": {
         "title": "Избрисати {name}?",
         "description": "Ово не може да се опозове.",

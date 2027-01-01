@@ -379,6 +379,7 @@
             "email": "البريد الإلكتروني",
             "meetings": "الاجتماعات",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "عنوان لكل زميل",
             "meetings": "الزملاء ينضمون إلى مكالماتك",
             "slack": "الزملاء ينضمون إلى Slack",
+            "teams": "الزملاء ينضمون إلى Teams لديك",
             "telegram": "بوت Telegram لكل زميل",
             "x": "النشر على X"
         },
@@ -431,7 +433,32 @@
         "unreached": "عنوان بريده متوقف",
         "machineOff": "الجهاز لا يستجيب",
         "moreOnWeb": "المزيد من الإعدادات على {host}",
-        "saveFailed": "تعذر الحفظ"
+        "saveFailed": "تعذر الحفظ",
+        "teams": {
+            "account": "حسابك في Microsoft 365",
+            "connected": "متصل",
+            "signIn": "المتابعة باستخدام Microsoft",
+            "signInAgain": "تسجيل الدخول مجددًا",
+            "disconnect": "فصل",
+            "disconnectTitle": "فصل {name}؟",
+            "disconnectBody": "{count, plural, zero {لا يغادر أي زميل} one {يغادر زميل واحد} two {يغادر زميلان} few {يغادر # زملاء} many {يغادر # زميلًا} other {يغادر # زميل}} Teams لدى الجميع فورًا.",
+            "disconnectFailed": "تعذّر فصل {name}",
+            "adminLink": "إرسال رابط إلى مسؤولك",
+            "once": "يسجّل مسؤول Teams الدخول مرة واحدة.",
+            "waitingAdmin": "بانتظار مسؤولك",
+            "expired": "سجّل الدخول مجددًا لإضافة زملاء أو إعادة تسميتهم. من هم في Teams يواصلون العمل.",
+            "loadFailed": "تعذّر التحميل",
+            "retry": "إعادة المحاولة",
+            "coworkers": "الزملاء",
+            "adding": "جارٍ الإضافة…",
+            "leaving": "جارٍ المغادرة…",
+            "inTeams": "في Teams",
+            "leaveTitle": "إزالة {name} من Teams؟",
+            "leaveBody": "يغادر Teams لدى الجميع فورًا.",
+            "leave": "إزالة",
+            "joinFailed": "تعذّرت إضافة {name}",
+            "leaveFailed": "تعذّرت إزالة {name}"
+        }
     },
     "email": {
         "title": "البريد الإلكتروني",

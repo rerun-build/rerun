@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Vergaderingen",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Een adres voor elke coworker",
             "meetings": "Coworkers doen mee aan je calls",
             "slack": "Coworkers komen in je Slack",
+            "teams": "Coworkers komen in je Teams",
             "telegram": "Een Telegram-bot voor elke coworker",
             "x": "Posten op X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Zijn e-mailadres staat uit",
         "machineOff": "De machine reageert niet",
         "moreOnWeb": "Meer instellingen op {host}",
-        "saveFailed": "Opslaan mislukt"
+        "saveFailed": "Opslaan mislukt",
+        "teams": {
+            "account": "Je Microsoft 365",
+            "connected": "Gekoppeld",
+            "signIn": "Doorgaan met Microsoft",
+            "signInAgain": "Opnieuw inloggen",
+            "disconnect": "Ontkoppelen",
+            "disconnectTitle": "{name} ontkoppelen?",
+            "disconnectBody": "{count, plural, one {# coworker verlaat} other {# coworkers verlaten}} Teams voor iedereen, meteen.",
+            "disconnectFailed": "{name} ontkoppelen is niet gelukt",
+            "adminLink": "Link naar je admin sturen",
+            "once": "Een Teams-beheerder logt één keer in.",
+            "waitingAdmin": "Wacht op je admin",
+            "expired": "Log opnieuw in om coworkers toe te voegen of te hernoemen. Wie al in Teams zit, blijft werken.",
+            "loadFailed": "Kon niet laden",
+            "retry": "Opnieuw proberen",
+            "coworkers": "Coworkers",
+            "adding": "Toevoegen…",
+            "leaving": "Vertrekken…",
+            "inTeams": "In Teams",
+            "leaveTitle": "{name} uit Teams verwijderen?",
+            "leaveBody": "Hij verlaat Teams voor iedereen, meteen.",
+            "leave": "Verwijderen",
+            "joinFailed": "{name} toevoegen is niet gelukt",
+            "leaveFailed": "{name} verwijderen is niet gelukt"
+        }
     },
     "email": {
         "title": "E-mail",

@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Reuniões",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Um endereço para cada coworker",
             "meetings": "Coworkers entram nas suas chamadas",
             "slack": "Coworkers entram no seu Slack",
+            "teams": "Coworkers entram no seu Teams",
             "telegram": "Um bot do Telegram para cada coworker",
             "x": "Publique no X"
         },
@@ -431,7 +433,32 @@
         "unreached": "O endereço de e-mail está desativado",
         "machineOff": "A máquina não está respondendo",
         "moreOnWeb": "Mais configurações em {host}",
-        "saveFailed": "Não foi possível salvar"
+        "saveFailed": "Não foi possível salvar",
+        "teams": {
+            "account": "Seu Microsoft 365",
+            "connected": "Conectado",
+            "signIn": "Continuar com Microsoft",
+            "signInAgain": "Entrar novamente",
+            "disconnect": "Desconectar",
+            "disconnectTitle": "Desconectar {name}?",
+            "disconnectBody": "{count, plural, one {# coworker sai} many {# coworkers saem} other {# coworkers saem}} do Teams para todos, na hora.",
+            "disconnectFailed": "Não foi possível desconectar {name}",
+            "adminLink": "Enviar um link para o admin",
+            "once": "Um admin do Teams entra uma única vez.",
+            "waitingAdmin": "Aguardando o admin",
+            "expired": "Entre novamente para adicionar ou renomear coworkers. Os que já estão no Teams continuam funcionando.",
+            "loadFailed": "Não foi possível carregar",
+            "retry": "Tentar novamente",
+            "coworkers": "Coworkers",
+            "adding": "Adicionando…",
+            "leaving": "Saindo…",
+            "inTeams": "No Teams",
+            "leaveTitle": "Remover {name} do Teams?",
+            "leaveBody": "Ele sai do Teams para todos, na hora.",
+            "leave": "Remover",
+            "joinFailed": "Falha ao adicionar {name}",
+            "leaveFailed": "Não foi possível remover {name}"
+        }
     },
     "email": {
         "title": "E-mail",

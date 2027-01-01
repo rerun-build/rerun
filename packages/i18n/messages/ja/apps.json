@@ -75,6 +75,7 @@
             "linkedin": "コワーカーがあなたのLinkedInアカウントから見込み客を開拓します。メッセージの作成、つながりの申請、フォローアップを代わりに行います。",
             "whatsapp": "コワーカーがあなたのWhatsApp番号から返信します。会話を読み、返信し、フォローアップを代わりに行います。",
             "slack": "コワーカーが自分の名前でSlackに参加します。誰でもメンションしたり、DMを送ったりできます。",
+            "teams": "Teamsでコワーカーにメッセージを送るか、チャンネルでメンションしてください。コワーカーは自分の名前で返信します。",
             "telegram": "各コワーカーが自分のTelegramボットから、個別チャットやグループで返信します。"
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "次回の更新から請求されなくなり、それまでは引き続き使用できます。",
         "openBot": "Telegramで@{username}を開く",
         "disconnectDescriptionSlack": "すぐにSlackから退出します。",
+        "disconnectDescriptionTeams": "すぐに全員のTeamsから退出します。",
         "disconnectDescriptionTelegram": "ボットはすぐに返信を停止します。"
     },
     "success": {

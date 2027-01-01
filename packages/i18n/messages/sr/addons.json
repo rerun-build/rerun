@@ -7,6 +7,7 @@
         "email": "Имејл",
         "meetings": "Састанци",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Адреса за сваког колегу",
         "meetings": "Колеге улазе у твоје позиве",
         "slack": "Колеге улазе у твој Slack",
+        "teams": "Колеге улазе у твој Teams",
         "telegram": "Telegram бот за сваког колегу",
         "x": "Објави на X"
     },

@@ -379,6 +379,7 @@
             "email": "이메일",
             "meetings": "회의",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "동료마다 이메일 주소",
             "meetings": "동료가 통화에 참여",
             "slack": "동료가 Slack에 참여",
+            "teams": "동료가 Teams에 참여",
             "telegram": "동료마다 Telegram 봇",
             "x": "X에 게시"
         },
@@ -431,7 +433,32 @@
         "unreached": "이메일 주소 꺼짐",
         "machineOff": "머신이 응답하지 않아요",
         "moreOnWeb": "추가 설정: {host}",
-        "saveFailed": "저장하지 못했어요"
+        "saveFailed": "저장하지 못했어요",
+        "teams": {
+            "account": "내 Microsoft 365",
+            "connected": "연결됨",
+            "signIn": "Microsoft로 계속하기",
+            "signInAgain": "다시 로그인",
+            "disconnect": "연결 해제",
+            "disconnectTitle": "{name} 연결을 해제할까요?",
+            "disconnectBody": "동료 {count, plural, other {#명}}이 모든 사용자의 Teams에서 바로 나가요.",
+            "disconnectFailed": "{name} 연결을 해제하지 못했어요",
+            "adminLink": "관리자에게 링크 보내기",
+            "once": "Teams 관리자가 한 번만 로그인하면 돼요.",
+            "waitingAdmin": "관리자 대기 중",
+            "expired": "동료를 추가하거나 이름을 바꾸려면 다시 로그인하세요. 이미 Teams에 있는 동료는 계속 일해요.",
+            "loadFailed": "불러오지 못했어요",
+            "retry": "다시 시도",
+            "coworkers": "동료",
+            "adding": "추가하는 중…",
+            "leaving": "나가는 중…",
+            "inTeams": "Teams에 있어요",
+            "leaveTitle": "{name} 님을 Teams에서 제거할까요?",
+            "leaveBody": "모든 사용자의 Teams에서 바로 나가요.",
+            "leave": "제거",
+            "joinFailed": "{name} 님을 추가하지 못했어요",
+            "leaveFailed": "{name} 님을 제거하지 못했어요"
+        }
     },
     "email": {
         "title": "이메일",

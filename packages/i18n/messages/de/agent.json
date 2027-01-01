@@ -52,6 +52,7 @@
         "moreFor": "Mehr zu {title}",
         "loadOlderFailed": "Laden fehlgeschlagen. Erneut versuchen",
         "fromSlack": "In Slack gestartet",
+        "fromTeams": "In Teams gestartet",
         "fromTelegram": "In Telegram gestartet",
         "archive": "Archivieren",
         "stopAndArchive": "Stoppen und archivieren",

@@ -379,6 +379,7 @@
             "email": "E-mail",
             "meetings": "Réunions",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Une adresse par coworker",
             "meetings": "Les coworkers rejoignent vos appels",
             "slack": "Les coworkers rejoignent votre Slack",
+            "teams": "Vos coworkers rejoignent votre Teams",
             "telegram": "Un bot Telegram par coworker",
             "x": "Publier sur X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Son adresse e-mail est désactivée",
         "machineOff": "La machine ne répond pas",
         "moreOnWeb": "Plus de réglages sur {host}",
-        "saveFailed": "Enregistrement impossible"
+        "saveFailed": "Enregistrement impossible",
+        "teams": {
+            "account": "Votre Microsoft 365",
+            "connected": "Connecté",
+            "signIn": "Continuer avec Microsoft",
+            "signInAgain": "Se reconnecter",
+            "disconnect": "Déconnecter",
+            "disconnectTitle": "Déconnecter {name} ?",
+            "disconnectBody": "{count, plural, one {# coworker quitte} many {# coworkers quittent} other {# coworkers quittent}} Teams pour tout le monde, immédiatement.",
+            "disconnectFailed": "Impossible de déconnecter {name}",
+            "adminLink": "Envoyer un lien à votre admin",
+            "once": "Un admin Teams se connecte une fois.",
+            "waitingAdmin": "En attente de votre admin",
+            "expired": "Reconnectez-vous pour ajouter ou renommer des coworkers. Ceux déjà dans Teams continuent de fonctionner.",
+            "loadFailed": "Chargement impossible",
+            "retry": "Réessayer",
+            "coworkers": "Coworkers",
+            "adding": "Ajout…",
+            "leaving": "Retrait…",
+            "inTeams": "Dans Teams",
+            "leaveTitle": "Retirer {name} de Teams ?",
+            "leaveBody": "Il quitte Teams pour tout le monde, immédiatement.",
+            "leave": "Retirer",
+            "joinFailed": "Impossible d'ajouter {name}",
+            "leaveFailed": "Impossible de retirer {name}"
+        }
     },
     "email": {
         "title": "E-mail",

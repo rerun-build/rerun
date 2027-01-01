@@ -138,14 +138,15 @@ Gmail is the exception for its contacts and profile boxes (Google Contacts, othe
 
 An MCP server of your own shows a live status instead: **Connected** with its number of tools, **Sign-in needed**, or **Unreachable**. Its menu offers **Connect** when it waits on a sign-in, **Reconnect** once it is signed in, **Edit** and **Remove**. A server can answer while its tools refuse your account (a sign-in it no longer recognises): **Reconnect** signs in again and replaces the stored token, and **Remove** deletes the server and its token so the coworker can add it from scratch. The card a coworker sends to ask for a sign-in offers **Sign in again** next to **Continue** for the same reason. Some servers (Google's among them) list their tools to anyone and only ask for a sign-in when a tool is called: such a server shows **Connected** until one of its tools refuses a call, then **Sign-in needed**. A server that marks which of its tools need a sign-in (CapCut among them) shows **Sign-in needed** from the start. **Connect** then signs it in only if its authorization server lets Rerun register a client, see [Missing an app](#missing-an-app).
 
-## Slack and Telegram
+## Slack, Teams and Telegram
 
-In these two apps, a coworker is someone to talk to rather than an account it uses. Both are free and included in every plan, for as many coworkers as you want:
+In these apps, a coworker is someone to talk to rather than an account it uses. All are free and included in every plan, for as many coworkers as you want:
 
 - **[Slack](/agents/slack)**: a coworker joins your Slack as an app of its own, under its name. Anyone can mention it or send it a DM, it answers in the thread and asks its approvals with buttons.
+- **[Microsoft Teams](/agents/teams)**: the same in your organization's Teams, in chats and in the channels of the teams it is added to.
 - **[Telegram](/agents/telegram)**: a coworker gets a Telegram bot of its own, named after it. People write to it in private or mention it in their groups and topics, by text or voice, and it answers in the same chat.
 
-Add a coworker to them from **Add-ons** in the workspace menu, or in the [mobile app](/iphone-app#what-you-can-do): Slack by adding a coworker to your Slack, Telegram by pasting the token of a coworker's bot made in @BotFather. Only an admin can manage them.
+Add a coworker to them from **Add-ons** in the workspace menu, or in the [mobile app](/iphone-app#what-you-can-do): Slack by adding a coworker to your Slack, Telegram by pasting the token of a coworker's bot made in @BotFather. [Teams](/agents/teams) takes a sign-in of your Teams admin, then a switch per coworker. Only an admin can manage them.
 
 ## Paid apps
 
@@ -156,7 +157,7 @@ On Rerun Cloud, two apps are sold by the slot rather than included:
 | **LinkedIn Pro** | Your coworkers prospect from your LinkedIn account. They search and read profiles, posts and comments without spending Rerun credits, send messages and invitations and follow up at a recommended daily pace that keeps the account safe. They also search job postings, see who posted them, and apply with Easy Apply when you approve the job and the answers. A reply or an accepted invitation wakes the coworker up |
 | **WhatsApp Pro** | Your coworkers answer from your WhatsApp number, with text, files and voice notes. A new message wakes the coworker up. It keeps to a recommended daily pace and never writes to strangers |
 
-They are listed with Slack and Telegram under **Add-ons** in the workspace menu, which opens [their page](/agents/add-ons): the accounts, the coworkers that use each, what wakes them and the price. **Connect** adds your first account, **Add** another one, and an account LinkedIn or WhatsApp signed out shows **Reconnect**. Each connected account takes one paid slot on your plan: see [Paid apps](/billing#paid-apps) for the price and the trial rules. Only an admin can manage paid apps. In a workspace run by an agency, the agency gives the WhatsApp Pro and LinkedIn Pro slots the workspace may use: when they are all in use, ask it for another (see [Pro apps](/organizations#pro-apps)).
+They are listed with Slack, Teams and Telegram under **Add-ons** in the workspace menu, which opens [their page](/agents/add-ons): the accounts, the coworkers that use each, what wakes them and the price. **Connect** adds your first account, **Add** another one, and an account LinkedIn or WhatsApp signed out shows **Reconnect**. Each connected account takes one paid slot on your plan: see [Paid apps](/billing#paid-apps) for the price and the trial rules. Only an admin can manage paid apps. In a workspace run by an agency, the agency gives the WhatsApp Pro and LinkedIn Pro slots the workspace may use: when they are all in use, ask it for another (see [Pro apps](/organizations#pro-apps)).
 
 - **LinkedIn Pro** signs in with your LinkedIn email and password, or with the `li_at` session cookie for an account you open with Google or Apple. LinkedIn may ask you to approve the sign-in on your phone or to type a code. Rerun never stores your password or your cookie.
 - **WhatsApp Pro** joins your number as a linked device, the way WhatsApp Web does: scan a QR code with the phone, or type a code in WhatsApp. Your phone keeps working as usual.

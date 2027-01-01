@@ -75,6 +75,7 @@
             "linkedin": "您的同事會透過您的 LinkedIn 帳號開發潛在客戶，替您撰寫訊息、建立聯繫並持續跟進。",
             "whatsapp": "您的同事會透過您的 WhatsApp 號碼回覆，替您閱讀對話、回覆並持續跟進。",
             "slack": "您的同事會以自己的名字加入您的 Slack。任何人都能提及它們，或傳私訊給它們。",
+            "teams": "在 Teams 中傳訊息給同事，或在頻道中提及它。它會以自己的名字回覆。",
             "telegram": "每位同事用自己的 Telegram 機器人回覆，私訊或群組皆可。"
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "從下次續訂起將不再計費，在此之前仍可使用。",
         "openBot": "在 Telegram 中開啟 @{username}",
         "disconnectDescriptionSlack": "它會立即離開您的 Slack。",
+        "disconnectDescriptionTeams": "它會立即從 Teams 移除，對所有人生效。",
         "disconnectDescriptionTelegram": "它的機器人會立即停止回覆。"
     },
     "success": {

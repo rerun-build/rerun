@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "În Slack, coworkerul este o aplicație proprie, cu numele lui.",
         "slackOpen": "Configurați Slack",
+        "teamsOwnApp": "În Teams, coworkerul este o aplicație proprie, cu numele lui.",
+        "teamsOpen": "Configurați Teams",
         "telegramOwnApp": "În Telegram, coworkerul este un bot propriu, cu numele lui.",
         "telegramOpen": "Configurați Telegram"
     },

@@ -75,6 +75,7 @@
             "linkedin": "Coworker anda mencari prospek daripada akaun LinkedIn anda. Mereka menulis, berhubung dan menyusuli untuk anda.",
             "whatsapp": "Coworker anda menjawab daripada nombor WhatsApp anda. Mereka membaca perbualan, membalas dan menyusuli untuk anda.",
             "slack": "Coworker anda menyertai Slack anda dengan nama sendiri. Sesiapa boleh menyebut mereka atau menghantar DM.",
+            "teams": "Hantar mesej kepada coworker di Teams, atau sebut namanya dalam saluran. Ia membalas dengan namanya sendiri.",
             "telegram": "Setiap coworker menjawab daripada bot Telegramnya sendiri, secara peribadi atau dalam kumpulan anda."
         },
         "capabilities": {
@@ -164,6 +165,7 @@
         "giveBackDescription": "Ia tidak lagi dibil mulai pembaharuan seterusnya, dan kekal boleh digunakan sehingga itu.",
         "openBot": "Buka @{username} di Telegram",
         "disconnectDescriptionSlack": "Ia keluar daripada Slack anda serta-merta.",
+        "disconnectDescriptionTeams": "Ia keluar daripada Teams untuk semua orang, serta-merta.",
         "disconnectDescriptionTelegram": "Botnya berhenti menjawab serta-merta."
     },
     "success": {

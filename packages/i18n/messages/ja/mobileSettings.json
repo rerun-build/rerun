@@ -379,6 +379,7 @@
             "email": "メール",
             "meetings": "ミーティング",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "コワーカーごとのアドレス",
             "meetings": "コワーカーが通話に参加",
             "slack": "コワーカーがSlackに参加",
+            "teams": "コワーカーがTeamsに参加",
             "telegram": "コワーカーごとのTelegramボット",
             "x": "Xに投稿"
         },
@@ -431,7 +433,32 @@
         "unreached": "メールアドレスがオフ",
         "machineOff": "マシンが応答していません",
         "moreOnWeb": "その他の設定は{host}で",
-        "saveFailed": "保存できませんでした"
+        "saveFailed": "保存できませんでした",
+        "teams": {
+            "account": "お使いのMicrosoft 365",
+            "connected": "接続済み",
+            "signIn": "Microsoftで続ける",
+            "signInAgain": "再ログイン",
+            "disconnect": "切断",
+            "disconnectTitle": "{name}を切断しますか？",
+            "disconnectBody": "{count, plural, other {#人のコワーカー}}がすぐに全員のTeamsから退出します。",
+            "disconnectFailed": "{name}を切断できませんでした",
+            "adminLink": "管理者にリンクを送信",
+            "once": "Teams管理者が一度ログインするだけです。",
+            "waitingAdmin": "管理者の対応待ち",
+            "expired": "コワーカーの追加や名前の変更には、再ログインしてください。Teamsに参加済みのコワーカーは引き続き動作します。",
+            "loadFailed": "読み込めませんでした",
+            "retry": "再試行",
+            "coworkers": "コワーカー",
+            "adding": "追加中…",
+            "leaving": "退出中…",
+            "inTeams": "Teamsに参加中",
+            "leaveTitle": "{name}をTeamsから削除しますか？",
+            "leaveBody": "すぐに全員のTeamsから退出します。",
+            "leave": "削除",
+            "joinFailed": "{name}を追加できませんでした",
+            "leaveFailed": "{name}を削除できませんでした"
+        }
     },
     "email": {
         "title": "メール",

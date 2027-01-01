@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Ve Slack je kolega samostatná aplikace pod svým jménem.",
         "slackOpen": "Nastavit Slack",
+        "teamsOwnApp": "V Teams je kolega samostatná aplikace pod svým jménem.",
+        "teamsOpen": "Nastavit Teams",
         "telegramOwnApp": "V Telegram je kolega samostatný bot pod svým jménem.",
         "telegramOpen": "Nastavit Telegram"
     },

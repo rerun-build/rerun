@@ -979,6 +979,22 @@
             "done": "Готово"
         }
     },
+    "teams": {
+        "signIn": "Продължи с Microsoft",
+        "signInAgain": "Влез отново",
+        "account": "Твоят Microsoft 365",
+        "once": "Teams админ влиза веднъж.",
+        "adminLink": "Копирай връзка за администратора",
+        "waitingAdmin": "Чакаме администратора ти",
+        "waitingAdminHint": "Страницата продължава сама, щом приеме.",
+        "expired": "Влез отново, за да добавяш или преименуваш колеги. Тези в Teams продължават да работят.",
+        "signInFirst": "Първо влез с Microsoft",
+        "coworkers": "Колеги",
+        "wakes": "Събужда се при",
+        "adding": "Добавяне…",
+        "inTeams": "В Teams",
+        "disconnectDescription": "{count, plural, one {# колега напуска} other {# колеги напускат}} Teams за всички веднага."
+    },
     "deleteWorkspace": {
         "title": "Да се изтрие ли {name}?",
         "description": "Това не може да се отмени.",

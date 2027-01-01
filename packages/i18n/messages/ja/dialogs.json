@@ -979,6 +979,22 @@
             "done": "完了"
         }
     },
+    "teams": {
+        "signIn": "Microsoftで続ける",
+        "signInAgain": "再ログイン",
+        "account": "お使いのMicrosoft 365",
+        "once": "Teams管理者が一度ログインするだけです。",
+        "adminLink": "管理者用のリンクをコピー",
+        "waitingAdmin": "管理者の対応待ち",
+        "waitingAdminHint": "管理者が承認すると、このページは自動で更新されます。",
+        "expired": "コワーカーの追加や名前の変更には、再ログインしてください。Teamsに参加済みのコワーカーは引き続き動作します。",
+        "signInFirst": "先にMicrosoftでログインしてください",
+        "coworkers": "コワーカー",
+        "wakes": "起動条件",
+        "adding": "追加中…",
+        "inTeams": "Teamsに参加中",
+        "disconnectDescription": "{count, plural, other {#人のコワーカー}}がすぐに全員のTeamsから退出します。"
+    },
     "deleteWorkspace": {
         "title": "{name}を削除しますか？",
         "description": "この操作は元に戻せません。",

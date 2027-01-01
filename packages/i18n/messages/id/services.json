@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Di Slack, coworker adalah aplikasi tersendiri, dengan namanya sendiri.",
         "slackOpen": "Siapkan Slack",
+        "teamsOwnApp": "Di Teams, coworker adalah aplikasi tersendiri dengan namanya.",
+        "teamsOpen": "Siapkan Teams",
         "telegramOwnApp": "Di Telegram, coworker adalah bot tersendiri, dengan namanya sendiri.",
         "telegramOpen": "Siapkan Telegram"
     },

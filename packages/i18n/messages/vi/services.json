@@ -23,6 +23,8 @@
         },
         "slackOwnApp": "Trên Slack, coworker là một ứng dụng riêng, mang tên của nó.",
         "slackOpen": "Thiết lập Slack",
+        "teamsOwnApp": "Trên Teams, coworker là một ứng dụng riêng, mang tên của nó.",
+        "teamsOpen": "Thiết lập Teams",
         "telegramOwnApp": "Trên Telegram, coworker là một bot riêng, mang tên riêng.",
         "telegramOpen": "Thiết lập Telegram"
     },

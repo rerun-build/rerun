@@ -52,6 +52,7 @@
         "moreFor": "Další možnosti: {title}",
         "loadOlderFailed": "Starší konverzace se nepodařilo načíst. Zkus to znovu",
         "fromSlack": "Zahájeno ve Slack",
+        "fromTeams": "Zahájeno v Teams",
         "fromTelegram": "Zahájeno v Telegram",
         "archive": "Archivovat",
         "stopAndArchive": "Zastavit a archivovat",

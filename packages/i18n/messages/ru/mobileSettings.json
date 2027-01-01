@@ -379,6 +379,7 @@
             "email": "Почта",
             "meetings": "Встречи",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Адрес у каждого коллеги",
             "meetings": "Коллеги на ваших звонках",
             "slack": "Коллеги в вашем Slack",
+            "teams": "Коллеги в вашем Teams",
             "telegram": "Бот Telegram у каждого коллеги",
             "x": "Опубликовать в X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Адрес почты выключен",
         "machineOff": "Машина не отвечает",
         "moreOnWeb": "Другие настройки: {host}",
-        "saveFailed": "Не удалось сохранить"
+        "saveFailed": "Не удалось сохранить",
+        "teams": {
+            "account": "Ваш Microsoft 365",
+            "connected": "Подключено",
+            "signIn": "Продолжить с Microsoft",
+            "signInAgain": "Войти снова",
+            "disconnect": "Отключить",
+            "disconnectTitle": "Отключить {name}?",
+            "disconnectBody": "{count, plural, one {# коллега сразу исчезнет} few {# коллеги сразу исчезнут} many {# коллег сразу исчезнут} other {# коллеги сразу исчезнут}} из Teams для всех.",
+            "disconnectFailed": "Не удалось отключить {name}",
+            "adminLink": "Отправить ссылку администратору",
+            "once": "Админ Teams входит один раз.",
+            "waitingAdmin": "Ждём администратора",
+            "expired": "Войдите снова, чтобы добавлять или переименовывать коллег. Те, кто уже в Teams, продолжают работать.",
+            "loadFailed": "Не удалось загрузить",
+            "retry": "Повторить",
+            "coworkers": "Коллеги",
+            "adding": "Добавление…",
+            "leaving": "Удаление…",
+            "inTeams": "В Teams",
+            "leaveTitle": "Убрать {name} из Teams?",
+            "leaveBody": "Он сразу исчезнет из Teams для всех.",
+            "leave": "Убрать",
+            "joinFailed": "Не удалось добавить {name}",
+            "leaveFailed": "Не удалось убрать {name}"
+        }
     },
     "email": {
         "title": "Эл. почта",

@@ -979,6 +979,22 @@
             "done": "Gata"
         }
     },
+    "teams": {
+        "signIn": "Continuați cu Microsoft",
+        "signInAgain": "Conectați-vă din nou",
+        "account": "Microsoft 365 al dvs.",
+        "once": "Un admin Teams se conectează o dată.",
+        "adminLink": "Copiați un link pentru administrator",
+        "waitingAdmin": "Se așteaptă administratorul",
+        "waitingAdminHint": "Această pagină continuă singură după ce acceptă.",
+        "expired": "Reconectați-vă pentru a adăuga sau redenumi coworkeri. Cei din Teams rămân activi.",
+        "signInFirst": "Conectați-vă mai întâi cu Microsoft",
+        "coworkers": "Coworkeri",
+        "wakes": "Se trezește la",
+        "adding": "Se adaugă…",
+        "inTeams": "În Teams",
+        "disconnectDescription": "{count, plural, one {# coworker iese} few {# coworkeri ies} other {# de coworkeri ies}} din Teams pentru toată lumea, imediat."
+    },
     "deleteWorkspace": {
         "title": "Ștergeți {name}?",
         "description": "Acțiunea nu poate fi anulată.",

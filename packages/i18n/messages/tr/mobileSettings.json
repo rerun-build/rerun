@@ -379,6 +379,7 @@
             "email": "E-posta",
             "meetings": "Toplantılar",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Her coworker'a bir adres",
             "meetings": "Coworker'lar görüşmelerinize katılır",
             "slack": "Coworker'lar Slack'inize katılır",
+            "teams": "Coworker'lar Teams'inize katılır",
             "telegram": "Her coworker'a bir Telegram botu",
             "x": "X'te paylaş"
         },
@@ -431,7 +433,32 @@
         "unreached": "E-posta adresi kapalı",
         "machineOff": "Makine yanıt vermiyor",
         "moreOnWeb": "Diğer ayarlar: {host}",
-        "saveFailed": "Kaydedilemedi"
+        "saveFailed": "Kaydedilemedi",
+        "teams": {
+            "account": "Microsoft 365 hesabınız",
+            "connected": "Bağlı",
+            "signIn": "Microsoft ile devam et",
+            "signInAgain": "Yeniden giriş yapın",
+            "disconnect": "Bağlantıyı kes",
+            "disconnectTitle": "{name} bağlantısı kesilsin mi?",
+            "disconnectBody": "{count, plural, one {# coworker} other {# coworker}} herkes için Teams'den hemen ayrılır.",
+            "disconnectFailed": "{name} bağlantısı kesilemedi",
+            "adminLink": "Yöneticinize bağlantı gönderin",
+            "once": "Teams yöneticisi bir kez girer.",
+            "waitingAdmin": "Yöneticiniz bekleniyor",
+            "expired": "Coworker eklemek veya yeniden adlandırmak için yeniden giriş yapın. Teams'de olanlar çalışmaya devam eder.",
+            "loadFailed": "Yüklenemedi",
+            "retry": "Tekrar dene",
+            "coworkers": "Coworker'lar",
+            "adding": "Ekleniyor…",
+            "leaving": "Ayrılıyor…",
+            "inTeams": "Teams'de",
+            "leaveTitle": "{name} Teams'den kaldırılsın mı?",
+            "leaveBody": "Herkes için Teams'den hemen ayrılır.",
+            "leave": "Kaldır",
+            "joinFailed": "{name} eklenemedi",
+            "leaveFailed": "{name} kaldırılamadı"
+        }
     },
     "email": {
         "title": "E-posta",

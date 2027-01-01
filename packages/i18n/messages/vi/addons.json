@@ -7,6 +7,7 @@
         "email": "Email",
         "meetings": "Cuộc họp",
         "slack": "Slack",
+        "teams": "Microsoft Teams",
         "telegram": "Telegram",
         "x": "X"
     },
@@ -16,6 +17,7 @@
         "email": "Mỗi coworker một địa chỉ",
         "meetings": "Coworker vào cuộc gọi của bạn",
         "slack": "Coworker vào Slack của bạn",
+        "teams": "Coworker vào Teams của bạn",
         "telegram": "Mỗi coworker một bot Telegram",
         "x": "Đăng lên X"
     },

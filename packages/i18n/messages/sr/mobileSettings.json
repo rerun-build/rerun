@@ -379,6 +379,7 @@
             "email": "Имејл",
             "meetings": "Састанци",
             "slack": "Slack",
+            "teams": "Microsoft Teams",
             "telegram": "Telegram",
             "x": "X"
         },
@@ -388,6 +389,7 @@
             "email": "Адреса за сваког колегу",
             "meetings": "Колеге улазе у твоје позиве",
             "slack": "Колеге улазе у твој Slack",
+            "teams": "Колеге улазе у твој Teams",
             "telegram": "Telegram бот за сваког колегу",
             "x": "Објави на X"
         },
@@ -431,7 +433,32 @@
         "unreached": "Имејл адреса је искључена",
         "machineOff": "Машина не одговара",
         "moreOnWeb": "Још подешавања на {host}",
-        "saveFailed": "Чување није успело"
+        "saveFailed": "Чување није успело",
+        "teams": {
+            "account": "Твој Microsoft 365",
+            "connected": "Повезано",
+            "signIn": "Настави преко Microsoft",
+            "signInAgain": "Пријави се поново",
+            "disconnect": "Прекини везу",
+            "disconnectTitle": "Прекинути везу са {name}?",
+            "disconnectBody": "{count, plural, one {# колега одмах напушта} few {# колеге одмах напуштају} other {# колега одмах напушта}} Teams за све.",
+            "disconnectFailed": "Прекид везе није успео: {name}",
+            "adminLink": "Пошаљи линк администратору",
+            "once": "Teams админ се пријави једном.",
+            "waitingAdmin": "Чека се администратор",
+            "expired": "Пријави се поново да додајеш или преименујеш колеге. Они који су већ у апликацији Teams и даље раде.",
+            "loadFailed": "Учитавање није успело",
+            "retry": "Покушај поново",
+            "coworkers": "Колеге",
+            "adding": "Додавање…",
+            "leaving": "Уклањање…",
+            "inTeams": "У апликацији Teams",
+            "leaveTitle": "Уклонити {name} из апликације Teams?",
+            "leaveBody": "Одмах напушта Teams за све.",
+            "leave": "Уклони",
+            "joinFailed": "Додавање није успело: {name}",
+            "leaveFailed": "Уклањање није успело: {name}"
+        }
     },
     "email": {
         "title": "Имејл",
