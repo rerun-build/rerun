@@ -405,12 +405,14 @@ Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the e
 ### What outlives the engine
 
 A restart of the service stops all of the above. What has to go on runs beside it, in
-`rerun-scripts.slice` (`src/runtime/resources/script-units.ts`).
+`rerun-scripts.slice` (`src/runtime/resources/script-units.ts`):
 
-The command of a script routine has a transient unit, `rerun-script-<runId>.service`. Its command and
-its variables are in a `0600` file under `/run/rerun-scripts`, never in the unit, and what it prints
-goes to a journal namespace of its own, capped at 128 MB
-(`journalctl --namespace=rerun-scripts -u rerun-script-<runId>`).
+- the command of a script routine, in a transient unit `rerun-script-<runId>.service`. Its command and
+  its variables are in a `0600` file under `/run/rerun-scripts`, never in the unit, and what it prints
+  goes to a journal namespace of its own, capped at 128 MB
+  (`journalctl --namespace=rerun-scripts -u rerun-script-<runId>`);
+- a command a coworker left running, moved with what it started into `rerun-left-<pid>.scope` a minute
+  after it started.
 
 The slice has the `oom_score_adj` of `work/`, a `CPUWeight` of 20, and counts in the memory `/health`
 reports. It shares the memory ceiling of `work/` without sitting under it: it gets two thirds of it at
@@ -421,7 +423,7 @@ data-dir has to deal with this slice as well as with the service: `systemctl fre
 rerun-scripts.slice`. `rerun restore-finalize` stops it.
 
 This needs systemd, the split above and a service user that can `sudo`. Otherwise scripts run inside the
-engine, for an hour at most.
+engine, for an hour at most, and a command left running holds updates back for up to 12 hours.
 
 Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
 of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`), without

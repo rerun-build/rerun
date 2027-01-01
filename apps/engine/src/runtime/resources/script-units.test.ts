@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { describe, expect, it } from 'vitest'
-import { launchArguments, lookDelay, parseScriptUnits, scriptFileText, scriptUnitsAvailable, type ScriptLaunch } from './script-units.js'
+import { launchArguments, leftScopeOf, lookDelay, parseScriptUnits, scriptFileText, scriptUnitsAvailable, type ScriptLaunch } from './script-units.js'
 
 const folder = mkdtempSync(join(tmpdir(), 'rerun-script-units-'))
 const launch = (over: Partial<ScriptLaunch>): ScriptLaunch => ({ runId: 'run1', command: 'true', cwd: folder, env: { PATH: process.env.PATH ?? '/usr/bin:/bin' }, timeoutSec: 60, ...over })
@@ -99,5 +99,11 @@ describe('how often the units are looked at', () => {
 describe('where it applies', () => {
     it('keeps scripts inside an engine whose cgroup was not split', () => {
         expect(scriptUnitsAvailable()).toBe(false)
+    })
+
+    it('names the scope a left command was moved to', () => {
+        expect(leftScopeOf('0::/rerun.slice/rerun-scripts.slice/rerun-left-493.scope\n')).toBe('rerun-left-493.scope')
+        expect(leftScopeOf('0::/system.slice/rerun.service/work/background\n')).toBeNull()
+        expect(leftScopeOf(null)).toBeNull()
     })
 })

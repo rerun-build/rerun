@@ -10,10 +10,11 @@ import { sendNotification, type NotificationInput } from '../notify.js'
 import { bootTimeMs, parseProcStat, startedAtIso, type LeftCommand } from './background-commands.js'
 import { procSource, type ProcSource } from './monitor.js'
 
-// systemd kills the commands a coworker left running together with the engine, so their list has to be
-// on disk before: the next boot reads it and tells the workspace what was lost. Rewritten when it
-// changes and at least hourly, so a list older than a day at boot comes from a backup restored onto
-// another machine, not from this one. Optional: no file is nothing to say.
+// A reboot kills the commands a coworker left running, and so does a restart of the engine for those it
+// could not move beside itself, so their list has to be on disk before: the next boot reads it and tells
+// the workspace what was lost. Rewritten when it changes and at least hourly, so a list older than a day
+// at boot comes from a backup restored onto another machine, not from this one. Optional: no file is
+// nothing to say.
 const STATE_FILE = 'background-commands.json'
 const STATE_REFRESH_MS = 60 * 60 * 1000
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000

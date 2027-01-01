@@ -42,6 +42,10 @@ vi.mock('../runtime/resources/script-units.js', () => ({
         systemd.cleared.push(runId)
         systemd.units.delete(runId)
     },
+    joinScope: async () => {},
+    leftScopeOf: () => null,
+    moveOutOfEngine: async () => '',
+    stopScope: async () => {},
 }))
 
 const routines = vi.hoisted(() => ({ on: true }))

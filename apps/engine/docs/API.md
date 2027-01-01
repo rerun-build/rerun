@@ -107,7 +107,7 @@ version the folder is at against the one this build takes it to.
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `backgroundCommands` the commands a coworker left
   running after its turn (`nohup … &`) and started less than 12 hours ago, which hold an update back like a
-  run, `desktopViewers` the open screen connections.
+  run (on a machine that runs scripts beside the engine, a command is moved there after a minute and no longer counts), `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `published.files` (`/agents/:id/published`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.script.long` (a script runs beside the engine and may last more than an hour; absent without systemd or `sudo`), `schedules.task` (a script schedule can run a task shown on the screen, see [Script tasks](#script-tasks); only with `desktop`), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.azure`, `connections.microsoft`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
@@ -198,7 +198,7 @@ hash; otherwise `400`. Answers:
 
 - `202 { "started": true, "commit": "<current>", "lastUpdate": { ... } }`
 - `200 { "started": false, "reason": "busy", "activeRuns": 1, "backgroundCommands": 0 }` while a run (the script
-  of a routine included when it runs inside the engine), a command a coworker left running for less than 12 hours, a screen viewer or a
+  of a routine included when it runs inside the engine), a command left running inside the engine for less than 12 hours, a screen viewer or a
   browser takeover is live, unless `force` is true
 - `200 { "started": false, "reason": "already-updating" }`
 

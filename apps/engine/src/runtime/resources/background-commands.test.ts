@@ -1,6 +1,23 @@
-import { describe, expect, it } from 'vitest'
-import { BACKGROUND_COMMAND_HOLD_MS, holdingCommands, listLeftCommands, parseProcStat } from './background-commands.js'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ProcSource } from './monitor.js'
+
+const systemd = vi.hoisted(() => ({ refuses: false, refusesChildren: false, joins: 0, moved: [] as number[], joined: [] as Array<{ scope: string; pids: number[] }>, stopped: [] as string[] }))
+vi.mock('./script-units.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('./script-units.js')>()),
+    moveOutOfEngine: async (pid: number) => {
+        systemd.moved.push(pid)
+        if (systemd.refuses) throw new Error('No such process')
+        return `rerun-left-${pid}.scope`
+    },
+    joinScope: async (scope: string, pids: number[]) => {
+        systemd.joins++
+        if (systemd.refusesChildren) throw new Error('Process migration not available on non-delegated units.')
+        systemd.joined.push({ scope, pids })
+    },
+    stopScope: async (scope: string) => void systemd.stopped.push(scope),
+}))
+
+const { BACKGROUND_COMMAND_HOLD_MS, descendantsOf, holdingCommands, listLeftCommands, moveLeftCommandsOut, parseProcStat, stopLeftCommandsOf } = await import('./background-commands.js')
 
 const ENGINE = 500
 const BOOT_SECONDS = 1_796_000_000
@@ -9,13 +26,14 @@ const RUN_ENV = env({ PATH: '/usr/bin', RERUN_AGENT_ID: 'agent-1', RERUN_RUN_CLA
 // Field 22 (start time) in ticks of 1/100 s since boot.
 const stat = (pid: number, comm: string, ppid: number, startSecondsAfterBoot: number) => `${pid} (${comm}) S ${ppid} ${pid} ${pid} 0 -1 4194560 0 0 0 0 0 0 0 0 20 0 1 0 ${startSecondsAfterBoot * 100} 1000 100`
 
-type Proc = { pid: number; comm: string; ppid: number; start: number; environ: string; cmdline?: string }
+type Proc = { pid: number; comm: string; ppid: number; start: number; environ: string; cmdline?: string; scope?: string }
 
 function machine(procs: Proc[]): ProcSource {
     const files: Record<string, string> = { '/proc/stat': `cpu 1 2 3\nbtime ${BOOT_SECONDS}\n` }
     for (const proc of procs) {
         files[`/proc/${proc.pid}/stat`] = stat(proc.pid, proc.comm, proc.ppid, proc.start)
         files[`/proc/${proc.pid}/environ`] = proc.environ
+        files[`/proc/${proc.pid}/cgroup`] = proc.scope ? `0::/rerun.slice/rerun-scripts.slice/${proc.scope}\n` : '0::/system.slice/rerun.service/work/interactive\n'
         files[`/proc/${proc.pid}/cmdline`] = (proc.cmdline ?? proc.comm).split(' ').join('\0') + '\0'
     }
     return { read: path => files[path] ?? null, pids: () => [ENGINE, ...procs.map(proc => proc.pid)], statfs: () => null }
@@ -93,5 +111,72 @@ describe('holdingCommands', () => {
         expect(holdingCommands(left, at(3600)).map(command => command.pid)).toEqual([700, 800])
         expect(holdingCommands(left, at(twelveHours + 30)).map(command => command.pid)).toEqual([700])
         expect(holdingCommands(left, at(twelveHours + 61))).toEqual([])
+    })
+})
+
+describe('moving a left command beside the engine', () => {
+    beforeEach(() => {
+        systemd.refuses = false
+        systemd.refusesChildren = false
+        systemd.joins = 0
+        systemd.moved.length = 0
+        systemd.joined.length = 0
+        systemd.stopped.length = 0
+    })
+
+    const crawl = (scope?: string): Proc[] => [
+        { pid: 700, comm: 'python3', ppid: 1, start: 60, environ: RUN_ENV, scope },
+        { pid: 701, comm: 'chrome', ppid: 700, start: 61, environ: RUN_ENV },
+        // Its environment was emptied: it is still a child of the crawl.
+        { pid: 702, comm: 'helper', ppid: 701, start: 61, environ: '' },
+        { pid: 800, comm: 'sh', ppid: ENGINE, start: 60, environ: RUN_ENV },
+    ]
+    const move = (source: ProcSource, secondsAfterBoot: number) => moveLeftCommandsOut(listLeftCommands(source, null, ENGINE), source, at(secondsAfterBoot))
+
+    it('finds everything a command started, whatever its environment', () => {
+        expect(descendantsOf(700, machine(crawl()), null).sort()).toEqual([701, 702])
+    })
+
+    it('waits a minute, then moves it with what it started', async () => {
+        const source = machine(crawl())
+        await move(source, 100)
+        expect(systemd.moved).toEqual([])
+        await move(source, 121)
+        expect(systemd.moved).toEqual([700])
+        expect(systemd.joined).toEqual([{ scope: 'rerun-left-700.scope', pids: [701, 702] }])
+    })
+
+    it('holds nothing back once moved, and still counts as a command a reboot would stop', async () => {
+        const source = machine(crawl('rerun-left-700.scope'))
+        const left = listLeftCommands(source, null, ENGINE)
+        expect(left).toEqual([expect.objectContaining({ pid: 700, scope: 'rerun-left-700.scope' })])
+        expect(holdingCommands(left, at(121))).toEqual([])
+        await move(source, 200)
+        expect(systemd.moved).toEqual([])
+    })
+
+    it('gives up after three refusals: the command holds the engine as it did before', async () => {
+        systemd.refuses = true
+        const source = machine(crawl())
+        for (let look = 0; look < 5; look++) await move(source, 200 + look)
+        expect(systemd.moved).toHaveLength(3)
+        expect(holdingCommands(listLeftCommands(source, null, ENGINE), at(210))).toHaveLength(1)
+    })
+
+    it('brings along later what a moved command had left behind, and stops asking after three refusals', async () => {
+        const source = machine([{ pid: 750, comm: 'python3', ppid: 1, start: 60, environ: RUN_ENV, scope: 'rerun-left-750.scope' }, { pid: 751, comm: 'chrome', ppid: 750, start: 61, environ: RUN_ENV }])
+        await move(source, 200)
+        expect(systemd.joined).toEqual([{ scope: 'rerun-left-750.scope', pids: [751] }])
+        systemd.refusesChildren = true
+        for (let look = 0; look < 5; look++) await move(source, 201 + look)
+        expect(systemd.joins).toBe(4)
+        expect(systemd.moved).toEqual([])
+    })
+
+    it('stops those of a coworker that goes away, and no other', async () => {
+        const other = env({ RERUN_AGENT_ID: 'agent-2', RERUN_RUN_CLASS: 'interactive' })
+        const source = machine([...crawl('rerun-left-700.scope'), { pid: 900, comm: 'node', ppid: 1, start: 60, environ: other, scope: 'rerun-left-900.scope' }])
+        await stopLeftCommandsOf('agent-1', source)
+        expect(systemd.stopped).toEqual(['rerun-left-700.scope'])
     })
 })

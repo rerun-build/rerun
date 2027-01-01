@@ -14,6 +14,7 @@ import { activeWorkCgroup, BACKGROUND_OOM_SCORE_ADJ, SCRIPTS_CGROUP, SCRIPTS_CPU
 //
 //   rerun.slice/rerun-scripts.slice/
 //     rerun-script-<runId>.service   the command of a script routine
+//     rerun-left-<pid>.scope         a command a coworker left running, moved here with what it started
 //
 // Freezing or stopping `rerun-scripts.slice` freezes or stops all of it.
 
@@ -22,6 +23,7 @@ const SCRIPTS_SLICE = 'rerun-scripts.slice'
 // the engine is, so the weight goes there.
 const SCRIPTS_PARENT_SLICE = 'rerun.slice'
 const SCRIPT_UNIT_PREFIX = 'rerun-script-'
+const LEFT_UNIT_PREFIX = 'rerun-left-'
 
 // In memory, readable by the service user alone: the variables of the command, Vault secrets included,
 // never show in `systemctl show` nor on the disk.
@@ -256,6 +258,50 @@ export async function scriptUnitOutput(runId: string, maxChars: number): Promise
         })
         child.on('close', () => resolve(output))
     })
+}
+
+const MANAGER = ['org.freedesktop.systemd1', '/org/freedesktop/systemd1', 'org.freedesktop.systemd1.Manager']
+
+// The scope a process of a left command runs in, from its /proc/<pid>/cgroup.
+export function leftScopeOf(procCgroup: string | null): string | null {
+    return procCgroup?.match(new RegExp(`/(${LEFT_UNIT_PREFIX}\\d+\\.scope)`))?.[1] ?? null
+}
+
+// Moves a running process out of the engine's service, untouched. Alone: what it starts from then on is
+// born beside it, and one child gone in between would have the whole move refused.
+export async function moveOutOfEngine(pid: number): Promise<string> {
+    await prepareOnce()
+    const scope = `${LEFT_UNIT_PREFIX}${pid}.scope`
+    const properties = [
+        ['PIDs', 'au', '1', String(pid)],
+        ['Slice', 's', SCRIPTS_SLICE],
+        ['Description', 's', 'Command left running by a coworker'],
+        ['TimeoutStopUSec', 't', String(STOP_GRACE_SEC * 1_000_000)],
+        // systemd lets a running process join a unit only when it is delegated (`joinScope`).
+        ['Delegate', 'b', 'true'],
+    ]
+    await asRoot(['busctl', 'call', ...MANAGER, 'StartTransientUnit', 'ssa(sv)a(sa(sv))', scope, 'fail', String(properties.length), ...properties.flat(), '0'])
+    return scope
+}
+
+// What it had already started follows it, or the next restart of the engine stops it, and often the
+// command with it. One that ended meanwhile is no loss.
+export async function joinScope(scope: string, pids: number[]): Promise<void> {
+    if (pids.length === 0) return
+    const attach = (group: number[]) => asRoot(['busctl', 'call', ...MANAGER, 'AttachProcessesToUnit', 'ssau', scope, '', String(group.length), ...group.map(String)])
+    try {
+        await attach(pids)
+    } catch {
+        for (const pid of pids) {
+            await attach([pid]).catch(err => {
+                if (existsSync(`/proc/${pid}`)) throw err
+            })
+        }
+    }
+}
+
+export async function stopScope(scope: string): Promise<void> {
+    await asRoot(['systemctl', 'stop', scope])
 }
 
 // For a restore, which replaces the files they work on. A script with no limit starts again with the engine.
