@@ -61,6 +61,12 @@ Rerun's colours are `brand`, `brand-text` and `brand-tint`.
 - A palette that says nothing about a state (categories, avatars, stars, syntax) stays as it is and
   is listed in `DECORATIVE` of `apps/ui/lib/status-palette.test.ts`, which fails on any other hue.
 
+# Never a dotted background
+
+A page, a card, a stage or a lab sits on the plain colour of the theme (`bg-background`, `bg-card`). A grid of
+dots behind the content (a repeated `radial-gradient`, an SVG `pattern` of circles, a dotted texture) is refused
+everywhere: web, desktop, mobile, landing, admin, labs and share images.
+
 # Motion is part of the product
 
 Every new or reworked surface ships with its motion, without being asked: what comes in, what
