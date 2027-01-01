@@ -16,13 +16,15 @@ export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 
 // `box.vault.signed_out` tells it a Vault item's token can no longer be refreshed, so the Vault shows
 // the item to reconnect. `agent.run.started`, `agent.schedule.skipped` and
 // `agent.brain.proposed` are news for nobody in the app either: the hub only passes them on to the
-// workspace's outgoing webhooks.
+// workspace's outgoing webhooks. `agent.session.written`: something was added to a conversation with no run
+// behind it, so the apps showing it read it again.
 export type NotificationEvent =
     | 'agent.notification'
     | 'agent.message.completed'
     | 'agent.schedule.completed'
     | 'agent.trigger.completed'
     | 'agent.session.created'
+    | 'agent.session.written'
     | 'agent.schedule.created'
     | 'agent.trigger.created'
     | 'box.connection.connected'

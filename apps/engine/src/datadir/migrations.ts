@@ -22,6 +22,7 @@ import { remoteComputersSigned } from './steps/19-remote-computers-signed.js'
 import { spaceRoutes } from './steps/20-space-routes.js'
 import { healthData } from './steps/21-health-data.js'
 import { publishedFiles } from './steps/22-published-files.js'
+import { taughtTasks } from './steps/23-taught-tasks.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -226,6 +227,13 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 22,
         id: 'published-files',
         up: () => publishedFiles(stepIo()),
+    },
+    {
+        // The tasks people show a coworker on its screen, one file each, none at first. An engine from
+        // before this step never reads the folder.
+        version: 23,
+        id: 'taught-tasks',
+        up: () => taughtTasks(stepIo()),
     },
 ]
 

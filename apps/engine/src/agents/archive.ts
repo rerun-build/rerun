@@ -25,6 +25,7 @@ import { serializeEnv } from './env.js'
 import { listSkills } from '../skills/loader.js'
 import { listSchedules } from '../schedules/loader.js'
 import { isSafeSlug as isSafeTriggerSlug, listTriggers, readTrigger, redactTriggerForArchive } from '../triggers/loader.js'
+import { readTaughtTask, taughtTaskForArchive } from '../taught-tasks/store.js'
 import { checkpointAgentDb } from '../db/agentDb.js'
 import { buildCommit } from '../runtime/build-info.js'
 import { badRequest } from '../lib/errors.js'
@@ -41,7 +42,7 @@ import { agentMentions } from './rename-references.js'
 // `data/agent.db` is the agent's own tables, built by its db_* tools, so it is behaviour.
 // `triggers/` travels redacted: a webhook is behaviour, its token is not, so the file ships with
 // an empty one and the receiving engine mints a URL of its own.
-export const ARCHIVE_ROOTS = ['SOUL.md', 'INSTALL.md', 'config.json', '.env', 'skills', 'schedules', 'triggers', 'workspace', 'memory', 'data/agent.db'] as const
+export const ARCHIVE_ROOTS = ['SOUL.md', 'INSTALL.md', 'config.json', '.env', 'skills', 'schedules', 'triggers', 'taught-tasks', 'workspace', 'memory', 'data/agent.db'] as const
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '__pycache__', '.venv', 'venv', '.next', 'dist', '.cache', '.pytest_cache', '.turbo'])
 
@@ -57,6 +58,7 @@ const ENV_PATH = '.env'
 const CONFIG_PATH = 'config.json'
 const INSTALL_PATH = 'INSTALL.md'
 const TRIGGERS_PREFIX = 'triggers/'
+const TAUGHT_TASKS_PREFIX = 'taught-tasks/'
 const REGISTRY_PATH = 'workspace/.rerun/services.json'
 export const MANIFEST_PATH = '.rerun-capture.json'
 
@@ -235,10 +237,11 @@ export async function mcpAuthServers(id: string, registry: ServiceRegistry | nul
 }
 
 type Redaction = { content: string; reason: string }
+const LEFT_OUT = 'left-out'
 
 // One place decides what a redacted file contains, so the plan sizes and scans exactly the bytes
 // the tarball will carry. Returns null for a file that travels untouched.
-async function redactionFor(id: string, path: string, agent: LoadedAgent): Promise<Redaction | null> {
+async function redactionFor(id: string, path: string, agent: LoadedAgent): Promise<Redaction | null | typeof LEFT_OUT> {
     if (path === ENV_PATH) {
         const keys = Object.keys(agent.env)
             .filter(key => !ENGINE_MANAGED_KEYS.has(key))
@@ -264,6 +267,12 @@ async function redactionFor(id: string, path: string, agent: LoadedAgent): Promi
         return { content: redactTriggerForArchive(await readTrigger(id, slug)), reason: 'webhook secret dropped, the copy is issued a URL of its own' }
     }
 
+    if (path.startsWith(TAUGHT_TASKS_PREFIX)) {
+        const task = await readTaughtTask(id, path.slice(TAUGHT_TASKS_PREFIX.length).replace(/\.json$/, ''))
+        const content = task && taughtTaskForArchive(task)
+        return content ? { content, reason: 'the values that change each time and the account it signs in with are cleared' } : LEFT_OUT
+    }
+
     if (path === REGISTRY_PATH) {
         const registry = registryWithVault(agent, await readRegistry(id))
         return registry ? redactRegistry(registry) : null
@@ -283,6 +292,7 @@ async function resolveEntries(id: string, agent: LoadedAgent, exclude: string[])
     for (const path of paths) {
         if (excluded.has(path)) continue
         const redaction = await redactionFor(id, path, agent)
+        if (redaction === LEFT_OUT) continue
         const bytes = redaction ? Buffer.byteLength(redaction.content, 'utf8') : (await stat(resolve(root, path))).size
         entries.push({ path, bytes, redaction })
     }
@@ -290,7 +300,7 @@ async function resolveEntries(id: string, agent: LoadedAgent, exclude: string[])
     for (const path of [ENV_PATH, REGISTRY_PATH]) {
         if (paths.includes(path) || excluded.has(path)) continue
         const redaction = await redactionFor(id, path, agent)
-        if (redaction?.content) entries.push({ path, bytes: Buffer.byteLength(redaction.content, 'utf8'), redaction })
+        if (redaction && redaction !== LEFT_OUT && redaction.content) entries.push({ path, bytes: Buffer.byteLength(redaction.content, 'utf8'), redaction })
     }
     entries.sort((a, b) => a.path.localeCompare(b.path))
 

@@ -36,6 +36,7 @@ import { sharedFileMetaHooks } from '../brain/files.js'
 import { brainRoutes } from './routes/brain.js'
 import { brainSkillRoutes } from './routes/brain-skills.js'
 import { agentDesktopRoutes, desktopRoutes } from './routes/desktop.js'
+import { taughtTaskRoutes, teachRoutes } from './routes/teach.js'
 import { vaultRoutes } from './routes/vault.js'
 import { remoteRoutes } from './routes/remote.js'
 import { meetingRoutes } from './routes/meetings.js'
@@ -121,6 +122,8 @@ export function createServer(): Hono {
     api.route('/brain', brainRoutes)
     api.route('/desktop', desktopRoutes)
     api.route('/agents/:id/desktop', agentDesktopRoutes)
+    api.route('/agents/:id/teach', teachRoutes)
+    api.route('/agents/:id/taught-tasks', taughtTaskRoutes)
     api.route('/agents/:id', chatRoutes)
     api.route('/agents/:id', callRoutes)
     api.route('/agents/:id', sideQuestionRoutes)
@@ -131,7 +134,7 @@ export function createServer(): Hono {
         if (err instanceof VaultConflictError) return c.json({ error: err.message, conflicts: err.conflicts }, 409)
         // Its code tells the hub the box is up and waits for its key, which a bare 503 would not.
         if (err instanceof SealedSecretError) return c.json({ error: err.message, code: err.code }, 503)
-        if (err instanceof HttpError) return c.json({ error: err.message }, err.status as 400)
+        if (err instanceof HttpError) return c.json({ error: err.message, ...(err.code ? { code: err.code } : {}) }, err.status as 400)
         if (err instanceof Error && err.message.startsWith('Path escapes the root')) return c.json({ error: err.message }, 400)
         if (err instanceof ZodError) {
             const msg = err.issues.map(i => `${i.path.join('.') || 'body'}: ${i.message}`).join('; ')

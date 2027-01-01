@@ -513,6 +513,20 @@ describe('v10 to v11: mcp-credentials', () => {
     })
 })
 
+describe('v22 to v23: taught-tasks', () => {
+    it('gives every coworker its folder of tasks, keeps the ones there and replays without harm', async () => {
+        const step = DATA_DIR_MIGRATIONS.find(s => s.id === 'taught-tasks')!
+        const dir = resolve(process.env.RERUN_DATA_DIR!, 'agents', 'taught-agent')
+        await mkdir(dir, { recursive: true })
+        await writeFile(resolve(dir, 'config.json'), '{}', 'utf8')
+        await step.up()
+        await writeFile(resolve(dir, 'taught-tasks', 'create.json'), '{}', 'utf8')
+        await step.up()
+        expect(await readdir(resolve(dir, 'taught-tasks'))).toEqual(['create.json'])
+        await rm(dir, { recursive: true, force: true })
+    })
+})
+
 // Append-only: a shipped step is never removed nor renamed, because a data-dir archived before it
 // still needs it. Editing this list is the change to look at twice.
 describe('data-dir ladder', () => {
@@ -545,6 +559,7 @@ describe('data-dir ladder', () => {
             '20 space-routes',
             '21 health-data',
             '22 published-files',
+            '23 taught-tasks',
         ])
     })
 })

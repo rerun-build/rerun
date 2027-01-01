@@ -79,6 +79,7 @@ agents/<id>/
   memory/<id>.md            durable memories (markdown + frontmatter)
   schedules/<slug>.md       scheduled tasks (cron or one-shot)
   triggers/<slug>.md        webhook triggers
+  taught-tasks/<slug>.json  tasks a person showed it in its browser: their steps and the values that change
   mcp/<server>.json         OAuth tokens of its own MCP servers
   browser-profile/          its Chromium profile (never archived)
   data/system.db            sessions, messages (+ FTS), the memory index (vector + FTS), runs,
@@ -264,6 +265,8 @@ GET|POST|DELETE /agents/:id/memories   POST /memories/recall   DELETE /memories/
 GET|POST /agents/:id/skills   POST /skills/import   GET|PATCH|DELETE /skills/:slug   GET /skills/:slug/archive
 GET /agents/:id/skill-proposals?session=   POST /skill-proposals/:pid/accept   /:pid/dismiss
 GET|POST /agents/:id/schedules   GET|PATCH|DELETE /schedules/:slug   POST /schedules/:slug/run
+GET|POST|DELETE /agents/:id/teach   POST /teach/stop
+GET    /agents/:id/taught-tasks   GET|PUT|DELETE /taught-tasks/:slug   POST /:slug/run   GET /:slug/runs/:toolCallId
 GET|POST /agents/:id/triggers   GET|PATCH|DELETE /triggers/:slug   POST /triggers/:slug/rotate   /:slug/fire
 
 files   /agents/:id/files   /shared/files   /agents/:id/skills/:slug/files

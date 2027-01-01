@@ -117,12 +117,19 @@ export const ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR = 'foreman.checkins.clear'
 // The box has a window manager and a VNC server, so its screen can be watched and driven.
 export const ENGINE_CAPABILITY_DESKTOP = 'desktop'
 
+// A person can show a coworker a task on its screen (`/agents/:id/teach`, `/agents/:id/taught-tasks`).
+export const ENGINE_CAPABILITY_TAUGHT_TASKS = 'desktop.tasks'
+
 // A schedule's PATCH takes a new `name` and writes it into the schedule's own file, its slug unchanged.
 export const ENGINE_CAPABILITY_SCHEDULE_RENAME = 'schedules.rename'
 
 // A schedule can be a script (`kind: 'script'`): it runs its body as a shell command, with no model.
 // An engine without it drops `kind` and would keep the command as an instruction for the model.
 export const ENGINE_CAPABILITY_SCRIPT_ROUTINES = 'schedules.script'
+
+// A script routine can run a task shown to the coworker (`script.task`). An engine without it drops the task
+// and would run the command kept beside it, which only fails.
+export const ENGINE_CAPABILITY_TASK_ROUTINES = 'schedules.task'
 
 // A schedule's cron can run one week out of N (`everyWeeks`, `weeksFrom`). An engine without it drops
 // both and would run the routine every week.

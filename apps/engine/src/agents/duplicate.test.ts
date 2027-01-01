@@ -64,6 +64,8 @@ beforeAll(async () => {
     await writeFile(resolve(root, 'schedules/daily.md'), `---\nname: Daily\ncron: 0 9 * * *\nenabled: true\nlastRunAt: '2026-01-01T00:00:00.000Z'\nconnection: ${SOURCE_CONNECTION_ID}\nprovider: anthropic\nmodel: ${SOURCE_MODEL}\n---\n\nReport.`)
     await writeFile(resolve(root, 'triggers/imessage.md'), "---\nname: iMessage\nenabled: true\ntoken: ''\nmessages:\n  computerId: mac1\n  chats:\n    - id: '+15550100'\n      name: Alex Morgan\n      group: false\n  since: '2026-01-01T00:00:00.000Z'\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nAnswer.")
     await writeFile(resolve(root, 'triggers/inbound.md'), `---\nname: Inbound\nenabled: true\ntoken: ${SOURCE_TRIGGER_TOKEN}\nmethods:\n  - POST\nconnection: ${SOURCE_CONNECTION_ID}\nprovider: anthropic\nmodel: ${SOURCE_MODEL}\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nA Stripe refund event arrives, record it.`)
+    await mkdir(resolve(root, 'taught-tasks'), { recursive: true })
+    await writeFile(resolve(root, 'taught-tasks/leave.json'), JSON.stringify({ slug: 'leave', name: 'Add a leave', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', draft: null, saved: { changing: ['s1'], steps: [{ id: 's1', kind: 'fill', target: 'Name', value: 'Jane Doe' }, { id: 's2', kind: 'choose', target: 'Calendar', value: 'Team' }] } }))
     await writeFile(resolve(root, 'workspace/brief.md'), 'A reference brief.')
     await writeFile(resolve(root, 'workspace/node_modules/left-pad/index.js'), 'module.exports = () => {}')
     await writeFile(resolve(root, 'memory/mem1.md'), '---\nid: mem1\nkind: note\ntags: []\ncreatedAt: 2026-01-01T00:00:00.000Z\n---\n\nThe client prefers short answers.')
@@ -129,6 +131,11 @@ describe('duplicateAgent', () => {
 
         expect(copied.mcpServers[0].headers['x-rerun-agent']).toBe(result.id)
         expect(copied.mcpServers[0].env.FAL_KEY).toBe('${RERUN_SVC_FAL_FAL_KEY}')
+    })
+
+    it('carries the tasks it was shown, with the values typed as an example', async () => {
+        const result = await duplicateAgent(SOURCE_ID, { name: 'source_tasks' })
+        expect(await readFile(resolve(agentDir(result.id), 'taught-tasks/leave.json'), 'utf8')).toContain('Jane Doe')
     })
 
     // The token is the capability and the lookup key at once, so two triggers may never share one.

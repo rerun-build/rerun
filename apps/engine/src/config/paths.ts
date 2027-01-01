@@ -194,6 +194,10 @@ export const skillsDir = (id: string) => resolve(agentDir(id), 'skills')
 
 export const skillDir = (id: string, slug: string) => resolve(skillsDir(id), pathSegment(slug, 'skill slug'))
 
+export const taughtTasksDir = (id: string) => resolve(agentDir(id), 'taught-tasks')
+
+export const taughtTaskFile = (id: string, slug: string) => resolve(taughtTasksDir(id), `${pathSegment(slug, 'task slug')}.json`)
+
 export const schedulesDir = (id: string) => resolve(agentDir(id), 'schedules')
 
 export const scheduleFile = (id: string, slug: string) => resolve(schedulesDir(id), `${pathSegment(slug, 'schedule slug')}.md`)
