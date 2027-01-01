@@ -17,12 +17,12 @@ const pull = (options: Partial<Parameters<typeof usePullForNewThread>[0]> = {}) 
 
 type Scroll = ReturnType<typeof usePullForNewThread>['scroll']
 
-async function drag(scroll: Scroll, { from, to }: { from: number; to: number }) {
+async function drag(scroll: Scroll, { from, to, letGoAt = to }: { from: number; to: number; letGoAt?: number }) {
     await act(async () => {
         scroll.onScroll(from)
         scroll.onDragStart(from)
         scroll.onScroll(to)
-        scroll.onDragEnd()
+        scroll.onDragEnd(letGoAt)
     })
 }
 
@@ -54,6 +54,19 @@ describeOnIos('usePullForNewThread', () => {
         expect(mockRouter.replace).not.toHaveBeenCalled()
     })
 
+    it('opens when the finger goes all the way after the last scroll event, with its haptic', async () => {
+        const { result } = await pull()
+        await drag(result.current.scroll, { from: 0, to: PULL_TO_OPEN - 7, letGoAt: PULL_TO_OPEN + 3 })
+        expect(mockImpact).toHaveBeenCalledTimes(1)
+        expect(mockRouter.replace).toHaveBeenCalledWith(threadHref('pulse', 'new'))
+    })
+
+    it('does nothing when the finger came back before letting go, after the last scroll event', async () => {
+        const { result } = await pull()
+        await drag(result.current.scroll, { from: 0, to: PULL_TO_OPEN + 3, letGoAt: PULL_TO_OPEN - 10 })
+        expect(mockRouter.replace).not.toHaveBeenCalled()
+    })
+
     it('leaves the cue empty while the thread bounces back after a let go', async () => {
         const { result } = await pull()
         await drag(result.current.scroll, { from: 0, to: PULL_TO_OPEN - 20 })
@@ -66,7 +79,7 @@ describeOnIos('usePullForNewThread', () => {
         await act(async () => {
             result.current.scroll.onScroll(-400)
             result.current.scroll.onScroll(PULL_TO_OPEN + 40)
-            result.current.scroll.onDragEnd()
+            result.current.scroll.onDragEnd(PULL_TO_OPEN + 40)
         })
         expect(mockImpact).not.toHaveBeenCalled()
         expect(mockRouter.replace).not.toHaveBeenCalled()

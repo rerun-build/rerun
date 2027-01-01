@@ -39,9 +39,9 @@ export function transcriptScrollProps({ thread, header, above, liveScreen, newTh
             thread.onDragStart()
             newThread.scroll.onDragStart(pastEnd(nativeEvent))
         },
-        onScrollEndDrag: ({ nativeEvent: { velocity } }: NativeSyntheticEvent<NativeScrollEvent>) => {
-            thread.onDragEnd(velocity?.y)
-            newThread.scroll.onDragEnd()
+        onScrollEndDrag: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
+            thread.onDragEnd(nativeEvent.velocity?.y)
+            newThread.scroll.onDragEnd(pastEnd(nativeEvent))
         },
         // Android drops the scroll events that come too close together, the last one at the end included:
         // the end of a fling says where the thread stopped.

@@ -59,8 +59,8 @@ export function usePullForNewThread({ enabled, agentId, overGeneral }: PullOptio
     const full = useSharedValue(false)
     const touchStart = useSharedValue({ x: 0, y: 0 })
     // How far iOS was pulled, and whether a finger is pulling, kept on the JS thread: a shared value written
-    // there still reads its former value until the UI thread has taken the write. The release would miss a
-    // pull just made full, and the bounce after it would fill the cue again and leave it shown.
+    // there still reads its former value until the UI thread has taken the write. The release would play
+    // the haptic of a full pull twice, and the bounce after it would fill the cue again and leave it shown.
     const pulled = useRef(0)
     const armed = useRef(false)
 
@@ -103,10 +103,14 @@ export function usePullForNewThread({ enabled, agentId, overGeneral }: PullOptio
             pulled.current = 0
             armed.current = IOS && allowed.value && overscroll >= -END_REACH
         },
-        onDragEnd: () => {
+        // Judged where the finger lets go: the last scroll event may be 64 ms old, and a quick pull still had
+        // some way to go.
+        onDragEnd: (overscroll: number) => {
             if (!armed.current) return
             armed.current = false
-            letGo(pulled.current >= 1)
+            const opens = overscroll >= PULL_TO_OPEN
+            if (opens && pulled.current < 1) fullHaptic()
+            letGo(opens)
             pulled.current = 0
         },
     }
