@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import { Skeleton } from '@/components/ui/skeleton'
+import { openPdfDocument } from '@/lib/files/pdf-document'
 import { FileTextIcon, PresentationIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { DownloadCard } from './DownloadCard'
@@ -19,22 +20,12 @@ type PdfLoad = { promise: Promise<LoadedPdf>; destroy: () => Promise<void> }
 const PAGE_PRERENDER_MARGIN = '150% 0px'
 
 function openPdf(): PdfLoad {
-    let destroyTask: () => Promise<void> = async () => {}
-    const promise = (async () => {
-        const pdfjs = await import('pdfjs-dist')
-        // The bundler only ships a worker it sees built this way; a bare `workerSrc` URL hands
-        // pdf.js a module chunk it cannot start.
-        const worker = new Worker(new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url), { type: 'module' })
-        const task = pdfjs.getDocument({ url: RAW_URL, worker: pdfjs.PDFWorker.create({ port: worker }) })
-        destroyTask = async () => {
-            await task.destroy()
-            worker.terminate()
-        }
-        const doc = await task.promise
+    const load = openPdfDocument({ url: RAW_URL })
+    const promise = load.promise.then(async doc => {
         const first = (await doc.getPage(1)).getViewport({ scale: 1 })
         return { doc, aspect: first.width / first.height, landscape: first.width > first.height }
-    })()
-    return { promise, destroy: () => destroyTask() }
+    })
+    return { promise, destroy: load.destroy }
 }
 
 function PdfCanvas({ doc, pageNumber, aspect, eager = false, fit = false, className }: { doc: PDFDocumentProxy; pageNumber: number; aspect: number; eager?: boolean; fit?: boolean; className?: string }) {

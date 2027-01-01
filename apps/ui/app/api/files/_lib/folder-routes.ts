@@ -16,6 +16,8 @@ import { getTranslations } from 'next-intl/server'
 
 const MB = 1024 * 1024
 const RANGE_HEADERS = ['Accept-Ranges', 'Content-Range', 'Content-Length'] as const
+const EMPTY_FILE_RANGE = 'bytes */0'
+const RAW_CACHE_CONTROL = 'private, max-age=60'
 
 type UploadCopy = Awaited<ReturnType<typeof getTranslations<'files.uploadOutcome'>>>
 
@@ -116,6 +118,10 @@ export async function readFromFolder(req: Request, url: URL): Promise<Response> 
 
         const res = await engine.fetchRawFile(conn, base, path, req.headers.get('range'))
         if (res.status === 416) {
+            // No range of an empty file can be satisfied, yet reading its start is no mistake: it gets the whole, empty file.
+            if (res.headers.get('Content-Range') === EMPTY_FILE_RANGE) {
+                return new Response(null, { status: 200, headers: { ...rawFileHeaders(path), 'Content-Length': '0', 'Cache-Control': RAW_CACHE_CONTROL } })
+            }
             return new Response(null, { status: 416, headers: pickHeaders(res, RANGE_HEADERS) })
         }
         if (!res.ok || !res.body) {
@@ -130,7 +136,7 @@ export async function readFromFolder(req: Request, url: URL): Promise<Response> 
                 // Our own mapping wins over the engine's: it labels a voice recording octet-stream,
                 // which no browser will play back, and a `.html` text/html, which must not render here.
                 ...rawFileHeaders(path),
-                'Cache-Control': 'private, max-age=60',
+                'Cache-Control': RAW_CACHE_CONTROL,
             },
         })
     } catch (err) {

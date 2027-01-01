@@ -1,4 +1,4 @@
-import { ArchiveIcon, AudioWaveformIcon, BinaryIcon, Code2, FilmIcon, type LucideIcon } from '@/lib/icons'
+import { ArchiveIcon, AudioWaveformIcon, BinaryIcon, Code2, FileTextIcon, FilmIcon, PresentationIcon, TableIcon, type LucideIcon } from '@/lib/icons'
 import { fileExtension, isAudioFileName } from '@rerun/contracts'
 
 export type FilePreviewKind = 'image' | 'pdf' | 'audio' | 'video' | 'text' | 'document' | 'binary'
@@ -7,6 +7,8 @@ const IMAGE_EXTS = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'avif', 
 const VIDEO_EXTS = new Set(['mp4', 'webm', 'mov', 'm4v'])
 // Office files are zip or OLE packages: read as text they draw as `PK…[Content_Types].xml` (RER-230).
 const DOCUMENT_EXTS = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'docx', 'docm', 'doc', 'pptx', 'pptm', 'ppt', 'odt', 'ods', 'odp', 'pages', 'numbers'])
+const SPREADSHEET_EXTS = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'ods', 'numbers'])
+const SLIDES_EXTS = new Set(['pptx', 'pptm', 'ppt', 'odp'])
 const BINARY_EXTS = new Set(['zip', 'gz', 'tar', 'rar', '7z', 'exe', 'bin', 'dmg', 'iso', 'woff', 'woff2', 'ttf', 'otf', 'eot', 'parquet', 'sqlite', 'db', 'wasm', 'so', 'dylib', 'class', 'jar'])
 const ARCHIVE_EXTS = new Set(['zip', 'gz', 'tar', 'rar', '7z', 'dmg', 'iso', 'jar'])
 const CODE_EXTS = new Set(['ts', 'tsx', 'js', 'jsx', 'mjs', 'cjs', 'py', 'rb', 'go', 'rs', 'java', 'kt', 'c', 'h', 'cpp', 'cs', 'php', 'swift', 'sh', 'bash', 'zsh', 'sql', 'json', 'yml', 'yaml', 'toml', 'html', 'css', 'scss'])
@@ -51,6 +53,15 @@ export function isArchive(name: string): boolean {
     return ARCHIVE_EXTS.has(fileExtension(name))
 }
 
+const SECRET_EXTS = new Set(['env', 'key', 'pem', 'p8', 'ppk'])
+const SECRET_NAMES = new Set(['id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519', '.npmrc', '.netrc', '.pgpass', '.pypirc', '.git-credentials', 'credentials'])
+
+// Files whose first lines are a password or a private key: never drawn before someone opens them.
+export function holdsSecrets(name: string): boolean {
+    const base = (name.split('/').pop() ?? name).toLowerCase()
+    return /^\.env(\.|$)/.test(base) || SECRET_NAMES.has(base) || SECRET_EXTS.has(fileExtension(name))
+}
+
 export function isCode(name: string): boolean {
     return CODE_EXTS.has(fileExtension(name))
 }
@@ -71,6 +82,8 @@ export function fileTypeIcon(name: string): LucideIcon | null {
             return FilmIcon
         case 'binary':
             return isArchive(name) ? ArchiveIcon : BinaryIcon
+        case 'document':
+            return SLIDES_EXTS.has(fileExtension(name)) ? PresentationIcon : SPREADSHEET_EXTS.has(fileExtension(name)) ? TableIcon : FileTextIcon
         case 'text':
             return isCode(name) ? Code2 : null
         default:

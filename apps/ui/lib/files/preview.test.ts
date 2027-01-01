@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { ArchiveIcon, BinaryIcon, Code2 } from '@/lib/icons'
+import { ArchiveIcon, BinaryIcon, Code2, FileTextIcon, PresentationIcon, TableIcon } from '@/lib/icons'
 import { fileExtension } from '@rerun/contracts'
-import { filePreviewKind, fileTypeIcon, framedHtmlDocument, isArchive, isCode, textPreviewFormat } from './preview'
+import { filePreviewKind, fileTypeIcon, framedHtmlDocument, holdsSecrets, isArchive, isCode, textPreviewFormat } from './preview'
 
 describe('fileExtension', () => {
     it('lowercases the last extension and has none without a dot', () => {
@@ -24,7 +24,6 @@ describe('filePreviewKind', () => {
         for (const name of ['ranked.xlsx', 'Budget.XLS', 'brief.docx', 'deck.pptx', 'sheet.ods', 'report.numbers']) {
             expect(filePreviewKind(name)).toBe('document')
         }
-        expect(fileTypeIcon('ranked.xlsx')).toBeNull()
     })
 
     it('reads a .key file as text, a PEM key more often than a Keynote deck', () => {
@@ -75,11 +74,28 @@ describe('fileTypeIcon', () => {
         expect(fileTypeIcon('lib.wasm')).toBe(BinaryIcon)
     })
 
+    it('tells a spreadsheet, a deck and a document apart', () => {
+        expect(fileTypeIcon('ranked.xlsx')).toBe(TableIcon)
+        expect(fileTypeIcon('deck.pptx')).toBe(PresentationIcon)
+        expect(fileTypeIcon('brief.docx')).toBe(FileTextIcon)
+    })
+
     it('gives code a glyph and leaves plain text, images and pdfs without one', () => {
         expect(isCode('index.ts')).toBe(true)
         expect(fileTypeIcon('index.ts')).toBe(Code2)
         expect(fileTypeIcon('notes.txt')).toBeNull()
         expect(fileTypeIcon('photo.png')).toBeNull()
         expect(fileTypeIcon('doc.pdf')).toBeNull()
+        expect(fileTypeIcon('orders.csv')).toBeNull()
+    })
+})
+
+describe('holdsSecrets', () => {
+    it('knows environment files and private keys, wherever they sit', () => {
+        for (const name of ['.env', '.env.local', 'app/.env.production', 'prod.env', 'server.key', 'id.PEM', 'AuthKey_1.p8', 'keys/id_rsa', 'id_ed25519', '.npmrc', '.netrc', 'credentials']) expect(holdsSecrets(name)).toBe(true)
+    })
+
+    it('leaves ordinary files alone', () => {
+        for (const name of ['notes.md', 'environment.txt', 'keynotes.csv', 'env', 'id_rsa.md', 'credentials.md', 'cookie-policy.md']) expect(holdsSecrets(name)).toBe(false)
     })
 })

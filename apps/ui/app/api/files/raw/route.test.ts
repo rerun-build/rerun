@@ -73,6 +73,16 @@ describe('GET /api/files/raw', () => {
         expect(response.headers.get('Content-Range')).toBe('bytes */1000')
     })
 
+    it('answers the start of an empty file with an empty file', async () => {
+        vi.mocked(engine.fetchRawFile).mockResolvedValue(new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */0' } }))
+
+        const response = await GET(new Request('https://rerun.test/api/files/raw?agentId=agent&path=empty.txt', { headers: { Range: 'bytes=0-2047' } }))
+
+        expect(response.status).toBe(200)
+        expect(response.headers.get('Content-Length')).toBe('0')
+        expect(await response.text()).toBe('')
+    })
+
     it('downloads an html file instead of rendering it on the app origin, whatever the engine says', async () => {
         vi.mocked(engine.fetchRawFile).mockResolvedValue(new Response('<script>alert(1)</script>', {
             headers: { 'Content-Type': 'text/html' },
