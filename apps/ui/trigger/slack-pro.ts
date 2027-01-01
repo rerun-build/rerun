@@ -4,6 +4,7 @@ import { taskLogger as logger } from '@rerun/cloud/tasks'
 import { queue, schedules } from '@trigger.dev/sdk/v3'
 import type { Database } from '@/app/api/database.types'
 import { markNeedsReconnect, updateConnection } from '@/lib/apps/connections'
+import { runDailySteps } from '@/lib/apps/daily-steps'
 import { unbindConnection } from '@/lib/apps/bindings'
 import { authTest, isDeadToken } from '@/lib/apps/slack/client'
 import { ALWAYS_ROTATE_MS, SLACK_APP_SLUG, SlackConfigTokenMissing, freshConfigToken } from '@/lib/apps/slack/config-token'
@@ -110,16 +111,16 @@ async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
 export async function slackProDailyRun() {
     const supabase = createServiceRoleClient()
     const now = new Date()
-    const tokens = await rotateTokens(supabase)
-    const signedOut = await checkBots(supabase)
-    const cleanup = await cleanUp(supabase, now)
-    const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
-        logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
-        return 0
+    return runDailySteps('slack pro daily', {
+        tokens: () => rotateTokens(supabase),
+        signedOut: () => checkBots(supabase),
+        cleanup: () => cleanUp(supabase, now),
+        purgedDeliveries: () =>
+            purgeDeliveries(supabase, now).catch(err => {
+                logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
+                return 0
+            }),
     })
-    const report = { tokens, signedOut, cleanup, purgedDeliveries }
-    logger.log('slack pro daily', report)
-    return report
 }
 
 export const slackProDailySchedule = schedules.task({
@@ -127,6 +128,8 @@ export const slackProDailySchedule = schedules.task({
     cron: '41 3 * * *',
     queue: slackQueue,
     maxDuration: 900,
+    // A second try would do again the steps that went through: what failed waits for the next day.
+    retry: { maxAttempts: 1 },
     run: async (_payload, { ctx }) => {
         // A test slot runs on a copy of production: the tokens and the apps it reads there are the
         // customers', and rotating a token here would end the pair production holds.

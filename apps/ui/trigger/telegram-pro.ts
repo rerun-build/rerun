@@ -5,6 +5,7 @@ import { queue, schedules } from '@trigger.dev/sdk/v3'
 import type { Database } from '@/app/api/database.types'
 import { unbindConnection } from '@/lib/apps/bindings'
 import { markNeedsReconnect, updateConnection } from '@/lib/apps/connections'
+import { runDailySteps } from '@/lib/apps/daily-steps'
 import { getMe, getWebhookInfo, isDeadToken, setWebhook } from '@/lib/apps/telegram/client'
 import { TELEGRAM_APP_SLUG, openBotToken, removeTelegramBot, telegramWebhookUrl } from '@/lib/apps/telegram/connections'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -102,15 +103,15 @@ async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
 export async function telegramProDailyRun() {
     const supabase = createServiceRoleClient()
     const now = new Date()
-    const bots = await checkBots(supabase)
-    const cleanup = await cleanUp(supabase, now)
-    const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
-        logger.warn('telegram pro: the old deliveries were not purged', { error: errorMessage(err) })
-        return 0
+    return runDailySteps('telegram pro daily', {
+        bots: () => checkBots(supabase),
+        cleanup: () => cleanUp(supabase, now),
+        purgedDeliveries: () =>
+            purgeDeliveries(supabase, now).catch(err => {
+                logger.warn('telegram pro: the old deliveries were not purged', { error: errorMessage(err) })
+                return 0
+            }),
     })
-    const report = { bots, cleanup, purgedDeliveries }
-    logger.log('telegram pro daily', report)
-    return report
 }
 
 export const telegramProDailySchedule = schedules.task({
@@ -118,6 +119,8 @@ export const telegramProDailySchedule = schedules.task({
     cron: '47 3 * * *',
     queue: telegramQueue,
     maxDuration: 900,
+    // A second try would do again the steps that went through: what failed waits for the next day.
+    retry: { maxAttempts: 1 },
     run: async (_payload, { ctx }) => {
         // A test slot runs on a copy of production: pointing a customer's bot at the slot would take its
         // messages away from production.

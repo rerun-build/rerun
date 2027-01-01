@@ -78,4 +78,20 @@ describe('telegram-pro-daily', () => {
         expect(unbindConnection).not.toHaveBeenCalled()
         expect(removeTelegramBot).not.toHaveBeenCalled()
     })
+
+    it('still checks the bots and purges the deliveries when the bots left behind cannot be read', async () => {
+        const rows = tableResolver({ app_connections: [bot('revoked')] })
+        const db = fakeSupabase((table, calls) => (calls.some(call => call.method === 'eq' && call.args[1] === 'deleted') ? { data: null, error: { message: 'offline' } } : rows(table, calls)))
+        withServiceRole(db)
+        vi.mocked(getMe).mockRejectedValue(new TelegramApiError('getMe', 401, 'Unauthorized'))
+
+        await expect(runDaily()).rejects.toThrow('the Telegram bots left behind were not read: offline')
+
+        expect(markNeedsReconnect).toHaveBeenCalledTimes(1)
+        expect(db.writes('app_webhook_events')).toHaveLength(1)
+    })
+
+    it('is tried once, since a second try would call Telegram again for every bot', () => {
+        expect(telegramProDailySchedule).toMatchObject({ retry: { maxAttempts: 1 } })
+    })
 })

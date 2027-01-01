@@ -92,6 +92,28 @@ describe('slack-pro-daily', () => {
         expect(removeSlackApp).not.toHaveBeenCalled()
     })
 
+    it('still checks the coworkers and purges the deliveries when the workspaces cannot be read', async () => {
+        const revoked = { id: 'revoked', workspace_id: 7, app_slug: 'slack', status: 'connected', label: 'Marc', provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's', botToken: 'xoxb-marc' }) }
+        const rows = tableResolver({ app_connections: [revoked] })
+        const db = fakeSupabase((table, calls) => (table === 'workspace_apps' ? { data: null, error: { message: 'offline' } } : rows(table, calls)))
+        withServiceRole(db)
+        vi.mocked(authTest).mockRejectedValue(new SlackApiError('auth.test', 'token_revoked'))
+
+        await expect(runDaily()).rejects.toThrow('the Slack workspaces were not read: offline')
+
+        expect(markNeedsReconnect).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: 'revoked' }), 'slack', 'token_revoked')
+        expect(db.writes('app_webhook_events')).toHaveLength(1)
+    })
+
+    it('gives the reason of every step that failed', async () => {
+        withServiceRole(fakeSupabase(() => ({ data: null, error: { message: 'offline' } })))
+        await expect(runDaily()).rejects.toThrow('the Slack workspaces were not read: offline; the Slack coworkers were not read: offline; the Slack apps left behind were not read: offline')
+    })
+
+    it('is tried once, since a second try would rotate every token again', () => {
+        expect(slackProDailySchedule).toMatchObject({ retry: { maxAttempts: 1 } })
+    })
+
     it('purges the Slack deliveries older than a day, and only those of Slack', async () => {
         const db = database()
         await runDaily()
