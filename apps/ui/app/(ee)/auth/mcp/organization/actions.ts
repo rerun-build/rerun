@@ -36,7 +36,7 @@ export async function approveOrganizationMcpAuthorization(authorization: Consent
         const { key, id: keyId } = await createOrganizationApiKey(
             ctx,
             { name: request.client.name.slice(0, MAX_KEY_NAME_LENGTH), access: z.enum(ORGANIZATION_API_ACCESS).parse(access), expiresInDays: null },
-            { pendingUntil: new Date(Date.now() + AUTHORIZATION_CODE_TTL_MS) },
+            { origin: 'mcp', clientName: request.client.name, pendingUntil: new Date(Date.now() + AUTHORIZATION_CODE_TTL_MS) },
         )
         const code = mintAuthorizationCode({ audience: 'organization', keyId, key, clientId: request.clientId, redirectUri: request.redirectUri, codeChallenge: request.codeChallenge })
         return { ok: true, redirectTo: authorizationRedirect(request, { code }) }

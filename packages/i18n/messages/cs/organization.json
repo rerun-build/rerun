@@ -228,12 +228,7 @@
         "submit": "Odeslat pozvánku",
         "linkHint": "Pošli tento odkaz na {email}.",
         "copyLink": "Kopírovat odkaz s pozvánkou",
-        "done": "Hotovo",
-        "roles": {
-            "workspaceAdmin": "Spravuje pracovní prostor a jeho členy",
-            "workspaceMember": "Pracuje s kolegy"
-        },
-        "teamPlaceholder": "kolega@firma.cz"
+        "done": "Hotovo"
     },
     "usage": {
         "empty": "Zatím nic neutraceno"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Tým",
-        "hint": "Klienti je nikdy nevidí",
-        "invited": "Pozvaní",
-        "members": "Členové"
+        "lead": "Členové týmu jsou zdarma a klienti je nikdy nevidí.",
+        "count": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}}{invited, plural, =0 {} one { · # pozvaný} few { · # pozvaní} many { · # pozvaného} other { · # pozvaných}}",
+        "rolesInfo": "Správci můžou všechno včetně fakturace. Členové spravují klienty a jejich pracovní prostory. Klienti nevidí ani jedny: jen vlastní pracovní prostor.",
+        "roles": {
+            "owner": {
+                "label": "Správce",
+                "line": "Všechno včetně fakturace, značky, domén a týmu."
+            },
+            "admin": {
+                "label": "Člen",
+                "line": "Spravuje klienty a jejich pracovní prostory. Bez fakturace, značky, domén a týmu."
+            }
+        },
+        "sections": {
+            "owner": "Správci",
+            "admin": "Členové"
+        },
+        "empty": "Zatím žádný člen.",
+        "invite": {
+            "title": "Pozvi svůj tým",
+            "line": "Každá pozvánka hned odejde e-mailem. Na přijetí je 7 dní.",
+            "email": "Pracovní e-mail",
+            "placeholder": "kolega@firma.com",
+            "submit": "Pozvat",
+            "invalid": "Zadej platnou e-mailovou adresu.",
+            "own": "To je tvůj e-mail. V týmu už jsi.",
+            "twice": "Tento e-mail už na seznamu je.",
+            "sent": "Pozvánka odeslána na {email}. Na přijetí je 7 dní."
+        },
+        "mail": {
+            "subject": "{inviter} tě zve do týmu {organization}",
+            "heading": "Přidej se k týmu {organization}",
+            "body": "{inviter} tě přidává do týmu {organization}. Společně spravujete pracovní prostory klientů: jejich kolegy AI, aplikace a kdo je může používat.",
+            "button": "Přidat se k {organization}",
+            "foot": "Odkaz platí 7 dní."
+        },
+        "joined": "Přidání: {when}",
+        "pending": "{days, plural, =0 {Pozváno · vyprší dnes} one {Pozváno · vyprší za # den} few {Pozváno · vyprší za # dny} many {Pozváno · vyprší za # dne} other {Pozváno · vyprší za # dní}}",
+        "invitedBy": "od: {name}",
+        "expired": "Platnost pozvánky vypršela",
+        "resend": "Poslat znovu",
+        "menu": {
+            "label": "Další možnosti: {name}",
+            "resend": "Poslat pozvánku znovu",
+            "cancel": "Zrušit pozvánku",
+            "remove": "Odebrat z týmu"
+        },
+        "remove": {
+            "title": "Odebrat {name}?",
+            "line": "Ztratí přístup do konzole i ke všem pracovním prostorům klientů. Klíče, které vytvořili, přestanou fungovat.",
+            "confirm": "Odebrat"
+        },
+        "cancel": {
+            "title": "Zrušit pozvánku?",
+            "line": "Odkaz odeslaný na {email} přestane fungovat.",
+            "confirm": "Zrušit pozvánku",
+            "keep": "Ponechat"
+        },
+        "locks": {
+            "lastAdmin": "V týmu zůstává aspoň jeden správce.",
+            "self": "Tvou roli může změnit jiný správce."
+        },
+        "memberNote": {
+            "title": "Zvát můžou jen správci.",
+            "line": "Požádej: {admins}."
+        },
+        "done": {
+            "resent": "Pozvánka znovu odeslána na {email}. 7 dní běží znovu.",
+            "removed": "Odebráno z týmu: {name}.",
+            "cancelled": "Pozvánka pro {email} zrušena.",
+            "owner": "{name}: teď správce.",
+            "admin": "{name}: teď člen."
+        }
     },
     "brand": {
         "title": "Značka",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Řiď pracovní prostory klientů z kódu",
         "reference": "Dokumentace API",
-        "connect": {
-            "title": "Připojení",
-            "rest": "REST API",
-            "mcp": "Server MCP",
-            "claudeCode": "Claude Code",
-            "curl": "První požadavek",
-            "copyRest": "Kopírovat adresu REST API",
-            "copyMcp": "Kopírovat adresu serveru MCP",
-            "copyClaudeCode": "Kopírovat příkaz Claude Code",
-            "copyCurl": "Kopírovat příkaz curl"
-        },
         "keys": {
-            "title": "Klíče",
-            "create": "Vytvořit klíč",
-            "empty": "Zatím žádný klíč. Vytvoř ho a můžeš volat API.",
+            "title": "Klíče API",
+            "empty": "Zatím žádný klíč. Připojením aplikace AI se tu přidá.",
             "access": {
                 "read": "Jen pro čtení",
                 "write": "Čtení a zápis"
             },
-            "createdBy": "Vytvořil {email}",
-            "lastUsed": "Použito {time}",
-            "neverUsed": "Nikdy nepoužito",
-            "expires": "Vyprší {date}",
-            "noExpiry": "Bez vypršení",
-            "revoke": "Zneplatnit {name}",
+            "neverUsed": "nikdy nepoužit",
+            "expires": "vyprší {date}",
+            "revoke": "Zneplatnit",
             "revokeConfirm": {
                 "title": "Zneplatnit {name}?",
                 "description": "Vše, co volá API s tímto klíčem, přestane hned fungovat.",
                 "confirm": "Zneplatnit"
-            }
+            },
+            "line": "Pro tvůj vlastní kód. Aplikace, které se přihlásí, si sem přidají svůj klíč.",
+            "count": "{count} z {max}",
+            "from": {
+                "mcp": "Připojeno z: {app}",
+                "agent_setup": "Z nastavovacího promptu",
+                "console": "Vytvořen v konzoli"
+            },
+            "by": "od: {name}",
+            "used": "použit {when}",
+            "expiresSoon": "{days, plural, =0 {vyprší dnes} one {vyprší za # den} few {vyprší za # dny} many {vyprší za # dne} other {vyprší za # dní}}",
+            "revokeNamed": "Zrušit klíč {name}",
+            "revoked": "Zneplatněno: {name}."
         },
         "dialog": {
             "title": "Vytvořit klíč",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Kopírovat příkaz Claude Code",
                 "done": "Hotovo"
             }
+        },
+        "lead": "Spravuj pracovní prostory klientů z Claude, ChatGPT, T3 Code, OpenClaw, Hermes nebo vlastního kódu.",
+        "summary": "{total, plural, =0 {Zatím nic připojeného} other {{apps, plural, =0 {} one {# připojená aplikace · } few {# připojené aplikace · } many {# připojené aplikace · } other {# připojených aplikací · }}{total, plural, one {# klíč} few {# klíče} many {# klíče} other {# klíčů}}}}",
+        "runFrom": {
+            "title": "Odkud budeš konzoli ovládat?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw a Hermes se připojí přihlášením. Klíč potřebuje jen tvůj vlastní kód.",
+            "info": "Tvoje aplikace AI pracuje v konzoli s tvými právy: může vytvářet klienty, dávat kredity a zvát lidi. Každé připojení přidá klíč níže. Odpojíš ho jeho zneplatněním.",
+            "pick": "Odkud konzoli ovládáš",
+            "code": "Tvůj kód",
+            "copyAddress": "Zkopírovat adresu konektoru",
+            "copyCommand": "Zkopírovat příkaz",
+            "steps": {
+                "claude": {
+                    "one": "Zkopíruj tuto adresu",
+                    "two": "V Claude otevři Nastavení a potom Konektory",
+                    "three": "Přidej vlastní konektor a vlož ji",
+                    "four": "Přihlas se, vyber {brand} a Čtení a zápis a potom Povolit"
+                },
+                "chatgpt": {
+                    "one": "Zkopíruj tuto adresu",
+                    "two": "Na chatgpt.com otevři Pluginy",
+                    "three": "Klikni na +, potom Přidat vlastní server MCP a vlož ji",
+                    "four": "Přihlas se, vyber {brand} a Čtení a zápis a potom Povolit"
+                },
+                "t3code": {
+                    "one": "Zkopíruj tuto adresu",
+                    "two": "V T3 Code otevři Nastavení > Nástroje a přidej s ní server",
+                    "three": "Spusť relaci a v upozornění klikni na Přihlásit se",
+                    "four": "Povol přístup a potom požádej o vytvoření klienta"
+                },
+                "openclaw": {
+                    "one": "Spusť v terminálu první příkaz. Přidá konzoli do OpenClaw.",
+                    "two": "Spusť druhý. V prohlížeči se otevře přihlašovací stránka {brand}.",
+                    "three": "Přihlas se, vyber {brand} a Čtení a zápis a potom Povolit.",
+                    "four": "Počkej, až stránka oznámí, že je připojeno."
+                },
+                "hermes": {
+                    "one": "Spusť příkaz v terminálu.",
+                    "two": "Otevře se prohlížeč. Pokud ne, otevři odkaz, který ukáže Hermes.",
+                    "three": "Přihlas se, vyber {brand} a Čtení a zápis a potom Povolit. Pak se vrať do Hermes."
+                }
+            },
+            "chatgptPlan": "Vyžaduje ChatGPT Business, Enterprise nebo Edu na webu. U Business ji možná musí přidat správce pracovního prostoru.",
+            "addConsole": "Přidej konzoli",
+            "signIn": "Přihlásit se",
+            "base": "Základní adresa",
+            "firstRequest": "První požadavek",
+            "copyBase": "Zkopírovat adresu REST API",
+            "copyCurl": "Zkopírovat příkaz curl",
+            "needsKey": "Volání potřebují klíč. Vytvoř ho a doplní se za tebe.",
+            "createKey": "Vytvořit klíč",
+            "keyFilled": "Klíč je doplněný. Zkopíruj příkaz hned: klíč se už neukáže.",
+            "codeKeyName": "Tvůj kód",
+            "prompt": "Nebo vlož jeden prompt do aplikace AI či programovacího agenta. Přidá za tebe značku, doménu i tým.",
+            "copyPrompt": "Zkopírovat prompt",
+            "promptCopied": "Zkopírováno",
+            "memberTitle": "Připojit aplikaci AI nebo vytvořit klíč můžou jen správci."
+        },
+        "developers": {
+            "title": "Pro vývojáře",
+            "line": "Pro tvůj backend, Zapier nebo n8n. Klienti, kredity, značka, domény a tým: na každé jedno volání.",
+            "info": "REST API a server MCP dělají totéž. Volání používají klíč v hlavičce Authorization.",
+            "empty": "Zatím žádný webhook.",
+            "add": "Nový webhook",
+            "events": "{count, plural, one {# událost} few {# události} many {# události} other {# událostí}}",
+            "delete": "Smazat {name}",
+            "deleted": "Smazáno: {name}.",
+            "deleteConfirm": {
+                "title": "Smazat {name}?",
+                "line": "Na jeho URL se už nic nepošle.",
+                "confirm": "Smazat"
+            },
+            "dialog": {
+                "description": "{brand} posílá vybrané události na tvou URL.",
+                "clientEvents": "V pracovních prostorech klientů",
+                "setupEvents": "Když vytvoříš klienta",
+                "ready": "Prostor je připraven",
+                "setupFailed": "Jeho pracovní prostor se nepodařilo nastavit"
+            },
+            "created": {
+                "title": "Zkopíruj podpisové tajemství",
+                "description": "Znovu se už neukáže",
+                "warning": "Tvůj server s ním ověřuje každé volání. Po zavření okna ho už nikdo nepřečte.",
+                "secret": "Podpisové tajemství",
+                "copySecret": "Zkopíruj podpisové tajemství",
+                "done": "Hotovo"
+            },
+            "webhooks": "Webhooky",
+            "webhooksLine": "Vybrané události ze všech pracovních prostorů klientů, odesílané na tvou URL a podepsané. Nejvýš {max, plural, one {# webhook} few {# webhooky} many {# webhooku} other {# webhooků}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Pozvánka do týmu",
-        "title": "Pozvánka do týmu organizace {organization}",
+        "title": "Přidat se k {organization}",
         "signIn": "Pro připojení se přihlas nebo si vytvoř účet s {email}.",
-        "expired": "Tahle pozvánka vypršela. Požádej vlastníka týmu o novou.",
-        "failed": "Nepodařilo se připojit k týmu"
+        "expired": "{known, select, yes {Pozvánka vypršela. O novou požádej: {inviter}.} other {Pozvánka vypršela. Požádej o novou správce týmu.}}",
+        "failed": {
+            "title": "Do týmu se nepodařilo přidat",
+            "line": "{known, select, yes {Pozvánka pořád platí. Zkus to za chvíli, a pokud to selhává dál, napiš: {inviter}.} other {Pozvánka pořád platí. Zkus to za chvíli, a pokud to selhává dál, napiš správci týmu.}}",
+            "again": "Zkusit znovu"
+        },
+        "invitedBy": "{inviter} tě zve",
+        "as": {
+            "owner": "Přidáš se jako správce.",
+            "admin": "Přidáš se jako člen."
+        },
+        "otherAccount": "Tato pozvánka je pro {email}. Pro připojení se přihlas na tuto adresu.",
+        "used": {
+            "title": "Tato pozvánka už neplatí",
+            "line": "{known, select, yes {Pozvánka už byla použita nebo zrušena. Pokud máš přístup díky ní, přihlas se tím účtem. Jinak o novou požádej: {inviter}.} other {Pozvánka už byla použita nebo zrušena. Pokud máš přístup díky ní, přihlas se tím účtem. Jinak o novou požádej správce týmu.}}"
+        },
+        "suspended": {
+            "title": "{organization} teď nemůže přidávat lidi",
+            "line": "{known, select, yes {Požádej o nový pokus později: {inviter}.} other {Požádej správce týmu, ať to zkusí později.}}"
+        },
+        "joined": {
+            "title": "Jsi v týmu {organization}",
+            "owner": "Můžeš nastavit značku, doménu, fakturaci i tým.",
+            "admin": "O značku, doménu a fakturaci se starají správci."
+        }
     },
     "alerts": {
         "outOfCredit": "Kredity došly, kolegové jsou pozastavení",

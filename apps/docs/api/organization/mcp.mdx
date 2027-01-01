@@ -15,13 +15,13 @@ It speaks the same stateless JSON-RPC 2.0 over `POST` as the [workspace MCP serv
   Replace `rko_your_key` with your key. An app that takes the address alone signs in instead, see [Claude, ChatGPT and Cursor](#claude-chatgpt-and-cursor).
 </Info>
 
-To have an agent set up a new organization, start from the console: **Let your agent set it up**, there until you have a client, copies a prompt with the address and a key of 7 days, see [The console](/organizations#the-console).
+To have an agent set up a new organization, start from the console: under **Let your AI do the setup**, **Copy the prompt** copies a prompt with the address and a key of 7 days, see [Getting started](/organizations#getting-started).
 
 ## Claude, ChatGPT and Cursor
 
-Add a custom connector with the address of the server and no key: `https://app.rerun.build/api/mcp/organization`, or the same path on your organization's address. In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, on a Business, Enterprise or Edu plan and on chatgpt.com, open **Plugins**, click **+**, then **Add custom MCP server**. In Cursor, add the server with its address alone.
+Add a custom connector with the address of the server and no key: `https://app.rerun.build/api/mcp/organization`, or the same path on your organization's address. In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, on a Business, Enterprise or Edu plan and on chatgpt.com, open **Plugins**, click **+**, then **Add custom MCP server**. In Cursor, add the server with its address alone. The **API** page of the console has the steps for Claude, ChatGPT, T3 Code, OpenClaw and Hermes.
 
-The app opens a Rerun page: sign in as an owner of the organization, pick it and the access, **Read only** or **Read and write**, then **Allow**. A key named after the app is added to the keys of the organization, under **API**: revoke it there to disconnect the app. On your organization's own address, the page offers that organization only.
+The app opens a Rerun page: sign in as an Admin of the organization, pick it and the access, **Read only** or **Read and write**, then **Allow**. A key named after the app is added to the keys of the organization, under **API**: revoke it there to disconnect the app. On your organization's own address, the page offers that organization only.
 
 ## Claude Code
 
@@ -73,7 +73,7 @@ curl -s https://app.rerun.build/api/mcp/organization \
 `tools/list` answers two kinds of tools, filtered by the key:
 
 - **One tool per operation of the API**, named after it in snake case: [Create workspace](/api/organization/reference/workspaces/create-workspace) is `create_workspace`, [Allocate credit](/api/organization/reference/credit/allocate-credit) is `allocate_credit`. Its arguments are the path parameters, the query and the body of the operation, in one object. Each page of the [reference](/api/organization/overview#reference) names its tool. Only [List workspace tools](/api/organization/reference/workspace-tools/list-workspace-tools) and [Run workspace tool](/api/organization/reference/workspace-tools/run-workspace-tool) have none: here, each workspace tool is a tool of its own.
-- **Every tool of the [workspace MCP server](/api/introduction#tool-index)**, with one more required argument, `workspaceId`, the client's workspace it runs in, by its id from `list_workspaces`. The tools that create, read, change and delete Boxes and coworkers are listed once, as operations (`create_boxes`, `list_coworkers`, `create_coworker`…). The tools of Rerun's template library are not part of it: your own templates are operations (`list_templates`, `create_template`, `install_templates`…), and so are your roles (`list_roles`, `create_role`, `list_workspace_roles`…).
+- **Every tool of the [workspace MCP server](/api/introduction#tool-index)**, with one more required argument, `workspaceId`, the client's workspace it runs in, by its id from `list_workspaces`. The tools that create, read, change and delete Boxes and coworkers are listed once, as operations (`create_boxes`, `list_coworkers`, `create_coworker`…). The tools of Rerun's template library are not part of it: templates are operations (`list_templates`, `create_template`, `install_template_in_workspaces`, `copy_library_template`…), and so are your roles (`list_roles`, `create_role`…), your access profiles (`list_access_profiles`, `assign_access_profile`…) and your AI profiles (`list_ai_profiles`, `assign_ai_profile`…).
 
 The workspace tools it lists:
 
@@ -98,7 +98,7 @@ Their arguments and answers are the ones of the [tool reference](/api/tools/agen
 What the key sees:
 
 - A read key lists only the tools that read, operations and workspace tools alike.
-- The owner-only operations show only to a key whose author is an owner: `update_organization_brand`, the billing (`get_billing`, `quote_paid_workspaces`, `set_paid_workspaces`, `set_auto_top_up`), the domains (`add_domain`, `check_domain`, `remove_domain`, `set_email_domain`, `check_email_domain`, `remove_email_domain`), the coworker images (`add_coworker_image`, `rename_coworker_image`, `remove_coworker_image`, `set_chief_of_staff_image`), `resize_workspace`, `update_models`, `update_workspace_models`, the AI connections (`add_workspace_ai_connection`, `replace_workspace_ai_connection_key`, `delete_workspace_ai_connection`) and the team (`invite_team_member`, `revoke_team_invitation`, `remove_team_member`).
+- The owner-only operations show only to a key whose author is an Admin of the organization (`owner` in the API): `update_organization_brand`, the billing (`get_billing`, `quote_paid_workspaces`, `set_paid_workspaces`, `set_auto_top_up`), the domains (`add_domain`, `check_domain`, `remove_domain`, `set_email_domain`, `check_email_domain`, `remove_email_domain`), the coworker images (`add_coworker_image`, `rename_coworker_image`, `remove_coworker_image`, `set_chief_of_staff_image`), `resize_workspace`, the AI profiles (`create_ai_profile`, `update_ai_profile`, `delete_ai_profile`, `assign_ai_profile`), the OpenRouter keys (`create_model_key`, `update_model_key`, `delete_model_key`), `update_models`, `update_workspace_models`, `update_ai_data_defaults`, the AI connections (`add_workspace_ai_connection`, `replace_workspace_ai_connection_key`, `delete_workspace_ai_connection`) and the team (`invite_team_member`, `revoke_team_invitation`, `remove_team_member`).
 
 ## Errors
 

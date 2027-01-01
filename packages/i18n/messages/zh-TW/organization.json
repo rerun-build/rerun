@@ -228,12 +228,7 @@
         "submit": "傳送邀請",
         "linkHint": "請將這個連結傳給 {email}。",
         "copyLink": "複製邀請連結",
-        "done": "完成",
-        "roles": {
-            "workspaceAdmin": "管理工作區及其成員",
-            "workspaceMember": "與同事一起工作"
-        },
-        "teamPlaceholder": "colleague@company.com"
+        "done": "完成"
     },
     "usage": {
         "empty": "尚未使用任何點數"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "團隊",
-        "hint": "客戶看不到他們",
-        "invited": "已邀請",
-        "members": "成員"
+        "lead": "團隊成員免費，您的客戶永遠看不到他們。",
+        "count": "{people, plural, other {# 人}}{invited, plural, =0 {} other { · 已邀請 # 人}}",
+        "rolesInfo": "管理員可執行所有操作，包括帳務。成員管理您的客戶及其工作區。客戶看不到兩者，只看得到自己的工作區。",
+        "roles": {
+            "owner": {
+                "label": "管理員",
+                "line": "所有權限，包括帳務、品牌、網域和團隊。"
+            },
+            "admin": {
+                "label": "成員",
+                "line": "管理您的客戶及其工作區。沒有帳務、品牌、網域或團隊權限。"
+            }
+        },
+        "sections": {
+            "owner": "管理員",
+            "admin": "成員"
+        },
+        "empty": "尚無成員。",
+        "invite": {
+            "title": "邀請您的團隊",
+            "line": "邀請會立即透過電子郵件寄出。對方有 7 天可接受。",
+            "email": "公司信箱",
+            "placeholder": "teammate@company.com",
+            "submit": "邀請",
+            "invalid": "請輸入有效的電子郵件地址。",
+            "own": "這是您的信箱。您已在團隊中。",
+            "twice": "此信箱已在清單中。",
+            "sent": "邀請已寄至 {email}。對方有 7 天可接受。"
+        },
+        "mail": {
+            "subject": "{inviter} 邀請您加入 {organization} 團隊",
+            "heading": "加入 {organization} 團隊",
+            "body": "{inviter} 已將您加入 {organization} 團隊。你們一起管理客戶的工作區：他們的 AI 同事、應用程式以及誰可以使用。",
+            "button": "加入 {organization}",
+            "foot": "此連結 7 天內有效。"
+        },
+        "joined": "{when}加入",
+        "pending": "{days, plural, =0 {已邀請 · 今天過期} other {已邀請 · # 天後過期}}",
+        "invitedBy": "邀請人：{name}",
+        "expired": "邀請已過期",
+        "resend": "重寄",
+        "menu": {
+            "label": "{name} 的更多操作",
+            "resend": "重寄邀請",
+            "cancel": "取消邀請",
+            "remove": "移出團隊"
+        },
+        "remove": {
+            "title": "移除 {name}？",
+            "line": "對方將無法再存取此主控台和所有客戶工作區。其建立的金鑰將失效。",
+            "confirm": "移除"
+        },
+        "cancel": {
+            "title": "取消邀請？",
+            "line": "寄給 {email} 的連結將失效。",
+            "confirm": "取消邀請",
+            "keep": "保留"
+        },
+        "locks": {
+            "lastAdmin": "團隊至少保留一位管理員。",
+            "self": "只能由其他管理員變更您的角色。"
+        },
+        "memberNote": {
+            "title": "只有管理員可以邀請。",
+            "line": "請聯絡{admins}。"
+        },
+        "done": {
+            "resent": "已重新向 {email} 寄出邀請。7 天重新計算。",
+            "removed": "已將 {name} 移出團隊。",
+            "cancelled": "已取消寄給 {email} 的邀請。",
+            "owner": "{name} 現在是管理員。",
+            "admin": "{name} 現在是成員。"
+        }
     },
     "brand": {
         "title": "品牌",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "用程式管理您客戶的工作區",
         "reference": "API 參考文件",
-        "connect": {
-            "title": "連線",
-            "rest": "REST API",
-            "mcp": "MCP 伺服器",
-            "claudeCode": "Claude Code",
-            "curl": "第一個請求",
-            "copyRest": "複製 REST API 網址",
-            "copyMcp": "複製 MCP 伺服器網址",
-            "copyClaudeCode": "複製 Claude Code 指令",
-            "copyCurl": "複製 curl 指令"
-        },
         "keys": {
-            "title": "金鑰",
-            "create": "建立金鑰",
-            "empty": "尚無金鑰。建立一個即可呼叫 API。",
+            "title": "API 金鑰",
+            "empty": "尚無金鑰。連接 AI 應用程式會在此新增一個。",
             "access": {
                 "read": "唯讀",
                 "write": "讀寫"
             },
-            "createdBy": "建立者：{email}",
-            "lastUsed": "使用於 {time}",
             "neverUsed": "從未使用",
-            "expires": "{date} 到期",
-            "noExpiry": "永不到期",
-            "revoke": "撤銷 {name}",
+            "expires": "{date} 過期",
+            "revoke": "撤銷",
             "revokeConfirm": {
                 "title": "要撤銷 {name} 嗎？",
                 "description": "所有使用此金鑰呼叫 API 的程式都會立即停止運作。",
                 "confirm": "撤銷"
-            }
+            },
+            "line": "用於您自己的程式。透過登入接入的應用程式會在此新增自己的金鑰。",
+            "count": "{count} / {max}",
+            "from": {
+                "mcp": "由 {app} 連接",
+                "agent_setup": "來自設定提示詞",
+                "console": "在主控台建立"
+            },
+            "by": "建立者：{name}",
+            "used": "{when}使用",
+            "expiresSoon": "{days, plural, =0 {今天過期} other {# 天後過期}}",
+            "revokeNamed": "撤銷 {name}",
+            "revoked": "已撤銷 {name}。"
         },
         "dialog": {
             "title": "建立金鑰",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "複製 Claude Code 指令",
                 "done": "完成"
             }
+        },
+        "lead": "從 Claude、ChatGPT、T3 Code、OpenClaw、Hermes 或您自己的程式管理客戶的工作區。",
+        "summary": "{total, plural, =0 {尚未連接} other {{apps, plural, =0 {} other {已連接 # 個應用程式 · }}{total, plural, other {# 個金鑰}}}}",
+        "runFrom": {
+            "title": "您想從哪裡執行主控台？",
+            "line": "Claude、ChatGPT、T3 Code、OpenClaw 和 Hermes 透過登入連接。只有您自己的程式需要金鑰。",
+            "info": "您的 AI 應用程式以您的權限在主控台中操作：可建立客戶、發放點數、邀請團隊成員。每個連接會在下方新增一個金鑰。撤銷即中斷連接。",
+            "pick": "主控台的執行位置",
+            "code": "您的程式",
+            "copyAddress": "複製連接器位址",
+            "copyCommand": "複製指令",
+            "steps": {
+                "claude": {
+                    "one": "複製此位址",
+                    "two": "在 Claude 中開啟設定，再進入 Connectors",
+                    "three": "新增自訂連接器並貼上位址",
+                    "four": "登入，選擇 {brand} 和 Read and write，然後按 Allow"
+                },
+                "chatgpt": {
+                    "one": "複製此位址",
+                    "two": "在 chatgpt.com 開啟 Plugins",
+                    "three": "按 +，再按 Add custom MCP server，然後貼上",
+                    "four": "登入，選擇 {brand} 和 Read and write，然後按 Allow"
+                },
+                "t3code": {
+                    "one": "複製此位址",
+                    "two": "在 T3 Code 中開啟 Settings > Tools，用此位址新增伺服器",
+                    "three": "開始工作階段，在通知上按 Sign in",
+                    "four": "允許存取，然後請它建立一位客戶"
+                },
+                "openclaw": {
+                    "one": "在終端機執行第一個指令。它會將您的主控台加入 OpenClaw。",
+                    "two": "執行第二個指令。瀏覽器會開啟 {brand} 的登入頁面。",
+                    "three": "登入，選擇 {brand} 和 Read and write，然後按 Allow。",
+                    "four": "等待頁面顯示 You're connected。"
+                },
+                "hermes": {
+                    "one": "在終端機執行此指令。",
+                    "two": "瀏覽器會開啟。若未開啟，請開啟 Hermes 顯示的連結。",
+                    "three": "登入，選擇 {brand} 和 Read and write，然後按 Allow。再回到 Hermes。"
+                }
+            },
+            "chatgptPlan": "需要網頁版 ChatGPT Business、Enterprise 或 Edu。Business 版可能需由工作區管理員新增。",
+            "addConsole": "新增您的主控台",
+            "signIn": "登入",
+            "base": "基礎位址",
+            "firstRequest": "第一個請求",
+            "copyBase": "複製 REST API 位址",
+            "copyCurl": "複製 curl 指令",
+            "needsKey": "呼叫需要金鑰。建立後會自動填入。",
+            "createKey": "建立金鑰",
+            "keyFilled": "金鑰已填入。請立即複製指令：金鑰不會再次顯示。",
+            "codeKeyName": "您的程式",
+            "prompt": "或將一段提示詞貼到您的 AI 應用程式或程式代理中。它會為您新增品牌、網域和團隊。",
+            "copyPrompt": "複製提示詞",
+            "promptCopied": "已複製",
+            "memberTitle": "只有管理員可以連接 AI 應用程式或建立金鑰。"
+        },
+        "developers": {
+            "title": "開發者專用",
+            "line": "適用於您的後端、Zapier 或 n8n。客戶、點數、品牌、網域和團隊：各一次呼叫。",
+            "info": "REST API 和 MCP 伺服器功能相同。呼叫時在 Authorization 標頭中帶入金鑰。",
+            "empty": "尚無 Webhook。",
+            "add": "新增 Webhook",
+            "events": "{count, plural, other {# 個事件}}",
+            "delete": "刪除 {name}",
+            "deleted": "已刪除 {name}。",
+            "deleteConfirm": {
+                "title": "刪除 {name}？",
+                "line": "將不再向其 URL 傳送任何內容。",
+                "confirm": "刪除"
+            },
+            "dialog": {
+                "description": "{brand} 將您選擇的事件傳送到您的 URL。",
+                "clientEvents": "客戶工作區中",
+                "setupEvents": "建立客戶時",
+                "ready": "其工作區已就緒",
+                "setupFailed": "無法設定其工作區"
+            },
+            "created": {
+                "title": "複製簽署密鑰",
+                "description": "之後不會再顯示",
+                "warning": "您的伺服器用它驗證每次呼叫。關閉此視窗後，任何人都無法再次查看。",
+                "secret": "簽署密鑰",
+                "copySecret": "複製簽署密鑰",
+                "done": "完成"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "您選擇的事件（來自每個客戶工作區）經簽署後傳送到您的 URL。最多 {max, plural, other {# 個 Webhook}}。"
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "團隊邀請",
-        "title": "您受邀加入 {organization} 的團隊",
-        "signIn": "請使用 {email} 登入或建立帳號以加入。",
-        "expired": "這份邀請已過期。請聯絡團隊的擁有者重新寄送。",
-        "failed": "無法加入團隊"
+        "title": "加入 {organization}",
+        "signIn": "以 {email} 登入或建立帳號以加入。",
+        "expired": "{known, select, yes {此邀請已過期。請 {inviter} 重新寄送。} other {此邀請已過期。請團隊管理員重新寄送。}}",
+        "failed": {
+            "title": "無法加入團隊",
+            "line": "{known, select, yes {您的邀請仍有效。請稍後重試，若持續失敗請聯絡 {inviter}。} other {您的邀請仍有效。請稍後重試，若持續失敗請聯絡團隊管理員。}}",
+            "again": "重試"
+        },
+        "invitedBy": "{inviter} 邀請了您",
+        "as": {
+            "owner": "您將以管理員身分加入。",
+            "admin": "您將以成員身分加入。"
+        },
+        "otherAccount": "此邀請寄給 {email}。請以該地址登入以加入。",
+        "used": {
+            "title": "此邀請已失效",
+            "line": "{known, select, yes {邀請已被使用或取消。如果您已用它加入，請以該帳號登入。否則請 {inviter} 重新寄送。} other {邀請已被使用或取消。如果您已用它加入，請以該帳號登入。否則請團隊管理員重新寄送。}}"
+        },
+        "suspended": {
+            "title": "{organization} 目前無法新增人員",
+            "line": "{known, select, yes {請 {inviter} 稍後再試。} other {請團隊管理員稍後再試。}}"
+        },
+        "joined": {
+            "title": "您已加入 {organization} 團隊",
+            "owner": "您可以設定品牌、網域、帳務和團隊。",
+            "admin": "品牌、網域和帳務由管理員處理。"
+        }
     },
     "alerts": {
         "outOfCredit": "點數已用完，同事已暫停",

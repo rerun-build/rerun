@@ -5,16 +5,17 @@ import { writeMethodOf } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { ADMIN, CLIENT, EMAILS, HAVRE, memberRow, NORDLYS, organizationContext, organizationWorld, OWNER, RIVAL, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 
-const mocks = vi.hoisted(() => ({ delivery: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
+const mocks = vi.hoisted(() => ({ delivery: true, sendInvite: vi.fn(async () => ({ ok: true, id: null })) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
-vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.delivery }, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
+vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.delivery }, sendWorkspaceInviteEmail: vi.fn(), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
+vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationTeamInviteEmail: mocks.sendInvite }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
 
-const { acceptTeamInvitation, inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation, setTeamMemberRole, viewTeamInvitation } = await import('./organization-team.service')
+const { acceptTeamInvitation, inviteTeamMember, listOrganizationTeam, removeTeamMember, resendTeamInvitation, revokeTeamInvitation, setTeamMemberRole, viewTeamInvitation } = await import('./organization-team.service')
 
 let world: OrganizationWorld
 const owner = () => organizationContext(world)
@@ -34,7 +35,7 @@ describe('inviting', () => {
     it('writes one pending invitation and emails it in the brand’s name', async () => {
         await expect(inviteTeamMember(owner(), ' New@Nordlys.test ', 'admin')).resolves.toEqual({})
         expect(invitations()).toEqual([expect.objectContaining({ organization_id: NORDLYS, email: 'new@nordlys.test', role: 'admin', status: 'pending', invited_by: OWNER })])
-        expect(mocks.sendWorkspaceInviteEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: 'new@nordlys.test', workspaceName: 'Nordlys', brand: expect.objectContaining({ organizationId: NORDLYS }), inviteUrl: expect.stringContaining(`/organization/invite/${invitations()[0].token}`) }))
+        expect(mocks.sendInvite).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: 'new@nordlys.test', organizationName: 'Nordlys', inviterName: 'owner', brand: expect.objectContaining({ organizationId: NORDLYS }), inviteUrl: expect.stringContaining(`/organization/invite/${invitations()[0].token}`) }))
     })
 
     it('sends the pending one again with its new role and a full delay', async () => {
@@ -71,9 +72,45 @@ describe('an invitation', () => {
         invitations().push({ id: 'i-1', organization_id: NORDLYS, email: EMAILS[STRANGER], role: 'admin', token: 'tok', status: 'pending', expires_at: new Date(Date.now() + HOUR).toISOString(), created_at: '2026-11-20T00:00:00Z' })
     })
 
-    it('is shown to whoever holds the link, with nothing of the team', async () => {
-        await expect(viewTeamInvitation('tok')).resolves.toEqual({ status: 'ok', email: EMAILS[STRANGER], organizationName: 'Nordlys' })
-        await expect(viewTeamInvitation('other')).resolves.toEqual({ status: 'not_found' })
+    it('is shown to whoever holds the link, with nothing of the team, and accepts nothing by being read', async () => {
+        const offer = { email: EMAILS[STRANGER], role: 'admin', organizationName: 'Nordlys', brand: expect.objectContaining({ organizationId: NORDLYS, iconUrl: 'https://cdn.test/nordlys.webp' }), inviter: null }
+        await expect(viewTeamInvitation('tok', null)).resolves.toEqual({ status: 'signedOut', ...offer })
+        await expect(viewTeamInvitation('tok', account(RIVAL))).resolves.toEqual({ status: 'otherAccount', ...offer })
+        await expect(viewTeamInvitation('tok', account(STRANGER))).resolves.toEqual({ status: 'ready', ...offer })
+        await expect(viewTeamInvitation('other', null)).resolves.toEqual({ status: 'notFound' })
+        expect(invitations()[0].status).toBe('pending')
+        expect(roleOf(STRANGER)).toBeUndefined()
+    })
+
+    it('names who sent it, and says why it no longer works', async () => {
+        invitations()[0].invited_by = OWNER
+        world.rows('organizations')[0].status = 'suspended'
+        await expect(viewTeamInvitation('tok', account(STRANGER))).resolves.toMatchObject({ status: 'suspended', inviter: 'owner' })
+        invitations()[0].expires_at = new Date(Date.now() - 1000).toISOString()
+        await expect(viewTeamInvitation('tok', account(STRANGER))).resolves.toMatchObject({ status: 'expired' })
+        invitations()[0].status = 'revoked'
+        await expect(viewTeamInvitation('tok', account(STRANGER))).resolves.toMatchObject({ status: 'used' })
+    })
+
+    it('sends whoever joined with it back in', async () => {
+        await acceptTeamInvitation(account(STRANGER), 'tok')
+        await expect(viewTeamInvitation('tok', account(STRANGER))).resolves.toEqual({ status: 'joined' })
+        await expect(viewTeamInvitation('tok', account(RIVAL))).resolves.toMatchObject({ status: 'used' })
+    })
+
+    it('goes out again with the same link, the same role and 7 more days', async () => {
+        invitations()[0].expires_at = new Date(Date.now() - HOUR).toISOString()
+        await expect(resendTeamInvitation(owner(), 'i-1')).resolves.toEqual({})
+        expect(invitations()).toEqual([expect.objectContaining({ token: 'tok', role: 'admin', status: 'pending', invited_by: OWNER })])
+        expect(Date.parse(invitations()[0].expires_at as string)).toBeGreaterThan(Date.now() + 6 * 24 * HOUR)
+        expect(mocks.sendInvite).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ to: EMAILS[STRANGER], inviteUrl: expect.stringMatching(/\/organization\/invite\/tok$/) }))
+    })
+
+    it('is sent again by its own organization only, while it waits', async () => {
+        await expect(resendTeamInvitation(organizationContext(world, { organizationId: HAVRE, userId: RIVAL }), 'i-1')).rejects.toMatchObject({ code: 'invitationNotFound' })
+        await revokeTeamInvitation(owner(), 'i-1')
+        await expect(resendTeamInvitation(owner(), 'i-1')).rejects.toMatchObject({ code: 'invitationNotFound' })
+        expect(mocks.sendInvite).not.toHaveBeenCalled()
     })
 
     it('is accepted by the person it was sent to, with its role', async () => {
@@ -125,7 +162,10 @@ describe('an invitation', () => {
     })
 
     it('shows in the team list, next to the members, without its token', async () => {
+        invitations()[0].invited_by = OWNER
         const team = await listOrganizationTeam(owner())
+        expect(team.members[0].joinedAt).toEqual(expect.any(String))
+        expect(team.invitations[0].invitedBy).toBe('owner')
         expect(team).toMatchObject({ currentUserId: OWNER, currentRole: 'owner', members: [{ userId: OWNER, role: 'owner', email: EMAILS[OWNER] }, { userId: ADMIN, role: 'admin' }], invitations: [{ id: 'i-1', email: EMAILS[STRANGER], role: 'admin' }] })
         expect(JSON.stringify(team)).not.toContain('tok"')
     })

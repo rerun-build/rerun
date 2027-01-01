@@ -54,7 +54,7 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
 | `boxes` | Up to 20 Boxes, by name, 1 to 60 characters each, in the order they read on the board |
 | `coworkers` | Up to 50 coworkers. Each one needs a `name` and the `box` it goes in, by the name of a Box of `boxes` or of one the workspace already has. `soul` (up to 50,000 characters) is who the coworker is. Every other argument of [`create_agent`](/api/tools/agents#create_agent) is accepted too |
 | `templates` | Up to 20 [templates](/api/organization/overview#templates) of your organization, by `id`, from [List templates](/api/organization/reference/templates/list-templates). `box` names the Box their coworkers go in; without it they go in the first Box, made if there is none. `keepRoutinesOff` and `keepWebhooksOff` install their scheduled tasks or webhooks switched off, and keep them off once the setup ends ([Templates](/api/organization/overview#templates)). Each one adds a copy of its coworkers, whoever the template is offered to |
-| `models` | Models of its own, an owner key only: `allowed` (the ids of your [catalog](/organizations#catalog) it may pick, `null` for all), `defaultModel` (the one its coworkers start on, `null` for Balanced, or the first allowed without it) and `monthlyCapUsd` (`null` for no cap). Leave it out and it follows your Models page. Give it its own OpenRouter key afterwards with [Update workspace models](/api/organization/reference/models/update-workspace-models) |
+| `models` | Models of its own, owner only: `allowed` (the ids of the levels of your default [AI profile](/organizations#ai-profiles) it may pick, `null` for all), `defaultModel` (the one its coworkers start on, `null` for Balanced, or the first allowed without it) and `monthlyCapUsd` (`null` for no cap). Leave it out and it follows your default AI profile. Give it its own OpenRouter key afterwards with [Update workspace models](/api/organization/reference/models/update-workspace-models) |
 
 The call answers `201`:
 
@@ -90,6 +90,7 @@ The call answers `201`:
 - `creditMoved: false` means the workspace exists but the credit could not move, for example because your reserve is short. Give it again with [Allocate credit](/api/organization/reference/credit/allocate-credit).
 - A replayed call (`"replayed": true`) creates nothing, invites nobody and starts no setup: `members` is empty.
 - `GET /regions` lists every region with `available: true` while a machine is free there. A workspace created with a region keeps it: a move to another size or a restore stays in it. Without one, `region` is `null` and its machine comes from any region, each time it needs one. A self-hosted install lists no region.
+- Before your [free trial](/organizations#free-trial) starts, the call answers `409` with `plan_not_started`: an Admin creates the first client from the console.
 - Past the number of workspaces your organization pays for, the call answers `409` with `workspace_limit_reached` and creates nothing. Turn the [auto top-up](/organizations#auto-top-up) on and the places it lacks are bought first, up to your maximum. See [Workspaces you pay for](/api/organization/overview#workspaces-you-pay-for).
 
 ## Invite without an email
@@ -171,7 +172,7 @@ A failed setup leaves what worked in place. Create what is missing yourself, wit
 
 - the Boxes: [Create Boxes](/api/organization/reference/boxes/create-boxes);
 - a coworker: [Create coworker](/api/organization/reference/coworkers/create-coworker), with the `spaceId` of its Box from [List Boxes](/api/organization/reference/boxes/list-boxes);
-- a template: [Install templates](/api/organization/reference/templates/install-templates). A template already installed in the workspace answers the coworkers it put there, so sending it again is harmless.
+- a template: [Install templates](/api/organization/reference/templates/install-templates). A template already installed in the workspace answers the coworkers it put there, so sending it again is harmless. It does not complete a template that arrived in part: delete its coworkers first.
 
 The setup runs with the rights of the person who created the key. If they leave your team before it ends, the steps not done yet fail with that reason.
 

@@ -26,7 +26,10 @@ import { fetchLogoBytes, rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
 import { safeSharp } from '@/lib/images/safe-sharp'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
 import { forgetOrganizationBrands, storedTheme } from '@/ee/services/organization-brand.service'
+import { assignAiProfile, createAiProfile, deleteAiProfile, listAiProfiles, updateAiProfile } from '@/ee/services/organization-ai-profiles.service'
+import { createModelKey, deleteModelKey, listModelKeys, updateModelKey } from '@/ee/services/organization-model-keys.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
+import { assignAccessProfile, createAccessProfile, deleteAccessProfile, listAccessProfiles, requireAccessProfile, updateAccessProfile } from '@/ee/services/organization-access-profiles.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadOrganizationAiData, loadWorkspaceAiDataFor, saveOrganizationAiData, saveWorkspaceAiDataFor } from '@/ee/services/organization-ai-data.service'
 import { checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
@@ -51,6 +54,8 @@ import { selectAll } from '@/supabase/supabase-helpers'
 import { quotePaidWorkspaces, readBillingView, setAutoTopUp, setPaidWorkspaces } from './billing'
 import { OrganizationApiFailure } from './errors'
 import { SETUP_STALE_AFTER_MS, startWorkspaceSetup, stoppedSetup } from './setup'
+import { addLibraryTemplate, listLibraryTemplates } from '@/ee/services/organization-library-templates.service'
+import { listTemplateInstalls, startTemplateInstalls } from '@/ee/services/organization-template-installs.service'
 import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, listOrganizationTemplates, loadOrganizationTemplate, recaptureOrganizationTemplate, toApiTemplate, updateOrganizationTemplate } from '@/ee/services/organization-templates.service'
 import { keyReachOf, ORGANIZATION_AUDIT_CALL, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
 
@@ -164,8 +169,9 @@ function libraryImage(library: OrganizationCoworkerImage[], imageId: string) {
 const coworkerTool = (call: OrganizationApiCall, workspaceId: number, name: string, args: Record<string, unknown>) => runAccountTool(call.ctx, call.key.access, workspaceId, name, args) as Promise<Record<string, unknown>>
 
 // The API answers what its schema says, without the catalogue the console draws the section with.
-function workspaceModelsView({ settings, keyHint, keyError, spentThisMonthUsd }: WorkspaceModelsView) {
-    return { settings, keyHint, keyError, spentThisMonthUsd }
+async function workspaceModelsView(ctx: OrganizationContext, workspaceId: number, { settings, keyHint, keyError, spentThisMonthUsd }: WorkspaceModelsView) {
+    const profile = (await listAiProfiles(ctx)).find(candidate => candidate.workspaceIds.includes(workspaceId))
+    return { profile: profile ? { id: profile.id, name: profile.name } : null, settings, keyHint, keyError, spentThisMonthUsd }
 }
 
 export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<N> } = {
@@ -398,6 +404,17 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     installTemplates: async ({ ctx }, { params, body }) => ({ installed: await installOrganizationTemplates(ctx, params.workspaceId, body.templates) }),
 
+    listLibraryTemplates: async ({ ctx }) => ({ data: await listLibraryTemplates(ctx) }),
+
+    copyLibraryTemplate: async ({ ctx }, { params }) => toApiTemplate(await addLibraryTemplate(ctx, params.libraryTemplateId)),
+
+    installTemplateInWorkspaces: async ({ ctx }, { params, body }) => {
+        const { workspaceIds, ...keepOff } = body
+        return { data: await startTemplateInstalls(ctx, params.templateId, workspaceIds, keepOff) }
+    },
+
+    listTemplateInstalls: async ({ ctx }, { params }) => ({ data: await listTemplateInstalls(ctx, params.templateId) }),
+
     listRoles: async ({ ctx }) => ({ data: await listOrganizationRoles(ctx) }),
     createRole: async ({ ctx }, { body }) => createOrganizationRole(ctx, body),
     updateRole: async ({ ctx }, { params, body }) => updateOrganizationRole(ctx, params.roleId, body),
@@ -457,6 +474,12 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         }
     },
 
+    listAccessProfiles: async ({ ctx }) => ({ data: await listAccessProfiles(ctx) }),
+    createAccessProfile: async ({ ctx }, { body }) => createAccessProfile(ctx, { name: body.name, settings: withUnsentFeaturesOf(body.settings, await loadOrganizationDefaults(ctx)) }),
+    updateAccessProfile: async ({ ctx }, { params, body: { settings, ...change } }) =>
+        updateAccessProfile(ctx, params.profileId, { ...change, ...(settings && { settings: withUnsentFeaturesOf(settings, (await requireAccessProfile(ctx, params.profileId)).settings) }) }),
+    deleteAccessProfile: async ({ ctx }, { params }) => deleteAccessProfile(ctx, params.profileId),
+    assignAccessProfile: async ({ ctx }, { params, body }) => assignAccessProfile(ctx, params.profileId, body.workspaceIds),
     getAccessDefaults: async ({ ctx }) => ({ settings: await loadOrganizationDefaults(ctx) }),
     updateAccessDefaults: async ({ ctx }, { body }) => ({ settings: await saveOrganizationDefaults(ctx, withUnsentFeaturesOf(body.settings, await loadOrganizationDefaults(ctx))) }),
     getWorkspaceAccess: async ({ ctx }, { params }) => loadWorkspaceAccess(ctx, params.workspaceId),
@@ -468,8 +491,17 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     getModels: async ({ ctx }) => loadOrganizationModels(ctx),
     updateModels: async ({ ctx }, { body }) => saveOrganizationModels(ctx, body),
-    getWorkspaceModels: async ({ ctx }, { params }) => workspaceModelsView(await loadWorkspaceModels(ctx, params.workspaceId)),
-    updateWorkspaceModels: async ({ ctx }, { params, body }) => workspaceModelsView(await saveWorkspaceModels(ctx, params.workspaceId, body)),
+    getWorkspaceModels: async ({ ctx }, { params }) => workspaceModelsView(ctx, params.workspaceId, await loadWorkspaceModels(ctx, params.workspaceId)),
+    updateWorkspaceModels: async ({ ctx }, { params, body }) => workspaceModelsView(ctx, params.workspaceId, await saveWorkspaceModels(ctx, params.workspaceId, body)),
+    listAiProfiles: async ({ ctx }) => ({ data: await listAiProfiles(ctx) }),
+    createAiProfile: async ({ ctx }, { body }) => createAiProfile(ctx, body),
+    updateAiProfile: async ({ ctx }, { params, body }) => updateAiProfile(ctx, params.profileId, body),
+    deleteAiProfile: async ({ ctx }, { params }) => deleteAiProfile(ctx, params.profileId),
+    assignAiProfile: async ({ ctx }, { params, body }) => assignAiProfile(ctx, params.profileId, body.workspaceIds),
+    listModelKeys: async ({ ctx }) => ({ data: await listModelKeys(ctx) }),
+    createModelKey: async ({ ctx }, { body }) => createModelKey(ctx, body),
+    updateModelKey: async ({ ctx }, { params, body }) => updateModelKey(ctx, params.keyId, body),
+    deleteModelKey: async ({ ctx }, { params }) => deleteModelKey(ctx, params.keyId),
 
     addWorkspaceAiConnection: async ({ ctx }, { params, body }) => addWorkspaceAiConnection(ctx, params.workspaceId, body),
     replaceWorkspaceAiConnectionKey: async ({ ctx }, { params, body }) => replaceWorkspaceAiConnectionKey(ctx, params.workspaceId, params.connectionId, body.apiKey),
@@ -483,7 +515,7 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     listTeam: async ({ ctx }) => {
         const team = await listOrganizationTeam(ctx)
-        return { members: team.members.map(({ userId, email, name, role }) => ({ userId, email, name, role })), invitations: team.invitations }
+        return { members: team.members.map(({ userId, email, name, role }) => ({ userId, email, name, role })), invitations: team.invitations.map(({ id, email, role, createdAt, expiresAt }) => ({ id, email, role, createdAt, expiresAt })) }
     },
 
     inviteTeamMember: async ({ ctx }, { body }) => {

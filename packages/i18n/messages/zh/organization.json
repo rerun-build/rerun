@@ -228,12 +228,7 @@
         "submit": "发送邀请",
         "linkHint": "请把此链接发给 {email}。",
         "copyLink": "复制邀请链接",
-        "done": "完成",
-        "roles": {
-            "workspaceAdmin": "管理工作区及其成员",
-            "workspaceMember": "与同事一起工作"
-        },
-        "teamPlaceholder": "colleague@company.com"
+        "done": "完成"
     },
     "usage": {
         "empty": "还没有消费"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "团队",
-        "hint": "客户看不到他们",
-        "invited": "已邀请",
-        "members": "成员"
+        "lead": "团队成员免费，您的客户永远看不到他们。",
+        "count": "{people, plural, other {# 人}}{invited, plural, =0 {} other { · 已邀请 # 人}}",
+        "rolesInfo": "管理员可执行所有操作，包括账单。成员管理您的客户及其工作区。客户看不到两者，只能看到自己的工作区。",
+        "roles": {
+            "owner": {
+                "label": "管理员",
+                "line": "所有权限，包括账单、品牌、域名和团队。"
+            },
+            "admin": {
+                "label": "成员",
+                "line": "管理您的客户及其工作区。无账单、品牌、域名或团队权限。"
+            }
+        },
+        "sections": {
+            "owner": "管理员",
+            "admin": "成员"
+        },
+        "empty": "尚无成员。",
+        "invite": {
+            "title": "邀请您的团队",
+            "line": "邀请会立即通过邮件发出。对方有 7 天接受。",
+            "email": "工作邮箱",
+            "placeholder": "teammate@company.com",
+            "submit": "邀请",
+            "invalid": "请输入有效的邮箱地址。",
+            "own": "这是您的邮箱。您已在团队中。",
+            "twice": "此邮箱已在列表中。",
+            "sent": "邀请已发送至 {email}。对方有 7 天接受。"
+        },
+        "mail": {
+            "subject": "{inviter} 邀请您加入 {organization} 团队",
+            "heading": "加入 {organization} 团队",
+            "body": "{inviter} 已将您添加到 {organization} 团队。你们一起管理客户的工作区：他们的 AI 同事、应用以及谁可以使用。",
+            "button": "加入 {organization}",
+            "foot": "此链接 7 天内有效。"
+        },
+        "joined": "{when}加入",
+        "pending": "{days, plural, =0 {已邀请 · 今天过期} other {已邀请 · # 天后过期}}",
+        "invitedBy": "邀请人：{name}",
+        "expired": "邀请已过期",
+        "resend": "重新发送",
+        "menu": {
+            "label": "{name} 的更多操作",
+            "resend": "重新发送邀请",
+            "cancel": "取消邀请",
+            "remove": "移出团队"
+        },
+        "remove": {
+            "title": "移除 {name}？",
+            "line": "对方将无法再访问此控制台和所有客户工作区。其创建的密钥将失效。",
+            "confirm": "移除"
+        },
+        "cancel": {
+            "title": "取消邀请？",
+            "line": "发给 {email} 的链接将失效。",
+            "confirm": "取消邀请",
+            "keep": "保留"
+        },
+        "locks": {
+            "lastAdmin": "团队至少保留一位管理员。",
+            "self": "只能由其他管理员更改您的角色。"
+        },
+        "memberNote": {
+            "title": "只有管理员可以邀请。",
+            "line": "请联系{admins}。"
+        },
+        "done": {
+            "resent": "已重新向 {email} 发送邀请。7 天重新计算。",
+            "removed": "已将 {name} 移出团队。",
+            "cancelled": "已取消发给 {email} 的邀请。",
+            "owner": "{name} 现在是管理员。",
+            "admin": "{name} 现在是成员。"
+        }
     },
     "brand": {
         "title": "品牌",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "通过代码管理您客户的工作区",
         "reference": "API 参考",
-        "connect": {
-            "title": "连接",
-            "rest": "REST API",
-            "mcp": "MCP 服务器",
-            "claudeCode": "Claude Code",
-            "curl": "第一个请求",
-            "copyRest": "复制 REST API 地址",
-            "copyMcp": "复制 MCP 服务器地址",
-            "copyClaudeCode": "复制 Claude Code 命令",
-            "copyCurl": "复制 curl 命令"
-        },
         "keys": {
-            "title": "密钥",
-            "create": "创建密钥",
-            "empty": "还没有密钥。创建一个即可调用 API。",
+            "title": "API 密钥",
+            "empty": "暂无密钥。连接 AI 应用会在此添加一个。",
             "access": {
                 "read": "只读",
                 "write": "读写"
             },
-            "createdBy": "创建者：{email}",
-            "lastUsed": "使用于 {time}",
             "neverUsed": "从未使用",
-            "expires": "{date} 到期",
-            "noExpiry": "永不过期",
-            "revoke": "撤销 {name}",
+            "expires": "{date} 过期",
+            "revoke": "撤销",
             "revokeConfirm": {
                 "title": "撤销 {name}？",
                 "description": "所有使用此密钥调用 API 的程序都会立即停止工作。",
                 "confirm": "撤销"
-            }
+            },
+            "line": "用于您自己的代码。通过登录接入的应用会在此添加自己的密钥。",
+            "count": "{count} / {max}",
+            "from": {
+                "mcp": "来自 {app} 连接",
+                "agent_setup": "来自设置提示词",
+                "console": "在控制台创建"
+            },
+            "by": "创建者：{name}",
+            "used": "{when}使用",
+            "expiresSoon": "{days, plural, =0 {今天过期} other {# 天后过期}}",
+            "revokeNamed": "撤销 {name}",
+            "revoked": "已撤销 {name}。"
         },
         "dialog": {
             "title": "创建密钥",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "复制 Claude Code 命令",
                 "done": "完成"
             }
+        },
+        "lead": "从 Claude、ChatGPT、T3 Code、OpenClaw、Hermes 或您自己的代码管理客户的工作区。",
+        "summary": "{total, plural, =0 {尚未连接} other {{apps, plural, =0 {} other {已连接 # 个应用 · }}{total, plural, other {# 个密钥}}}}",
+        "runFrom": {
+            "title": "您想从哪里运行控制台？",
+            "line": "Claude、ChatGPT、T3 Code、OpenClaw 和 Hermes 通过登录连接。只有您自己的代码需要密钥。",
+            "info": "您的 AI 应用以您的权限在控制台中操作：可创建客户、发放积分、邀请团队成员。每个连接会在下方添加一个密钥。撤销即断开连接。",
+            "pick": "控制台的运行位置",
+            "code": "您的代码",
+            "copyAddress": "复制连接器地址",
+            "copyCommand": "复制命令",
+            "steps": {
+                "claude": {
+                    "one": "复制此地址",
+                    "two": "在 Claude 中打开设置，然后进入 Connectors",
+                    "three": "添加自定义连接器并粘贴地址",
+                    "four": "登录，选择 {brand} 和 Read and write，然后点 Allow"
+                },
+                "chatgpt": {
+                    "one": "复制此地址",
+                    "two": "在 chatgpt.com 打开 Plugins",
+                    "three": "点击 +，再点 Add custom MCP server，然后粘贴",
+                    "four": "登录，选择 {brand} 和 Read and write，然后点 Allow"
+                },
+                "t3code": {
+                    "one": "复制此地址",
+                    "two": "在 T3 Code 中打开 Settings > Tools，用此地址添加服务器",
+                    "three": "开始会话，在通知上点击 Sign in",
+                    "four": "允许访问，然后让它创建一个客户"
+                },
+                "openclaw": {
+                    "one": "在终端运行第一条命令。它会将您的控制台添加到 OpenClaw。",
+                    "two": "运行第二条命令。浏览器会打开 {brand} 的登录页面。",
+                    "three": "登录，选择 {brand} 和 Read and write，然后点 Allow。",
+                    "four": "等页面显示 You're connected。"
+                },
+                "hermes": {
+                    "one": "在终端运行此命令。",
+                    "two": "浏览器会打开。如未打开，请打开 Hermes 显示的链接。",
+                    "three": "登录，选择 {brand} 和 Read and write，然后点 Allow。再回到 Hermes。"
+                }
+            },
+            "chatgptPlan": "需要网页版 ChatGPT Business、Enterprise 或 Edu。Business 版可能需由工作区管理员添加。",
+            "addConsole": "添加您的控制台",
+            "signIn": "登录",
+            "base": "基础地址",
+            "firstRequest": "首个请求",
+            "copyBase": "复制 REST API 地址",
+            "copyCurl": "复制 curl 命令",
+            "needsKey": "调用需要密钥。创建后会自动填入。",
+            "createKey": "创建密钥",
+            "keyFilled": "密钥已填入。请立即复制命令：密钥不会再次显示。",
+            "codeKeyName": "您的代码",
+            "prompt": "或将一条提示词粘贴到您的 AI 应用或编程代理中。它会为您添加品牌、域名和团队。",
+            "copyPrompt": "复制提示词",
+            "promptCopied": "已复制",
+            "memberTitle": "只有管理员可以连接 AI 应用或创建密钥。"
+        },
+        "developers": {
+            "title": "面向开发者",
+            "line": "适用于您的后端、Zapier 或 n8n。客户、积分、品牌、域名和团队：各一个调用。",
+            "info": "REST API 和 MCP 服务器功能相同。调用时在 Authorization 标头中携带密钥。",
+            "empty": "暂无 Webhook。",
+            "add": "新建 Webhook",
+            "events": "{count, plural, other {# 个事件}}",
+            "delete": "删除 {name}",
+            "deleted": "已删除 {name}。",
+            "deleteConfirm": {
+                "title": "删除 {name}？",
+                "line": "将不再向其 URL 发送任何内容。",
+                "confirm": "删除"
+            },
+            "dialog": {
+                "description": "{brand} 将您选择的事件发送到您的 URL。",
+                "clientEvents": "客户工作区中",
+                "setupEvents": "创建客户时",
+                "ready": "其工作区已就绪",
+                "setupFailed": "其工作区无法设置"
+            },
+            "created": {
+                "title": "复制签名密钥",
+                "description": "之后不会再次显示",
+                "warning": "您的服务器用它校验每次调用。关闭此窗口后，任何人都无法再次查看。",
+                "secret": "签名密钥",
+                "copySecret": "复制签名密钥",
+                "done": "完成"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "您选择的事件（来自每个客户工作区）经签名后发送到您的 URL。最多 {max, plural, other {# 个 Webhook}}。"
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "团队邀请",
-        "title": "您被邀请加入 {organization} 的团队",
-        "signIn": "请使用 {email} 登录或创建账户以加入。",
-        "expired": "此邀请已过期。请让团队所有者重新发送。",
-        "failed": "无法加入团队"
+        "title": "加入 {organization}",
+        "signIn": "用 {email} 登录或创建账号以加入。",
+        "expired": "{known, select, yes {此邀请已过期。请让 {inviter} 重新发送。} other {此邀请已过期。请让团队管理员重新发送。}}",
+        "failed": {
+            "title": "无法加入团队",
+            "line": "{known, select, yes {您的邀请仍有效。请稍后重试，如持续失败请联系 {inviter}。} other {您的邀请仍有效。请稍后重试，如持续失败请联系团队管理员。}}",
+            "again": "重试"
+        },
+        "invitedBy": "{inviter} 邀请了您",
+        "as": {
+            "owner": "您将以管理员身份加入。",
+            "admin": "您将以成员身份加入。"
+        },
+        "otherAccount": "此邀请发给 {email}。请用该地址登录以加入。",
+        "used": {
+            "title": "此邀请已失效",
+            "line": "{known, select, yes {邀请已被使用或取消。如果您已用它加入，请用该账号登录。否则请让 {inviter} 重新发送。} other {邀请已被使用或取消。如果您已用它加入，请用该账号登录。否则请让团队管理员重新发送。}}"
+        },
+        "suspended": {
+            "title": "{organization} 目前无法添加人员",
+            "line": "{known, select, yes {请让 {inviter} 稍后再试。} other {请让团队管理员稍后再试。}}"
+        },
+        "joined": {
+            "title": "您已加入 {organization} 团队",
+            "owner": "您可以设置品牌、域名、账单和团队。",
+            "admin": "品牌、域名和账单由管理员处理。"
+        }
     },
     "alerts": {
         "outOfCredit": "积分已用完，同事已暂停",

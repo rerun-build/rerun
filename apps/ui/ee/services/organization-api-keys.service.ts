@@ -11,6 +11,7 @@ import { shouldStamp } from '@/lib/server/stamp-memory'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
+import type { OrganizationApiKeyEntry, OrganizationApiKeyOrigin } from '@rerun/cloud/organizations.server'
 
 type Client = SupabaseClient<Database>
 type KeyInsert = Database['public']['Tables']['organization_api_keys']['Insert']
@@ -19,22 +20,17 @@ type KeyUpdate = Database['public']['Tables']['organization_api_keys']['Update']
 const LAST_USED_STAMP_INTERVAL_MS = 5 * 60_000
 const MAX_LIFETIME_DAYS = 365
 
-const KEY_LIST_COLUMNS = ['id', 'name', 'key_prefix', 'access', 'created_by', 'created_at', 'expires_at', 'last_used_at'] as const
+const KEY_LIST_COLUMNS = ['id', 'name', 'key_prefix', 'access', 'origin', 'client_name', 'created_by', 'created_at', 'expires_at', 'last_used_at'] as const
 const KEY_AUTH_COLUMNS = ['id', 'organization_id', 'access', 'created_by', 'expires_at', 'revoked_at'] as const
 
-export type OrganizationApiKeyEntry = {
-    id: string
-    name: string
-    prefix: string
-    access: OrganizationApiAccess
-    createdBy: { userId: string; email: string | null } | null
-    createdAt: string
-    expiresAt: string | null
-    lastUsedAt: string | null
-}
+export type { OrganizationApiKeyEntry }
 
 function toAccess(value: string): OrganizationApiAccess | null {
     return value === 'read' || value === 'write' ? value : null
+}
+
+function toOrigin(value: string | null): OrganizationApiKeyOrigin | null {
+    return value === 'console' || value === 'mcp' || value === 'agent_setup' ? value : null
 }
 
 const isExpired = (expiresAt: string | null, now: number) => expiresAt !== null && Date.parse(expiresAt) <= now
@@ -55,7 +51,9 @@ export async function listOrganizationApiKeys({ supabase, organization }: Organi
                 name: row.name,
                 prefix: row.key_prefix,
                 access,
-                createdBy: row.created_by ? { userId: row.created_by, email: authors.get(row.created_by)?.email ?? null } : null,
+                origin: toOrigin(row.origin),
+                clientName: row.client_name,
+                createdBy: row.created_by ? { userId: row.created_by, email: authors.get(row.created_by)?.email ?? null, name: authors.get(row.created_by)?.name ?? null } : null,
                 createdAt: row.created_at,
                 expiresAt: row.expires_at,
                 lastUsedAt: row.last_used_at,
@@ -64,12 +62,14 @@ export async function listOrganizationApiKeys({ supabase, organization }: Organi
     })
 }
 
+export type OrganizationApiKeySource = { origin?: OrganizationApiKeyOrigin; clientName?: string; pendingUntil?: Date }
+
 export type NewOrganizationApiKey = { name: string; access: OrganizationApiAccess; expiresInDays: number | null }
 
 // The whole key exists here and in the answer, never again: the table only keeps its hash. An owner's
 // to create, and it carries its author's rights for as long as they stay on the team. `pendingUntil`:
 // a key granted by OAuth, which lasts only once its client collects it (lib/mcp/oauth-server.ts).
-export async function createOrganizationApiKey(ctx: OrganizationContext, input: NewOrganizationApiKey, { pendingUntil }: { pendingUntil?: Date } = {}): Promise<{ key: string; id: string }> {
+export async function createOrganizationApiKey(ctx: OrganizationContext, input: NewOrganizationApiKey, { origin = 'console', clientName, pendingUntil }: OrganizationApiKeySource = {}): Promise<{ key: string; id: string }> {
     if (ctx.role !== 'owner') throw new AppError('organizationOwnerOnly')
     const name = input.name.trim()
     if (!name) throw new AppError('keyNameRequired')
@@ -91,6 +91,8 @@ export async function createOrganizationApiKey(ctx: OrganizationContext, input: 
             key_prefix: apiKeyPrefix(key),
             key_hash: hashApiKey(key),
             access: input.access,
+            origin,
+            client_name: clientName?.trim().slice(0, MAX_KEY_NAME_LENGTH) || null,
             created_by: ctx.userId,
             ...(pendingUntil ? { expires_at: pendingUntil.toISOString() } : input.expiresInDays ? { expires_at: new Date(Date.now() + input.expiresInDays * 86_400_000).toISOString() } : {}),
         })

@@ -22,7 +22,7 @@ const cents = z.number().int()
 const currency = z.enum(CURRENCIES).describe('The currency of every amount beside it.')
 
 const organizationBillingSchema = z.object({
-    status: z.enum(['trialing', 'active', 'past_due', 'canceling', 'ended', 'manual']).describe('`manual`: Rerun\'s team bills you by hand, so nothing of this changes through the API.'),
+    status: z.enum(['not_started', 'trialing', 'active', 'past_due', 'canceling', 'ended', 'manual']).describe('`not_started`: the free trial starts in the console, with the first client. `past_due`: a payment did not go through. `manual`: Rerun\'s team bills you by hand, so nothing of this changes through the API.'),
     paidWorkspaces: z.number().int().describe('The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.'),
     activeWorkspaces: z.number().int().describe('The workspaces running now, each on one paid place. An archived one takes none.'),
     scheduled: z.object({ workspaces: z.number().int(), startsAt: z.string() }).nullable().describe('The lower count that starts once the month you paid is over.'),

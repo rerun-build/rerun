@@ -32,6 +32,7 @@ export const ORGANIZATION_API_ERROR_CODES = [
     'invalid_request',
     'read_only_key',
     'organization_suspended',
+    'plan_not_started',
     'workspace_limit_reached',
     'rate_limited',
     'conflict',
@@ -307,7 +308,14 @@ export const templateToInstallSchema = z
 export const installOrganizationTemplatesSchema = z.object({ templates: z.array(templateToInstallSchema).min(1).max(20) })
 
 export const installedOrganizationTemplatesSchema = z.object({
-    installed: z.array(z.object({ templateId: z.string(), coworkerIds: z.array(z.string()), alreadyInstalled: z.boolean() })),
+    installed: z.array(
+        z.object({
+            templateId: z.string(),
+            coworkerIds: z.array(z.string()),
+            alreadyInstalled: z.boolean(),
+            failed: z.array(z.string()).describe('The names of its coworkers that did not go in.'),
+        }),
+    ),
 })
 
 export const createOrganizationWorkspaceSchema = z.object({

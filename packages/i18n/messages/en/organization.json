@@ -400,12 +400,7 @@
         "submit": "Send invitation",
         "linkHint": "Send this link to {email}.",
         "copyLink": "Copy the invitation link",
-        "done": "Done",
-        "roles": {
-            "workspaceAdmin": "Manages the workspace and its members",
-            "workspaceMember": "Works with the coworkers"
-        },
-        "teamPlaceholder": "colleague@company.com"
+        "done": "Done"
     },
     "usage": {
         "empty": "Nothing spent yet"
@@ -670,9 +665,79 @@
     },
     "team": {
         "title": "Team",
-        "hint": "Clients never see them",
-        "invited": "Invited",
-        "members": "Members"
+        "lead": "Teammates are free, and your clients never see them.",
+        "count": "{people, plural, one {# person} other {# people}}{invited, plural, =0 {} other { · # invited}}",
+        "rolesInfo": "Admins can do everything, billing included. Members run your clients and their workspaces. Clients never see either: they only see their own workspace.",
+        "roles": {
+            "owner": {
+                "label": "Admin",
+                "line": "Everything, including billing, brand, domains and the team."
+            },
+            "admin": {
+                "label": "Member",
+                "line": "Runs your clients and their workspaces. No billing, brand, domains or team."
+            }
+        },
+        "sections": {
+            "owner": "Admins",
+            "admin": "Members"
+        },
+        "empty": "No member yet.",
+        "invite": {
+            "title": "Invite your team",
+            "line": "Each invitation goes out by email at once. They have 7 days to accept.",
+            "email": "Work email",
+            "placeholder": "teammate@company.com",
+            "submit": "Invite",
+            "invalid": "Enter a valid email address.",
+            "own": "That's your email. You're already in.",
+            "twice": "This email is already on the list.",
+            "sent": "Invitation sent to {email}. They have 7 days to accept."
+        },
+        "mail": {
+            "subject": "{inviter} invited you to the {organization} team",
+            "heading": "Join the {organization} team",
+            "body": "{inviter} added you to the {organization} team. Together you run your clients' workspaces: their AI coworkers, their apps and who can use them.",
+            "button": "Join {organization}",
+            "foot": "This link works for 7 days."
+        },
+        "joined": "Joined {when}",
+        "pending": "{days, plural, =0 {Invited · expires today} one {Invited · expires in # day} other {Invited · expires in # days}}",
+        "invitedBy": "by {name}",
+        "expired": "Invitation expired",
+        "resend": "Resend",
+        "menu": {
+            "label": "More for {name}",
+            "resend": "Resend invitation",
+            "cancel": "Cancel invitation",
+            "remove": "Remove from team"
+        },
+        "remove": {
+            "title": "Remove {name}?",
+            "line": "They lose access to this console and to every client workspace. The keys they made stop working.",
+            "confirm": "Remove"
+        },
+        "cancel": {
+            "title": "Cancel the invitation?",
+            "line": "The link sent to {email} stops working.",
+            "confirm": "Cancel invitation",
+            "keep": "Keep"
+        },
+        "locks": {
+            "lastAdmin": "Your team keeps at least one admin.",
+            "self": "Another admin can change your role."
+        },
+        "memberNote": {
+            "title": "Only admins can invite.",
+            "line": "Ask {admins}."
+        },
+        "done": {
+            "resent": "Invitation sent again to {email}. The 7 days start over.",
+            "removed": "{name} removed from the team.",
+            "cancelled": "Invitation to {email} cancelled.",
+            "owner": "{name} is now an Admin.",
+            "admin": "{name} is now a Member."
+        }
     },
     "brand": {
         "title": "Brand",
@@ -966,38 +1031,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Run your clients' workspaces from code",
         "reference": "API reference",
-        "connect": {
-            "title": "Connect",
-            "rest": "REST API",
-            "mcp": "MCP server",
-            "claudeCode": "Claude Code",
-            "curl": "First request",
-            "copyRest": "Copy the REST API address",
-            "copyMcp": "Copy the MCP server address",
-            "copyClaudeCode": "Copy the Claude Code command",
-            "copyCurl": "Copy the curl command"
-        },
         "keys": {
-            "title": "Keys",
-            "create": "Create key",
-            "empty": "No key yet. Create one to call the API.",
+            "title": "API keys",
+            "empty": "No key yet. Connecting an AI app adds one here.",
             "access": {
                 "read": "Read only",
                 "write": "Read and write"
             },
-            "createdBy": "Created by {email}",
-            "lastUsed": "Used {time}",
-            "neverUsed": "Never used",
-            "expires": "Expires {date}",
-            "noExpiry": "No expiry",
-            "revoke": "Revoke {name}",
+            "neverUsed": "never used",
+            "expires": "expires {date}",
+            "revoke": "Revoke",
             "revokeConfirm": {
                 "title": "Revoke {name}?",
                 "description": "Whatever calls the API with this key stops working at once.",
                 "confirm": "Revoke"
-            }
+            },
+            "line": "For your own code. Apps that sign in add their own key here.",
+            "count": "{count} of {max}",
+            "from": {
+                "mcp": "Connected from {app}",
+                "agent_setup": "From the setup prompt",
+                "console": "Created in the console"
+            },
+            "by": "by {name}",
+            "used": "used {when}",
+            "expiresSoon": "{days, plural, =0 {expires today} one {expires in # day} other {expires in # days}}",
+            "revokeNamed": "Revoke {name}",
+            "revoked": "{name} revoked."
         },
         "dialog": {
             "title": "Create a key",
@@ -1027,6 +1088,95 @@
                 "copyClaudeCode": "Copy the Claude Code command",
                 "done": "Done"
             }
+        },
+        "lead": "Run your clients' workspaces from Claude, ChatGPT, T3 Code, OpenClaw, Hermes or your own code.",
+        "summary": "{total, plural, =0 {Nothing connected yet} other {{apps, plural, =0 {} one {# app connected · } other {# apps connected · }}{total, plural, one {# key} other {# keys}}}}",
+        "runFrom": {
+            "title": "Where will you run your console from?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw and Hermes connect by signing in. Only your own code needs a key.",
+            "info": "Your AI app works in the console with your rights: it can create clients, give credits and invite teammates. Each connection adds a key below. Revoke it to disconnect.",
+            "pick": "Where you run your console from",
+            "code": "Your code",
+            "copyAddress": "Copy the connector address",
+            "copyCommand": "Copy the command",
+            "steps": {
+                "claude": {
+                    "one": "Copy this address",
+                    "two": "In Claude, open Settings, then Connectors",
+                    "three": "Add a custom connector and paste it",
+                    "four": "Sign in, pick {brand} and Read and write, then Allow"
+                },
+                "chatgpt": {
+                    "one": "Copy this address",
+                    "two": "On chatgpt.com, open Plugins",
+                    "three": "Click +, then Add custom MCP server, and paste it",
+                    "four": "Sign in, pick {brand} and Read and write, then Allow"
+                },
+                "t3code": {
+                    "one": "Copy this address",
+                    "two": "In T3 Code, open Settings > Tools and add a server with it",
+                    "three": "Start a session and click Sign in on the notice",
+                    "four": "Allow access, then ask it to create a client"
+                },
+                "openclaw": {
+                    "one": "Run the first command in your terminal. It adds your console to OpenClaw.",
+                    "two": "Run the second one. Your browser opens on {brand}'s sign-in page.",
+                    "three": "Sign in, pick {brand} and Read and write, then Allow.",
+                    "four": "Wait until the page says You're connected."
+                },
+                "hermes": {
+                    "one": "Run the command in your terminal.",
+                    "two": "Your browser opens. If it doesn't, open the link Hermes shows.",
+                    "three": "Sign in, pick {brand} and Read and write, then Allow. Then go back to Hermes."
+                }
+            },
+            "chatgptPlan": "Needs ChatGPT Business, Enterprise or Edu, on the web. On Business, a workspace admin may have to add it.",
+            "addConsole": "Add your console",
+            "signIn": "Sign in",
+            "base": "Base address",
+            "firstRequest": "First request",
+            "copyBase": "Copy the REST API address",
+            "copyCurl": "Copy the curl command",
+            "needsKey": "Your calls need a key. Create one and it is filled in for you.",
+            "createKey": "Create a key",
+            "keyFilled": "Key filled in. Copy the command now: the key is not shown again.",
+            "codeKeyName": "Your code",
+            "prompt": "Or paste one prompt into your AI app or coding agent. It adds your brand, your domain and your team for you.",
+            "copyPrompt": "Copy the prompt",
+            "promptCopied": "Copied",
+            "memberTitle": "Only admins can connect an AI app or create a key."
+        },
+        "developers": {
+            "title": "For developers",
+            "line": "For your backend, Zapier or n8n. Clients, credits, brand, domains and team: one call each.",
+            "info": "The REST API and the MCP server do the same things. Calls use a key in the Authorization header.",
+            "empty": "No webhook yet.",
+            "add": "New webhook",
+            "events": "{count, plural, one {# event} other {# events}}",
+            "delete": "Delete {name}",
+            "deleted": "{name} deleted.",
+            "deleteConfirm": {
+                "title": "Delete {name}?",
+                "line": "Nothing more is sent to its URL.",
+                "confirm": "Delete"
+            },
+            "dialog": {
+                "description": "{brand} posts the events you pick to your URL.",
+                "clientEvents": "In your clients' workspaces",
+                "setupEvents": "When you create a client",
+                "ready": "Its workspace is ready",
+                "setupFailed": "Its workspace could not be set up"
+            },
+            "created": {
+                "title": "Copy the signing secret",
+                "description": "It will not be shown again",
+                "warning": "Your server checks each call with it. Once this window is closed, nobody can read it again.",
+                "secret": "Signing secret",
+                "copySecret": "Copy the signing secret",
+                "done": "Done"
+            },
+            "webhooks": "Webhooks",
+            "webhooksLine": "The events you pick, in every client workspace, posted to your URL and signed. Up to {max, plural, one {# webhook} other {# webhooks}}."
         }
     },
     "failed": {
@@ -1042,10 +1192,33 @@
     },
     "join": {
         "metaTitle": "Team Invitation",
-        "title": "You are invited to the team of {organization}",
-        "signIn": "Sign in or create your account with {email} to join it.",
-        "expired": "This invitation has expired. Ask an owner of the team to send a new one.",
-        "failed": "Could not join the team"
+        "title": "Join {organization}",
+        "signIn": "Sign in or create your account with {email} to join.",
+        "expired": "{known, select, yes {This invitation has expired. Ask {inviter} to send a new one.} other {This invitation has expired. Ask an admin of the team to send a new one.}}",
+        "failed": {
+            "title": "Could not join the team",
+            "line": "{known, select, yes {Your invitation still works. Try again in a moment, or ask {inviter} if it keeps failing.} other {Your invitation still works. Try again in a moment, or ask an admin of the team if it keeps failing.}}",
+            "again": "Try again"
+        },
+        "invitedBy": "{inviter} invited you",
+        "as": {
+            "owner": "You join as an Admin.",
+            "admin": "You join as a Member."
+        },
+        "otherAccount": "This invitation is for {email}. Sign in with that address to join.",
+        "used": {
+            "title": "This invitation no longer works",
+            "line": "{known, select, yes {It was already used or cancelled. If you joined with it, sign in with that account. If not, ask {inviter} for a new one.} other {It was already used or cancelled. If you joined with it, sign in with that account. If not, ask an admin of the team for a new one.}}"
+        },
+        "suspended": {
+            "title": "{organization} can't add people right now",
+            "line": "{known, select, yes {Ask {inviter} to try again later.} other {Ask an admin of the team to try again later.}}"
+        },
+        "joined": {
+            "title": "You joined the {organization} team",
+            "owner": "You can set up the brand, the domain, the billing and the team.",
+            "admin": "Admins handle the brand, the domain and the billing."
+        }
     },
     "alerts": {
         "outOfCredit": "Out of credits, coworkers are paused",

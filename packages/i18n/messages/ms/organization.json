@@ -228,12 +228,7 @@
         "submit": "Hantar jemputan",
         "linkHint": "Hantar pautan ini kepada {email}.",
         "copyLink": "Salin pautan jemputan",
-        "done": "Selesai",
-        "roles": {
-            "workspaceAdmin": "Mengurus ruang kerja dan ahlinya",
-            "workspaceMember": "Bekerja dengan coworker"
-        },
-        "teamPlaceholder": "rakan@syarikat.com"
+        "done": "Selesai"
     },
     "usage": {
         "empty": "Belum ada perbelanjaan"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Pasukan",
-        "hint": "Pelanggan tidak nampak mereka",
-        "invited": "Dijemput",
-        "members": "Ahli"
+        "lead": "Rakan pasukan percuma, dan pelanggan tidak pernah melihat mereka.",
+        "count": "{people, plural, other {# orang}}{invited, plural, =0 {} other { · # dijemput}}",
+        "rolesInfo": "Pentadbir boleh buat semua, termasuk pengebilan. Ahli mengurus pelanggan dan ruang kerja mereka. Pelanggan tidak melihat kedua-duanya: hanya ruang kerja sendiri.",
+        "roles": {
+            "owner": {
+                "label": "Pentadbir",
+                "line": "Semuanya, termasuk pengebilan, jenama, domain dan pasukan."
+            },
+            "admin": {
+                "label": "Ahli",
+                "line": "Mengurus pelanggan dan ruang kerja mereka. Tanpa pengebilan, jenama, domain atau pasukan."
+            }
+        },
+        "sections": {
+            "owner": "Pentadbir",
+            "admin": "Ahli"
+        },
+        "empty": "Belum ada ahli.",
+        "invite": {
+            "title": "Jemput pasukan anda",
+            "line": "Setiap jemputan dihantar terus melalui e-mel. Mereka ada 7 hari untuk menerima.",
+            "email": "E-mel kerja",
+            "placeholder": "rakan@syarikat.com",
+            "submit": "Jemput",
+            "invalid": "Masukkan alamat e-mel yang sah.",
+            "own": "Itu e-mel anda. Anda sudah menyertai.",
+            "twice": "E-mel ini sudah ada dalam senarai.",
+            "sent": "Jemputan dihantar kepada {email}. Mereka ada 7 hari untuk menerima."
+        },
+        "mail": {
+            "subject": "{inviter} menjemput anda ke pasukan {organization}",
+            "heading": "Sertai pasukan {organization}",
+            "body": "{inviter} menambah anda ke pasukan {organization}. Bersama-sama anda mengurus ruang kerja pelanggan: coworker AI, aplikasi dan siapa boleh menggunakannya.",
+            "button": "Sertai {organization}",
+            "foot": "Pautan ini sah selama 7 hari."
+        },
+        "joined": "Menyertai {when}",
+        "pending": "{days, plural, =0 {Dijemput · luput hari ini} other {Dijemput · luput dalam # hari}}",
+        "invitedBy": "oleh {name}",
+        "expired": "Jemputan luput",
+        "resend": "Hantar semula",
+        "menu": {
+            "label": "Lagi untuk {name}",
+            "resend": "Hantar semula jemputan",
+            "cancel": "Batalkan jemputan",
+            "remove": "Keluarkan dari pasukan"
+        },
+        "remove": {
+            "title": "Keluarkan {name}?",
+            "line": "Mereka kehilangan akses ke konsol ini dan semua ruang kerja pelanggan. Kunci yang dibuat berhenti berfungsi.",
+            "confirm": "Keluarkan"
+        },
+        "cancel": {
+            "title": "Batalkan jemputan?",
+            "line": "Pautan ke {email} akan terhenti.",
+            "confirm": "Batalkan jemputan",
+            "keep": "Kekalkan"
+        },
+        "locks": {
+            "lastAdmin": "Sekurangnya 1 pentadbir kekal.",
+            "self": "Pentadbir lain boleh menukar peranan anda."
+        },
+        "memberNote": {
+            "title": "Hanya pentadbir boleh menjemput.",
+            "line": "Minta {admins}."
+        },
+        "done": {
+            "resent": "Jemputan dihantar semula kepada {email}. Tempoh 7 hari bermula semula.",
+            "removed": "{name} dikeluarkan dari pasukan.",
+            "cancelled": "Jemputan kepada {email} dibatalkan.",
+            "owner": "{name} kini Pentadbir.",
+            "admin": "{name} kini Ahli."
+        }
     },
     "brand": {
         "title": "Jenama",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Urus ruang kerja pelanggan dengan kod",
         "reference": "Rujukan API",
-        "connect": {
-            "title": "Sambung",
-            "rest": "REST API",
-            "mcp": "Pelayan MCP",
-            "claudeCode": "Claude Code",
-            "curl": "Permintaan pertama",
-            "copyRest": "Salin alamat REST API",
-            "copyMcp": "Salin alamat pelayan MCP",
-            "copyClaudeCode": "Salin arahan Claude Code",
-            "copyCurl": "Salin arahan curl"
-        },
         "keys": {
-            "title": "Kunci",
-            "create": "Cipta kunci",
-            "empty": "Belum ada kunci. Cipta satu untuk memanggil API.",
+            "title": "Kunci API",
+            "empty": "Belum ada kunci. Menyambung aplikasi AI menambah satu di sini.",
             "access": {
                 "read": "Baca sahaja",
                 "write": "Baca dan tulis"
             },
-            "createdBy": "Dicipta oleh {email}",
-            "lastUsed": "Digunakan {time}",
-            "neverUsed": "Belum pernah digunakan",
-            "expires": "Luput {date}",
-            "noExpiry": "Tiada tarikh luput",
-            "revoke": "Batalkan {name}",
+            "neverUsed": "belum digunakan",
+            "expires": "luput {date}",
+            "revoke": "Batalkan",
             "revokeConfirm": {
                 "title": "Batalkan {name}?",
                 "description": "Apa sahaja yang memanggil API dengan kunci ini terhenti serta-merta.",
                 "confirm": "Batalkan"
-            }
+            },
+            "line": "Untuk kod anda sendiri. Aplikasi yang log masuk menambah kunci mereka di sini.",
+            "count": "{count} daripada {max}",
+            "from": {
+                "mcp": "Disambung dari {app}",
+                "agent_setup": "Dari gesaan penyediaan",
+                "console": "Dicipta dalam konsol"
+            },
+            "by": "oleh {name}",
+            "used": "digunakan {when}",
+            "expiresSoon": "{days, plural, =0 {luput hari ini} other {luput dalam # hari}}",
+            "revokeNamed": "Batalkan {name}",
+            "revoked": "{name} dibatalkan."
         },
         "dialog": {
             "title": "Cipta kunci",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Salin arahan Claude Code",
                 "done": "Selesai"
             }
+        },
+        "lead": "Jalankan ruang kerja pelanggan dari Claude, ChatGPT, T3 Code, OpenClaw, Hermes atau kod anda sendiri.",
+        "summary": "{total, plural, =0 {Belum ada sambungan} other {{apps, plural, =0 {} other {# aplikasi disambung · }}{total, plural, other {# kunci}}}}",
+        "runFrom": {
+            "title": "Dari mana anda akan menjalankan konsol?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw dan Hermes bersambung dengan log masuk. Hanya kod anda perlukan kunci.",
+            "info": "Aplikasi AI anda bekerja dalam konsol dengan hak anda: boleh mencipta pelanggan, memberi kredit dan menjemput rakan pasukan. Setiap sambungan menambah kunci di bawah. Batalkan untuk memutuskan.",
+            "pick": "Tempat menjalankan konsol",
+            "code": "Kod anda",
+            "copyAddress": "Salin alamat penyambung",
+            "copyCommand": "Salin arahan",
+            "steps": {
+                "claude": {
+                    "one": "Salin alamat ini",
+                    "two": "Di Claude, buka Settings, kemudian Connectors",
+                    "three": "Tambah penyambung tersuai dan tampal",
+                    "four": "Log masuk, pilih {brand} dan Read and write, kemudian Allow"
+                },
+                "chatgpt": {
+                    "one": "Salin alamat ini",
+                    "two": "Di chatgpt.com, buka Plugins",
+                    "three": "Klik +, kemudian Add custom MCP server, dan tampal",
+                    "four": "Log masuk, pilih {brand} dan Read and write, kemudian Allow"
+                },
+                "t3code": {
+                    "one": "Salin alamat ini",
+                    "two": "Di T3 Code, buka Settings > Tools dan tambah pelayan dengannya",
+                    "three": "Mulakan sesi dan klik Sign in pada notis",
+                    "four": "Benarkan akses, kemudian minta ia mencipta pelanggan"
+                },
+                "openclaw": {
+                    "one": "Jalankan arahan pertama di terminal. Ia menambah konsol anda ke OpenClaw.",
+                    "two": "Jalankan yang kedua. Pelayar anda terbuka di halaman log masuk {brand}.",
+                    "three": "Log masuk, pilih {brand} dan Read and write, kemudian Allow.",
+                    "four": "Tunggu sehingga halaman menyatakan You're connected."
+                },
+                "hermes": {
+                    "one": "Jalankan arahan di terminal.",
+                    "two": "Pelayar anda terbuka. Jika tidak, buka pautan yang dipaparkan Hermes.",
+                    "three": "Log masuk, pilih {brand} dan Read and write, kemudian Allow. Kemudian kembali ke Hermes."
+                }
+            },
+            "chatgptPlan": "Perlukan ChatGPT Business, Enterprise atau Edu, di web. Pada Business, pentadbir ruang kerja mungkin perlu menambahnya.",
+            "addConsole": "Tambah konsol anda",
+            "signIn": "Log masuk",
+            "base": "Alamat asas",
+            "firstRequest": "Permintaan pertama",
+            "copyBase": "Salin alamat REST API",
+            "copyCurl": "Salin arahan curl",
+            "needsKey": "Panggilan anda perlukan kunci. Cipta satu dan ia diisi untuk anda.",
+            "createKey": "Cipta kunci",
+            "keyFilled": "Kunci diisi. Salin arahan sekarang: kunci tidak dipaparkan lagi.",
+            "codeKeyName": "Kod anda",
+            "prompt": "Atau tampal satu gesaan ke aplikasi AI atau coding agent. Ia menambah jenama, domain dan pasukan anda.",
+            "copyPrompt": "Salin gesaan",
+            "promptCopied": "Disalin",
+            "memberTitle": "Hanya pentadbir boleh menyambung aplikasi AI atau mencipta kunci."
+        },
+        "developers": {
+            "title": "Untuk pembangun",
+            "line": "Untuk backend, Zapier atau n8n. Pelanggan, kredit, jenama, domain dan pasukan: satu panggilan setiap satu.",
+            "info": "REST API dan pelayan MCP melakukan perkara sama. Panggilan menggunakan kunci dalam header Authorization.",
+            "empty": "Belum ada webhook.",
+            "add": "Webhook baharu",
+            "events": "{count, plural, other {# peristiwa}}",
+            "delete": "Padam {name}",
+            "deleted": "{name} dipadam.",
+            "deleteConfirm": {
+                "title": "Padam {name}?",
+                "line": "Tiada lagi dihantar ke URL-nya.",
+                "confirm": "Padam"
+            },
+            "dialog": {
+                "description": "{brand} menghantar peristiwa pilihan anda ke URL anda.",
+                "clientEvents": "Dalam ruang kerja pelanggan",
+                "setupEvents": "Apabila anda mencipta pelanggan",
+                "ready": "Ruang kerjanya sedia",
+                "setupFailed": "Ruang kerjanya tidak dapat disediakan"
+            },
+            "created": {
+                "title": "Salin rahsia tandatangan",
+                "description": "Ia tidak akan dipaparkan lagi",
+                "warning": "Pelayan anda menyemak setiap panggilan dengannya. Setelah tetingkap ini ditutup, tiada sesiapa boleh membacanya lagi.",
+                "secret": "Rahsia tandatangan",
+                "copySecret": "Salin rahsia tandatangan",
+                "done": "Selesai"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "Peristiwa pilihan anda, dalam setiap ruang kerja pelanggan, dihantar ke URL anda dan ditandatangani. Sehingga {max, plural, other {# webhook}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Jemputan Pasukan",
-        "title": "Anda dijemput ke pasukan {organization}",
-        "signIn": "Log masuk atau cipta akaun dengan {email} untuk menyertainya.",
-        "expired": "Jemputan ini sudah tamat tempoh. Minta pemilik pasukan menghantar yang baharu.",
-        "failed": "Tidak dapat menyertai pasukan"
+        "title": "Sertai {organization}",
+        "signIn": "Log masuk atau cipta akaun dengan {email} untuk menyertai.",
+        "expired": "{known, select, yes {Jemputan ini telah luput. Minta {inviter} menghantar yang baharu.} other {Jemputan ini telah luput. Minta pentadbir pasukan menghantar yang baharu.}}",
+        "failed": {
+            "title": "Tidak dapat menyertai pasukan",
+            "line": "{known, select, yes {Jemputan anda masih sah. Cuba lagi sebentar, atau hubungi {inviter} jika terus gagal.} other {Jemputan anda masih sah. Cuba lagi sebentar, atau hubungi pentadbir pasukan jika terus gagal.}}",
+            "again": "Cuba lagi"
+        },
+        "invitedBy": "{inviter} menjemput anda",
+        "as": {
+            "owner": "Anda menyertai sebagai Pentadbir.",
+            "admin": "Anda menyertai sebagai Ahli."
+        },
+        "otherAccount": "Jemputan ini untuk {email}. Log masuk dengan alamat itu untuk menyertai.",
+        "used": {
+            "title": "Jemputan ini tidak lagi berfungsi",
+            "line": "{known, select, yes {Ia sudah digunakan atau dibatalkan. Jika anda menyertai dengannya, log masuk dengan akaun itu. Jika tidak, minta yang baharu daripada {inviter}.} other {Ia sudah digunakan atau dibatalkan. Jika anda menyertai dengannya, log masuk dengan akaun itu. Jika tidak, minta yang baharu daripada pentadbir pasukan.}}"
+        },
+        "suspended": {
+            "title": "{organization} belum boleh menambah orang sekarang",
+            "line": "{known, select, yes {Minta {inviter} cuba lagi kemudian.} other {Minta pentadbir pasukan cuba lagi kemudian.}}"
+        },
+        "joined": {
+            "title": "Anda menyertai pasukan {organization}",
+            "owner": "Anda boleh menyediakan jenama, domain, pengebilan dan pasukan.",
+            "admin": "Pentadbir mengurus jenama, domain dan pengebilan."
+        }
     },
     "alerts": {
         "outOfCredit": "Kredit habis, coworker dijeda",

@@ -49,7 +49,7 @@ describe('approveOrganizationMcpAuthorization', () => {
         const back = new URL(result.redirectTo)
         expect(back.searchParams.get('state')).toBe('xyz')
         const [key] = world.rows('organization_api_keys')
-        expect(key).toMatchObject({ organization_id: NORDLYS, name: 'Claude', access: 'write', created_by: OWNER })
+        expect(key).toMatchObject({ organization_id: NORDLYS, name: 'Claude', access: 'write', created_by: OWNER, origin: 'mcp', client_name: 'Claude' })
         expect(Date.parse(String(key.expires_at)) - Date.now()).toBeLessThanOrEqual(AUTHORIZATION_CODE_TTL_MS)
 
         const form = new URLSearchParams({ grant_type: 'authorization_code', code: back.searchParams.get('code')!, client_id: consent.clientId, redirect_uri: CALLBACK, code_verifier: VERIFIER })

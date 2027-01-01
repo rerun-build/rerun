@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, ExpertHireRequest, type ExpertHireRequestProps, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, ExpertHireRequest, type ExpertHireRequestProps, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, OrganizationTeamInvite, type OrganizationTeamInviteProps, organizationBillingSubject, organizationTeamInviteSubject, type OrganizationBillingKind, PublishedAccessCode, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -167,10 +167,25 @@ export function sendOrganizationCreditOutEmail({ to, ...props }: OrganizationCre
     })
 }
 
+type OrganizationTeamInviteEmailInput = Omit<OrganizationTeamInviteProps, 'appUrl' | 'brand'> & { to: string; brand: Brand }
+
+export function sendOrganizationTeamInviteEmail({ to, ...props }: OrganizationTeamInviteEmailInput): Promise<SendEmailResult> {
+    return deliverEmail({
+        to,
+        brand: props.brand,
+        label: 'organization team invite',
+        build: () => ({
+            element: React.createElement(OrganizationTeamInvite, { ...props, appUrl: brandAppUrl(props.brand) }),
+            subject: organizationTeamInviteSubject(props),
+        }),
+    })
+}
+
 type OrganizationBillingEmailInput = {
     to: string
     kind: OrganizationBillingKind
     organizationName: string
+    clientName?: string
     workspaces?: number
     addedWorkspaces?: number
     amountLabel?: string
@@ -192,7 +207,7 @@ export function sendOrganizationBillingEmail({ to, ...props }: OrganizationBilli
         devHint: `organization ${props.kind} email for ${to}: ${props.actionUrl}`,
         build: () => ({
             element: React.createElement(OrganizationBilling, { ...props, appUrl: APP_URL, brand: RERUN_BRAND }),
-            subject: organizationBillingSubject(props.kind, props.organizationName, props.locale, props.deletionLabel),
+            subject: organizationBillingSubject(props),
         }),
     })
 }

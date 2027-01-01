@@ -39,6 +39,14 @@ describe('the billing of an organization over its API', () => {
         await expect(run('setAutoTopUp', { body: { enabled: true } })).rejects.toMatchObject({ code: 'organizationBillingManual' })
     })
 
+    it.each([
+        ['notStarted', 'not_started'],
+        ['paymentDue', 'past_due']
+    ])('names the %s state in the words of the API', async (status, named) => {
+        mocks.load.mockResolvedValue({ ...BILLING, status })
+        await expect(run('getBilling')).resolves.toMatchObject({ status: named })
+    })
+
     it('prices another count read from a query string, changing nothing', async () => {
         mocks.quote.mockResolvedValue({ seats: 12, currency: 'eur', direction: 'up', endsTrial: false, dueNowCents: 1_200, nextMonthlyCents: 22_560, periodEnd: '2027-01-01T00:00:00.000Z' })
         await expect(run('quotePaidWorkspaces', { query: { workspaces: '12' } })).resolves.toEqual({ workspaces: 12, change: 'up', currency: 'eur', dueNowCents: 1_200, monthlyCents: 22_560, startsAt: null })

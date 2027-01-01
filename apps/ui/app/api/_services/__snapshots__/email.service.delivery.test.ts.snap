@@ -160,6 +160,26 @@ exports[`the delivery of every email > gives back the error of Resend on organiz
 }
 `;
 
+exports[`the delivery of every email > gives back the error of Resend on organization team invite 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send organization team invite email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
 exports[`the delivery of every email > gives back the error of Resend on partner offer 1`] = `
 {
   "logged": {
@@ -419,6 +439,25 @@ exports[`the delivery of every email > sends organization credit out once, to Re
     "from": ""Nordlys" <hey@notifications.rerun.build>",
     "replyTo": "help@nordlys.no",
     "subject": "Acme is out of credits",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends organization team invite once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "replyTo": "help@nordlys.no",
+    "subject": "Lea Martin invited you to the Nordlys team",
     "to": "ada@acme.com",
   },
   "result": {
@@ -789,6 +828,40 @@ exports[`the delivery of every email > skips organization credit out without a R
     "warn": [
       [
         "[email] RESEND_API_KEY missing, skipping organization credit email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization team invite without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping organization team invite email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization team invite without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping organization team invite email",
       ],
     ],
   },

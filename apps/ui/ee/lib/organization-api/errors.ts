@@ -27,6 +27,7 @@ export function isMachineRefusal(err: unknown): err is EngineRequestError {
 
 // The refusals that name what an integration has to do differently, before the generic ones.
 const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: OrganizationApiErrorCode }>> = {
+    organizationPlanNotStarted: { status: 409, code: 'plan_not_started' },
     organizationWorkspaceLimit: { status: 409, code: 'workspace_limit_reached' },
     organizationSuspended: { status: 403, code: 'organization_suspended' },
     organizationOwnerOnly: { status: 403, code: 'forbidden' },
@@ -34,6 +35,18 @@ const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: Organiz
     externalIdTaken: { status: 409, code: 'conflict' },
     userNotMember: { status: 404, code: 'not_found' },
     roleNotFound: { status: 404, code: 'not_found' },
+    accessProfileNotFound: { status: 404, code: 'not_found' },
+    accessProfileNameTaken: { status: 409, code: 'conflict' },
+    accessProfileInUse: { status: 409, code: 'conflict' },
+    templateAlreadyAdded: { status: 409, code: 'conflict' },
+    accessProfileDefault: { status: 409, code: 'conflict' },
+    aiProfileNotFound: { status: 404, code: 'not_found' },
+    aiProfileNameTaken: { status: 409, code: 'conflict' },
+    aiProfileInUse: { status: 409, code: 'conflict' },
+    aiProfileDefault: { status: 409, code: 'conflict' },
+    organizationModelKeyNotFound: { status: 404, code: 'not_found' },
+    organizationModelKeyNameTaken: { status: 409, code: 'conflict' },
+    organizationModelKeyInUse: { status: 409, code: 'conflict' },
     invitationNotFound: { status: 404, code: 'not_found' },
     webhookNotFound: { status: 404, code: 'not_found' },
     coworkerImageNotFound: { status: 404, code: 'not_found' },

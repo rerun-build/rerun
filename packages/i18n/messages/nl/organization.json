@@ -228,12 +228,7 @@
         "submit": "Uitnodiging versturen",
         "linkHint": "Stuur deze link naar {email}.",
         "copyLink": "Uitnodigingslink kopiëren",
-        "done": "Klaar",
-        "roles": {
-            "workspaceAdmin": "Beheert de workspace en de leden",
-            "workspaceMember": "Werkt met de coworkers"
-        },
-        "teamPlaceholder": "collega@bedrijf.nl"
+        "done": "Klaar"
     },
     "usage": {
         "empty": "Nog niets uitgegeven"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Team",
-        "hint": "Klanten zien hen nooit",
-        "invited": "Uitgenodigd",
-        "members": "Leden"
+        "lead": "Teamgenoten zijn gratis en je klanten zien ze nooit.",
+        "count": "{people, plural, one {# persoon} other {# mensen}}{invited, plural, =0 {} other { · # uitgenodigd}}",
+        "rolesInfo": "Admins kunnen alles, inclusief facturatie. Leden beheren je klanten en hun workspaces. Klanten zien geen van beide: ze zien alleen hun eigen workspace.",
+        "roles": {
+            "owner": {
+                "label": "Admin",
+                "line": "Alles, inclusief facturatie, merk, domeinen en team."
+            },
+            "admin": {
+                "label": "Lid",
+                "line": "Beheert je klanten en hun workspaces. Geen facturatie, merk, domeinen of team."
+            }
+        },
+        "sections": {
+            "owner": "Admins",
+            "admin": "Leden"
+        },
+        "empty": "Nog geen leden.",
+        "invite": {
+            "title": "Nodig je team uit",
+            "line": "Elke uitnodiging gaat meteen per e-mail de deur uit. Ze hebben 7 dagen om te accepteren.",
+            "email": "Zakelijk e-mailadres",
+            "placeholder": "collega@bedrijf.nl",
+            "submit": "Uitnodigen",
+            "invalid": "Vul een geldig e-mailadres in.",
+            "own": "Dat is jouw e-mail. Je bent er al bij.",
+            "twice": "Dit e-mailadres staat al op de lijst.",
+            "sent": "Uitnodiging gestuurd naar {email}. Ze hebben 7 dagen om te accepteren."
+        },
+        "mail": {
+            "subject": "{inviter} heeft je uitgenodigd voor het team van {organization}",
+            "heading": "Word lid van het team van {organization}",
+            "body": "{inviter} heeft je toegevoegd aan het team van {organization}. Samen beheren jullie de workspaces van je klanten: hun AI-coworkers, hun apps en wie ze mag gebruiken.",
+            "button": "Lid worden van {organization}",
+            "foot": "Deze link werkt 7 dagen."
+        },
+        "joined": "Lid geworden {when}",
+        "pending": "{days, plural, =0 {Uitgenodigd · verloopt vandaag} one {Uitgenodigd · verloopt over # dag} other {Uitgenodigd · verloopt over # dagen}}",
+        "invitedBy": "door {name}",
+        "expired": "Uitnodiging verlopen",
+        "resend": "Opnieuw sturen",
+        "menu": {
+            "label": "Meer voor {name}",
+            "resend": "Uitnodiging opnieuw sturen",
+            "cancel": "Uitnodiging intrekken",
+            "remove": "Uit team verwijderen"
+        },
+        "remove": {
+            "title": "{name} verwijderen?",
+            "line": "Ze verliezen toegang tot deze console en tot elke klantworkspace. De sleutels die ze maakten, werken niet meer.",
+            "confirm": "Verwijderen"
+        },
+        "cancel": {
+            "title": "Uitnodiging intrekken?",
+            "line": "De link die naar {email} is gestuurd, werkt niet meer.",
+            "confirm": "Uitnodiging intrekken",
+            "keep": "Behouden"
+        },
+        "locks": {
+            "lastAdmin": "Je team houdt minstens één admin.",
+            "self": "Een andere admin kan je rol wijzigen."
+        },
+        "memberNote": {
+            "title": "Alleen admins kunnen uitnodigen.",
+            "line": "Vraag het aan {admins}."
+        },
+        "done": {
+            "resent": "Uitnodiging opnieuw gestuurd naar {email}. De 7 dagen beginnen opnieuw.",
+            "removed": "{name} uit het team verwijderd.",
+            "cancelled": "Uitnodiging voor {email} ingetrokken.",
+            "owner": "{name} is nu Admin.",
+            "admin": "{name} is nu Lid."
+        }
     },
     "brand": {
         "title": "Merk",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Beheer de workspaces van je klanten vanuit code",
         "reference": "API-referentie",
-        "connect": {
-            "title": "Verbinden",
-            "rest": "REST API",
-            "mcp": "MCP-server",
-            "claudeCode": "Claude Code",
-            "curl": "Eerste verzoek",
-            "copyRest": "Adres van de REST API kopiëren",
-            "copyMcp": "Adres van de MCP-server kopiëren",
-            "copyClaudeCode": "Claude Code-opdracht kopiëren",
-            "copyCurl": "curl-opdracht kopiëren"
-        },
         "keys": {
-            "title": "Sleutels",
-            "create": "Sleutel aanmaken",
-            "empty": "Nog geen sleutel. Maak er een aan om de API aan te roepen.",
+            "title": "API-sleutels",
+            "empty": "Nog geen sleutel. Een AI-app voegt er een toe.",
             "access": {
                 "read": "Alleen lezen",
                 "write": "Lezen en schrijven"
             },
-            "createdBy": "Aangemaakt door {email}",
-            "lastUsed": "Gebruikt {time}",
-            "neverUsed": "Nooit gebruikt",
-            "expires": "Verloopt {date}",
-            "noExpiry": "Verloopt niet",
-            "revoke": "{name} intrekken",
+            "neverUsed": "nooit gebruikt",
+            "expires": "verloopt {date}",
+            "revoke": "Intrekken",
             "revokeConfirm": {
                 "title": "{name} intrekken?",
                 "description": "Alles wat de API met deze sleutel aanroept, werkt meteen niet meer.",
                 "confirm": "Intrekken"
-            }
+            },
+            "line": "Voor je eigen code. Apps die inloggen, voegen hier hun eigen sleutel toe.",
+            "count": "{count} van {max}",
+            "from": {
+                "mcp": "Gekoppeld vanuit {app}",
+                "agent_setup": "Uit de installatieprompt",
+                "console": "Gemaakt in de console"
+            },
+            "by": "door {name}",
+            "used": "{when} gebruikt",
+            "expiresSoon": "{days, plural, =0 {verloopt vandaag} one {verloopt over # dag} other {verloopt over # dagen}}",
+            "revokeNamed": "{name} intrekken",
+            "revoked": "{name} ingetrokken."
         },
         "dialog": {
             "title": "Sleutel aanmaken",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Claude Code-opdracht kopiëren",
                 "done": "Klaar"
             }
+        },
+        "lead": "Beheer de workspaces van je klanten vanuit Claude, ChatGPT, T3 Code, OpenClaw, Hermes of je eigen code.",
+        "summary": "{total, plural, =0 {Nog niets gekoppeld} other {{apps, plural, =0 {} one {# app gekoppeld · } other {# apps gekoppeld · }}{total, plural, one {# sleutel} other {# sleutels}}}}",
+        "runFrom": {
+            "title": "Van waaruit beheer je je console?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw en Hermes koppel je door in te loggen. Alleen eigen code heeft een sleutel nodig.",
+            "info": "Je AI-app werkt in de console met jouw rechten: hij kan klanten aanmaken, credits geven en teamgenoten uitnodigen. Elke koppeling voegt hieronder een sleutel toe. Trek hem in om te ontkoppelen.",
+            "pick": "Van waaruit je je console beheert",
+            "code": "Je code",
+            "copyAddress": "Connectoradres kopiëren",
+            "copyCommand": "Commando kopiëren",
+            "steps": {
+                "claude": {
+                    "one": "Kopieer dit adres",
+                    "two": "Open in Claude Instellingen en dan Connectors",
+                    "three": "Voeg een aangepaste connector toe en plak het",
+                    "four": "Log in, kies {brand} en Lezen en schrijven, en dan Toestaan"
+                },
+                "chatgpt": {
+                    "one": "Kopieer dit adres",
+                    "two": "Open op chatgpt.com Plugins",
+                    "three": "Klik op + en dan Aangepaste MCP-server toevoegen, en plak het",
+                    "four": "Log in, kies {brand} en Lezen en schrijven, en dan Toestaan"
+                },
+                "t3code": {
+                    "one": "Kopieer dit adres",
+                    "two": "Open in T3 Code Settings > Tools en voeg er een server mee toe",
+                    "three": "Start een sessie en klik op Inloggen in de melding",
+                    "four": "Sta toegang toe en vraag dan om een klant aan te maken"
+                },
+                "openclaw": {
+                    "one": "Voer het eerste commando uit in je terminal. Het voegt je console toe aan OpenClaw.",
+                    "two": "Voer het tweede uit. Je browser opent de inlogpagina van {brand}.",
+                    "three": "Log in, kies {brand} en Lezen en schrijven, en dan Toestaan.",
+                    "four": "Wacht tot de pagina zegt dat je verbonden bent."
+                },
+                "hermes": {
+                    "one": "Voer het commando uit in je terminal.",
+                    "two": "Je browser gaat open. Zo niet, open dan de link die Hermes toont.",
+                    "three": "Log in, kies {brand} en Lezen en schrijven, en dan Toestaan. Ga daarna terug naar Hermes."
+                }
+            },
+            "chatgptPlan": "Vereist ChatGPT Business, Enterprise of Edu, op het web. Bij Business moet een workspace-admin het soms toevoegen.",
+            "addConsole": "Voeg je console toe",
+            "signIn": "Inloggen",
+            "base": "Basisadres",
+            "firstRequest": "Eerste verzoek",
+            "copyBase": "REST API-adres kopiëren",
+            "copyCurl": "curl-commando kopiëren",
+            "needsKey": "Je aanroepen hebben een sleutel nodig. Maak er een en hij wordt voor je ingevuld.",
+            "createKey": "Sleutel maken",
+            "keyFilled": "Sleutel ingevuld. Kopieer het commando nu: de sleutel wordt niet opnieuw getoond.",
+            "codeKeyName": "Je code",
+            "prompt": "Of plak één prompt in je AI-app of coding agent. Die stelt je merk, domein en team voor je in.",
+            "copyPrompt": "Prompt kopiëren",
+            "promptCopied": "Gekopieerd",
+            "memberTitle": "Alleen admins kunnen een AI-app koppelen of een sleutel maken."
+        },
+        "developers": {
+            "title": "Voor developers",
+            "line": "Voor je backend, Zapier of n8n. Klanten, credits, merk, domeinen en team: elk één aanroep.",
+            "info": "De REST API en de MCP-server doen hetzelfde. Aanroepen gebruiken een sleutel in de Authorization-header.",
+            "empty": "Nog geen webhook.",
+            "add": "Nieuwe webhook",
+            "events": "{count, plural, one {# event} other {# events}}",
+            "delete": "{name} verwijderen",
+            "deleted": "{name} verwijderd.",
+            "deleteConfirm": {
+                "title": "{name} verwijderen?",
+                "line": "Er wordt niets meer naar de URL gestuurd.",
+                "confirm": "Verwijderen"
+            },
+            "dialog": {
+                "description": "{brand} stuurt de events die je kiest naar je URL.",
+                "clientEvents": "In de workspaces van je klanten",
+                "setupEvents": "Als je een klant aanmaakt",
+                "ready": "De workspace staat klaar",
+                "setupFailed": "De workspace kon niet worden ingesteld"
+            },
+            "created": {
+                "title": "Kopieer het ondertekeningsgeheim",
+                "description": "Het wordt niet opnieuw getoond",
+                "warning": "Je server controleert er elke aanroep mee. Is dit venster dicht, dan kan niemand het meer lezen.",
+                "secret": "Ondertekeningsgeheim",
+                "copySecret": "Ondertekeningsgeheim kopiëren",
+                "done": "Klaar"
+            },
+            "webhooks": "Webhooks",
+            "webhooksLine": "De events die je kiest, uit elke klantworkspace, ondertekend naar je URL gestuurd. Maximaal {max, plural, one {# webhook} other {# webhooks}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Uitnodiging voor team",
-        "title": "Je bent uitgenodigd voor het team van {organization}",
+        "title": "Lid worden van {organization}",
         "signIn": "Log in of maak je account aan met {email} om lid te worden.",
-        "expired": "Deze uitnodiging is verlopen. Vraag een eigenaar van het team om een nieuwe te sturen.",
-        "failed": "Kan niet lid worden van het team"
+        "expired": "{known, select, yes {Deze uitnodiging is verlopen. Vraag {inviter} om een nieuwe te sturen.} other {Deze uitnodiging is verlopen. Vraag een admin van het team om een nieuwe te sturen.}}",
+        "failed": {
+            "title": "Lid worden van het team mislukt",
+            "line": "{known, select, yes {Je uitnodiging werkt nog. Probeer het zo opnieuw, of vraag {inviter} als het blijft mislukken.} other {Je uitnodiging werkt nog. Probeer het zo opnieuw, of vraag een admin van het team als het blijft mislukken.}}",
+            "again": "Opnieuw proberen"
+        },
+        "invitedBy": "{inviter} heeft je uitgenodigd",
+        "as": {
+            "owner": "Je wordt lid als Admin.",
+            "admin": "Je wordt lid als Lid."
+        },
+        "otherAccount": "Deze uitnodiging is voor {email}. Log in met dat adres om lid te worden.",
+        "used": {
+            "title": "Deze uitnodiging werkt niet meer",
+            "line": "{known, select, yes {Ze is al gebruikt of ingetrokken. Ben je ermee lid geworden, log dan in met dat account. Zo niet, vraag {inviter} om een nieuwe.} other {Ze is al gebruikt of ingetrokken. Ben je ermee lid geworden, log dan in met dat account. Zo niet, vraag een admin van het team om een nieuwe.}}"
+        },
+        "suspended": {
+            "title": "{organization} kan nu geen mensen toevoegen",
+            "line": "{known, select, yes {Vraag {inviter} om het later opnieuw te proberen.} other {Vraag een admin van het team om het later opnieuw te proberen.}}"
+        },
+        "joined": {
+            "title": "Je zit in team {organization}",
+            "owner": "Je kunt het merk, het domein, de facturatie en het team instellen.",
+            "admin": "Admins regelen het merk, het domein en de facturatie."
+        }
     },
     "alerts": {
         "outOfCredit": "Geen credits meer, coworkers zijn gepauzeerd",

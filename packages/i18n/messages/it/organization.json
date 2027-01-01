@@ -228,12 +228,7 @@
         "submit": "Invia l'invito",
         "linkHint": "Invia questo link a {email}.",
         "copyLink": "Copia il link di invito",
-        "done": "Fatto",
-        "roles": {
-            "workspaceAdmin": "Gestisce il workspace e i suoi membri",
-            "workspaceMember": "Lavora con i coworker"
-        },
-        "teamPlaceholder": "collega@azienda.com"
+        "done": "Fatto"
     },
     "usage": {
         "empty": "Ancora nulla di speso"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Team",
-        "hint": "I clienti non li vedono mai",
-        "invited": "Invitati",
-        "members": "Membri"
+        "lead": "I colleghi sono gratis e i tuoi clienti non li vedono mai.",
+        "count": "{people, plural, one {# persona} other {# persone}}{invited, plural, =0 {} one { · # invitata} other { · # invitate}}",
+        "rolesInfo": "Gli Admin possono fare tutto, fatturazione compresa. I membri gestiscono i clienti e i loro workspace. I clienti non vedono né gli uni né gli altri: vedono solo il proprio workspace.",
+        "roles": {
+            "owner": {
+                "label": "Admin",
+                "line": "Tutto, inclusi fatturazione, brand, domini e team."
+            },
+            "admin": {
+                "label": "Membro",
+                "line": "Gestisce i clienti e i loro workspace. Niente fatturazione, brand, domini o team."
+            }
+        },
+        "sections": {
+            "owner": "Admin",
+            "admin": "Membri"
+        },
+        "empty": "Ancora nessun membro.",
+        "invite": {
+            "title": "Invita il tuo team",
+            "line": "Ogni invito parte subito via email. Hanno 7 giorni per accettare.",
+            "email": "Email di lavoro",
+            "placeholder": "collega@azienda.com",
+            "submit": "Invita",
+            "invalid": "Inserisci un indirizzo email valido.",
+            "own": "Questa è la tua email. Sei già dentro.",
+            "twice": "Questa email è già nell'elenco.",
+            "sent": "Invito inviato a {email}. Ha 7 giorni per accettare."
+        },
+        "mail": {
+            "subject": "{inviter} ti ha invitato nel team {organization}",
+            "heading": "Unisciti al team {organization}",
+            "body": "{inviter} ti ha aggiunto al team {organization}. Insieme gestite i workspace dei clienti: i loro coworker AI, le loro app e chi può usarli.",
+            "button": "Unisciti a {organization}",
+            "foot": "Questo link vale 7 giorni."
+        },
+        "joined": "Si è unito {when}",
+        "pending": "{days, plural, =0 {Invitato · scade oggi} one {Invitato · scade tra # giorno} other {Invitato · scade tra # giorni}}",
+        "invitedBy": "da {name}",
+        "expired": "Invito scaduto",
+        "resend": "Reinvia",
+        "menu": {
+            "label": "Altro per {name}",
+            "resend": "Reinvia invito",
+            "cancel": "Annulla invito",
+            "remove": "Rimuovi dal team"
+        },
+        "remove": {
+            "title": "Rimuovere {name}?",
+            "line": "Perde l'accesso a questa console e a ogni workspace cliente. Le chiavi che ha creato smettono di funzionare.",
+            "confirm": "Rimuovi"
+        },
+        "cancel": {
+            "title": "Annullare l'invito?",
+            "line": "Il link inviato a {email} smette di funzionare.",
+            "confirm": "Annulla invito",
+            "keep": "Mantieni"
+        },
+        "locks": {
+            "lastAdmin": "Il team mantiene almeno un admin.",
+            "self": "Un altro admin può cambiare il tuo ruolo."
+        },
+        "memberNote": {
+            "title": "Solo gli admin possono invitare.",
+            "line": "Chiedi a {admins}."
+        },
+        "done": {
+            "resent": "Invito inviato di nuovo a {email}. I 7 giorni ripartono.",
+            "removed": "{name} è stato rimosso dal team.",
+            "cancelled": "Invito a {email} annullato.",
+            "owner": "{name} ora è Admin.",
+            "admin": "{name} ora è Membro."
+        }
     },
     "brand": {
         "title": "Brand",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Gestisci da codice i workspace dei tuoi clienti",
         "reference": "Riferimento API",
-        "connect": {
-            "title": "Collega",
-            "rest": "API REST",
-            "mcp": "Server MCP",
-            "claudeCode": "Claude Code",
-            "curl": "Prima richiesta",
-            "copyRest": "Copia l'indirizzo dell'API REST",
-            "copyMcp": "Copia l'indirizzo del server MCP",
-            "copyClaudeCode": "Copia il comando di Claude Code",
-            "copyCurl": "Copia il comando curl"
-        },
         "keys": {
-            "title": "Chiavi",
-            "create": "Crea chiave",
-            "empty": "Ancora nessuna chiave. Creane una per chiamare l'API.",
+            "title": "Chiavi API",
+            "empty": "Nessuna chiave. Collega un’app AI per crearla.",
             "access": {
                 "read": "Sola lettura",
                 "write": "Lettura e scrittura"
             },
-            "createdBy": "Creata da {email}",
-            "lastUsed": "Usata {time}",
-            "neverUsed": "Mai usata",
-            "expires": "Scade il {date}",
-            "noExpiry": "Nessuna scadenza",
-            "revoke": "Revoca {name}",
+            "neverUsed": "mai usata",
+            "expires": "scade il {date}",
+            "revoke": "Revoca",
             "revokeConfirm": {
                 "title": "Revocare {name}?",
                 "description": "Tutto ciò che chiama l'API con questa chiave smette subito di funzionare.",
                 "confirm": "Revoca"
-            }
+            },
+            "line": "Per il tuo codice. Le app che accedono aggiungono qui la loro chiave.",
+            "count": "{count} di {max}",
+            "from": {
+                "mcp": "Collegata da {app}",
+                "agent_setup": "Dal prompt di configurazione",
+                "console": "Creata nella console"
+            },
+            "by": "di {name}",
+            "used": "usata {when}",
+            "expiresSoon": "{days, plural, =0 {scade oggi} one {scade tra # giorno} other {scade tra # giorni}}",
+            "revokeNamed": "Revoca {name}",
+            "revoked": "{name} revocata."
         },
         "dialog": {
             "title": "Crea una chiave",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Copia il comando di Claude Code",
                 "done": "Fatto"
             }
+        },
+        "lead": "Gestisci i workspace dei clienti da Claude, ChatGPT, T3 Code, OpenClaw, Hermes o dal tuo codice.",
+        "summary": "{total, plural, =0 {Ancora nulla di collegato} other {{apps, plural, =0 {} one {# app collegata · } other {# app collegate · }}{total, plural, one {# chiave} other {# chiavi}}}}",
+        "runFrom": {
+            "title": "Da dove gestirai la tua console?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw e Hermes si collegano con l'accesso. Solo il tuo codice richiede una chiave.",
+            "info": "La tua app AI lavora nella console con i tuoi permessi: può creare clienti, assegnare crediti e invitare colleghi. Ogni collegamento aggiunge una chiave qui sotto. Revocala per scollegare.",
+            "pick": "Da dove gestisci la console",
+            "code": "Il tuo codice",
+            "copyAddress": "Copia l'indirizzo del connettore",
+            "copyCommand": "Copia il comando",
+            "steps": {
+                "claude": {
+                    "one": "Copia questo indirizzo",
+                    "two": "In Claude, apri Impostazioni, poi Connettori",
+                    "three": "Aggiungi un connettore personalizzato e incollalo",
+                    "four": "Accedi, scegli {brand} e Lettura e scrittura, poi Consenti"
+                },
+                "chatgpt": {
+                    "one": "Copia questo indirizzo",
+                    "two": "Su chatgpt.com, apri Plugins",
+                    "three": "Clicca su +, poi su Aggiungi server MCP personalizzato, e incollalo",
+                    "four": "Accedi, scegli {brand} e Lettura e scrittura, poi Consenti"
+                },
+                "t3code": {
+                    "one": "Copia questo indirizzo",
+                    "two": "In T3 Code, apri Settings > Tools e aggiungi un server con quell'indirizzo",
+                    "three": "Avvia una sessione e clicca su Sign in nell'avviso",
+                    "four": "Consenti l'accesso, poi chiedi di creare un cliente"
+                },
+                "openclaw": {
+                    "one": "Esegui il primo comando nel terminale. Aggiunge la console a OpenClaw.",
+                    "two": "Esegui il secondo. Il browser si apre sulla pagina di accesso di {brand}.",
+                    "three": "Accedi, scegli {brand} e Lettura e scrittura, poi Consenti.",
+                    "four": "Aspetta che la pagina mostri You're connected."
+                },
+                "hermes": {
+                    "one": "Esegui il comando nel terminale.",
+                    "two": "Si apre il browser. Se non succede, apri il link mostrato da Hermes.",
+                    "three": "Accedi, scegli {brand} e Lettura e scrittura, poi Consenti. Infine torna a Hermes."
+                }
+            },
+            "chatgptPlan": "Serve ChatGPT Business, Enterprise o Edu, sul web. Con Business, un admin del workspace potrebbe doverlo aggiungere.",
+            "addConsole": "Aggiungi la console",
+            "signIn": "Accedi",
+            "base": "Indirizzo base",
+            "firstRequest": "Prima richiesta",
+            "copyBase": "Copia l'indirizzo dell'API REST",
+            "copyCurl": "Copia il comando curl",
+            "needsKey": "Le chiamate richiedono una chiave. Creane una e viene inserita per te.",
+            "createKey": "Crea una chiave",
+            "keyFilled": "Chiave inserita. Copia ora il comando: non verrà più mostrata.",
+            "codeKeyName": "Il tuo codice",
+            "prompt": "Oppure incolla un prompt nella tua app AI o nel tuo agente di codice. Aggiunge per te brand, dominio e team.",
+            "copyPrompt": "Copia il prompt",
+            "promptCopied": "Copiato",
+            "memberTitle": "Solo gli admin possono collegare un'app AI o creare una chiave."
+        },
+        "developers": {
+            "title": "Per sviluppatori",
+            "line": "Per il tuo backend, Zapier o n8n. Clienti, crediti, brand, domini e team: una chiamata ciascuno.",
+            "info": "L'API REST e il server MCP fanno le stesse cose. Le chiamate usano una chiave nell'header Authorization.",
+            "empty": "Ancora nessun webhook.",
+            "add": "Nuovo webhook",
+            "events": "{count, plural, one {# evento} other {# eventi}}",
+            "delete": "Elimina {name}",
+            "deleted": "{name} eliminato.",
+            "deleteConfirm": {
+                "title": "Eliminare {name}?",
+                "line": "Al suo URL non verrà più inviato nulla.",
+                "confirm": "Elimina"
+            },
+            "dialog": {
+                "description": "{brand} invia al tuo URL gli eventi che scegli.",
+                "clientEvents": "Nei workspace dei clienti",
+                "setupEvents": "Quando crei un cliente",
+                "ready": "Il suo workspace è pronto",
+                "setupFailed": "Workspace non configurato"
+            },
+            "created": {
+                "title": "Copia il segreto di firma",
+                "description": "Non verrà più mostrato",
+                "warning": "Il tuo server controlla ogni chiamata con questo. Chiusa la finestra, nessuno potrà più leggerlo.",
+                "secret": "Segreto di firma",
+                "copySecret": "Copia il segreto di firma",
+                "done": "Fatto"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "Gli eventi che scegli, in ogni workspace cliente, inviati e firmati al tuo URL. Fino a {max, plural, one {# webhook} other {# webhook}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Invito al team",
-        "title": "Sei stato invitato nel team di {organization}",
+        "title": "Unisciti a {organization}",
         "signIn": "Accedi o crea il tuo account con {email} per unirti.",
-        "expired": "Questo invito è scaduto. Chiedi a un proprietario del team di inviarne uno nuovo.",
-        "failed": "Non è stato possibile unirsi al team"
+        "expired": "{known, select, yes {Questo invito è scaduto. Chiedi a {inviter} di inviarne uno nuovo.} other {Questo invito è scaduto. Chiedi a un admin del team di inviarne uno nuovo.}}",
+        "failed": {
+            "title": "Ingresso non riuscito",
+            "line": "{known, select, yes {L'invito è ancora valido. Riprova tra poco o chiedi a {inviter} se continua a fallire.} other {L'invito è ancora valido. Riprova tra poco o chiedi a un admin del team se continua a fallire.}}",
+            "again": "Riprova"
+        },
+        "invitedBy": "{inviter} ti ha invitato",
+        "as": {
+            "owner": "Entri come Admin.",
+            "admin": "Entri come Membro."
+        },
+        "otherAccount": "Questo invito è per {email}. Accedi con quell'indirizzo per unirti.",
+        "used": {
+            "title": "Questo invito non funziona più",
+            "line": "{known, select, yes {È già stato usato o annullato. Se ti sei unito con questo invito, accedi con quell'account. Altrimenti chiedine uno nuovo a {inviter}.} other {È già stato usato o annullato. Se ti sei unito con questo invito, accedi con quell'account. Altrimenti chiedine uno nuovo a un admin del team.}}"
+        },
+        "suspended": {
+            "title": "{organization} non può aggiungere persone al momento",
+            "line": "{known, select, yes {Chiedi a {inviter} di riprovare più tardi.} other {Chiedi a un admin del team di riprovare più tardi.}}"
+        },
+        "joined": {
+            "title": "Sei entrato nel team {organization}",
+            "owner": "Puoi configurare brand, dominio, fatturazione e team.",
+            "admin": "Gli admin gestiscono brand, dominio e fatturazione."
+        }
     },
     "alerts": {
         "outOfCredit": "Crediti esauriti, coworker in pausa",

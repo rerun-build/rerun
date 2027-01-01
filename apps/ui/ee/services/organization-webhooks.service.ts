@@ -1,4 +1,5 @@
 import 'server-only'
+import type { OrganizationWebhook } from '@rerun/cloud/organizations.server'
 import { isOrganizationWebhookEventType, WEBHOOK_MAX_ENDPOINTS } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
@@ -12,7 +13,7 @@ type EndpointInsert = Database['public']['Tables']['webhook_endpoints']['Insert'
 
 const ENDPOINT_COLUMNS = ['id', 'name', 'url', 'events', 'enabled', 'created_at'] as const
 
-export type OrganizationWebhook = { id: string; name: string; url: string; events: string[]; enabled: boolean; createdAt: string }
+export type { OrganizationWebhook }
 
 type EndpointRow = { id: string; name: string; url: string; events: string[]; enabled: boolean; created_at: string }
 
@@ -26,7 +27,7 @@ export async function listOrganizationWebhooks({ supabase, organization }: Organ
     return (data ?? []).map(toWebhook)
 }
 
-// The secret is answered once here; the console shows it again to an owner.
+// The secret is answered once, here.
 export async function createOrganizationWebhook(ctx: OrganizationContext, input: { name: string; url: string; events: string[] }): Promise<OrganizationWebhook & { secret: string }> {
     const { data: count, error: countError } = await selectCount(ctx.supabase, 'webhook_endpoints', { organization_id: ctx.organization.id })
     if (countError) throw new Error(countError.message)

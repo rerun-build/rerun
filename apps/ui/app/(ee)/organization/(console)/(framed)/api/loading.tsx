@@ -1,7 +1,1 @@
-'use client'
-
-import { ApiSkeleton } from '@/ee/components/organization/ApiView'
-
-export default function ApiLoading() {
-    return <ApiSkeleton />
-}
+export { ConsolePageSkeleton as default } from '@/ee/components/organization/frame/states'

@@ -228,12 +228,7 @@
         "submit": "Daveti gönder",
         "linkHint": "Bu bağlantıyı {email} adresine gönderin.",
         "copyLink": "Davet bağlantısını kopyala",
-        "done": "Bitti",
-        "roles": {
-            "workspaceAdmin": "Çalışma alanını ve üyelerini yönetir",
-            "workspaceMember": "Coworker'larla çalışır"
-        },
-        "teamPlaceholder": "meslektas@sirket.com"
+        "done": "Bitti"
     },
     "usage": {
         "empty": "Henüz harcama yok"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Ekip",
-        "hint": "Müşteriler onları hiç görmez",
-        "invited": "Davet edildi",
-        "members": "Üyeler"
+        "lead": "Ekip arkadaşları ücretsizdir ve müşterileriniz onları hiç görmez.",
+        "count": "{people, plural, one {# kişi} other {# kişi}}{invited, plural, =0 {} one { · # davetli} other { · # davetli}}",
+        "rolesInfo": "Yöneticiler faturalandırma dahil her şeyi yapabilir. Üyeler müşterilerinizi ve çalışma alanlarını yönetir. Müşteriler ikisini de görmez: yalnızca kendi çalışma alanlarını görür.",
+        "roles": {
+            "owner": {
+                "label": "Yönetici",
+                "line": "Faturalandırma, marka, alan adları ve ekip dahil her şey."
+            },
+            "admin": {
+                "label": "Üye",
+                "line": "Müşterilerinizi ve çalışma alanlarını yönetir. Faturalandırma, marka, alan adı ve ekip yok."
+            }
+        },
+        "sections": {
+            "owner": "Yöneticiler",
+            "admin": "Üyeler"
+        },
+        "empty": "Henüz üye yok.",
+        "invite": {
+            "title": "Ekibinizi davet edin",
+            "line": "Her davet hemen e-postayla gönderilir. Kabul için 7 gün var.",
+            "email": "İş e-postası",
+            "placeholder": "ekipuyesi@sirket.com",
+            "submit": "Davet et",
+            "invalid": "Geçerli bir e-posta adresi girin.",
+            "own": "Bu sizin e-postanız. Zaten ekiptesiniz.",
+            "twice": "Bu e-posta zaten listede.",
+            "sent": "Davet {email} adresine gönderildi. Kabul için 7 gün var."
+        },
+        "mail": {
+            "subject": "{inviter} sizi {organization} ekibine davet etti",
+            "heading": "{organization} ekibine katılın",
+            "body": "{inviter} sizi {organization} ekibine ekledi. Müşterilerinizin çalışma alanlarını birlikte yönetirsiniz: yapay zeka coworker'ları, uygulamaları ve bunları kimlerin kullanabileceği.",
+            "button": "Katıl: {organization}",
+            "foot": "Bu bağlantı 7 gün geçerlidir."
+        },
+        "joined": "Katıldı: {when}",
+        "pending": "{days, plural, =0 {Davet edildi · bugün sona eriyor} one {Davet edildi · # gün içinde sona erer} other {Davet edildi · # gün içinde sona erer}}",
+        "invitedBy": "gönderen: {name}",
+        "expired": "Davetin süresi doldu",
+        "resend": "Tekrar gönder",
+        "menu": {
+            "label": "Diğer seçenekler: {name}",
+            "resend": "Daveti tekrar gönder",
+            "cancel": "Daveti iptal et",
+            "remove": "Ekipten çıkar"
+        },
+        "remove": {
+            "title": "{name} kaldırılsın mı?",
+            "line": "Bu konsola ve tüm müşteri çalışma alanlarına erişimini kaybeder. Oluşturduğu anahtarlar çalışmaz hale gelir.",
+            "confirm": "Kaldır"
+        },
+        "cancel": {
+            "title": "Davet iptal edilsin mi?",
+            "line": "{email} için bağlantı iptal olur.",
+            "confirm": "Daveti iptal et",
+            "keep": "Koru"
+        },
+        "locks": {
+            "lastAdmin": "Ekibinizde en az bir yönetici kalır.",
+            "self": "Rolünüzü başka bir yönetici değiştirebilir."
+        },
+        "memberNote": {
+            "title": "Davet yetkisi yönetici.",
+            "line": "Sorun: {admins}."
+        },
+        "done": {
+            "resent": "Davet {email} adresine tekrar gönderildi. 7 gün yeniden başlar.",
+            "removed": "{name} ekipten çıkarıldı.",
+            "cancelled": "{email} daveti iptal edildi.",
+            "owner": "{name} artık Yönetici.",
+            "admin": "{name} artık Üye."
+        }
     },
     "brand": {
         "title": "Marka",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Müşterilerinizin çalışma alanlarını koddan yönetin",
         "reference": "API referansı",
-        "connect": {
-            "title": "Bağlan",
-            "rest": "REST API",
-            "mcp": "MCP sunucusu",
-            "claudeCode": "Claude Code",
-            "curl": "İlk istek",
-            "copyRest": "REST API adresini kopyala",
-            "copyMcp": "MCP sunucusu adresini kopyala",
-            "copyClaudeCode": "Claude Code komutunu kopyala",
-            "copyCurl": "curl komutunu kopyala"
-        },
         "keys": {
-            "title": "Anahtarlar",
-            "create": "Anahtar oluştur",
-            "empty": "Henüz anahtar yok. API'yi çağırmak için bir tane oluşturun.",
+            "title": "API anahtarları",
+            "empty": "Anahtar yok. AI uygulaması bağlayınca eklenir.",
             "access": {
                 "read": "Salt okunur",
                 "write": "Okuma ve yazma"
             },
-            "createdBy": "Oluşturan: {email}",
-            "lastUsed": "{time} kullanıldı",
-            "neverUsed": "Hiç kullanılmadı",
-            "expires": "Son kullanma: {date}",
-            "noExpiry": "Süresiz",
-            "revoke": "İptal et: {name}",
+            "neverUsed": "hiç kullanılmadı",
+            "expires": "son kullanma: {date}",
+            "revoke": "İptal et",
             "revokeConfirm": {
                 "title": "{name} iptal edilsin mi?",
                 "description": "Bu anahtarla API'yi çağıran her şey hemen çalışmayı durdurur.",
                 "confirm": "İptal et"
-            }
+            },
+            "line": "Kendi kodunuz için. Giriş yapan uygulamalar anahtarlarını buraya ekler.",
+            "count": "{count} / {max}",
+            "from": {
+                "mcp": "Bağlayan uygulama: {app}",
+                "agent_setup": "Kurulum komutundan",
+                "console": "Konsolda oluşturuldu"
+            },
+            "by": "gönderen: {name}",
+            "used": "kullanım: {when}",
+            "expiresSoon": "{days, plural, =0 {bugün sona erer} one {# gün içinde sona erer} other {# gün içinde sona erer}}",
+            "revokeNamed": "İptal et: {name}",
+            "revoked": "{name} iptal edildi."
         },
         "dialog": {
             "title": "Anahtar oluştur",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Claude Code komutunu kopyala",
                 "done": "Bitti"
             }
+        },
+        "lead": "Müşteri çalışma alanlarınızı Claude, ChatGPT, T3 Code, OpenClaw, Hermes veya kendi kodunuzdan yönetin.",
+        "summary": "{total, plural, =0 {Henüz bağlı bir şey yok} other {{apps, plural, =0 {} one {# uygulama bağlı · } other {# uygulama bağlı · }}{total, plural, one {# anahtar} other {# anahtar}}}}",
+        "runFrom": {
+            "title": "Konsolunuzu nereden yöneteceksiniz?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw ve Hermes giriş yaparak bağlanır. Yalnızca kendi kodunuz anahtar ister.",
+            "info": "Yapay zeka uygulamanız konsolda sizin yetkilerinizle çalışır: müşteri oluşturabilir, kredi verebilir ve ekip arkadaşı davet edebilir. Her bağlantı aşağıya bir anahtar ekler. Bağlantıyı kesmek için onu iptal edin.",
+            "pick": "Konsolu nereden yönettiğiniz",
+            "code": "Kodunuz",
+            "copyAddress": "Bağlayıcı adresini kopyala",
+            "copyCommand": "Komutu kopyala",
+            "steps": {
+                "claude": {
+                    "one": "Bu adresi kopyalayın",
+                    "two": "Claude'da Ayarlar'ı, sonra Bağlayıcılar'ı açın",
+                    "three": "Özel bağlayıcı ekleyip yapıştırın",
+                    "four": "Giriş yapın, {brand} ile Okuma ve yazma'yı seçin, sonra İzin ver'e basın"
+                },
+                "chatgpt": {
+                    "one": "Bu adresi kopyalayın",
+                    "two": "chatgpt.com'da Eklentiler'i açın",
+                    "three": "+ işaretine, sonra Özel MCP sunucusu ekle'ye tıklayıp yapıştırın",
+                    "four": "Giriş yapın, {brand} ile Okuma ve yazma'yı seçin, sonra İzin ver'e basın"
+                },
+                "t3code": {
+                    "one": "Bu adresi kopyalayın",
+                    "two": "T3 Code'da Ayarlar > Araçlar'ı açıp bu adresle sunucu ekleyin",
+                    "three": "Oturum başlatın ve bildirimde Giriş yap'a tıklayın",
+                    "four": "Erişime izin verin, sonra bir müşteri oluşturmasını isteyin"
+                },
+                "openclaw": {
+                    "one": "İlk komutu terminalinizde çalıştırın. Konsolunuzu OpenClaw'a ekler.",
+                    "two": "İkincisini çalıştırın. Tarayıcınızda {brand} giriş sayfası açılır.",
+                    "three": "Giriş yapın, {brand} ile Okuma ve yazma'yı seçin, sonra İzin ver'e basın.",
+                    "four": "Sayfada Bağlandınız yazana kadar bekleyin."
+                },
+                "hermes": {
+                    "one": "Komutu terminalinizde çalıştırın.",
+                    "two": "Tarayıcınız açılır. Açılmazsa Hermes'in gösterdiği bağlantıyı açın.",
+                    "three": "Giriş yapın, {brand} ile Okuma ve yazma'yı seçin, sonra İzin ver'e basın. Ardından Hermes'e dönün."
+                }
+            },
+            "chatgptPlan": "Web'de ChatGPT Business, Enterprise veya Edu gerekir. Business'ta bir çalışma alanı yöneticisinin eklemesi gerekebilir.",
+            "addConsole": "Konsolunuzu ekleyin",
+            "signIn": "Giriş yap",
+            "base": "Temel adres",
+            "firstRequest": "İlk istek",
+            "copyBase": "REST API adresini kopyala",
+            "copyCurl": "curl komutunu kopyala",
+            "needsKey": "Çağrılarınız anahtar ister. Bir tane oluşturun, sizin için doldurulsun.",
+            "createKey": "Anahtar oluştur",
+            "keyFilled": "Anahtar dolduruldu. Komutu şimdi kopyalayın: anahtar tekrar gösterilmez.",
+            "codeKeyName": "Kodunuz",
+            "prompt": "Ya da yapay zeka uygulamanıza veya kodlama ajanınıza tek bir komut yapıştırın. Markanızı, alan adınızı ve ekibinizi sizin için ekler.",
+            "copyPrompt": "Komut metnini kopyala",
+            "promptCopied": "Kopyalandı",
+            "memberTitle": "Uygulamayı ve anahtarı yalnızca yöneticiler ekler."
+        },
+        "developers": {
+            "title": "Geliştiriciler için",
+            "line": "Arka ucunuz, Zapier veya n8n için. Müşteriler, krediler, marka, alan adları ve ekip: her biri tek çağrı.",
+            "info": "REST API ve MCP sunucusu aynı işleri yapar. Çağrılar Authorization başlığında bir anahtar kullanır.",
+            "empty": "Henüz webhook yok.",
+            "add": "Yeni webhook",
+            "events": "{count, plural, one {# olay} other {# olay}}",
+            "delete": "{name} sil",
+            "deleted": "{name} silindi.",
+            "deleteConfirm": {
+                "title": "{name} silinsin mi?",
+                "line": "URL'sine artık hiçbir şey gönderilmez.",
+                "confirm": "Sil"
+            },
+            "dialog": {
+                "description": "{brand} seçtiğiniz olayları URL'nize gönderir.",
+                "clientEvents": "Müşterilerinizin çalışma alanlarında",
+                "setupEvents": "Müşteri oluşturduğunuzda",
+                "ready": "Çalışma alanı hazır",
+                "setupFailed": "Çalışma alanı kurulamadı"
+            },
+            "created": {
+                "title": "İmzalama anahtarını kopyalayın",
+                "description": "Bir daha gösterilmeyecek",
+                "warning": "Sunucunuz her çağrıyı bununla doğrular. Bu pencere kapandıktan sonra kimse okuyamaz.",
+                "secret": "İmzalama anahtarı",
+                "copySecret": "İmzalama anahtarını kopyalayın",
+                "done": "Tamamlandı"
+            },
+            "webhooks": "Webhook'lar",
+            "webhooksLine": "Seçtiğiniz olaylar, tüm müşteri çalışma alanlarından imzalı olarak URL'nize gönderilir. En fazla {max, plural, one {# webhook} other {# webhook}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Ekip daveti",
-        "title": "{organization} ekibine davet edildiniz",
+        "title": "Katıl: {organization}",
         "signIn": "Katılmak için {email} ile giriş yapın veya hesap oluşturun.",
-        "expired": "Bu davetin süresi doldu. Ekibin bir sahibinden yeni bir davet göndermesini isteyin.",
-        "failed": "Ekibe katılınamadı"
+        "expired": "{known, select, yes {Bu davetin süresi doldu. Yeni davet göndermesini isteyin: {inviter}.} other {Bu davetin süresi doldu. Ekibin bir yöneticisinden yenisini isteyin.}}",
+        "failed": {
+            "title": "Ekibe katılınamadı",
+            "line": "{known, select, yes {Davetiniz hâlâ geçerli. Birazdan tekrar deneyin; sorun sürerse şu kişiye sorun: {inviter}.} other {Davetiniz hâlâ geçerli. Birazdan tekrar deneyin; sorun sürerse ekibin bir yöneticisine sorun.}}",
+            "again": "Tekrar dene"
+        },
+        "invitedBy": "{inviter} sizi davet etti",
+        "as": {
+            "owner": "Yönetici olarak katılırsınız.",
+            "admin": "Üye olarak katılırsınız."
+        },
+        "otherAccount": "Bu davet {email} için. Katılmak için o adresle giriş yapın.",
+        "used": {
+            "title": "Bu davet artık geçerli değil",
+            "line": "{known, select, yes {Daha önce kullanılmış veya iptal edilmiş. Bununla katıldıysanız o hesapla giriş yapın. Katılmadıysanız yenisini isteyin: {inviter}.} other {Daha önce kullanılmış veya iptal edilmiş. Bununla katıldıysanız o hesapla giriş yapın. Katılmadıysanız ekibin bir yöneticisinden yenisini isteyin.}}"
+        },
+        "suspended": {
+            "title": "{organization} şu anda kişi ekleyemiyor",
+            "line": "{known, select, yes {Daha sonra tekrar denemesini isteyin: {inviter}.} other {Ekibin bir yöneticisinden daha sonra tekrar denemesini isteyin.}}"
+        },
+        "joined": {
+            "title": "{organization} ekibine katıldınız",
+            "owner": "Markayı, alan adını, faturalandırmayı ve ekibi ayarlayabilirsiniz.",
+            "admin": "Marka, alan adı ve faturalandırma yöneticilere aittir."
+        }
     },
     "alerts": {
         "outOfCredit": "Kredi tükendi, coworker'lar duraklatıldı",

@@ -34,6 +34,8 @@ const COMPARISONS_ALLOWED: Record<string, string> = {
     'lib/auth/role-permissions.ts': 'legacyPermissions and isAdminMembership: what a row read without its role (a fixture) holds',
     'ee/services/organization-members.service.ts': "the organization's API still names a role `admin` or `member`, and a workspace with no roles to read (a fixture) takes that value",
     'ee/services/organization-team.service.ts': 'the team of an organization, owner or admin: not a role of a workspace',
+    'ee/services/organization-people.service.ts': 'the role shown next to a person whose row carries no role to read (a fixture): nothing is allowed by it',
+    'ee/components/organization/roles/roles.ts': 'the key of the built-in Admin role on the Roles page, to list what it holds: not the column of a membership',
 }
 
 describe('the source', () => {

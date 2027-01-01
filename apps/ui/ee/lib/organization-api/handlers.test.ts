@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizationTables, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import { FULL_ACCESS, type OrganizationApi, type OrganizationOperationName } from '@rerun/contracts'
@@ -22,6 +22,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
 vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: async () => null, readMachineSaturation: async () => null, applyMachineSize: mocks.applyMachineSize, listWorkspaceRegions: mocks.regions, readWorkspaceRegion: async () => null }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(async () => {}), subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
+vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationTeamInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
@@ -353,6 +354,65 @@ describe('the access of the clients', () => {
         const params = { workspaceId: String(CLIENT) }
         await expect(run('updateWorkspaceAccess', { params, body: { settings: { features: { ...withoutChief, vault: false } } } })).resolves.toMatchObject({ followsDefaults: false, settings: { features: { chiefOfStaff: true, vault: false } } })
         await expect(run('updateWorkspaceAccess', { params, body: { settings: { features: { ...FULL_ACCESS, chiefOfStaff: false } } } })).resolves.toMatchObject({ settings: { features: { chiefOfStaff: false } } })
+    })
+})
+
+describe('the access profiles', () => {
+    const profiles = async () => (await run('listAccessProfiles')).data
+
+    it('writes one, puts a client on it, and says so on the client', async () => {
+        const profile = await run('createAccessProfile', { body: { name: 'Light', settings: { features: { ...FULL_ACCESS, vault: false } } } })
+        expect(profile).toMatchObject({ name: 'Light', isDefault: false, workspaceIds: [] })
+        const params = { profileId: profile.id }
+        await expect(run('assignAccessProfile', { params, body: { workspaceIds: [CLIENT] } })).resolves.toMatchObject({ workspaceIds: [CLIENT] })
+        await expect(run('getWorkspaceAccess', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({ followsDefaults: false, profile: { id: profile.id, name: 'Light' }, settings: { features: { vault: false } } })
+        await expect(run('deleteAccessProfile', { params, query: { confirm: 'true' } })).rejects.toMatchObject({ code: 'accessProfileInUse' })
+        await expect(run('assignAccessProfile', { params, body: { workspaceIds: [RIVAL_WORKSPACE] } })).rejects.toMatchObject({ code: 'workspaceNotFound' })
+    })
+
+    it('keeps the Chief of Staff of a profile a call does not name', async () => {
+        const [{ id }] = await profiles()
+        const withoutChief = Object.fromEntries(Object.entries(FULL_ACCESS).filter(([feature]) => feature !== 'chiefOfStaff'))
+        await run('updateAccessProfile', { params: { profileId: id }, body: { settings: { features: { ...FULL_ACCESS, chiefOfStaff: true } } } })
+        await expect(run('updateAccessProfile', { params: { profileId: id }, body: { name: 'Everyone', settings: { features: { ...withoutChief, brain: false } } } })).resolves.toMatchObject({ name: 'Everyone', settings: { features: { chiefOfStaff: true, brain: false } } })
+    })
+
+    it('moves the default, which the calls written before the profiles then read', async () => {
+        const profile = await run('createAccessProfile', { body: { name: 'Light', settings: { features: { ...FULL_ACCESS, vault: false } } } })
+        await run('updateAccessProfile', { params: { profileId: profile.id }, body: { isDefault: true } })
+        expect((await profiles()).map(({ name, isDefault }) => [name, isDefault])).toEqual([['Light', true], ['Most clients', false]])
+        await expect(run('getAccessDefaults')).resolves.toMatchObject({ settings: { features: { vault: false } } })
+        await expect(run('getWorkspaceAccess', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({ profile: { name: 'Most clients' }, settings: { features: { vault: true } } })
+    })
+})
+
+describe('the AI profiles', () => {
+    const KEY = 'sk-or-v1-agency-key-aaaa'
+    const fast = { id: 'rerun-fast', name: null, description: null, model: null, keyId: null }
+
+    beforeEach(() => {
+        process.env.SUPABASE_SECRET_KEY ??= 'test-service-key'
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ data: {} }))
+    })
+
+    afterEach(() => void vi.mocked(globalThis.fetch).mockRestore())
+
+    it('writes one, puts a client on it, and says so on the client', async () => {
+        const profile = await run('createAiProfile', { body: { name: 'Light', levels: [fast] } })
+        const params = { profileId: profile.id }
+        await expect(run('assignAiProfile', { params, body: { workspaceIds: [CLIENT] } })).resolves.toMatchObject({ name: 'Light', workspaceIds: [CLIENT] })
+        await expect(run('getWorkspaceModels', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({ settings: null, profile: { id: profile.id, name: 'Light' } })
+        await expect(run('deleteAiProfile', { params, query: { confirm: 'true' } })).rejects.toMatchObject({ code: 'aiProfileInUse' })
+        await expect(run('assignAiProfile', { params, body: { workspaceIds: [RIVAL_WORKSPACE] } })).rejects.toMatchObject({ code: 'workspaceNotFound' })
+    })
+
+    it('pays a level with a key that is never given back', async () => {
+        const key = await run('createModelKey', { body: { name: 'Agency', key: KEY } })
+        const profile = await run('createAiProfile', { body: { name: 'Premium', levels: [{ ...fast, keyId: key.id }] } })
+        const { data } = await run('listModelKeys')
+        expect(data).toEqual([{ id: key.id, name: 'Agency', hint: 'aaaa', error: null, profileIds: [profile.id] }])
+        expect(JSON.stringify([key, profile, data])).not.toContain(KEY)
+        await expect(run('deleteModelKey', { params: { keyId: key.id }, query: { confirm: 'true' } })).rejects.toMatchObject({ code: 'organizationModelKeyInUse' })
     })
 })
 

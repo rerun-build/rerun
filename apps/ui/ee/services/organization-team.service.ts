@@ -1,7 +1,9 @@
 import 'server-only'
+import type { Brand } from '@rerun/contracts'
 import type { User } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
+import { sendOrganizationTeamInviteEmail } from '@/app/api/_services/email.service'
 import { INVITE_TTL_MS, isEmailAddress, resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { readOrganization, toOrganizationRole, type OrganizationContext, type OrganizationRole } from '@/ee/services/organization-context.service'
 import { revokeOrganizationApiKeysOf } from '@/ee/services/organization-api-keys.service'
@@ -16,7 +18,7 @@ import { randomUuid } from '@/lib/random-uuid'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
-import { EMAIL_DELIVERY, sendWorkspaceInviteEmail } from '@rerun/cloud/email'
+import { EMAIL_DELIVERY } from '@rerun/cloud/email'
 import { after } from 'next/server'
 
 type InvitationInsert = Database['public']['Tables']['organization_invitations']['Insert']
@@ -25,34 +27,40 @@ type MemberInsert = Database['public']['Tables']['organization_members']['Insert
 type MemberUpdate = Database['public']['Tables']['organization_members']['Update']
 
 const UNIQUE_VIOLATION = '23505'
-const INVITATION_COLUMNS = ['id', 'organization_id', 'email', 'role', 'status', 'expires_at'] as const
+const INVITATION_COLUMNS = ['id', 'organization_id', 'email', 'role', 'status', 'expires_at', 'invited_by'] as const
 
-export type TeamMember = { userId: string; email: string | null; name: string | null; avatarUrl: string | null; role: OrganizationRole }
-export type TeamInvitation = { id: string; email: string; role: OrganizationRole; createdAt: string; expiresAt: string }
+export type TeamMember = { userId: string; email: string | null; name: string | null; avatarUrl: string | null; role: OrganizationRole; joinedAt: string }
+export type TeamInvitation = { id: string; email: string; role: OrganizationRole; createdAt: string; expiresAt: string; invitedBy: string | null }
 export type OrganizationTeam = { members: TeamMember[]; invitations: TeamInvitation[]; currentUserId: string; currentRole: OrganizationRole }
 
 export async function listOrganizationTeam({ supabase, organization, userId, role }: OrganizationContext): Promise<OrganizationTeam> {
     const [{ data: memberRows, error }, { data: inviteRows, error: inviteError }] = await Promise.all([
-        selectAll(supabase, 'organization_members', ['user_id', 'role'] as const, { organization_id: organization.id }, { column: 'created_at', ascending: true }),
-        selectAll(supabase, 'organization_invitations', ['id', 'email', 'role', 'created_at', 'expires_at'] as const, { organization_id: organization.id, status: 'pending' }, { column: 'created_at', ascending: true }),
+        selectAll(supabase, 'organization_members', ['user_id', 'role', 'created_at'] as const, { organization_id: organization.id }, { column: 'created_at', ascending: true }),
+        selectAll(supabase, 'organization_invitations', ['id', 'email', 'role', 'created_at', 'expires_at', 'invited_by'] as const, { organization_id: organization.id, status: 'pending' }, { column: 'created_at', ascending: true }),
     ])
     if (error ?? inviteError) throw new Error((error ?? inviteError)?.message)
     const rows = memberRows ?? []
-    const identities = await resolveMemberIdentities(supabase, rows.map(row => row.user_id))
+    const invites = inviteRows ?? []
+    const inviters = invites.flatMap(row => (row.invited_by ? [row.invited_by] : []))
+    const identities = await resolveMemberIdentities(supabase, [...new Set([...rows.map(row => row.user_id), ...inviters])])
+    const nameOf = (id: string | null) => (id ? (identities.get(id)?.name ?? identities.get(id)?.email ?? null) : null)
     return {
-        members: rows.map(row => ({ userId: row.user_id, email: identities.get(row.user_id)?.email ?? null, name: identities.get(row.user_id)?.name ?? null, avatarUrl: identities.get(row.user_id)?.avatarUrl ?? null, role: toOrganizationRole(row.role) })),
-        invitations: (inviteRows ?? []).map(row => ({ id: row.id, email: row.email, role: toOrganizationRole(row.role), createdAt: row.created_at, expiresAt: row.expires_at })),
+        members: rows.map(row => {
+            const identity = identities.get(row.user_id)
+            return { userId: row.user_id, email: identity?.email ?? null, name: identity?.name ?? null, avatarUrl: identity?.avatarUrl ?? null, role: toOrganizationRole(row.role), joinedAt: row.created_at }
+        }),
+        invitations: invites.map(row => ({ id: row.id, email: row.email, role: toOrganizationRole(row.role), createdAt: row.created_at, expiresAt: row.expires_at, invitedBy: nameOf(row.invited_by) })),
         currentUserId: userId,
         currentRole: role,
     }
 }
 
-export const teamInvitationPath = (token: string) => `/organization/invite/${token}`
+const teamInvitationPath = (token: string) => `/organization/invite/${token}`
 
 // One invitation, or the pending one for that address, sent again with its new role and a full
 // delay. `inviteUrl` comes back where no email leaves.
 export async function inviteTeamMember(ctx: OrganizationContext, rawEmail: string, role: OrganizationRole): Promise<{ inviteUrl?: string }> {
-    const { supabase, organization, userId, userEmail } = ctx
+    const { supabase, organization } = ctx
     const email = rawEmail.trim().toLowerCase()
     if (!isEmailAddress(email)) throw new AppError('invalidEmailShort')
 
@@ -62,11 +70,35 @@ export async function inviteTeamMember(ctx: OrganizationContext, rawEmail: strin
     if ([...identities.values()].some(identity => identity.email === email)) throw new AppError('alreadyTeamMember')
 
     const token = (await renewPending(ctx, email, role)) ?? (await insertInvitation(ctx, email, role))
-    const brand = await brandOfOrganization(supabase, organization)
+    return mailInvitation(ctx, email, token)
+}
+
+// The link already sent keeps working, for a full delay again: the person may open either email.
+export async function resendTeamInvitation(ctx: OrganizationContext, invitationId: string): Promise<{ inviteUrl?: string }> {
+    const { data, error } = await ctx.supabase
+        .from('organization_invitations')
+        .update<InvitationUpdate>({ expires_at: inviteDeadline(), invited_by: ctx.userId })
+        .eq('id', invitationId)
+        .eq('organization_id', ctx.organization.id)
+        .eq('status', 'pending')
+        .select('email, token')
+        .maybeSingle()
+    if (error) throw new Error(error.message)
+    if (!data) throw new AppError('invitationNotFound')
+    return mailInvitation(ctx, data.email, data.token)
+}
+
+async function mailInvitation({ supabase, organization, userId, userEmail }: OrganizationContext, email: string, token: string): Promise<{ inviteUrl?: string }> {
+    const [brand, locale, inviterName] = await Promise.all([brandOfOrganization(supabase, organization), recipientLocale(supabase, userId, null), inviterNameOf(supabase, userId)])
     const inviteUrl = `${brandAppUrl(brand)}${teamInvitationPath(token)}`
-    const locale = await recipientLocale(supabase, userId, null)
-    after(() => sendWorkspaceInviteEmail({ to: email, workspaceName: organization.name, inviteUrl, invitedByEmail: userEmail ?? undefined, locale, brand }))
+    after(() => sendOrganizationTeamInviteEmail({ to: email, organizationName: organization.name, inviterName: inviterName ?? userEmail ?? undefined, inviteUrl, locale, brand }))
     return EMAIL_DELIVERY ? {} : { inviteUrl }
+}
+
+async function inviterNameOf(supabase: OrganizationContext['supabase'], userId: string | null): Promise<string | null> {
+    if (!userId) return null
+    const identity = (await resolveMemberIdentities(supabase, [userId])).get(userId)
+    return identity?.name ?? identity?.email ?? null
 }
 
 const inviteDeadline = () => new Date(Date.now() + INVITE_TTL_MS).toISOString()
@@ -161,15 +193,34 @@ async function readInvitation(token: string) {
     return data && (here === null || here === data.organization_id) ? data : null
 }
 
-export type TeamInvitationView = { status: 'ok'; email: string; organizationName: string } | { status: 'not_found' } | { status: 'unavailable' } | { status: 'expired' }
+type InvitationHost = { organizationName: string; brand: Brand; inviter: string | null }
 
-export async function viewTeamInvitation(token: string): Promise<TeamInvitationView> {
+export type TeamInvitationView =
+    | { status: 'notFound' }
+    | { status: 'joined' }
+    | ({ status: 'used' | 'expired' | 'suspended' } & InvitationHost)
+    | ({ status: 'signedOut' | 'otherAccount' | 'ready'; email: string; role: OrganizationRole } & InvitationHost)
+
+// What the person holding the link may do with it, read without changing anything: a mail scanner opens
+// every link of an email.
+export async function viewTeamInvitation(token: string, account: User | null): Promise<TeamInvitationView> {
     const invite = ORGANIZATIONS_ENABLED ? await readInvitation(token) : null
-    if (!invite) return { status: 'not_found' }
-    if (invite.status !== 'pending') return { status: 'unavailable' }
-    if (new Date(invite.expires_at).getTime() < Date.now()) return { status: 'expired' }
-    const { data: organization } = await readOrganization(createServiceRoleClient(), invite.organization_id)
-    return organization ? { status: 'ok', email: invite.email, organizationName: organization.name } : { status: 'not_found' }
+    if (!invite) return { status: 'notFound' }
+    const expired = new Date(invite.expires_at).getTime() < Date.now()
+    if ((invite.status !== 'pending' || expired) && account && (await isInTeam(invite.organization_id, account.id))) return { status: 'joined' }
+
+    const supabase = createServiceRoleClient()
+    const { data: organization } = await readOrganization(supabase, invite.organization_id)
+    if (!organization) return { status: 'notFound' }
+    const [brand, inviter] = await Promise.all([brandOfOrganization(supabase, organization), inviterNameOf(supabase, invite.invited_by)])
+    const host = { organizationName: organization.name, brand, inviter }
+    if (invite.status !== 'pending') return { status: 'used', ...host }
+    if (expired) return { status: 'expired', ...host }
+    if (organization.status !== 'active') return { status: 'suspended', ...host }
+
+    const offer = { email: invite.email, role: toOrganizationRole(invite.role), ...host }
+    if (!account?.email) return { status: 'signedOut', ...offer }
+    return { status: ownsEmail(account, invite.email) ? 'ready' : 'otherAccount', ...offer }
 }
 
 // `account` as the auth server holds it, whose linked addresses count too.

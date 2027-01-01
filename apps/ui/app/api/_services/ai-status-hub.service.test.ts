@@ -16,6 +16,9 @@ vi.mock('@/ee/services/rerunBudget.service', async importOriginal => ({
     ensureCurrentPeriod: vi.fn(async (budget: unknown) => budget),
 }))
 
+const runsOnOrganizationKey = vi.hoisted(() => vi.fn(async (_workspace: { id: number }) => false))
+vi.mock('@/ee/services/organization-workspace-models.service', () => ({ runsOnOrganizationKey }))
+
 const { isAiStatusHubTool, readRerunCredit } = await import('./ai-status-hub.service')
 
 const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 5_000_000, topupMicros: 1_000_000, periodAnchor: '2026-11-01T00:00:00Z', currentPeriodEnd: '2026-12-01T00:00:00Z', paused: false, managed: false, closed: false }
@@ -42,6 +45,15 @@ describe('readRerunCredit', () => {
         vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, managed: true, closed: true })
         expect(await readRerunCredit(7)).toEqual({ credit: null })
         expect(ensureCurrentPeriod).not.toHaveBeenCalled()
+    })
+
+    it('reports the credit of an organization as soon as it pays for one level, and none where a key pays for them all', async () => {
+        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, managed: true })
+        expect((await readRerunCredit(7)).credit).toMatchObject({ remainingMicros: 16_000_000 })
+
+        runsOnOrganizationKey.mockResolvedValueOnce(true)
+        expect(await readRerunCredit(7)).toEqual({ credit: null })
+        expect(runsOnOrganizationKey).toHaveBeenLastCalledWith({ id: 7 })
     })
 
     it('has no credit to report on a build that sells none', async () => {

@@ -1,7 +1,1 @@
-'use client'
-
-import { TeamSkeleton } from '@/ee/components/organization/TeamView'
-
-export default function TeamLoading() {
-    return <TeamSkeleton />
-}
+export { ConsolePageSkeleton as default } from '@/ee/components/organization/frame/states'

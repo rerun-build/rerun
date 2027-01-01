@@ -228,12 +228,7 @@
         "submit": "Trimiteți invitația",
         "linkHint": "Trimiteți acest link către {email}.",
         "copyLink": "Copiați linkul de invitație",
-        "done": "Gata",
-        "roles": {
-            "workspaceAdmin": "Administrează spațiul de lucru și membrii lui",
-            "workspaceMember": "Lucrează cu coworkerii"
-        },
-        "teamPlaceholder": "coleg@companie.ro"
+        "done": "Gata"
     },
     "usage": {
         "empty": "Nimic cheltuit deocamdată"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Echipă",
-        "hint": "Clienții nu îi văd niciodată",
-        "invited": "Invitați",
-        "members": "Membri"
+        "lead": "Colegii de echipă sunt gratuiți, iar clienții nu îi văd niciodată.",
+        "count": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}}{invited, plural, =0 {} one { · # invitată} few { · # invitate} other { · # de persoane invitate}}",
+        "rolesInfo": "Administratorii pot face orice, inclusiv facturarea. Membrii gestionează clienții și spațiile de lucru. Clienții nu văd niciunii: văd doar propriul spațiu de lucru.",
+        "roles": {
+            "owner": {
+                "label": "Administrator",
+                "line": "Totul, inclusiv facturare, brand, domenii și echipă."
+            },
+            "admin": {
+                "label": "Membru",
+                "line": "Gestionează clienții și spațiile lor. Fără facturare, brand, domenii sau echipă."
+            }
+        },
+        "sections": {
+            "owner": "Administratori",
+            "admin": "Membri"
+        },
+        "empty": "Niciun membru încă.",
+        "invite": {
+            "title": "Invitați echipa",
+            "line": "Fiecare invitație pleacă imediat pe e-mail. Au 7 zile să accepte.",
+            "email": "E-mail de serviciu",
+            "placeholder": "coleg@companie.ro",
+            "submit": "Invitați",
+            "invalid": "Introduceți o adresă de e-mail validă.",
+            "own": "E e-mailul dvs. Sunteți deja aici.",
+            "twice": "Acest e-mail este deja în listă.",
+            "sent": "Invitație trimisă la {email}. Au 7 zile să accepte."
+        },
+        "mail": {
+            "subject": "{inviter} v-a invitat în echipa {organization}",
+            "heading": "Alăturați-vă echipei {organization}",
+            "body": "{inviter} v-a adăugat în echipa {organization}. Împreună gestionați spațiile de lucru ale clienților: coworkerii AI, aplicațiile lor și cine le poate folosi.",
+            "button": "Alăturați-vă {organization}",
+            "foot": "Linkul este valabil 7 zile."
+        },
+        "joined": "S-a alăturat {when}",
+        "pending": "{days, plural, =0 {Invitat · expiră azi} one {Invitat · expiră în # zi} few {Invitat · expiră în # zile} other {Invitat · expiră în # de zile}}",
+        "invitedBy": "de {name}",
+        "expired": "Invitație expirată",
+        "resend": "Retrimiteți",
+        "menu": {
+            "label": "Mai multe pentru {name}",
+            "resend": "Retrimiteți invitația",
+            "cancel": "Anulați invitația",
+            "remove": "Scoateți din echipă"
+        },
+        "remove": {
+            "title": "Scoateți pe {name}?",
+            "line": "Pierde accesul la această consolă și la toate spațiile de lucru ale clienților. Cheile create nu mai funcționează.",
+            "confirm": "Scoateți"
+        },
+        "cancel": {
+            "title": "Anulați invitația?",
+            "line": "Linkul trimis la {email} nu mai funcționează.",
+            "confirm": "Anulați invitația",
+            "keep": "Păstrați"
+        },
+        "locks": {
+            "lastAdmin": "Echipa păstrează cel puțin un administrator.",
+            "self": "Alt administrator vă poate schimba rolul."
+        },
+        "memberNote": {
+            "title": "Doar administratorii pot invita.",
+            "line": "Întrebați pe {admins}."
+        },
+        "done": {
+            "resent": "Invitație retrimisă la {email}. Cele 7 zile reîncep.",
+            "removed": "{name} a fost scos din echipă.",
+            "cancelled": "Invitația pentru {email} a fost anulată.",
+            "owner": "{name} este acum Administrator.",
+            "admin": "{name} este acum Membru."
+        }
     },
     "brand": {
         "title": "Brand",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Gestionați din cod spațiile de lucru ale clienților",
         "reference": "Referința API",
-        "connect": {
-            "title": "Conectare",
-            "rest": "API REST",
-            "mcp": "Server MCP",
-            "claudeCode": "Claude Code",
-            "curl": "Prima cerere",
-            "copyRest": "Copiați adresa API-ului REST",
-            "copyMcp": "Copiați adresa serverului MCP",
-            "copyClaudeCode": "Copiați comanda Claude Code",
-            "copyCurl": "Copiați comanda curl"
-        },
         "keys": {
-            "title": "Chei",
-            "create": "Creați o cheie",
-            "empty": "Nicio cheie încă. Creați una pentru a apela API-ul.",
+            "title": "Chei API",
+            "empty": "Nicio cheie încă. Conectarea unei aplicații AI adaugă una aici.",
             "access": {
                 "read": "Doar citire",
                 "write": "Citire și scriere"
             },
-            "createdBy": "Creată de {email}",
-            "lastUsed": "Folosită {time}",
-            "neverUsed": "Nefolosită niciodată",
-            "expires": "Expiră pe {date}",
-            "noExpiry": "Fără expirare",
-            "revoke": "Revocați {name}",
+            "neverUsed": "nefolosită",
+            "expires": "expiră {date}",
+            "revoke": "Revocați",
             "revokeConfirm": {
                 "title": "Revocați {name}?",
                 "description": "Tot ce apelează API-ul cu această cheie încetează imediat să funcționeze.",
                 "confirm": "Revocați"
-            }
+            },
+            "line": "Pentru propriul cod. Aplicațiile care se conectează își adaugă aici cheia.",
+            "count": "{count} din {max}",
+            "from": {
+                "mcp": "Conectată din {app}",
+                "agent_setup": "Din promptul de configurare",
+                "console": "Creată în consolă"
+            },
+            "by": "de {name}",
+            "used": "folosită {when}",
+            "expiresSoon": "{days, plural, =0 {expiră azi} one {expiră în # zi} few {expiră în # zile} other {expiră în # de zile}}",
+            "revokeNamed": "Revocați {name}",
+            "revoked": "{name} revocată."
         },
         "dialog": {
             "title": "Creați o cheie",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Copiați comanda Claude Code",
                 "done": "Gata"
             }
+        },
+        "lead": "Gestionați spațiile de lucru ale clienților din Claude, ChatGPT, T3 Code, OpenClaw, Hermes sau propriul cod.",
+        "summary": "{total, plural, =0 {Nimic conectat încă} one {{apps, plural, =0 {} one {# aplicație conectată · } few {# aplicații conectate · } other {# de aplicații conectate · }}{total, plural, one {# cheie} few {# chei} other {# de chei}}} few {{apps, plural, =0 {} one {# aplicație conectată · } few {# aplicații conectate · } other {# de aplicații conectate · }}{total, plural, one {# cheie} few {# chei} other {# de chei}}} other {{apps, plural, =0 {} one {# aplicație conectată · } few {# aplicații conectate · } other {# de aplicații conectate · }}{total, plural, one {# cheie} few {# chei} other {# de chei}}}}",
+        "runFrom": {
+            "title": "De unde veți conduce consola?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw și Hermes se conectează prin autentificare în cont. Doar codul propriu are nevoie de cheie.",
+            "info": "Aplicația AI lucrează în consolă cu drepturile dumneavoastră: poate crea clienți, acorda credit și invita colegi. Fiecare conectare adaugă o cheie mai jos. Revocați-o pentru deconectare.",
+            "pick": "De unde conduceți consola",
+            "code": "Codul dvs.",
+            "copyAddress": "Copiați adresa conectorului",
+            "copyCommand": "Copiați comanda",
+            "steps": {
+                "claude": {
+                    "one": "Copiați această adresă",
+                    "two": "În Claude, deschideți Settings, apoi Connectors",
+                    "three": "Adăugați un conector personalizat și lipiți-o",
+                    "four": "Conectați-vă, alegeți {brand} și Read and write, apoi Allow"
+                },
+                "chatgpt": {
+                    "one": "Copiați această adresă",
+                    "two": "Pe chatgpt.com, deschideți Plugins",
+                    "three": "Faceți clic pe +, apoi Add custom MCP server și lipiți-o",
+                    "four": "Conectați-vă, alegeți {brand} și Read and write, apoi Allow"
+                },
+                "t3code": {
+                    "one": "Copiați această adresă",
+                    "two": "În T3 Code, deschideți Settings > Tools și adăugați un server cu ea",
+                    "three": "Porniți o sesiune și apăsați Sign in pe notificare",
+                    "four": "Permiteți accesul, apoi cereți-i să creeze un client"
+                },
+                "openclaw": {
+                    "one": "Rulați prima comandă în terminal. Adaugă consola în OpenClaw.",
+                    "two": "Rulați a doua. Browserul se deschide pe pagina de conectare {brand}.",
+                    "three": "Conectați-vă, alegeți {brand} și Read and write, apoi Allow.",
+                    "four": "Așteptați până când pagina spune You're connected."
+                },
+                "hermes": {
+                    "one": "Rulați comanda în terminal.",
+                    "two": "Browserul se deschide. Dacă nu, deschideți linkul afișat de Hermes.",
+                    "three": "Conectați-vă, alegeți {brand} și Read and write, apoi Allow. Reveniți în Hermes."
+                }
+            },
+            "chatgptPlan": "Necesită ChatGPT Business, Enterprise sau Edu, pe web. Pe Business, un administrator al spațiului poate fi nevoit să îl adauge.",
+            "addConsole": "Adăugați consola",
+            "signIn": "Conectați-vă",
+            "base": "Adresa de bază",
+            "firstRequest": "Prima cerere",
+            "copyBase": "Copiați adresa REST API",
+            "copyCurl": "Copiați comanda curl",
+            "needsKey": "Apelurile au nevoie de o cheie. Creați una și se completează automat.",
+            "createKey": "Creați o cheie",
+            "keyFilled": "Cheie completată. Copiați comanda acum: cheia nu mai este afișată.",
+            "codeKeyName": "Codul dvs.",
+            "prompt": "Sau lipiți un prompt în aplicația AI ori agentul de cod. Adaugă brandul, domeniul și echipa.",
+            "copyPrompt": "Copiați promptul",
+            "promptCopied": "Copiat",
+            "memberTitle": "Doar administratorii pot conecta o aplicație AI sau crea o cheie."
+        },
+        "developers": {
+            "title": "Pentru dezvoltatori",
+            "line": "Pentru backend, Zapier sau n8n. Clienți, credit, brand, domenii și echipă: un apel fiecare.",
+            "info": "REST API și serverul MCP fac același lucru. Apelurile folosesc o cheie în antetul Authorization.",
+            "empty": "Niciun webhook încă.",
+            "add": "Webhook nou",
+            "events": "{count, plural, one {# eveniment} few {# evenimente} other {# de evenimente}}",
+            "delete": "Ștergeți {name}",
+            "deleted": "{name} șters.",
+            "deleteConfirm": {
+                "title": "Ștergeți {name}?",
+                "line": "Nu se mai trimite nimic la URL.",
+                "confirm": "Ștergeți"
+            },
+            "dialog": {
+                "description": "{brand} trimite evenimentele alese la URL-ul dumneavoastră.",
+                "clientEvents": "În spațiile de lucru ale clienților",
+                "setupEvents": "La crearea unui client",
+                "ready": "Spațiul de lucru e gata",
+                "setupFailed": "Spațiul de lucru nu a putut fi configurat"
+            },
+            "created": {
+                "title": "Copiați secretul de semnare",
+                "description": "Nu va mai fi afișat",
+                "warning": "Serverul verifică fiecare apel cu el. După închiderea ferestrei, nimeni nu îl mai poate citi.",
+                "secret": "Secret de semnare",
+                "copySecret": "Copiați secretul de semnare",
+                "done": "Gata"
+            },
+            "webhooks": "Webhookuri",
+            "webhooksLine": "Evenimentele alese, din fiecare spațiu de lucru client, trimise semnate la URL-ul dumneavoastră. Cel mult {max, plural, one {# webhook} few {# webhookuri} other {# de webhookuri}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Invitație în echipă",
-        "title": "Sunteți invitat în echipa {organization}",
-        "signIn": "Conectați-vă sau creați-vă contul cu {email} ca să vă alăturați.",
-        "expired": "Această invitație a expirat. Cereți unui proprietar al echipei să trimită una nouă.",
-        "failed": "Nu v-ați putut alătura echipei"
+        "title": "Alăturați-vă {organization}",
+        "signIn": "Conectați-vă sau creați contul cu {email} pentru a vă alătura.",
+        "expired": "{known, select, yes {Invitația a expirat. Rugați pe {inviter} să trimită alta.} other {Invitația a expirat. Rugați un administrator al echipei să trimită alta.}}",
+        "failed": {
+            "title": "Nu v-ați putut alătura echipei",
+            "line": "{known, select, yes {Invitația este încă valabilă. Încercați din nou imediat sau întrebați pe {inviter} dacă eșuează în continuare.} other {Invitația este încă valabilă. Încercați din nou imediat sau întrebați un administrator al echipei dacă eșuează în continuare.}}",
+            "again": "Reîncercați"
+        },
+        "invitedBy": "{inviter} v-a invitat",
+        "as": {
+            "owner": "Vă alăturați ca Administrator.",
+            "admin": "Vă alăturați ca Membru."
+        },
+        "otherAccount": "Invitația este pentru {email}. Conectați-vă cu acea adresă pentru a vă alătura.",
+        "used": {
+            "title": "Invitația nu mai este valabilă",
+            "line": "{known, select, yes {A fost deja folosită sau anulată. Dacă v-ați alăturat cu ea, conectați-vă cu acel cont. Altfel, cereți-i lui {inviter} una nouă.} other {A fost deja folosită sau anulată. Dacă v-ați alăturat cu ea, conectați-vă cu acel cont. Altfel, cereți una nouă unui administrator al echipei.}}"
+        },
+        "suspended": {
+            "title": "{organization} nu poate adăuga persoane acum",
+            "line": "{known, select, yes {Rugați pe {inviter} să încerce mai târziu.} other {Rugați un administrator al echipei să încerce mai târziu.}}"
+        },
+        "joined": {
+            "title": "V-ați alăturat echipei {organization}",
+            "owner": "Puteți configura brandul, domeniul, facturarea și echipa.",
+            "admin": "Administratorii se ocupă de brand, domeniu și facturare."
+        }
     },
     "alerts": {
         "outOfCredit": "Fără credit, coworkerii sunt în pauză",

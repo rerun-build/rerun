@@ -228,12 +228,7 @@
         "submit": "招待を送信",
         "linkHint": "このリンクを{email}に送ってください。",
         "copyLink": "招待リンクをコピー",
-        "done": "完了",
-        "roles": {
-            "workspaceAdmin": "ワークスペースとメンバーを管理します",
-            "workspaceMember": "コワーカーと一緒に作業します"
-        },
-        "teamPlaceholder": "colleague@company.com"
+        "done": "完了"
     },
     "usage": {
         "empty": "まだ使用していません"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "チーム",
-        "hint": "クライアントには表示されません",
-        "invited": "招待済み",
-        "members": "メンバー"
+        "lead": "チームメンバーは無料で、クライアントには表示されません。",
+        "count": "{people, plural, other {#人}}{invited, plural, =0 {} other { · 招待中#人}}",
+        "rolesInfo": "管理者は請求を含むすべての操作ができます。メンバーはクライアントとそのワークスペースを運営します。クライアントはどちらも見られず、自分のワークスペースのみ見られます。",
+        "roles": {
+            "owner": {
+                "label": "管理者",
+                "line": "請求、ブランド、ドメイン、チームを含むすべて。"
+            },
+            "admin": {
+                "label": "メンバー",
+                "line": "クライアントとワークスペースを運営。請求、ブランド、ドメイン、チームは対象外。"
+            }
+        },
+        "sections": {
+            "owner": "管理者",
+            "admin": "メンバー"
+        },
+        "empty": "メンバーはまだいません。",
+        "invite": {
+            "title": "チームを招待",
+            "line": "招待はすぐにメールで送られます。承諾期限は7日間です。",
+            "email": "仕事用メール",
+            "placeholder": "teammate@company.com",
+            "submit": "招待",
+            "invalid": "有効なメールアドレスを入力してください。",
+            "own": "ご自身のメールです。すでに参加しています。",
+            "twice": "このメールはすでにリストにあります。",
+            "sent": "{email}に招待を送りました。承諾期限は7日間です。"
+        },
+        "mail": {
+            "subject": "{inviter}さんが{organization}チームに招待しています",
+            "heading": "{organization}チームに参加",
+            "body": "{inviter}さんがあなたを{organization}チームに追加しました。クライアントのワークスペース（AIコワーカー、アプリ、利用者）を一緒に運営します。",
+            "button": "{organization}に参加",
+            "foot": "このリンクは7日間有効です。"
+        },
+        "joined": "{when}に参加",
+        "pending": "{days, plural, =0 {招待中 · 今日期限切れ} other {招待中 · #日後に期限切れ}}",
+        "invitedBy": "招待者：{name}",
+        "expired": "招待の期限切れ",
+        "resend": "再送",
+        "menu": {
+            "label": "{name}のその他の操作",
+            "resend": "招待を再送",
+            "cancel": "招待を取り消す",
+            "remove": "チームから削除"
+        },
+        "remove": {
+            "title": "{name}さんを削除しますか？",
+            "line": "このコンソールとすべてのクライアントワークスペースにアクセスできなくなります。作成したキーは無効になります。",
+            "confirm": "削除"
+        },
+        "cancel": {
+            "title": "招待を取り消しますか？",
+            "line": "{email}に送ったリンクは無効になります。",
+            "confirm": "招待を取り消す",
+            "keep": "保持"
+        },
+        "locks": {
+            "lastAdmin": "チームには管理者が1人以上残ります。",
+            "self": "ロールは別の管理者が変更できます。"
+        },
+        "memberNote": {
+            "title": "招待できるのは管理者のみです。",
+            "line": "{admins}に依頼してください。"
+        },
+        "done": {
+            "resent": "{email}に招待を再送しました。7日間の期限が更新されます。",
+            "removed": "{name}さんをチームから削除しました。",
+            "cancelled": "{email}への招待を取り消しました。",
+            "owner": "{name}さんは管理者になりました。",
+            "admin": "{name}さんはメンバーになりました。"
+        }
     },
     "brand": {
         "title": "ブランド",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "クライアントのワークスペースをコードから操作",
         "reference": "APIリファレンス",
-        "connect": {
-            "title": "接続",
-            "rest": "REST API",
-            "mcp": "MCPサーバー",
-            "claudeCode": "Claude Code",
-            "curl": "最初のリクエスト",
-            "copyRest": "REST APIのアドレスをコピー",
-            "copyMcp": "MCPサーバーのアドレスをコピー",
-            "copyClaudeCode": "Claude Codeのコマンドをコピー",
-            "copyCurl": "curlコマンドをコピー"
-        },
         "keys": {
-            "title": "キー",
-            "create": "キーを作成",
-            "empty": "キーはまだありません。APIを呼び出すにはキーを作成してください。",
+            "title": "APIキー",
+            "empty": "キーはまだありません。AIアプリを接続するとここに追加されます。",
             "access": {
                 "read": "読み取り専用",
                 "write": "読み取りと書き込み"
             },
-            "createdBy": "作成者：{email}",
-            "lastUsed": "{time}に使用",
             "neverUsed": "未使用",
-            "expires": "有効期限：{date}",
-            "noExpiry": "有効期限なし",
-            "revoke": "{name}を取り消す",
+            "expires": "{date}に期限切れ",
+            "revoke": "取り消す",
             "revokeConfirm": {
                 "title": "{name}を取り消しますか？",
                 "description": "このキーでAPIを呼び出しているものは、すぐに動かなくなります。",
                 "confirm": "取り消す"
-            }
+            },
+            "line": "独自コード用です。サインインするアプリはここに専用キーを追加します。",
+            "count": "{count} / {max}",
+            "from": {
+                "mcp": "{app}から接続",
+                "agent_setup": "セットアッププロンプトから",
+                "console": "コンソールで作成"
+            },
+            "by": "作成者：{name}",
+            "used": "{when}に使用",
+            "expiresSoon": "{days, plural, =0 {今日期限切れ} other {#日後に期限切れ}}",
+            "revokeNamed": "{name}を取り消す",
+            "revoked": "{name}を取り消しました。"
         },
         "dialog": {
             "title": "キーを作成",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Claude Codeのコマンドをコピー",
                 "done": "完了"
             }
+        },
+        "lead": "Claude、ChatGPT、T3 Code、OpenClaw、Hermes、または独自コードからクライアントのワークスペースを運営します。",
+        "summary": "{total, plural, =0 {接続はまだありません} other {{apps, plural, =0 {} other {接続アプリ#件 · }}{total, plural, other {キー#件}}}}",
+        "runFrom": {
+            "title": "コンソールをどこから操作しますか？",
+            "line": "Claude、ChatGPT、T3 Code、OpenClaw、Hermesはサインインで接続します。キーが必要なのは独自コードのみです。",
+            "info": "AIアプリはあなたの権限でコンソールを操作し、クライアントの作成、クレジットの付与、チームメイトの招待ができます。接続ごとに下にキーが追加されます。取り消すと切断されます。",
+            "pick": "コンソールの操作元",
+            "code": "独自コード",
+            "copyAddress": "コネクタのアドレスをコピー",
+            "copyCommand": "コマンドをコピー",
+            "steps": {
+                "claude": {
+                    "one": "このアドレスをコピー",
+                    "two": "Claudeで設定を開き、Connectorsに進む",
+                    "three": "カスタムコネクタを追加して貼り付ける",
+                    "four": "サインインし、{brand}とRead and writeを選んでAllowを押す"
+                },
+                "chatgpt": {
+                    "one": "このアドレスをコピー",
+                    "two": "chatgpt.comでPluginsを開く",
+                    "three": "+、Add custom MCP serverの順に押して貼り付ける",
+                    "four": "サインインし、{brand}とRead and writeを選んでAllowを押す"
+                },
+                "t3code": {
+                    "one": "このアドレスをコピー",
+                    "two": "T3 CodeでSettings > Toolsを開き、このアドレスでサーバーを追加",
+                    "three": "セッションを開始し、通知のSign inを押す",
+                    "four": "アクセスを許可し、クライアントの作成を依頼する"
+                },
+                "openclaw": {
+                    "one": "ターミナルで最初のコマンドを実行します。コンソールがOpenClawに追加されます。",
+                    "two": "2つ目を実行します。ブラウザで{brand}のサインインページが開きます。",
+                    "three": "サインインし、{brand}とRead and writeを選んでAllowを押します。",
+                    "four": "You're connectedと表示されるまで待ちます。"
+                },
+                "hermes": {
+                    "one": "ターミナルでコマンドを実行します。",
+                    "two": "ブラウザが開きます。開かない場合は、Hermesが表示するリンクを開いてください。",
+                    "three": "サインインし、{brand}とRead and writeを選んでAllowを押します。その後Hermesに戻ります。"
+                }
+            },
+            "chatgptPlan": "Web版のChatGPT Business、Enterprise、Eduが必要です。Businessではワークスペース管理者の追加が必要な場合があります。",
+            "addConsole": "コンソールを追加",
+            "signIn": "サインイン",
+            "base": "ベースアドレス",
+            "firstRequest": "最初のリクエスト",
+            "copyBase": "REST APIのアドレスをコピー",
+            "copyCurl": "curlコマンドをコピー",
+            "needsKey": "呼び出しにはキーが必要です。作成すると自動で入力されます。",
+            "createKey": "キーを作成",
+            "keyFilled": "キーを入力しました。今すぐコマンドをコピーしてください。キーは再表示されません。",
+            "codeKeyName": "独自コード",
+            "prompt": "またはプロンプトをAIアプリかコーディングエージェントに貼り付けます。ブランド、ドメイン、チームが追加されます。",
+            "copyPrompt": "プロンプトをコピー",
+            "promptCopied": "コピーしました",
+            "memberTitle": "AIアプリの接続やキーの作成ができるのは管理者のみです。"
+        },
+        "developers": {
+            "title": "開発者向け",
+            "line": "バックエンド、Zapier、n8n向け。クライアント、クレジット、ブランド、ドメイン、チームをそれぞれ1回の呼び出しで操作できます。",
+            "info": "REST APIとMCPサーバーは同じことができます。呼び出しにはAuthorizationヘッダーのキーを使います。",
+            "empty": "Webhookはまだありません。",
+            "add": "新しいWebhook",
+            "events": "{count, plural, other {#件のイベント}}",
+            "delete": "{name}を削除",
+            "deleted": "{name}を削除しました。",
+            "deleteConfirm": {
+                "title": "{name}を削除しますか？",
+                "line": "今後このURLには何も送信されません。",
+                "confirm": "削除"
+            },
+            "dialog": {
+                "description": "{brand}は選択したイベントをURLに送信します。",
+                "clientEvents": "クライアントのワークスペース内",
+                "setupEvents": "クライアント作成時",
+                "ready": "ワークスペースの準備完了",
+                "setupFailed": "ワークスペースの設定失敗"
+            },
+            "created": {
+                "title": "署名シークレットをコピー",
+                "description": "再表示されません",
+                "warning": "サーバーはこれで各呼び出しを確認します。このウィンドウを閉じると、誰も再表示できません。",
+                "secret": "署名シークレット",
+                "copySecret": "署名シークレットをコピー",
+                "done": "完了"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "選択したイベントを、すべてのクライアントワークスペースから署名付きでURLに送信します。最大{max, plural, other {#件のWebhook}}。"
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "チームへの招待",
-        "title": "{organization}のチームに招待されています",
-        "signIn": "参加するには、{email}でサインインするかアカウントを作成してください。",
-        "expired": "この招待は期限切れです。チームのオーナーに新しい招待を依頼してください。",
-        "failed": "チームに参加できませんでした"
+        "title": "{organization}に参加",
+        "signIn": "{email}でサインインまたはアカウントを作成して参加してください。",
+        "expired": "{known, select, yes {この招待は期限切れです。{inviter}さんに再送を依頼してください。} other {この招待は期限切れです。チームの管理者に再送を依頼してください。}}",
+        "failed": {
+            "title": "チームに参加できませんでした",
+            "line": "{known, select, yes {招待はまだ有効です。少し待って再試行し、失敗が続く場合は{inviter}さんに連絡してください。} other {招待はまだ有効です。少し待って再試行し、失敗が続く場合はチームの管理者に連絡してください。}}",
+            "again": "再試行"
+        },
+        "invitedBy": "{inviter}さんからの招待",
+        "as": {
+            "owner": "管理者として参加します。",
+            "admin": "メンバーとして参加します。"
+        },
+        "otherAccount": "この招待は{email}宛です。そのアドレスでサインインして参加してください。",
+        "used": {
+            "title": "この招待は無効です",
+            "line": "{known, select, yes {使用済みか取り消されています。この招待で参加済みなら、そのアカウントでサインインしてください。そうでなければ{inviter}さんに再送を依頼してください。} other {使用済みか取り消されています。この招待で参加済みなら、そのアカウントでサインインしてください。そうでなければチームの管理者に再送を依頼してください。}}"
+        },
+        "suspended": {
+            "title": "{organization}は現在メンバーを追加できません",
+            "line": "{known, select, yes {{inviter}さんに後でもう一度試すよう依頼してください。} other {チームの管理者に後でもう一度試すよう依頼してください。}}"
+        },
+        "joined": {
+            "title": "{organization}チームに参加しました",
+            "owner": "ブランド、ドメイン、請求、チームを設定できます。",
+            "admin": "ブランド、ドメイン、請求は管理者が担当します。"
+        }
     },
     "alerts": {
         "outOfCredit": "クレジット切れ、コワーカーは一時停止中",

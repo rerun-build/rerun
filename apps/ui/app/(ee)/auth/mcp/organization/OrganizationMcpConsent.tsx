@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import type { OrganizationApiAccess } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -43,7 +44,11 @@ export function OrganizationMcpConsent({ authorization, client, host, denyUrl, a
                     />
                 </div>
             }
-            onAllow={organizationId => approveOrganizationMcpAuthorization(authorization, organizationId, access)}
+            onAllow={async organizationId => {
+                const approval = await approveOrganizationMcpAuthorization(authorization, organizationId, access)
+                if (approval.ok) track('org_api_key_created', { from: 'oauth', access, expiry: 'never' })
+                return approval
+            }}
         />
     )
 }

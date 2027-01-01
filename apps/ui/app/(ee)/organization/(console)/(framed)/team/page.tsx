@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { TeamScreen } from '@/ee/components/organization/TeamScreen'
+import { TeamScreen } from '@/ee/components/organization/team/TeamScreen'
 import { openConsole } from '@/ee/lib/organizations/console.server'
 import { listOrganizationTeam } from '@/ee/services/organization-team.service'
 

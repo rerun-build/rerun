@@ -228,12 +228,7 @@
         "submit": "Kirim undangan",
         "linkHint": "Kirim link ini ke {email}.",
         "copyLink": "Salin link undangan",
-        "done": "Selesai",
-        "roles": {
-            "workspaceAdmin": "Mengelola workspace dan anggotanya",
-            "workspaceMember": "Bekerja dengan coworker"
-        },
-        "teamPlaceholder": "rekan@perusahaan.com"
+        "done": "Selesai"
     },
     "usage": {
         "empty": "Belum ada pemakaian"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Tim",
-        "hint": "Klien tidak melihat mereka",
-        "invited": "Diundang",
-        "members": "Anggota"
+        "lead": "Rekan tim gratis, dan klien tidak pernah melihat mereka.",
+        "count": "{people, plural, other {# orang}}{invited, plural, =0 {} other { · # diundang}}",
+        "rolesInfo": "Admin dapat melakukan segalanya, termasuk penagihan. Anggota mengelola klien dan workspace mereka. Klien tidak melihat keduanya: mereka hanya melihat workspace sendiri.",
+        "roles": {
+            "owner": {
+                "label": "Admin",
+                "line": "Semuanya, termasuk penagihan, merek, domain, dan tim."
+            },
+            "admin": {
+                "label": "Anggota",
+                "line": "Mengelola klien dan workspace mereka. Tanpa penagihan, merek, domain, atau tim."
+            }
+        },
+        "sections": {
+            "owner": "Admin",
+            "admin": "Anggota"
+        },
+        "empty": "Belum ada anggota.",
+        "invite": {
+            "title": "Undang tim Anda",
+            "line": "Tiap undangan langsung dikirim lewat email. Mereka punya 7 hari untuk menerima.",
+            "email": "Email kerja",
+            "placeholder": "rekan@perusahaan.com",
+            "submit": "Undang",
+            "invalid": "Masukkan alamat email yang valid.",
+            "own": "Itu email Anda. Anda sudah bergabung.",
+            "twice": "Email ini sudah ada di daftar.",
+            "sent": "Undangan dikirim ke {email}. Mereka punya 7 hari untuk menerima."
+        },
+        "mail": {
+            "subject": "{inviter} mengundang Anda ke tim {organization}",
+            "heading": "Gabung tim {organization}",
+            "body": "{inviter} menambahkan Anda ke tim {organization}. Bersama-sama Anda mengelola workspace klien: coworker AI, aplikasi, dan siapa yang dapat memakainya.",
+            "button": "Gabung {organization}",
+            "foot": "Link ini berlaku 7 hari."
+        },
+        "joined": "Bergabung {when}",
+        "pending": "{days, plural, =0 {Diundang · kedaluwarsa hari ini} other {Diundang · kedaluwarsa dalam # hari}}",
+        "invitedBy": "oleh {name}",
+        "expired": "Undangan kedaluwarsa",
+        "resend": "Kirim ulang",
+        "menu": {
+            "label": "Lainnya untuk {name}",
+            "resend": "Kirim ulang undangan",
+            "cancel": "Batalkan undangan",
+            "remove": "Keluarkan dari tim"
+        },
+        "remove": {
+            "title": "Keluarkan {name}?",
+            "line": "Akses ke konsol ini dan ke semua workspace klien hilang. Kunci yang dibuatnya berhenti berfungsi.",
+            "confirm": "Keluarkan"
+        },
+        "cancel": {
+            "title": "Batalkan undangan?",
+            "line": "Link yang dikirim ke {email} berhenti berfungsi.",
+            "confirm": "Batalkan undangan",
+            "keep": "Pertahankan"
+        },
+        "locks": {
+            "lastAdmin": "Tim Anda selalu punya minimal satu admin.",
+            "self": "Admin lain dapat mengubah peran Anda."
+        },
+        "memberNote": {
+            "title": "Hanya admin yang dapat mengundang.",
+            "line": "Minta {admins}."
+        },
+        "done": {
+            "resent": "Undangan dikirim ulang ke {email}. Hitungan 7 hari dimulai lagi.",
+            "removed": "{name} dikeluarkan dari tim.",
+            "cancelled": "Undangan ke {email} dibatalkan.",
+            "owner": "{name} sekarang Admin.",
+            "admin": "{name} sekarang Anggota."
+        }
     },
     "brand": {
         "title": "Merek",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Jalankan workspace klien lewat kode",
         "reference": "Referensi API",
-        "connect": {
-            "title": "Hubungkan",
-            "rest": "REST API",
-            "mcp": "Server MCP",
-            "claudeCode": "Claude Code",
-            "curl": "Permintaan pertama",
-            "copyRest": "Salin alamat REST API",
-            "copyMcp": "Salin alamat server MCP",
-            "copyClaudeCode": "Salin perintah Claude Code",
-            "copyCurl": "Salin perintah curl"
-        },
         "keys": {
-            "title": "Kunci",
-            "create": "Buat kunci",
-            "empty": "Belum ada kunci. Buat satu untuk memanggil API.",
+            "title": "Kunci API",
+            "empty": "Belum ada kunci. Hubungkan aplikasi AI.",
             "access": {
                 "read": "Hanya baca",
                 "write": "Baca dan tulis"
             },
-            "createdBy": "Dibuat oleh {email}",
-            "lastUsed": "Dipakai {time}",
-            "neverUsed": "Belum pernah dipakai",
-            "expires": "Berakhir {date}",
-            "noExpiry": "Tanpa kedaluwarsa",
-            "revoke": "Cabut {name}",
+            "neverUsed": "belum pernah dipakai",
+            "expires": "kedaluwarsa {date}",
+            "revoke": "Cabut",
             "revokeConfirm": {
                 "title": "Cabut {name}?",
                 "description": "Apa pun yang memanggil API dengan kunci ini langsung berhenti berfungsi.",
                 "confirm": "Cabut"
-            }
+            },
+            "line": "Untuk kode Anda sendiri. Aplikasi yang masuk menambahkan kuncinya di sini.",
+            "count": "{count} dari {max}",
+            "from": {
+                "mcp": "Terhubung dari {app}",
+                "agent_setup": "Dari prompt penyiapan",
+                "console": "Dibuat di konsol"
+            },
+            "by": "oleh {name}",
+            "used": "dipakai {when}",
+            "expiresSoon": "{days, plural, =0 {kedaluwarsa hari ini} other {kedaluwarsa dalam # hari}}",
+            "revokeNamed": "Cabut {name}",
+            "revoked": "{name} dicabut."
         },
         "dialog": {
             "title": "Buat kunci",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Salin perintah Claude Code",
                 "done": "Selesai"
             }
+        },
+        "lead": "Jalankan workspace klien dari Claude, ChatGPT, T3 Code, OpenClaw, Hermes, atau kode Anda sendiri.",
+        "summary": "{total, plural, =0 {Belum ada yang terhubung} other {{apps, plural, =0 {} other {# aplikasi terhubung · }}{total, plural, other {# kunci}}}}",
+        "runFrom": {
+            "title": "Dari mana Anda menjalankan konsol?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw, dan Hermes terhubung dengan masuk. Hanya kode Anda sendiri yang perlu kunci.",
+            "info": "Aplikasi AI Anda bekerja di konsol dengan hak Anda: bisa membuat klien, memberi kredit, dan mengundang rekan tim. Tiap koneksi menambahkan kunci di bawah. Cabut untuk memutusnya.",
+            "pick": "Tempat menjalankan konsol",
+            "code": "Kode Anda",
+            "copyAddress": "Salin alamat konektor",
+            "copyCommand": "Salin perintah",
+            "steps": {
+                "claude": {
+                    "one": "Salin alamat ini",
+                    "two": "Di Claude, buka Settings, lalu Connectors",
+                    "three": "Tambahkan konektor kustom dan tempelkan",
+                    "four": "Masuk, pilih {brand} dan Read and write, lalu Allow"
+                },
+                "chatgpt": {
+                    "one": "Salin alamat ini",
+                    "two": "Di chatgpt.com, buka Plugins",
+                    "three": "Klik +, lalu Add custom MCP server, dan tempelkan",
+                    "four": "Masuk, pilih {brand} dan Read and write, lalu Allow"
+                },
+                "t3code": {
+                    "one": "Salin alamat ini",
+                    "two": "Di T3 Code, buka Settings > Tools dan tambahkan server dengannya",
+                    "three": "Mulai sesi dan klik Sign in di pemberitahuan",
+                    "four": "Izinkan akses, lalu minta membuat klien"
+                },
+                "openclaw": {
+                    "one": "Jalankan perintah pertama di terminal. Konsol Anda ditambahkan ke OpenClaw.",
+                    "two": "Jalankan yang kedua. Browser terbuka di halaman masuk {brand}.",
+                    "three": "Masuk, pilih {brand} dan Read and write, lalu Allow.",
+                    "four": "Tunggu sampai halaman menyatakan You're connected."
+                },
+                "hermes": {
+                    "one": "Jalankan perintah di terminal.",
+                    "two": "Browser terbuka. Jika tidak, buka link yang ditampilkan Hermes.",
+                    "three": "Masuk, pilih {brand} dan Read and write, lalu Allow. Lalu kembali ke Hermes."
+                }
+            },
+            "chatgptPlan": "Perlu ChatGPT Business, Enterprise, atau Edu, di web. Di Business, admin workspace mungkin harus menambahkannya.",
+            "addConsole": "Tambahkan konsol Anda",
+            "signIn": "Masuk",
+            "base": "Alamat dasar",
+            "firstRequest": "Permintaan pertama",
+            "copyBase": "Salin alamat REST API",
+            "copyCurl": "Salin perintah curl",
+            "needsKey": "Panggilan Anda perlu kunci. Buat satu dan akan terisi otomatis.",
+            "createKey": "Buat kunci",
+            "keyFilled": "Kunci terisi. Salin perintah sekarang: kunci tidak ditampilkan lagi.",
+            "codeKeyName": "Kode Anda",
+            "prompt": "Atau tempel satu prompt ke aplikasi AI atau coding agent. Prompt itu menambahkan merek, domain, dan tim Anda.",
+            "copyPrompt": "Salin prompt",
+            "promptCopied": "Disalin",
+            "memberTitle": "Hanya admin yang dapat menghubungkan aplikasi AI atau membuat kunci."
+        },
+        "developers": {
+            "title": "Untuk developer",
+            "line": "Untuk backend, Zapier, atau n8n. Klien, kredit, merek, domain, dan tim: masing-masing satu panggilan.",
+            "info": "REST API dan server MCP melakukan hal yang sama. Panggilan memakai kunci di header Authorization.",
+            "empty": "Belum ada webhook.",
+            "add": "Webhook baru",
+            "events": "{count, plural, other {# peristiwa}}",
+            "delete": "Hapus {name}",
+            "deleted": "{name} dihapus.",
+            "deleteConfirm": {
+                "title": "Hapus {name}?",
+                "line": "Tidak ada lagi yang dikirim ke URL-nya.",
+                "confirm": "Hapus"
+            },
+            "dialog": {
+                "description": "{brand} mengirim peristiwa yang Anda pilih ke URL Anda.",
+                "clientEvents": "Di workspace klien",
+                "setupEvents": "Saat Anda membuat klien",
+                "ready": "Workspace-nya siap",
+                "setupFailed": "Workspace-nya tidak dapat disiapkan"
+            },
+            "created": {
+                "title": "Salin rahasia penandatanganan",
+                "description": "Tidak akan ditampilkan lagi",
+                "warning": "Server Anda memeriksa tiap panggilan dengannya. Setelah jendela ini ditutup, tidak ada yang bisa membacanya lagi.",
+                "secret": "Rahasia penandatanganan",
+                "copySecret": "Salin rahasia penandatanganan",
+                "done": "Selesai"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "Peristiwa pilihan Anda, di semua workspace klien, dikirim ke URL Anda dan ditandatangani. Maksimal {max, plural, other {# webhook}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Undangan Tim",
-        "title": "Anda diundang ke tim {organization}",
+        "title": "Gabung {organization}",
         "signIn": "Masuk atau buat akun dengan {email} untuk bergabung.",
-        "expired": "Undangan ini kedaluwarsa. Minta pemilik tim mengirim yang baru.",
-        "failed": "Tidak dapat bergabung dengan tim"
+        "expired": "{known, select, yes {Undangan ini kedaluwarsa. Minta {inviter} mengirim yang baru.} other {Undangan ini kedaluwarsa. Minta admin tim mengirim yang baru.}}",
+        "failed": {
+            "title": "Tidak dapat bergabung dengan tim",
+            "line": "{known, select, yes {Undangan Anda masih berlaku. Coba lagi sebentar, atau hubungi {inviter} jika terus gagal.} other {Undangan Anda masih berlaku. Coba lagi sebentar, atau hubungi admin tim jika terus gagal.}}",
+            "again": "Coba lagi"
+        },
+        "invitedBy": "{inviter} mengundang Anda",
+        "as": {
+            "owner": "Anda bergabung sebagai Admin.",
+            "admin": "Anda bergabung sebagai Anggota."
+        },
+        "otherAccount": "Undangan ini untuk {email}. Masuk dengan alamat itu untuk bergabung.",
+        "used": {
+            "title": "Undangan ini sudah tidak berlaku",
+            "line": "{known, select, yes {Undangan sudah dipakai atau dibatalkan. Jika Anda bergabung dengannya, masuk dengan akun itu. Jika tidak, minta yang baru ke {inviter}.} other {Undangan sudah dipakai atau dibatalkan. Jika Anda bergabung dengannya, masuk dengan akun itu. Jika tidak, minta yang baru ke admin tim.}}"
+        },
+        "suspended": {
+            "title": "{organization} belum bisa menambah orang saat ini",
+            "line": "{known, select, yes {Minta {inviter} mencoba lagi nanti.} other {Minta admin tim mencoba lagi nanti.}}"
+        },
+        "joined": {
+            "title": "Anda bergabung dengan tim {organization}",
+            "owner": "Anda dapat menyiapkan merek, domain, penagihan, dan tim.",
+            "admin": "Admin menangani merek, domain, dan penagihan."
+        }
     },
     "alerts": {
         "outOfCredit": "Kredit habis, coworker dijeda",

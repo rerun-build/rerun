@@ -26,7 +26,7 @@ const keys = () => world.rows('organization_api_keys')
 const DAY = 86_400_000
 
 function keyRow(key: string, overrides: Record<string, unknown> = {}) {
-    return { id: `id-${key}`, organization_id: NORDLYS, name: key, key_prefix: key.slice(0, 12), key_hash: hashApiKey(key), access: 'write', created_by: OWNER, created_at: '2026-12-01T00:00:00.000Z', expires_at: null, revoked_at: null, last_used_at: null, ...overrides }
+    return { id: `id-${key}`, organization_id: NORDLYS, name: key, key_prefix: key.slice(0, 12), key_hash: hashApiKey(key), access: 'write', origin: null, client_name: null, created_by: OWNER, created_at: '2026-12-01T00:00:00.000Z', expires_at: null, revoked_at: null, last_used_at: null, ...overrides }
 }
 
 beforeEach(() => {
@@ -75,6 +75,25 @@ describe('createOrganizationApiKey', () => {
         await expect(createOrganizationApiKey(owner(), { name: 'One more', access: 'write', expiresInDays: null })).rejects.toMatchObject({ code: 'tooManyOrganizationKeys' })
         world.tables.organization_api_keys.splice(0, 1)
         await expect(createOrganizationApiKey(owner(), { name: 'One more', access: 'write', expiresInDays: null })).resolves.toMatchObject({ key: expect.stringMatching(/^rko_/) })
+    })
+})
+
+describe('where a key comes from', () => {
+    it('is written with it, with the AI app that signed in', async () => {
+        await createOrganizationApiKey(owner(), { name: 'CI', access: 'read', expiresInDays: null })
+        await createOrganizationApiKey(owner(), { name: 'Claude', access: 'write', expiresInDays: null }, { origin: 'mcp', clientName: 'Claude' })
+        expect(keys().map(({ origin, client_name }) => ({ origin, client_name }))).toEqual([
+            { origin: 'console', client_name: null },
+            { origin: 'mcp', client_name: 'Claude' },
+        ])
+    })
+
+    it('is listed, and says nothing for a key made before it was known', async () => {
+        world.tables.organization_api_keys = [keyRow('rko_app', { origin: 'mcp', client_name: 'Claude', created_at: '2026-12-02T00:00:00.000Z' }), keyRow('rko_old')]
+        expect((await listOrganizationApiKeys(owner())).map(({ origin, clientName }) => ({ origin, clientName }))).toEqual([
+            { origin: 'mcp', clientName: 'Claude' },
+            { origin: null, clientName: null },
+        ])
     })
 })
 

@@ -228,12 +228,7 @@
         "submit": "Gửi lời mời",
         "linkHint": "Gửi liên kết này tới {email}.",
         "copyLink": "Sao chép liên kết mời",
-        "done": "Xong",
-        "roles": {
-            "workspaceAdmin": "Quản lý workspace và các thành viên",
-            "workspaceMember": "Làm việc với các coworker"
-        },
-        "teamPlaceholder": "colleague@company.com"
+        "done": "Xong"
     },
     "usage": {
         "empty": "Chưa chi tiêu gì"
@@ -498,9 +493,79 @@
     },
     "team": {
         "title": "Nhóm",
-        "hint": "Khách hàng không bao giờ thấy họ",
-        "invited": "Đã mời",
-        "members": "Thành viên"
+        "lead": "Đồng đội dùng miễn phí và khách hàng không bao giờ thấy họ.",
+        "count": "{people, plural, other {# người}}{invited, plural, =0 {} other { · # đã mời}}",
+        "rolesInfo": "Quản trị viên làm được mọi việc, kể cả thanh toán. Thành viên vận hành khách hàng và workspace của họ. Khách hàng không thấy cả hai: họ chỉ thấy workspace của mình.",
+        "roles": {
+            "owner": {
+                "label": "Quản trị viên",
+                "line": "Mọi thứ, gồm thanh toán, thương hiệu, tên miền và nhóm."
+            },
+            "admin": {
+                "label": "Thành viên",
+                "line": "Vận hành khách hàng và workspace của họ. Không gồm thanh toán, thương hiệu, tên miền hay nhóm."
+            }
+        },
+        "sections": {
+            "owner": "Quản trị viên",
+            "admin": "Thành viên"
+        },
+        "empty": "Chưa có thành viên nào.",
+        "invite": {
+            "title": "Mời nhóm của bạn",
+            "line": "Mỗi lời mời được gửi qua email ngay. Họ có 7 ngày để chấp nhận.",
+            "email": "Email công việc",
+            "placeholder": "teammate@company.com",
+            "submit": "Mời",
+            "invalid": "Nhập địa chỉ email hợp lệ.",
+            "own": "Đó là email của bạn. Bạn đã ở trong nhóm.",
+            "twice": "Email này đã có trong danh sách.",
+            "sent": "Đã gửi lời mời đến {email}. Họ có 7 ngày để chấp nhận."
+        },
+        "mail": {
+            "subject": "{inviter} đã mời bạn vào nhóm {organization}",
+            "heading": "Tham gia nhóm {organization}",
+            "body": "{inviter} đã thêm bạn vào nhóm {organization}. Cùng nhau, các bạn vận hành workspace của khách hàng: coworker AI, ứng dụng và người được dùng.",
+            "button": "Tham gia {organization}",
+            "foot": "Liên kết này có hiệu lực trong 7 ngày."
+        },
+        "joined": "Tham gia {when}",
+        "pending": "{days, plural, =0 {Đã mời · hết hạn hôm nay} other {Đã mời · hết hạn sau # ngày}}",
+        "invitedBy": "bởi {name}",
+        "expired": "Lời mời đã hết hạn",
+        "resend": "Gửi lại",
+        "menu": {
+            "label": "Thêm cho {name}",
+            "resend": "Gửi lại lời mời",
+            "cancel": "Hủy lời mời",
+            "remove": "Xóa khỏi nhóm"
+        },
+        "remove": {
+            "title": "Xóa {name}?",
+            "line": "Họ mất quyền truy cập bảng điều khiển này và mọi workspace khách hàng. Các khóa họ tạo sẽ ngừng hoạt động.",
+            "confirm": "Xóa"
+        },
+        "cancel": {
+            "title": "Hủy lời mời?",
+            "line": "Liên kết đã gửi đến {email} sẽ ngừng hoạt động.",
+            "confirm": "Hủy lời mời",
+            "keep": "Giữ lại"
+        },
+        "locks": {
+            "lastAdmin": "Nhóm luôn giữ ít nhất một quản trị viên.",
+            "self": "Quản trị viên khác có thể đổi vai trò của bạn."
+        },
+        "memberNote": {
+            "title": "Chỉ quản trị viên mới mời được.",
+            "line": "Hãy hỏi {admins}."
+        },
+        "done": {
+            "resent": "Đã gửi lại lời mời đến {email}. 7 ngày được tính lại.",
+            "removed": "Đã xóa {name} khỏi nhóm.",
+            "cancelled": "Đã hủy lời mời đến {email}.",
+            "owner": "{name} giờ là Quản trị viên.",
+            "admin": "{name} giờ là Thành viên."
+        }
     },
     "brand": {
         "title": "Thương hiệu",
@@ -794,38 +859,34 @@
     },
     "api": {
         "title": "API",
-        "hint": "Vận hành workspace của khách hàng bằng code",
         "reference": "Tài liệu tham khảo API",
-        "connect": {
-            "title": "Kết nối",
-            "rest": "REST API",
-            "mcp": "Máy chủ MCP",
-            "claudeCode": "Claude Code",
-            "curl": "Yêu cầu đầu tiên",
-            "copyRest": "Sao chép địa chỉ REST API",
-            "copyMcp": "Sao chép địa chỉ máy chủ MCP",
-            "copyClaudeCode": "Sao chép lệnh Claude Code",
-            "copyCurl": "Sao chép lệnh curl"
-        },
         "keys": {
-            "title": "Khóa",
-            "create": "Tạo khóa",
-            "empty": "Chưa có khóa nào. Hãy tạo một khóa để gọi API.",
+            "title": "Khóa API",
+            "empty": "Chưa có khóa. Kết nối ứng dụng AI sẽ thêm khóa ở đây.",
             "access": {
                 "read": "Chỉ đọc",
                 "write": "Đọc và ghi"
             },
-            "createdBy": "Tạo bởi {email}",
-            "lastUsed": "Dùng {time}",
-            "neverUsed": "Chưa từng dùng",
-            "expires": "Hết hạn {date}",
-            "noExpiry": "Không hết hạn",
-            "revoke": "Thu hồi {name}",
+            "neverUsed": "chưa từng dùng",
+            "expires": "hết hạn {date}",
+            "revoke": "Thu hồi",
             "revokeConfirm": {
                 "title": "Thu hồi {name}?",
                 "description": "Mọi thứ gọi API bằng khóa này sẽ ngừng hoạt động ngay lập tức.",
                 "confirm": "Thu hồi"
-            }
+            },
+            "line": "Dành cho mã của riêng bạn. Ứng dụng đăng nhập sẽ tự thêm khóa ở đây.",
+            "count": "{count}/{max}",
+            "from": {
+                "mcp": "Kết nối từ {app}",
+                "agent_setup": "Từ prompt thiết lập",
+                "console": "Tạo trong bảng điều khiển"
+            },
+            "by": "bởi {name}",
+            "used": "đã dùng {when}",
+            "expiresSoon": "{days, plural, =0 {hết hạn hôm nay} other {hết hạn sau # ngày}}",
+            "revokeNamed": "Thu hồi {name}",
+            "revoked": "Đã thu hồi {name}."
         },
         "dialog": {
             "title": "Tạo khóa",
@@ -855,6 +916,95 @@
                 "copyClaudeCode": "Sao chép lệnh Claude Code",
                 "done": "Xong"
             }
+        },
+        "lead": "Vận hành workspace của khách hàng từ Claude, ChatGPT, T3 Code, OpenClaw, Hermes hoặc mã của bạn.",
+        "summary": "{total, plural, =0 {Chưa kết nối gì} other {{apps, plural, =0 {} other {Đã kết nối # ứng dụng · }}{total, plural, other {# khóa}}}}",
+        "runFrom": {
+            "title": "Bạn sẽ vận hành bảng điều khiển từ đâu?",
+            "line": "Claude, ChatGPT, T3 Code, OpenClaw và Hermes kết nối bằng cách đăng nhập. Chỉ mã của bạn cần khóa.",
+            "info": "Ứng dụng AI làm việc trong bảng điều khiển với quyền của bạn: tạo khách hàng, cấp credit và mời đồng đội. Mỗi kết nối thêm một khóa bên dưới. Thu hồi khóa để ngắt kết nối.",
+            "pick": "Nơi bạn vận hành bảng điều khiển",
+            "code": "Mã của bạn",
+            "copyAddress": "Sao chép địa chỉ trình kết nối",
+            "copyCommand": "Sao chép lệnh",
+            "steps": {
+                "claude": {
+                    "one": "Sao chép địa chỉ này",
+                    "two": "Trong Claude, mở Settings, rồi Connectors",
+                    "three": "Thêm trình kết nối tùy chỉnh và dán vào",
+                    "four": "Đăng nhập, chọn {brand} và Read and write, rồi Allow"
+                },
+                "chatgpt": {
+                    "one": "Sao chép địa chỉ này",
+                    "two": "Trên chatgpt.com, mở Plugins",
+                    "three": "Nhấn +, rồi Add custom MCP server, và dán vào",
+                    "four": "Đăng nhập, chọn {brand} và Read and write, rồi Allow"
+                },
+                "t3code": {
+                    "one": "Sao chép địa chỉ này",
+                    "two": "Trong T3 Code, mở Settings > Tools và thêm máy chủ với địa chỉ này",
+                    "three": "Bắt đầu một phiên và nhấn Sign in trên thông báo",
+                    "four": "Cho phép truy cập, rồi yêu cầu nó tạo khách hàng"
+                },
+                "openclaw": {
+                    "one": "Chạy lệnh đầu tiên trong terminal. Lệnh này thêm bảng điều khiển vào OpenClaw.",
+                    "two": "Chạy lệnh thứ hai. Trình duyệt mở trang đăng nhập của {brand}.",
+                    "three": "Đăng nhập, chọn {brand} và Read and write, rồi Allow.",
+                    "four": "Chờ đến khi trang báo You're connected."
+                },
+                "hermes": {
+                    "one": "Chạy lệnh trong terminal.",
+                    "two": "Trình duyệt sẽ mở. Nếu không, mở liên kết Hermes hiển thị.",
+                    "three": "Đăng nhập, chọn {brand} và Read and write, rồi Allow. Sau đó quay lại Hermes."
+                }
+            },
+            "chatgptPlan": "Cần ChatGPT Business, Enterprise hoặc Edu, trên web. Với Business, quản trị viên workspace có thể phải thêm.",
+            "addConsole": "Thêm bảng điều khiển của bạn",
+            "signIn": "Đăng nhập",
+            "base": "Địa chỉ gốc",
+            "firstRequest": "Yêu cầu đầu tiên",
+            "copyBase": "Sao chép địa chỉ REST API",
+            "copyCurl": "Sao chép lệnh curl",
+            "needsKey": "Lệnh gọi cần khóa. Tạo một khóa và nó sẽ được điền sẵn.",
+            "createKey": "Tạo khóa",
+            "keyFilled": "Đã điền khóa. Sao chép lệnh ngay: khóa sẽ không hiện lại.",
+            "codeKeyName": "Mã của bạn",
+            "prompt": "Hoặc dán một prompt vào ứng dụng AI hay agent lập trình. Nó thêm thương hiệu, tên miền và nhóm giúp bạn.",
+            "copyPrompt": "Sao chép prompt",
+            "promptCopied": "Đã sao chép",
+            "memberTitle": "Chỉ quản trị viên mới kết nối được ứng dụng AI hoặc tạo khóa."
+        },
+        "developers": {
+            "title": "Cho nhà phát triển",
+            "line": "Cho backend, Zapier hoặc n8n. Khách hàng, credit, thương hiệu, tên miền và nhóm: mỗi thứ một lệnh gọi.",
+            "info": "REST API và máy chủ MCP làm cùng việc. Lệnh gọi dùng khóa trong header Authorization.",
+            "empty": "Chưa có webhook.",
+            "add": "Webhook mới",
+            "events": "{count, plural, other {# sự kiện}}",
+            "delete": "Xóa {name}",
+            "deleted": "Đã xóa {name}.",
+            "deleteConfirm": {
+                "title": "Xóa {name}?",
+                "line": "Sẽ không gửi gì thêm đến URL này.",
+                "confirm": "Xóa"
+            },
+            "dialog": {
+                "description": "{brand} gửi các sự kiện bạn chọn đến URL của bạn.",
+                "clientEvents": "Trong workspace của khách hàng",
+                "setupEvents": "Khi bạn tạo khách hàng",
+                "ready": "Workspace đã sẵn sàng",
+                "setupFailed": "Không thiết lập được workspace"
+            },
+            "created": {
+                "title": "Sao chép khóa bí mật ký",
+                "description": "Sẽ không hiện lại",
+                "warning": "Máy chủ của bạn dùng nó để kiểm tra từng lệnh gọi. Khi đóng cửa sổ này, không ai đọc lại được.",
+                "secret": "Khóa bí mật ký",
+                "copySecret": "Sao chép khóa bí mật ký",
+                "done": "Xong"
+            },
+            "webhooks": "Webhook",
+            "webhooksLine": "Các sự kiện bạn chọn, ở mọi workspace khách hàng, được ký và gửi đến URL của bạn. Tối đa {max, plural, other {# webhook}}."
         }
     },
     "failed": {
@@ -870,10 +1020,33 @@
     },
     "join": {
         "metaTitle": "Lời mời tham gia đội",
-        "title": "Bạn được mời vào đội của {organization}",
-        "signIn": "Hãy đăng nhập hoặc tạo tài khoản bằng {email} để tham gia.",
-        "expired": "Lời mời này đã hết hạn. Hãy nhờ chủ sở hữu đội gửi lời mời mới.",
-        "failed": "Không thể tham gia đội"
+        "title": "Tham gia {organization}",
+        "signIn": "Đăng nhập hoặc tạo tài khoản bằng {email} để tham gia.",
+        "expired": "{known, select, yes {Lời mời này đã hết hạn. Hãy nhờ {inviter} gửi lời mời mới.} other {Lời mời này đã hết hạn. Hãy nhờ quản trị viên của nhóm gửi lời mời mới.}}",
+        "failed": {
+            "title": "Không tham gia được nhóm",
+            "line": "{known, select, yes {Lời mời vẫn còn hiệu lực. Thử lại sau giây lát, hoặc hỏi {inviter} nếu vẫn lỗi.} other {Lời mời vẫn còn hiệu lực. Thử lại sau giây lát, hoặc hỏi quản trị viên của nhóm nếu vẫn lỗi.}}",
+            "again": "Thử lại"
+        },
+        "invitedBy": "{inviter} đã mời bạn",
+        "as": {
+            "owner": "Vai trò: Quản trị.",
+            "admin": "Vai trò: Thành viên."
+        },
+        "otherAccount": "Lời mời này dành cho {email}. Đăng nhập bằng địa chỉ đó để tham gia.",
+        "used": {
+            "title": "Lời mời này không còn hiệu lực",
+            "line": "{known, select, yes {Lời mời đã được dùng hoặc đã hủy. Nếu bạn đã tham gia bằng nó, hãy đăng nhập tài khoản đó. Nếu không, hãy nhờ {inviter} gửi lời mời mới.} other {Lời mời đã được dùng hoặc đã hủy. Nếu bạn đã tham gia bằng nó, hãy đăng nhập tài khoản đó. Nếu không, hãy nhờ quản trị viên của nhóm gửi lời mời mới.}}"
+        },
+        "suspended": {
+            "title": "{organization} hiện không thêm được người",
+            "line": "{known, select, yes {Hãy nhờ {inviter} thử lại sau.} other {Hãy nhờ quản trị viên của nhóm thử lại sau.}}"
+        },
+        "joined": {
+            "title": "Bạn đã vào nhóm {organization}",
+            "owner": "Bạn có thể thiết lập thương hiệu, tên miền, thanh toán và nhóm.",
+            "admin": "Quản trị viên lo thương hiệu, tên miền và thanh toán."
+        }
     },
     "alerts": {
         "outOfCredit": "Hết credit, coworker đang tạm dừng",

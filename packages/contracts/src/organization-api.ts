@@ -14,6 +14,10 @@ import { billingOperations } from './organization-api-billing.js'
 import { domainOperations } from './organization-api-domains.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
 import { roleOperations } from './organization-api-roles.js'
+import { accessProfileOperations, workspaceAccessProfileSchema } from './organization-api-access.js'
+import { templateOperations } from './organization-api-templates.js'
+import { aiProfileOperations } from './organization-api-ai-profiles.js'
+import { workspaceAiProfileSchema } from './organization-ai-profiles.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
 // from an AI agent, on its clients' workspaces. Every operation is declared once here, and the hub
@@ -77,6 +81,9 @@ export type {
     CreateOrganizationTemplateInput,
     CreateOrganizationWorkspaceInput,
 } from './organization-api-schemas.js'
+export { ACCESS_PROFILE_NAME_MAX, accessProfileNameSchema, accessProfileSchema } from './organization-api-access.js'
+export type { AccessProfile } from './organization-api-access.js'
+export { INSTALL_WORKSPACES_MAX } from './organization-api-templates.js'
 export { autoTopUpRuleSchema } from './organization-api-billing.js'
 export type { OrganizationBillingView } from './organization-api-billing.js'
 export { permissionKeySchema, organizationRoleReachSchema, organizationRoleTemplateSchema, organizationRoleTemplateInputSchema, workspaceRoleViewSchema } from './organization-api-roles.js'
@@ -153,6 +160,9 @@ export const organizationApi = {
 
     ...workspaceOperations,
     ...roleOperations,
+    ...accessProfileOperations,
+    ...templateOperations,
+    ...aiProfileOperations,
 
     listTemplates: operation({
         method: 'GET',
@@ -282,14 +292,14 @@ export const organizationApi = {
         method: 'GET',
         path: '/access',
         access: 'read',
-        description: 'Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). `chiefOfStaff` gives the workspaces the Chief of Staff, off until you turn it on. A workspace with no settings of its own follows these.',
+        description: 'Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). `chiefOfStaff` gives the workspaces the Chief of Staff, off until you turn it on. These are the settings of your default access profile (list_access_profiles).',
         response: z.object({ settings: workspaceSettingsSchema }),
     }),
     updateAccessDefaults: operation({
         method: 'PUT',
         path: '/access',
         access: 'write',
-        description: 'Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything but a Chief of Staff the workspace was not given. `chiefOfStaff` left out keeps the value it has now. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.',
+        description: 'Replace the settings of your default access profile: every workspace on it takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything but a Chief of Staff the workspace was not given. `chiefOfStaff` left out keeps the value it has now. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.',
         body: z.object({ settings: workspaceSettingsInputSchema }),
         response: z.object({ settings: workspaceSettingsSchema }),
     }),
@@ -297,18 +307,18 @@ export const organizationApi = {
         method: 'GET',
         path: '/workspaces/{workspaceId}/access',
         access: 'read',
-        description: 'Read what the client of one workspace may do: `followsDefaults` is true while it has no settings of its own.',
+        description: 'Read what the client of one workspace may do: `profile` is the access profile it is on, null while it has settings of its own; `followsDefaults` is true while that profile is the default one.',
         params: workspacePath,
-        response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
+        response: z.object({ followsDefaults: z.boolean(), profile: workspaceAccessProfileSchema, settings: workspaceSettingsSchema }),
     }),
     updateWorkspaceAccess: operation({
         method: 'PUT',
         path: '/workspaces/{workspaceId}/access',
         access: 'write',
-        description: 'Give one workspace settings of its own, or `settings: null` to put it back on your defaults. `chiefOfStaff` left out keeps the value the workspace has now.',
+        description: 'Give one workspace settings of its own, or `settings: null` to put it on your default access profile (assign_access_profile puts it on another). `chiefOfStaff` left out keeps the value the workspace has now.',
         params: workspacePath,
         body: z.object({ settings: workspaceSettingsInputSchema.nullable() }),
-        response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
+        response: z.object({ followsDefaults: z.boolean(), profile: workspaceAccessProfileSchema, settings: workspaceSettingsSchema }),
     }),
 
     getAiDataDefaults: operation({
@@ -349,7 +359,7 @@ export const organizationApi = {
         method: 'GET',
         path: '/models',
         access: 'read',
-        description: 'Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, your `catalog` and the default monthly cap of a workspace in dollars. The catalogue starts with the three Rerun tiers (`rerun-fast`, `rerun-max`, `rerun-smart`), then your own OpenRouter models; a null `name`, `description` or `model` on a tier is Rerun\'s own. On the credit, your clients pick from the three tiers on Rerun\'s models. `tiers` repeats the models of the tiers for clients written before the catalogue.',
+        description: 'Read the models of your default AI profile (list_ai_profiles), the one a workspace with nothing of its own follows: `source` is `rerun_credit` (the credit you hand out, or a profile that spends it on some of its levels) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, your `catalog` and the default monthly cap of a workspace in dollars. The catalogue starts with the three Rerun tiers (`rerun-fast`, `rerun-max`, `rerun-smart`), then your own OpenRouter models; a null `name`, `description` or `model` on a tier is Rerun\'s own. On the credit, your clients pick from the three tiers on Rerun\'s models. `tiers` repeats the models of the tiers for clients written before the catalogue.',
         response: organizationModelsSchema,
     }),
     updateModels: operation({
@@ -357,7 +367,7 @@ export const organizationApi = {
         path: '/models',
         access: 'write',
         ownerOnly: true,
-        description: 'Change where your clients\' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace without a key of its own back on the credit. `catalog` replaces your catalogue: each entry has an `id` your clients\' coworkers are pinned on (lowercase letters, digits, dots and dashes), a `name`, a short `description` and an OpenRouter `model`, checked against OpenRouter\'s list, which also gives its context window. The three tiers always stay first, whatever you send. `tiers` only changes the model behind `fast`, `balanced` and `smart` (null keeps Rerun\'s). `monthlyCapUsd` stops a workspace that follows your defaults for the rest of the calendar month once it spent that much on a key. Owner keys only.',
+        description: 'Change your default AI profile. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts the levels it paid for back on the credit; a key another AI profile uses is kept, take it off there first. `catalog` replaces your catalogue: each entry has an `id` your clients\' coworkers are pinned on (lowercase letters, digits, dots and dashes), a `name`, a short `description` and an OpenRouter `model`, checked against OpenRouter\'s list, which also gives its context window. The three tiers always stay first, whatever you send. `tiers` only changes the model behind `fast`, `balanced` and `smart` (null keeps Rerun\'s). `monthlyCapUsd` stops a workspace that follows your defaults for the rest of the calendar month once it spent that much on a key. Owner keys only.',
         body: updateOrganizationModelsSchema,
         response: organizationModelsSchema,
     }),
@@ -365,19 +375,19 @@ export const organizationApi = {
         method: 'GET',
         path: '/workspaces/{workspaceId}/models',
         access: 'read',
-        description: 'Read the models of one workspace: `settings` null while it follows your Models page, else the entries of your catalogue it may pick (`allowed`, null for all), its default model and its monthly cap. Also the last 4 characters of its own OpenRouter key, why OpenRouter refused it if it did, and what it spent on a key since the month began, in dollars.',
+        description: 'Read the models of one workspace: `profile` is the AI profile it is on, null while it has models or a key of its own; `settings` is null while it follows that profile, else the entries of your catalogue it may pick (`allowed`, null for all), its default model and its monthly cap. Also the last 4 characters of its own OpenRouter key, why OpenRouter refused it if it did, and what it spent on a key since the month began, in dollars.',
         params: workspacePath,
-        response: workspaceModelsSchema,
+        response: workspaceModelsSchema.extend({ profile: workspaceAiProfileSchema }),
     }),
     updateWorkspaceModels: operation({
         method: 'PUT',
         path: '/workspaces/{workspaceId}/models',
         access: 'write',
         ownerOnly: true,
-        description: 'Give one workspace models of its own (`settings`), or `settings: null` to put it back on your Models page. `key` gives it its own OpenRouter key, which pays for its models instead of yours (checked with OpenRouter first, never returned, never reaches the client), or removes it with null. Either may be left out. A model it is not allowed is refused by Rerun and leaves its pickers. A new default model is set on its machine first: a machine that does not answer refuses the change, try again once it is up. Owner keys only.',
+        description: 'Give one workspace models of its own (`settings`), or `settings: null` to have it follow its AI profile again (assign_ai_profile puts it on another). `key` gives it its own OpenRouter key, which pays for its models instead of yours (checked with OpenRouter first, never returned, never reaches the client), or removes it with null. Either may be left out. A model it is not allowed is refused by Rerun and leaves its pickers. A new default model is set on its machine first: a machine that does not answer refuses the change, try again once it is up. Owner keys only.',
         params: workspacePath,
         body: updateWorkspaceModelsSchema,
-        response: workspaceModelsSchema,
+        response: workspaceModelsSchema.extend({ profile: workspaceAiProfileSchema }),
     }),
 
     ...aiConnectionOperations,

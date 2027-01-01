@@ -2,6 +2,7 @@ import 'server-only'
 import { WHITE_LABEL_SELF_SERVE_MAX, type OrganizationBillingView } from '@rerun/contracts'
 
 import type { AutoTopUpChange, AutoTopUpRule } from '@/ee/lib/billing/auto-top-up'
+import type { OrganizationBillingStatus } from '@/ee/lib/billing/white-label'
 import { saveAutoTopUp } from '@/ee/services/organization-auto-top-up.service'
 import { loadOrganizationBilling } from '@/ee/services/organization-billing.service'
 import { countActiveWorkspaces, type OrganizationContext } from '@/ee/services/organization-context.service'
@@ -12,6 +13,9 @@ import { AppError } from '@/lib/i18n/action-error'
 // a trial ends only from the console: both are refused with their own reason.
 
 type Charged = { chargedCents: number; billing: OrganizationBillingView }
+
+// A first payment refused reads as any other unpaid one.
+const API_STATUS: Record<OrganizationBillingStatus, OrganizationBillingView['status']> = { notStarted: 'not_started', trialing: 'trialing', active: 'active', paymentDue: 'past_due', past_due: 'past_due', canceling: 'canceling', ended: 'ended' }
 
 export async function readBillingView(ctx: OrganizationContext): Promise<OrganizationBillingView> {
     const billing = await loadOrganizationBilling(ctx)
@@ -32,7 +36,7 @@ export async function readBillingView(ctx: OrganizationContext): Promise<Organiz
     }
     const { status, seats, activeWorkspaces, scheduledSeats, currency, workspaceCents, monthlyCents, periodEnd, trialEndsAt, autoTopUp } = billing
     return {
-        status,
+        status: API_STATUS[status],
         paidWorkspaces: seats,
         activeWorkspaces,
         scheduled: scheduledSeats && { workspaces: scheduledSeats.seats, startsAt: scheduledSeats.date },
