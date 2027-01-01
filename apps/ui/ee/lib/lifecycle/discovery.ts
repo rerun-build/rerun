@@ -10,6 +10,7 @@ import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed } from '@/ee/lib/billing/entitlement'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
+import { newClientSchema } from '@/ee/lib/organizations/new-client'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { ForemanAnswers } from '@/lib/foreman/phase'
 import { DAY_MS, isAgencySector, isStoreProvider } from '@rerun/contracts'
@@ -284,12 +285,15 @@ async function findOrganizationCheckouts(supabase: Client, now: Date): Promise<M
     const data = rowsOrThrow('organization_checkout_starts', await selectMany(
         supabase,
         'organization_checkout_starts',
-        ['user_id', 'name', 'workspaces', 'started_at'] as const,
-        { started_at: { gte: since(now, LIFECYCLE_SEQUENCES.organization_checkout_24h.maxAgeMs, lifecycleFloor()) } },
+        ['user_id', 'name', 'workspaces', 'started_at', 'organization_id', 'client'] as const,
+        { started_at: { gte: since(now, LIFECYCLE_SEQUENCES.organization_checkout_24h.maxAgeMs, lifecycleFloor()) }, trial_refused_at: { isNull: true } },
         { column: 'started_at', ascending: false },
         CANDIDATE_LIMIT,
     ))
-    return new Map(data.map(row => [row.user_id, { startedAt: new Date(row.started_at), name: row.name, workspaces: row.workspaces }]))
+    const organizationIds = [...new Set(data.flatMap(row => (row.organization_id === null ? [] : [row.organization_id])))]
+    const organizations = rowsOrThrow('organizations', await selectInBatches(organizationIds, batch => selectAll(supabase, 'organizations', ['id', 'stripe_subscription_id'] as const, { id: batch }, { column: 'id' })))
+    const started = new Set(organizations.flatMap(row => (row.stripe_subscription_id ? [row.id] : [])))
+    return new Map(data.map(row => [row.user_id, { startedAt: new Date(row.started_at), name: row.name, workspaces: row.workspaces, organizationId: row.organization_id, clientName: newClientSchema.safeParse(row.client).data?.name ?? null, planStarted: row.organization_id !== null && started.has(row.organization_id) }]))
 }
 
 async function findIdleAgents(supabase: Client, now: Date): Promise<Map<number, LifecycleAgent[]>> {

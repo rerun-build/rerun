@@ -989,6 +989,11 @@
             "title": "Langganan anda sudah tamat",
             "description": "Ruang kerja pelanggan anda diarkibkan, dan dipadam pada {date}.",
             "action": "Langgan semula"
+        },
+        "paymentDue": {
+            "title": "Bayaran pertama anda gagal",
+            "description": "Ruang kerja pelanggan dihentikan. Bayar invois untuk mengembalikannya.",
+            "action": "Bayar invois"
         }
     },
     "access": {

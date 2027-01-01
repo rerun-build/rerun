@@ -33,8 +33,8 @@ import {
     sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
-import { START_PATH } from '@/ee/lib/organizations/console-routes'
-import { selectMany } from '@/supabase/supabase-helpers'
+import { CONSOLE_NEW_WORKSPACE, START_PATH } from '@/ee/lib/organizations/console-routes'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { loadMoreTimeFacts, MORE_TIME_DAYS, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, isWhiteLabel, type Brand } from '@rerun/contracts'
@@ -186,11 +186,13 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (!checkout) return { skip: 'no checkout left' }
             if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
             // Read again: the trial may have started since the sweep read the organizations.
-            const owns = await ownsOrganization(supabase, candidate.userId)
-            if (owns !== false) return { skip: owns ? 'organization open' : 'organization unknown' }
-            const actionUrl = `${appUrl}${START_PATH}?${new URLSearchParams({ name: checkout.name, workspaces: String(checkout.workspaces) })}`
+            const settled = checkout.organizationId === null ? await ownsOrganization(supabase, candidate.userId) : await hasStartedPlan(supabase, checkout.organizationId)
+            if (settled !== false) return { skip: settled ? 'organization open' : 'organization unknown' }
+            const actionUrl = checkout.organizationId === null
+                ? `${appUrl}${START_PATH}?${new URLSearchParams({ name: checkout.name, workspaces: String(checkout.workspaces) })}`
+                : `${appUrl}${CONSOLE_NEW_WORKSPACE}`
             const variant = candidate.sequenceKey === 'organization_checkout_1h' ? 'reminder' : 'lastCall'
-            return { send: () => sendOrganizationCheckoutAbandonedEmail(to, { variant, organizationName: checkout.name, workspaces: checkout.workspaces, actionUrl }) }
+            return { send: () => sendOrganizationCheckoutAbandonedEmail(to, { variant, organizationName: checkout.name, clientName: checkout.clientName, actionUrl }) }
         }
 
         case 'founder_note':
@@ -516,6 +518,16 @@ async function ownsOrganization(supabase: Client, userId: string): Promise<boole
         return null
     }
     return (data?.length ?? 0) > 0
+}
+
+// An organization deleted since counts as settled: there is nothing left to come back to.
+async function hasStartedPlan(supabase: Client, organizationId: string): Promise<boolean | null> {
+    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['stripe_subscription_id'] as const, { id: organizationId })
+    if (error) {
+        console.error('[lifecycle] could not read the plan of organization', organizationId, error)
+        return null
+    }
+    return !data || data.stripe_subscription_id !== null
 }
 
 // Whether doing this step still adds a trial day, as the checklist says it.

@@ -989,6 +989,11 @@
             "title": "Tu suscripción terminó",
             "description": "Tus workspaces de clientes están archivados y se eliminan el {date}.",
             "action": "Suscribirme de nuevo"
+        },
+        "paymentDue": {
+            "title": "Tu primer pago no se completó",
+            "description": "Tus workspaces de clientes están detenidos. Paga la factura para recuperarlos.",
+            "action": "Pagar la factura"
         }
     },
     "access": {

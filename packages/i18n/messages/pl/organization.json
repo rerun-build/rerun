@@ -989,6 +989,11 @@
             "title": "Subskrypcja się zakończyła",
             "description": "Workspace’y klientów są zarchiwizowane i zostaną usunięte {date}.",
             "action": "Wznów subskrypcję"
+        },
+        "paymentDue": {
+            "title": "Pierwsza płatność się nie powiodła",
+            "description": "Workspace’y klientów są zatrzymane. Opłać fakturę, aby je przywrócić.",
+            "action": "Opłać fakturę"
         }
     },
     "access": {

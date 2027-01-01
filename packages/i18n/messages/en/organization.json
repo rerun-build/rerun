@@ -1161,6 +1161,11 @@
             "title": "Your subscription ended",
             "description": "Your client workspaces are archived, and deleted on {date}.",
             "action": "Subscribe again"
+        },
+        "paymentDue": {
+            "title": "Your first payment didn't go through",
+            "description": "Your client workspaces are stopped. Pay the invoice to bring them back.",
+            "action": "Pay the invoice"
         }
     },
     "access": {

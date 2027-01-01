@@ -47,7 +47,8 @@ export type LifecycleAgent = { id: string; name: string; at: Date; runs?: number
 // The archive a paused workspace sits on: the latest one that completed.
 export type LifecycleArchive = { archivedAt: Date; expiresAt: Date }
 
-export type LifecycleOrganizationCheckout = { startedAt: Date; name: string; workspaces: number }
+// `organizationId`: null on a form left before organizations opened without a card.
+export type LifecycleOrganizationCheckout = { startedAt: Date; name: string; workspaces: number; organizationId: string | null; clientName: string | null; planStarted: boolean }
 
 export type LifecycleSend = { sequenceKey: LifecycleSequenceKey; agentId: string | null; sentAt: Date; recipientId: string }
 
@@ -326,9 +327,10 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         }
         case 'organization_checkout_1h':
         case 'organization_checkout_24h': {
-            // An organization only exists once its trial started or it was paid: either ends the reminders.
-            if (!snapshot.organizationCheckout || snapshot.inOrganization) return null
-            return { agentId: null, agentName: null, at: snapshot.organizationCheckout.startedAt }
+            const checkout = snapshot.organizationCheckout
+            if (!checkout) return null
+            const settled = checkout.organizationId === null ? snapshot.inOrganization : checkout.planStarted
+            return settled ? null : { agentId: null, agentName: null, at: checkout.startedAt }
         }
         case 'more_time': {
             // WhatsApp or email, never both: the message carries the offer wherever it can, and the

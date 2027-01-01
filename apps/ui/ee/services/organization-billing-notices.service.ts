@@ -8,7 +8,7 @@ import { sendOrganizationBillingEmail } from '@/app/api/_services/email.service'
 import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { deletionDayOf, retentionDaysOf, seatsOfSubscription } from '@/ee/lib/billing/white-label'
-import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
+import { CONSOLE_HOME, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { APP_URL } from '@/lib/app-url'
@@ -52,12 +52,12 @@ export async function tellOwners(supabase: Client, organizationId: string, write
     return results.some(result => result.status === 'fulfilled' && result.value.ok)
 }
 
-// To the account that paid, in the language it paid in.
+// Its console just opened, without a card: what is left before its first client.
 export async function welcomeOrganization(supabase: Client, organizationId: string, locale?: Locale): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
     return tellOwners(supabase, organizationId, owner =>
-        sendOrganizationBillingEmail({ to: owner.email, kind: 'welcome', organizationName: organization.name, workspaces: organization.max_workspaces, actionUrl: CONSOLE_URL, locale: locale ?? owner.locale }),
+        sendOrganizationBillingEmail({ to: owner.email, kind: 'welcome', organizationName: organization.name, trialDays: TRIAL_DAYS, actionUrl: CONSOLE_URL, locale: locale ?? owner.locale }),
     )
 }
 
@@ -73,18 +73,21 @@ export async function noticeAppsPackStarted(supabase: Client, organizationId: st
 // What the end of the trial bills: the workspaces it chose, every month from that day.
 type TrialTerms = { workspaces: number; trialEndsAt: string }
 
+type StartedClient = { name: string; workspaceId: number }
+
 // What the card is charged every month from the end of the trial, before tax.
 type TrialCharge = { cents: number; currency: string }
 
 // The receipt of a trial the card networks ask for: how long it lasts, when the card is first charged,
 // how much, and how to cancel before. It just opened, with no add-on yet: the workspaces are the bill.
-export async function noticeOrganizationTrialStarted(supabase: Client, organizationId: string, terms: TrialTerms & { currency: Currency }, locale?: Locale): Promise<boolean> {
+// `client`: the one whose activation started it, null when it could not be made.
+export async function noticeOrganizationTrialStarted(supabase: Client, organizationId: string, terms: TrialTerms & { currency: Currency }, client: StartedClient | null, locale?: Locale): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
     const charge = { cents: whiteLabelMonthlyCents(terms.workspaces, terms.currency), currency: terms.currency }
     return tellOwners(supabase, organizationId, owner => {
         const language = locale ?? owner.locale
-        return sendOrganizationBillingEmail({ to: owner.email, kind: 'trialStarted', organizationName: organization.name, ...trialLabels(terms, charge, language), trialDays: TRIAL_DAYS, actionUrl: BILLING_URL, locale: language })
+        return sendOrganizationBillingEmail({ to: owner.email, kind: 'trialStarted', organizationName: organization.name, ...trialLabels(terms, charge, language), trialDays: TRIAL_DAYS, clientName: client?.name, actionUrl: client ? `${APP_URL}${consoleWorkspacePath(client.workspaceId)}` : BILLING_URL, locale: language })
     })
 }
 
@@ -151,11 +154,13 @@ async function remindTrialEnd(supabase: Client, organization: { id: string; stri
     return reached
 }
 
-export async function noticeOrganizationPaymentFailed(supabase: Client, organizationId: string, invoice: { amountDueCents: number; currency: string; hostedUrl: string | null }): Promise<boolean> {
+// `first`: the payment that ends the trial, whose clients are stopped until it is paid. A later one leaves
+// them running while Stripe tries again.
+export async function noticeOrganizationPaymentFailed(supabase: Client, organizationId: string, invoice: { first: boolean; amountDueCents: number; currency: string; hostedUrl: string | null }): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
     const amountLabel = invoice.amountDueCents > 0 ? formatAmount(invoice.amountDueCents, invoice.currency) : undefined
-    return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind: 'paymentFailed', organizationName: organization.name, amountLabel, actionUrl: invoice.hostedUrl ?? BILLING_URL, locale: owner.locale }))
+    return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind: invoice.first ? 'firstPaymentFailed' : 'paymentFailed', organizationName: organization.name, amountLabel, actionUrl: invoice.hostedUrl ?? BILLING_URL, locale: owner.locale }))
 }
 
 // What the auto top-up just did, or could not do: the only charges made while nobody was looking.

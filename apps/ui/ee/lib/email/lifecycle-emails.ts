@@ -14,6 +14,7 @@ import {
     MoreTime,
     OnboardingResume,
     OrganizationCheckoutAbandoned,
+    organizationCheckoutAbandonedSubject,
     PauseResuming,
     ReferralInvite,
     PaymentFailed,
@@ -162,10 +163,9 @@ export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: '
     return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendOrganizationCheckoutAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'lastCall'; organizationName: string; workspaces: number; actionUrl: string }): Promise<SendEmailResult> {
+export function sendOrganizationCheckoutAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'lastCall'; organizationName: string; clientName: string | null; actionUrl: string }): Promise<SendEmailResult> {
     const key = input.variant === 'reminder' ? 'organization_checkout_1h' : 'organization_checkout_24h'
-    const values = { organization: input.organizationName, days: TRIAL_DAYS }
-    const subject = input.variant === 'reminder' ? translatorFor(recipient)('subjects.organizationCheckoutReminder', values) : translatorFor(recipient)('subjects.organizationCheckoutLastCall', values)
+    const subject = organizationCheckoutAbandonedSubject(input.variant, input.organizationName, input.clientName, recipient.locale)
     return deliver(recipient, key, subject, React.createElement(OrganizationCheckoutAbandoned, { ...input, ...frameOf(recipient) }))
 }
 

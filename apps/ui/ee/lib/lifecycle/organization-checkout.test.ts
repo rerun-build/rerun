@@ -5,7 +5,7 @@ import { ago, DAY, HOUR, NOW, sent, snapshot } from './decide.fixtures'
 describe('the emails of an organization left at the payment', () => {
     // An account born on the form of the white label: its own workspace never went through onboarding.
     const left = (startedAt: Date, overrides: Partial<LifecycleSnapshot> = {}) =>
-        snapshot({ organizationCheckout: { startedAt, name: 'Studio Nova', workspaces: 10 }, onboardingCompletedAt: null, signedUpAt: ago(30 * HOUR), trialEndsAt: null, subscriptionEntitled: false, agentCount: 0, ...overrides })
+        snapshot({ organizationCheckout: { startedAt, name: 'Studio Nova', workspaces: 10, organizationId: null, clientName: null, planStarted: false }, onboardingCompletedAt: null, signedUpAt: ago(30 * HOUR), trialEndsAt: null, subscriptionEntitled: false, agentCount: 0, ...overrides })
 
     it('reminds an hour after the payment was left, then again a day after', () => {
         expect(pickLifecycleEmail(left(ago(30 * 60_000), { signedUpAt: ago(HOUR) }), NOW)).toBeNull()
@@ -27,6 +27,12 @@ describe('the emails of an organization left at the payment', () => {
 
     it('stops once the organization is open, its trial started or paid', () => {
         expect(pickLifecycleEmail(left(ago(2 * HOUR), { signedUpAt: ago(2 * HOUR), inOrganization: true }), NOW)).toBeNull()
+    })
+
+    it('goes on for an organization already open whose trial did not start, and stops once it did', () => {
+        const waiting = (planStarted: boolean) => left(ago(2 * HOUR), { signedUpAt: ago(2 * HOUR), inOrganization: true, organizationCheckout: { startedAt: ago(2 * HOUR), name: 'Studio Nova', workspaces: 10, organizationId: 'org-1', clientName: 'Globex', planStarted } })
+        expect(pickLifecycleEmail(waiting(false), NOW)?.sequenceKey).toBe('organization_checkout_1h')
+        expect(pickLifecycleEmail(waiting(true), NOW)).toBeNull()
     })
 
     it('reaches the person who opened it, founder of their workspace or not', () => {

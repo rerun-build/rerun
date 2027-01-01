@@ -989,6 +989,11 @@
             "title": "Je abonnement is beëindigd",
             "description": "Je klantworkspaces zijn gearchiveerd en worden verwijderd op {date}.",
             "action": "Opnieuw abonneren"
+        },
+        "paymentDue": {
+            "title": "Je eerste betaling is niet gelukt",
+            "description": "Je klantworkspaces zijn gestopt. Betaal de factuur om ze terug te krijgen.",
+            "action": "Factuur betalen"
         }
     },
     "access": {

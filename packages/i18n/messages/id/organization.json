@@ -989,6 +989,11 @@
             "title": "Langganan Anda berakhir",
             "description": "Workspace klien diarsipkan, dan dihapus pada {date}.",
             "action": "Berlangganan lagi"
+        },
+        "paymentDue": {
+            "title": "Pembayaran pertama Anda gagal",
+            "description": "Workspace klien dihentikan. Bayar tagihan untuk mengaktifkannya kembali.",
+            "action": "Bayar tagihan"
         }
     },
     "access": {

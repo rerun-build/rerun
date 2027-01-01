@@ -989,6 +989,11 @@
             "title": "Předplatné skončilo",
             "description": "Prostory klientů jsou archivované a {date} se smažou.",
             "action": "Obnovit předplatné"
+        },
+        "paymentDue": {
+            "title": "První platba neprošla",
+            "description": "Pracovní prostory klientů jsou zastavené. Zaplať fakturu a vrátí se.",
+            "action": "Zaplatit fakturu"
         }
     },
     "access": {

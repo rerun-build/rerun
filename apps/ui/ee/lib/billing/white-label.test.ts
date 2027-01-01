@@ -1,18 +1,33 @@
 import { describe, expect, it } from 'vitest'
 
-import { deletionDayOf, organizationBillingStatus, organizationCheckoutMetadata, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, retentionDaysOf, seatsOfSubscription } from './white-label'
+import { deletionDayOf, isPlanNotStarted, organizationBillingStatus, organizationCheckoutMetadata, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, retentionDaysOf, seatsOfSubscription } from './white-label'
 
 describe('organizationBillingStatus', () => {
+    const paying = { stripe_subscription_id: 'sub_1', subscription_status: 'active', cancel_at: null, ended_at: null, trial_ends_at: null, trial_converted_at: null }
+    const trial = { trial_ends_at: '2026-12-19' }
+
     it.each([
-        [{ subscriptionStatus: 'active', cancelAt: null, endedAt: null }, 'active'],
-        [{ subscriptionStatus: 'active', cancelAt: '2027-01-01', endedAt: null }, 'canceling'],
-        [{ subscriptionStatus: 'past_due', cancelAt: null, endedAt: null }, 'past_due'],
-        [{ subscriptionStatus: 'unpaid', cancelAt: null, endedAt: null }, 'ended'],
-        [{ subscriptionStatus: 'canceled', cancelAt: null, endedAt: '2026-12-01' }, 'ended'],
-        [{ subscriptionStatus: 'trialing', cancelAt: null, endedAt: null }, 'trialing'],
-        [{ subscriptionStatus: 'trialing', cancelAt: '2026-12-19', endedAt: null }, 'canceling'],
-    ])('%j is %s', (input, status) => {
-        expect(organizationBillingStatus(input)).toBe(status)
+        [{}, 'active'],
+        [{ cancel_at: '2027-01-01' }, 'canceling'],
+        [{ subscription_status: 'past_due' }, 'past_due'],
+        [{ subscription_status: 'unpaid' }, 'ended'],
+        [{ subscription_status: 'canceled', ended_at: '2026-12-01' }, 'ended'],
+        [{ subscription_status: 'active', ended_at: '2026-12-01' }, 'ended'],
+        [{ ...trial, subscription_status: 'trialing' }, 'trialing'],
+        [{ ...trial, subscription_status: 'trialing', cancel_at: '2026-12-19' }, 'canceling'],
+        [{ stripe_subscription_id: null, subscription_status: null }, 'notStarted'],
+        [{ ...trial, subscription_status: 'past_due', ended_at: '2026-12-19' }, 'paymentDue'],
+        [{ ...trial, subscription_status: 'unpaid', ended_at: '2026-12-19' }, 'ended'],
+        [{ ...trial, trial_converted_at: '2026-12-19', subscription_status: 'past_due' }, 'past_due'],
+    ])('%j is %s', (row, status) => {
+        expect(organizationBillingStatus({ ...paying, ...row })).toBe(status)
+    })
+
+    it('never says that of an organization its team bills by hand', () => {
+        const opened = { ...paying, stripe_subscription_id: null, subscription_status: null }
+        expect(isPlanNotStarted({ ...opened, billing: 'stripe' })).toBe(true)
+        expect(isPlanNotStarted({ ...opened, billing: 'manual' })).toBe(false)
+        expect(isPlanNotStarted({ ...opened, billing: 'stripe', ended_at: '2026-12-01' })).toBe(false)
     })
 })
 
@@ -34,12 +49,13 @@ describe('the metadata of a checkout', () => {
     const subscription = { kind: 'organization_subscription', user_id: 'u1', name: 'Studio', slug: 'studio', workspaces: '12', terms_version: '2026-11-30' }
 
     it('reads a new organization, and a renewal', () => {
-        expect(readOrganizationCheckoutMetadata(subscription)).toEqual({ userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, color: null, iconUrl: null })
-        expect(readOrganizationCheckoutMetadata({ ...subscription, organization_id: 'o1' })?.organizationId).toBe('o1')
+        expect(readOrganizationCheckoutMetadata(subscription)).toEqual({ userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, starts: false, color: null, iconUrl: null })
+        expect(readOrganizationCheckoutMetadata({ ...subscription, organization_id: 'o1' })).toMatchObject({ organizationId: 'o1', starts: false })
+        expect(readOrganizationCheckoutMetadata({ ...subscription, organization_id: 'o1', starts: 'true' })).toMatchObject({ organizationId: 'o1', starts: true })
     })
 
     it('carries the look picked before the payment, and drops a colour that is not one', () => {
-        const meta = { userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, color: '#7C3AED', iconUrl: 'https://cdn.test/organization-icons/start/u1/a.png' }
+        const meta = { userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, starts: false, color: '#7C3AED', iconUrl: 'https://cdn.test/organization-icons/start/u1/a.png' }
         const written = organizationCheckoutMetadata(meta) as Record<string, string>
         expect(readOrganizationCheckoutMetadata(written)).toEqual({ ...meta, color: '#7c3aed' })
         expect(readOrganizationCheckoutMetadata({ ...written, color: 'purple' })?.color).toBeNull()

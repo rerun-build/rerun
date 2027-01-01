@@ -989,6 +989,11 @@
             "title": "您的訂閱已結束",
             "description": "您的客戶工作區已封存，並將於 {date} 刪除。",
             "action": "重新訂閱"
+        },
+        "paymentDue": {
+            "title": "首筆付款未成功",
+            "description": "您的客戶工作區已停用。支付帳單即可恢復。",
+            "action": "支付帳單"
         }
     },
     "access": {

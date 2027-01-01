@@ -64,6 +64,8 @@ export type OrganizationCheckoutMetadata = {
     termsVersion: string
     locale: string | null
     organizationId: string | null
+    // Starts the plan of an organization already open, against the renewal of one that ended.
+    starts: boolean
     color: string | null
     iconUrl: string | null
 }
@@ -78,6 +80,7 @@ export function organizationCheckoutMetadata(meta: OrganizationCheckoutMetadata)
         terms_version: meta.termsVersion,
         ...(meta.locale ? { locale: meta.locale } : {}),
         ...(meta.organizationId ? { organization_id: meta.organizationId } : {}),
+        ...(meta.starts ? { starts: 'true' } : {}),
         ...(meta.color ? { color: meta.color } : {}),
         ...(meta.iconUrl ? { icon_url: meta.iconUrl } : {}),
     }
@@ -95,6 +98,7 @@ export function readOrganizationCheckoutMetadata(metadata: Stripe.Metadata | nul
         termsVersion: metadata.terms_version,
         locale: metadata.locale ?? null,
         organizationId: metadata.organization_id ?? null,
+        starts: !!metadata.organization_id && metadata.starts === 'true',
         color: normalizeHex(metadata.color),
         iconUrl: metadata.icon_url || null,
     }
@@ -105,15 +109,35 @@ export const ENDED_SUBSCRIPTION_STATUSES: readonly string[] = ['canceled', 'unpa
 
 // Stripe's word for a subscription, as the console groups it. An organization Rerun suspended by hand
 // while it pays is not `ended`: that one is said by the console's own suspension notice. A trial
-// cancelled before its end is `canceling`: it ends on that day without being billed.
-export type OrganizationBillingStatus = 'trialing' | 'active' | 'past_due' | 'canceling' | 'ended'
+// cancelled before its end is `canceling`: it ends on that day without being billed. `notStarted`: opened
+// without a card, its trial starts with its first client. `paymentDue`: the first payment after the trial
+// was refused, its clients are stopped and paying that invoice brings them back.
+export type OrganizationBillingStatus = 'notStarted' | 'trialing' | 'active' | 'paymentDue' | 'past_due' | 'canceling' | 'ended'
 
-export function organizationBillingStatus({ subscriptionStatus, cancelAt, endedAt }: { subscriptionStatus: string | null; cancelAt: string | null; endedAt: string | null }): OrganizationBillingStatus {
-    if (endedAt || ENDED_SUBSCRIPTION_STATUSES.includes(subscriptionStatus ?? '')) return 'ended'
-    if (subscriptionStatus === 'past_due' || subscriptionStatus === 'incomplete') return 'past_due'
-    if (cancelAt) return 'canceling'
-    if (subscriptionStatus === 'trialing') return 'trialing'
+type BillingStatusRow = {
+    stripe_subscription_id: string | null
+    subscription_status: string | null
+    cancel_at: string | null
+    ended_at: string | null
+    trial_ends_at: string | null
+    trial_converted_at: string | null
+}
+
+export function organizationBillingStatus(row: BillingStatusRow): OrganizationBillingStatus {
+    if (ENDED_SUBSCRIPTION_STATUSES.includes(row.subscription_status ?? '')) return 'ended'
+    const unpaid = row.subscription_status === 'past_due' || row.subscription_status === 'incomplete'
+    if (unpaid && isUnpaidTrial(row)) return 'paymentDue'
+    if (row.ended_at) return 'ended'
+    if (!row.stripe_subscription_id) return 'notStarted'
+    if (unpaid) return 'past_due'
+    if (row.cancel_at) return 'canceling'
+    if (row.subscription_status === 'trialing') return 'trialing'
     return 'active'
+}
+
+// Opened at sign-up, before any card: it holds no client, no credit and no add-on until its trial starts.
+export function isPlanNotStarted(row: BillingStatusRow & { billing: string }): boolean {
+    return row.billing === 'stripe' && organizationBillingStatus(row) === 'notStarted'
 }
 
 // An organization that ended its trial without ever paying an invoice.

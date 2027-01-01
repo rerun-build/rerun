@@ -989,6 +989,11 @@
             "title": "Il tuo abbonamento è terminato",
             "description": "I workspace dei tuoi clienti sono archiviati, e verranno eliminati il {date}.",
             "action": "Riabbonati"
+        },
+        "paymentDue": {
+            "title": "Il primo pagamento non è andato a buon fine",
+            "description": "I workspace dei clienti sono fermi. Paga la fattura per riattivarli.",
+            "action": "Paga la fattura"
         }
     },
     "access": {

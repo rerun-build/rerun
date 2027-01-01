@@ -989,6 +989,11 @@
             "title": "Sua assinatura terminou",
             "description": "Os workspaces dos seus clientes estão arquivados e serão apagados em {date}.",
             "action": "Assinar de novo"
+        },
+        "paymentDue": {
+            "title": "Seu primeiro pagamento não foi aprovado",
+            "description": "Os workspaces dos clientes estão parados. Pague a fatura para reativá-los.",
+            "action": "Pagar a fatura"
         }
     },
     "access": {

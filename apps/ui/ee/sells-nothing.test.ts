@@ -8,7 +8,8 @@ import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { runActionLinkAction } from '@/ee/actions/action-link.actions'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, changePlanCurrencyAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
 import { buyAppsPackAction, requestAppsPackAction } from '@/ee/actions/organization-apps.actions'
-import { changeOrganizationCurrencyAction, changeOrganizationSeatsAction, keepOrganizationSeatsAction, renewOrganizationAction, saveAutoTopUpAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
+import { changeOrganizationCurrencyAction, changeOrganizationSeatsAction, keepOrganizationSeatsAction, renewOrganizationAction, saveAutoTopUpAction } from '@/ee/actions/organization-billing.actions'
+import { startPlanCheckoutAction } from '@/ee/actions/organization-start.actions'
 import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -44,8 +45,8 @@ const REQUEST_ID = '00000000-0000-4000-8000-000000000001'
 
 function startForm(): FormData {
     const form = new FormData()
-    form.set('name', 'Nordlys')
-    form.set('workspaces', '3')
+    form.set('client', JSON.stringify({ name: 'Globex', invites: [], region: null, aiData: null, aiProfileId: null }))
+    form.set('workspaces', '5')
     form.set('trial', 'true')
     return form
 }
@@ -58,7 +59,7 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['a trial', () => startTrialAction()],
     ['a pack of Rerun credit', () => buyCreditAction(1, 'eur')],
     ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID, 'eur')],
-    ['an organization', () => startOrganizationAction(startForm())],
+    ['the plan of an organization', () => startPlanCheckoutAction(startForm())],
     ['the renewal of an organization', () => renewOrganizationAction(3, 'eur')],
     ['an organization in another currency', () => changeOrganizationCurrencyAction('eur')],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],

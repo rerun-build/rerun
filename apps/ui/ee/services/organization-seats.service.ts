@@ -122,7 +122,7 @@ export type EditableSeats = { row: BillingRow; subscription: Stripe.Subscription
 export async function requireEditableSeats(supabase: Client, organizationId: string): Promise<EditableSeats> {
     const row = await readBillingRow(supabase, organizationId)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
-    if (!row.stripe_subscription_id) throw new AppError('organizationSubscriptionMissing')
+    if (!row.stripe_subscription_id) throw new AppError('organizationPlanNotStarted')
     const [subscription, activeWorkspaces] = await Promise.all([stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['items.data.price.tiers'] }), countActiveWorkspaces(supabase, row.id)])
     assertSubscriptionEditable(subscription)
     if (subscription.status !== 'trialing' && isUnpaidTrial(row)) throw new AppError('organizationSubscriptionNotActive')

@@ -989,6 +989,11 @@
             "title": "Aboneliğiniz sona erdi",
             "description": "Müşteri çalışma alanlarınız arşivlendi ve {date} tarihinde silinecek.",
             "action": "Yeniden abone ol"
+        },
+        "paymentDue": {
+            "title": "İlk ödemeniz gerçekleşmedi",
+            "description": "Müşteri çalışma alanlarınız durduruldu. Geri getirmek için faturayı ödeyin.",
+            "action": "Faturayı öde"
         }
     },
     "access": {

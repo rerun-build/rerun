@@ -989,6 +989,11 @@
             "title": "Gói đăng ký của bạn đã kết thúc",
             "description": "Các workspace khách hàng của bạn đã được lưu trữ, và sẽ bị xóa vào {date}.",
             "action": "Đăng ký lại"
+        },
+        "paymentDue": {
+            "title": "Thanh toán đầu tiên không thành công",
+            "description": "Workspace khách hàng đã dừng. Trả hóa đơn để khôi phục.",
+            "action": "Trả hóa đơn"
         }
     },
     "access": {

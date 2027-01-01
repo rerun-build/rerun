@@ -989,6 +989,11 @@
             "title": "Dein Abo ist beendet",
             "description": "Deine Kunden-Workspaces sind archiviert und werden am {date} gelöscht.",
             "action": "Erneut abonnieren"
+        },
+        "paymentDue": {
+            "title": "Deine erste Zahlung ging nicht durch",
+            "description": "Deine Kunden-Workspaces sind gestoppt. Bezahle die Rechnung, um sie zurückzuholen.",
+            "action": "Rechnung bezahlen"
         }
     },
     "access": {

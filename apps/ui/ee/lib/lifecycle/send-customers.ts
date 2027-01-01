@@ -15,6 +15,7 @@ import {
     sendUsageReviewEmail,
     type UsageHighlight,
 } from '@/ee/lib/email/lifecycle-emails'
+import { AGENCY_CALL_URL } from '@/ee/lib/organizations/agency-call'
 import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
 import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
 import { arePaidAppsOffered, isStoragePackOffered } from '@/ee/lib/billing/plans'
@@ -81,7 +82,7 @@ const ROUTINE_EVENTS = ['agent.schedule.completed', 'agent.trigger.completed']
 // video the agency emails are built around.
 const AGENCY_LINKS = {
     whiteLabel: 'https://rerun.build/white-label',
-    call: 'https://cal.com/rerun/agences',
+    call: AGENCY_CALL_URL,
     whiteLabelVideo: 'https://www.youtube.com/watch?v=7ej7y-Ah6h8',
     whiteLabelThumbnail: 'https://i.ytimg.com/vi/7ej7y-Ah6h8/maxresdefault.jpg',
 } as const

@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
@@ -27,6 +28,7 @@ export function useTrialEndConfirm(): { confirmTrialEnd: <Result extends Answere
     }
 
     const close = (confirmed: boolean) => {
+        if (asked) track('org_trial_end_confirmed', { accepted: confirmed })
         asked?.answer(confirmed)
         setAsked(null)
     }

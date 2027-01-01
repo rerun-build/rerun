@@ -127,8 +127,8 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // second opens, so a reminder that missed its day never goes out beside the link.
     card_abandoned_1h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: HOUR, maxAgeMs: DAY, rank: 10 },
     card_abandoned_24h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
-    // Left the payment of a new organization unpaid (organization_checkout_starts): the form filled in
-    // again an hour later, then a day later. Each once per person, closing where the next opens like
+    // Left the payment of an organization's plan unpaid (organization_checkout_starts): the way back to
+    // the console an hour later, then a day later. Each once per person, closing where the next opens like
     // the two above. Ahead of `onboarding_resume`, due the same day for an account born on the form.
     organization_checkout_1h: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: HOUR, maxAgeMs: DAY, rank: 9 },
     organization_checkout_24h: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },

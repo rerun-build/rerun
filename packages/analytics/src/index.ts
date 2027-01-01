@@ -1,5 +1,7 @@
 import { isRecord } from '@rerun/contracts'
 
+import type { WhiteLabelEvents } from './white-label-events'
+
 export type SignupMethod = 'google' | 'apple' | 'email' | 'phone'
 
 // Holds the SignupMethod of an account about to be born, until the app sees it born and emits
@@ -7,6 +9,7 @@ export type SignupMethod = 'google' | 'apple' | 'email' | 'phone'
 export const SIGNUP_INTENT_COOKIE = 'rr_signup_intent'
 
 export { sharedCookieDomain } from '@rerun/contracts'
+export type { WhiteLabelDomainKind } from './white-label-events'
 
 // Where the account form was shown. Every account is born on the sign-in page since 17/11/2026: the
 // other surfaces (`welcome_wall`, `foreman_intake`, `signin_dialog`, `ready_made_arrival`) only remain
@@ -207,10 +210,7 @@ export type AiConnectionFailureReason = 'rejected' | 'invalid_token' | 'oauth_ex
 
 export type AiConnectionProps = { provider: string; method: AiConnectionMethod; surface: AiConnectionSurface }
 
-// `workspaces`: how many client workspaces the end of the trial bills.
-export type WhiteLabelTrialProps = { organization_id: string; subscription_id: string; workspaces: number }
-
-export interface AnalyticsEventMap {
+export interface AnalyticsEventMap extends WhiteLabelEvents {
     // The first touch rides every event as `ft_*`; this one adds the last.
     account_created: { method: SignupMethod } & PrefixedAttribution<'last_'>
     // The card form opening. The lifecycle events below come from the webhook, so this is the only
@@ -239,21 +239,6 @@ export interface AnalyticsEventMap {
     // fraud verdict: one person with one card and two workspaces lands here too, and is simply
     // billed from day one. The card fingerprint stays out of it, PostHog has no business holding it.
     trial_skipped_card_reused: SubscriptionLifecycleProps
-    // The free trial of the white label (RER-1149), told apart from a workspace plan's: an organization
-    // opened on it, paid its first invoice, cancelled before its end, or had its first invoice refused.
-    white_label_trial_started: WhiteLabelTrialProps
-    white_label_trial_converted: WhiteLabelTrialProps
-    white_label_trial_canceled: WhiteLabelTrialProps
-    white_label_trial_failed: WhiteLabelTrialProps
-    // The way to it, from the landing to Stripe (RER-1272): the landing's click is a `cta_clicked` with
-    // `cta_id` `white_label_start`, plus this one on the price card, the only one that carries the count
-    // of workspaces picked. `created` on the form is an account born on the way to it.
-    white_label_cta_clicked: { placement: 'pricing'; workspaces: number; locale: string }
-    white_label_start_viewed: { account: 'signed_in' | 'created' }
-    white_label_start_submitted: { workspaces: number; trial: boolean; logo: boolean; color: 'default' | 'picked' | 'none' }
-    // A Checkout of the white label that expired unpaid. `organization_id` is an ended organization
-    // renewing; without it, an agency that never opened one.
-    white_label_checkout_abandoned: { checkout_session_id: string; workspaces: number; organization_id?: string }
     // The live console of rerun.build/white-label (RER-1733): a point picked beside it, and a page the
     // visitor opens inside it on their own (the first page and the ones a point asked for are left out).
     white_label_console_point_picked: { point: 'needsYou' | 'stepIn' | 'api' }

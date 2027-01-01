@@ -989,6 +989,11 @@
             "title": "Abonamentul s-a încheiat",
             "description": "Spațiile de lucru ale clienților sunt arhivate și vor fi șterse pe {date}.",
             "action": "Abonați-vă din nou"
+        },
+        "paymentDue": {
+            "title": "Prima plată nu a trecut",
+            "description": "Spațiile de lucru ale clienților sunt oprite. Plătiți factura pentru a le readuce.",
+            "action": "Plătiți factura"
         }
     },
     "access": {

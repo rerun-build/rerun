@@ -989,6 +989,11 @@
             "title": "Votre abonnement est terminé",
             "description": "Vos workspaces clients sont archivés, puis supprimés le {date}.",
             "action": "Se réabonner"
+        },
+        "paymentDue": {
+            "title": "Votre premier paiement n’est pas passé",
+            "description": "Vos workspaces clients sont arrêtés. Payez la facture pour les réactiver.",
+            "action": "Payer la facture"
         }
     },
     "access": {
