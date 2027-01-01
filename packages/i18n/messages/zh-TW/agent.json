@@ -718,6 +718,7 @@
             "stopAfter": "逾時停止",
             "timeoutMinutes": "{minutes} 分鐘",
             "timeoutHours": "{hours, plural, other {# 小時}}",
+            "noLimit": "不限時",
             "notifyFailures": "僅在失敗時通知",
             "notifyHelper": "每次執行都會保留輸出與結束代碼。",
             "runNow": "立即執行",
@@ -739,7 +740,7 @@
         "muted": "這位同事已設為靜音"
     },
     "taskOutcomeFooter": {
-        "lastRun": "上次執行於 {time} 前",
+        "lastRun": "上次執行 · {time}",
         "neverRan": "從未執行",
         "failed": "失敗",
         "done": "完成"

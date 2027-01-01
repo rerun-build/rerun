@@ -718,6 +718,7 @@
             "stopAfter": "Остановить через",
             "timeoutMinutes": "{minutes} мин",
             "timeoutHours": "{hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+            "noLimit": "Без ограничений",
             "notifyFailures": "Уведомлять только при сбое",
             "notifyHelper": "Каждый запуск сохраняет вывод и код выхода.",
             "runNow": "Запустить сейчас",
@@ -739,7 +740,7 @@
         "muted": "Уведомления от этого коллеги отключены"
     },
     "taskOutcomeFooter": {
-        "lastRun": "последний запуск {time} назад",
+        "lastRun": "Последний запуск · {time}",
         "neverRan": "Ещё не запускалась",
         "failed": "Сбой",
         "done": "Готово"

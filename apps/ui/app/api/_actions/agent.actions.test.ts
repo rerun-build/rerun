@@ -68,6 +68,7 @@ vi.mock('@/lib/engine/client', () => ({
     supportsScheduleRename: vi.fn(async () => true),
     supportsScriptRoutines: vi.fn(async () => true),
     supportsTaskRoutines: vi.fn(async () => true),
+    supportsLongScripts: vi.fn(async () => true),
     supportsScheduleWeeks: vi.fn(async () => true),
     supportsBrowserAllowedSites: vi.fn(async () => true),
     supportsBrowserKeepConsentBanners: vi.fn(async () => true),

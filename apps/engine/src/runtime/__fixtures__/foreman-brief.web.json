@@ -576,7 +576,7 @@
                                 "maxLength": 500
                             },
                             "timeoutMinutes": {
-                                "description": "Stopped after this long and counted as failed (exit 124): 1, 5, 15, 60. Default 5.",
+                                "description": "Stopped after this long and counted as failed (exit 124): 1, 5, 15, 60, 360, 1440, 0. Default 5. Over 60 or 0 on the workspace machine only. 0 is no limit, for what must run day and night: it starts at its next time, starts again by itself after a crash or a restart of the machine, and never runs twice at once. Give it a frequent cron.",
                                 "type": "integer",
                                 "minimum": -9007199254740991,
                                 "maximum": 9007199254740991

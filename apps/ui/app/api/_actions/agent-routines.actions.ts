@@ -24,6 +24,7 @@ import {
     getSchedule as engineGetSchedule,
     supportsForemanCoworker,
     supportsScheduleRename,
+    supportsLongScripts,
     supportsScriptRoutines,
     supportsTaskRoutines,
     supportsScheduleWeeks,
@@ -151,12 +152,13 @@ export async function getScheduleAction(agentId: string, slug: string): Promise<
 }
 
 // An engine older than script routines would keep the command as an instruction for the model.
-export async function supportsScriptRoutinesAction(agentId: string): Promise<boolean> {
+export async function scriptSupportAction(agentId: string): Promise<{ scripts: boolean; longScripts: boolean }> {
     try {
         const { conn } = await resolveAgentTarget(agentId)
-        return await supportsScriptRoutines(conn)
+        const [scripts, longScripts] = await Promise.all([supportsScriptRoutines(conn), supportsLongScripts(conn)])
+        return { scripts, longScripts }
     } catch {
-        return false
+        return { scripts: false, longScripts: false }
     }
 }
 

@@ -441,6 +441,7 @@ describe('a routine that runs a shown task', () => {
 
     it('is refused without the values the task takes, and never edited as a text', async () => {
         expect(await run('schedule_create', { ...asked, task: { slug: task.slug } }, shown)).toBe('Give a value for "Name". Nothing changed.')
+        expect(await run('schedule_create', { ...asked, task: { ...asked.task, timeoutMinutes: 0 } }, shown)).toBe('timeoutMinutes must be one of 1, 5, 15, 60; nothing changed.')
         expect(scheduleExists(id, 'weekly-entry')).toBe(false)
         await run('schedule_create', asked, shown)
         expect(await run('schedule_edit', { slug: 'weekly-entry', oldString: 'exit 1', newString: 'exit 0' }, shown)).toContain('no body to edit')

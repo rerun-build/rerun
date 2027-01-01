@@ -29,7 +29,7 @@ export async function reconcileInterruptedRuns(now = Date.now()): Promise<Reconc
         if (!systemDbExists(agentId)) continue
         // One coworker whose system.db cannot be read must not keep the whole box from starting (RER-656).
         try {
-            for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled(), keepRun: outlives })) interrupted.push({ ...run, agentId })
+            for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled(), keepRun: run => outlives(agentId, run) })) interrupted.push({ ...run, agentId })
             proposals += await failInterruptedSkillProposals(agentId)
         } catch (err) {
             logger.error({ agent: agentId, err }, 'interrupted runs not reconciled: system.db unreadable')

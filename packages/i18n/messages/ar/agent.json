@@ -718,6 +718,7 @@
             "stopAfter": "الإيقاف بعد",
             "timeoutMinutes": "{minutes} د",
             "timeoutHours": "{hours, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}",
+            "noLimit": "بلا حد",
             "notifyFailures": "الإشعار عند الفشل فقط",
             "notifyHelper": "يحتفظ كل تشغيل بمخرجاته ورمز الخروج.",
             "runNow": "تشغيل الآن",
@@ -739,7 +740,7 @@
         "muted": "هذا الزميل مكتوم"
     },
     "taskOutcomeFooter": {
-        "lastRun": "آخر تشغيل منذ {time}",
+        "lastRun": "آخر تشغيل · {time}",
         "neverRan": "لم يعمل قط",
         "failed": "فشل",
         "done": "تم"

@@ -44,6 +44,9 @@ vi.mock('../runtime/resources/script-units.js', () => ({
     },
 }))
 
+const routines = vi.hoisted(() => ({ on: true }))
+vi.mock('../brand/brand.js', async importOriginal => ({ ...(await importOriginal<typeof import('../brand/brand.js')>()), boxHasRoutines: () => routines.on }))
+
 const notified = vi.hoisted(() => [] as Array<Record<string, unknown>>)
 vi.mock('../runtime/notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../runtime/notify.js')>()),
@@ -60,12 +63,12 @@ const { agentConfigSchema } = await import('../agents/types.js')
 const { writeAgentConfig } = await import('../agents/config-write.js')
 const { agentDir } = await import('../config/paths.js')
 const { insertAgentIndex } = await import('../db/repos/agents.js')
-const { getRun, startScriptRun } = await import('../db/repos/runs.js')
+const { getRun, listRunsByAgent, startScriptRun } = await import('../db/repos/runs.js')
 const { reconcileInterruptedRuns } = await import('../runtime/reconcile.js')
 const { abortRun, activeRunCount, routineClaim } = await import('../runtime/run-control.js')
-const { fireSchedule } = await import('../runtime/scheduler.js')
-const { readSchedule, writeSchedule } = await import('./loader.js')
-const { resumeScriptUnits, stopLeftoversOf } = await import('./script-run.js')
+const { fireSchedule, followScriptChange, stopScriptsWithoutLimit } = await import('../runtime/scheduler.js')
+const { deleteSchedule, onScheduleChange, readSchedule, setScheduleEnabled, updateScheduleAt, writeSchedule } = await import('./loader.js')
+const { resumeScriptUnits, scriptLimitRefusal, stopLeftoversOf } = await import('./script-run.js')
 
 const id = 'nightshift'
 const scriptWith = (timeoutSec: number) => ({ runsOn: null, folder: 'shared/', timeoutSec, notify: 'failures' as const })
@@ -78,10 +81,12 @@ beforeAll(async () => {
     await mkdir(agentDir(id), { recursive: true })
     await writeAgentConfig(id, agentConfigSchema.parse({ name: 'nightshift' }))
     await insertAgentIndex(id, 'nightshift')
+    onScheduleChange((...change) => void followScriptChange(...change))
 })
 
 beforeEach(async () => {
     for (const runId of [...systemd.waiting.keys()]) await abortRun(runId)
+    routines.on = true
     systemd.available = true
     systemd.refuses = null
     systemd.units.clear()
@@ -105,29 +110,41 @@ describe('a script beside the engine', () => {
     })
 
     it.each([
-        ['at its limit', { timedOut: true, killed: true, status: 15 }, { status: 'error', exitCode: 124, error: 'Stopped after 1 h: last line' }],
+        ['at its limit', { timedOut: true, killed: true, status: 15 }, { status: 'error', exitCode: 124, error: 'Stopped after 6 h: last line' }],
         ['killed', { killed: true, status: 9 }, { status: 'error', exitCode: 137 }],
         ['gone without a trace', null, { status: 'error', exitCode: null }],
     ] as const)('says how it ended: %s', async (_, end, row) => {
-        const { runId } = await fireSchedule(id, await routine('Ending', 3600))
+        const { runId } = await fireSchedule(id, await routine('Ending', 21_600))
         await vi.waitFor(() => expect(systemd.waiting.has(runId)).toBe(true))
         systemd.end(runId, end)
         await vi.waitFor(async () => expect(await getRun(id, runId)).toMatchObject(row))
     })
 
     it('stops with a cancel, told as no failure', async () => {
-        const { runId } = await fireSchedule(id, await routine('Cancelled', 300))
+        const { runId } = await fireSchedule(id, await routine('Cancelled', 0))
         await vi.waitFor(() => expect(systemd.waiting.has(runId)).toBe(true))
         await abortRun(runId)
         expect(systemd.stopped).toEqual([runId])
         expect(await getRun(id, runId)).toMatchObject({ status: 'cancelled', error: null })
     })
 
-    it('runs inside the engine when systemd refuses it', async () => {
+    it('runs inside the engine when systemd refuses it, unless only a unit can keep its limit', async () => {
         systemd.refuses = 'Access denied'
         const short = await writeSchedule(id, { name: 'Short', body: 'echo inside', cron: '0 * * * *', kind: 'script', script: scriptWith(60) })
         const { runId } = await fireSchedule(id, short)
         await vi.waitFor(async () => expect(await getRun(id, runId)).toMatchObject({ status: 'done', scriptOutput: 'inside\n' }))
+
+        const long = await fireSchedule(id, await routine('Endless', 0))
+        await vi.waitFor(async () => expect(await getRun(id, long.runId)).toMatchObject({ status: 'error', scriptOutput: 'The machine could not start it: Access denied' }))
+    })
+
+    it('refuses more than an hour on a linked computer, and where nothing runs beside the engine', () => {
+        expect(scriptLimitRefusal({ runsOn: 'mac', timeoutSec: 0 })).toContain('linked computer')
+        expect(scriptLimitRefusal({ runsOn: 'mac', timeoutSec: 3600 })).toBeNull()
+        expect(scriptLimitRefusal({ runsOn: null, timeoutSec: 0 })).toBeNull()
+        systemd.available = false
+        expect(scriptLimitRefusal({ runsOn: null, timeoutSec: 86_400 })).toContain('This machine')
+        expect(scriptLimitRefusal({ runsOn: null, timeoutSec: 3600 })).toBeNull()
     })
 })
 
@@ -162,10 +179,33 @@ describe('after a restart of the engine', () => {
         await vi.waitFor(async () => expect(await getRun(id, runId)).toMatchObject({ status: 'error', exitCode: 5 }))
     })
 
-    it('fails a script the reboot cut', async () => {
-        const { runId } = await running('Cut', 3600, null)
+    it('starts a script with no limit again under its run after a reboot, once the credentials are open', async () => {
+        const { runId } = await running('Bot', 0, null)
         await reconcileInterruptedRuns()
-        await resumeScriptUnits()
+        const startAgain = await resumeScriptUnits()
+        expect(await statusOf(runId)).toBe('running')
+        expect(systemd.launches).toEqual([])
+        startAgain()
+        await vi.waitFor(() => expect(systemd.launches).toEqual([expect.objectContaining({ runId, timeoutSec: 0 })]))
+        expect(outcomes()).toEqual([])
+    })
+
+    it('fails any other script the reboot cut, and one with no limit that was switched off', async () => {
+        const cut = await running('Cut', 3600, null)
+        const off = await running('Off', 0, null)
+        await setScheduleEnabled(id, off.slug, false)
+        await reconcileInterruptedRuns()
+        ;(await resumeScriptUnits())()
+        expect(await statusOf(cut.runId)).toBe('error')
+        expect(await statusOf(off.runId)).toBe('error')
+        expect(systemd.launches).toEqual([])
+    })
+
+    it('leaves a script with no limit stopped when the routines were switched off for the workspace', async () => {
+        const { runId } = await running('Unwanted', 0, null)
+        routines.on = false
+        await reconcileInterruptedRuns()
+        ;(await resumeScriptUnits())()
         expect(await statusOf(runId)).toBe('error')
         expect(systemd.launches).toEqual([])
     })
@@ -178,6 +218,59 @@ describe('after a restart of the engine', () => {
     })
 })
 
+describe('a routine that changes while its script with no limit runs', () => {
+    const start = async (name: string, timeoutSec = 0) => {
+        const schedule = await routine(name, timeoutSec)
+        const { runId } = await fireSchedule(id, schedule)
+        await vi.waitFor(() => expect(systemd.waiting.has(runId)).toBe(true))
+        return { slug: schedule.slug, runId }
+    }
+
+    it('stops it when it is switched off', async () => {
+        const { slug, runId } = await start('Switched')
+        await updateScheduleAt(id, slug, { enabled: false })
+        await vi.waitFor(async () => expect(await statusOf(runId)).toBe('cancelled'))
+        expect(systemd.launches).toHaveLength(1)
+    })
+
+    it('stops it when it is deleted', async () => {
+        const { slug, runId } = await start('Deleted')
+        await deleteSchedule(id, slug)
+        await vi.waitFor(async () => expect(await statusOf(runId)).toBe('cancelled'))
+        expect(systemd.launches).toHaveLength(1)
+    })
+
+    it('stops it when its coworker is switched off, and leaves one with a limit to its end', async () => {
+        const endless = await start('Endless bot')
+        const limited = await start('Limited sync', 21_600)
+        await stopScriptsWithoutLimit(id)
+        expect(await statusOf(endless.runId)).toBe('cancelled')
+        expect(await statusOf(limited.runId)).toBe('running')
+    })
+
+    it('starts it again with its new command', async () => {
+        const { slug, runId } = await start('Edited')
+        await updateScheduleAt(id, slug, { body: 'python3 bot2.py' })
+        await vi.waitFor(() => expect(systemd.launches.at(-1)).toMatchObject({ command: 'python3 bot2.py' }))
+        expect(await statusOf(runId)).toBe('cancelled')
+        expect((await listRunsByAgent(id, { triggerSlug: slug })).map(run => run.status).sort()).toEqual(['cancelled', 'running'])
+    })
+
+    it('leaves it alone when only its name or its time changes', async () => {
+        const { slug } = await start('Renamed')
+        await updateScheduleAt(id, slug, { name: 'Renamed bot', cron: '*/10 * * * *' })
+        await new Promise(done => setTimeout(done, 50))
+        expect(systemd.stopped).toEqual([])
+    })
+
+    it('lets a script with a limit run to its end', async () => {
+        const { slug } = await start('Limited', 86_400)
+        await updateScheduleAt(id, slug, { enabled: false })
+        await new Promise(done => setTimeout(done, 50))
+        expect(systemd.stopped).toEqual([])
+    })
+})
+
 describe('what a script left running in the background', () => {
     const leftBy = async (name: string) => {
         const { runId } = await fireSchedule(id, await routine(name, 300))
@@ -187,6 +280,15 @@ describe('what a script left running in the background', () => {
         systemd.units.set(runId, { alive: false, timedOut: false, killed: false, status: 0 })
         return runId
     }
+
+    it('goes with its routine, not with another one nor with a run still going', async () => {
+        const left = await leftBy('Starts a server')
+        await leftBy('Starts another')
+        const { runId: going } = await fireSchedule(id, await readSchedule(id, 'starts-a-server'))
+        await vi.waitFor(() => expect(systemd.waiting.has(going)).toBe(true))
+        await stopLeftoversOf(id, 'starts-a-server')
+        expect(systemd.stopped).toEqual([left])
+    })
 
     it('goes with its coworker, and leaves the units of the others', async () => {
         const left = [await leftBy('One'), await leftBy('Two')]

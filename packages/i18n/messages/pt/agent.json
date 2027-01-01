@@ -718,6 +718,7 @@
             "stopAfter": "Parar após",
             "timeoutMinutes": "{minutes} min",
             "timeoutHours": "{hours, plural, one {# hora} other {# horas}}",
+            "noLimit": "Sem limite",
             "notifyFailures": "Avisar só quando falhar",
             "notifyHelper": "Cada execução guarda a saída e o código de saída.",
             "runNow": "Executar agora",
@@ -739,7 +740,7 @@
         "muted": "Este coworker está silenciado"
     },
     "taskOutcomeFooter": {
-        "lastRun": "última execução há {time}",
+        "lastRun": "Última execução · {time}",
         "neverRan": "Nunca rodou",
         "failed": "Falhou",
         "done": "Concluída"

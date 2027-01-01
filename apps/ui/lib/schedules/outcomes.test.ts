@@ -40,6 +40,14 @@ describe('latestOutcomes', () => {
         expect(outcomes['schedule:digest'].runId).toBe('ok')
     })
 
+    it('keeps a stopped run when it is all the task has, whichever way the runs are ordered', () => {
+        const stopped = [run({ id: 'first', status: 'cancelled', finishedAt: '2026-10-19T08:01:00Z' }), run({ id: 'last', status: 'cancelled' })]
+        expect(latestOutcomes(stopped)['schedule:digest']).toMatchObject({ runId: 'last', status: 'cancelled' })
+        const older = run({ id: 'ok', finishedAt: '2026-10-18T08:01:00Z' })
+        expect(latestOutcomes([older, ...stopped])['schedule:digest'].runId).toBe('ok')
+        expect(latestOutcomes([...stopped, older])['schedule:digest'].runId).toBe('ok')
+    })
+
     it("reads a promise of the Chief of Staff, which runs as a check-in, as its routine's run", () => {
         const outcomes = latestOutcomes([run({ id: 'c1', triggerSource: 'checkin', triggerSlug: 'back-on-invoices', status: 'done' })])
         expect(outcomes['schedule:back-on-invoices']).toMatchObject({ runId: 'c1', status: 'done' })

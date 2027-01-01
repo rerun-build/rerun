@@ -338,6 +338,8 @@ describe('a routine that runs a shown task', () => {
     it('is refused without a value the task takes, or for a task that is gone', async () => {
         for (const refused of [script({}), script({}, 'other')]) expect((await send('POST', '', { ...timing, name: 'Refused', script: refused })).status).toBe(400)
         expect((await send('PATCH', '/weekly-entry', { script: script({ Nom: 'Sam' }) })).status).toBe(400)
+        const unlimited = await send('PATCH', '/weekly-entry', { script: { ...script({ Name: 'Sam' }), timeoutSec: 0 } })
+        expect(await unlimited.json()).toEqual({ error: 'A shown task runs for 1 h at most.' })
         expect((await send('POST', '', { cron: '0 9 * * 1', name: 'No body' })).status).toBe(400)
     })
 
@@ -346,5 +348,19 @@ describe('a routine that runs a shown task', () => {
         expect((await send('PATCH', '/weekly-entry', { script: { folder: 'shared/' } })).status).toBe(400)
         expect((await send('PATCH', '/weekly-entry', { body: 'echo hi' })).status).toBe(400)
         expect(await patch('weekly-entry', { kind: 'instruction', script: null, body: 'Add the entry of the week.' })).toMatchObject({ kind: 'instruction', script: null, body: 'Add the entry of the week.' })
+    })
+})
+
+// The tests run without systemd, like an engine in Docker.
+describe('a script that may run for more than an hour', () => {
+    const script = (timeoutSec: number) => ({ runsOn: null, folder: 'shared/', timeoutSec, notify: 'failures' })
+    const bot = { name: 'Bot', body: 'python3 bot.py', cron: '0 2 * * *', kind: 'script' }
+
+    it('is refused where only the engine can run it, with the reason', async () => {
+        const res = await send('POST', '', { ...bot, script: script(0) })
+        expect(res.status).toBe(400)
+        expect(((await res.json()) as { error: string }).error).toContain('1 h at most')
+        await create({ ...bot, script: script(3600) })
+        expect((await send('PATCH', '/bot', { script: script(86_400) })).status).toBe(400)
     })
 })

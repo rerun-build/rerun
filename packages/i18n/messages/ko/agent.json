@@ -718,6 +718,7 @@
             "stopAfter": "최대 실행 시간",
             "timeoutMinutes": "{minutes}분",
             "timeoutHours": "{hours, plural, other {#시간}}",
+            "noLimit": "제한 없음",
             "notifyFailures": "실패할 때만 알림",
             "notifyHelper": "실행마다 출력과 종료 코드가 남아요.",
             "runNow": "지금 실행",
@@ -739,7 +740,7 @@
         "muted": "이 동료는 알림이 꺼져 있어요"
     },
     "taskOutcomeFooter": {
-        "lastRun": "마지막 실행 {time} 전",
+        "lastRun": "마지막 실행 · {time}",
         "neverRan": "실행한 적 없음",
         "failed": "실패",
         "done": "완료"

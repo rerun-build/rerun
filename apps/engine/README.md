@@ -415,13 +415,13 @@ goes to a journal namespace of its own, capped at 128 MB
 The slice has the `oom_score_adj` of `work/`, a `CPUWeight` of 20, and counts in the memory `/health`
 reports. It shares the memory ceiling of `work/` without sitting under it: it gets two thirds of it at
 most, and every 5 s the engine lowers `memory.max` of `work/` by what the scripts use, so the two together
-stay under the machine's RAM minus 1.25 GiB. At boot the engine follows the scripts still running
-and stops a unit no run follows. Whatever copies or replaces the
+stay under the machine's RAM minus 1.25 GiB. At boot the engine follows the scripts still running, starts again those
+with no limit that a reboot stopped, and stops a unit no run follows. Whatever copies or replaces the
 data-dir has to deal with this slice as well as with the service: `systemctl freeze|thaw|stop
 rerun-scripts.slice`. `rerun restore-finalize` stops it.
 
 This needs systemd, the split above and a service user that can `sudo`. Otherwise scripts run inside the
-engine, and a restart cuts them.
+engine, for an hour at most.
 
 Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
 of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`), without

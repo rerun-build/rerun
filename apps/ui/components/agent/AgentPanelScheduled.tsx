@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { createScheduleAction, deleteScheduleAction, getScheduleAction, listScheduleRunsAction, parseScheduleAction, supportsScriptRoutinesAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
+import { createScheduleAction, deleteScheduleAction, getScheduleAction, listScheduleRunsAction, parseScheduleAction, scriptSupportAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { RunModelField, useRunModel } from '@/components/agent/RunModelField'
@@ -37,7 +37,7 @@ import { SkeletonRows } from '@/components/ui/skeleton'
 import { useBoardStore } from '@/stores/board.store'
 import { RoutineList } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { bestEffort, nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTask, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
+import { bestEffort, nextRunOf, runAtIso, sameTiming, shortScriptLimit, timingOf, validTimeZone, type RoutineTask, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
 import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptNotifyToggle, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
 import { RoutineTaskFields } from '@/components/teach/RoutineTaskFields'
 import { valuesFor } from '@/components/teach/taught-step'
@@ -147,6 +147,13 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
         return computers.find(computer => computer.id === routine.runsOn)?.name ?? tPlace('unlinkedComputer')
     }
     const routines = list.routines.map(routine => ({ ...routine, place: placeOf(routine) }))
+    const footerOf = (routine: WorkspaceRoutine) => {
+        const outcome = outcomes[outcomeKey('schedule', routine.slug)]
+        if (routine.kind !== 'script') return <TaskOutcomeFooter outcome={outcome} lastStartedAt={routine.lastRunAt} />
+        // A script with no limit may run for days before it ends once: its row already says it is running.
+        if (routine.runningSince && (!outcome || outcome.status === 'cancelled')) return null
+        return <ScriptOutcomeFooter outcome={outcome} lastStartedAt={routine.lastRunAt} />
+    }
     const newButton = (
         <TooltipDisabledReason reason={canManage ? undefined : boxManageReason}>
             <Button size="sm" variant="outline" disabled={!canManage} onClick={() => setView({ mode: 'create' })}>
@@ -181,9 +188,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
                         onCancelRename={list.cancelRename}
                         renderMenu={routine => <RoutineMenu routine={routine} canRename={list.canRename && canManage} onRename={() => list.startRename(routine)} onEdit={() => openEditor(routine)} onRunNow={() => list.runNow(routine)} />}
                         renderLeading={routine => (routine.kind === 'script' ? <ScriptGlyph task={routine.runsTask} /> : <CoworkerGlyph agentId={agentId} />)}
-                        renderFooter={routine =>
-                            routine.kind === 'script' ? <ScriptOutcomeFooter outcome={outcomes[outcomeKey('schedule', routine.slug)]} /> : <TaskOutcomeFooter outcome={outcomes[outcomeKey('schedule', routine.slug)]} lastStartedAt={routine.lastRunAt} />
-                        }
+                        renderFooter={footerOf}
                         className="min-h-0 flex-1 pt-1"
                     />
                 )}
@@ -245,10 +250,15 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     // Null until the engine answers. An engine older than script routines would keep the command as an
     // instruction for the model, so the link waits for it.
     const [canScript, setCanScript] = useState<boolean | null>(null)
+    const [longScripts, setLongScripts] = useState(false)
 
     useEffect(() => {
         let cancelled = false
-        void supportsScriptRoutinesAction(agentId).then(supported => !cancelled && setCanScript(supported))
+        void scriptSupportAction(agentId).then(support => {
+            if (cancelled) return
+            setCanScript(support.scripts)
+            setLongScripts(support.longScripts)
+        })
         return () => {
             cancelled = true
         }
@@ -319,7 +329,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
               : { runAt: runAtIso(timing.runAtLocal, timezone) ?? '', cron: undefined }
         // A script runs no model: it carries its command and its settings instead.
         const withoutModel = { kind: 'script' as const, connectionId: null, provider: null, model: null }
-        const run = kind === 'task' && task && taskVersion ? { ...withoutModel, script: { ...script, runsOn: null, task: { slug: task.slug, values: valuesFor(taskVersion, task.values) } }, body: '' } : kind === 'script' ? { ...withoutModel, script, body: command } : { kind: 'instruction' as const, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
+        const run = kind === 'task' && task && taskVersion ? { ...withoutModel, script: { ...script, runsOn: null, timeoutSec: shortScriptLimit(script.timeoutSec), task: { slug: task.slug, values: valuesFor(taskVersion, task.values) } }, body: '' } : kind === 'script' ? { ...withoutModel, script, body: command } : { kind: 'instruction' as const, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
         const result = isEdit
             ? await updateScheduleAction(agentId, slug!, { name: canRename ? name.trim() : undefined, description, timezone: timezone.trim() || undefined, enabled, ...run, ...scheduling })
             : await createScheduleAction(agentId, { name, description, timezone: timezone.trim() || undefined, ...run, ...scheduling })
@@ -403,7 +413,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 {isScript ? (
                     <>
                         {kind === 'script' ? (
-                            <ScriptFields script={script} onScript={setScript} command={command} onCommand={setCommand} disabled={!canManage} onInstructionInstead={() => setKind('instruction')} />
+                            <ScriptFields script={script} onScript={setScript} longLimits={longScripts} command={command} onCommand={setCommand} disabled={!canManage} onInstructionInstead={() => setKind('instruction')} />
                         ) : (
                             <>
                                 {shown.data ? (

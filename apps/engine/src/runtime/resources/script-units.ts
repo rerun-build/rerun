@@ -35,10 +35,19 @@ const OUTPUT_LINES = 20_000
 
 const COMMAND_TIMEOUT_MS = 20_000
 const STOP_GRACE_SEC = 5
-// Every second while a script just started or was asked to stop, then less often.
+// Every second while a script just started or was asked to stop, then less often: one may run for months.
 const LOOK_INTERVAL_MS = 1_000
 const LOOK_INTERVAL_SETTLED_MS = 5_000
 const LOOK_CLOSELY_MS = 60_000
+
+// A script with no limit starts again a second after it crashed or was killed, and is given up on once
+// it did so this many times within the window: one that takes up to three minutes to crash each time is.
+const RESTART_DELAY_SEC = 1
+const RESTART_BURST = 20
+const RESTART_WINDOW_SEC = 3600
+
+// What a shell exits with when a SIGTERM ends it.
+const TERMINATED_EXIT_CODE = 143
 
 const unitOf = (runId: string): string => `${SCRIPT_UNIT_PREFIX}${runId}.service`
 const fileOf = (runId: string): string => join(FILES_DIR, `${runId}.sh`)
@@ -84,16 +93,19 @@ async function prepare(): Promise<void> {
     await asRoot(['systemctl', 'set-property', '--runtime', SCRIPTS_SLICE, `MemoryMax=${scriptsMemoryMax(totalmem())}`, `MemorySwapMax=${WORK_SWAP_MAX}`, `TasksMax=${WORK_PIDS_MAX}`])
 }
 
+// `timeoutSec` 0: no limit.
 export type ScriptLaunch = { runId: string; command: string; cwd: string; env: Record<string, string>; timeoutSec: number }
 
-export function scriptFileText({ command, cwd, env }: ScriptLaunch, shell: string = commandShell()): string {
+export function scriptFileText({ command, cwd, env, timeoutSec }: ScriptLaunch, shell: string = commandShell()): string {
     const run = [shell, ...shellArgs(shell, command)].map(shellQuote).join(' ')
     return [
         ...Object.entries(env)
             .filter(([name]) => /^[A-Za-z_]\w*$/.test(name))
             .map(([name, value]) => `export ${name}=${shellQuote(value)}`),
         `cd ${shellQuote(cwd)} || exit 1`,
-        `exec ${run}`,
+        // systemd takes a SIGTERM for a clean end and would not start the script again: this shell stays
+        // above the command and turns the signal, sent to either of them, into a failure.
+        ...(timeoutSec === 0 ? [`trap 'exit ${TERMINATED_EXIT_CODE}' TERM INT HUP`, `${run} &`, 'wait $!'] : [`exec ${run}`]),
         '',
     ].join('\n')
 }
@@ -108,7 +120,7 @@ export function launchArguments({ runId, timeoutSec }: Pick<ScriptLaunch, 'runId
         'LogRateLimitIntervalSec=0',
         'OOMPolicy=continue',
         `OOMScoreAdjust=${BACKGROUND_OOM_SCORE_ADJ}`,
-        `RuntimeMaxSec=${timeoutSec}`,
+        ...(timeoutSec === 0 ? ['Restart=on-failure', `RestartSec=${RESTART_DELAY_SEC}`, `StartLimitIntervalSec=${RESTART_WINDOW_SEC}`, `StartLimitBurst=${RESTART_BURST}`] : [`RuntimeMaxSec=${timeoutSec}`]),
     ]
     return ['--quiet', `--unit=${unitOf(runId)}`, `--description=Rerun script ${runId}`, `--slice=${SCRIPTS_SLICE}`, `--uid=${uid}`, `--gid=${gid}`, ...properties.map(property => `--property=${property}`), shell, fileOf(runId)]
 }
@@ -226,7 +238,7 @@ export async function clearScriptUnit(runId: string): Promise<void> {
     for (const action of ['stop', 'reset-failed']) await asRoot(['systemctl', action, unitOf(runId)]).catch(err => logger.debug({ runId, action, err }, 'script unit already forgotten'))
 }
 
-// The end of what it printed.
+// The end of what it printed, over all its restarts.
 export async function scriptUnitOutput(runId: string, maxChars: number): Promise<string> {
     await asRoot(['journalctl', `--namespace=${LOG_NAMESPACE}`, '--sync']).catch(err => logger.warn({ runId, err }, 'script journal not flushed'))
     const [command, ...args] = rootCommand(['journalctl', `--namespace=${LOG_NAMESPACE}`, `--unit=${unitOf(runId)}`, '--output=cat', '--quiet', '--no-pager', `--lines=${OUTPUT_LINES}`])
@@ -246,7 +258,7 @@ export async function scriptUnitOutput(runId: string, maxChars: number): Promise
     })
 }
 
-// For a restore, which replaces the files they work on.
+// For a restore, which replaces the files they work on. A script with no limit starts again with the engine.
 export async function stopEverythingBesideEngine(): Promise<void> {
     if (!existsSync(SCRIPTS_CGROUP) || !systemdHere()) return
     await asRoot(['systemctl', 'stop', SCRIPTS_SLICE])

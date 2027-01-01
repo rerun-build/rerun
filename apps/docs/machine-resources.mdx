@@ -78,7 +78,7 @@ On Rerun Cloud, the people who manage the machine, admins to begin with, can res
 When coworkers are working, you choose:
 
 - **Restart now** stops their tasks: a run that was cut shows as interrupted in its conversation.
-- **When they finish** waits for the work in progress: tasks, commands left running in the background and video calls. It does not wait for [scripts](/agents/automations#run-a-script-without-a-model), which the restart stops: their run fails. The machine reads **Scheduled**, for every person who manages it, until then. The same place has **Cancel** and **Restart now**. The wait goes on with the app closed, and is given up after 24 hours.
+- **When they finish** waits for the work in progress: tasks, commands left running in the background and video calls. It does not wait for [scripts](/agents/automations#run-a-script-without-a-model), which the restart stops: a script with **No limit** starts again on its own, another script fails. The machine reads **Scheduled**, for every person who manages it, until then. The same place has **Cancel** and **Restart now**. The wait goes on with the app closed, and is given up after 24 hours.
 
 If no coworker seems to be working but the machine still has work in progress, the restart waits for it in the same way. The machine does not restart while it is backed up, updated, archived or restored: try again once it is back.
 

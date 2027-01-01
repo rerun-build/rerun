@@ -49,6 +49,7 @@ import {
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_HEALTH_DATA,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
+    ENGINE_CAPABILITY_LONG_SCRIPTS,
     ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT,
     ENGINE_CAPABILITY_MESSAGE_EDIT,
     ENGINE_CAPABILITY_MESSAGE_FORK,
@@ -151,6 +152,8 @@ const CAPABILITY_CHECKS = {
     supportsBrainPageAccess: ENGINE_CAPABILITY_BRAIN_PAGE_ACCESS,
     supportsBrainExport: ENGINE_CAPABILITY_BRAIN_EXPORT,
     supportsScriptRoutines: ENGINE_CAPABILITY_SCRIPT_ROUTINES,
+    // A command that runs beside the engine may last more than an hour, or have no limit.
+    supportsLongScripts: ENGINE_CAPABILITY_LONG_SCRIPTS,
     supportsScheduleWeeks: ENGINE_CAPABILITY_SCHEDULE_WEEKS,
     supportsAutomationEffort: ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     // The box writes a `${file:VAR}` of an MCP server to a file and hands the server its path.
@@ -260,6 +263,7 @@ export const {
     supportsBrainPageAccess,
     supportsBrainExport,
     supportsScriptRoutines,
+    supportsLongScripts,
     supportsScheduleWeeks,
     supportsAutomationEffort,
     supportsMcpFileSecrets,

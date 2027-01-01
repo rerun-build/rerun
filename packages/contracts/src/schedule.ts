@@ -7,7 +7,13 @@ import { namedValuesSchema, taughtValuesSchema, valuesByField } from './taught-t
 export const scheduleKindSchema = z.enum(['instruction', 'script'])
 export type ScheduleKind = z.infer<typeof scheduleKindSchema>
 
-export const SCRIPT_TIMEOUT_CHOICES_SEC = [60, 300, 900, 3600] as const
+export const SCRIPT_NO_LIMIT_SEC = 0
+export const SCRIPT_SHORT_LIMIT_MAX_SEC = 3600
+export const SCRIPT_TIMEOUT_CHOICES_SEC = [60, 300, 900, SCRIPT_SHORT_LIMIT_MAX_SEC, 21_600, 86_400, SCRIPT_NO_LIMIT_SEC] as const
+// Only on the workspace machine, and only where its engine runs a script beside itself
+// (`ENGINE_CAPABILITY_LONG_SCRIPTS`).
+export const isLongScriptLimit = (timeoutSec: number): boolean => timeoutSec === SCRIPT_NO_LIMIT_SEC || timeoutSec > SCRIPT_SHORT_LIMIT_MAX_SEC
+export const shortScriptLimit = (timeoutSec: number): number => (isLongScriptLimit(timeoutSec) ? SCRIPT_SHORT_LIMIT_MAX_SEC : timeoutSec)
 export const SCRIPT_DEFAULT_TIMEOUT_SEC = 300
 export const SCRIPT_DEFAULT_FOLDER = 'shared/'
 // What a script exits with when it is stopped for running past its limit, as `timeout(1)` does.
@@ -79,7 +85,7 @@ export const SCRIPT_TIMEOUT_CHOICES_MIN = SCRIPT_TIMEOUT_CHOICES_SEC.map(sec => 
 export const agentScriptInputSchema = z.object({
     runsOn: z.string().max(100).optional().describe(`The #handle of a linked computer to run it on, or '${SCRIPT_ON_WORKSPACE_MACHINE}' for the workspace machine (the default).`),
     folder: z.string().max(500).optional().describe("Where it starts. On the workspace machine: 'shared/…', the folder every coworker shares (the default), or 'workspace/…', the coworker's own. On a linked computer: a folder of that computer, its working folder when left out."),
-    timeoutMinutes: z.number().int().optional().describe(`Stopped after this long and counted as failed (exit ${SCRIPT_TIMEOUT_EXIT_CODE}): ${SCRIPT_TIMEOUT_CHOICES_MIN.join(', ')}. Default ${SCRIPT_DEFAULT_TIMEOUT_SEC / 60}.`),
+    timeoutMinutes: z.number().int().optional().describe(`Stopped after this long and counted as failed (exit ${SCRIPT_TIMEOUT_EXIT_CODE}): ${SCRIPT_TIMEOUT_CHOICES_MIN.join(', ')}. Default ${SCRIPT_DEFAULT_TIMEOUT_SEC / 60}. Over 60 or 0 on the workspace machine only. 0 is no limit, for what must run day and night: it starts at its next time, starts again by itself after a crash or a restart of the machine, and never runs twice at once. Give it a frequent cron.`),
     notifyOnSuccess: z.boolean().optional().describe('Also notify the team when it succeeds. Left out, they hear only of a failure.'),
 })
 export type AgentScriptInput = z.infer<typeof agentScriptInputSchema>
@@ -102,7 +108,11 @@ export function scriptOfInput(input: AgentScriptInput, current: ScheduleScript |
     return { runsOn, folder, timeoutSec, notify }
 }
 
+// A shown task runs in the browser the engine drives: it never outlives the engine.
+const TASK_TIMEOUT_CHOICES_MIN = SCRIPT_TIMEOUT_CHOICES_SEC.filter(sec => !isLongScriptLimit(sec)).map(sec => sec / 60)
+
 export const agentTaskInputSchema = agentScriptInputSchema.pick({ timeoutMinutes: true, notifyOnSuccess: true }).extend({
+    timeoutMinutes: z.number().int().optional().describe(`Stopped after this long and counted as failed (exit ${SCRIPT_TIMEOUT_EXIT_CODE}): ${TASK_TIMEOUT_CHOICES_MIN.join(', ')}. Default ${SCRIPT_DEFAULT_TIMEOUT_SEC / 60}.`),
     slug: z.string().min(1).max(200).describe('The task, by its slug.'),
     values: namedValuesSchema.optional().describe('What to put at every run in each field that changes, a date in full with its year. Left out on an update, they stay as they were.'),
 })
@@ -111,6 +121,7 @@ export type AgentTaskInput = z.infer<typeof agentTaskInputSchema>
 export function scriptOfTaskInput({ slug, values, ...limits }: AgentTaskInput, current: ScheduleScript | null): ScheduleScript | { error: string } {
     const script = scriptOfInput(limits, current?.task ? current : null, null)
     if ('error' in script) return script
+    if (isLongScriptLimit(script.timeoutSec)) return { error: `timeoutMinutes must be one of ${TASK_TIMEOUT_CHOICES_MIN.join(', ')}` }
     const kept = current?.task?.slug === slug ? current.task.values : {}
     return { ...script, task: { slug, values: values ? valuesByField(values) : kept } }
 }

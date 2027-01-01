@@ -67,6 +67,7 @@ export {
     supportsScheduleRename,
     supportsScheduleWeeks,
     supportsScriptRoutines,
+    supportsLongScripts,
     supportsServiceTarget,
     supportsSessionArchive,
     supportsThreadFolders,

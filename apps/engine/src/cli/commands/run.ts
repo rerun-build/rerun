@@ -13,8 +13,9 @@ import { resumeScriptJobs, settleScriptJob, stopOverdueScriptJobs } from '../../
 import { prepareDataDir } from '../../datadir/ladder.js'
 import { reconcileVault } from '../../vault/apply.js'
 import { ensureForeman } from '../../agents/foreman.js'
-import { startScheduler } from '../../runtime/scheduler.js'
-import { resumeScriptUnits } from '../../schedules/script-run.js'
+import { followScriptChange, startScheduler } from '../../runtime/scheduler.js'
+import { onScheduleChange } from '../../schedules/loader.js'
+import { resumeScriptUnits, stopLeftoversOf } from '../../schedules/script-run.js'
 import { reconcileInterruptedRuns } from '../../runtime/reconcile.js'
 import { installBrowserInBackground, installCoworkerToolsInBackground, installDesktopInBackground, updateCliToolsInBackground } from './update.js'
 import { CODEX_VERSION } from '../../runtime/codex-cli.js'
@@ -51,8 +52,9 @@ import { takeStoppedCommands, tellAboutStoppedCommands } from '../../runtime/res
 const BOOT_KEY_TIMEOUT_MS = 10_000
 
 // What needs the credentials open: at boot when they are, or the moment the hub hands their key.
-function startScheduling(): () => void {
+function startScheduling(startScriptsAgain: () => void): () => void {
     void refreshPlanLimitsOnBoot()
+    startScriptsAgain()
     const stop = startScheduler()
     logger.info('scheduler started')
     return stop
@@ -61,13 +63,13 @@ function startScheduling(): () => void {
 // What the boot held back while the credentials were sealed. At boot a step that fails ends the
 // process and systemd starts it again; here nothing would, so a failed step is logged and the
 // scheduler starts all the same.
-async function startHeldBack(): Promise<() => void> {
+async function startHeldBack(startScriptsAgain: () => void): Promise<() => void> {
     forgetVaultCache()
     forgetConnectionCache()
     for (const [step, run] of [['connections', reconcileConnections], ['vault', reconcileVault]] as const) {
         await run().catch(err => logger.error({ step, err }, 'a step held back until the credentials opened failed: the scheduler starts without it'))
     }
-    return startScheduling()
+    return startScheduling(startScriptsAgain)
 }
 
 function refreshPlanLimitsOnBoot(): Promise<void> {
@@ -139,17 +141,24 @@ export async function runCommand(): Promise<void> {
         onRemoteConnect(stopOverdueScriptJobs)
         await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
     }
-    await resumeScriptUnits().catch(err => logger.error({ err }, 'scripts beside the engine not resumed'))
+    onScheduleChange((agentId, slug, previous, next) => {
+        void followScriptChange(agentId, slug, previous, next).catch(err => logger.error({ agent: agentId, schedule: slug, err }, 'a running script did not follow the change of its routine'))
+        if (next === null) void stopLeftoversOf(agentId, slug)
+    })
+    const startScriptsAgain = await resumeScriptUnits().catch(err => {
+        logger.error({ err }, 'scripts beside the engine not resumed')
+        return () => {}
+    })
     let stopScheduler = () => {}
     if (secrets.state === 'locked') {
         onSecretsUnlocked(async () => {
-            stopScheduler = await startHeldBack()
+            stopScheduler = await startHeldBack(startScriptsAgain)
         })
     } else {
         // Here and not in prepareDataDir: the CLI commands that also prepare the folder run beside a live
         // engine, and the skills it writes take locks that only hold inside one process.
         await reconcileVault()
-        stopScheduler = startScheduling()
+        stopScheduler = startScheduling(startScriptsAgain)
     }
     // Also what gives its key to a box of the pool linked after it started, and to a server that
     // pairs after it started.

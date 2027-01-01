@@ -1,6 +1,6 @@
 'use client'
 
-import { SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_CHOICES_SEC, SCRIPT_TIMEOUT_EXIT_CODE, type ScheduleScript } from '@rerun/contracts'
+import { isLongScriptLimit, SCRIPT_DEFAULT_FOLDER, SCRIPT_NO_LIMIT_SEC, SCRIPT_TIMEOUT_CHOICES_SEC, SCRIPT_TIMEOUT_EXIT_CODE, shortScriptLimit, type ScheduleScript } from '@rerun/contracts'
 import { formatDuration, shortRelativeTime } from '@rerun/i18n/format'
 import { GlassStatus, ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton, SkeletonRows } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { EmptyState } from '@/components/ui/empty-state'
+import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
 import { ComputerSelect } from '@/components/computers/ComputerSelect'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import type { EngineRun } from '@/lib/engine/types'
@@ -65,15 +66,19 @@ export function ModeLink({ label, onClick, disabled }: { label: string; onClick:
     )
 }
 
-export function ScriptFields({ script, onScript, command, onCommand, disabled, onInstructionInstead }: { script: ScriptDraft; onScript: (next: ScriptDraft) => void; command: string; onCommand: (next: string) => void; disabled?: boolean; onInstructionInstead: () => void }) {
+// `longLimits`: the machine of the workspace runs a command beside its engine.
+export function ScriptFields({ script, onScript, longLimits, command, onCommand, disabled, onInstructionInstead }: { script: ScriptDraft; onScript: (next: ScriptDraft) => void; longLimits: boolean; command: string; onCommand: (next: string) => void; disabled?: boolean; onInstructionInstead: () => void }) {
     const t = useTranslations('agent.agentPanelScheduled.script')
-    const timeoutLabel = (seconds: number) => (seconds >= 3600 ? t('timeoutHours', { hours: seconds / 3600 }) : t('timeoutMinutes', { minutes: seconds / 60 }))
+    // A limit already saved stays listed, whatever the machine says today.
+    const limits = SCRIPT_TIMEOUT_CHOICES_SEC.filter(seconds => !isLongScriptLimit(seconds) || (longLimits && !script.runsOn) || seconds === script.timeoutSec)
+    const timeoutLabel = (seconds: number) => (seconds === SCRIPT_NO_LIMIT_SEC ? t('noLimit') : seconds >= 3600 ? t('timeoutHours', { hours: seconds / 3600 }) : t('timeoutMinutes', { minutes: seconds / 60 }))
 
     const pickPlace = (runsOn: string | null) => {
         const onComputer = runsOn !== null
         // A folder of the workspace machine means nothing on a computer, and the reverse.
         const folder = onComputer === Boolean(script.runsOn) ? script.folder : onComputer ? '' : SCRIPT_DEFAULT_FOLDER
-        onScript({ ...script, runsOn, folder })
+        const timeoutSec = onComputer ? shortScriptLimit(script.timeoutSec) : script.timeoutSec
+        onScript({ ...script, runsOn, folder, timeoutSec })
     }
 
     return (
@@ -81,7 +86,7 @@ export function ScriptFields({ script, onScript, command, onCommand, disabled, o
             <ComputerSelect value={script.runsOn} onChange={pickPlace} helperText={script.runsOn ? t('onlineOnly') : undefined} disabled={disabled} />
             <Textarea label={t('command')} hideRequired value={command} onChange={event => onCommand(event.target.value)} disabled={disabled} spellCheck={false} placeholder={COMMAND_PLACEHOLDER} className="min-h-20 font-mono text-xs" />
             <ModeLink label={t('instructionInstead')} onClick={onInstructionInstead} disabled={disabled} />
-            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1fr_7rem]">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1fr_11rem]">
                 <Input label={t('folder')} hideRequired value={script.folder} onChange={event => onScript({ ...script, folder: event.target.value })} disabled={disabled} placeholder={script.runsOn ? '~' : SCRIPT_DEFAULT_FOLDER} spellCheck={false} className="h-8 font-mono text-xs" />
                 <Field label={t('stopAfter')}>
                     <Select value={String(script.timeoutSec)} onValueChange={value => onScript({ ...script, timeoutSec: Number(value) })} disabled={disabled}>
@@ -89,7 +94,7 @@ export function ScriptFields({ script, onScript, command, onCommand, disabled, o
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                            {SCRIPT_TIMEOUT_CHOICES_SEC.map(seconds => (
+                            {limits.map(seconds => (
                                 <SelectItem key={seconds} value={String(seconds)}>
                                     {timeoutLabel(seconds)}
                                 </SelectItem>
@@ -107,11 +112,13 @@ export function ScriptNotifyToggle({ script, onScript, disabled }: { script: Scr
     return <PanelToggle title={t('notifyFailures')} description={t('notifyHelper')} checked={script.notify === 'failures'} disabled={disabled} onCheckedChange={only => onScript({ ...script, notify: only ? 'failures' : 'always' })} />
 }
 
-// Under a script routine's row: how its last run ended, with its code, or that it never ran.
-export function ScriptOutcomeFooter({ outcome }: { outcome: TaskOutcome | undefined }) {
+// Under a script routine's row: how its last run ended, with its code. When no recent run went to its
+// end, when it last started, or that it never ran.
+export function ScriptOutcomeFooter({ outcome, lastStartedAt }: { outcome: TaskOutcome | undefined; lastStartedAt: string | null | undefined }) {
     const t = useTranslations('agent.agentPanelScheduled.script')
     const locale = useLocale()
-    if (!outcome) return <>{t('neverRan')}</>
+    if (!outcome && !lastStartedAt) return <>{t('neverRan')}</>
+    if (!outcome || outcome.status === 'cancelled') return <TaskOutcomeFooter outcome={outcome} lastStartedAt={lastStartedAt} />
     const run = { exitCode: outcome.exitCode, status: outcome.status }
     const time = shortRelativeTime(outcome.finishedAt, locale)
     const duration = formatDuration(Math.max(0, Date.parse(outcome.finishedAt) - Date.parse(outcome.startedAt)), locale)

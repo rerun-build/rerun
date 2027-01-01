@@ -718,6 +718,7 @@
             "stopAfter": "Спиране след",
             "timeoutMinutes": "{minutes} мин",
             "timeoutHours": "{hours, plural, one {# час} other {# часа}}",
+            "noLimit": "Без ограничение",
             "notifyFailures": "Известяване само при грешка",
             "notifyHelper": "Всяко изпълнение запазва изхода и кода си за изход.",
             "runNow": "Изпълнение сега",
@@ -739,7 +740,7 @@
         "muted": "Този колега е заглушен"
     },
     "taskOutcomeFooter": {
-        "lastRun": "преди {time}",
+        "lastRun": "Последно изпълнение · {time}",
         "neverRan": "Без изпълнение",
         "failed": "Неуспешно",
         "done": "Готово"

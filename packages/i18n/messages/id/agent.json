@@ -718,6 +718,7 @@
             "stopAfter": "Hentikan setelah",
             "timeoutMinutes": "{minutes} mnt",
             "timeoutHours": "{hours, plural, other {# jam}}",
+            "noLimit": "Tanpa batas",
             "notifyFailures": "Beri tahu hanya saat gagal",
             "notifyHelper": "Setiap eksekusi menyimpan output dan exit code-nya.",
             "runNow": "Jalankan sekarang",
@@ -739,7 +740,7 @@
         "muted": "Coworker ini dibisukan"
     },
     "taskOutcomeFooter": {
-        "lastRun": "eksekusi terakhir {time} lalu",
+        "lastRun": "Eksekusi terakhir · {time}",
         "neverRan": "Belum pernah jalan",
         "failed": "Gagal",
         "done": "Selesai"

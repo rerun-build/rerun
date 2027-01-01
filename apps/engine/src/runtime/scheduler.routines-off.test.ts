@@ -45,6 +45,7 @@ vi.mock('./headless-run.js', () => ({
 
 const { afterEach, describe, expect, it } = await import('vitest')
 const { startScheduler } = await import('./scheduler.js')
+const { claimRoutine, registerRunAbort } = await import('./run-control.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function schedule(slug: string, extra: Partial<Schedule> = {}): Schedule {
@@ -86,5 +87,23 @@ describe('the scheduler with routines off', () => {
         // Turned back on, the weekly routine waits for its next Monday rather than running at once.
         const { isDue } = await vi.importActual<typeof import('../schedules/cron.js')>('../schedules/cron.js')
         expect(isDue(schedule('weekly', { cron: '0 9 * * 1', lastRunAt: now }), new Date('2026-12-22T16:00:00.000Z'))).toBe(false)
+    })
+
+    it('stops a script with no limit that was running, and lets one with a limit end', async () => {
+        const script = (slug: string, timeoutSec: number) => {
+            const { signal } = registerRunAbort(`run-of-${slug}`, 'on', { script: true, detached: true })
+            claimRoutine(slug, { agentId: 'on', runId: `run-of-${slug}`, script: true, started: Promise.resolve({ runId: `run-of-${slug}`, sessionId: '' }) })
+            return { signal, schedule: schedule(slug, { kind: 'script', script: { runsOn: null, folder: 'shared/', timeoutSec, notify: 'failures' } }) }
+        }
+        const bot = script('bot', 0)
+        const sync = script('sync', 300)
+        state.agents = { on: { id: 'on', config: { enabled: true } } }
+        state.schedules = { on: [bot.schedule, sync.schedule] }
+        state.due = new Set()
+
+        const stop = startScheduler()
+        await vi.waitFor(() => expect(bot.signal.aborted).toBe(true))
+        stop()
+        expect(sync.signal.aborted).toBe(false)
     })
 })

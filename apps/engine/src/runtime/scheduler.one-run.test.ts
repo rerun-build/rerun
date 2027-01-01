@@ -59,6 +59,7 @@ vi.mock('../schedules/cron.js', () => ({
 vi.mock('../schedules/script-run.js', async () => {
     const { registerRunAbort, unregisterRunAbort } = await import('./run-control.js')
     return {
+        routinesAllowed: () => true,
         fireScript: async (agent: { id: string }, schedule: { slug: string }, opts?: { markFired?: boolean; runId?: string }) => {
             if (opts?.markFired !== false) await state.markFired(agent.id, schedule.slug, new Date().toISOString())
             const runId = opts?.runId ?? `script-${state.scriptRuns.length + 1}`

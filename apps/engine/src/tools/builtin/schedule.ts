@@ -1,12 +1,13 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { engineSlug, agentScriptInputSchema, agentTaskInputSchema, providerSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type AgentTaskInput, type ScheduleScript } from '@rerun/contracts'
+import { engineSlug, agentScriptInputSchema, agentTaskInputSchema, providerSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type AgentTaskInput, type ScheduleScript, SCRIPT_NO_LIMIT_SEC } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, routineKindText, scheduleExists, updateScheduleAt, writeSchedule, type Schedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
-import { isValidScriptFolder } from '../../schedules/script-run.js'
+import { isValidScriptFolder, scriptLimitRefusal } from '../../schedules/script-run.js'
 import { computerSettingsRefusal, coworkerView } from '../../remote/policy.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
 import { routineTaskRefusal } from '../../schedules/task-routine.js'
+import { timeoutLabel } from '../../schedules/script-result.js'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { refusedCommand } from '../../remote/command-policy.js'
 import { listComputerViews } from '../../remote/registry.js'
@@ -81,6 +82,8 @@ async function settledScript(ctx: RunContext, command: string, input: AgentScrip
         if (!cfg.shell) return { refusal: 'You have no shell, so you cannot set up a command on the workspace machine. A member sets it up from the routine in the app.' }
         const script = scriptOfInput(input, current, null)
         if ('error' in script) return { refusal: `${script.error}; nothing changed.` }
+        const limitRefused = scriptLimitRefusal(script)
+        if (limitRefused) return { refusal: `${limitRefused} Nothing changed.` }
         if (!isValidScriptFolder(script.folder)) return { refusal: `The folder must be inside shared/ or workspace/: ${script.folder}. Nothing changed.` }
         try {
             assertCommandAllowed(command)
@@ -97,6 +100,8 @@ async function settledScript(ctx: RunContext, command: string, input: AgentScrip
     if (refused) return { refusal: `Not set up on #${view.handle}: ${refused}.` }
     const script = scriptOfInput(input, current, view.id)
     if ('error' in script) return { refusal: `${script.error}; nothing changed.` }
+    const limitRefused = scriptLimitRefusal(script)
+    if (limitRefused) return { refusal: `${limitRefused} Nothing changed.` }
     return { script, warning: computerSettingsRefusal(coworkerView(view, ctx.agent.id), command) }
 }
 
@@ -215,7 +220,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                     schedule.checkIn && !schedule.conversationId ? 'Wakes you in a check-in' : '',
                     schedule.script?.task ? `Runs the shown task ${schedule.script.task.slug} in your browser without a model, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}` : '',
                     schedule.script && !schedule.script.task
-                        ? `Runs a command without a model, on ${schedule.script.runsOn ? `the linked computer ${await computerLabel(schedule.script.runsOn)}` : 'the workspace machine'}, in ${schedule.script.folder || 'its working folder'}, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}`
+                        ? `Runs a command without a model, on ${schedule.script.runsOn ? `the linked computer ${await computerLabel(schedule.script.runsOn)}` : 'the workspace machine'}, in ${schedule.script.folder || 'its working folder'}, ${schedule.script.timeoutSec === SCRIPT_NO_LIMIT_SEC ? 'with no limit' : `stopped after ${timeoutLabel(schedule.script.timeoutSec)}`}, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}`
                         : '',
                     '',
                     schedule.script?.task ? `Values it gives: ${JSON.stringify(schedule.script.task.values)}` : schedule.script ? `Command: ${schedule.body}` : schedule.body,

@@ -718,6 +718,7 @@
             "stopAfter": "Dừng sau",
             "timeoutMinutes": "{minutes} phút",
             "timeoutHours": "{hours, plural, other {# giờ}}",
+            "noLimit": "Không giới hạn",
             "notifyFailures": "Chỉ thông báo khi thất bại",
             "notifyHelper": "Mỗi lượt chạy đều lưu kết quả đầu ra và mã thoát.",
             "runNow": "Chạy ngay",
@@ -739,7 +740,7 @@
         "muted": "Coworker này đang bị tắt tiếng"
     },
     "taskOutcomeFooter": {
-        "lastRun": "lần chạy cuối {time} trước",
+        "lastRun": "Lượt chạy gần nhất · {time}",
         "neverRan": "Chưa từng chạy",
         "failed": "Thất bại",
         "done": "Xong"

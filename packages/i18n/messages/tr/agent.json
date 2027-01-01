@@ -718,6 +718,7 @@
             "stopAfter": "Durdurma süresi",
             "timeoutMinutes": "{minutes} dk",
             "timeoutHours": "{hours, plural, one {# saat} other {# saat}}",
+            "noLimit": "Sınırsız",
             "notifyFailures": "Yalnızca başarısız olunca bildir",
             "notifyHelper": "Her çalıştırma çıktısını ve çıkış kodunu saklar.",
             "runNow": "Şimdi çalıştır",
@@ -739,7 +740,7 @@
         "muted": "Bu coworker sessize alındı"
     },
     "taskOutcomeFooter": {
-        "lastRun": "son çalıştırma {time} önce",
+        "lastRun": "Son çalıştırma · {time}",
         "neverRan": "Hiç çalışmadı",
         "failed": "Başarısız",
         "done": "Tamamlandı"

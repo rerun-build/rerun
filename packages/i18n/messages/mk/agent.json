@@ -718,6 +718,7 @@
             "stopAfter": "Запри по",
             "timeoutMinutes": "{minutes} мин.",
             "timeoutHours": "{hours, plural, one {# час} other {# часа}}",
+            "noLimit": "Без ограничување",
             "notifyFailures": "Извести само при неуспех",
             "notifyHelper": "Секое извршување ги чува својот излез и излезен код.",
             "runNow": "Изврши сега",
@@ -739,7 +740,7 @@
         "muted": "Овој колега е стишен"
     },
     "taskOutcomeFooter": {
-        "lastRun": "извршено пред {time}",
+        "lastRun": "Последно извршување · {time}",
         "neverRan": "Никогаш извршено",
         "failed": "Неуспешно",
         "done": "Готово"

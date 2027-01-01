@@ -2,7 +2,7 @@ import type { ModelRoute, ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, deleteSchedule, getAgent, getSchedule, getTrigger, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, supportsTaskRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, deleteSchedule, getAgent, getSchedule, getTrigger, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, supportsTaskRoutines, updateSchedule, updateTrigger, supportsLongScripts } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
@@ -493,6 +493,16 @@ describe('dispatchAccountTool, a scheduled script', () => {
     it('passes a computer named by its handle for the engine to resolve', async () => {
         await dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'Nas backup', body: 'python3 backup.py', cron: '0 2 * * *', script: { runsOn: '#synology', notifyOnSuccess: true } })
         expect(createSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', expect.objectContaining({ script: { runsOn: '#synology', folder: '', timeoutSec: 300, notify: 'always' } }))
+    })
+
+    it('takes more than an hour, or no limit, only where the machine can keep it', async () => {
+        const endless = { agentId: 'agent-own', name: 'Bot', body: 'python3 bot.py', cron: '0 * * * *', script: { timeoutMinutes: 0 } }
+        vi.mocked(supportsLongScripts).mockResolvedValue(false)
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', endless)).rejects.toThrow(/1 h at most/)
+        expect(createSchedule).not.toHaveBeenCalled()
+        vi.mocked(supportsLongScripts).mockResolvedValue(true)
+        await dispatchAccountTool(actor, 'upsert_schedule', endless)
+        expect(createSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', expect.objectContaining({ script: { ...script, timeoutSec: 0 } }))
     })
 
     it('changes a script and keeps what the call leaves out', async () => {

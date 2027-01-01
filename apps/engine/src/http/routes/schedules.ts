@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { automationRouteSchema, engineSlug, providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
-import { isValidScriptFolder } from '../../schedules/script-run.js'
+import { isValidScriptFolder, scriptLimitRefusal } from '../../schedules/script-run.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
 import { routineTaskRefusal } from '../../schedules/task-routine.js'
 import { fireSchedule } from '../../runtime/scheduler.js'
@@ -77,6 +77,8 @@ scheduleRoutes.post('/', async c => {
     if (taskError) return c.json({ error: taskError }, 400)
     const script = body.script ? await withComputerId(onOwnBrowser(body.script)) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
+    const limitError = script ? scriptLimitRefusal(script) : null
+    if (limitError) return c.json({ error: limitError }, 400)
     // Only a new routine takes the workspace's zone: one written again under its name keeps its own.
     const timezone = body.timezone || (scheduleExists(agentId, engineSlug(body.name)) ? undefined : validTimeZone((await getAgent(agentId)).config.timezone))
     const schedule = await writeSchedule(agentId, { ...body, timezone, script })
@@ -130,6 +132,8 @@ scheduleRoutes.patch('/:slug', async c => {
     if (current.script?.task && leavesTask && !body.body) return c.json({ error: 'this routine runs a shown task: provide what it runs instead in body' }, 400)
     const script = body.script ? await withComputerId(onOwnBrowser(body.script), current.script?.runsOn) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
+    const limitError = script ? scriptLimitRefusal(script) : null
+    if (limitError) return c.json({ error: limitError }, 400)
     const schedule = await updateScheduleAt(agentId, slug, { ...body, script })
     return c.json(schedule)
 })

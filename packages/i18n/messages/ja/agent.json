@@ -718,6 +718,7 @@
             "stopAfter": "停止までの時間",
             "timeoutMinutes": "{minutes}分",
             "timeoutHours": "{hours, plural, other {#時間}}",
+            "noLimit": "制限なし",
             "notifyFailures": "失敗したときのみ通知",
             "notifyHelper": "各実行の出力と終了コードが残ります。",
             "runNow": "今すぐ実行",
@@ -739,7 +740,7 @@
         "muted": "このコワーカーはミュート中です"
     },
     "taskOutcomeFooter": {
-        "lastRun": "最終実行：{time}前",
+        "lastRun": "前回の実行 · {time}",
         "neverRan": "未実行",
         "failed": "失敗",
         "done": "完了"

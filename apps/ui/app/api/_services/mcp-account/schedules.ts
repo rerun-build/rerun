@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, agentTaskInputSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, type ScheduleScript } from '@rerun/contracts'
+import { agentScriptInputSchema, agentTaskInputSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, type ScheduleScript, isLongScriptLimit } from '@rerun/contracts'
 import { z } from 'zod'
 
 import {
@@ -9,6 +9,7 @@ import {
     runScheduleNow as engineRunScheduleNow,
     supportsScheduleRename,
     supportsScheduleWeeks,
+    supportsLongScripts,
     supportsScriptRoutines,
     supportsTaskRoutines,
     updateSchedule as engineUpdateSchedule,
@@ -73,6 +74,7 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
         if (scriptInput && (namesModelPin(args) || args.effort !== undefined)) throw new Error('A script runs no model: leave model, connectionId and effort out.')
         // An engine older than script routines would keep the command as an instruction for a model.
         if (scriptInput && !(await supportsScriptRoutines(conn))) throw new Error('This workspace runs an engine too old to run a command without a model: update it first.')
+        if (scriptInput?.timeoutMinutes !== undefined && isLongScriptLimit(scriptInput.timeoutMinutes * 60) && !(await supportsLongScripts(conn))) throw new Error('The machine of this workspace runs a command for 1 h at most.')
         // An engine older than routines every N weeks would drop the cadence and run it every week.
         if ((everyWeeks ?? 1) > 1 && !(await supportsScheduleWeeks(conn))) throw new Error('This workspace runs an engine too old to run a routine every few weeks: update it first.')
         // An engine older than renaming in place would drop the new name and answer with the old one.

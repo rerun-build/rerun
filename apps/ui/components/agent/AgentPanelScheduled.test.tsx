@@ -20,19 +20,20 @@ vi.mock('@/app/api/_actions/agent-routines.actions', () => ({
     listAgentRoutinesAction: vi.fn(),
     listScheduleRunsAction: vi.fn(),
     listTaskOutcomesAction: async () => ({}),
-    supportsScriptRoutinesAction: async () => true,
+    scriptSupportAction: async () => ({ scripts: true, longScripts: true }),
 }))
 vi.mock('@/components/agent/AgentRunHistory', () => ({ adoptRunSession: vi.fn(), RunHistoryList: () => null }))
 const runModel = vi.hoisted(() => ({ pick: { connectionId: null, model: null }, setPick: () => {}, availableGroups: [], providerFor: () => null, agentModel: null, smartRoutingAvailable: false }))
 vi.mock('@/components/agent/RunModelField', () => ({ RunModelField: () => null, useRunModel: () => runModel }))
 vi.mock('@/components/agent/TaskNotifyField', () => ({ TaskNotifyField: () => null }))
 vi.mock('@/components/agent/TaskOutcomeFooter', () => ({ TaskOutcomeFooter: () => null }))
-vi.mock('@/components/agent/ScriptRoutine', () => ({ ModeLink: ({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) => h('button', { type: 'button', onClick, disabled }, label), newScriptDraft: () => ({ runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures' }), ScriptFields: () => null, ScriptGlyph: () => null, ScriptNotifyToggle: () => null, ScriptLastRunCard: () => null, ScriptOutcomeFooter: () => null, ScriptRunHistory: () => null }))
+vi.mock('@/components/agent/ScriptRoutine', () => ({ ModeLink: ({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) => h('button', { type: 'button', onClick, disabled }, label), newScriptDraft: () => ({ runsOn: null, folder: 'shared/', timeoutSec: 300, notify: 'failures' }), ScriptFields: () => null, ScriptGlyph: () => null, ScriptNotifyToggle: () => null, ScriptLastRunCard: () => null, ScriptOutcomeFooter: () => 'how the script ended', ScriptRunHistory: () => null }))
 const shown = vi.hoisted(() => ({ tasks: null as unknown }))
 vi.mock('@/hooks/useTaughtTasks', () => ({ useTaughtTasks: () => ({ data: shown.tasks, error: null, loading: false, retry: () => {}, update: () => {} }) }))
 vi.mock('@/components/agent/TimezoneCombobox', () => ({ TimezoneCombobox: ({ value }: { value: string }) => h('output', { 'data-zone': value }) }))
 vi.mock('@/components/routines/RoutineMenu', () => ({ RoutineMenu: () => null }))
-vi.mock('@/components/routines/useRoutines', () => ({ useRoutines: () => ({ routines: null, reload: () => {} }) }))
+const listed = vi.hoisted(() => ({ routines: null as unknown }))
+vi.mock('@/components/routines/useRoutines', () => ({ useRoutines: () => ({ routines: listed.routines, reload: () => {} }) }))
 vi.mock('@/components/computers/useMentionComputers', () => ({ useMentionComputers: () => ({ computers: [] }) }))
 vi.mock('@/components/ui/markdown-textarea', () => ({ MarkdownTextarea: () => null }))
 vi.mock('@/components/ui/panel-steps', () => ({ PanelSteps: ({ children }: { children: ReactNode }) => h('div', null, children) }))
@@ -43,7 +44,7 @@ const errorText = vi.hoisted(() => () => 'error')
 vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => errorText }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: { timezone: 'Europe/Paris' } }) }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: Object.assign(() => 0, { getState: () => ({ requestSchedulesRefresh: () => {} }) }) }))
-vi.mock('@rerun/ui/foreman', () => ({ RoutineList: () => null }))
+vi.mock('@rerun/ui/foreman', () => ({ RoutineList: ({ routines, renderFooter }: { routines: { slug: string }[]; renderFooter: (routine: object) => ReactNode }) => routines.map(each => h('p', { key: each.slug, id: each.slug }, renderFooter(each))) }))
 vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: () => null }))
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -58,12 +59,12 @@ const flush = () => act(async () => await new Promise(resolve => setTimeout(reso
 let root: Root
 let container: HTMLDivElement
 
-async function open(timing: Partial<EngineSchedule>) {
+async function open(timing: Partial<EngineSchedule>, focusSlug: string | null = 'digest') {
     actions.schedule = routine(timing)
     container = document.createElement('div')
     document.body.append(container)
     root = createRoot(container)
-    await act(async () => root.render(h(AgentPanelScheduled, { agentId: 'scout', agentName: 'Scout', onOpenSession: () => {}, focusSlug: 'digest' })))
+    await act(async () => root.render(h(AgentPanelScheduled, { agentId: 'scout', agentName: 'Scout', onOpenSession: () => {}, focusSlug })))
     await flush()
 }
 
@@ -99,6 +100,7 @@ beforeEach(() => {
     actions.update.mockReset().mockResolvedValue({ success: true })
     actions.parse.mockReset()
     shown.tasks = null
+    listed.routines = null
 })
 afterEach(() => {
     act(() => root.unmount())
@@ -208,10 +210,30 @@ describe('a routine that runs a shown task', () => {
         expect(button('Save changes').hasAttribute('disabled')).toBe(true)
     })
 
+    it('does not keep the limit of a script that may run for days', async () => {
+        shown.tasks = [task]
+        await open({ cron: '0 8 * * *', kind: 'script', body: 'exit 1', script: { ...script, timeoutSec: 0, task: { slug: 'create', values: { Name: 'Kim' } } } })
+        await type('input[value="Kim"]', 'Sam')
+        expect(await saved()).toMatchObject({ script: { timeoutSec: 3600, task: { slug: 'create', values: { Name: 'Sam' } } } })
+    })
+
     it('says so when its task was deleted, and is not saved as it is', async () => {
         shown.tasks = []
         await open({ cron: '0 8 * * *', kind: 'script', body: 'exit 1', script: { ...script, task: { slug: 'create', values: {} } } })
         expect(container.textContent).toContain('This task no longer exists.')
         expect(button('Save changes').hasAttribute('disabled')).toBe(true)
+    })
+})
+
+describe('the list of routines', () => {
+    it('never says that a script running since its first start never ran', async () => {
+        const script = { kind: 'script', agentId: 'scout', runningSince: null, lastRunAt: null }
+        listed.routines = [
+            { ...script, slug: 'bot', runningSince: '2026-12-31T08:00:00.000Z' },
+            { ...script, slug: 'export' },
+        ]
+        await open({}, null)
+        expect(container.querySelector('#bot')?.textContent).toBe('')
+        expect(container.querySelector('#export')?.textContent).toBe('how the script ended')
     })
 })

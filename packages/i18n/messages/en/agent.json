@@ -92,7 +92,7 @@
         "skillEditor.procedure": "Label of the field holding the step-by-step instructions of the skill.",
         "skillFilesSection.add": "Button that confirms adding a file.",
         "taskOutcomeFooter.done": "Badge: the last run of the task finished successfully.",
-        "taskOutcomeFooter.lastRun": "{time} is a short duration like 5m, 3h, 2d.",
+        "taskOutcomeFooter.lastRun": "{time} is a short time like now, 5m, 3h, 2d or Mar 5.",
         "threadBranch.opener.askedBy": "Stands in for the first message of a conversation another coworker asked for. {name} is that coworker's name.",
         "threadBranch.opener.schedule": "Stands in for the first message of a conversation a schedule started. {name} is the routine's name.",
         "threadBranch.opener.trigger": "Stands in for the first message of a conversation a webhook started. {name} is the trigger's name.",
@@ -839,6 +839,7 @@
             "stopAfter": "Stop after",
             "timeoutMinutes": "{minutes} min",
             "timeoutHours": "{hours, plural, one {# hour} other {# hours}}",
+            "noLimit": "No limit",
             "notifyFailures": "Notify only when it fails",
             "notifyHelper": "Each run keeps its output and exit code.",
             "runNow": "Run now",
@@ -860,7 +861,7 @@
         "muted": "This coworker is muted"
     },
     "taskOutcomeFooter": {
-        "lastRun": "last run {time} ago",
+        "lastRun": "Last run · {time}",
         "neverRan": "Never ran",
         "failed": "Failed",
         "done": "Done"

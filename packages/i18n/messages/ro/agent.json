@@ -718,6 +718,7 @@
             "stopAfter": "Oprire după",
             "timeoutMinutes": "{minutes} min",
             "timeoutHours": "{hours, plural, one {# oră} few {# ore} other {# de ore}}",
+            "noLimit": "Fără limită",
             "notifyFailures": "Notificare doar la eșec",
             "notifyHelper": "Fiecare rulare își păstrează rezultatul și codul de ieșire.",
             "runNow": "Rulați acum",
@@ -739,7 +740,7 @@
         "muted": "Acest coworker este pus pe silențios"
     },
     "taskOutcomeFooter": {
-        "lastRun": "ultima rulare acum {time}",
+        "lastRun": "Ultima rulare · {time}",
         "neverRan": "Nu a rulat niciodată",
         "failed": "Eșuată",
         "done": "Finalizată"

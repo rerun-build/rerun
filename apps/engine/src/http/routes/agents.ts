@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono'
 import { rm, writeFile, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { Readable } from 'node:stream'
-import { agentArchiveRequestSchema, createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone, type BoxDefaultModel, type ModelRoute } from '@rerun/contracts'
+import { agentArchiveRequestSchema, bestEffort, createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone, type BoxDefaultModel, type ModelRoute } from '@rerun/contracts'
 import { refuseBackupChain } from '../../connections/backups.js'
 import { readBoxRoutes, readSpaceRoutes, refuseRoutes } from '../../connections/routes.js'
 import { agentSpaceId } from '../../brain/boxes.js'
@@ -31,6 +31,7 @@ import { finishTakeover } from '../../desktop/takeover.js'
 import { agentDir, agentMcpCredentialsDir, configPath, installPath, soulPath } from '../../config/paths.js'
 import { agentToolCatalog } from '../../tools/catalog.js'
 import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
+import { stopScriptsWithoutLimit } from '../../runtime/scheduler.js'
 import { stopLeftoversOf } from '../../schedules/script-run.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
@@ -216,8 +217,9 @@ agentRoutes.patch('/:id', async c => {
             if (install.length > 0) await writeFile(installPath(id), `${install}\n`, 'utf8')
             else await rm(installPath(id), { force: true })
         }
-        return { renamedFrom: next.name !== current.name ? current.name : null, loaded: await reloadAgent(id) }
+        return { renamedFrom: next.name !== current.name ? current.name : null, switchedOff: current.enabled && !next.enabled, loaded: await reloadAgent(id) }
     })
+    if (agent.switchedOff) bestEffort(stopScriptsWithoutLimit(id), 'scripts of a coworker switched off not stopped', { agent: id })
     // Outside the lock: the rewrite takes every other agent's lock in turn, and two renames each
     // holding their own while waiting on the other's would never finish.
     if (agent.renamedFrom) await rewriteRenamedAgentReferences(id, agent.renamedFrom, agent.loaded.config.name)

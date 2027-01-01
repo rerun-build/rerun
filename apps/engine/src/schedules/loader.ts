@@ -10,6 +10,7 @@ import { scheduleFile, schedulesDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { nowIso } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
+import { logger } from '../lib/logger.js'
 import { authorMetadata, sendNotification } from '../runtime/notify.js'
 
 export type Schedule = {
@@ -263,9 +264,18 @@ async function readScheduleForUpdate(agentId: string, slug: string): Promise<Sch
     return toSchedule(slug, raw)
 }
 
+// Told after a routine was edited, switched on or off, or deleted (`next` null), whoever did it: the API,
+// the app or the coworker's own tools. The scheduler stops or starts again a script with no limit.
+type ScheduleChange = (agentId: string, slug: string, previous: Schedule | null, next: Schedule | null) => void
+let onChange: ScheduleChange = () => {}
+
+export function onScheduleChange(listener: ScheduleChange): void {
+    onChange = listener
+}
+
 export async function writeSchedule(agentId: string, input: ScheduleInput, author?: MessageAuthor): Promise<Schedule> {
     const slug = engineSlug(input.name)
-    const { schedule, created } = await withScheduleLock(agentId, slug, async () => {
+    const { schedule, previous } = await withScheduleLock(agentId, slug, async () => {
         const existing = scheduleExists(agentId, slug) ? await readScheduleForUpdate(agentId, slug) : null
         const draft: Schedule = normalized(retimed({
             slug,
@@ -297,12 +307,13 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
         const next = countedFromNow(existing, anchored(draft, existing, input.weeksFrom))
         await mkdir(schedulesDir(agentId), { recursive: true })
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
-        return { schedule: next, created: !existing }
+        return { schedule: next, previous: existing }
     })
+    onChange(agentId, slug, previous, schedule)
     // Every author lands here (the API, the Foreman, the agent's own tool), so this is the one place
     // that can tell the hub a first schedule exists. Fire and forget, like every notification.
     // `authorId` is the member whose chat message led the agent to create it, when there was one.
-    if (created) void sendNotification({ event: 'agent.schedule.created', kind: 'info', agentId, message: schedule.name, metadata: { scheduleSlug: slug, ...authorMetadata(author) } })
+    if (!previous) void sendNotification({ event: 'agent.schedule.created', kind: 'info', agentId, message: schedule.name, metadata: { scheduleSlug: slug, ...authorMetadata(author) } })
     return schedule
 }
 
@@ -311,13 +322,15 @@ export type SchedulePatch = Partial<Pick<Schedule, 'name' | 'description' | 'bod
 // Edits the file at its own slug. `name` is only the label: the slug, and with it the file, the run
 // history and the hub's references, stay what they were when the schedule was created.
 export async function updateScheduleAt(agentId: string, slug: string, patch: SchedulePatch): Promise<Schedule> {
-    return withScheduleLock(agentId, slug, async () => {
+    const { previous, next } = await withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
         const defined = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined)) as SchedulePatch
         const next = countedFromNow(current, anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom))
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
-        return next
+        return { previous: current, next }
     })
+    onChange(agentId, slug, previous, next)
+    return next
 }
 
 export async function rewriteScheduleText(agentId: string, slug: string, rewrite: (text: string) => string): Promise<boolean> {
@@ -332,7 +345,14 @@ export async function rewriteScheduleText(agentId: string, slug: string, rewrite
 }
 
 export async function deleteSchedule(agentId: string, slug: string): Promise<void> {
+    const previous = scheduleExists(agentId, slug)
+        ? await readSchedule(agentId, slug).catch(err => {
+              logger.warn({ agent: agentId, schedule: slug, err }, 'schedule unreadable when deleted: a script with no limit it started is not stopped')
+              return null
+          })
+        : null
     await rm(scheduleFile(agentId, slug), { force: true })
+    onChange(agentId, slug, previous, null)
 }
 
 export async function markFired(agentId: string, slug: string, firedAt: string): Promise<void> {
@@ -378,10 +398,11 @@ export async function clearScheduleModel(agentId: string, slug: string): Promise
 // original would stay behind, still enabled.
 export async function setScheduleEnabled(agentId: string, slug: string, enabled: boolean, baselineAt?: string): Promise<void> {
     if (!scheduleExists(agentId, slug)) return
-    await withScheduleLock(agentId, slug, async () => {
-        const schedule = await readScheduleForUpdate(agentId, slug)
-        schedule.enabled = enabled
-        if (baselineAt) schedule.lastRunAt = baselineAt
-        await writeFileAtomic(scheduleFile(agentId, slug), serialize(schedule))
+    const { previous, next } = await withScheduleLock(agentId, slug, async () => {
+        const current = await readScheduleForUpdate(agentId, slug)
+        const changed: Schedule = { ...current, enabled, lastRunAt: baselineAt ?? current.lastRunAt }
+        await writeFileAtomic(scheduleFile(agentId, slug), serialize(changed))
+        return { previous: current, next: changed }
     })
+    onChange(agentId, slug, previous, next)
 }

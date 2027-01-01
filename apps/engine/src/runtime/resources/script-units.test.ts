@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -24,19 +24,36 @@ describe('the file a script unit runs', () => {
         expect(cwd!.endsWith(folder.split('/').at(-1)!)).toBe(true)
     })
 
-    it('ends with the exit code of the command', async () => {
-        await expect(promisify(execFile)('/bin/bash', [fileOf({ command: 'exit 7' })])).rejects.toMatchObject({ code: 7 })
-        await expect(promisify(execFile)('/bin/bash', [fileOf({ command: 'exit 0' })])).resolves.toBeTruthy()
+    it.each([60, 0])('ends with the exit code of the command (limit %i)', async timeoutSec => {
+        await expect(promisify(execFile)('/bin/bash', [fileOf({ command: 'exit 7', timeoutSec })])).rejects.toMatchObject({ code: 7 })
+        await expect(promisify(execFile)('/bin/bash', [fileOf({ command: 'exit 0', timeoutSec })])).resolves.toBeTruthy()
+    })
+
+    // systemd reads a SIGTERM as a clean end, and would leave a script with no limit stopped.
+    it('turns a SIGTERM into a failure when it has no limit, whoever receives it', async () => {
+        const child = spawn('/bin/bash', [fileOf({ command: 'echo up; exec sleep 20', timeoutSec: 0 })], { detached: true, stdio: ['ignore', 'pipe', 'ignore'] })
+        await new Promise(resolve => child.stdout.once('data', resolve))
+        const ended = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })))
+        process.kill(child.pid!, 'SIGTERM')
+        expect(await ended).toEqual({ code: 143, signal: null })
+        process.kill(-child.pid!, 'SIGKILL')
     })
 })
 
 describe('the unit of a script', () => {
     const owner = { uid: 1000, gid: 1000 }
 
-    it('is stopped at its limit', () => {
-        const args = launchArguments(launch({ timeoutSec: 3600 }), owner, '/bin/bash')
-        expect(args).toContain('--property=RuntimeMaxSec=3600')
+    it('is stopped at its limit, and never started again', () => {
+        const args = launchArguments(launch({ timeoutSec: 21_600 }), owner, '/bin/bash')
+        expect(args).toContain('--property=RuntimeMaxSec=21600')
+        expect(args.join(' ')).not.toContain('Restart=')
         expect(args.slice(-2)).toEqual(['/bin/bash', '/run/rerun-scripts/run1.sh'])
+    })
+
+    it('has no limit and starts again after a failure, up to 20 times in an hour, however slowly it crashes', () => {
+        const args = launchArguments(launch({ timeoutSec: 0 }), owner, '/bin/bash')
+        expect(args).toEqual(expect.arrayContaining(['--property=Restart=on-failure', '--property=RestartSec=1', '--property=StartLimitIntervalSec=3600', '--property=StartLimitBurst=20']))
+        expect(args.join(' ')).not.toContain('RuntimeMaxSec')
     })
 
     it('carries neither the command nor its variables, which `systemctl show` would print', () => {

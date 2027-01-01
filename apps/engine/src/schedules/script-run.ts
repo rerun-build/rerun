@@ -2,11 +2,12 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { constants } from 'node:os'
 import { resolve, sep } from 'node:path'
-import { bestEffort, errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
+import { bestEffort, errorMessage, isLongScriptLimit, SCRIPT_DEFAULT_FOLDER, SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_NO_LIMIT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { agentProcessEnv } from '../agents/process-env.js'
 import { getAgent } from '../agents/registry.js'
 import type { LoadedAgent } from '../agents/types.js'
+import { boxHasChiefOfStaff, boxHasRoutines } from '../brand/brand.js'
 import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { sharedDir } from '../config/paths.js'
 import { getRun, listRunningScriptRuns, SCRIPT_RUN_SESSION_ID, startScriptRun, type InterruptedRun } from '../db/repos/runs.js'
@@ -141,6 +142,15 @@ function execute({ agent, schedule, script, runId, abort }: FiredScript): Promis
     return runOnWorkspaceMachine(agent, schedule.body, script, abort, runId)
 }
 
+// Why the limit it asks for cannot be kept: the engine itself stops with every update, so only a
+// command that runs beside it lasts longer than an hour.
+export function scriptLimitRefusal(script: Pick<ScheduleScript, 'runsOn' | 'timeoutSec' | 'task'>): string | null {
+    if (!isLongScriptLimit(script.timeoutSec)) return null
+    if (script.task) return 'A shown task runs for 1 h at most.'
+    if (script.runsOn) return 'A command on a linked computer runs for 1 h at most.'
+    return scriptUnitsAvailable() ? null : 'This machine runs a command for 1 h at most.'
+}
+
 async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script: ScheduleScript, abort: AbortSignal, runId: string): Promise<CommandResult> {
     const { cwd: workspace, env: agentEnv } = agentProcessEnv(agent)
     const cwd = scriptFolderPath(workspace, script.folder)
@@ -159,6 +169,7 @@ async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script
         setRunDetached(runId)
         return followUnit(runId, timeoutSec, abort)
     }
+    if (isLongScriptLimit(timeoutSec)) return failure(`The machine could not start it: ${notStarted}`)
     if (scriptUnitsAvailable()) logger.warn({ agent: agent.id, runId, reason: notStarted }, 'script not started beside the engine, running inside it')
     return runShellCommand({ command, cwd, env, timeoutMs: timeoutSec * 1000, abort })
 }
@@ -197,9 +208,25 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
     logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace', task: script.task?.slug }, 'script routine fired')
 
-    const running = execute({ agent, schedule, script, runId: run.id, abort: signal })
+    const refusal = scriptLimitRefusal(script)
+    const running = refusal ? Promise.resolve(failure(refusal)) : execute({ agent, schedule, script, runId: run.id, abort: signal })
     const settled = settleOnceOver({ agentId: agent.id, agentName: agent.config.name, runId: run.id, startedAt: firedAt, schedule: { ...schedule, script }, oneOff: oneOffOf(schedule, stamped ? firedAt : null) }, running)
     return { runId: run.id, settled }
+}
+
+export const runsWithoutLimit = (schedule: Schedule | null): boolean => schedule?.kind === 'script' && !schedule.script?.runsOn && !schedule.script?.task && schedule.script?.timeoutSec === SCRIPT_NO_LIMIT_SEC
+
+// What an organization left its client: with routines off, or without a Chief of Staff for its own, none runs.
+export const routinesAllowed = (kind: LoadedAgent['config']['kind']): boolean => boxHasRoutines() && (kind !== 'foreman' || boxHasChiefOfStaff())
+
+// A script with no limit whose unit is gone: the machine rebooted, or its data came back on another one.
+// Fired as a one-off, it is switched off since it started.
+async function toStartAgain(agentId: string, slug: string | null): Promise<Schedule | null> {
+    if (!slug || !scriptUnitsAvailable()) return null
+    const schedule = await readSchedule(agentId, slug).catch(() => null)
+    if (!schedule || !runsWithoutLimit(schedule) || !(schedule.enabled || schedule.runAt)) return null
+    const agent = await getAgent(agentId).catch(() => null)
+    return agent?.config.enabled && routinesAllowed(agent.config.kind) ? schedule : null
 }
 
 async function unitsAtBoot(): Promise<Map<string, ScriptUnit>> {
@@ -209,12 +236,12 @@ async function unitsAtBoot(): Promise<Map<string, ScriptUnit>> {
 
 // The runs a restart of the engine did not interrupt, for `reconcileInterruptedRuns` to leave running and
 // `resumeScriptUnits` to take up again.
-export async function outlivesRestart(): Promise<(run: InterruptedRun) => Promise<boolean>> {
+export async function outlivesRestart(): Promise<(agentId: string, run: InterruptedRun) => Promise<boolean>> {
     const units = await unitsAtBoot().catch(err => {
         logger.error({ err }, 'script units not read at boot')
         return new Map<string, ScriptUnit>()
     })
-    return async run => run.sessionId === SCRIPT_RUN_SESSION_ID && units.has(run.id)
+    return async (agentId, run) => run.sessionId === SCRIPT_RUN_SESSION_ID && (units.has(run.id) || (await toStartAgain(agentId, run.triggerSlug)) !== null)
 }
 
 function takeUp(run: ScriptRun, running: (abort: AbortSignal) => Promise<CommandResult>): void {
@@ -225,9 +252,12 @@ function takeUp(run: ScriptRun, running: (abort: AbortSignal) => Promise<Command
 }
 
 // After a restart of the engine, the scripts that went on without it are live runs again, and one that
-// ended meanwhile is settled.
-export async function resumeScriptUnits(): Promise<void> {
-    if (!scriptUnitsAvailable()) return
+// ended meanwhile is settled. A script to start again keeps its run, and waits for what this returns to
+// be called: its variables are only readable once the credentials are open.
+export async function resumeScriptUnits(): Promise<() => void> {
+    let startAgain = () => {}
+    if (!scriptUnitsAvailable()) return startAgain
+    const open = new Promise<void>(resolve => (startAgain = resolve))
     const units = await unitsAtBoot()
     let everyRunRead = true
     let resumed = 0
@@ -236,10 +266,18 @@ export async function resumeScriptUnits(): Promise<void> {
         try {
             const agentName = (await getAgent(agentId)).config.name
             for (const { id: runId, triggerSlug, startedAt } of await listRunningScriptRuns(agentId)) {
-                if (!units.delete(runId)) continue
-                const slug = triggerSlug ?? runId
-                const schedule = await readSchedule(agentId, slug).catch(() => null)
-                takeUp({ agentId, agentName, runId, startedAt, schedule: schedule ?? { slug, name: slug, script: null }, oneOff: schedule && oneOffOf(schedule, schedule.lastRunAt) }, abort => followUnit(runId, schedule?.script?.timeoutSec ?? SCRIPT_DEFAULT_TIMEOUT_SEC, abort))
+                const inUnit = units.delete(runId)
+                const lost = inUnit ? null : await toStartAgain(agentId, triggerSlug)
+                if (lost) {
+                    takeUp({ agentId, agentName, runId, startedAt, schedule: lost, oneOff: oneOffOf(lost, lost.lastRunAt) }, async abort => {
+                        await open
+                        return abort.aborted ? cancelledResult() : runOnWorkspaceMachine(await getAgent(agentId), lost.body, lost.script!, abort, runId)
+                    })
+                } else if (inUnit) {
+                    const slug = triggerSlug ?? runId
+                    const schedule = await readSchedule(agentId, slug).catch(() => null)
+                    takeUp({ agentId, agentName, runId, startedAt, schedule: schedule ?? { slug, name: slug, script: null }, oneOff: schedule && oneOffOf(schedule, schedule.lastRunAt) }, abort => followUnit(runId, schedule?.script?.timeoutSec ?? SCRIPT_DEFAULT_TIMEOUT_SEC, abort))
+                } else continue
                 resumed++
             }
         } catch (err) {
@@ -250,20 +288,22 @@ export async function resumeScriptUnits(): Promise<void> {
     if (resumed > 0) logger.info({ scripts: resumed }, 'scripts resumed after a restart')
     // A run given up on elsewhere (an older engine ran meanwhile) must not leave a second copy running.
     if (everyRunRead) bestEffort(stopUnits([...units]), 'scripts no run follows not stopped')
+    return startAgain
 }
 
-// What the scripts of a coworker left running in the background: it goes with the coworker, since no restart
-// of the engine stops it any more.
-export async function stopLeftoversOf(agentId: string): Promise<void> {
+// What the ended runs of a coworker, or of one of its routines, left running in the background: it goes with
+// the coworker or the routine, since no restart of the engine stops it any more.
+export async function stopLeftoversOf(agentId: string, slug?: string): Promise<void> {
     if (!scriptUnitsAvailable()) return
     try {
         for (const runId of (await scriptUnits()).keys()) {
-            if (!(await getRun(agentId, runId))) continue
+            const run = await getRun(agentId, runId)
+            if (!run || (slug !== undefined && (run.triggerSlug !== slug || run.status === 'running'))) continue
             await stopScriptUnit(runId)
             await clearScriptUnit(runId)
         }
     } catch (err) {
-        logger.warn({ agent: agentId, err }, 'what its scripts left running not stopped')
+        logger.warn({ agent: agentId, schedule: slug, err }, 'what its scripts left running not stopped')
     }
 }
 

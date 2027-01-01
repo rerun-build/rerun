@@ -718,6 +718,7 @@
             "stopAfter": "Zastavit po",
             "timeoutMinutes": "{minutes} min",
             "timeoutHours": "{hours, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodin}}",
+            "noLimit": "Bez omezení",
             "notifyFailures": "Upozornit jen při selhání",
             "notifyHelper": "Každý běh si ukládá výstup a návratový kód.",
             "runNow": "Spustit teď",
@@ -739,7 +740,7 @@
         "muted": "Tento kolega je ztlumený"
     },
     "taskOutcomeFooter": {
-        "lastRun": "poslední běh před {time}",
+        "lastRun": "Poslední běh · {time}",
         "neverRan": "Zatím neběželo",
         "failed": "Selhalo",
         "done": "Hotovo"

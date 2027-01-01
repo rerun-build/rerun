@@ -718,6 +718,7 @@
             "stopAfter": "Зупинити через",
             "timeoutMinutes": "{minutes} хв",
             "timeoutHours": "{hours, plural, one {# година} few {# години} many {# годин} other {# години}}",
+            "noLimit": "Без обмежень",
             "notifyFailures": "Сповіщати лише про збої",
             "notifyHelper": "Кожен запуск зберігає свій вивід і код виходу.",
             "runNow": "Запустити зараз",
@@ -739,7 +740,7 @@
         "muted": "Цей колега без звуку"
     },
     "taskOutcomeFooter": {
-        "lastRun": "останній запуск {time} тому",
+        "lastRun": "Останній запуск · {time}",
         "neverRan": "Ще не запускалося",
         "failed": "Збій",
         "done": "Готово"

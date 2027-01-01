@@ -718,6 +718,7 @@
             "stopAfter": "לעצור אחרי",
             "timeoutMinutes": "{minutes} דק׳",
             "timeoutHours": "{hours, plural, one {שעה אחת} two {שעתיים} other {# שעות}}",
+            "noLimit": "ללא הגבלה",
             "notifyFailures": "להודיע רק כשזה נכשל",
             "notifyHelper": "כל הרצה שומרת את הפלט ואת קוד היציאה שלה.",
             "runNow": "להריץ עכשיו",
@@ -739,7 +740,7 @@
         "muted": "העמית הזה מושתק"
     },
     "taskOutcomeFooter": {
-        "lastRun": "הרצה אחרונה לפני {time}",
+        "lastRun": "הרצה אחרונה · {time}",
         "neverRan": "עוד לא רץ",
         "failed": "נכשל",
         "done": "הושלם"

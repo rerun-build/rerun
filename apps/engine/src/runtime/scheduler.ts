@@ -5,7 +5,7 @@ import { getAgent } from '../agents/registry.js'
 import { boxBrand, boxHasChiefOfStaff, boxHasRoutines, refreshBrand } from '../brand/brand.js'
 import { deleteFiredOneOff, listSchedules, markFired, readSchedule, setScheduleEnabled, type Schedule } from '../schedules/loader.js'
 import { buildScheduledRunMessage } from '../schedules/message.js'
-import { fireScript } from '../schedules/script-run.js'
+import { fireScript, routinesAllowed, runsWithoutLimit } from '../schedules/script-run.js'
 import { SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
 import { dueAt, isDue } from '../schedules/cron.js'
 import { sweepHealthDataIfDue } from '../health-data/store.js'
@@ -19,13 +19,14 @@ import { startHeadlessRun } from './headless-run.js'
 import { resumeDueRuns } from './limit-resume.js'
 import { sendNotification } from './notify.js'
 import { openAutomationSession, refuseLatchedAutomation } from './automation-start.js'
-import { agentHasLiveRun, claimRoutine, claimSession, releaseRoutine, releaseSession, routineClaim, routineStarting, type StartedRun } from './run-control.js'
+import { abortRun, agentHasLiveRun, claimRoutine, claimSession, releaseRoutine, releaseSession, routineClaim, routineStarting, type StartedRun } from './run-control.js'
 import { conversationBusy, CONVERSATION_GIVE_UP_MS } from './conversation-free.js'
 import type { AgentRun } from './loop.js'
 import type { LoadedAgent } from '../agents/types.js'
 import type { ModelOverride } from '../agents/providers.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { newId, nowIso } from '../lib/ids.js'
+import { withKeyedLock } from '../lib/lock.js'
 import { PROMISE_DAILY_CAP, checkinInFlight, promisesInLastDay, refuseLatchedCheckin, startCheckin } from '../checkins/run.js'
 import { announcePendingCheckins } from '../checkins/settle.js'
 import { runPulseIfDue } from '../checkins/pulse.js'
@@ -246,6 +247,8 @@ async function tick(): Promise<void> {
         // letting fireSchedule throw keeps the tick from logging an error every 30 seconds.
         const agent = await getAgent(agentId).catch(() => null)
         if (!agent?.config.enabled) continue
+        // Never due while it runs: nothing below would let go of it.
+        if (!routinesAllowed(agent.config.kind)) bestEffort(stopScriptsWithoutLimit(agentId), 'scripts not stopped with the routines off', { agent: agentId })
         // A machine whose organization gave it no Chief of Staff: what it scheduled before stays asleep.
         if (agent.config.kind === 'foreman' && !boxHasChiefOfStaff()) continue
         void resumeDueRuns(agentId, startHeadlessRun, now).catch(err => logger.warn({ agent: agentId, err }, 'reading the paused runs failed'))
@@ -270,6 +273,29 @@ async function tick(): Promise<void> {
             }
         })()
     }
+}
+
+// A script with no limit has no end of its own to wait for: switched off or deleted, it stops, and a new
+// command or folder starts it again at once. Any other script runs to its end as it was fired.
+export async function followScriptChange(agentId: string, slug: string, previous: Schedule | null, next: Schedule | null): Promise<void> {
+    if (!previous || !runsWithoutLimit(previous) || !routineClaim(agentId, slug)) return
+    const kept = next !== null && runsWithoutLimit(next) && !(previous.enabled && !next.enabled)
+    if (kept && next.body === previous.body && next.script?.folder === previous.script?.folder) return
+    await withKeyedLock(`script-change:${agentId}:${slug}`, async () => {
+        const claim = routineClaim(agentId, slug)
+        if (!claim) return
+        await claim.started.catch(() => {})
+        await abortRun(claim.runId)
+        if (!kept) return
+        // Read again: another edit may have landed while the old one stopped.
+        const latest = await readSchedule(agentId, slug)
+        if (runsWithoutLimit(latest)) await fireSchedule(agentId, latest, { markFired: false, manual: true })
+    })
+}
+
+// Those of a coworker or of a workspace whose routines were switched off. Back on, each starts again at its next time.
+export async function stopScriptsWithoutLimit(agentId: string): Promise<void> {
+    for (const schedule of await listSchedules(agentId)) await followScriptChange(agentId, schedule.slug, schedule, null)
 }
 
 export function startScheduler(): () => void {

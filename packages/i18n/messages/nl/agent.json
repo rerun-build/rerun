@@ -718,6 +718,7 @@
             "stopAfter": "Stoppen na",
             "timeoutMinutes": "{minutes} min",
             "timeoutHours": "{hours, plural, one {# uur} other {# uur}}",
+            "noLimit": "Geen limiet",
             "notifyFailures": "Alleen melden als het mislukt",
             "notifyHelper": "Elke run bewaart zijn uitvoer en exitcode.",
             "runNow": "Nu uitvoeren",
@@ -739,7 +740,7 @@
         "muted": "Deze coworker staat op stil"
     },
     "taskOutcomeFooter": {
-        "lastRun": "laatste run {time} geleden",
+        "lastRun": "Laatste run · {time}",
         "neverRan": "Nog nooit uitgevoerd",
         "failed": "Mislukt",
         "done": "Klaar"

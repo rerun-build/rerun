@@ -102,7 +102,7 @@ A scheduled task can also run a command as it is, with no model and no credit: a
 </ParamField>
 
 <ParamField path="Stop after" type="string">
-  **1 min**, **5 min** (the default), **15 min** or **1 hour**. Past it, the command is stopped with everything it started, and the run fails with exit code `124`.
+  **1 min**, **5 min** (the default), **15 min**, **1 hour**, **6 hours**, **24 hours** or [**No limit**](#keep-a-script-running-day-and-night). Past it, the command is stopped with everything it started, and the run fails with exit code `124`. A linked computer, and a self-hosted engine that runs in Docker or without `sudo`, stop at **1 hour**.
 </ParamField>
 
 <ParamField path="Notify only when it fails" type="boolean">
@@ -111,11 +111,21 @@ A scheduled task can also run a command as it is, with no model and no credit: a
 
 Each run keeps its exit code and the last 64,000 characters it printed. The editor of a script opens on its last run, with the last lines of its output; **History** lists every run with its exit code and duration, and a row opens on its whole output. **Run now** starts it right away. In the list, a script shows a terminal icon, where it runs, and how its last run ended (**Exit 0 in 3 min**, **Failed, exit 1**).
 
-On Rerun Cloud, a script on the workspace machine keeps running while the engine updates or restarts. Only a restart of the machine itself stops it. A program the script leaves running in the background stays up after it: deleting its coworker stops it.
+On Rerun Cloud, a script on the workspace machine keeps running while the engine updates or restarts. Only a restart of the machine itself stops it. A program the script leaves running in the background stays up after it: deleting the task or its coworker stops it.
 
 On a linked computer, nobody is in the chat to approve the command: it runs only when the computer takes work **Without anyone in the chat** and its [approval mode](/computers#approvals) already lets the program through (**Always allow** it, or **Full access**). Otherwise, or when the computer is offline or paused, the run fails and says why.
 
 A coworker or the [Chief of Staff](/chief-of-staff) can set one up too when you ask: "run `python3 sync.py` every morning". A coworker sets up a command on the workspace machine only when its shell is on, and on a linked computer only when it reaches the linked computers; it can change the command later with the same checks. The Chief of Staff sets one up on a coworker you can manage. The script shows in the coworker's list like one you created.
+
+### Keep a script running day and night
+
+For a bot, a listener or a long crawl, set **Stop after** to **No limit**, with a frequent schedule such as every 5 minutes. The script starts at its next time, or right away with **Run now**, and never runs twice at once.
+
+- **It crashes or something kills it**: it starts again after a second. After 20 crashes within an hour, the run fails, you get the usual notification, and the script is tried again at its next scheduled time.
+- **The machine restarts, or its data is restored**: it starts again on its own, from the beginning of the command.
+- **It ends with exit code `0`**: it is done. It starts again at its next scheduled time.
+
+To stop it, turn the task or its coworker off, or delete it: it stops at once. A new command or folder starts it again with the change.
 
 ### Run a task you showed
 

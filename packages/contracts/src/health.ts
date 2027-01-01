@@ -126,6 +126,7 @@ export const ENGINE_CAPABILITY_SCHEDULE_RENAME = 'schedules.rename'
 // A schedule can be a script (`kind: 'script'`): it runs its body as a shell command, with no model.
 // An engine without it drops `kind` and would keep the command as an instruction for the model.
 export const ENGINE_CAPABILITY_SCRIPT_ROUTINES = 'schedules.script'
+export const ENGINE_CAPABILITY_LONG_SCRIPTS = 'schedules.script.long'
 
 // A script routine can run a task shown to the coworker (`script.task`). An engine without it drops the task
 // and would run the command kept beside it, which only fails.
