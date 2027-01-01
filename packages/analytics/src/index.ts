@@ -228,6 +228,9 @@ export interface AnalyticsEventMap extends WhiteLabelEvents {
     store_purchase_restored: { provider: StoreProviderProp; surface?: string; outcome: string }
     // `origin` is where the trial was started: the app's are all cardless, whatever the test's arm.
     trial_started: SubscriptionLifecycleProps & { trial_type: TrialType; origin?: 'web' | 'ios' | 'android' }
+    // A lifetime code turned a workspace into the lifetime plan. `bought_on_rerun` tells a code sold on
+    // rerun.build from one AppSumo or the team handed out.
+    code_redeemed: { workspace_id: number; plan: string; bought_on_rerun: boolean }
     // The trial turning into the plan, before its first charge: read as a funnel into `trial_converted`
     // or `trial_payment_failed`. The counts are what the trial ran, taken before the coworkers its cap
     // switched off come back on, to see whether trials convert from the fourth coworker (RER-1054).

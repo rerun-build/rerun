@@ -4,13 +4,14 @@ const posthog = vi.hoisted(() => ({
     created: vi.fn(),
     captureException: vi.fn(),
     capture: vi.fn(),
+    groupIdentify: vi.fn(),
     flush: vi.fn(async () => undefined),
 }))
 
 vi.mock('posthog-node', () => ({
     PostHog: vi.fn(function (token: string) {
         posthog.created(token)
-        return { capture: posthog.capture, captureException: posthog.captureException, flush: posthog.flush }
+        return { capture: posthog.capture, groupIdentify: posthog.groupIdentify, captureException: posthog.captureException, flush: posthog.flush }
     }),
 }))
 
@@ -102,5 +103,24 @@ describe('captureServer', () => {
         await captureServer('owner@example.com', 'email_verification_completed', { via: 'link', delay_seconds: 3 })
 
         expect(posthog.capture.mock.calls[0][0]).not.toHaveProperty('groups')
+    })
+
+    it('sets what it is given on the person and on the workspace, before the flush', async () => {
+        const { captureServer } = await freshServer()
+
+        await captureServer('owner@example.com', 'code_redeemed', { workspace_id: 42, plan: 'lifetime', bought_on_rerun: false }, { set: { plan: 'lifetime' }, setWorkspace: { plan: 'lifetime' } })
+
+        expect(posthog.capture).toHaveBeenCalledWith(expect.objectContaining({ properties: { workspace_id: 42, plan: 'lifetime', bought_on_rerun: false, $set: { plan: 'lifetime' } } }))
+        expect(posthog.groupIdentify).toHaveBeenCalledExactlyOnceWith({ groupType: 'workspace', groupKey: '42', properties: { plan: 'lifetime' } })
+        expect(posthog.groupIdentify.mock.invocationCallOrder[0]).toBeLessThan(posthog.flush.mock.invocationCallOrder[0])
+    })
+
+    it('sets nothing on the person nor the workspace by default', async () => {
+        const { captureServer } = await freshServer()
+
+        await captureServer('owner@example.com', 'coworker_created', { workspace_id: 42, origin: 'template' })
+
+        expect(posthog.capture.mock.calls[0][0].properties).toEqual({ workspace_id: 42, origin: 'template' })
+        expect(posthog.groupIdentify).not.toHaveBeenCalled()
     })
 })
