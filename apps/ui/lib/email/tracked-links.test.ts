@@ -11,6 +11,11 @@ describe('tagAppLinks', () => {
         expect(tagHtml(`<a href="${APP}">Open</a>`)).toBe(`<a href="${APP}/?ref=email&amp;em=connect_ai">Open</a>`)
     })
 
+    it('tags the link of the team invite, which opens the members page', () => {
+        const { html } = tagAppLinks({ html: `<a href="${APP}/?members=1">Invite</a>`, text: '' }, APP, 'team_invite')
+        expect(html).toBe(`<a href="${APP}/?members=1&amp;ref=email&amp;em=team_invite">Invite</a>`)
+    })
+
     it('tags a signed action link, whose page reads the visit', () => {
         expect(tagHtml(`<a href="${APP}/go/v1.abc_DEF-123">Claim</a>`)).toBe(`<a href="${APP}/go/v1.abc_DEF-123?ref=email&amp;em=connect_ai">Claim</a>`)
     })
