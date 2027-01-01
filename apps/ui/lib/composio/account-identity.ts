@@ -25,6 +25,7 @@ const ACCOUNT_IDENTITY: Record<string, AccountIdentityRequest> = {
     // A Google account can hold several channels: its email would name them all alike.
     youtube: { url: 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', nameOf: data => field(data, 'items', 0, 'snippet', 'title') },
     instagram: { url: 'https://graph.instagram.com/me?fields=username', nameOf: data => prefixed('@', field(data, 'username')) },
+    threads: { url: 'https://graph.threads.com/v1.0/me?fields=username', nameOf: data => prefixed('@', field(data, 'username')) },
     outlook: MICROSOFT_ME,
     microsoft_teams: MICROSOFT_ME,
     one_drive: MICROSOFT_ME,
