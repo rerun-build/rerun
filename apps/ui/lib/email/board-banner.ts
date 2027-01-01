@@ -8,7 +8,7 @@ import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { emailPictureUrl } from '@/lib/email/coworker-picture'
 import type { AlertHead } from '@/lib/og/alert-head'
-import { alertHeadUrl } from '@/lib/og/alert-head-image'
+import { alertHeadStillUrl, alertHeadUrl } from '@/lib/og/alert-head-image'
 import type { AlertBoard } from '@/lib/og/alert-board'
 import { alertBoardUrl, boardImageUrl } from '@/lib/og/board-image'
 import { bareCoworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
@@ -54,14 +54,17 @@ export async function alertBanner(board: AlertBoard | null | Promise<AlertBoard 
 }
 
 /**
- * The account or the app an alert is about, linked to the brand: what the email opens on when no close-up came
- * back, or undefined when it could not be captured in time. A white label workspace gets its organization's icon
- * instead of Rerun's, and its own address. Never throws.
+ * The account or the app an alert is about, linked to the brand: what the email opens on when no close-up came back.
+ * A capture that is late or fails leaves the same head, drawn without a browser when the email is opened. A white
+ * label workspace gets its organization's icon instead of Rerun's, and its own address. Undefined only when nothing
+ * can be signed. Never throws.
  */
 export async function alertHeadBanner(head: AlertHead, { brand, workspaceId, locale }: { brand: Brand; workspaceId: number; locale: Locale }, timeoutMs: number): Promise<string | undefined> {
     try {
-        const url = alertHeadUrl(head, { dir: localeDirection(locale), workspaceId: isWhiteLabel(brand) ? workspaceId : undefined }, brandAppUrl(brand))
-        return (await warmImage(url, timeoutMs)) ? url : undefined
+        const frame = { dir: localeDirection(locale), workspaceId: isWhiteLabel(brand) ? workspaceId : undefined }
+        const appUrl = brandAppUrl(brand)
+        const captured = alertHeadUrl(head, frame, appUrl)
+        return (await warmImage(captured, timeoutMs)) ? captured : alertHeadStillUrl(head, frame, appUrl)
     } catch (error) {
         console.error('[email] alert head failed', error)
         return undefined

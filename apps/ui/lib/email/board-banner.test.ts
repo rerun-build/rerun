@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { FOREMAN_AGENT_ID, RERUN_BRAND } from '@rerun/contracts'
+import { readAlertHeadRequest } from '@/lib/og/alert-head-image'
 import { alertBanner, alertHeadBanner, alertHeadBannerByLocale, emailBoardBanner, emailPortrait } from './board-banner'
 
 function database() {
@@ -156,11 +157,21 @@ describe('alertHeadBanner', () => {
         expect(new URL(ar as string).searchParams.get('dir')).toBe('rtl')
     })
 
-    it('falls back on the usual banner when the capture service served its brand image, and never throws', async () => {
-        respond({ status: 200, headers: { 'X-Og-Fallback': '1' } })
-        await expect(alertHeadBanner(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7, locale: 'en' }, 1_000)).resolves.toBeUndefined()
+    it.each([
+        ['served its brand image', { status: 200, headers: { 'X-Og-Fallback': '1' } }],
+        ['failed', { status: 502 }],
+    ])('is drawn without a browser when the capture service %s (RER-2132)', async (_what, answer) => {
+        respond(answer)
 
-        vi.unstubAllEnvs()
+        const url = new URL((await alertHeadBanner(CHATGPT, { brand: AGENCY, workspaceId: 7, locale: 'ar' }, 1_000)) as string)
+
+        expect([url.origin, url.pathname]).toEqual(['https://agents.nordlys.no', '/email/alert-head'])
+        expect(readAlertHeadRequest(url.searchParams)).toMatchObject({ ...CHATGPT, dir: 'rtl', workspaceId: 7 })
+    })
+
+    it('falls back on the usual banner when nothing can be signed, and never throws', async () => {
+        vi.stubEnv('BOARD_IMAGE_SECRET', '')
+        respond({ status: 200 })
         await expect(alertHeadBanner(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7, locale: 'en' }, 1_000)).resolves.toBeUndefined()
     })
 })
