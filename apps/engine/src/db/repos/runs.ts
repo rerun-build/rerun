@@ -123,6 +123,14 @@ export async function startScriptRun(agentId: string, slug: string, id: string =
     return { ...row, ...scheduled }
 }
 
+export async function listRunningScriptRuns(agentId: string): Promise<Pick<RunRow, 'id' | 'triggerSlug' | 'startedAt'>[]> {
+    const { db } = await getSystemDb(agentId)
+    return db
+        .select({ id: runs.id, triggerSlug: runs.triggerSlug, startedAt: runs.startedAt })
+        .from(runs)
+        .where(and(eq(runs.status, 'running'), eq(runs.sessionId, SCRIPT_RUN_SESSION_ID)))
+}
+
 export type ScriptRunResult = { status: 'done' | 'error' | 'cancelled'; exitCode: number | null; output: string; error: string | null }
 
 // Written whatever the row says, so a job on a computer that ends after the engine restarted, or
@@ -250,15 +258,18 @@ export type InterruptedRun = { id: string; sessionId: string; triggerSource: str
 // Returns the rows it repaired rather than a count: a run interrupted mid-flight also left a
 // conversation stuck on the hub, and only these ids can tell it the run is over.
 // `keepOpenScriptJobs`: a script whose job is still out on a linked computer was not interrupted by
-// the restart. Its run stays running, for `resumeScriptJobs` to take up again.
-export async function failInterruptedRuns(agentId: string, { keepOpenScriptJobs = false }: { keepOpenScriptJobs?: boolean } = {}): Promise<InterruptedRun[]> {
+// the restart. Its run stays running, for `resumeScriptJobs` to take up again. `keepRun` spares the
+// others that go on without the engine.
+export async function failInterruptedRuns(agentId: string, { keepOpenScriptJobs = false, keepRun = async () => false }: { keepOpenScriptJobs?: boolean; keepRun?: (run: InterruptedRun) => Promise<boolean> } = {}): Promise<InterruptedRun[]> {
     const { db } = await getSystemDb(agentId)
     const running = eq(runs.status, 'running')
     const interrupted = keepOpenScriptJobs ? and(running, sql`${runs.id} NOT IN (SELECT run_id FROM remote_jobs WHERE run_id IS NOT NULL AND ended_at IS NULL)`) : running
-    const stale = await db
+    const found = await db
         .select({ id: runs.id, sessionId: runs.sessionId, triggerSource: runs.triggerSource, triggerSlug: runs.triggerSlug, checkinJson: runs.checkinJson, startedAt: runs.startedAt })
         .from(runs)
         .where(interrupted)
+    const stale: InterruptedRun[] = []
+    for (const run of found) if (!(await keepRun(run))) stale.push(run)
     if (stale.length === 0) return []
     const finishedAt = nowIso()
     for (const run of stale) await db.update(runs).set({ status: 'error', finishedAt, error: 'interrupted: engine restarted', ...(await stepUsageOf(db, run.id)) }).where(eq(runs.id, run.id))

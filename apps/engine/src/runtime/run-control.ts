@@ -2,7 +2,8 @@ import type { ModelMessage } from 'ai'
 import { logger } from '../lib/logger.js'
 
 // `chain`: the coworkers whose calls started the run (see `CalledBy`), so deleting one stops it too.
-type RunHandle = { controller: AbortController; agentId: string; script: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
+// `detached`: its command runs beside the engine and outlives it (script-units.ts).
+type RunHandle = { controller: AbortController; agentId: string; script: boolean; detached: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
 
 const controllers = new Map<string, RunHandle>()
 
@@ -76,15 +77,20 @@ export function routineStarting(agentId: string, exceptRunId: string): boolean {
     return false
 }
 
-// `script`: the run of a script routine. It is live like any other, so an update of the engine waits
-// for it and a cancel finds it, but it runs no model: its coworker stays free. One that runs a shown task
-// takes the screen for itself, as `screenInUse` tells.
-export function registerRunAbort(runId: string, agentId: string, { script = false, chain = [] }: { script?: boolean; chain?: string[] } = {}): AbortController {
+// `script`: the run of a script routine. It is live like any other, so a cancel finds it, and an update
+// of the engine waits for it unless it is detached, but it runs no model: its coworker stays free. One that
+// runs a shown task takes the screen for itself, as `screenInUse` tells.
+export function registerRunAbort(runId: string, agentId: string, { script = false, detached = false, chain = [] }: { script?: boolean; detached?: boolean; chain?: string[] } = {}): AbortController {
     const controller = new AbortController()
-    const handle: RunHandle = { controller, agentId, script, chain }
+    const handle: RunHandle = { controller, agentId, script, detached, chain }
     controllers.set(runId, handle)
     if ([...leaving].some(id => stopsWith(handle, id))) controller.abort()
     return controller
+}
+
+export function setRunDetached(runId: string): void {
+    const handle = controllers.get(runId)
+    if (handle) handle.detached = true
 }
 
 // The abort signal alone is not enough to stop a hung run: the codex provider ignores it until its
@@ -149,8 +155,9 @@ export function liveCallerOf(agentId: string): string | null {
     return null
 }
 
+// What a restart of the engine would cut: a run that goes on without it holds none back.
 export function activeRunCount(): number {
-    return controllers.size
+    return [...controllers.values()].filter(handle => !handle.detached).length
 }
 
 export function sessionClaimCount(): number {

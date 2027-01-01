@@ -31,6 +31,7 @@ import { finishTakeover } from '../../desktop/takeover.js'
 import { agentDir, agentMcpCredentialsDir, configPath, installPath, soulPath } from '../../config/paths.js'
 import { agentToolCatalog } from '../../tools/catalog.js'
 import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
+import { stopLeftoversOf } from '../../schedules/script-run.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
 import { servedRunModel } from '../../agents/backups.js'
@@ -312,6 +313,7 @@ agentRoutes.delete('/:id', async c => {
         await stopAgentRuns(id)
         await finishTakeover(id)
         await stopDesktop(id)
+        await stopLeftoversOf(id)
         unloadAgent(id)
         closeSystemDb(id)
         closeAgentDb(id)

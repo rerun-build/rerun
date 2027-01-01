@@ -5,6 +5,7 @@ import { failInterruptedSkillProposals } from '../db/repos/skill-proposals.js'
 import { systemDbExists } from '../db/systemDb.js'
 import { remoteComputersEnabled } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { outlivesRestart } from '../schedules/script-run.js'
 import { emitRunTerminal, triggerFromRun } from './run-events.js'
 
 // Every interrupted run reaches the hub, however many were in flight: one left out keeps its
@@ -20,6 +21,7 @@ export type Reconciliation = { runs: number; agents: number; notified: number; p
 export async function reconcileInterruptedRuns(now = Date.now()): Promise<Reconciliation> {
     const interrupted: Array<InterruptedRun & { agentId: string }> = []
     let proposals = 0
+    const outlives = await outlivesRestart()
     // The foreman is kept out of the index, so it is named here or its interrupted runs stay
     // `running` forever.
     const agentIds = [...(await listAgentIndex()).map(agent => agent.id), FOREMAN_AGENT_ID]
@@ -27,7 +29,7 @@ export async function reconcileInterruptedRuns(now = Date.now()): Promise<Reconc
         if (!systemDbExists(agentId)) continue
         // One coworker whose system.db cannot be read must not keep the whole box from starting (RER-656).
         try {
-            for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled() })) interrupted.push({ ...run, agentId })
+            for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled(), keepRun: outlives })) interrupted.push({ ...run, agentId })
             proposals += await failInterruptedSkillProposals(agentId)
         } catch (err) {
             logger.error({ agent: agentId, err }, 'interrupted runs not reconciled: system.db unreadable')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { WorkCgroup } from './cgroups.js'
+import { SCRIPTS_CGROUP, type WorkCgroup } from './cgroups.js'
 import { CPU_PRESSURE, diskIsShortNow, machineIsBusy, MEMORY_SHARE, memoryNoteForTurn, memoryStatBytes, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, startResourceMonitor, topConsumers, workPids } from './monitor.js'
 
 const MIB = 1024 ** 2
@@ -65,6 +65,19 @@ describe('sampleResources', () => {
             disk: { state: 'tight', freeMb: 1536, totalMb: 19456 },
             top: [],
         })
+    })
+
+    it('counts what runs beside the engine with the coworkers, its own page cache left out', () => {
+        const files = {
+            '/proc/meminfo': MEMINFO,
+            [`${WORK.work}/memory.current`]: String(1 * GIB),
+            [`${WORK.work}/memory.events`]: 'oom_kill 1\n',
+            [`${SCRIPTS_CGROUP}/memory.current`]: String(3 * GIB),
+            [`${SCRIPTS_CGROUP}/memory.stat`]: `file ${2 * GIB}\nshmem 0\n`,
+            [`${SCRIPTS_CGROUP}/memory.events`]: 'oom_kill 2\n',
+        }
+        const sample = sampleResources({ memory: 'ok', cpu: 'ok', disk: 'ok' }, source(files), WORK)
+        expect(sample.memory).toMatchObject({ usedMb: 2048, oomKills: 3 })
     })
 
     it('leaves out the page cache of the files the coworkers read and wrote, and keeps what sits in a tmpfs', () => {

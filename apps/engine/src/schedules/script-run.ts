@@ -2,23 +2,28 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { constants } from 'node:os'
 import { resolve, sep } from 'node:path'
-import { bestEffort, errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
+import { bestEffort, errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
+import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { agentProcessEnv } from '../agents/process-env.js'
+import { getAgent } from '../agents/registry.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { sharedDir } from '../config/paths.js'
-import { startScriptRun } from '../db/repos/runs.js'
+import { getRun, listRunningScriptRuns, SCRIPT_RUN_SESSION_ID, startScriptRun, type InterruptedRun } from '../db/repos/runs.js'
+import { systemDbExists } from '../db/systemDb.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { commandShell, shellArgs } from '../lib/command-shell.js'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { sendNotification } from '../runtime/notify.js'
-import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
+import { clearScriptUnit, launchScriptUnit, scriptUnitEnd, scriptUnitOutput, scriptUnits, scriptUnitsAvailable, stopScriptUnit, type ScriptUnit } from '../runtime/resources/script-units.js'
+import { claimRoutine, registerRunAbort, setRunCancel, setRunDetached, unregisterRunAbort } from '../runtime/run-control.js'
 import { assertCommandAllowed } from '../tools/sandbox.js'
-import { deleteFiredOneOff, markFired, type Schedule } from './loader.js'
+import { deleteFiredOneOff, markFired, readSchedule, type Schedule } from './loader.js'
 import { runOnComputer } from './script-remote.js'
 import { runTaskRoutine } from './task-routine.js'
-import { failure, keepTail, settleAndAnnounce, timeoutLabel, SCRIPT_OUTPUT_MAX_CHARS, type CommandResult } from './script-result.js'
+import { cancelledResult, failure, keepTail, settleAndAnnounce, timedOutResult, timeoutLabel, SCRIPT_OUTPUT_MAX_CHARS, type CommandResult } from './script-result.js'
 
 const KILL_GRACE_MS = 5_000
 // After the shell exits, what it printed last still has this long to come through. A process it left
@@ -109,16 +114,35 @@ export function runShellCommand({ command, cwd, env, timeoutMs, abort }: { comma
     })
 }
 
+function unitResult(unit: ScriptUnit | null, output: string, { timeoutSec, cancelled }: { timeoutSec: number; cancelled: boolean }): CommandResult {
+    if (cancelled) return cancelledResult(output)
+    if (!unit) return { exitCode: null, output, timedOut: false, error: 'Stopped by the machine before its end' }
+    if (unit.timedOut) return timedOutResult(output, timeoutSec)
+    const exitCode = unit.killed ? 128 + unit.status : unit.status
+    return { exitCode, output, timedOut: false, error: exitCode === 0 ? null : `Exit code ${exitCode}` }
+}
+
+async function followUnit(runId: string, timeoutSec: number, abort: AbortSignal): Promise<CommandResult> {
+    const stop = () => void stopScriptUnit(runId)
+    if (abort.aborted) stop()
+    else abort.addEventListener('abort', stop, { once: true })
+    const unit = await scriptUnitEnd(runId)
+    abort.removeEventListener('abort', stop)
+    const output = keepTail(await scriptUnitOutput(runId, SCRIPT_OUTPUT_MAX_CHARS))
+    await clearScriptUnit(runId)
+    return unitResult(unit, output, { timeoutSec, cancelled: abort.aborted })
+}
+
 type FiredScript = { agent: LoadedAgent; schedule: Schedule; script: ScheduleScript; runId: string; abort: AbortSignal }
 
 function execute({ agent, schedule, script, runId, abort }: FiredScript): Promise<CommandResult> {
     if (script.task) return runTaskRoutine(agent, script.task, script.timeoutSec, abort)
     if (script.runsOn) return runOnComputer(agent, schedule.body, script, { runId, slug: schedule.slug, name: schedule.name, abort })
-    return runOnWorkspaceMachine(agent, schedule.body, script, abort)
+    return runOnWorkspaceMachine(agent, schedule.body, script, abort, runId)
 }
 
-async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script: ScheduleScript, abort: AbortSignal): Promise<CommandResult> {
-    const { cwd: workspace, env } = agentProcessEnv(agent)
+async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script: ScheduleScript, abort: AbortSignal, runId: string): Promise<CommandResult> {
+    const { cwd: workspace, env: agentEnv } = agentProcessEnv(agent)
     const cwd = scriptFolderPath(workspace, script.folder)
     if (!cwd) return failure(`The folder ${script.folder} is not inside shared/ or workspace/.`)
     mkdirSync(sharedDir(), { recursive: true })
@@ -128,12 +152,41 @@ async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script
     } catch (err) {
         return failure((err as Error).message)
     }
-    return runShellCommand({ command, cwd, env: childProcessEnv(env), timeoutMs: script.timeoutSec * 1000, abort })
+    const { timeoutSec } = script
+    const env = childProcessEnv(agentEnv)
+    const notStarted = scriptUnitsAvailable() ? await launchScriptUnit({ runId, command, cwd, env, timeoutSec }).then(() => null, errorMessage) : 'no systemd'
+    if (notStarted === null) {
+        setRunDetached(runId)
+        return followUnit(runId, timeoutSec, abort)
+    }
+    if (scriptUnitsAvailable()) logger.warn({ agent: agent.id, runId, reason: notStarted }, 'script not started beside the engine, running inside it')
+    return runShellCommand({ command, cwd, env, timeoutMs: timeoutSec * 1000, abort })
+}
+
+// `oneOff`: the routine as the scheduler fired it, when it leaves the list once it did its job.
+type ScriptRun = { agentId: string; agentName: string; runId: string; startedAt: string; schedule: Pick<Schedule, 'slug' | 'name' | 'script'>; oneOff: { fired: Schedule; firedAt: string } | null }
+
+const oneOffOf = (fired: Schedule, firedAt: string | null): ScriptRun['oneOff'] => (fired.runAt && firedAt ? { fired, firedAt } : null)
+
+function settleOnceOver({ agentId, agentName, runId, startedAt, schedule, oneOff }: ScriptRun, running: Promise<CommandResult>): Promise<void> {
+    const settled = running
+        .catch((err: unknown) => failure(errorMessage(err)))
+        .then(async result => {
+            if (!schedule.script?.runsOn) await fileRunWrites({ agentId, author: fileAuthorOf(agentName, schedule.name), sinceMs: Date.parse(startedAt) })
+            await settleAndAnnounce(agentId, runId, schedule, result)
+            if (result.cancelled) return
+            if (result.exitCode !== 0) logger.warn({ agent: agentId, schedule: schedule.slug, exitCode: result.exitCode, error: result.error }, 'script routine failed')
+            else if (oneOff) await deleteFiredOneOff(agentId, oneOff.fired, oneOff.firedAt)
+        })
+        .catch(err => logger.error({ agent: agentId, schedule: schedule.slug, err }, 'script routine could not be settled'))
+        .finally(() => unregisterRunAbort(runId))
+    setRunCancel(runId, () => settled)
+    return settled
 }
 
 // No model, no conversation: the command runs as it is and its run keeps the exit code and the end of
 // what it printed. Stamped before the launch for the same reason as a coworker's routine. The run is
-// live like any other: an update of the engine waits for it, and a cancel stops it.
+// live like any other, a cancel stops it; an update of the engine waits only for one that runs inside it.
 export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: { markFired?: boolean; runId?: string }): Promise<{ runId: string; settled: Promise<void> }> {
     const script = schedule.script ?? scheduleScriptSchema.parse({})
     const stamped = opts?.markFired !== false
@@ -144,17 +197,82 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
     logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace', task: script.task?.slug }, 'script routine fired')
 
-    const settled = execute({ agent, schedule, script, runId: run.id, abort: signal })
-        .catch((err: unknown) => failure(errorMessage(err)))
-        .then(async result => {
-            if (!script.runsOn) await fileRunWrites({ agentId: agent.id, author: fileAuthorOf(agent.config.name, schedule.name), sinceMs: Date.parse(firedAt) })
-            await settleAndAnnounce(agent.id, run.id, { ...schedule, script }, result)
-            if (result.cancelled) return
-            if (result.exitCode !== 0) logger.warn({ agent: agent.id, schedule: schedule.slug, exitCode: result.exitCode, error: result.error }, 'script routine failed')
-            if (result.exitCode === 0 && stamped && schedule.runAt) await deleteFiredOneOff(agent.id, schedule, firedAt)
-        })
-        .catch(err => logger.error({ agent: agent.id, schedule: schedule.slug, err }, 'script routine could not be settled'))
-        .finally(() => unregisterRunAbort(run.id))
-    setRunCancel(run.id, () => settled)
+    const running = execute({ agent, schedule, script, runId: run.id, abort: signal })
+    const settled = settleOnceOver({ agentId: agent.id, agentName: agent.config.name, runId: run.id, startedAt: firedAt, schedule: { ...schedule, script }, oneOff: oneOffOf(schedule, stamped ? firedAt : null) }, running)
     return { runId: run.id, settled }
+}
+
+async function unitsAtBoot(): Promise<Map<string, ScriptUnit>> {
+    if (!scriptUnitsAvailable()) return new Map()
+    return withRetry(scriptUnits, { delaysMs: [1_000, 3_000] })
+}
+
+// The runs a restart of the engine did not interrupt, for `reconcileInterruptedRuns` to leave running and
+// `resumeScriptUnits` to take up again.
+export async function outlivesRestart(): Promise<(run: InterruptedRun) => Promise<boolean>> {
+    const units = await unitsAtBoot().catch(err => {
+        logger.error({ err }, 'script units not read at boot')
+        return new Map<string, ScriptUnit>()
+    })
+    return async run => run.sessionId === SCRIPT_RUN_SESSION_ID && units.has(run.id)
+}
+
+function takeUp(run: ScriptRun, running: (abort: AbortSignal) => Promise<CommandResult>): void {
+    const { agentId, runId, schedule } = run
+    const { signal } = registerRunAbort(runId, agentId, { script: true, detached: true })
+    claimRoutine(schedule.slug, { agentId, runId, script: true, started: Promise.resolve({ runId, sessionId: SCRIPT_RUN_SESSION_ID }) })
+    void settleOnceOver(run, running(signal))
+}
+
+// After a restart of the engine, the scripts that went on without it are live runs again, and one that
+// ended meanwhile is settled.
+export async function resumeScriptUnits(): Promise<void> {
+    if (!scriptUnitsAvailable()) return
+    const units = await unitsAtBoot()
+    let everyRunRead = true
+    let resumed = 0
+    for (const agentId of await listAgentIdsOnDisk()) {
+        if (!systemDbExists(agentId)) continue
+        try {
+            const agentName = (await getAgent(agentId)).config.name
+            for (const { id: runId, triggerSlug, startedAt } of await listRunningScriptRuns(agentId)) {
+                if (!units.delete(runId)) continue
+                const slug = triggerSlug ?? runId
+                const schedule = await readSchedule(agentId, slug).catch(() => null)
+                takeUp({ agentId, agentName, runId, startedAt, schedule: schedule ?? { slug, name: slug, script: null }, oneOff: schedule && oneOffOf(schedule, schedule.lastRunAt) }, abort => followUnit(runId, schedule?.script?.timeoutSec ?? SCRIPT_DEFAULT_TIMEOUT_SEC, abort))
+                resumed++
+            }
+        } catch (err) {
+            everyRunRead = false
+            logger.error({ agent: agentId, err }, 'scripts of a coworker not resumed')
+        }
+    }
+    if (resumed > 0) logger.info({ scripts: resumed }, 'scripts resumed after a restart')
+    // A run given up on elsewhere (an older engine ran meanwhile) must not leave a second copy running.
+    if (everyRunRead) bestEffort(stopUnits([...units]), 'scripts no run follows not stopped')
+}
+
+// What the scripts of a coworker left running in the background: it goes with the coworker, since no restart
+// of the engine stops it any more.
+export async function stopLeftoversOf(agentId: string): Promise<void> {
+    if (!scriptUnitsAvailable()) return
+    try {
+        for (const runId of (await scriptUnits()).keys()) {
+            if (!(await getRun(agentId, runId))) continue
+            await stopScriptUnit(runId)
+            await clearScriptUnit(runId)
+        }
+    } catch (err) {
+        logger.warn({ agent: agentId, err }, 'what its scripts left running not stopped')
+    }
+}
+
+async function stopUnits(units: [string, ScriptUnit][]): Promise<void> {
+    for (const [runId, unit] of units) {
+        if (unit.alive) {
+            logger.warn({ runId }, 'stopping a script no run follows')
+            await stopScriptUnit(runId)
+        }
+        await clearScriptUnit(runId)
+    }
 }

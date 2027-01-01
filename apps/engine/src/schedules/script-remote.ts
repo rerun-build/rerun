@@ -1,4 +1,4 @@
-import { errorMessage, SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, type RemoteComputerView, type RemoteJob, type ScheduleScript } from '@rerun/contracts'
+import { errorMessage, SCRIPT_DEFAULT_TIMEOUT_SEC, type RemoteComputerView, type RemoteJob, type ScheduleScript } from '@rerun/contracts'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { productName } from '../brand/brand.js'
@@ -14,7 +14,7 @@ import { getComputer } from '../remote/store.js'
 import { claimRoutine, registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
 import { findComputer } from '../tools/builtin/remote-common.js'
 import { readSchedule } from './loader.js'
-import { failure, keepTail, SCRIPT_OUTPUT_MAX_CHARS, settleAndAnnounce, timeoutLabel, type CommandResult } from './script-result.js'
+import { cancelledResult, failure, keepTail, SCRIPT_OUTPUT_MAX_CHARS, settleAndAnnounce, timedOutResult, timeoutLabel, type CommandResult } from './script-result.js'
 
 // A script on a linked computer runs as a job: it outlives the engine's answer, may last up to an
 // hour, and its end comes back as `job.finished`. Nobody is in a chat to say yes, so it runs only
@@ -35,8 +35,6 @@ export const SCRIPT_STOP_GRACE_MS = 60_000
 // Jobs that were stopped and whose end never came, by run: stopped again when their computer
 // reconnects, and still read as stopped if their end comes after all.
 const overdue = new Map<string, { computerId: string; jobId: string; timeoutSec: number; reason: StopReason }>()
-
-const cancelledResult = (): CommandResult => ({ exitCode: null, output: '', timedOut: false, cancelled: true, error: 'Stopped' })
 
 function settleWatched(runId: string, result: CommandResult): void {
     const job = watched.get(runId)
@@ -123,7 +121,7 @@ export async function runOnComputer(agent: LoadedAgent, command: string, script:
 
 export function jobResult(job: RemoteJob, output: string, stoppedBy: StopReason | null, timeoutSec: number): CommandResult {
     const kept = keepTail(output)
-    if (stoppedBy === 'limit' && job.state === 'stopped') return { exitCode: SCRIPT_TIMEOUT_EXIT_CODE, output: kept, timedOut: true, error: `Stopped after ${timeoutLabel(timeoutSec)}` }
+    if (stoppedBy === 'limit' && job.state === 'stopped') return timedOutResult(kept, timeoutSec)
     if (stoppedBy === 'cancel' && job.state === 'stopped') return { exitCode: job.exitCode, output: kept, timedOut: false, cancelled: true, error: 'Stopped' }
     if (job.state === 'succeeded') return { exitCode: job.exitCode ?? 0, output: kept, timedOut: false, error: null }
     if (job.state === 'lost') return { exitCode: job.exitCode, output: kept, timedOut: false, error: `The ${productName()} app on the computer quit or restarted while it ran` }

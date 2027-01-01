@@ -103,7 +103,7 @@ version the folder is at against the one this build takes it to.
   kernel killed for memory in the coworkers' cgroup. Who holds the memory is not said here, where no
   key is asked: see [`GET /resources`](#get-resources).
 - A route whose write fails for want of space, on a disk that is `tight` or `full`, answers `507` with `{ "error": "...", "code": "disk_full" }`.
-- `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
+- `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight that a restart would cut, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `backgroundCommands` the commands a coworker left
   running after its turn (`nohup … &`) and started less than 12 hours ago, which hold an update back like a
@@ -198,7 +198,7 @@ hash; otherwise `400`. Answers:
 
 - `202 { "started": true, "commit": "<current>", "lastUpdate": { ... } }`
 - `200 { "started": false, "reason": "busy", "activeRuns": 1, "backgroundCommands": 0 }` while a run (the script
-  of a routine included), a command a coworker left running for less than 12 hours, a screen viewer or a
+  of a routine included when it runs inside the engine), a command a coworker left running for less than 12 hours, a screen viewer or a
   browser takeover is live, unless `force` is true
 - `200 { "started": false, "reason": "already-updating" }`
 
@@ -2292,9 +2292,11 @@ A schedule with `"kind": "script"` runs its `body` as a shell command, as it is:
 
 A script's run is in `runs` with an empty `sessionId`, `triggerSource: "schedule"`, its `exitCode`, and the last 64,000 characters it printed as the `output` of `GET /agents/:id/runs/:rid`. A coworker's `schedule_*` tools set up and change a script too (`schedule_create` with `script`): on the workspace machine only with its `shell` tool on, on a linked computer only with its `remoteComputers` tools on, a command the policy blocks refused, and a computer that will not take it without anyone in the chat named in the answer. A `script` next to `provider`, `model` or `checkIn` is ignored: the task is created as an instruction and the answer says so, unless that `script` names a linked computer, which is refused with nothing written.
 
-While it runs, a script is a run in flight: `GET /health` counts it in `activeRuns`, `POST /update` answers `busy`, and `POST /agents/:id/runs/:rid/cancel` stops it, the command and everything it started on the workspace machine, the job on a linked computer. Its run ends `cancelled`, with the code and the output it had, and nobody is told of a failure. A computer that is offline when its job is cancelled has it stopped when it reconnects.
+On a machine with systemd, a delegated cgroup and a service user that can `sudo`, a script on the workspace machine runs beside the engine, in a transient unit `rerun-script-<runId>` of `rerun-scripts.slice` (`src/runtime/resources/script-units.ts`), under the service user. Elsewhere it runs inside the engine. What a script left running in the background keeps its unit up, until its coworker is deleted.
 
-A restart of the engine cuts a script on the workspace machine, whose run is closed `error` like any other. A job on a linked computer runs on: its run stays `running`, the engine takes it up again at boot with what is left of its limit, counted from when the run started, and its end settles the run.
+While it runs, a script is a run in flight, and `POST /agents/:id/runs/:rid/cancel` stops it. `GET /health` counts it in `activeRuns` and `POST /update` answers `busy` only when it runs inside the engine. A cancel stops the command and everything it started on the workspace machine, the job on a linked computer. Its run ends `cancelled`, with the code and the output it had, and nobody is told of a failure. A computer that is offline when its job is cancelled has it stopped when it reconnects.
+
+A restart of the engine leaves a script that runs beside it alone: its run stays `running` and the engine takes it up again at boot. After a reboot of the machine, its run is closed `error`. A script that runs inside the engine is cut with it, and its run is closed `error` like any other. A job on a linked computer runs on: its run stays `running`, the engine takes it up again at boot with what is left of its limit, counted from when the run started, and its end settles the run.
 
 A schedule without `kind` is an instruction (`"kind": "instruction"`, `"script": null`).
 

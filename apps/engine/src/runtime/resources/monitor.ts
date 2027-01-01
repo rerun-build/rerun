@@ -4,7 +4,7 @@ import type { MachineResources, ResourceState, ResourceTopConsumer } from '@reru
 import { dataDir } from '../../config/paths.js'
 import { logger } from '../../lib/logger.js'
 import { detectLayout } from '../layout.js'
-import { activeWorkCgroup, type WorkCgroup } from './cgroups.js'
+import { activeWorkCgroup, fitWorkMemory, SCRIPTS_CGROUP, type WorkCgroup } from './cgroups.js'
 import { cleanRunner, diskKeeper, RESERVE_BYTES, type DiskKeeper } from './disk.js'
 
 // What the machine has left, sampled every few seconds and kept in memory: /health answers from the
@@ -56,21 +56,33 @@ const readOrNull = (path: string): string | null => {
     }
 }
 
+const pidsListed = (procs: string | null): number[] =>
+    (procs ?? '')
+        .split('\n')
+        .map(Number)
+        .filter(pid => pid > 0)
+
 // work/ hands its controllers on, so it holds no process itself: each one sits in one of its halves.
 export function workPids(read: ProcSource['read'], cgroup: WorkCgroup): number[] {
-    return [cgroup.interactive, cgroup.background].flatMap(half =>
-        (read(join(half, 'cgroup.procs')) ?? '')
-            .split('\n')
-            .map(Number)
-            .filter(pid => pid > 0),
-    )
+    return [cgroup.interactive, cgroup.background].flatMap(half => pidsListed(read(join(half, 'cgroup.procs'))))
+}
+
+// Those of the units beside the engine: one folder each.
+function scriptPids(): number[] {
+    try {
+        return readdirSync(SCRIPTS_CGROUP, { withFileTypes: true })
+            .filter(entry => entry.isDirectory())
+            .flatMap(entry => pidsListed(readOrNull(join(SCRIPTS_CGROUP, entry.name, 'cgroup.procs'))))
+    } catch {
+        return []
+    }
 }
 
 export const procSource: ProcSource = {
     read: readOrNull,
     pids: cgroup =>
         cgroup
-            ? workPids(readOrNull, cgroup)
+            ? [...workPids(readOrNull, cgroup), ...scriptPids()]
             : readdirSync('/proc')
                   .filter(name => /^\d+$/.test(name))
                   .map(Number),
@@ -103,12 +115,18 @@ export function memoryStatBytes(stat: string | null, key: string): number | null
 // kernel gives back the moment they need the memory: a box that only copied files would read as full.
 // What is in use is what it cannot reclaim. `shmem` is part of `file` and stays counted: a tmpfs
 // (/tmp on a box) lives in memory.
-function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
-    const current = source.read(join(cgroup.work, 'memory.current'))
+function memoryUsedIn(source: ProcSource, cgroup: string): number | null {
+    const current = source.read(join(cgroup, 'memory.current'))
     if (current === null || !Number.isFinite(Number(current))) return null
-    const stat = source.read(join(cgroup.work, 'memory.stat'))
+    const stat = source.read(join(cgroup, 'memory.stat'))
     const pageCache = Math.max(0, (memoryStatBytes(stat, 'file') ?? 0) - (memoryStatBytes(stat, 'shmem') ?? 0))
     return Math.max(0, Number(current) - pageCache)
+}
+
+// The scripts beside the engine take from the same machine: they count with the coworkers' processes.
+function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
+    const work = memoryUsedIn(source, cgroup.work)
+    return work === null ? null : work + (memoryUsedIn(source, SCRIPTS_CGROUP) ?? 0)
 }
 
 export function oomKills(events: string | null): number {
@@ -167,7 +185,7 @@ export function sampleResources(previous: Previous, source: ProcSource = procSou
             limitMb,
             availableMb,
             pressure: memoryPressure,
-            oomKills: cgroup ? oomKills(source.read(join(cgroup.work, 'memory.events'))) : 0,
+            oomKills: cgroup ? oomKills(source.read(join(cgroup.work, 'memory.events'))) + oomKills(source.read(join(SCRIPTS_CGROUP, 'memory.events'))) : 0,
         },
         cpu: { state: nextState(previous.cpu, cpuPressure, CPU_PRESSURE), pressure: cpuPressure },
         disk: disk
@@ -235,6 +253,8 @@ export function startResourceMonitor(source: ProcSource = procSource, keeper: Di
                 if (cleanedMb !== undefined) next.disk.cleanedMb = cleanedMb
             }
             latest = next
+            const cgroup = activeWorkCgroup()
+            if (cgroup) void fitWorkMemory(cgroup, memoryUsedIn(source, SCRIPTS_CGROUP) ?? 0)
         } catch (err) {
             logger.warn({ err }, 'resource sample failed')
         }

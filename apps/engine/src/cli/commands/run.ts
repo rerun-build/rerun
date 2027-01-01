@@ -14,6 +14,7 @@ import { prepareDataDir } from '../../datadir/ladder.js'
 import { reconcileVault } from '../../vault/apply.js'
 import { ensureForeman } from '../../agents/foreman.js'
 import { startScheduler } from '../../runtime/scheduler.js'
+import { resumeScriptUnits } from '../../schedules/script-run.js'
 import { reconcileInterruptedRuns } from '../../runtime/reconcile.js'
 import { installBrowserInBackground, installCoworkerToolsInBackground, installDesktopInBackground, updateCliToolsInBackground } from './update.js'
 import { CODEX_VERSION } from '../../runtime/codex-cli.js'
@@ -138,6 +139,7 @@ export async function runCommand(): Promise<void> {
         onRemoteConnect(stopOverdueScriptJobs)
         await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
     }
+    await resumeScriptUnits().catch(err => logger.error({ err }, 'scripts beside the engine not resumed'))
     let stopScheduler = () => {}
     if (secrets.state === 'locked') {
         onSecretsUnlocked(async () => {

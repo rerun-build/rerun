@@ -19,3 +19,6 @@ export function commandShell(): string {
 export function shellArgs(shell: string, command: string): string[] {
     return shell.endsWith('bash') ? ['--norc', '-c', command] : ['-c', command]
 }
+
+// A word every POSIX shell reads back as it is.
+export const shellQuote = (value: string): string => `'${value.replaceAll("'", `'\\''`)}'`

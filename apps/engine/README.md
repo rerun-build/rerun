@@ -380,8 +380,9 @@ its memory.
 `work/` has two halves. `interactive/` (`cpu.weight` 100) holds what a run started by a person in
 the chat runs and what someone watches (the virtual display the browsers draw on, the desktop and
 its VNC server, the browser of a takeover), `background/` (`cpu.weight` 20) the rest: routines,
-check-ins, triggers, a coworker called by another, scripts, MCP servers and the engine's own
-installs. The engine writes `RERUN_RUN_CLASS=interactive` in the environment of what it starts for a
+check-ins, triggers, a coworker called by another, MCP servers and the engine's own installs. The
+command of a script routine leaves it for a slice of its own ([below](#what-outlives-the-engine)).
+The engine writes `RERUN_RUN_CLASS=interactive` in the environment of what it starts for a
 person's run or for someone watching, and the sweep reads it; a process without it goes to `background/`, where it also gets an `oom_score_adj` of 200.
 When the machine saturates, a person who writes keeps the hand and the routines slow down without
 stopping; at the memory ceiling the kernel kills Chromium's tabs first (300 and more), then the
@@ -400,6 +401,27 @@ later (a transient `rerun-revive` timer), so it never stays down until someone r
 
 Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
 `coworker processes share the engine cgroup` once and runs as before.
+
+### What outlives the engine
+
+A restart of the service stops all of the above. What has to go on runs beside it, in
+`rerun-scripts.slice` (`src/runtime/resources/script-units.ts`).
+
+The command of a script routine has a transient unit, `rerun-script-<runId>.service`. Its command and
+its variables are in a `0600` file under `/run/rerun-scripts`, never in the unit, and what it prints
+goes to a journal namespace of its own, capped at 128 MB
+(`journalctl --namespace=rerun-scripts -u rerun-script-<runId>`).
+
+The slice has the `oom_score_adj` of `work/`, a `CPUWeight` of 20, and counts in the memory `/health`
+reports. It shares the memory ceiling of `work/` without sitting under it: it gets two thirds of it at
+most, and every 5 s the engine lowers `memory.max` of `work/` by what the scripts use, so the two together
+stay under the machine's RAM minus 1.25 GiB. At boot the engine follows the scripts still running
+and stops a unit no run follows. Whatever copies or replaces the
+data-dir has to deal with this slice as well as with the service: `systemctl freeze|thaw|stop
+rerun-scripts.slice`. `rerun restore-finalize` stops it.
+
+This needs systemd, the split above and a service user that can `sudo`. Otherwise scripts run inside the
+engine, and a restart cuts them.
 
 Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
 of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`), without

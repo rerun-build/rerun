@@ -111,6 +111,8 @@ A scheduled task can also run a command as it is, with no model and no credit: a
 
 Each run keeps its exit code and the last 64,000 characters it printed. The editor of a script opens on its last run, with the last lines of its output; **History** lists every run with its exit code and duration, and a row opens on its whole output. **Run now** starts it right away. In the list, a script shows a terminal icon, where it runs, and how its last run ended (**Exit 0 in 3 min**, **Failed, exit 1**).
 
+On Rerun Cloud, a script on the workspace machine keeps running while the engine updates or restarts. Only a restart of the machine itself stops it. A program the script leaves running in the background stays up after it: deleting its coworker stops it.
+
 On a linked computer, nobody is in the chat to approve the command: it runs only when the computer takes work **Without anyone in the chat** and its [approval mode](/computers#approvals) already lets the program through (**Always allow** it, or **Full access**). Otherwise, or when the computer is offline or paused, the run fails and says why.
 
 A coworker or the [Chief of Staff](/chief-of-staff) can set one up too when you ask: "run `python3 sync.py` every morning". A coworker sets up a command on the workspace machine only when its shell is on, and on a linked computer only when it reaches the linked computers; it can change the command later with the same checks. The Chief of Staff sets one up on a coworker you can manage. The script shows in the coworker's list like one you created.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BACKGROUND_OOM_SCORE_ADJ, type CgroupIo, runClassOf, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
+import { BACKGROUND_OOM_SCORE_ADJ, type CgroupIo, fitWorkMemory, runClassOf, scriptsMemoryMax, serviceCgroupPath, setupWorkCgroup, sweepIntoWork, WORK_PIDS_MAX, WORK_SWAP_MAX, workMemoryMax } from './cgroups.js'
 
 const GIB = 1024 ** 3
 const FS = '/cg'
@@ -157,5 +157,36 @@ describe('runClassOf', () => {
         expect(runClassOf('RERUN_RUN_CLASS=background')).toBe('background')
         expect(runClassOf('X_RERUN_RUN_CLASS=interactive')).toBe('background')
         expect(runClassOf(null)).toBe('background')
+    })
+})
+
+describe('the memory ceiling shared with the scripts beside the engine', () => {
+    const memoryMax = workMemoryMax(8 * GIB)
+    const ceiling = (value: number) => {
+        const files = new Map([['/work/memory.max', `${value}\n`]])
+        const writes: number[] = []
+        const io = {
+            read: (path: string) => files.get(path) ?? null,
+            write: async (path: string, next: string) => {
+                files.set(path, `${next}\n`)
+                writes.push(Number(next))
+            },
+        }
+        return { writes, fit: (scriptsUsed: number) => fitWorkMemory({ work: '/work', memoryMax }, scriptsUsed, io) }
+    }
+
+    it('gives the scripts two thirds of it at most', () => {
+        expect(scriptsMemoryMax(8 * GIB)).toBe(4.5 * GIB)
+    })
+
+    it('takes what the scripts use off the coworkers, and gives it back', async () => {
+        const { writes, fit } = ceiling(memoryMax)
+        await fit(0)
+        expect(writes).toEqual([])
+        await fit(2 * GIB - 1000)
+        await fit(2 * GIB - 2000)
+        expect(writes).toEqual([memoryMax - 2 * GIB])
+        await fit(0)
+        expect(writes).toEqual([memoryMax - 2 * GIB, memoryMax])
     })
 })

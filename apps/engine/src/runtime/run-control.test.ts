@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimRoutine, claimSession, liveCallerOf, markAgentLeaving, registerRunAbort, releaseSession, routineClaim, routineStarting, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
+import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimRoutine, claimSession, liveCallerOf, markAgentLeaving, registerRunAbort, releaseSession, routineClaim, routineStarting, sessionClaim, sessionClaimCount, setRunCancel, setRunDetached, unregisterRunAbort } from './run-control.js'
 
 describe('abortRun', () => {
     it('returns null for a run it never registered', () => {
@@ -159,6 +159,16 @@ describe('session claims', () => {
 })
 
 describe('the run of a script routine', () => {
+    it('holds no update back once its command runs beside the engine, and can still be aborted', () => {
+        const before = activeRunCount()
+        const { signal } = registerRunAbort('detached-run', 'agent-script', { script: true })
+        expect(activeRunCount()).toBe(before + 1)
+        setRunDetached('detached-run')
+        expect(activeRunCount()).toBe(before)
+        expect(abortRun('detached-run')).not.toBeNull()
+        expect(signal.aborted).toBe(true)
+    })
+
     it('counts as a live run and can be aborted, but leaves its coworker free for a run of its own', () => {
         const before = activeRunCount()
         const controller = registerRunAbort('script-run', 'agent-script', { script: true })

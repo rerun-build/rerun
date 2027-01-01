@@ -4,11 +4,12 @@ import type { AgentConfig } from '../agents/types.js'
 import { runToolsConfig } from '../tools/read-only.js'
 import { findVaultItem } from '../vault/store.js'
 import type { AgentMcpServer } from '../vault/runtime.js'
+import { shellQuote } from '../lib/command-shell.js'
 import { refusedCommand } from './command-policy.js'
 import { commandVerdict, coworkerView } from './policy.js'
 
 // A word a POSIX shell reads back as it is, for the policy that reads the command line.
-const shellWord = (word: string) => (/^[\w@%+=:,./-]+$/.test(word) ? word : `'${word.replace(/'/g, `'\\''`)}'`)
+const shellWord = (word: string) => (/^[\w@%+=:,./-]+$/.test(word) ? word : shellQuote(word))
 
 export function remoteCommandLine(server: { command: string; args: string[] }): string {
     return [server.command, ...server.args].map(shellWord).join(' ')

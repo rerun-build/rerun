@@ -1,5 +1,6 @@
 import { errorMessage } from '@rerun/contracts'
 import { accessSync, constants, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { writeFile } from 'node:fs/promises'
 import { totalmem } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { RunClass } from '../../agents/types.js'
@@ -13,12 +14,17 @@ import { logger } from '../../lib/logger.js'
 //     engine/               the engine alone: cpu.weight 1000
 //     work/                 the rest: a memory ceiling under the machine's RAM, cpu.weight 100
 //       interactive/        what a run a person started runs: cpu.weight 100
-//       background/         routines, check-ins, delegations, scripts: cpu.weight 20, killed first
+//       background/         routines, check-ins, delegations: cpu.weight 20, killed first
+//
+// What has to outlive the engine is not in there: see script-units.ts.
 //
 // Nothing here is required: without a delegated cgroup v2 (Docker, macOS, an older systemd) the engine
 // runs as before, and the measures of the monitor still work from /proc.
 
 const CGROUP_FS = '/sys/fs/cgroup'
+
+// Where systemd puts the units of `rerun-scripts.slice` (script-units.ts).
+export const SCRIPTS_CGROUP = `${CGROUP_FS}/rerun.slice/rerun-scripts.slice`
 
 const GIB = 1024 ** 3
 const MIB = 1024 ** 2
@@ -28,6 +34,7 @@ const WORK_CPU_WEIGHT = 100
 // Inside work/: a person who writes keeps the hand over the routines, which slow down without stopping.
 const INTERACTIVE_CPU_WEIGHT = 100
 const BACKGROUND_CPU_WEIGHT = 20
+export const SCRIPTS_CPU_WEIGHT = BACKGROUND_CPU_WEIGHT
 // Chromium gives its tabs 300 and more: at the ceiling the tabs go first, then the commands of the
 // routines, then those of a run a person started.
 export const BACKGROUND_OOM_SCORE_ADJ = 200
@@ -76,6 +83,32 @@ export type CgroupSetup = { ok: true; cgroup: WorkCgroup; skipped: string[] } | 
 
 export function workMemoryMax(totalMemory: number): number {
     return Math.max(WORK_MEMORY_FLOOR, Math.floor(totalMemory - WORK_MEMORY_RESERVE))
+}
+
+// The scripts beside the engine share that ceiling without sitting under it. They get two thirds of it at
+// most, so the coworkers always keep one, and `fitWorkMemory` takes what they use off the ceiling of work/.
+export const scriptsMemoryMax = (totalMemory: number): number => Math.floor((workMemoryMax(totalMemory) * 2) / 3)
+
+const FIT_STEP = 64 * MIB
+
+type MemoryIo = { read: (path: string) => string | null; write: (path: string, value: string) => Promise<void> }
+
+let fitting = false
+
+// Written off the main thread: a lower ceiling makes the kernel reclaim memory, or kill, before it answers.
+export async function fitWorkMemory(cgroup: Pick<WorkCgroup, 'work' | 'memoryMax'>, scriptsUsed: number, io: MemoryIo = { read: nodeCgroupIo.read, write: writeFile }): Promise<void> {
+    if (fitting) return
+    const path = join(cgroup.work, 'memory.max')
+    const ceiling = String(cgroup.memoryMax - Math.ceil(scriptsUsed / FIT_STEP) * FIT_STEP)
+    if (io.read(path)?.trim() === ceiling) return
+    fitting = true
+    try {
+        await io.write(path, ceiling)
+    } catch (err) {
+        logger.debug({ err }, 'memory ceiling of the coworkers not adjusted')
+    } finally {
+        fitting = false
+    }
 }
 
 // `0::/system.slice/rerun.service` on cgroup v2. A process restarted inside its own `engine/` (the

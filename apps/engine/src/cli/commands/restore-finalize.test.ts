@@ -6,9 +6,16 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-cli-restore-finalize-'))
 process.env.RERUN_API_KEY = ''
 
-const state = vi.hoisted(() => ({ prepared: 0 }))
+const state = vi.hoisted(() => ({ prepared: 0, steps: [] as string[], stopFails: false }))
 
-vi.mock('../../datadir/ladder.js', () => ({ prepareDataDir: async () => void state.prepared++ }))
+vi.mock('../../datadir/ladder.js', () => ({ prepareDataDir: async () => void (state.prepared++, state.steps.push('prepare')) }))
+vi.mock('../../runtime/resources/script-units.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../runtime/resources/script-units.js')>()),
+    stopEverythingBesideEngine: async () => {
+        state.steps.push('stop')
+        if (state.stopFails) throw new Error('no systemd')
+    },
+}))
 vi.mock('../../agents/loader.js', () => ({ listAgentIdsOnDisk: async () => ['agent1'] }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
@@ -30,6 +37,8 @@ async function rawSchedule(slug: string, frontmatter: string) {
 
 beforeEach(async () => {
     state.prepared = 0
+    state.steps = []
+    state.stopFails = false
     out = ''
     await rm(agentDir('agent1'), { recursive: true, force: true })
     vi.useFakeTimers({ now: new Date(NOW), toFake: ['Date'] })
@@ -48,6 +57,19 @@ describe('rerun restore-finalize', () => {
     it('migrates the data-dir before touching any schedule', async () => {
         await restoreFinalizeCommand()
         expect(state.prepared).toBe(1)
+    })
+
+    it('stops what runs beside the engine before it touches the files', async () => {
+        await restoreFinalizeCommand()
+        expect(state.steps).toEqual(['stop', 'prepare'])
+    })
+
+    it('goes on, and says so, when that could not be stopped', async () => {
+        const stderr = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        state.stopFails = true
+        await restoreFinalizeCommand()
+        expect(state.prepared).toBe(1)
+        expect(stderr).toHaveBeenCalledWith(expect.stringContaining('no systemd'))
     })
 
     it('moves an overdue cron to its next genuine slot instead of firing it on boot', async () => {

@@ -1,4 +1,4 @@
-import type { ScheduleScript } from '@rerun/contracts'
+import { SCRIPT_TIMEOUT_EXIT_CODE, type ScheduleScript } from '@rerun/contracts'
 import { SCRIPT_RUN_SESSION_ID, settleScriptRun } from '../db/repos/runs.js'
 import { emitRunTerminal } from '../runtime/run-events.js'
 import type { Schedule } from './loader.js'
@@ -20,6 +20,14 @@ export function timeoutLabel(timeoutSec: number): string {
 
 export function failure(error: string): CommandResult {
     return { exitCode: null, output: error, timedOut: false, error }
+}
+
+export function cancelledResult(output = ''): CommandResult {
+    return { exitCode: null, output, timedOut: false, cancelled: true, error: 'Stopped' }
+}
+
+export function timedOutResult(output: string, timeoutSec: number): CommandResult {
+    return { exitCode: SCRIPT_TIMEOUT_EXIT_CODE, output, timedOut: true, error: `Stopped after ${timeoutLabel(timeoutSec)}` }
 }
 
 // The last line it printed says more than a code alone, in the notification and in the email.
