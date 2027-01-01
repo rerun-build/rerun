@@ -1,7 +1,7 @@
 'use client'
 
 import { type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { contextPercentOf, FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, type TableTarget } from '@rerun/contracts'
+import { contextPercentOf, FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, withoutLastTurn, type TableTarget } from '@rerun/contracts'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
@@ -45,11 +45,13 @@ import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useQueuedFlush } from '@/hooks/useQueuedFlush'
+import { useVoiceDrafts } from '@/hooks/useVoiceDrafts'
 import { classifyChatError, resumesByItself, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 import { useConversationGone } from '@/lib/chat/conversation-gone'
 import type { MessageAction } from '@/lib/chat/message-actions'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
+import { FOREMAN_GENERAL_UID, FOREMAN_UPLOAD_TARGET, foremanThreadUid } from '@/lib/foreman/general'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
@@ -91,7 +93,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         simpleView: pinned,
         onRefused: ({ text, queued: wasQueued }) => {
             if (wasQueued) enqueueMessage(text, null, { front: true })
-            else composerRef.current?.restore(text)
+            else if (voice.takeBack(text)) {
+                setMessages(withoutLastTurn)
+                clearError()
+            } else composerRef.current?.restore(text)
         },
     })
     const busy = status === 'submitted' || status === 'streaming' || reconnecting
@@ -134,7 +139,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // in the one the person moves to (RER-654). General keeps `foreman` whatever id it gets from the
     // server, which swaps the one it opened on once its first read is back.
     const inThread = useForemanStore(selectForemanInThread)
-    const composerUid = inThread ? `foreman:${sessionId}` : 'foreman'
+    const composerUid = inThread ? foremanThreadUid(sessionId) : FOREMAN_GENERAL_UID
     const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, move: moveQueued, rebind: rebindQueue, clear: clearQueued, claimFlush, isEditedElsewhere, editingId, editDraftRef, startEdit, saveEdit, cancelEdit } = useQueuedMessage(composerUid)
     const queued = queuedItems[0] ?? null
     // The queue waits behind each run a send of this tab starts while that run holds the thread, as in a
@@ -200,7 +205,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const [historyOpen, setHistoryOpen] = useState(false)
     const openThread = useCallback((id: string) => useForemanStore.getState().openThread(id), [])
     const leaveThread = useCallback(() => useForemanStore.getState().showGeneral(), [])
-    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, threadListRead, untitled: tThreads('untitled'), hasThreads, onScreen: open === true && hasThreads && !onRoutines, onShowGeneral: leaveThread, onOpenThread: openThread })
+    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, empty: restoreDone && messages.length === 0, threadOpenRequest, threads, threadListRead, untitled: tThreads('untitled'), hasThreads, onScreen: open === true && hasThreads && !onRoutines, onShowGeneral: leaveThread, onOpenThread: openThread, onDraftAgain: useForemanStore.getState().draftAgain })
     const { showGeneral: backToGeneral, resume, dismissResume } = conversations
     const threadGone = useCallback(
         (id: string) => {
@@ -248,6 +253,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         },
         [send, enqueueMessage]
     )
+    const voice = useVoiceDrafts({ conversation: composerUid, unwritten: blankDraft, target: FOREMAN_UPLOAD_TARGET, messages, status, read: restoreDone, queued: queuedItems, deliver: text => (busy ? enqueueMessage(text, null) : sendOrQueue(text)) })
+    const aside = !!pendingWidget && !keepsComposer(pendingWidget)
     // A draft already in the composer wins: `restore` leaves it alone and the action only focuses it.
     const prefill = useCallback((text: string) => {
         composerRef.current?.restore(text)
@@ -257,14 +264,14 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
 
     // A step of the board checklist, handed over from outside the column. It waits for the restored
     // conversation and a finished turn, then is added to it: never a new chat, which would lose
-    // what the Foreman already knows and race with the restore. Outside the funnel only, the pill
-    // existing only in companion.
+    // what the Foreman already knows and race with the restore. In companion only, where the pill is.
     const pendingPrompt = useForemanStore(state => state.pendingPrompt)
     const companion = useForemanStore(state => state.funnel === 'companion')
+    const { handOver } = voice
     useEffect(() => {
         if (!pendingPrompt || !restoreDone || busy || !companion) return
-        if (send(pendingPrompt)) useForemanStore.getState().clearPendingPrompt()
-    }, [pendingPrompt, restoreDone, busy, companion, send])
+        if (!handOver(pendingPrompt) || send(pendingPrompt)) useForemanStore.getState().clearPendingPrompt()
+    }, [pendingPrompt, restoreDone, busy, companion, send, handOver])
 
     // The welcome page just handed over: the Chief of Staff of the engine speaks first, once. The
     // engine route spends the turn it owes, so a second tab or a reload sends nothing more.
@@ -297,7 +304,6 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     }, [focusRequest, open])
 
     useForemanEscapeClose(open)
-
     // The queued message this render already handed over (see useQueuedFlush).
     const flushingRef = useRef<string | null>(null)
 
@@ -527,6 +533,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 skillProposals={transcriptProposals}
                                 onOpenTable={hasCard ? openCardTable : undefined}
                                 pending={pendingWidget}
+                                voice={aside ? { ...voice, send: undefined } : voice}
                                 answerAttachments={answerAttachments}
                                 onSuggestion={sendOrQueue}
                                 onPrefill={prefill}
@@ -555,7 +562,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             ref={setSlotEl}
                             framed={framed}
                             placeholder={framedPlaceholder}
-                            aside={!!pendingWidget && !keepsComposer(pendingWidget)}
+                            aside={aside}
                             composerRef={composerRef}
                             sessionId={sessionId}
                             uid={composerUid}
@@ -563,6 +570,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             busy={busy}
                             queue={queue}
                             onSend={sendOrQueue}
+                            onVoiceMessage={voice.keep}
                             onStop={handleStop}
                             onUploadingChange={setUploading}
                             filesOnEngine={filesOnEngine}
@@ -590,4 +598,3 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         </div>
     )
 }
-

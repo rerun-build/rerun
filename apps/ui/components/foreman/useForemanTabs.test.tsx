@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 
 import type { useForemanStore as ForemanStore } from '@/stores/foreman.store'
+import { fakeRecordingsDb } from '@/test/fake-recordings-db'
 
 import type { ForemanTabs } from './useForemanTabs'
 
@@ -77,14 +78,14 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         store.getState().reset()
         store.getState().setSurface('engine')
         store.getState().setGeneral('general')
-        const { openThread, showGeneral } = store.getState()
+        const { openThread, showGeneral, draftAgain } = store.getState()
         function Column({ onScreen, threads = [], threadListRead = false }: { onScreen: boolean; threads?: ThreadRow[]; threadListRead?: boolean }) {
             const sessionId = useForemanStore(state => state.sessionId)
             const draftId = useForemanStore(state => state.draftId)
             const threadOpenRequest = useForemanStore(state => state.threadOpenRequest)
             const inThread = useForemanStore(selectForemanInThread)
             const hasThreads = useForemanStore(state => state.surface === 'engine')
-            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, threadOpenRequest, threads, threadListRead, untitled: 'New conversation', hasThreads, onScreen, onShowGeneral: showGeneral, onOpenThread: openThread })
+            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, empty: !threads.some(row => row.id === sessionId), threadOpenRequest, threads, threadListRead, untitled: 'New conversation', hasThreads, onScreen, onShowGeneral: showGeneral, onOpenThread: openThread, onDraftAgain: draftAgain })
             return null
         }
         root = createRoot(document.createElement('div'))
@@ -276,6 +277,97 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
             expect(screenId()).toBe(KEPT)
             expect(threadIds()).toEqual([KEPT])
             expect(selected()).toEqual([])
+        })
+    })
+
+    // Its audio is on this device and nowhere else: the thread it waits in is the only way back to it.
+    describe('a new conversation where a voice message waits to leave', () => {
+        const KEPT_TABS = 'session-tabs-foreman:7'
+        let recordings: ReturnType<typeof fakeRecordingsDb>['rows']
+
+        beforeEach(() => {
+            recordings = fakeRecordingsDb().rows
+        })
+
+        const said = (threadId: string) => ({ id: `voice-${threadId}`, userId: 'ada', workspaceId: 7, conversation: `foreman:${threadId}`, createdAt: 1, blob: new Blob(['audio']), format: { extension: 'webm', mimeType: 'audio/webm', transcriptionFormat: 'webm' } as const, durationMs: 1200, peaks: [0.5], keepsAudio: true, attachments: [], quote: null, unwritten: true })
+        const speak = async (threadId: string) => {
+            const { keepRecording } = await import('@/lib/voice/kept-recordings')
+            await act(async () => void keepRecording(said(threadId)))
+            await wait(100)
+        }
+        const newThreadWithVoice = async () => {
+            await show({ onScreen: true })
+            await wait(1000)
+            await act(async () => store.getState().newChat())
+            const draft = screenId()
+            await speak(draft)
+            return draft
+        }
+
+        it('keeps its tab when it is left, opens on it again, and tells no other device', async () => {
+            const draft = await newThreadWithVoice()
+            await act(async () => conversations.showGeneral())
+            await wait(1000)
+            expect(threadIds()).toContain(draft)
+            await act(async () => conversations.show(conversations.tabs.findIndex(tab => tab.id === draft)))
+            await wait(1000)
+            expect(screenId()).toBe(draft)
+            expect(store.getState().draftId).toBe(draft)
+            expect(selected()).not.toContain(draft)
+        })
+
+        it('is on screen again after a reload', async () => {
+            recordings.set(`voice-${KEPT}`, said(KEPT))
+            localStorage.setItem(KEPT_TABS, JSON.stringify({ tabs: [{ uid: 'kept', id: KEPT, title: 'New conversation' }], activeIndex: 1, pinned: 'general' }))
+            store.setState({ surface: 'unknown' })
+            onHub = { chats: [], last: null }
+            await show({ onScreen: false })
+            await act(async () => store.getState().setSurface('engine'))
+            await show({ onScreen: true })
+            await wait(1000)
+            expect(screenId()).toBe(KEPT)
+            expect(threadIds()).toEqual([KEPT])
+            expect(selected()).toEqual([])
+        })
+
+        it('closes with its voice message when the person closes it', async () => {
+            const draft = await newThreadWithVoice()
+            await act(async () => conversations.close(conversations.tabs.findIndex(tab => tab.id === draft)))
+            await wait(1000)
+            expect(threadIds()).not.toContain(draft)
+            expect(recordings.size).toBe(0)
+        })
+
+        it('closes with its voice message when the person closes the others', async () => {
+            const draft = await newThreadWithVoice()
+            await act(async () => conversations.closeOthers(1, () => false))
+            await wait(1000)
+            expect(threadIds()).not.toContain(draft)
+            expect(recordings.size).toBe(0)
+        })
+
+        it('goes with its tab once the voice message is thrown away and it is left', async () => {
+            const draft = await newThreadWithVoice()
+            await act(async () => conversations.showGeneral())
+            await act(async () => conversations.show(conversations.tabs.findIndex(tab => tab.id === draft)))
+            await wait(1000)
+            const { dropKeptRecordings } = await import('@/lib/voice/kept-recordings')
+            await act(async () => void dropKeptRecordings(() => true))
+            await wait(100)
+            await act(async () => conversations.showGeneral())
+            await wait(1000)
+            expect(threadIds()).not.toContain(draft)
+        })
+
+        it('is told to the other devices once the hub has written it down', async () => {
+            const draft = await newThreadWithVoice()
+            await show({ onScreen: true, threads: [rowOf(draft)] })
+            await wait(1000)
+            expect(selected()).toEqual([draft])
+            expect(recordings.get(`voice-${draft}`)).toMatchObject({ unwritten: false })
+            await show({ onScreen: true, threads: [] })
+            await wait(1000)
+            expect(closed()).not.toContain(draft)
         })
     })
 

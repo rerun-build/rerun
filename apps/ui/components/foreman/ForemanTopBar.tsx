@@ -46,7 +46,7 @@ type ForemanTopBarProps = {
 export function ForemanTopBar({ conversations, onNewTask, start, history, end, onConversation, onDragPointerDown, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
     const generalTitle = t('general')
-    const { tabs, activeIndex, rowById, show, close, closeOthers, move, updateTabTitle, titlesRead } = conversations
+    const { tabs, activeIndex, rowById, waitsIn, show, close, closeOthers, move, updateTabTitle, titlesRead } = conversations
     const [pendingCloseIndex, setPendingCloseIndex] = useState<number | null>(null)
     const unseenIds = useCountedUnseenSessionIds(FOREMAN_AGENT_ID)
 
@@ -68,7 +68,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, end, o
     const archiveConversation = useArchiveConversation()
     const archive = (index: number) => {
         const id = tabs[index]?.id
-        if (!id || (id === draftId && !rowById.has(id))) close(index)
+        if (!id || (id === draftId && !rowById.has(id)) || waitsIn(id)) close(index)
         else void archiveConversation(id)
     }
 

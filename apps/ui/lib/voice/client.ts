@@ -15,11 +15,12 @@ async function errorFrom(res: Response, fallback: Refusal): Promise<RefusalError
 }
 
 /** Drops the recording where the conversation keeps its files and returns the path to open it by. */
-export async function uploadVoiceRecording({ target, dir, name, blob }: { target: UploadTarget; dir: string; name: string; blob: Blob }): Promise<string> {
+export async function uploadVoiceRecording({ target, dir, name, blob, signal }: { target: UploadTarget; dir: string; name: string; blob: Blob; signal?: AbortSignal }): Promise<string> {
     const res = await fetch(uploadUrl(target, dir, name, blob.size), {
         method: 'POST',
         headers: { 'Content-Type': 'application/octet-stream' },
         body: blob,
+        signal,
     })
     if (!res.ok) throw await errorFrom(res, SAVE_FAILED)
 
@@ -30,12 +31,13 @@ export async function uploadVoiceRecording({ target, dir, name, blob }: { target
 }
 
 /** `names`: on a call, the product's and the apps', for the transcription to spell them right. */
-export async function transcribeVoiceRecording(blob: Blob, format: string, names: readonly string[] = []): Promise<string> {
+export async function transcribeVoiceRecording(blob: Blob, format: string, { names = [], signal }: { names?: readonly string[]; signal?: AbortSignal } = {}): Promise<string> {
     const query = new URLSearchParams([['format', format], ...names.map(name => ['name', name])])
     const res = await fetch(`/api/voice/transcribe?${query}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/octet-stream' },
         body: blob,
+        signal,
     })
     if (!res.ok) throw await errorFrom(res, TRANSCRIBE_FAILED)
 

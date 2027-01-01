@@ -312,6 +312,11 @@
         "payload": "承載資料"
     },
     "voice": {
+        "draft": {
+            "offline": "離線",
+            "ready": "未傳送",
+            "sending": "傳送中..."
+        },
         "sendFailed": "無法傳送這段錄音。",
         "sendFailedHint": "請重試，或捨棄它。",
         "waitingForMicrophone": "正在等待麥克風...",

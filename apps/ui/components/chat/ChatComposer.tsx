@@ -25,7 +25,8 @@ import { useComposerLinks } from '@/hooks/useComposerLinks'
 import { useFileUploads, type UploadItem, type UploadTarget } from '@/hooks/useFileUploads'
 import { useSendNowKey } from '@/hooks/useSendNowKey'
 import type { SideQuestionController } from '@/hooks/useSideQuestion'
-import { useVoiceMessage, type VoiceTake } from '@/hooks/useVoiceMessage'
+import type { VoiceDrafts } from '@/hooks/useVoiceDrafts'
+import { useVoiceMessage } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { useContextGauge } from '@/lib/chat/context-gauge'
@@ -94,8 +95,8 @@ export type ChatComposerProps = {
     onStop?: () => void
     queue?: ComposerQueue
     gate?: ComposerGate
-    /** The microphone. Off for a surface that cannot take a recording. */
-    voiceEnabled?: boolean
+    /** Keeps a voice message and sends it. Without it the composer has no microphone. */
+    onVoiceMessage?: VoiceDrafts['keep']
     /** The paperclip, the drop and the paste. Off for a surface that has no way to read a file. */
     attachmentsEnabled?: boolean
     /** Footer, left cell: the model picker. */
@@ -145,7 +146,7 @@ export function ChatComposer({
     onStop,
     queue,
     gate,
-    voiceEnabled = true,
+    onVoiceMessage,
     attachmentsEnabled = true,
     modelSlot,
     contextSlot,
@@ -326,9 +327,9 @@ export function ChatComposer({
     // Pressing enter mid-upload is a request to send, not an error: the message waits for the last
     // byte and leaves on its own. Only a failed attachment stops it, since its path would point at a
     // file the agent cannot open.
-    const appendUploadedAttachments = useCallback(
-        async (text: string, attachedCount: number) => {
-            if (attachedCount === 0) return text
+    const settleAttachments = useCallback(
+        async (attachedCount: number): Promise<string[]> => {
+            if (attachedCount === 0) return []
 
             setUploading(true)
             let settled: UploadItem[]
@@ -349,8 +350,7 @@ export function ChatComposer({
                 throw new SubmitBlocked(t('attachmentsFailed', { count: failed.length }))
             }
 
-            const paths = settled.filter(item => item.status === 'done').map(item => item.path)
-            return paths.length > 0 ? appendAttachmentsRef(text, buildAttachmentsRef(paths)) : text
+            return settled.filter(item => item.status === 'done').map(item => item.path)
         },
         [uploads, t]
     )
@@ -380,7 +380,8 @@ export function ChatComposer({
                 throw new SubmitBlocked('Select a model to start', true)
             }
 
-            const messageText = await appendUploadedAttachments(trimmed, files.length)
+            const paths = await settleAttachments(files.length)
+            const messageText = paths.length > 0 ? appendAttachmentsRef(trimmed, buildAttachmentsRef(paths)) : trimmed
             if (!messageText && !quote) return
             deliver(messageText, now)
             setAttachmentUploads({})
@@ -389,28 +390,28 @@ export function ChatComposer({
             setExpandable(false)
             setComposerEmpty(true)
         },
-        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, appendUploadedAttachments, quote, side, takeSendNow]
+        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, settleAttachments, quote, side, takeSendNow]
     )
 
     // The chips live inside PromptInput, which only empties them on its own submit. A voice message
     // leaves without that submit, so it clears them through this.
     const clearAttachmentChipsRef = useRef<() => void>(() => {})
 
-    // The attachments ride along with the recording, after its voice marker, the same way they
-    // follow a typed message. A dictation is a question on the side, and carries none.
-    const sendVoiceMessage = useCallback(
-        async (voiceText: string, take: VoiceTake) => {
-            if (take === 'dictation') return side?.ask(voiceText)
-            const messageText = await appendUploadedAttachments(voiceText, Object.keys(attachmentUploads).length)
-            deliver(messageText)
-            clearAttachmentChipsRef.current()
-            setAttachmentUploads({})
-            uploads.clearFinished()
+    // The quote and the attachments ride along with the recording. A file that did not arrive stays here.
+    const takeAttachments = async () => {
+        const paths = await settleAttachments(Object.keys(attachmentUploads).length)
+        clearAttachmentChipsRef.current()
+        setAttachmentUploads({})
+        uploads.clearFinished()
+        return paths
+    }
+    const voice = useVoiceMessage({
+        onMessage: recording => {
+            onVoiceMessage?.(recording, { quote, attachments: takeAttachments })
+            if (quote) onClearQuote?.()
         },
-        [appendUploadedAttachments, attachmentUploads, deliver, uploads, side]
-    )
-
-    const voice = useVoiceMessage({ target: uploadTarget, dir: CHAT_ATTACHMENTS_DIR, onSend: sendVoiceMessage })
+        onDictation: text => side?.ask(text),
+    })
     const { start: startVoice, finish: finishVoice, retry: retryVoice, discard: discardVoice } = voice
 
     const startVoiceMessage = useCallback(() => {
@@ -419,14 +420,13 @@ export function ChatComposer({
         void startVoice()
     }, [gate, startVoice, sideMode])
 
-    // The microphone shows whenever nothing is typed, and a run in flight keeps its Stop button. It
-    // takes the send button's place only when there is genuinely nothing to send: attachments alone
-    // are a valid message, so with them it sits next to Send and the recording carries them along.
+    // The microphone shows whenever nothing is typed, and a run in flight keeps its Stop button. It takes the
+    // send button's place only with nothing to send: attachments alone are a message, and the recording carries them.
     const composerHasContent = !composerEmpty || Object.keys(attachmentUploads).length > 0 || !!quote
     const recording = voice.status !== 'idle'
     // On the side, the question can be spoken too, run or no run.
     const idleVoice = composerEmpty && !uploading && !gate?.disabledReason && (sideMode || (status === 'ready' && !busy))
-    const voiceControlsVisible = voiceEnabled && (recording || idleVoice)
+    const voiceControlsVisible = !!onVoiceMessage && (recording || idleVoice)
     const micReplacesSend = voiceControlsVisible && !composerHasContent && !busy
     const submitVisible = !recording && !micReplacesSend
 

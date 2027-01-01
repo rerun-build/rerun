@@ -312,6 +312,11 @@
         "payload": "ペイロード"
     },
     "voice": {
+        "draft": {
+            "offline": "オフライン",
+            "ready": "未送信",
+            "sending": "送信中..."
+        },
         "sendFailed": "録音を送信できませんでした。",
         "sendFailedHint": "再試行するか、破棄してください。",
         "waitingForMicrophone": "マイクを待っています...",

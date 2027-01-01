@@ -28,7 +28,7 @@ type AgentSheetChatProps = {
     agentId: string
     sessionId: string | null
     sessionPending?: boolean
-    onSessionCreated: (id: string) => void
+    onSessionCreated: (id: string, title?: string) => void
     initialRunId?: string | null
     arrival?: number
     focusMessageId?: string

@@ -5,6 +5,7 @@ import { Database } from '@/app/api/database.types'
 import { routes } from '@/lib/routes'
 import { resetCrisp } from '@/lib/crisp'
 import { dropWebPush } from '@/lib/notifications/web-push'
+import { dropKeptRecordings } from '@/lib/voice/kept-recordings'
 import { isSubscriptionEntitled, TRIAL_CARD_PROPERTY, trialArm } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { useBoardStore } from '@/stores/board.store'
@@ -516,6 +517,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     const signOut = async () => {
         await dropWebPush()
+        await dropKeptRecordings(recording => recording.userId === user?.id)
         await supabase.auth.signOut({ scope: 'local' })
         router.push(routes.auth)
     }

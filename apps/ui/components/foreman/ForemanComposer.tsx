@@ -1,7 +1,7 @@
 'use client'
 
 import type { ChatStatus } from 'ai'
-import { contextWindowOf, FOREMAN_AGENT_ID, MAX_UPLOAD_FILE_BYTES, type ContextStats } from '@rerun/contracts'
+import { contextWindowOf, MAX_UPLOAD_FILE_BYTES, type ContextStats } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { type ComponentProps, type RefObject } from 'react'
 
@@ -11,6 +11,8 @@ import { ChatComposer, type ChatComposerHandle, type ComposerQueue } from '@/com
 import { ForemanModelPill } from '@/components/foreman/ForemanModelPill'
 import { KEEP_DRAFT, useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
 import { useCan } from '@/hooks/useCan'
+import type { VoiceDrafts } from '@/hooks/useVoiceDrafts'
+import { FOREMAN_GENERAL_UID, FOREMAN_UPLOAD_TARGET } from '@/lib/foreman/general'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 export type ForemanComposerProps = {
@@ -20,6 +22,7 @@ export type ForemanComposerProps = {
     busy: boolean
     queue: ComposerQueue
     onSend: (text: string) => void
+    onVoiceMessage?: VoiceDrafts['keep']
     onStop: () => void
     onUploadingChange: (uploading: boolean) => void
     composerRef: RefObject<ChatComposerHandle | null>
@@ -34,11 +37,7 @@ export type ForemanComposerProps = {
 
 export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatComposer>, 'textareaRef' | 'textareaProps' | 'mentionTokens' | 'commands' | 'side'>
 
-// A file lands in the Chief of Staff's own workspace on the engine, where its tools can open the path
-// the message names.
-const UPLOAD_TARGET = { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const
-
-export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, conversationTokens, onResetGeneral, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
+export function ForemanComposer({ uid = FOREMAN_GENERAL_UID, status, busy, queue, onSend, onVoiceMessage, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, conversationTokens, onResetGeneral, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
     const machineGate = useMachineComposerGate()
     const { role } = useSession()
     const canTalk = useCan('chiefOfStaff.use')
@@ -50,13 +49,14 @@ export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, 
         <ChatComposer
             ref={composerRef}
             uid={uid}
-            uploadTarget={UPLOAD_TARGET}
+            uploadTarget={FOREMAN_UPLOAD_TARGET}
             maxFileSize={MAX_UPLOAD_FILE_BYTES}
             status={status}
             busy={busy}
             queue={queue}
             gate={gate}
             onSend={onSend}
+            onVoiceMessage={onVoiceMessage}
             onStop={onStop}
             onUploadingChange={onUploadingChange}
             textareaRef={textareaRef}

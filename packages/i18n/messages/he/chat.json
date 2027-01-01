@@ -312,6 +312,11 @@
         "payload": "תוכן"
     },
     "voice": {
+        "draft": {
+            "offline": "לא מחובר",
+            "ready": "לא נשלח",
+            "sending": "שולח..."
+        },
         "sendFailed": "לא ניתן היה לשלוח את ההקלטה.",
         "sendFailedHint": "לנסות שוב, או למחוק אותה.",
         "waitingForMicrophone": "ממתין למיקרופון...",

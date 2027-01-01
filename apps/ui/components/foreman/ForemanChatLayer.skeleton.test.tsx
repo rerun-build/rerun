@@ -42,4 +42,11 @@ describe('the skeleton of the Chief of Staff conversation', () => {
         render(false)
         expect(skeleton().classList.contains(STILL)).toBe(false)
     })
+
+    it('leaves the voice message that waits in the conversation on screen', () => {
+        const drafts = [{ id: 'v1', audioUrl: 'blob:v1', durationMs: 1200, peaks: [0.5], state: 'ready' as const }]
+        act(() => root.render(createElement(ForemanChatLayer, { messages: [], restored: false, voice: { drafts, send: () => {}, discard: () => {} } })))
+        expect(skeleton()).toBeTruthy()
+        expect(container.textContent).toContain('Not sent')
+    })
 })

@@ -69,7 +69,7 @@ export function LiveCall({ agentId, name, callId, messages, busy, error, send, s
         const voice: { current: SpeechVoice } = { current: { voice: null, lang: locale, reason: 'call' } }
         const session = new WebCallSession({
             recorder: events => new TurnRecorder(readMicrophone(), events),
-            transcribe: ({ blob, format }, names) => transcribeVoiceRecording(blob, format, names),
+            transcribe: ({ blob, format }, names) => transcribeVoiceRecording(blob, format, { names }),
             line: events => new SpeechLine(voice.current, events),
         })
         return { session, voice }

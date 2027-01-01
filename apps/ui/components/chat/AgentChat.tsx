@@ -13,6 +13,7 @@ import { useAlertAcknowledge } from '@/components/chat/agent-chat/useAlertAcknow
 import { useChatModelControls } from '@/components/chat/agent-chat/useChatModelControls'
 import { MeetingCard } from '@/components/chat/meeting/MeetingCard'
 import { latestStartedMeeting } from '@/components/chat/meeting/meeting-dock'
+import { VoiceDraftList } from '@/components/chat/voice-draft/VoiceDraftList'
 import { useCoworkerConversation, type AgentChatSessionInsert } from '@/components/chat/agent-chat/useCoworkerConversation'
 import { useCoworkerHistory } from '@/components/chat/agent-chat/useCoworkerHistory'
 import { useCoworkerQueue } from '@/components/chat/agent-chat/useCoworkerQueue'
@@ -57,6 +58,7 @@ import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useShowTaskCommand } from '@/hooks/useShowTaskCommand'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
+import { useVoiceDrafts } from '@/hooks/useVoiceDrafts'
 import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
 import { classifyChatError, installInFlightOf, resumesByItself, unwrapChatError } from '@/lib/chat-error'
 import { findPendingHitl, pendingMcpSignIn, pendingTakeover, serializeSpendDecision, HITL_CANCELLED, type SpendDecision } from '@/lib/chat-hitl'
@@ -90,7 +92,7 @@ type AgentChatProps = {
     sessionId: string | null
     // The conversation to show is still being looked up (General's): its history is on its way, not empty.
     sessionPending?: boolean
-    onSessionCreated: (id: string) => void
+    onSessionCreated: (id: string, title?: string) => void
     initialRunId?: string | null
     // Bumped each time the conversation is opened from somewhere else (a notification, the inbox):
     // it then lands on its latest message, or on the top of the question it is waiting on.
@@ -196,7 +198,8 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     const conversationRef = useRef<ConversationHandle | null>(null)
     const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
 
-    const conversation = useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model: modelSelection, body, focusMessageId, threadFeed, conversationRef, composerRef, queue: { length: queueState.queue.length, accepted: queueState.accepted, stayed: queueState.stayed, rebind: queueState.rebind, enqueue: queueState.enqueue }, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished })
+    const takeBackVoiceRef = useRef((_text: string): boolean => false)
+    const conversation = useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model: modelSelection, body, focusMessageId, threadFeed, conversationRef, composerRef, queue: { length: queueState.queue.length, accepted: queueState.accepted, stayed: queueState.stayed, rebind: queueState.rebind, enqueue: queueState.enqueue }, takeBackVoiceRef, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished })
     const { messages, setMessages, status, error, clearError, messagesRef, readHistoryOrNothing, applyHistory, reconnecting, runError, setRunError, contextStats, conversationTokens, send: sendMessage, regenerate: replayTurn, retryLastTurn, forgetLastSent, stopping, stopCoworkerRun: stopRun, activeRunIdRef, generalWindow, askNotificationPermission } = conversation
 
     const contextPercent = contextPercentOf(contextStats)
@@ -424,6 +427,11 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
 
     const queue = useCoworkerQueue({ active, sessionId, queue: queueState, status, busy: showLoader, stopping, uploading, hasError: displayedError !== null, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send: sendMessage, stopRun, clearFailure, askNotificationPermission, onMessageSent })
 
+    const voice = useVoiceDrafts({ conversation: sessionId ?? uid, bornIn: uid, newThreadOf: sessionId || threadFeed ? undefined : agentId, adoptThread: onSessionCreated, target: uploadTarget, messages, status, read: !historyAwaited, queued: queueState.queue, deliver: text => (showLoader || !sendMessage({ text }) ? queue.enqueue(text) : onMessageSentRef.current?.()) })
+    useEffect(() => {
+        takeBackVoiceRef.current = voice.takeBack
+    }, [voice.takeBack])
+
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
     // going on with the conversation, and an approval another member answers keeps it, held.
     const composerKept = !pendingHitl || pendingHitl.kind === 'feature' || composer.held
@@ -492,7 +500,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                     profileOf={profileOf}
                                     routineRuns={routineRuns}
                                 />
-                                {messages.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !liveTaskRun && !historyAwaited && !showInstallGate && (
+                                {messages.length === 0 && voice.drafts.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !liveTaskRun && !historyAwaited && !showInstallGate && (
                                     <CoworkerEmptyState agentId={agentId} onSuggestion={text => sendMessage({ text })} />
                                 )}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && <AgentChatPendingHitl key={pendingHitl.toolCallId} pending={pendingHitl} agentId={agentId} agentName={agentName} sessionId={sessionId} blockRef={pendingHitlRef} questionFormRef={questionFormRef} textareaRef={inputRef} textareaProps={mentionTextareaProps} send={sendMessage} submitSpend={submitSpend} dismiss={dismissHitl} />}
@@ -529,6 +537,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                         provider={{ onSwitchModel: errorKind === 'usage_limit' ? switchModelAndContinue : features.modelPicker ? models.switchModel : undefined, switchDisabledReason: models.switchDisabledReason, onReconnect: features.aiProviders ? models.reconnectProvider : undefined, onStopRun: handleStop, onContinue: continueInterruptedRun, onRetry: canRetry ? retryLastTurn : undefined, onNewConversation, onRestore: sessionId ? () => void restoreAndRetry() : undefined }}
                                     />
                                 )}
+                                <VoiceDraftList drafts={voice.drafts} send={!composerHoldsField ? undefined : composer.gate.ready ? voice.send : composer.gate.onBlocked} discard={voice.discard} />
                             </ConversationContent>
                         </div>
                         <ConversationScrollButton pending={pendingCue} />
@@ -584,7 +593,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                           key: 'composer',
                                           content: (
                                               <>
-                                                  <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composer.gate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} conversationTokens={conversationTokens} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                                  <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onVoiceMessage={voice.keep} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composer.gate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} conversationTokens={conversationTokens} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
                                                   <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} antigravityOffered={models.antigravityOffered} kimiOffered={models.kimiOffered} onClick={models.connectSubscription} />
                                               </>
                                           ),

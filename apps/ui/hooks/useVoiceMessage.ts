@@ -1,10 +1,7 @@
 'use client'
 
-import type { UploadTarget } from '@/lib/files/upload-url'
 import { useVoiceRecorder, type VoiceLiveState, type VoiceRecording } from '@/hooks/useVoiceRecorder'
-import { transcribeVoiceRecording, uploadVoiceRecording } from '@/lib/voice/client'
-import { appendVoiceMarker, buildVoiceMarker } from '@/lib/voice/marker'
-import { nanoid } from 'nanoid'
+import { transcribeVoiceRecording } from '@/lib/voice/client'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -13,41 +10,36 @@ import { toast } from 'sonner'
 export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'held' | 'processing' | 'failed'
 
 /** A message keeps its audio in the conversation's files; a dictation (a question on the side) only keeps its words. */
-export type VoiceTake = 'message' | 'dictation'
+type VoiceTake = 'message' | 'dictation'
 
 type Options = {
-    target: UploadTarget
-    dir: string
-    /**
-     * Sends the transcript, with the marker that turns the bubble back into a player for a message,
-     * bare for a dictation. A throw keeps the recording for a retry.
-     */
-    onSend: (text: string, take: VoiceTake) => void | Promise<void>
+    /** Takes a message as it was recorded: it is kept and sent from the conversation. */
+    onMessage: (recording: VoiceRecording) => void
+    /** Sends the words of a dictation. A throw keeps the recording for a retry. */
+    onDictation: (text: string) => void | Promise<void>
 }
 
-// Kept apart from the attachment path: a voice message uploads once, on its way out, and has no
-// chip to show progress in, so a plain fetch is enough where attachments need XHR.
-type Pending = VoiceRecording & { take: VoiceTake; path?: string }
+type Take = VoiceRecording & { take: VoiceTake }
 
 /**
- * The composer's voice message: record, upload the audio next to the conversation's files, transcribe it,
- * and send the transcript with the marker pointing back at the audio. A recording that fails to
- * upload or transcribe is kept so the user can retry rather than lose what they said.
+ * The composer's microphone. A message is handed over the moment it is recorded, and the field is free
+ * again. A dictation is transcribed here, and kept when that fails so the person can retry it.
  */
-export function useVoiceMessage({ target, dir, onSend }: Options) {
+export function useVoiceMessage({ onMessage, onDictation }: Options) {
     const t = useTranslations('chat.voice')
     const [processing, setProcessing] = useState(false)
     const [failed, setFailed] = useState(false)
     // The recording the cap stopped, until a click sends it or discards it.
     const [held, setHeld] = useState(false)
-    const heldRef = useRef<Pending | null>(null)
+    const heldRef = useRef<Take | null>(null)
     const holdingRef = useRef<Promise<void> | null>(null)
     // Bumped by every start and discard: a stop still settling for an older take keeps nothing.
     const holdTakeRef = useRef(0)
-    const pendingRef = useRef<Pending | null>(null)
+    const pendingRef = useRef<VoiceRecording | null>(null)
     const takeRef = useRef<VoiceTake>('message')
 
-    const onSendRef = useRef(onSend)
+    const onMessageRef = useRef(onMessage)
+    const onDictationRef = useRef(onDictation)
 
     // The recorder needs to call hold() when it hits the length cap, and hold() needs the
     // recorder to stop it. The ref is what lets the two point at each other.
@@ -58,30 +50,19 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
         onLimitReached: () => holdRef.current(),
     })
 
-    const process = useCallback(
-        async (recording: Pending) => {
+    const dictate = useCallback(
+        async (recording: VoiceRecording) => {
             pendingRef.current = recording
             setFailed(false)
             setProcessing(true)
             try {
-                const name = `${Date.now().toString(36)}-${nanoid(6)}-voice.${recording.format.extension}`
-                // A retry after a failed transcription reuses the file already in the workspace
-                // instead of leaving an orphan copy behind.
-                const keepsAudio = recording.take === 'message'
-                const [path, transcript] = await Promise.all([
-                    keepsAudio ? (recording.path ?? uploadVoiceRecording({ target, dir, name, blob: recording.blob })) : undefined,
-                    transcribeVoiceRecording(recording.blob, recording.format.transcriptionFormat),
-                ])
-                pendingRef.current = { ...recording, path }
-
+                const transcript = await transcribeVoiceRecording(recording.blob, recording.format.transcriptionFormat)
                 if (!transcript) {
                     setFailed(true)
                     toast.error(t('nothingHeard'))
                     return
                 }
-
-                const text = path ? appendVoiceMarker(transcript, buildVoiceMarker({ src: path, durationMs: recording.durationMs, levels: recording.levels })) : transcript
-                await onSendRef.current(text, recording.take)
+                await onDictationRef.current(transcript)
                 pendingRef.current = null
             } catch {
                 setFailed(true)
@@ -90,12 +71,21 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
                 setProcessing(false)
             }
         },
-        [target, dir, t]
+        [t]
+    )
+
+    const handOver = useCallback(
+        async ({ take, ...recording }: Take) => {
+            if (take === 'dictation') return dictate(recording)
+            onMessageRef.current(recording)
+            setProcessing(false)
+        },
+        [dictate]
     )
 
     const { stop, cancel, start: startRecorder } = recorder
 
-    const keep = useCallback((recording: Pending | null) => {
+    const keep = useCallback((recording: Take | null) => {
         heldRef.current = recording
         setHeld(recording !== null)
     }, [])
@@ -130,7 +120,7 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
         const kept = heldRef.current
         if (kept) {
             keep(null)
-            await process(kept)
+            await handOver(kept)
             return
         }
         setProcessing(true)
@@ -140,18 +130,19 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
             toast.error(t('nothingRecorded'))
             return
         }
-        await process({ ...recording, take: takeRef.current })
-    }, [stop, process, t, keep])
+        await handOver({ ...recording, take: takeRef.current })
+    }, [stop, handOver, t, keep])
 
     useEffect(() => {
-        onSendRef.current = onSend
+        onMessageRef.current = onMessage
+        onDictationRef.current = onDictation
         holdRef.current = hold
     })
 
     const retry = useCallback(() => {
         const pending = pendingRef.current
-        if (pending) void process(pending)
-    }, [process])
+        if (pending) void dictate(pending)
+    }, [dictate])
 
     const discard = useCallback(() => {
         pendingRef.current = null

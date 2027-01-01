@@ -312,6 +312,11 @@
         "payload": "Payload"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Belum terkirim",
+            "sending": "Mengirim..."
+        },
         "sendFailed": "Tidak dapat mengirim rekaman itu.",
         "sendFailedHint": "Coba lagi, atau buang.",
         "waitingForMicrophone": "Menunggu mikrofon...",

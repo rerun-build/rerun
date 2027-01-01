@@ -312,6 +312,11 @@
         "payload": "Payload"
     },
     "voice": {
+        "draft": {
+            "offline": "Ngoại tuyến",
+            "ready": "Chưa gửi",
+            "sending": "Đang gửi..."
+        },
         "sendFailed": "Không thể gửi bản ghi âm này.",
         "sendFailedHint": "Hãy thử lại hoặc bỏ nó.",
         "waitingForMicrophone": "Đang chờ micro...",

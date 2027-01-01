@@ -49,7 +49,7 @@ const noop = () => {}
 
 function Chat({ working }: { working: boolean }) {
     const sessionIdRef = useRef<string | null>('session-1')
-    const chat = useCoworkerConversation({ uid: 'tab-1', active: true, agentId: 'agent-1', sessionId: 'session-1', sessionIdRef, authorId: undefined, model: {}, conversationRef: useRef(null), composerRef: useRef(null), queue, onSessionCreated: noop })
+    const chat = useCoworkerConversation({ uid: 'tab-1', active: true, agentId: 'agent-1', sessionId: 'session-1', sessionIdRef, authorId: undefined, model: {}, conversationRef: useRef(null), composerRef: useRef(null), queue, takeBackVoiceRef: useRef(() => false), onSessionCreated: noop })
     const { historyAwaited } = useCoworkerHistory({ active: true, agentId: 'agent-1', sessionId: 'session-1', sessionPending: false, sessionWorking: working, sessionIdRef, activeRunIdRef: chat.activeRunIdRef, conversation: chat, proposals, showReplayedRunError: noop })
     useLayoutEffect(() => void Object.assign(view, { chat, awaited: historyAwaited }))
     return null

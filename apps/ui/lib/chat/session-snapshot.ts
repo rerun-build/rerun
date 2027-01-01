@@ -44,8 +44,8 @@ export function tailQuery(from: string | null, turns?: number): string {
 
 // What the conversation added after `from`, the last message of the user the chat holds; when it holds
 // none, its last `turns` turns. Null when the read failed: the chat keeps what it shows.
-export async function fetchSessionTail(sessionId: string, from: string | null, turns?: number): Promise<TranscriptTail | null> {
-    const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/transcript?${tailQuery(from, turns)}`, { cache: 'no-store' })
+export async function fetchSessionTail(sessionId: string, from: string | null, turns?: number, signal?: AbortSignal): Promise<TranscriptTail | null> {
+    const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/transcript?${tailQuery(from, turns)}`, { cache: 'no-store', signal })
     return res.ok ? ((await res.json()) as TranscriptTail) : null
 }
 

@@ -312,6 +312,11 @@
         "payload": "负载"
     },
     "voice": {
+        "draft": {
+            "offline": "离线",
+            "ready": "未发送",
+            "sending": "正在发送..."
+        },
         "sendFailed": "无法发送该录音。",
         "sendFailedHint": "请重试，或将其丢弃。",
         "waitingForMicrophone": "正在等待麦克风...",

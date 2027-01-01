@@ -6,6 +6,7 @@ import { useClientValue } from '@rerun/ui/primitives'
 import { nanoid } from 'nanoid'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { adoptDraftModel, draftConversationId, forgetDraftModel } from '@/hooks/useAgentModel'
+import { dropKeptRecordings } from '@/lib/voice/kept-recordings'
 
 export type SessionTab = {
     uid: string
@@ -31,6 +32,12 @@ export const NEW_THREAD_TITLE = 'New conversation'
 export const isGeneralTab = (tab: SessionTab | undefined): boolean => tab?.kind === 'general'
 
 const isBlankThread = (tab: SessionTab): boolean => tab.id === null && !isGeneralTab(tab)
+
+// What was said in a tab nobody had sent anything from has no other place to wait in.
+function forgetVoices(closed: SessionTab[]) {
+    const uids = closed.filter(isBlankThread).map(tab => tab.uid)
+    if (uids.length > 0) void dropKeptRecordings(({ conversation }) => uids.includes(conversation))
+}
 
 const generalTabUid = (agentId: string) => `general:${agentId}`
 
@@ -199,6 +206,7 @@ export function useSessionTabs(agentId: string, { stored = true }: SessionTabsOp
 
     // Closing the last thread leaves General on screen: it is never closed itself.
     const closeTab = useCallback((index: number) => {
+        forgetVoices(stateRef.current.tabs.slice(index, index + 1))
         setState(prev => {
             if (isGeneralTab(prev.tabs[index])) return prev
             const newTabs = prev.tabs.filter((_, i) => i !== index)
@@ -213,6 +221,8 @@ export function useSessionTabs(agentId: string, { stored = true }: SessionTabsOp
     }, [])
 
     const closeOtherTabs = useCallback((index: number, stays: (tab: SessionTab) => boolean) => {
+        const kept = closeOthers(stateRef.current, index, stays).tabs
+        forgetVoices(stateRef.current.tabs.filter(tab => !kept.includes(tab)))
         setState(prev => closeOthers(prev, index, stays))
     }, [])
 

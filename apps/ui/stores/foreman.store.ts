@@ -116,6 +116,8 @@ type ForemanState = {
     showGeneral: () => void
     /** Slides a thread of General in. */
     openThread: (sessionId: string) => void
+    /** The thread on screen turned out to be a "New conversation" left before the hub knew of it. */
+    draftAgain: () => void
     /** General's id, once the server named it: the one it reopened, or the one a send landed in. */
     setGeneral: (sessionId: string) => void
     /** General was cleared: the column opens on an empty one, which the next message starts anew. */
@@ -227,6 +229,7 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
         set(state => ({ threadOpenRequest: state.threadOpenRequest + 1 }))
         if (get().sessionId !== sessionId) set({ ...CONVERSATION_SWITCH, sessionId, draftId: null })
     },
+    draftAgain: () => set({ draftId: get().sessionId }),
     setGeneral: sessionId => set({ generalId: sessionId, sessionId }),
     // A thread on screen stays there: only the General it goes back to is new.
     startGeneralOver: () => {

@@ -21,6 +21,7 @@ const ui = vi.hoisted(() => ({
     composer: null as Captured | null,
     composerHandle: { restore: vi.fn((_text: string) => true), sync: vi.fn(), focus: vi.fn() },
     transcript: null as Captured | null,
+    voice: null as { drafts: unknown[]; send?: unknown } | null,
     edge: null as Captured | null,
     reconnect: null as (() => RunReconnectTarget | null) | null,
     askPermission: vi.fn(),
@@ -97,6 +98,7 @@ vi.mock('@/components/chat/ChatComposer', async () => {
         },
     }
 })
+vi.mock('@/components/chat/voice-draft/VoiceDraftList', () => ({ VoiceDraftList: (props: NonNullable<typeof ui.voice>) => void (ui.voice = props) }))
 vi.mock('@/components/chat/ChatTranscript', () => ({
     ChatTranscript: (props: Captured) => {
         ui.transcript = props
@@ -187,7 +189,7 @@ vi.mock('@/hooks/useSideQuestion', () => ({ useSideQuestion: () => ({}), useSide
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ refreshWorkspaceConnections: vi.fn(), useWorkspaceConnections: () => ui.connections }))
 vi.mock('@/hooks/useArriveByTop', () => ({ useArriveByTop: () => ui.arriveRef }))
 vi.mock('@/hooks/useMemberProfiles', () => ({ useMemberProfiles: () => ui.profileOf }))
-vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => ui.errorText }))
+vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => ui.errorText, useThrownText: () => ui.errorText, RefusalError: class extends Error {} }))
 vi.mock('@/hooks/useMessageFeedback', () => ({ useMessageFeedback: () => ui.feedback }))
 vi.mock('@/hooks/useAgentSkillSummaries', () => ({ invalidateAgentSkillSummaries: vi.fn() }))
 vi.mock('@/hooks/useSkillProposals', () => ({ useSkillProposals: () => ui.proposals }))
@@ -479,6 +481,16 @@ describe('AgentChat', () => {
         await click('[data-action="answer"]')
         // It names its card: the hub refuses it once answered elsewhere (RER-1510).
         expect(fakeChat.sendMessage).toHaveBeenCalledWith({ text: 'Small', metadata: { authorId: 'user-1' } }, { body: { answering: 'call-ask' } })
+    })
+
+    it('keeps a voice message that could not leave in sight behind a question, which is answered first', async () => {
+        const { dropKeptRecordings, keepRecording } = await import('@/lib/voice/kept-recordings')
+        const kept = { id: 'v1', userId: 'user-1', workspaceId: 'workspace-1' as unknown as number, conversation: 'session-1', createdAt: 1, blob: new Blob(['audio']), format: { extension: 'webm', mimeType: 'audio/webm', transcriptionFormat: 'webm' }, durationMs: 1200, peaks: [0.5], keepsAudio: true, attachments: [], quote: null }
+        await keepRecording(kept)
+        history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: ASKED })
+        await mount()
+        expect(ui.voice).toMatchObject({ drafts: [{ id: 'v1' }], send: undefined })
+        await act(async () => dropKeptRecordings(() => true))
     })
 
     // RER-1598: a Send now left the session idle on the board, and Realtime never told it the next turn stopped on a card.

@@ -63,6 +63,8 @@ type CoworkerConversationOptions = {
     conversationRef: RefObject<ConversationHandle | null>
     composerRef: RefObject<ChatComposerHandle | null>
     queue: QueueHandle
+    // True when the text is a voice message kept in the conversation, which then waits there again.
+    takeBackVoiceRef: RefObject<(text: string) => boolean>
     onSessionCreated: (id: string) => void
     onSessionInserted?: (session: AgentChatSessionInsert) => void
     onSessionStatusChange?: (sessionId: string, status: 'working' | 'idle' | 'error') => void
@@ -74,7 +76,7 @@ type CoworkerConversationOptions = {
  * hub names in its answer, the pages of its transcript, and what a send refused or a dropped stream
  * leaves behind.
  */
-export function useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model, body, focusMessageId, threadFeed, conversationRef, composerRef, queue, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished }: CoworkerConversationOptions) {
+export function useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model, body, focusMessageId, threadFeed, conversationRef, composerRef, queue, takeBackVoiceRef, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished }: CoworkerConversationOptions) {
     // Read via refs so the transport body picks up the latest pick and host fields without
     // recreating the transport.
     const modelRef = useRef(model)
@@ -187,6 +189,7 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
                 if (behindRunId) callbacks.current.queue.rebind(behindRunId)
                 releaseRefusedRef.current()
             } else if (teammateRun) callbacks.current.queue.enqueue(text, behindRunId)
+            else if (takeBackVoiceRef.current(text)) releaseRefusedRef.current()
             else composerRef.current?.restore(text)
         },
         onFinish: ({ message, isDisconnect, isError }) => {

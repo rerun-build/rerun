@@ -40,7 +40,7 @@ function Harness() {
     const draftId = useForemanStore(state => state.draftId)
     const blankDraft = draftId === sessionId && !written.has(sessionId)
     const store = useForemanStore.getState()
-    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest: 0, threads: [], threadListRead: true, untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread })
+    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, empty: !written.has(sessionId), threadOpenRequest: 0, threads: [], threadListRead: true, untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread, onDraftAgain: store.draftAgain })
     return createElement(ForemanTopBar, { conversations, generalId: bar.generalId, onNewTask: () => !blankDraft && store.newChat() })
 }
 

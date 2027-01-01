@@ -312,6 +312,11 @@
         "payload": "페이로드"
     },
     "voice": {
+        "draft": {
+            "offline": "오프라인",
+            "ready": "전송되지 않음",
+            "sending": "보내는 중..."
+        },
         "sendFailed": "녹음을 보낼 수 없어요.",
         "sendFailedHint": "다시 시도하거나 삭제하세요.",
         "waitingForMicrophone": "마이크 기다리는 중...",

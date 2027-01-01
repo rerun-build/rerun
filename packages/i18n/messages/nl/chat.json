@@ -312,6 +312,11 @@
         "payload": "Payload"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Niet verzonden",
+            "sending": "Verzenden..."
+        },
         "sendFailed": "Kon die opname niet versturen.",
         "sendFailedHint": "Probeer het opnieuw of verwijder hem.",
         "waitingForMicrophone": "Wachten op de microfoon...",

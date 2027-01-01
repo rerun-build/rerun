@@ -3,9 +3,11 @@
 import { FOREMAN_AGENT_ID, type ThreadRow } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { isGeneralTab, loadFromStorage, useSessionTabs, type SessionTab } from '@/hooks/useSessionTabs'
+import { useKeptRecordings } from '@/hooks/useKeptRecordings'
+import { foremanThreadUid } from '@/lib/foreman/general'
+import { dropKeptRecordings, updateKeptRecording } from '@/lib/voice/kept-recordings'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 type ForemanTabsOptions = {
@@ -16,6 +18,8 @@ type ForemanTabsOptions = {
     draftId: string | null
     /** The thread on screen is a "New conversation" nobody has written in yet. */
     blankDraft: boolean
+    /** The conversation on screen was read, and holds nothing. */
+    empty: boolean
     /** Moves on each time a thread is asked for, the one on screen included. */
     threadOpenRequest: number
     threads: ThreadRow[]
@@ -28,6 +32,7 @@ type ForemanTabsOptions = {
     onScreen: boolean
     onShowGeneral: () => void
     onOpenThread: (id: string) => void
+    onDraftAgain: () => void
 }
 
 /**
@@ -35,7 +40,7 @@ type ForemanTabsOptions = {
  * here, kept across reloads and devices. The store says which conversation is on screen; the tabs
  * follow it, whoever opened it (+, the history, a notification).
  */
-export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, threadListRead, untitled, hasThreads, onScreen, onShowGeneral, onOpenThread }: ForemanTabsOptions) {
+export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, empty, threadOpenRequest, threads, threadListRead, untitled, hasThreads, onScreen, onShowGeneral, onOpenThread, onDraftAgain }: ForemanTabsOptions) {
     // The foreman's id is the same in every workspace: its tabs are kept per workspace, once it is known.
     const workspaceId = useSession().workspace?.id
     const storageKey = `${FOREMAN_AGENT_ID}:${workspaceId ?? 'none'}`
@@ -55,6 +60,29 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
     const restoredFor = useRef<string | null>(null)
     const restoreRequest = useRef<number | null>(null)
 
+    const rowById = useMemo(() => new Map(threads.map(row => [row.id, row])), [threads])
+    // The "New conversation"s where a voice message waits to leave: nothing but their tab leads back to it.
+    const { mine: recordings, read: recordingsRead } = useKeptRecordings()
+    const unwritten = useMemo(() => recordings.filter(recording => recording.unwritten), [recordings])
+    const writtenUids = new Set(threads.map(row => foremanThreadUid(row.id)))
+    // A string, so a list of threads read again changes nothing below while the same ones wait.
+    const waitingUids = unwritten.flatMap(({ conversation }) => (writtenUids.has(conversation) ? [] : conversation)).join()
+    const waitsIn = useCallback((id: string) => waitingUids.split(',').includes(foremanThreadUid(id)), [waitingUids])
+    useEffect(() => {
+        for (const { id, conversation } of unwritten) if (threads.some(row => conversation === foremanThreadUid(row.id))) void updateKeptRecording(id, { unwritten: false })
+    }, [unwritten, threads])
+    // Back on one, read and found empty: it is a draft as before it was left.
+    useEffect(() => {
+        if (inThread && empty && draftId !== sessionId && waitsIn(sessionId)) onDraftAgain()
+    }, [inThread, empty, draftId, sessionId, waitsIn, onDraftAgain])
+    const forgetVoicesOf = useCallback(
+        (closed: SessionTab[]) => {
+            const uids = closed.flatMap(tab => (tab.id && waitsIn(tab.id) ? foremanThreadUid(tab.id) : []))
+            if (uids.length > 0) void dropKeptRecordings(({ conversation }) => uids.includes(conversation))
+        },
+        [waitsIn]
+    )
+
     // The store keeps a single draft: a "New conversation" left before anything was written in it has nothing
     // to reopen, so its tab goes with it.
     const blankDraftOnScreen = useRef<string | null>(null)
@@ -71,25 +99,24 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
             }
         }
         const leftDraft = blankDraftOnScreen.current
-        if (leftDraft && leftDraft !== sessionId) {
+        if (leftDraft && leftDraft !== sessionId && !waitsIn(leftDraft)) {
             const index = tabs.findIndex(tab => !isGeneralTab(tab) && tab.id === leftDraft)
             if (index !== -1) closeTab(index)
         }
         if (inThread) openTab(sessionId, untitled)
         else selectTab(0)
-    }, [hasThreads, workspaceId, storageKey, leftOnLoad, inThread, sessionId, untitled, tabs, threadOpenRequest, openTab, selectTab, closeTab, onOpenThread])
+    }, [hasThreads, workspaceId, storageKey, leftOnLoad, inThread, sessionId, untitled, tabs, threadOpenRequest, openTab, selectTab, closeTab, onOpenThread, waitsIn])
     useEffect(() => {
         blankDraftOnScreen.current = inThread && blankDraft ? sessionId : null
     }, [inThread, blankDraft, sessionId])
 
-    const rowById = useMemo(() => new Map(threads.map(row => [row.id, row])), [threads])
     // A draft the list showed once is written down: the list reads empty while the column is closed,
     // which would close its tab on every device (RER-1653).
     const [listedDraft, setListedDraft] = useState<string | null>(null)
     if (draftId && listedDraft !== draftId && rowById.has(draftId)) setListedDraft(draftId)
     // Never read from the list alone: it arrives after the tabs, and holds only the latest threads.
-    const syncable = useCallback((id: string) => id !== draftId || rowById.has(id) || id === listedDraft, [draftId, rowById, listedDraft])
-    const { resume, dismiss, stay, pickGeneral } = useOpenChatsSync({ agentId: FOREMAN_AGENT_ID, storageKey, tabs: sessionTabs, onScreen, syncable, generalPickedByTab: false, onShowGeneral })
+    const syncable = useCallback((id: string) => !waitsIn(id) && (id !== draftId || rowById.has(id) || id === listedDraft), [draftId, rowById, listedDraft, waitsIn])
+    const { resume, dismiss, stay, pickGeneral } = useOpenChatsSync({ agentId: FOREMAN_AGENT_ID, storageKey, tabs: sessionTabs, onScreen: onScreen && recordingsRead, syncable, generalPickedByTab: false, onShowGeneral })
 
     useEffect(() => {
         if (threadOpenRequest > 0 && threadOpenRequest !== restoreRequest.current) stay()
@@ -118,18 +145,20 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
                 if (!next?.id || isGeneralTab(next)) showGeneral()
                 else onOpenThread(next.id)
             }
+            forgetVoicesOf([tabs[index]])
             closeTab(index)
         },
-        [tabs, activeIndex, showGeneral, onOpenThread, closeTab]
+        [tabs, activeIndex, showGeneral, onOpenThread, closeTab, forgetVoicesOf]
     )
 
     // The store says which conversation is on screen: the one kept is shown before the others close.
     const closeOthers = useCallback(
         (index: number, stays: (tab: SessionTab) => boolean) => {
             if (index !== activeIndex) show(index)
+            forgetVoicesOf(tabs.filter((tab, i) => i !== index && !stays(tab)))
             closeOtherTabs(index, stays)
         },
-        [activeIndex, show, closeOtherTabs]
+        [tabs, activeIndex, show, closeOtherTabs, forgetVoicesOf]
     )
 
     // A thread older than the list opens unnamed, and its row brings its title a moment later: read, not
@@ -137,7 +166,7 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
     const unreadIds = tabs.flatMap(tab => (tab.id && !isGeneralTab(tab) && tab.id !== draftId && !rowById.has(tab.id) ? tab.id : []))
     const titlesRead = `${hubRevision}:${threadListRead}:${unreadIds.join()}`
 
-    return { tabs, activeIndex, rowById, show, close, closeOthers, move: moveTab, showGeneral, updateTabTitle, titlesRead, resume, dismissResume: dismiss }
+    return { tabs, activeIndex, rowById, waitsIn, show, close, closeOthers, move: moveTab, showGeneral, updateTabTitle, titlesRead, resume, dismissResume: dismiss }
 }
 
 export type ForemanTabs = ReturnType<typeof useForemanTabs>

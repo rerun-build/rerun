@@ -44,7 +44,7 @@ export function TaskSlide() {
                 coworker={ATLAS}
                 conversation={t('task.conversation')}
                 messages={taskMessages(t)}
-                composer={<ChatComposer uid="onboarding-showcase" active={false} status="ready" busy={false} uploadTarget={{ kind: 'agent', agentId: ATLAS.id }} onSend={send} voiceEnabled={false} attachmentsEnabled={false} placeholder={t('task.placeholder', { name: ATLAS.name })} />}
+                composer={<ChatComposer uid="onboarding-showcase" active={false} status="ready" busy={false} uploadTarget={{ kind: 'agent', agentId: ATLAS.id }} onSend={send} attachmentsEnabled={false} placeholder={t('task.placeholder', { name: ATLAS.name })} />}
             />
         </PanelStage>
     )

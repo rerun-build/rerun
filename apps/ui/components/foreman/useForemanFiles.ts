@@ -7,6 +7,7 @@ import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actio
 import { readForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
+import { FOREMAN_UPLOAD_TARGET } from '@/lib/foreman/general'
 import { readUntilAnswered } from '@/lib/reads/read-until-answered'
 import { useForemanStore } from '@/stores/foreman.store'
 
@@ -38,6 +39,6 @@ export function useForemanFiles({ open, sessionId }: { open: boolean | null; ses
     const sharedFiles = useMemo(() => (filesOnEngine ? { rawUrlFor: sharedFileRawUrl, readFile: readWorkspaceFileAction } : undefined), [filesOnEngine])
     // A file joined to an engine question has to land where the foreman's tools can open it, which is
     // its own workspace on the Box. Until the engine can take them, the question carries no paperclip.
-    const answerAttachments = useMemo(() => (filesOnEngine ? { target: { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const, maxFileSize: MAX_UPLOAD_FILE_BYTES } : null), [filesOnEngine])
+    const answerAttachments = useMemo(() => (filesOnEngine ? { target: FOREMAN_UPLOAD_TARGET, maxFileSize: MAX_UPLOAD_FILE_BYTES } : null), [filesOnEngine])
     return { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments }
 }

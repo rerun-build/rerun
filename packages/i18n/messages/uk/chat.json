@@ -312,6 +312,11 @@
         "payload": "Вміст"
     },
     "voice": {
+        "draft": {
+            "offline": "Офлайн",
+            "ready": "Не надіслано",
+            "sending": "Надсилання..."
+        },
         "sendFailed": "Не вдалося надіслати цей запис.",
         "sendFailedHint": "Повторіть або видаліть його.",
         "waitingForMicrophone": "Очікування мікрофона...",

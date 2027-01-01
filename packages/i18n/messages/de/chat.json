@@ -312,6 +312,11 @@
         "payload": "Nutzdaten"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Nicht gesendet",
+            "sending": "Wird gesendet..."
+        },
         "sendFailed": "Diese Aufnahme konnte nicht gesendet werden.",
         "sendFailedHint": "Wiederholen oder verwerfen.",
         "waitingForMicrophone": "Warte auf das Mikrofon...",

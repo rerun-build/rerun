@@ -312,6 +312,11 @@
         "payload": "Přijatá data"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Neodesláno",
+            "sending": "Odesílání..."
+        },
         "sendFailed": "Nahrávku se nepodařilo odeslat.",
         "sendFailedHint": "Zkus to znovu, nebo ji zahoď.",
         "waitingForMicrophone": "Čeká se na mikrofon...",

@@ -312,6 +312,11 @@
         "payload": "İçerik"
     },
     "voice": {
+        "draft": {
+            "offline": "Çevrimdışı",
+            "ready": "Gönderilmedi",
+            "sending": "Gönderiliyor..."
+        },
         "sendFailed": "Bu kayıt gönderilemedi.",
         "sendFailedHint": "Yeniden deneyin ya da silin.",
         "waitingForMicrophone": "Mikrofon bekleniyor...",

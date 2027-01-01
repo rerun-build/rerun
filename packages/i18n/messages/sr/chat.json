@@ -312,6 +312,11 @@
         "payload": "Садржај"
     },
     "voice": {
+        "draft": {
+            "offline": "Офлајн",
+            "ready": "Није послато",
+            "sending": "Шаље се..."
+        },
         "sendFailed": "Слање снимка није успело.",
         "sendFailedHint": "Покушај поново или га одбаци.",
         "waitingForMicrophone": "Чека се микрофон...",

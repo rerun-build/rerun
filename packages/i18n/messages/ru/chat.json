@@ -312,6 +312,11 @@
         "payload": "Данные"
     },
     "voice": {
+        "draft": {
+            "offline": "Не в сети",
+            "ready": "Не отправлено",
+            "sending": "Отправка..."
+        },
         "sendFailed": "Не удалось отправить эту запись.",
         "sendFailedHint": "Повторите или удалите её.",
         "waitingForMicrophone": "Ждём микрофон…",

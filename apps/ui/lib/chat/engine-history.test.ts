@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildQuoteBlock, computerCardFacts, COWORKER_INTRO_MARKER, prependQuote } from '@rerun/contracts'
+import { buildQuoteBlock, computerCardFacts, COWORKER_INTRO_MARKER, isVoiceDraftInThread, prependQuote, voiceDraftText, type KeptVoice } from '@rerun/contracts'
 import { buildAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import { MAX_TOOL_OUTPUT_CHARS, type HistoryMessage, toApiMessages, transformEngineMessages } from '@/lib/chat/engine-history'
@@ -42,6 +42,14 @@ describe('toApiMessages', () => {
         const [message] = toApiMessages([user('Call them back\n\n<voice src="chat-uploads/v.m4a" ms="4200" peaks="">')])
         expect(message.parts).toEqual([])
         expect(message.metadata?.voice).toEqual({ transcript: 'Call them back', src: 'chat-uploads/v.m4a', durationMs: 4200, peaks: '' })
+    })
+
+    it('leaves a recording kept on the phone recognisable once its message is read back', () => {
+        const kept: KeptVoice = { keepsAudio: true, path: 'chat-uploads/v.m4a', transcript: 'Call them back', durationMs: 4200, peaks: [0.2, 0.8], attachments: ['chat-uploads/brief.pdf'], quote: null }
+        const sent = user(voiceDraftText(kept)!)
+        expect(isVoiceDraftInThread(kept, [sent])).toBe(true)
+        expect(isVoiceDraftInThread(kept, toApiMessages([sent]))).toBe(true)
+        expect(isVoiceDraftInThread({ ...kept, path: 'chat-uploads/other.m4a' }, toApiMessages([sent]))).toBe(false)
     })
 
     it('lifts a voice message and the files sent with it together', () => {

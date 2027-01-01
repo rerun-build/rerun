@@ -312,6 +312,11 @@
         "payload": "Conținut"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Netrimis",
+            "sending": "Se trimite..."
+        },
         "sendFailed": "Înregistrarea nu a putut fi trimisă.",
         "sendFailedHint": "Reîncercați sau renunțați la ea.",
         "waitingForMicrophone": "Se așteaptă microfonul...",

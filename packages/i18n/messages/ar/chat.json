@@ -312,6 +312,11 @@
         "payload": "البيانات المستلمة"
     },
     "voice": {
+        "draft": {
+            "offline": "غير متصل",
+            "ready": "لم يُرسل",
+            "sending": "جارٍ الإرسال..."
+        },
         "sendFailed": "تعذّر إرسال هذا التسجيل.",
         "sendFailedHint": "أعد المحاولة أو تجاهله.",
         "waitingForMicrophone": "في انتظار الميكروفون...",

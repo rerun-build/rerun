@@ -312,6 +312,11 @@
         "payload": "Contenu"
     },
     "voice": {
+        "draft": {
+            "offline": "Hors ligne",
+            "ready": "Non envoyé",
+            "sending": "Envoi..."
+        },
         "sendFailed": "Impossible d'envoyer cet enregistrement.",
         "sendFailedHint": "Réessayez, ou supprimez-le.",
         "waitingForMicrophone": "En attente du micro...",

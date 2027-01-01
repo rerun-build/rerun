@@ -27,6 +27,7 @@ import { TaskConversationContext } from '@/components/teach/task-conversation'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import type { FileAccess } from '@/components/chat/FileCard'
+import { VoiceDraftList, type VoiceDraftListProps } from '@/components/chat/voice-draft/VoiceDraftList'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
 import type { ChatErrorKind } from '@/lib/chat-error'
@@ -105,6 +106,8 @@ type ForemanChatLayerProps = {
     onStop?: () => void
     /** Sends the failed turn's message again, offered on a transient error. */
     onRetry?: () => void
+    /** The voice messages said here that have not left yet. */
+    voice?: VoiceDraftListProps
     /** Asks for the rest of a run the engine cut off (a restart), as a coworker's chat does. */
     onContinue?: () => void
     /** Stops one delegated task of the run being streamed. Absent, the task shows no stop. */
@@ -152,7 +155,7 @@ type ForemanChatLayerProps = {
  * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
  * back-to-bottom button.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, routineRuns, messagesOlderLeft = false, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, portrait = false, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, voice, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, routineRuns, messagesOlderLeft = false, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, portrait = false, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = useMemo(() => (onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined), [onSuggestion])
@@ -241,8 +244,9 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     // with the shape of what is coming.
     // A General nobody spoke in yet, whose threads were all opened from "New conversation", shows them.
     const liveTaskRun = useLiveTaskRun(foremanConversationId, messages)
-    const empty = visible.length === 0 && !error && !liveTaskRun && threadRows.leading.length === 0
-    const restoring = empty && !restored
+    const nothingRead = visible.length === 0 && !error && !liveTaskRun && threadRows.leading.length === 0
+    const restoring = nothingRead && !restored
+    const empty = nothingRead && !voice?.drafts.length
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
     const notice = error ? <ForemanErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onContinue, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
@@ -336,6 +340,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                 activityLoader
                             )}
                             {notice}
+                            {voice && <VoiceDraftList {...voice} />}
                         </ConversationContent>
                     </div>
                     <ConversationScrollButton pending={pendingCue} />

@@ -135,11 +135,12 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     // tab learns it is under way, rather than offering to start it a second time.
     const setupStartable = setup.pending && !setup.sessionId
     const handleSessionCreated = useCallback(
-        (uid: string, id: string) => {
+        (uid: string, id: string, title?: string) => {
+            if (title) updateTabTitle(id, title)
             updateTabByUid(uid, id)
             if (setupStartable) refreshSetup()
         },
-        [updateTabByUid, setupStartable, refreshSetup]
+        [updateTabTitle, updateTabByUid, setupStartable, refreshSetup]
     )
     const openInstall = useCallback(
         (sessionId: string) => {
@@ -436,7 +437,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                                     agentId={agentId}
                                     sessionId={tab.id}
                                     sessionPending={isGeneralTab(tab) && !tab.id && !generalLookedUp}
-                                    onSessionCreated={(id) => handleSessionCreated(tab.uid, id)}
+                                    onSessionCreated={(id, title) => handleSessionCreated(tab.uid, id, title)}
                                     initialRunId={tab.id && tab.id === kickoffRun?.sessionId ? kickoffRun.runId : null}
                                     arrival={tab.id ? arrivals[tab.id] : undefined}
                                     focusMessageId={tab.id ? focusMessages[tab.id] : undefined}

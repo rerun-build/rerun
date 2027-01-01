@@ -454,6 +454,11 @@
         "payload": "Payload"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Not sent",
+            "sending": "Sending..."
+        },
         "sendFailed": "Could not send that recording.",
         "sendFailedHint": "Retry, or discard it.",
         "waitingForMicrophone": "Waiting for the microphone...",

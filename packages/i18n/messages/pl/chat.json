@@ -312,6 +312,11 @@
         "payload": "Dane"
     },
     "voice": {
+        "draft": {
+            "offline": "Offline",
+            "ready": "Nie wysłano",
+            "sending": "Wysyłanie..."
+        },
         "sendFailed": "Nie udało się wysłać nagrania.",
         "sendFailedHint": "Spróbuj ponownie lub je odrzuć.",
         "waitingForMicrophone": "Oczekiwanie na mikrofon...",

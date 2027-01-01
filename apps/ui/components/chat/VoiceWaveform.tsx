@@ -34,8 +34,12 @@ export function VoiceWaveform({ peaks, progress = 0, barWidth = 3, barGap = 1, b
     const { resolvedTheme } = useTheme()
 
     useEffect(() => {
-        const canvas = canvasRef.current
-        if (canvas) setBarColor(getComputedStyle(canvas).color)
+        // The provider writes the theme on the page in an effect of its own, which runs after this one.
+        const frame = requestAnimationFrame(() => {
+            const canvas = canvasRef.current
+            if (canvas) setBarColor(getComputedStyle(canvas).color)
+        })
+        return () => cancelAnimationFrame(frame)
     }, [resolvedTheme])
 
     const draw = useCallback(() => {
