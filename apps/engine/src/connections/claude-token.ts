@@ -1,3 +1,4 @@
+import { CLAUDE_SIGN_IN_ENDS_KEY } from '@rerun/contracts'
 import { connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
@@ -49,40 +50,57 @@ function postRefresh(refreshToken: string): Promise<Response> {
     )
 }
 
+// The connection object is shared by every agent drawing on it, so writing into it is what makes the
+// credential on file visible box-wide without a reload.
+function adopt(connection: LoadedConnection, disk: Record<string, string>): void {
+    for (const key of [TOKEN_KEY, REFRESH_KEY, EXPIRES_KEY, CLAUDE_SIGN_IN_ENDS_KEY]) {
+        const value = disk[key]
+        if (value === undefined) delete connection.env[key]
+        else connection.env[key] = value
+    }
+}
+
+// A run holds the connection it started with, even once someone signed in again: what Anthropic
+// answers about the token that run knew says nothing of the one now on file, and must not replace it.
+async function settleRefresh(connection: LoadedConnection, sentToken: string, settle: (disk: Record<string, string>) => void | Promise<void>): Promise<boolean> {
+    return withConnectionLock(connection.id, async () => {
+        const disk = await readEnvFile(connectionEnvPath(connection.id))
+        const current = disk[REFRESH_KEY] === sentToken
+        if (current) await settle(disk)
+        else logger.info({ connection: connection.id }, 'claude token refresh ignored: the sign-in was replaced meanwhile')
+        adopt(connection, disk)
+        return current
+    })
+}
+
 async function refresh(connection: LoadedConnection, refreshToken: string): Promise<void> {
     const res = await postRefresh(refreshToken)
-    const data = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; error?: unknown; error_description?: unknown }
-    if (!res.ok || !data.access_token) {
+    const data = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; refresh_token_expires_in?: number; error?: unknown; error_description?: unknown }
+    const nextToken = data.access_token
+    if (!res.ok || !nextToken) {
         // A 400/401 is a refresh token Anthropic no longer honours: every run on this connection now
         // fails with "OAuth access token has expired" until the user signs in again.
         const dead = res.status === 400 || res.status === 401
-        logger[dead ? 'error' : 'warn']({ connection: connection.id, status: res.status, error: data.error, description: data.error_description, hasAccessToken: !!data.access_token }, 'claude token refresh failed')
-        if (dead) recordCredentialRejected(connection.id)
+        logger[dead ? 'error' : 'warn']({ connection: connection.id, status: res.status, error: data.error, description: data.error_description, hasAccessToken: !!nextToken }, 'claude token refresh failed')
+        if (dead && !(await settleRefresh(connection, refreshToken, () => recordCredentialRejected(connection.id, Date.now(), { renewalRefused: true })))) return
         lastFailedAt.set(connection.id, Date.now())
         return
     }
-    logger.info({ connection: connection.id, hasNewRefreshToken: !!data.refresh_token, expiresIn: data.expires_in ?? null }, 'claude token refresh response ok')
+    logger.info({ connection: connection.id, hasNewRefreshToken: !!data.refresh_token, expiresIn: data.expires_in ?? null, signInEndsIn: data.refresh_token_expires_in ?? null }, 'claude token refresh response ok')
 
-    const nextToken = data.access_token
-    const nextRefresh = data.refresh_token ?? refreshToken
     const expiresAt = typeof data.expires_in === 'number' ? Date.now() + data.expires_in * 1000 : undefined
+    const announcedEnd = typeof data.refresh_token_expires_in === 'number' ? Date.now() + data.refresh_token_expires_in * 1000 : undefined
 
-    await withConnectionLock(connection.id, async () => {
-        const path = connectionEnvPath(connection.id)
-        const env = await readEnvFile(path)
-        env[TOKEN_KEY] = nextToken
-        env[REFRESH_KEY] = nextRefresh
-        if (expiresAt !== undefined) env[EXPIRES_KEY] = String(expiresAt)
-        else delete env[EXPIRES_KEY]
-        await writeEnvFile(path, env)
-
-        // The connection object is shared by every agent drawing on it, so mutating it in place is
-        // what makes the fresh token visible box-wide without a reload.
-        connection.env[TOKEN_KEY] = nextToken
-        connection.env[REFRESH_KEY] = nextRefresh
-        if (expiresAt !== undefined) connection.env[EXPIRES_KEY] = String(expiresAt)
-        else delete connection.env[EXPIRES_KEY]
+    const renewed = await settleRefresh(connection, refreshToken, async disk => {
+        disk[TOKEN_KEY] = nextToken
+        disk[REFRESH_KEY] = data.refresh_token ?? refreshToken
+        if (expiresAt !== undefined) disk[EXPIRES_KEY] = String(expiresAt)
+        else delete disk[EXPIRES_KEY]
+        // A renewal never extends the sign-in: an end announced later than the known one is not news.
+        if (announcedEnd !== undefined) disk[CLAUDE_SIGN_IN_ENDS_KEY] = String(Math.min(announcedEnd, Number(disk[CLAUDE_SIGN_IN_ENDS_KEY]) || Infinity))
+        await writeEnvFile(connectionEnvPath(connection.id), disk)
     })
+    if (!renewed) return
 
     // The sign-in of a plan that ended renews as well as any other: only a run tells that it is back.
     if (!isPlanEnded(connection.id)) forgetCredentialRejected(connection.id)

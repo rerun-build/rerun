@@ -326,7 +326,7 @@ describe('PUT /api/v1/ai-connections/default', () => {
 describe('/api/v1/ai-connections/:id', () => {
     it('replaces the key of the connection under its provider’s env var, drops the old refresh material, and never touches Rerun', async () => {
         expect((await send(keysRoute.PUT, 'PUT', '/cnx-claude/keys', { apiKey: 'sk-ant-oat01-new' }, { id: 'cnx-claude' })).status).toBe(204)
-        expect(engine.updateConnectionKeys).toHaveBeenCalledWith(conn, 'cnx-claude', { set: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-new' }, remove: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT'] })
+        expect(engine.updateConnectionKeys).toHaveBeenCalledWith(conn, 'cnx-claude', { set: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-new' }, remove: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT', 'CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT'] })
         expect((await send(keysRoute.PUT, 'PUT', '/rerun/keys', { apiKey: 'x' }, { id: 'rerun' })).status).toBe(404)
     })
 
@@ -374,11 +374,11 @@ describe('subscription sign-ins', () => {
         expect(start).toEqual({ authorizeUrl: 'https://claude.ai/oauth', ticket: expect.any(String) })
         expect(JSON.stringify(start)).not.toContain('"verifier"')
 
-        exchangeClaudeCode.mockResolvedValue({ accessToken: 'sk-ant-oat01-access', refreshToken: 'refresh', expiresAt: 123 })
+        exchangeClaudeCode.mockResolvedValue({ accessToken: 'sk-ant-oat01-access', refreshToken: 'refresh', expiresAt: 123, signInEndsAt: 456 })
         const res = await send(claudeFinish.POST, 'POST', '/claude/finish', { code: 'abc#s', ticket: start.ticket })
         expect(await res.json()).toEqual({ connectionId: 'cnx-new' })
         expect(exchangeClaudeCode).toHaveBeenCalledWith('abc#s', 'v', 's')
-        expect(engine.createConnection).toHaveBeenCalledWith(conn, expect.objectContaining({ provider: 'claude', keys: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-access', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'refresh', CLAUDE_CODE_OAUTH_EXPIRES_AT: '123' } }))
+        expect(engine.createConnection).toHaveBeenCalledWith(conn, expect.objectContaining({ provider: 'claude', keys: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-access', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'refresh', CLAUDE_CODE_OAUTH_EXPIRES_AT: '123', CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: '456' } }))
     })
 
     it('signs an existing Claude connection in again instead of adding one, and passes on why a code failed', async () => {

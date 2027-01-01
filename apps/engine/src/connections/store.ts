@@ -1,5 +1,7 @@
 import { mkdir, rm, writeFile, rename } from 'node:fs/promises'
 import {
+    CLAUDE_SIGN_IN_ENDS_KEY,
+    CONNECTION_TOKEN_KEY,
     PROVIDER_LABELS,
     RERUN_CONNECTION_ID,
     RERUN_MODEL,
@@ -113,6 +115,7 @@ export async function updateConnectionKeys(id: string, { set, remove }: UpdateCo
         const path = connectionEnvPath(id)
         const next = await readEnvFile(path)
         for (const key of remove) delete next[key]
+        if (CONNECTION_TOKEN_KEY.claude in set) delete next[CLAUDE_SIGN_IN_ENDS_KEY]
         for (const [key, value] of Object.entries(set)) next[key] = value
         await writeEnvFile(path, next)
         // New keys can be another account altogether, and its plan stands somewhere else.

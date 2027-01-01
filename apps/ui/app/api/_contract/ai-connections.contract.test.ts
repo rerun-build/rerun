@@ -134,7 +134,7 @@ describe('the AI providers of the mobile app', () => {
     it('replaces the key of a provider and drops the refresh material of the old one', async () => {
         const { PUT } = await import('@/app/api/v1/ai-connections/[id]/keys/route')
         await expectContract(mobileApi.replaceAiConnectionKey, await callRoute(PUT, mobileApi.replaceAiConnectionKey, { params: { id: 'cnx-claude' }, body: { apiKey: 'sk-ant-oat01-new' } }))
-        expect(engine.updateConnectionKeys).toHaveBeenCalledWith(expect.anything(), 'cnx-claude', { set: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-new' }, remove: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT'] })
+        expect(engine.updateConnectionKeys).toHaveBeenCalledWith(expect.anything(), 'cnx-claude', { set: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat01-new' }, remove: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT', 'CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT'] })
     })
 
     it('says what still runs on a provider', async () => {

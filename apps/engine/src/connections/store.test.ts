@@ -58,6 +58,17 @@ describe('updateConnectionKeys', () => {
         expect(isCredentialRejected(cnx.id)).toBe(false)
     })
 
+    // RER-2097: a token pasted by hand, or an app older than the date, sends none: the last sign-in's is not its own.
+    it('drops the end of the previous Claude sign-in when the new token comes without one', async () => {
+        const cnx = await claude({ CLAUDE_CODE_OAUTH_TOKEN: 'old', CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: '1' })
+        await updateConnectionKeys(cnx.id, { set: { OTHER: 'x' }, remove: [] })
+        expect((await getConnection(cnx.id)).env.CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT).toBe('1')
+        await updateConnectionKeys(cnx.id, { set: { CLAUDE_CODE_OAUTH_TOKEN: 'new', CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: '2' }, remove: [] })
+        expect((await getConnection(cnx.id)).env.CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT).toBe('2')
+        await updateConnectionKeys(cnx.id, { set: { CLAUDE_CODE_OAUTH_TOKEN: 'pasted' }, remove: [] })
+        expect((await getConnection(cnx.id)).env).not.toHaveProperty('CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT')
+    })
+
     it('refuses the keyless Rerun connection', async () => {
         await ensureRerunConnection()
         await expect(updateConnectionKeys(RERUN_CONNECTION_ID, { set: { X: 'y' }, remove: [] })).rejects.toMatchObject({ status: 400, message: 'The Rerun connection is keyless' })

@@ -5,15 +5,17 @@
 // `at`: when it was last turned away. `announced`: the hub already heard a backup took over from it.
 // `suspended`: the provider turned the account off, until a new sign-in or a run that goes through.
 // `planEnded`: the sign-in works, the plan behind it ended or is unpaid.
-const rejected = new Map<string, { at: number; announced: boolean; suspended: boolean; planEnded: boolean }>()
+// `renewalRefused`: the sign-in is over, while the access token it last gave still works for hours.
+type Rejection = { at: number; announced: boolean; suspended: boolean; planEnded: boolean; renewalRefused: boolean }
+const rejected = new Map<string, Rejection>()
 
 // A backup serves a signed-out account's runs: one of them tries the account again this often, since
 // nothing else would bring it back when it signs in again outside Rerun (a key turned on again).
 export const SIGNED_OUT_RETRY_MS = 30 * 60_000
 
-export function recordCredentialRejected(connectionId: string, now = Date.now(), { suspended = false, planEnded = false } = {}): void {
+export function recordCredentialRejected(connectionId: string, now = Date.now(), { suspended = false, planEnded = false, renewalRefused = false } = {}): void {
     const known = rejected.get(connectionId)
-    rejected.set(connectionId, { at: now, announced: known?.announced ?? false, suspended: suspended || (known?.suspended ?? false), planEnded })
+    rejected.set(connectionId, { at: now, announced: known?.announced ?? false, suspended: suspended || (known?.suspended ?? false), planEnded, renewalRefused: renewalRefused || (known?.renewalRefused ?? false) })
 }
 
 export function isCredentialRejected(connectionId: string): boolean {
@@ -30,6 +32,12 @@ export function isPlanEnded(connectionId: string): boolean {
 
 export function forgetCredentialRejected(connectionId: string): void {
     rejected.delete(connectionId)
+}
+
+// A run that goes through clears what a run was refused for, never a sign-in its provider no longer
+// renews: that run went out on the last access token, and the next ones fail once it lapses.
+export function forgetRejectionAfterRun(connectionId: string): void {
+    if (!rejected.get(connectionId)?.renewalRefused) rejected.delete(connectionId)
 }
 
 // Whether this run tries the account again: the first to ask once the delay is over, alone. Never a

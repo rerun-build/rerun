@@ -32,6 +32,9 @@ export const CLAUDE_OAUTH = {
     scope: 'org:create_api_key user:profile user:inference',
 } as const
 
+// Anthropic ends a sign-in 27 to 30 days after it was made (RER-2097): the first day it may happen.
+const SIGN_IN_SHORTEST_MS = 27 * 24 * 60 * 60_000
+
 export type ClaudeOAuthStart = {
     authorizeUrl: string
     // PKCE verifier and state, round-tripped through the client (in React state, single
@@ -73,6 +76,8 @@ export type ClaudeOAuthToken = {
     refreshToken?: string
     // Epoch ms when the access token expires, if the endpoint returned `expires_in`.
     expiresAt?: number
+    // Epoch ms when the sign-in itself ends: renewing the token does not move it.
+    signInEndsAt?: number
 }
 
 // Exchange the pasted code for an OAuth token. Anthropic shows the code as `code#state`;
@@ -109,11 +114,13 @@ export async function exchangeClaudeCode(rawCode: string, verifier: string, expe
         }
         throw new Error(`Token exchange failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
     }
-    const json = (await res.json()) as { access_token?: string; refresh_token?: string; expires_in?: number }
+    const json = (await res.json()) as { access_token?: string; refresh_token?: string; expires_in?: number; refresh_token_expires_in?: number }
     if (!json.access_token) throw new Error('No access_token in response')
+    const announcedMs = typeof json.refresh_token_expires_in === 'number' ? json.refresh_token_expires_in * 1000 : Infinity
     return {
         accessToken: json.access_token,
         refreshToken: typeof json.refresh_token === 'string' ? json.refresh_token : undefined,
         expiresAt: typeof json.expires_in === 'number' ? Date.now() + json.expires_in * 1000 : undefined,
+        signInEndsAt: typeof json.refresh_token === 'string' ? Date.now() + Math.min(announcedMs, SIGN_IN_SHORTEST_MS) : undefined,
     }
 }

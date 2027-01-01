@@ -17,6 +17,10 @@ const { afterEach, beforeAll, beforeEach, describe, expect, it } = await import(
 const { getRun } = await import('../db/repos/runs.js')
 const { listMessages } = await import('../db/repos/messages.js')
 const { clearBoxBackups } = await import('../connections/backups.js')
+const { ensureFreshClaudeToken } = await import('../connections/claude-token.js')
+const { connectionEnvPath } = await import('../config/paths.js')
+const { writeEnvFile } = await import('../lib/env-file.js')
+const { findConnection } = await import('../connections/registry.js')
 const { forgetCredentialRejected, isCredentialRejected, isPlanEnded, recordCredentialRejected, SIGNED_OUT_RETRY_MS } = await import('../connections/credential-rejections.js')
 const { BACKUP_AGENT_ID: id, chain, forgetBackupTurns, listTwoBackups, send, setUpBackupAgent, storedSwitches } = await import('./__fixtures__/backup-agent.js')
 
@@ -163,6 +167,40 @@ describe('a turn whose account was signed out moves to a backup', () => {
         expect(retried.run.providerSwitch).toBeUndefined()
         expect(isCredentialRejected(primary)).toBe(false)
         expect(next.run.providerSwitch).toMatchObject({ kind: 'back', reason: 'signedOut', to: { connectionId: primary } })
+    })
+
+    // RER-2097: a refused renewal leaves the old access token working for hours. A run that goes through
+    // on it says nothing of the sign-in, which is over.
+    it('stays signed out after a run on the old token once its renewal was refused, until a renewal goes through', async () => {
+        await clearBoxBackups()
+        const connection = (await findConnection(primary))!
+        const env = { ...connection.env }
+        Object.assign(connection.env, { CLAUDE_CODE_OAUTH_TOKEN: 'a', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'r', CLAUDE_CODE_OAUTH_EXPIRES_AT: String(Date.now() + 4 * 60_000) })
+        await writeEnvFile(connectionEnvPath(primary), connection.env)
+        const fetching = vi.spyOn(globalThis, 'fetch')
+        try {
+            fetching.mockImplementation(async () => new Response(JSON.stringify({ error: 'invalid_grant', error_description: 'Refresh token expired' }), { status: 400 }))
+            await ensureFreshClaudeToken(connection)
+            expect(isCredentialRejected(primary)).toBe(true)
+
+            expect((await send('draft the report')).outcome.kind).toBe('done')
+            expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+            expect(isCredentialRejected(primary)).toBe(true)
+
+            await listTwoBackups(connections)
+            recordCredentialRejected(primary, Date.now() - SIGNED_OUT_RETRY_MS)
+            expect((await send('and the forecast')).outcome.kind).toBe('done')
+            expect(prompts.at(-1)?.connectionId).toBe(primary)
+            expect(isCredentialRejected(primary)).toBe(true)
+
+            fetching.mockImplementation(async () => new Response(JSON.stringify({ access_token: 'b', refresh_token: 'r2', expires_in: 28_800 }), { status: 200 }))
+            await ensureFreshClaudeToken(connection)
+            expect(isCredentialRejected(primary)).toBe(false)
+        } finally {
+            fetching.mockRestore()
+            connection.env = env
+            await writeEnvFile(connectionEnvPath(primary), env)
+        }
     })
 
     it('takes back the line saying it is back when an engine that restarted finds the account still signed out', async () => {

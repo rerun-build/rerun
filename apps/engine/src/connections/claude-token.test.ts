@@ -257,6 +257,59 @@ describe('refreshing', () => {
         expect(await readEnvFile(connectionEnvPath(cnx.id))).not.toHaveProperty('CLAUDE_CODE_OAUTH_EXPIRES_AT')
     })
 
+    // RER-2097: Anthropic ends a sign-in 27 to 30 days after it was made, however often it is renewed.
+    it('keeps the end of the sign-in Anthropic announces, never later than the one already known', async () => {
+        const day = 24 * 3_600_000
+        const endsAt = async (cnx: { id: string }) => (await readEnvFile(connectionEnvPath(cnx.id))).CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT
+        answer({ access_token: 'new-access-token', expires_in: 60, refresh_token_expires_in: 2 * 86_400 })
+        const unknown = await connection(expiring(1), 'end-unknown')
+        await ensureFreshClaudeToken(unknown)
+        expect(await endsAt(unknown)).toBe(String(NOW + 2 * day))
+        expect(unknown.env.CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT).toBe(String(NOW + 2 * day))
+
+        const sooner = await connection({ ...expiring(1), CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: String(NOW + day) }, 'end-sooner')
+        await ensureFreshClaudeToken(sooner)
+        expect(await endsAt(sooner)).toBe(String(NOW + day))
+    })
+
+    it('keeps the end of the sign-in already known when the response announces none', async () => {
+        answer({ access_token: 'new-access-token', expires_in: 60 })
+        const cnx = await connection({ ...expiring(1), CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: String(NOW + 5_000) }, 'end-kept')
+        await ensureFreshClaudeToken(cnx)
+        expect(cnx.env.CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT).toBe(String(NOW + 5_000))
+        expect((await readEnvFile(connectionEnvPath(cnx.id))).CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT).toBe(String(NOW + 5_000))
+    })
+
+    // RER-2097: a run started before someone signed in again still holds the sign-in it replaced.
+    describe('on a sign-in replaced meanwhile', () => {
+        const signedInAgain = { CLAUDE_CODE_OAUTH_TOKEN: 'second-access', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'second-refresh', CLAUDE_CODE_OAUTH_EXPIRES_AT: String(NOW + 8 * 3_600_000), CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: String(NOW + 27 * 24 * 3_600_000) }
+
+        it.each([
+            ['is refused', { error: 'invalid_grant' }, false],
+            ['goes through', { access_token: 'new-access-token', refresh_token: 'new-refresh-token', expires_in: 28_800, refresh_token_expires_in: 86_400 }, true],
+        ])('leaves the new one alone when the renewal of the old one %s', async (_label, body, ok) => {
+            answer(body, ok)
+            const held = await connection({ ...expiring(1), CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT: String(NOW + 86_400_000) }, 'replaced')
+            await writeEnvFile(connectionEnvPath(held.id), signedInAgain)
+            await ensureFreshClaudeToken(held)
+
+            expect(fetchMock).toHaveBeenCalledTimes(1)
+            expect(isCredentialRejected(held.id)).toBe(false)
+            expect(await readEnvFile(connectionEnvPath(held.id))).toEqual(signedInAgain)
+            expect(held.env).toEqual(signedInAgain)
+        })
+
+        it('forgets the old refresh token when the new one was pasted without any', async () => {
+            answer({ error: 'invalid_grant' }, false)
+            const held = await connection(expiring(1), 'replaced-by-paste')
+            await writeEnvFile(connectionEnvPath(held.id), { CLAUDE_CODE_OAUTH_TOKEN: 'pasted' })
+            await ensureFreshClaudeToken(held)
+
+            expect(isCredentialRejected(held.id)).toBe(false)
+            expect(held.env).toEqual({ CLAUDE_CODE_OAUTH_TOKEN: 'pasted' })
+        })
+    })
+
     it('writes nothing on a rejected refresh or a response with no access token', async () => {
         const cnx = await connection(expiring(1))
         const before = await readEnvFile(connectionEnvPath(cnx.id))

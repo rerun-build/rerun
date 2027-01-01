@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { readAccountTier } from './agy-account.js'
 import { readKimiTier } from './kimi-account.js'
 import { existsSync } from 'node:fs'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
+import { CLAUDE_SIGN_IN_ENDS_KEY, CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
 import { isCredentialRejected, isPlanEnded } from './credential-rejections.js'
@@ -49,7 +49,13 @@ export function isConnected(connection: LoadedConnection): boolean {
     return !!key && !!connection.env[key]
 }
 
+function signInEndOf(connection: LoadedConnection): string | undefined {
+    const endsAt = Number(connection.env[CLAUDE_SIGN_IN_ENDS_KEY])
+    return endsAt > 0 && Number.isFinite(endsAt) ? new Date(endsAt).toISOString() : undefined
+}
+
 export function toSummary(connection: LoadedConnection): ConnectionSummary {
+    const signInEndsAt = signInEndOf(connection)
     return {
         id: connection.id,
         ...connection.config,
@@ -57,6 +63,7 @@ export function toSummary(connection: LoadedConnection): ConnectionSummary {
         connected: isConnected(connection),
         credentialRejected: isCredentialRejected(connection.id),
         ...(isPlanEnded(connection.id) ? { planEnded: true } : {}),
+        ...(signInEndsAt ? { signInEndsAt } : {}),
         planLimits: readPlanLimits(connection.id),
         cliModels: readCliModels(connection.id),
         providerModels: connection.config.provider === 'opencode' ? opencodeProviderModels() : null,

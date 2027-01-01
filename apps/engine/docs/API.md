@@ -560,6 +560,13 @@ first time a backup serves it, at a failed run or at the start of one, the engin
 is unpaid, the marker and the connection also carry `planEnded: true`: the plan has to be renewed, a new
 sign-in on the same account changes nothing. A run that goes through, or a refused sign-in, clears it.
 
+A Claude sign-in ends 27 to 30 days after it was made, however often its token is renewed. The connection
+gives that day as `signInEndsAt` (ISO) when it is known: from the `CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT` key
+(ms) stored with the sign-in, or from what Anthropic announces when it renews the token.
+Once Anthropic refuses to renew the token,
+the connection stays `credentialRejected` until new keys or a renewal that goes through: a run that still
+works on the last access token does not clear it.
+
 An account Google suspended from Antigravity (the run's `error` is `Google suspended this account's
 Antigravity access`) moves the same way. Its marker keeps `reason: "signedOut"` and adds `suspended: true`,
 and while a backup serves its runs, none tries the account again until it is signed in again. With no

@@ -72,7 +72,7 @@ import { ConnectionInputError } from '@/app/api/_services/connection-input-error
 import { azureProbeRefusal, withAzureEndpoint } from '@/app/api/_services/azure-connection-input'
 import { isAzureSignInOffered } from '@/lib/azure/entra'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { type ModelRoute, NO_BOX_ROUTES, NO_SPACE_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { type ModelRoute, NO_BOX_ROUTES, NO_SPACE_ROUTES, CLAUDE_SIGN_IN_ENDS_KEY, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
@@ -382,12 +382,13 @@ export function startClaudeSignIn(): ClaudeOAuthStart {
 }
 
 export async function claudeKeysFromCode(code: string, verifier: string, state: string): Promise<Record<string, string>> {
-    const { accessToken, refreshToken, expiresAt } = await exchangeClaudeCode(code, verifier, state)
+    const { accessToken, refreshToken, expiresAt, signInEndsAt } = await exchangeClaudeCode(code, verifier, state)
     const keys: Record<string, string> = { CLAUDE_CODE_OAUTH_TOKEN: accessToken }
     // Without the refresh material the engine cannot keep the token fresh, and the user is
     // back here every day. A setup-token pasted by hand legitimately has none.
     if (refreshToken) keys.CLAUDE_CODE_OAUTH_REFRESH_TOKEN = refreshToken
     if (expiresAt !== undefined) keys.CLAUDE_CODE_OAUTH_EXPIRES_AT = String(expiresAt)
+    if (signInEndsAt !== undefined) keys[CLAUDE_SIGN_IN_ENDS_KEY] = String(signInEndsAt)
     return keys
 }
 

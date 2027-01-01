@@ -8,7 +8,7 @@ import type { ModelOverride } from '../../agents/providers.js'
 import { quickRepliesCall } from '../../agents/quick-replies-stream.js'
 import type { LoadedAgent } from '../../agents/types.js'
 import { fileAuthorOf, fileRunWrites } from '../../brain/files.js'
-import { forgetCredentialRejected } from '../../connections/credential-rejections.js'
+import { forgetRejectionAfterRun } from '../../connections/credential-rejections.js'
 import { clearPlanLimitLatch } from '../../connections/plan-limits.js'
 import { setAgentStatus } from '../../db/repos/agents.js'
 import { appendMessage } from '../../db/repos/messages.js'
@@ -136,7 +136,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         costMicros = earlier ? (sum(counted(done.costMicros), counted(earlier.costMicros)) ?? null) : done.costMicros
         await finishRun(state.agent.id, run.id, usage, state.steps, costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
         if (state.connection) {
-            forgetCredentialRejected(state.connection.id)
+            forgetRejectionAfterRun(state.connection.id)
             clearPlanLimitLatch(state.connection.id, state.model)
         }
     }

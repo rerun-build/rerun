@@ -179,6 +179,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // The credential was turned away because the plan behind it ended or is unpaid: the sign-in still
     // works, so the plan has to be renewed. Absent otherwise, and from an engine older than it.
     planEnded: z.boolean().optional(),
+    // When the sign-in itself ends (ISO), however often its token is renewed: only a new sign-in moves
+    // it. Claude alone says so. Absent when unknown, and from an engine older than it.
+    signInEndsAt: z.string().optional(),
     // Defaulted rather than required: an engine older than plan limits answers without it.
     planLimits: planLimitsSchema.nullable().default(null),
     cliModels: cliModelsSchema.nullable().default(null),
@@ -317,10 +320,13 @@ export function claudeTokenIssue(value: string): ClaudeTokenIssue | null {
     return null
 }
 
+// The end of the Claude sign-in in ms, beside `EXPIRES_AT`, the end of its access token.
+export const CLAUDE_SIGN_IN_ENDS_KEY = 'CLAUDE_CODE_OAUTH_SIGN_IN_ENDS_AT'
+
 export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, string[]> = {
     rerun: [],
     anthropic: [],
-    claude: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT'],
+    claude: ['CLAUDE_CODE_OAUTH_REFRESH_TOKEN', 'CLAUDE_CODE_OAUTH_EXPIRES_AT', CLAUDE_SIGN_IN_ENDS_KEY],
     codex: ['CODEX_OAUTH_REFRESH_TOKEN', 'CODEX_OAUTH_ID_TOKEN', 'CODEX_OAUTH_ACCOUNT_ID', 'CODEX_OAUTH_EXPIRES_AT'],
     openai: [],
     // The engine still resolves this alias, so a migration has to carry it over.

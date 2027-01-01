@@ -20,6 +20,18 @@ describe('exchangeClaudeCode', () => {
         expect(JSON.parse(fetch.mock.calls[0]![1].body)).toMatchObject({ code: 'code', state: 'state', code_verifier: 'verifier' })
     })
 
+    // RER-2097: the first sign-ins end after 27 days, whatever longer end is announced.
+    it.each([
+        ['none is announced', {}, 27],
+        ['a sooner one is announced', { refresh_token_expires_in: 10 * 86_400 }, 10],
+        ['a later one is announced', { refresh_token_expires_in: 30 * 86_400 }, 27],
+    ])('says when the sign-in ends: %s', async (_label, announced, days) => {
+        vi.useFakeTimers({ now: 0, toFake: ['Date'] })
+        answer({ access_token: 'sk-ant-oat01-access', refresh_token: 'refresh', expires_in: 3600, ...announced }, 200)
+        expect((await exchangeClaudeCode('code#state', 'verifier', 'state')).signInEndsAt).toBe(days * 86_400_000)
+        vi.useRealTimers()
+    })
+
     it('names a code Claude refused, without its words, and keeps them in the logs (RER-683)', async () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
         answer({ error: 'invalid_grant', error_description: "Invalid 'code' in request." }, 400)
