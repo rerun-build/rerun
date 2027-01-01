@@ -6,8 +6,11 @@ import { loadPublished, opensInViewer, type PublishedEntry } from '@/lib/publish
 import { VIEWER_DOCUMENT_READY } from '@/lib/published/marker'
 import { publishedOriginOf } from '@/lib/published/origin'
 import { viewerKindOf } from '@/lib/published/viewer-kind'
+import { publishedMachineOf } from '@/lib/published/machine'
+import { readInPassing } from '@/lib/published/source'
 import { thumbnailKeyFor } from '@/lib/services/publish'
-import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
+import { removeFromMachine, thumbnailKeyBeside, uploadToMachine, versionFolderOf } from '@/lib/services/publish-machine'
+import { PUBLISHED_BUCKET, removeFromBucket } from '@/lib/services/publish-storage'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { safeSharp } from '@/lib/images/safe-sharp'
 
@@ -20,10 +23,10 @@ function isCapturable(contentType: string): boolean {
     return !contentType.startsWith('video/') && !contentType.startsWith('audio/') && !contentType.startsWith('application/zip') && contentType !== 'application/octet-stream'
 }
 
-async function imageThumbnail(storageKey: string): Promise<Buffer | null> {
-    const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(storageKey)
-    if (!data) return null
-    return (await safeSharp(Buffer.from(await data.arrayBuffer())))
+async function imageThumbnail(entry: PublishedEntry): Promise<Buffer | null> {
+    const image = await readInPassing(entry, entry.storage_key)
+    if (!image) return null
+    return (await safeSharp(image))
         .resize(THUMB_WIDTH * THUMB_SCALE, THUMB_HEIGHT * THUMB_SCALE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
         .png()
         .toBuffer()
@@ -50,6 +53,24 @@ async function pageThumbnail(entry: PublishedEntry, requestUrl: string): Promise
     return capture.body
 }
 
+type StoredThumbnail = { key: string; discard: () => Promise<void> }
+
+// Beside the version it shows, and gone with it.
+async function storeThumbnail(entry: PublishedEntry, image: Buffer): Promise<StoredThumbnail | null> {
+    if (entry.stored_on !== 'machine') {
+        const supabase = createServiceRoleClient()
+        const key = thumbnailKeyFor(entry.workspace_id, entry.slug, Date.now())
+        const { error } = await supabase.storage.from(PUBLISHED_BUCKET).upload(key, image, { contentType: 'image/png', upsert: true })
+        if (error) throw new Error(error.message)
+        return { key, discard: () => removeFromBucket(supabase, [key]) }
+    }
+    const machine = await publishedMachineOf(entry)
+    if (!machine) return null
+    const key = thumbnailKeyBeside(entry.storage_key)
+    await uploadToMachine(machine, key, image)
+    return { key, discard: () => removeFromMachine(machine, versionFolderOf(key)) }
+}
+
 // Best effort, after the publish answered: a link without a thumbnail shows its icon.
 export async function captureThumbnail(slug: string, requestUrl: string): Promise<void> {
     try {
@@ -57,16 +78,16 @@ export async function captureThumbnail(slug: string, requestUrl: string): Promis
         if (!entry || !isCapturable(entry.content_type)) return
 
         const isImage = entry.kind === 'file' && entry.content_type.startsWith('image/')
-        const body = isImage ? await imageThumbnail(entry.storage_key) : await pageThumbnail(entry, requestUrl)
+        const body = isImage ? await imageThumbnail(entry) : await pageThumbnail(entry, requestUrl)
         if (!body || body.byteLength === 0) return
 
-        const supabase = createServiceRoleClient()
-        const key = thumbnailKeyFor(entry.workspace_id, slug, Date.now())
-        const { error } = await supabase.storage.from(PUBLISHED_BUCKET).upload(key, body, { contentType: 'image/png', upsert: true })
+        const stored = await storeThumbnail(entry, body)
+        if (!stored) return
+        const { data: updated, error } = await createServiceRoleClient().from('published_files').update<Database['public']['Tables']['published_files']['Update']>({ thumbnail_key: stored.key }).eq('id', entry.id).eq('storage_key', entry.storage_key).select('id')
         if (error) throw new Error(error.message)
-
-        await supabase.from('published_files').update<Database['public']['Tables']['published_files']['Update']>({ thumbnail_key: key }).eq('id', entry.id)
-        if (entry.thumbnail_key && entry.thumbnail_key !== key) await supabase.storage.from(PUBLISHED_BUCKET).remove([entry.thumbnail_key])
+        // Republished meanwhile, the link has other bytes and its own capture on the way: this one just
+        // brought back the folder of a version that is gone.
+        if (updated.length === 0) await stored.discard()
     } catch (err) {
         console.warn('[published] thumbnail capture failed', slug, err instanceof Error ? err.message : err)
     }

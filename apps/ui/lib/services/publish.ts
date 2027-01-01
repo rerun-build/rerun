@@ -2,7 +2,7 @@ import { assertAgentInWorkspace, can, keepVisible, visibleAgentIds, type Actor }
 import { recordAudit, type AuditAuthor } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
-import { agentFilesBase, SHARED_FILES_BASE } from '@/lib/engine/client'
+import { agentFilesBase, SHARED_FILES_BASE, supportsPublishedFiles } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { opaqueToken } from '@/lib/opaque-token'
 import { sameEntries } from '@/lib/utils'
@@ -25,19 +25,23 @@ import { grantsForPage, publishedTables, type PageTableRequest } from '@/lib/pub
 import { normalizeInvites } from '@/lib/published/invites'
 import { hashPassword } from '@/lib/published/password'
 import { AppError } from '@/lib/i18n/action-error'
-import { siteObjectKey } from '@/lib/published/site-path'
+import { publishedMachineOf } from '@/lib/published/machine'
+import { publishedThumbnailPath } from '@/lib/published/thumbnail-path'
 import { hubBaseUrl } from '@/lib/services/hub'
-import { isDirectory, PUBLISHED_BUCKET, publishedFileName, uploadPublishedFile, uploadSite, type ServiceClient } from '@/lib/services/publish-storage'
+import { copyFileOnMachine, copySiteOnMachine, removeFromMachine, versionFolderOf, type MachineTarget } from '@/lib/services/publish-machine'
+import { isDirectory, PUBLISHED_BUCKET, publishedFileName, removeFromBucket, storageKeysOf, uploadPublishedFile, uploadSite, type ServiceClient, type StoredObjects, type UploadedObjects } from '@/lib/services/publish-storage'
 import type { PublishResult, PublishScope, PublishedFile } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 
-// File publishing. An agent publishes a file from its engine workspace; the bytes are copied
-// server-to-server (engine /raw → Supabase Storage), NEVER through the LLM context. A
-// `published_files` row records the mapping, the identity (slug) and who may open it. Everything
-// is served from <slug>.rerun.site (lib/published/host.ts), which checks that access before any
-// byte leaves the private bucket; /p/<slug> is the older link and redirects there.
+// File publishing. An agent publishes a file from its engine workspace; the engine copies the bytes
+// aside on its own machine (publish-machine.ts), NEVER through the LLM context. A `published_files`
+// row records the mapping, the identity (slug) and who may open it. Everything is served from
+// <slug>.rerun.site (lib/published/host.ts), which checks that access before any byte leaves the
+// machine (lib/published/source.ts); /p/<slug> is the older link and redirects there.
+// The private `published` bucket still takes the publishes of an engine without `published.files`,
+// and holds the older links until apps/ui/scripts/published-to-engine.ts has moved them.
 
 const THUMBNAIL_URL_TTL_SECONDS = 60 * 60
 
@@ -76,7 +80,7 @@ async function ensureBucket(supabase: ServiceClient): Promise<void> {
     if (error) await supabase.storage.updateBucket(PUBLISHED_BUCKET, { public: false }).catch(() => {})
 }
 
-type PublishedObjects = { kind: string; storage_key: string; files: string[] | null; thumbnail_key?: string | null }
+type PublishedObjects = StoredObjects & { stored_on: string }
 
 // Key bytes by workspace + slug + original filename, so re-publishing a different file under a
 // new slug never collides, and the browser sees a sensible filename.
@@ -99,11 +103,6 @@ function fileUrlFor(slug: string, kind: string, contentType: string, hosts: Publ
     if (rendersAsPage(kind, contentType)) return null
     const origin = pageOriginIn(hosts, slug)
     return origin ? `${origin}/__rerun/raw` : shareUrlFor(slug, hosts)
-}
-
-function storageKeysOf(row: PublishedObjects): string[] {
-    const keys = row.kind !== 'site' ? [row.storage_key] : (row.files ?? []).map((_, index) => siteObjectKey(row.storage_key, index))
-    return row.thumbnail_key ? [...keys, row.thumbnail_key] : keys
 }
 
 async function generateFreeSlug(supabase: ServiceClient, customSlug?: string): Promise<string> {
@@ -166,6 +165,27 @@ function withoutClosingSlashes(path: string): string {
     return path.length - end >= 2 ? path.slice(0, end + 1) : path
 }
 
+type VersionInput = { conn: EngineConnection; engineAgentId: string; workspaceId: number; slug: string; base: string; scope: PublishScope; path: string }
+
+async function storeVersion(supabase: ServiceClient, { conn, engineAgentId, workspaceId, slug, base, scope, path }: VersionInput): Promise<UploadedObjects> {
+    const folder = await isDirectory(conn, base, path)
+    if (await supportsPublishedFiles(conn)) {
+        const copy = folder ? copySiteOnMachine : copyFileOnMachine
+        return copy({ conn, engineAgentId }, { base, scope, path }, slug)
+    }
+    await ensureBucket(supabase)
+    return folder
+        ? uploadSite(supabase, conn, base, path, `${workspaceId}/${slug}/site-${Date.now()}`)
+        : uploadPublishedFile(supabase, conn, base, path, storageKeyFor(workspaceId, slug, path))
+}
+
+async function removeStale(supabase: ServiceClient, machine: MachineTarget, previous: PublishedObjects, current: UploadedObjects): Promise<void> {
+    if (previous.stored_on === 'machine') return removeFromMachine(machine, versionFolderOf(previous.storage_key))
+    const kept = new Set(current.storedOn === 'bucket' ? storageKeysOf({ kind: current.kind, storage_key: current.storageKey, files: current.files }) : [])
+    const stale = storageKeysOf(previous).filter(key => !kept.has(key))
+    if (stale.length > 0) await removeFromBucket(supabase, stale)
+}
+
 // Publish a workspace file, or a folder with an index.html served as a site. Re-publishing the same
 // path upserts in place and keeps the existing slug/URL, whatever slug is given, and the access
 // it had, password and invites included, whatever access the coworker passes.
@@ -183,7 +203,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     const { data: existing } = await selectMaybeSingle(
         supabase,
         'published_files',
-        ['slug', 'kind', 'storage_key', 'files', 'thumbnail_key', 'data_tables', ...ACCESS_COLUMNS] as const,
+        ['slug', 'kind', 'storage_key', 'stored_on', 'files', 'thumbnail_key', 'data_tables', ...ACCESS_COLUMNS] as const,
         { agent_id: agentId, source_scope: scope, source_path: cleanPath },
     )
     // Checked before the upload, so a machine that cannot list its tables fails the publish early.
@@ -200,11 +220,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     const hosts = await publishHostsOf(workspaceId)
     const url = shareUrlFor(slug, hosts)
 
-    // The bytes go engine → Storage server-to-server, never through the LLM context.
-    await ensureBucket(supabase)
-    const uploaded = (await isDirectory(conn, base, cleanPath))
-        ? await uploadSite(supabase, conn, base, cleanPath, `${workspaceId}/${slug}/site-${Date.now()}`)
-        : await uploadPublishedFile(supabase, conn, base, cleanPath, storageKeyFor(workspaceId, slug, cleanPath))
+    const uploaded = await storeVersion(supabase, { conn, engineAgentId, workspaceId, slug, base, scope, path: cleanPath })
     const pageTables = publishedTables(rendersAsPage(uploaded.kind, uploaded.contentType), requestedTables, parseDataGrants(existing?.data_tables))
 
     const row: Database['public']['Tables']['published_files']['Insert'] = {
@@ -214,6 +230,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         source_path: cleanPath,
         source_scope: scope,
         storage_key: uploaded.storageKey,
+        stored_on: uploaded.storedOn,
         kind: uploaded.kind,
         files: uploaded.files,
         content_type: uploaded.contentType,
@@ -229,7 +246,10 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     const { error: rowErr } = await supabase
         .from('published_files')
         .upsert<Database['public']['Tables']['published_files']['Insert']>(row, { onConflict: 'agent_id,source_scope,source_path' })
-    if (rowErr) throw new Error(`Failed to record published file: ${rowErr.message}`)
+    if (rowErr) {
+        if (uploaded.storedOn === 'machine') await removeFromMachine({ conn, engineAgentId }, versionFolderOf(uploaded.storageKey))
+        throw new Error(`Failed to record published file: ${rowErr.message}`)
+    }
 
     if (options.audit) void recordAudit(workspaceId, options.audit, { action: 'pagePublished', target: uploaded.title || cleanPath, after: url, about: { agentId } })
 
@@ -243,11 +263,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
 
     // Whatever the previous publish left behind and this one no longer points at, the old
     // thumbnail included: it showed the previous bytes.
-    if (existing) {
-        const current = new Set(storageKeysOf({ kind: uploaded.kind, storage_key: uploaded.storageKey, files: uploaded.files }))
-        const stale = storageKeysOf(existing).filter(key => !current.has(key))
-        if (stale.length > 0) await supabase.storage.from(PUBLISHED_BUCKET).remove(stale).catch(() => {})
-    }
+    if (existing) await removeStale(supabase, { conn, engineAgentId }, existing, uploaded)
 
     return {
         status: 'published',
@@ -269,18 +285,20 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
 
 type RemovalRow = PublishedObjects & { id: string; workspace_id: number; agent_id: string; slug: string; source_path: string; title: string | null; public_url: string | null }
 
+// The row first, so the link stops at once; its bytes after, best effort: a machine that is away keeps
+// them until its coworker goes, and no link leads to them any more.
 async function removePublished(supabase: ServiceClient, row: RemovalRow, by: AuditAuthor): Promise<void> {
-    await supabase.storage.from(PUBLISHED_BUCKET).remove(storageKeysOf(row)).catch(() => {})
     const { error } = await supabase.from('published_files').delete().eq('id', row.id)
     if (error) throw new Error(`Failed to unpublish: ${error.message}`)
     void recordAudit(row.workspace_id, by, { action: 'pageUnpublished', target: row.title || row.source_path, before: row.public_url, about: { agentId: row.agent_id } })
+    if (row.stored_on !== 'machine') return removeFromBucket(supabase, storageKeysOf(row))
+    const machine = await publishedMachineOf(row)
+    if (machine) await removeFromMachine(machine, row.slug)
 }
 
-const REMOVAL_COLUMNS = ['id', 'workspace_id', 'agent_id', 'slug', 'source_path', 'title', 'public_url', 'kind', 'storage_key', 'files', 'thumbnail_key'] as const
+const REMOVAL_COLUMNS = ['id', 'workspace_id', 'agent_id', 'slug', 'source_path', 'title', 'public_url', 'kind', 'storage_key', 'stored_on', 'files', 'thumbnail_key'] as const
 
-// Remove a published file: delete the Storage objects first (tolerate already-gone), then the
-// row — so the link stops working immediately afterwards. Scoped to the agent: an agent can
-// only unpublish its own files.
+// Scoped to the agent: an agent can only unpublish its own files.
 export async function unpublishFile(agentId: string, ident: { path?: string; slug?: string; scope?: PublishScope }, by: AuditAuthor): Promise<{ status: 'unpublished'; slug: string; path: string }> {
     const path = ident.path?.trim() ? workspaceRelativePath(ident.path.trim()) : undefined
     const slug = ident.slug?.trim()
@@ -377,6 +395,7 @@ const LISTED_COLUMNS = [
     'invited',
     'password_hash',
     'thumbnail_key',
+    'stored_on',
     'created_at',
     'updated_at',
 ] as const
@@ -390,11 +409,24 @@ async function publishHostsOfRows(rows: readonly ListedRow[]): Promise<Map<numbe
 
 const NO_HOSTS: PublishHosts = { base: null, own: new Map() }
 
+// Keyed by slug. A thumbnail on the machine is read through the app, which checks who asks (`/api/files/raw`,
+// the one path the installed mobile apps send their token to); its version is in the address, so the
+// next publish is a new image.
 async function thumbnailUrls(supabase: ServiceClient, rows: readonly ListedRow[]): Promise<Map<string, string>> {
-    const keys = rows.map(row => row.thumbnail_key).filter((key): key is string => !!key)
-    if (keys.length === 0) return new Map()
-    const { data } = await supabase.storage.from(PUBLISHED_BUCKET).createSignedUrls(keys, THUMBNAIL_URL_TTL_SECONDS)
-    return new Map((data ?? []).flatMap(entry => (entry.path && entry.signedUrl ? [[entry.path, entry.signedUrl] as const] : [])))
+    const urls = new Map<string, string>()
+    const slugByKey = new Map<string, string>()
+    for (const row of rows) {
+        if (!row.thumbnail_key) continue
+        if (row.stored_on === 'machine') urls.set(row.slug, publishedThumbnailPath(row.workspace_id, row.slug, row.thumbnail_key))
+        else slugByKey.set(row.thumbnail_key, row.slug)
+    }
+    if (slugByKey.size === 0) return urls
+    const { data } = await supabase.storage.from(PUBLISHED_BUCKET).createSignedUrls([...slugByKey.keys()], THUMBNAIL_URL_TTL_SECONDS)
+    for (const entry of data ?? []) {
+        const slug = entry.path && slugByKey.get(entry.path)
+        if (slug && entry.signedUrl) urls.set(slug, entry.signedUrl)
+    }
+    return urls
 }
 
 // The address is read now, not off the row: a page moves with its workspace's pages domain, and to
@@ -416,7 +448,7 @@ async function toPublishedFiles(supabase: ServiceClient, rows: readonly ListedRo
         requestedAccess: r.requested_access === 'public' ? 'public' : null,
         invited: r.invited,
         hasPassword: !!r.password_hash,
-        thumbnailUrl: (r.thumbnail_key && thumbnails.get(r.thumbnail_key)) || null,
+        thumbnailUrl: thumbnails.get(r.slug) ?? null,
         publishedAt: r.created_at,
         updatedAt: r.updated_at,
     }))
