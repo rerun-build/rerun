@@ -6,15 +6,17 @@ export const READABLE_WHEN_LOCKED = { keychainAccessible: SecureStore.AFTER_FIRS
 
 // A push or a widget launches the app in the background, where a locked iPhone refuses a value saved
 // before READABLE_WHEN_LOCKED: the read waits for the app to come to the front instead of taking the default.
-export function readWhenUnlocked(key: string): Promise<string | null> {
-    return SecureStore.getItemAsync(key).catch((error: unknown) => {
+export function whenUnlocked<T>(read: () => Promise<T>): Promise<T> {
+    return read().catch((error: unknown) => {
         if (AppState.currentState === 'active') throw error
-        return new Promise<string | null>((resolve, reject) => {
+        return new Promise<T>((resolve, reject) => {
             const subscription = AppState.addEventListener('change', state => {
                 if (state !== 'active') return
                 subscription.remove()
-                SecureStore.getItemAsync(key).then(resolve, reject)
+                read().then(resolve, reject)
             })
         })
     })
 }
+
+export const readWhenUnlocked = (key: string): Promise<string | null> => whenUnlocked(() => SecureStore.getItemAsync(key))

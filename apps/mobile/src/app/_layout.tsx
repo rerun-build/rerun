@@ -112,7 +112,7 @@ function App() {
     const gate = updateRequired ? (
         <UpdateRequired />
     ) : secondStep ? (
-        <SecondFactor onSignOut={() => void signOut()} />
+        <SecondFactor session={secondStep} onSignOut={() => void signOut()} />
     ) : signedIn && aiConsent.state === 'needed' ? (
         <OnboardingShell>
             <AiConsent onAgree={aiConsent.grant} onDecline={() => void signOut()} />

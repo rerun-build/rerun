@@ -1,7 +1,7 @@
-import type { Factor } from '@supabase/supabase-js'
+import type { Factor, Session } from '@supabase/supabase-js'
 
 import { ApiError } from '@/api/client'
-import { appFactorOf, owesSecondStep, spendBackupCode } from '@/auth/second-step'
+import { appFactorOf, owesSecondStep, readOwesSecondStep, readSecondStepMethods, spendBackupCode } from '@/auth/second-step'
 
 const mockApi = jest.fn()
 jest.mock('@/api/client', () => {
@@ -10,7 +10,8 @@ jest.mock('@/api/client', () => {
 })
 const mockSetSession = jest.fn()
 const mockGetSession = jest.fn()
-jest.mock('@/auth/supabase', () => ({ supabase: { auth: { setSession: (...args: unknown[]) => mockSetSession(...args), getSession: () => mockGetSession() } } }))
+const mockListFactors = jest.fn()
+jest.mock('@/auth/supabase', () => ({ supabase: { auth: { setSession: (...args: unknown[]) => mockSetSession(...args), getSession: () => mockGetSession(), mfa: { listFactors: () => mockListFactors() } } } }))
 const mockPasskeyGet = jest.fn()
 jest.mock('react-native-passkeys', () => ({ isSupported: () => true, get: (...args: unknown[]) => mockPasskeyGet(...args) }))
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://app.rerun.build' } }))
@@ -32,9 +33,27 @@ describe('second step', () => {
         expect(owesSecondStep('aal1', { app_metadata: {}, factors: [factor('recovery', 'totp', { friendly_name: 'rerun-recovery' })] })).toBe(false)
     })
 
+    it('is read off the token the session carries, without asking Supabase', async () => {
+        const tokenOf = (claims: object) => `header.${btoa(JSON.stringify({ name: 'ÿ?>~', ...claims })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}.signature`
+        const sessionAt = (claims: object) => ({ access_token: tokenOf(claims), user: { app_metadata: { two_step: true }, factors: [] } }) as unknown as Session
+        mockGetSession.mockClear()
+        expect(await readOwesSecondStep(sessionAt({ aal: 'aal1' }))).toBe(true)
+        expect(await readOwesSecondStep(sessionAt({ aal: 'aal2' }))).toBe(false)
+        expect(await readOwesSecondStep(sessionAt({}))).toBe(false)
+        expect(mockGetSession).not.toHaveBeenCalled()
+    })
+
     it("finds the person's authenticator app, never the hub's recovery factor", () => {
         expect(appFactorOf([factor('recovery', 'totp', { friendly_name: 'rerun-recovery' }), factor('app', 'totp', { friendly_name: 'Authenticator app' })])).toBe('app')
         expect(appFactorOf([factor('recovery', 'totp', { friendly_name: 'rerun-recovery' }), factor('half', 'totp', { status: 'unverified' })])).toBeNull()
+    })
+
+    it('offers the authenticator app the session knows of while Supabase does not answer, and its own list once it does', async () => {
+        const session = { user: { factors: [factor('app', 'totp')] } } as unknown as Session
+        mockListFactors.mockResolvedValueOnce({ data: null, error: new Error('unreachable') })
+        expect(await readSecondStepMethods(session)).toEqual({ appFactorId: 'app', hasPasskeys: false })
+        mockListFactors.mockResolvedValueOnce({ data: { all: [factor('newer', 'totp')] }, error: null })
+        expect(await readSecondStepMethods(session)).toEqual({ appFactorId: 'newer', hasPasskeys: false })
     })
 
     describe('by passkey, checked by the hub', () => {

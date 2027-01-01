@@ -1,5 +1,6 @@
+import type { Session } from '@supabase/supabase-js'
 import * as SecureStore from 'expo-secure-store'
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -24,7 +25,7 @@ type Screen = 'passkey' | 'app' | 'backup'
 
 // The second step of the sign-in, on an account with two-step verification: a passkey on this
 // device, the code of the authenticator app, or a backup code. The method last used here leads.
-export function SecondFactor({ onSignOut }: { onSignOut: () => void }) {
+export function SecondFactor({ session, onSignOut }: { session: Session; onSignOut: () => void }) {
     const t = useTranslations('mobileAuth.secondStep')
     const theme = useTheme()
     const insets = useSafeAreaInsets()
@@ -36,9 +37,12 @@ export function SecondFactor({ onSignOut }: { onSignOut: () => void }) {
     const [busy, setBusy] = useState(false)
     const passkeysHere = methods !== null && methods.hasPasskeys
 
+    const [attempt, setAttempt] = useState(0)
+    // Never read again on a new session: reading may refresh it, and the two would feed each other.
+    const readMethods = useEffectEvent(() => readSecondStepMethods(session))
     useEffect(() => {
         let cancelled = false
-        void Promise.all([readSecondStepMethods(), SecureStore.getItemAsync(LAST_METHOD_KEY).catch(() => null)]).then(([read, last]) => {
+        void Promise.all([readMethods(), SecureStore.getItemAsync(LAST_METHOD_KEY).catch(() => null)]).then(([read, last]) => {
             if (cancelled) return
             setMethods(read)
             const passkeyFirst = read.hasPasskeys && (last === 'passkey' || !read.appFactorId)
@@ -47,13 +51,21 @@ export function SecondFactor({ onSignOut }: { onSignOut: () => void }) {
         return () => {
             cancelled = true
         }
-    }, [])
+    }, [attempt])
 
     const show = (next: Screen) => {
         setError(null)
         setCode('')
         setBackupCode('')
         setScreen(next)
+    }
+
+    // None known: they were out of reach when the screen opened, so they are asked for again.
+    const leaveBackup = () => {
+        if (passkeysHere) return show('passkey')
+        if (methods?.appFactorId) return show('app')
+        setMethods(null)
+        setAttempt(current => current + 1)
     }
 
     // Once the session is raised, the root layout opens the app on its own.
@@ -170,7 +182,7 @@ export function SecondFactor({ onSignOut }: { onSignOut: () => void }) {
                         </AppText>
                     )}
                     <View style={{ alignItems: 'center', gap: spacing.lg, marginTop: spacing.xs }}>
-                        {(screen === 'backup' ? [{ label: t('backup.back'), onPress: () => show(passkeysHere ? 'passkey' : methods.appFactorId ? 'app' : 'backup') }, links[links.length - 1]] : links).map(link => (
+                        {(screen === 'backup' ? [{ label: t('backup.back'), onPress: leaveBackup }, links[links.length - 1]] : links).map(link => (
                             <TextLink key={link.label} label={link.label} onPress={link.onPress} />
                         ))}
                     </View>

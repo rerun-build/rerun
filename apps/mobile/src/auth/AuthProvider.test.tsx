@@ -1,6 +1,7 @@
 import { act, render, waitFor } from '@testing-library/react-native'
 import type { Me } from '@rerun/contracts'
 import { useEffect } from 'react'
+import { AppState, type AppStateStatus } from 'react-native'
 
 import { AuthProvider, storedWorkspaceId, useAuth } from './AuthProvider'
 
@@ -22,6 +23,13 @@ const mockSession = { user: { id: 'user-1', email: 'person@example.com' }, acces
 let mockStoredSession: typeof mockSession = mockSession
 // supabase-js tells its listeners about a refresh before `getSession` answers with it.
 let mockRefreshOnRead = false
+// Supabase out of reach: supabase-js answers no session and says why, the phone still keeps its own.
+let mockUnreachable = false
+// What supabase-js answers once it is done asking Supabase again and again.
+type Answer = { data: { session: typeof mockSession | null }; error: Error | null }
+let mockPendingAnswer: Promise<Answer> | null = null
+let mockKeychainLocked = false
+let mockOnPhone: typeof mockSession | null = null
 const mockSignOutSteps: string[] = []
 let mockAuthListener: (event: string, session: unknown) => void = () => {}
 jest.mock('@/auth/supabase', () => ({
@@ -29,7 +37,10 @@ jest.mock('@/auth/supabase', () => ({
         auth: {
             getSession: async () => {
                 if (mockRefreshOnRead) mockAuthListener('TOKEN_REFRESHED', mockStoredSession)
-                return { data: { session: mockStoredSession } }
+                if (mockPendingAnswer) return mockPendingAnswer
+                if (mockKeychainLocked) throw new Error('errSecInteractionNotAllowed')
+                if (mockUnreachable) return { data: { session: null }, error: new Error('The session refresh answered 500') }
+                return { data: { session: mockStoredSession }, error: null }
             },
             onAuthStateChange: (listener: (event: string, session: unknown) => void) => {
                 mockAuthListener = listener
@@ -37,9 +48,14 @@ jest.mock('@/auth/supabase', () => ({
             },
             signOut: async () => {
                 mockSignOutSteps.push('session closed')
-                return {}
+                return { error: null }
             },
         },
+    },
+    readStoredSession: async () => mockOnPhone,
+    forgetStoredSession: async () => {
+        mockSignOutSteps.push('session forgotten')
+        mockOnPhone = null
     },
 }))
 let mockOwesSecondStep = false
@@ -60,18 +76,19 @@ jest.mock('@/api/client', () => {
     }
     return { ApiError }
 })
+const mockClearLocalCache = jest.fn()
 // The account as the disk would keep it: what `load` is told to keep, as the real cache does.
 let mockCached: Me | null = null
 jest.mock('@/data/local-cache', () => ({
     cachedMe: () => ({
-        read: () => null,
+        read: () => mockCached,
         load: (fetch: () => Promise<Me>, keep?: (value: Me) => boolean) =>
             fetch().then(value => {
                 if (keep?.(value) ?? true) mockCached = value
                 return value
             }),
     }),
-    clearLocalCache: () => {},
+    clearLocalCache: () => mockClearLocalCache(),
 }))
 const mockStore = new Map<string, string>()
 // Who may read each entry: the Keychain keeps it beside the value.
@@ -313,6 +330,9 @@ describe('the active workspace', () => {
 })
 
 describe('signing out', () => {
+    beforeEach(() => {
+        mockCached = null
+    })
     afterEach(() => {
         mockStoredSession = mockSession
         mockRefreshOnRead = false
@@ -366,5 +386,168 @@ describe('signing out', () => {
         expect(auth.session).toBeNull()
         expect(auth.me).toBeNull()
         expect(mockSignOutSteps).toEqual(['device unregistered with jwt-refreshed', 'session closed'])
+    })
+})
+
+// RER-2106: a 500 of Supabase as the app opened showed the sign-in screen to a person who never signed out.
+describe('opening while Supabase does not answer', () => {
+    beforeEach(() => {
+        mockStore.clear()
+        mockSignOutSteps.length = 0
+        mockClearLocalCache.mockClear()
+        mockBootstrap.mockReset()
+        mockBootstrap.mockResolvedValue(meOf(B, 'owner'))
+        mockUnreachable = true
+        mockOnPhone = mockSession
+        mockCached = meOf(B)
+    })
+    afterEach(() => {
+        mockUnreachable = false
+        mockOnPhone = null
+        mockCached = null
+        mockOwesSecondStep = false
+    })
+
+    it('opens the app on the session and the account the phone keeps, and asks the hub nothing', async () => {
+        await renderSignedIn()
+        await act(async () => mockAuthListener('INITIAL_SESSION', null))
+
+        expect(auth.ready).toBe(true)
+        expect(auth.session).toBe(mockSession)
+        expect(auth.me?.workspace.id).toBe(B)
+        expect(mockClearLocalCache).not.toHaveBeenCalled()
+        expect(mockBootstrap).not.toHaveBeenCalled()
+        expect(mockSignOutSteps).toEqual([])
+    })
+
+    it('reads the account again and registers the phone once the session is refreshed', async () => {
+        await renderSignedIn()
+        mockUnreachable = false
+        await act(async () => mockAuthListener('TOKEN_REFRESHED', { ...mockSession, access_token: 'jwt-refreshed' }))
+
+        expect(mockBootstrap).toHaveBeenCalledTimes(1)
+        expect(auth.me?.workspace.role).toBe('owner')
+        expect(mockSignOutSteps).toEqual(['device registered with jwt-refreshed'])
+    })
+
+    it('still holds someone who owes their second step out of the app', async () => {
+        mockOwesSecondStep = true
+        await renderSignedIn()
+        expect(auth.session).toBeNull()
+        expect(auth.secondStep).toBe(mockSession)
+    })
+
+    it('waits for the phone to be unlocked when a push opened the app before', async () => {
+        mockUnreachable = false
+        mockKeychainLocked = true
+        const wasActive = AppState.currentState
+        AppState.currentState = 'background'
+        let unlock: (state: AppStateStatus) => void = () => {}
+        const listening = jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+            unlock = listener
+            return { remove: () => {} } as ReturnType<typeof AppState.addEventListener>
+        })
+        await renderSignedIn()
+        expect(auth.ready).toBe(false)
+        expect(mockClearLocalCache).not.toHaveBeenCalled()
+
+        mockKeychainLocked = false
+        await act(async () => unlock('active'))
+        expect(auth.ready).toBe(true)
+        expect(auth.session).toBe(mockSession)
+        AppState.currentState = wasActive
+        listening.mockRestore()
+    })
+
+    it('shows the sign-in when the phone keeps no session', async () => {
+        mockOnPhone = null
+        await renderSignedIn()
+        expect(auth.ready).toBe(true)
+        expect(auth.session).toBeNull()
+        expect(mockClearLocalCache).toHaveBeenCalled()
+    })
+
+    it('takes the session off the phone when the person signs out', async () => {
+        await renderSignedIn()
+        await act(() => auth.signOut())
+        expect(auth.session).toBeNull()
+        expect(mockOnPhone).toBeNull()
+        expect(mockSignOutSteps).toEqual(['session forgotten'])
+    })
+
+    describe('and supabase-js keeps asking it', () => {
+        const PATIENCE_MS = 3_000
+        const pass = (ms: number) => act(async () => void (await jest.advanceTimersByTimeAsync(ms)))
+        let answer: (value: Answer) => void
+
+        beforeEach(async () => {
+            jest.useFakeTimers()
+            const pending = deferred<Answer>()
+            mockPendingAnswer = pending.promise
+            answer = pending.resolve
+            await renderSignedIn()
+        })
+        afterEach(() => {
+            mockPendingAnswer = null
+            jest.useRealTimers()
+        })
+
+        it('opens the app on what the phone keeps after a few seconds, not before', async () => {
+            await pass(PATIENCE_MS - 100)
+            expect(auth.ready).toBe(false)
+
+            await pass(200)
+            expect(auth.ready).toBe(true)
+            expect(auth.session).toBe(mockSession)
+            expect(auth.me?.workspace.id).toBe(B)
+            expect(mockBootstrap).not.toHaveBeenCalled()
+            expect(mockSignOutSteps).toEqual([])
+        })
+
+        it('reads the account again and registers the phone once, when the refresh goes through', async () => {
+            await pass(PATIENCE_MS)
+            const refreshed = { ...mockSession, access_token: 'jwt-refreshed' }
+            mockStoredSession = refreshed
+            mockPendingAnswer = null
+            mockUnreachable = false
+            await act(async () => mockAuthListener('TOKEN_REFRESHED', refreshed))
+            await act(async () => answer({ data: { session: refreshed }, error: null }))
+            mockStoredSession = mockSession
+
+            expect(auth.session).toBe(refreshed)
+            expect(mockBootstrap).toHaveBeenCalledTimes(1)
+            expect(auth.me?.workspace.role).toBe('owner')
+            expect(mockSignOutSteps).toEqual(['device registered with jwt-refreshed'])
+        })
+
+        it('goes back to the sign-in when Supabase refuses the session', async () => {
+            await pass(PATIENCE_MS)
+            mockOnPhone = null
+            await act(async () => answer({ data: { session: null }, error: null }))
+            expect(auth.ready).toBe(true)
+            expect(auth.session).toBeNull()
+            expect(mockClearLocalCache).toHaveBeenCalled()
+        })
+
+        it('stays open when supabase-js gives up for now', async () => {
+            await pass(PATIENCE_MS)
+            await act(async () => answer({ data: { session: null }, error: new Error('The session refresh answered 500') }))
+            expect(auth.session).toBe(mockSession)
+            expect(mockClearLocalCache).not.toHaveBeenCalled()
+        })
+
+        it('takes the session off the phone without waiting for it, and lets the next person in', async () => {
+            await pass(PATIENCE_MS)
+            await act(async () => void auth.signOut())
+            expect(auth.session).toBeNull()
+            await pass(PATIENCE_MS)
+            expect(mockOnPhone).toBeNull()
+            expect(mockSignOutSteps).toEqual(['session forgotten'])
+
+            const next = { user: { id: 'user-2', email: 'next@example.com' }, access_token: 'jwt-next' }
+            await act(async () => mockAuthListener('SIGNED_IN', next))
+            await act(async () => answer({ data: { session: null }, error: new Error('The session refresh answered 500') }))
+            expect(auth.session).toBe(next)
+        })
     })
 })

@@ -1,5 +1,5 @@
 import { mobileApi, TWO_STEP_RECOVERY_FACTOR_NAME } from '@rerun/contracts'
-import type { AuthenticatorAssuranceLevels, Factor, User } from '@supabase/supabase-js'
+import type { AuthenticatorAssuranceLevels, Factor, Session, User } from '@supabase/supabase-js'
 
 import { ApiError, hub } from '@/api/client'
 import { supabase } from '@/auth/supabase'
@@ -18,18 +18,26 @@ export function owesSecondStep(level: AuthenticatorAssuranceLevels | null | unde
     return user.app_metadata?.two_step === true || (user.factors ?? []).some(own)
 }
 
-export async function readOwesSecondStep(): Promise<boolean> {
-    const [{ data: level }, { data }] = await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(), supabase.auth.getSession()])
-    return owesSecondStep(level?.currentLevel, data.session?.user)
+function assuranceOf(accessToken: string): AuthenticatorAssuranceLevels | null {
+    const payload = accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    const claims = JSON.parse(atob(payload.padEnd(Math.ceil(payload.length / 4) * 4, '='))) as { aal?: AuthenticatorAssuranceLevels }
+    return claims.aal ?? null
+}
+
+// Read off the session itself: asked of supabase-js while it cannot refresh the token, the answer would be
+// "owes nothing", and the app would open on someone who still does.
+export async function readOwesSecondStep(session: Session): Promise<boolean> {
+    return owesSecondStep(assuranceOf(session.access_token), session.user)
 }
 
 export function appFactorOf(factors: Factor[]): string | null {
     return factors.find(factor => own(factor) && factor.factor_type === 'totp')?.id ?? null
 }
 
-export async function readSecondStepMethods(): Promise<SecondStepMethods> {
+// Supabase out of reach lists nothing: the session still names the app the person set up.
+export async function readSecondStepMethods(session: Session): Promise<SecondStepMethods> {
     const [{ data }, options] = await Promise.all([supabase.auth.mfa.listFactors(), passkeyDomain() ? readPasskeyOptions() : null])
-    return { appFactorId: appFactorOf(data?.all ?? []), hasPasskeys: options !== null }
+    return { appFactorId: appFactorOf(data?.all ?? session.user.factors ?? []), hasPasskeys: options !== null }
 }
 
 export async function verifyAppCode(factorId: string, code: string): Promise<boolean> {

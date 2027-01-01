@@ -1,4 +1,4 @@
-import { bestEffort, type Me, type PermissionKey } from '@rerun/contracts'
+import { bestEffort, reportBestEffortFailure, sleep, type Me, type PermissionKey } from '@rerun/contracts'
 import type { Session } from '@supabase/supabase-js'
 import * as SecureStore from 'expo-secure-store'
 import { createContext, useCallback, useContext, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -10,10 +10,11 @@ import { forgetGoogleAccount } from '@/auth/google'
 import { readOwesSecondStep } from '@/auth/second-step'
 import { KEYCHAIN } from '@/auth/secure-storage'
 import { bootstrap } from '@/auth/sign-in'
-import { supabase } from '@/auth/supabase'
+import { forgetStoredSession, readStoredSession, supabase } from '@/auth/supabase'
 import { forgetSupportChat } from '@/components/home/account-actions'
 import { cachedMe, clearLocalCache } from '@/data/local-cache'
 import { forgetPerson, identifyPerson, registerWorkspace } from '@/lib/analytics'
+import { whenUnlocked } from '@/lib/keychain-read'
 import { registerDevice, unregisterDevice } from '@/notifications/push'
 import { clearPushPortraits } from '@/notifications/push-portraits'
 import { clearWatch } from '@/watch/sign-out'
@@ -22,6 +23,10 @@ import { clearWidgets } from '@/widgets/refresh'
 // Each device keeps its own active workspace, as the hub expects: it is named on every request
 // instead of moving the account's default under the web session.
 const WORKSPACE_KEY = 'rerun.workspace-id'
+
+// How long a screen waits for supabase-js to hand over the session: with an expired token and Supabase out of
+// reach, it asks again for 25 seconds before it answers (RER-2106).
+const SUPABASE_PATIENCE_MS = 3_000
 
 type AuthState = {
     // False until the stored session has been read: the app shows nothing rather than flash sign-in.
@@ -72,6 +77,9 @@ async function loadMe(accessToken: string): Promise<Me> {
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [sessionRead, setSessionRead] = useState(false)
     const [rawSession, setRawSession] = useState<Session | null>(null)
+    // Opened on the session the phone keeps while Supabase cannot refresh it: the hub would refuse its
+    // token, so it is asked nothing until the refresh goes through.
+    const [awaitingRefresh, setAwaitingRefresh] = useState(false)
     // Whether the person last checked still owes their second step. Kept per person, not per token: a
     // refreshed token is checked again behind the screen, which stays as it was meanwhile. Forgotten
     // at sign-out: the same person signing in again starts a session that has to be checked first.
@@ -94,41 +102,84 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         [accepts]
     )
 
-    useEffect(() => {
-        supabase.auth.getSession().then(({ data }) => {
-            setRawSession(data.session)
-            // The account as last read: the home opens on it while the hub is asked again.
-            if (data.session) setMe(cachedMe(data.session.user.id).read())
-            setSessionRead(true)
-        })
-        const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
-            if (next && signingOut.current) return
-            setRawSession(next)
-            if (!next) {
-                setLevel(null)
-                setMe(null)
-                picked.current = null
-                clearLocalCache()
-                forgetSupportChat()
-            }
-        })
-        return () => listener.subscription.unsubscribe()
+    const leave = useCallback(() => {
+        setRawSession(null)
+        setAwaitingRefresh(false)
+        setLevel(null)
+        setMe(null)
+        picked.current = null
+        clearLocalCache()
+        forgetSupportChat()
     }, [])
 
-    const rawToken = rawSession?.access_token
-    const rawUserId = rawSession?.user.id
     useEffect(() => {
-        if (!rawToken || !rawUserId) return
+        let handedOver = false
+        let openedEarly = false
+        const open = (next: Session) => {
+            setRawSession(next)
+            setAwaitingRefresh(!handedOver)
+        }
+        // The account as last read: the home opens on it while the hub is asked again.
+        const openWithAccount = (next: Session) => {
+            open(next)
+            setMe(cachedMe(next.user.id).read())
+        }
+        const readOnPhone = () =>
+            readStoredSession().catch(failure => {
+                reportBestEffortFailure(failure, 'mobile.auth.readStoredSession')
+                return null
+            })
+        const restore = async () => {
+            const reading = whenUnlocked(() => supabase.auth.getSession()).catch((error: unknown) => ({ data: { session: null }, error }))
+            const inTime = await Promise.race([reading.then(() => true), sleep(SUPABASE_PATIENCE_MS).then(() => false)])
+            if (!inTime) {
+                const stored = await readOnPhone()
+                if (stored && !handedOver) {
+                    openedEarly = true
+                    openWithAccount(stored)
+                    setSessionRead(true)
+                }
+            }
+            const { data, error } = await reading
+            // Opened early, the app may be on its way out by now.
+            if (signingOut.current) return
+            if (data.session) handedOver = true
+            if (openedEarly) {
+                if (data.session) open(data.session)
+                else if (!error) leave()
+                return
+            }
+            // Supabase did not answer: the person is still signed in. A session it refused is gone from the phone.
+            const restored = data.session ?? (error ? await readOnPhone() : null)
+            if (restored) openWithAccount(restored)
+            else leave()
+            setSessionRead(true)
+        }
+        void restore()
+        const { data: listener } = supabase.auth.onAuthStateChange((event, next) => {
+            if (next && signingOut.current) return
+            if (next) {
+                handedOver = true
+                open(next)
+            }
+            // It also says "nobody" when Supabase did not answer: `restore` tells the two apart.
+            else if (event !== 'INITIAL_SESSION') leave()
+        })
+        return () => listener.subscription.unsubscribe()
+    }, [leave])
+
+    useEffect(() => {
+        if (!rawSession) return
         let cancelled = false
-        readOwesSecondStep()
+        readOwesSecondStep(rawSession)
             .catch(() => false)
             .then(owesIt => {
-                if (!cancelled) setLevel({ userId: rawUserId, owes: owesIt })
+                if (!cancelled) setLevel({ userId: rawSession.user.id, owes: owesIt })
             })
         return () => {
             cancelled = true
         }
-    }, [rawToken, rawUserId])
+    }, [rawSession])
 
     const email = session?.user.email
     useEffect(() => {
@@ -144,7 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Keyed on the user, not the session: a token refresh hands back a new session for the same person.
     const userId = session?.user.id
     useEffect(() => {
-        if (!userId) return
+        if (!userId || awaitingRefresh) return
         let cancelled = false
         supabase.auth
             .getSession()
@@ -166,7 +217,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return () => {
             cancelled = true
         }
-    }, [userId, accepts, applyMe])
+    }, [userId, awaitingRefresh, accepts, applyMe])
 
     const registerThisDevice = useEffectEvent((forWorkspace: number) => {
         if (!accessToken) return
@@ -174,8 +225,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     // Once per signed-in person, not per refreshed token.
     useEffect(() => {
-        if (workspaceId) registerThisDevice(workspaceId)
-    }, [userId, workspaceId])
+        if (workspaceId && !awaitingRefresh) registerThisDevice(workspaceId)
+    }, [userId, workspaceId, awaitingRefresh])
 
     const switchWorkspace = useCallback(
         async (workspaceId: number) => {
@@ -208,26 +259,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // session must not bring the person back to the home.
     const signOut = useCallback(async () => {
         signingOut.current = true
-        setRawSession(null)
-        setLevel(null)
-        setMe(null)
-        picked.current = null
-        clearLocalCache()
-        forgetSupportChat()
+        leave()
         clearWidgets().catch(error => console.warn('[widgets] not cleared', error))
         clearWatch()
         clearPushPortraits().catch(error => console.warn('[push] portraits not cleared', error))
+        const forgetSession = () => forgetStoredSession().catch(error => reportBestEffortFailure(error, 'mobile.auth.forgetStoredSession'))
         try {
-            const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }))
-            if (data.session) await unregisterDevice({ accessToken: data.session.access_token }).catch(error => console.warn('[push] unregistering the device failed', error))
+            const reading = supabase.auth.getSession().then(
+                ({ data }) => data.session,
+                () => null
+            )
+            const fresh = await Promise.race([reading, sleep(SUPABASE_PATIENCE_MS).then(() => null)])
+            if (fresh) await unregisterDevice({ accessToken: fresh.access_token }).catch(error => console.warn('[push] unregistering the device failed', error))
+            // supabase-js is not asked to close a session it cannot hand over: it would wait on Supabase once
+            // more, then close the one the person may have opened meanwhile.
+            else await forgetSession()
             await SecureStore.deleteItemAsync(WORKSPACE_KEY).catch(() => {})
-            await supabase.auth.signOut({ scope: 'local' }).catch(error => console.warn('[auth] signing out failed', error))
+            const { error } = fresh ? await supabase.auth.signOut({ scope: 'local' }).catch((error: unknown) => ({ error })) : { error: null }
+            if (error) {
+                console.warn('[auth] signing out failed', error)
+                await forgetSession()
+            }
         } finally {
             signingOut.current = false
         }
         forgetGoogleAccount()
         forgetPerson().catch(() => {})
-    }, [])
+    }, [leave])
 
     return <AuthContext.Provider value={{ ready, session, secondStep, me, switchWorkspace, refreshMe, signOut }}>{children}</AuthContext.Provider>
 }
