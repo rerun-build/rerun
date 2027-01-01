@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Animated, Easing, View, type LayoutChangeEvent } from 'react-native'
-import { useReducedMotion } from 'react-native-reanimated'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { useTheme } from '@/theme/theme'
 import { mix } from '@/theme/tokens'
+
+import { useLoop } from './useLoop'
 
 // Port of the web `BorderBeam` arcs (packages/ui/src/BorderBeam.tsx): a conic gradient with two
 // opposite arcs spins behind the card, and the card's surface covers all of it but a 1px ring. The
@@ -18,6 +19,11 @@ const BEAM_COLORS = {
 export type BeamTone = keyof typeof BEAM_COLORS | 'neutral'
 
 const HALF_TURN_MS = 3500
+const TURN_EASE = Easing.bezier(0.6, 0, 0.4, 1)
+// The ease of the turn as short straight steps: not every native driver plays the `easing` of an interpolation.
+const TURN_STEPS = Array.from({ length: 25 }, (_, step) => step / 24)
+const TURN = { inputRange: TURN_STEPS, outputRange: TURN_STEPS.map(step => `${220 + TURN_EASE(step) * 180}deg`) }
+const EVEN_TURN = { inputRange: [0, 1], outputRange: ['220deg', '400deg'] }
 const STEP_DEGREES = 2
 const REST_SHARE = 0.2
 const ARC_STOPS: [number, number][] = [
@@ -68,39 +74,36 @@ function ConicArcs({ side, beam, rest }: { side: number; beam: string; rest: str
     )
 }
 
+function TurningArcs({ phase, even, children }: { phase: number; even: boolean; children: ReactNode }) {
+    const turn = useLoop(HALF_TURN_MS, phase)
+    return <Animated.View style={{ transform: [{ rotate: turn.interpolate(even ? EVEN_TURN : TURN) }] }}>{children}</Animated.View>
+}
+
 // The web's neutral arcs are the foreground at a low alpha over the surface: 40% / 8% in light, 55% / 10% in dark.
 const NEUTRAL_SHARES = { light: { beam: 0.4, rest: 0.08 }, dark: { beam: 0.55, rest: 0.1 } } as const
 
 // First child of a card with a 1px border: it repaints the card's `surface` and turns its border into
 // the beam. `radius` is the card's border radius. A static beam stays at `angle`, as the web's.
-export function BorderBeam({ tone = 'brand', radius, surface, animated = true, angle = 220 }: { tone?: BeamTone; radius: number; surface: string; animated?: boolean; angle?: number }) {
+// `phase`: where in its turn it starts, 0 to 1, so the beams of a list never turn in unison.
+// `even`: it turns at one pace, for a list too: eased, they all slow down at the same angle and gather there.
+export function BorderBeam({ tone = 'brand', radius, surface, animated = true, angle = 220, phase = 0, even = false }: { tone?: BeamTone; radius: number; surface: string; animated?: boolean; angle?: number; phase?: number; even?: boolean }) {
     const theme = useTheme()
-    const reduceMotion = useReducedMotion()
-    const [turn] = useState(() => new Animated.Value(0))
     const [size, setSize] = useState<{ width: number; height: number } | null>(null)
     const neutral = NEUTRAL_SHARES[theme.scheme]
     const rest = tone === 'neutral' ? mix(surface, theme.foreground, neutral.rest) : theme.border.startsWith('#') ? theme.border : mix(surface, '#ffffff', 0.1)
     const beam = tone === 'neutral' ? mix(surface, theme.foreground, neutral.beam) : BEAM_COLORS[tone]
 
-    useEffect(() => {
-        if (reduceMotion || !animated) return
-        const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: HALF_TURN_MS, easing: Easing.bezier(0.6, 0, 0.4, 1), useNativeDriver: true }))
-        loop.start()
-        return () => loop.stop()
-    }, [turn, reduceMotion, animated])
-
-    const spin = { transform: [{ rotate: animated ? turn.interpolate({ inputRange: [0, 1], outputRange: ['220deg', '400deg'] }) : `${angle}deg` }] }
-
     const onLayout = ({ nativeEvent }: LayoutChangeEvent) => setSize({ width: nativeEvent.layout.width, height: nativeEvent.layout.height })
     const side = size ? Math.ceil(Math.hypot(size.width, size.height)) + 2 : 0
+    const arcs = <ConicArcs side={side} beam={beam} rest={rest} />
 
     return (
         <>
             <View pointerEvents="none" onLayout={onLayout} style={{ position: 'absolute', top: -1, left: -1, right: -1, bottom: -1, borderRadius: radius, borderCurve: 'continuous', overflow: 'hidden' }}>
                 {size && (
-                    <Animated.View style={[{ position: 'absolute', width: side, height: side, left: (size.width - side) / 2, top: (size.height - side) / 2 }, spin]}>
-                        <ConicArcs side={side} beam={beam} rest={rest} />
-                    </Animated.View>
+                    <View style={{ position: 'absolute', width: side, height: side, left: (size.width - side) / 2, top: (size.height - side) / 2 }}>
+                        {animated ? <TurningArcs phase={phase} even={even}>{arcs}</TurningArcs> : <View style={{ transform: [{ rotate: `${angle}deg` }] }}>{arcs}</View>}
+                    </View>
                 )}
             </View>
             <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: radius - 1, borderCurve: 'continuous', backgroundColor: surface }} />

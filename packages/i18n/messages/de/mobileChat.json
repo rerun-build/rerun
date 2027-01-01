@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Braucht dich",
         "error": "Fehler",
-        "running": "Läuft",
         "open": "Unterhaltung {title} öffnen",
         "opener": {
             "schedule": "Geplante Ausführung · {name}",

@@ -1,7 +1,11 @@
 // Reanimated needs its native worklets runtime, which Jest does not have; its own mock leaves out
-// `useReducedMotion`, which the HITL pager reads.
+// `useReducedMotion`, which the HITL pager reads, gives a new animated ref at
+// every render and no shared value out of `makeMutable`.
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
-jest.mock('react-native-reanimated', () => ({ ...require('react-native-reanimated/mock'), useReducedMotion: () => false }))
+jest.mock('react-native-reanimated', () => {
+    const mock = require('react-native-reanimated/mock')
+    return { ...mock, useReducedMotion: () => false, useAnimatedRef: () => require('react').useRef(null), makeMutable: mock.useSharedValue }
+})
 
 // The screens read their strings through use-intl. Tests render them without the root provider, in
 // English, the language their assertions are written in.

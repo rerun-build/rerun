@@ -1,9 +1,9 @@
 import type { SessionStatus } from '@rerun/contracts'
-import { useEffect, useRef, useState } from 'react'
-import { AppState } from 'react-native'
+import { useEffect, useRef } from 'react'
 
 import { acknowledgeAlert } from '@/api/chat'
 import type { Caller } from '@/api/client'
+import { useAppActive } from '@/lib/use-app-active'
 import { useStableCallback } from '@/lib/use-stable-callback'
 
 type Seen = {
@@ -25,12 +25,7 @@ const READ_ON_SIGHT = new Set<SessionStatus>(['error', 'awaiting_ack'])
 // it had to (RER-1328, RER-1899). Once per conversation; one that fails or speaks up again waits anew and is
 // acknowledged again when next seen.
 export function useAcknowledgeSeen({ caller, sessionId, status, shown, focused, onAcknowledged }: Seen) {
-    const [appActive, setAppActive] = useState(AppState.currentState === 'active')
-    useEffect(() => {
-        const subscription = AppState.addEventListener('change', state => setAppActive(state === 'active'))
-        return () => subscription.remove()
-    }, [])
-
+    const appActive = useAppActive()
     const acknowledged = useStableCallback(onAcknowledged)
     const sent = useRef<string | null>(null)
     const accessToken = caller?.accessToken

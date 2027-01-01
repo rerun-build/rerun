@@ -1,4 +1,4 @@
-import { conversationLinksOf, coworkerMessageIndex, placeRoutineRuns, publishCardsByMessage, type AuthorProfile, type ConversationRoutine, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, conversationLinksOf, coworkerMessageIndex, placeRoutineRuns, publishCardsByMessage, type AuthorProfile, type ConversationRoutine, type MessageFeedbackRating, type PaidTurnSources, type ThreadActivity } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Fragment, memo, useMemo, type ReactNode, type RefObject } from 'react'
 import { View, type ViewInstance } from 'react-native'
@@ -11,6 +11,7 @@ import { MessageView } from './MessageView'
 import { PausedRoutineLine, RoutineRunLines } from './origins/RoutineRunLines'
 import { StartedByBanner, type StartedBy } from './origins/StartedByBanner'
 import type { ThreadItem } from './threads/general-threads'
+import type { ThreadCoworker } from './threads/LiveThread'
 import { ThreadBranch } from './threads/ThreadBranch'
 import { TimedTurns } from './TimedTurns'
 import type { MessageRect } from './reactions/MessagePressOverlay'
@@ -44,6 +45,8 @@ type TranscriptProps = {
     startedBy: StartedBy | null
     // General only: the threads hung under the message each one was opened after.
     threadRows: { leading: ThreadItem[]; after: Map<number, ThreadItem[]> }
+    // What the coworker is doing in the running ones, by thread id.
+    threadActivities?: ReadonlyMap<string, ThreadActivity>
     onOpenThread: (sessionId: string) => void
     // The long press of a message: Copy, Fork and Delete alone in the Chief of Staff's conversations.
     onMessageActions?: (message: UIMessage, rect: MessageRect) => void
@@ -58,7 +61,7 @@ type TranscriptProps = {
 
 // The messages of a conversation, drawn apart from what changes around them: typing in the composer,
 // scrolling or a block coming up redraws none of them, and a streamed reply redraws its own message alone.
-export const Transcript = memo(function Transcript({ messages, from, to, busy, coworkerBelow, awaitsReply, agentId, coworkerName, connectionNames, modelNames, fileOwner, hiddenCallId, skillProposals, onStopTask, onRegenerate, ratingOf, onRate, paidSourcesByTurn, authorOf, startedBy, threadRows, onOpenThread, onMessageActions, focusMessageId, focusRef, routineRuns, olderLeft = false }: TranscriptProps) {
+export const Transcript = memo(function Transcript({ messages, from, to, busy, coworkerBelow, awaitsReply, agentId, coworkerName, connectionNames, modelNames, fileOwner, hiddenCallId, skillProposals, onStopTask, onRegenerate, ratingOf, onRate, paidSourcesByTurn, authorOf, startedBy, threadRows, threadActivities, onOpenThread, onMessageActions, focusMessageId, focusRef, routineRuns, olderLeft = false }: TranscriptProps) {
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
     const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!conversationLinksOf(part)), [messages])
     // A run touches the turn it answers and the answer before it, whose buttons wait for it to end.
@@ -67,7 +70,8 @@ export const Transcript = memo(function Transcript({ messages, from, to, busy, c
     const times = useMessageTimes(messages)
     const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(times, routineRuns) : null), [times, routineRuns])
     const reachesEnd = to >= messages.length
-    const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} onOpen={onOpenThread} />)
+    const coworker: ThreadCoworker = agentId ? { id: agentId, kind: 'coworker' } : { id: FOREMAN_AGENT_ID, kind: 'foreman' }
+    const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} coworker={coworker} activity={threadActivities?.get(thread.id)} onOpen={onOpenThread} />)
     return (
         <>
             {from === 0 && !olderLeft && startedBy && <StartedByBanner startedBy={startedBy} />}

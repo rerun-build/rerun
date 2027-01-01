@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "확인 필요",
         "error": "오류",
-        "running": "실행 중",
         "open": "대화 열기: {title}",
         "opener": {
             "schedule": "예약 실행 · {name}",

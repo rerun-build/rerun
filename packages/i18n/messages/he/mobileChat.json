@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "מחכה לך",
         "error": "שגיאה",
-        "running": "פועל",
         "open": "פתיחת השיחה {title}",
         "opener": {
             "schedule": "הרצה מתוזמנת · {name}",

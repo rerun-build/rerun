@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Wacht op jou",
         "error": "Fout",
-        "running": "Actief",
         "open": "Gesprek {title} openen",
         "opener": {
             "schedule": "Geplande run · {name}",

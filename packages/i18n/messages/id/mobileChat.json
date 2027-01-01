@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Perlu Anda",
         "error": "Kesalahan",
-        "running": "Berjalan",
         "open": "Buka percakapan {title}",
         "opener": {
             "schedule": "Eksekusi terjadwal · {name}",

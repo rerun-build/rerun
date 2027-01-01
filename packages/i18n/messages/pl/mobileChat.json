@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Czeka na ciebie",
         "error": "Błąd",
-        "running": "W toku",
         "open": "Otwórz rozmowę {title}",
         "opener": {
             "schedule": "Z harmonogramu · {name}",

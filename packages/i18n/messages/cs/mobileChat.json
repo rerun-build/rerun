@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Čeká na tebe",
         "error": "Chyba",
-        "running": "Běží",
         "open": "Otevřít konverzaci {title}",
         "opener": {
             "schedule": "Plánovaný běh · {name}",

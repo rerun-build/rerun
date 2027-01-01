@@ -18,6 +18,7 @@ import { BUDDY_GEOMETRY } from './geometry'
 import { buddyColor, buddyEyes, buddyMaterial, buddyMouth, CHROME_LIT, chromeTone, hashUnit, MATERIAL_RADIUS, MATERIAL_SIDE, shade, type BuddyLook, type BuddyMood } from './look'
 import { useBuddyLookOf } from './looks'
 import { ChromeTopDefs, Fibres, fibresOf, KnitDefs } from './material'
+import { BLINK_SECONDS } from './motion'
 import { svgTransform } from './wall-motion'
 
 // Ported from packages/ui/src/iso-grid/components/buddy/FrontBuddy.tsx: the buddy turned to face you,
@@ -70,16 +71,18 @@ type FrontBuddyProps = {
     look?: BuddyLook
     // What it is doing, played with its gaze, its body and what it holds. Its mood is then left aside.
     act?: CoworkerAct
+    // How far ahead it is in each of its acts, 0 to 1: the same coworker drawn twice never plays in unison.
+    phase?: number
     style?: StyleProp<ViewStyle>
     // The block's Svg, for a picture of it (the watch's faces): drawn still, it holds the whole face.
     svgRef?: Ref<Svg>
 }
 
-export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated = true, look: tried, act, style, svgRef }: FrontBuddyProps) {
+export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated = true, look: tried, act, phase = 0, style, svgRef }: FrontBuddyProps) {
     const mood = act ? moodOfAct(act) : shownMood
     const acting = actingOf(act)
-    const gaze = useTrack(acting.gaze, size, { mirrored: true })
-    const figure = useTrack(acting.figure, size)
+    const gaze = useTrack(acting.gaze, size, { phase, mirrored: true })
+    const figure = useTrack(acting.figure, size, { phase })
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const theme = useTheme()
     const reducedMotion = useReducedMotion()
@@ -132,7 +135,7 @@ export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated =
 
     const faceOnWall = <G transform={svgTransform(FACE)}>{face(blinks ? 'still' : 'all')}</G>
     const lids = blinks && (
-        <BuddyLids {...frame} drawn={FACE} eyeLine={buddyEyeLine({ mouth, mood, depth: BUDDY_GEOMETRY.depth })} blinkOffset={hashUnit(agentId, 9) * 4.6}>
+        <BuddyLids {...frame} drawn={FACE} eyeLine={buddyEyeLine({ mouth, mood, depth: BUDDY_GEOMETRY.depth })} blinkOffset={(hashUnit(agentId, 9) + phase) * BLINK_SECONDS}>
             {face('blinking')}
         </BuddyLids>
     )
@@ -213,7 +216,7 @@ export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated =
                             {lids}
                         </Animated.View>
                     </Animated.View>
-                    <BuddyTool act={act} size={size} />
+                    <BuddyTool act={act} size={size} phase={phase} />
                 </>
             ) : (
                 <>

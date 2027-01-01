@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Sizi bekliyor",
         "error": "Hata",
-        "running": "Çalışıyor",
         "open": "{title} konuşmasını aç",
         "opener": {
             "schedule": "Zamanlanmış çalıştırma · {name}",

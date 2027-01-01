@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Precisa de você",
         "error": "Erro",
-        "running": "Em execução",
         "open": "Abrir a conversa {title}",
         "opener": {
             "schedule": "Execução agendada · {name}",

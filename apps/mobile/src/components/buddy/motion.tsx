@@ -76,7 +76,8 @@ export type BuddyMotion = { kind: 'bob' | 'shudder' | null; offset: number; blin
 // top riding on them.
 const BOB = { period: 1.2, at: [0, 0.35, 0.62, 0.78, 1], stretch: [1, 1.2, 0.92, 1.02, 1] }
 const SHUDDER = { period: 2.4, at: [0, 0.6, 0.66, 0.72, 0.78, 0.84, 1], stretch: [1, 1, 0.9, 1.06, 0.95, 1.02, 1] }
-const BLINK = { period: 4.6, at: [0, 0.92, 0.95, 1], scale: [1, 1, 0.08, 1] }
+export const BLINK_SECONDS = 4.6
+const BLINK = { period: BLINK_SECONDS, at: [0, 0.92, 0.95, 1], scale: [1, 1, 0.08, 1] }
 const SWEEP_PERIOD = 2.6
 
 // Each of these is a value read off the clock, for a view to move by its transform. A value that

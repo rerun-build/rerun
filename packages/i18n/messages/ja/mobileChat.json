@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "要対応",
         "error": "エラー",
-        "running": "実行中",
         "open": "会話 {title} を開く",
         "opener": {
             "schedule": "スケジュール実行・{name}",

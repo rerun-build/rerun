@@ -80,6 +80,7 @@ import { FloatingScreen, ScreenMirror } from './screen/FloatingScreen'
 import { useScreenInThread } from './screen/useScreenInThread'
 import { useTakeoverRequest } from './screen/useTakeoverRequest'
 import type { GeneralThreadFeed } from './threads/useGeneralThreads'
+import { useThreadActivities } from './threads/useThreadActivities'
 import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
@@ -502,7 +503,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
     const modelNames = useMemo(() => new Map(models?.groups.flatMap(group => group.models.map(model => [routeModelKey(group.connectionId, model.id), model.label] as const))), [modelNamesKey])
     const coworkerBelow = chat.busy && !liveScreen.inThread && !stepGroupShowsActivity(chat.messages.at(-1))
-    const transcript = { messages: shownMessages, busy: chat.busy, coworkerBelow, awaitsReply: !!pending, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn: usePaidSources(chat.messages), authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
+    const threadActivities = useThreadActivities(caller, coworker.id, threadFeed?.threads, focused)
+    const transcript = { messages: shownMessages, busy: chat.busy, coworkerBelow, awaitsReply: !!pending, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn: usePaidSources(chat.messages), authorOf, startedBy: banner, threadRows, threadActivities, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer('request')
 
     const pullsNewThread = chat.history === 'ready' && chat.sessionId !== null && !empty && !chat.busy && !answersBlock && !unknownCall
@@ -519,7 +521,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                 <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
                     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                         <ChatWallpaper />
-                        <TranscriptScrollView scrollRef={scroll} handlers={transcriptScrollProps({ thread, header: headerFold, above, liveScreen, newThread, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })} pull={newThread} raisedAtRest={raisedAtRest} footerHeight={footerHeight} overflows={thread.overflows} paddingTop={insets.top + headerHeight + spacing.lg} centered={empty}>
+                        <TranscriptScrollView scrollRef={scroll} endOffset={thread.endOffset} handlers={transcriptScrollProps({ thread, header: headerFold, above, liveScreen, newThread, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })} pull={newThread} raisedAtRest={raisedAtRest} footerHeight={footerHeight} overflows={thread.overflows} paddingTop={insets.top + headerHeight + spacing.lg} centered={empty}>
                             {chat.history === 'loading' && <ConversationSkeleton />}
                             {chat.history === 'error' && (
                                 <View style={{ alignItems: 'center', gap: spacing.md }}>

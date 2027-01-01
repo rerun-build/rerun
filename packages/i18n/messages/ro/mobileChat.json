@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Vă așteaptă",
         "error": "Eroare",
-        "running": "În curs",
         "open": "Deschideți conversația {title}",
         "opener": {
             "schedule": "Rulare programată · {name}",

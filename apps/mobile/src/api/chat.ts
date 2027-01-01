@@ -1,4 +1,4 @@
-import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationRoutine, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type MessageReaction, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
+import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationRoutine, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type MessageReaction, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadActivities, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
 import { hub, hubConditional, type Caller } from '@/api/client'
 
@@ -11,6 +11,11 @@ export async function fetchAgentView(caller: Caller, agentId: string): Promise<A
 // `folder`: the threads filed in that folder only.
 export async function fetchGeneralThreads(caller: Caller, agentId: string, before?: string, { origin, routine, folder }: { origin?: ThreadOrigin; routine?: RoutineRef; folder?: string } = {}): Promise<GeneralThreadPage> {
     return hub(mobileApi.listGeneralThreads, { ...caller, params: { id: agentId }, query: { ...(before && { before }), ...(origin && { origin }), ...(routine && { routine: routine.name, ...(routine.byTitle && { routineByTitle: 'true' as const }) }), ...(folder && { folder }) } })
+}
+
+// What the coworker is doing right now in each of its running threads.
+export async function fetchThreadActivities(caller: Caller, agentId: string): Promise<ThreadActivities> {
+    return hub(mobileApi.listThreadActivities, { ...caller, params: { id: agentId } })
 }
 
 // The filed threads are left out of the counts: the panel lists them in their folders.

@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "بانتظارك",
         "error": "خطأ",
-        "running": "قيد التشغيل",
         "open": "فتح المحادثة {title}",
         "opener": {
             "schedule": "تشغيل مجدول · {name}",

@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Pour vous",
         "error": "Erreur",
-        "running": "En cours",
         "open": "Ouvrir la conversation {title}",
         "opener": {
             "schedule": "Exécution planifiée · {name}",

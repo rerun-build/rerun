@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Те чека",
         "error": "Грешка",
-        "running": "Се извршува",
         "open": "Отвори го разговорот {title}",
         "opener": {
             "schedule": "Закажано извршување · {name}",

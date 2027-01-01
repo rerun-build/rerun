@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Cần bạn",
         "error": "Lỗi",
-        "running": "Đang chạy",
         "open": "Mở cuộc trò chuyện {title}",
         "opener": {
             "schedule": "Lượt chạy theo lịch · {name}",

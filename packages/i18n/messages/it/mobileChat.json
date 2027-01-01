@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Tocca a te",
         "error": "Errore",
-        "running": "In esecuzione",
         "open": "Apri la conversazione {title}",
         "opener": {
             "schedule": "Esecuzione pianificata · {name}",

@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "需要您处理",
         "error": "错误",
-        "running": "运行中",
         "open": "打开对话 {title}",
         "opener": {
             "schedule": "计划运行 · {name}",

@@ -1,13 +1,14 @@
-import { type ReactNode, type RefObject, useEffect, useState } from 'react'
+import { type ReactNode, type RefObject, useEffect, useImperativeHandle, useMemo, useState } from 'react'
 import { ScrollView, StyleSheet, type ScrollViewInstance } from 'react-native'
 import { GestureDetector } from 'react-native-gesture-handler'
-import Animated from 'react-native-reanimated'
+import Animated, { makeMutable, useAnimatedRef } from 'react-native-reanimated'
 
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { MOTION } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
 import type { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
+import { RowFoldContext, type RowFold } from './threads/row-fold'
 import type { transcriptScrollProps } from './transcript-scroll'
 import { BLUR_ABOVE_FOOTER } from './useThreadScroll'
 
@@ -35,6 +36,7 @@ function useHeldFor(value: boolean, ms: number) {
 
 type TranscriptScrollViewProps = {
     scrollRef: RefObject<ScrollViewInstance | null>
+    endOffset: RowFold['endOffset']
     handlers: ReturnType<typeof transcriptScrollProps>
     pull: ReturnType<typeof usePullForNewThread>
     // How far the keyboard raises the thread while it rests.
@@ -48,13 +50,17 @@ type TranscriptScrollViewProps = {
 }
 
 // The thread of a conversation, lifted on Android by the pull that opens a new one.
-export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, footerHeight, overflows, paddingTop, centered, children }: TranscriptScrollViewProps) {
+export function TranscriptScrollView({ scrollRef, endOffset, handlers, pull, raisedAtRest, footerHeight, overflows, paddingTop, centered, children }: TranscriptScrollViewProps) {
     const keepsPlace = useHeldFor(overflows && !centered, SLIDE_OVER_MS)
+    const foldRef = useAnimatedRef<ScrollViewInstance>()
+    useImperativeHandle(scrollRef, () => foldRef.current as ScrollViewInstance, [foldRef])
+    const [place] = useState((): RowFold['place'] => makeMutable<ReturnType<RowFold['place']['get']>>(null))
+    const fold = useMemo(() => ({ scrollRef: foldRef, place, endOffset }), [foldRef, place, endOffset])
     return (
         <GestureDetector gesture={pull.androidPan}>
             <Animated.View style={[StyleSheet.absoluteFill, pull.liftedStyle]}>
                 <ScrollView
-                    ref={scrollRef}
+                    ref={foldRef}
                     testID="conversation-thread"
                     style={StyleSheet.absoluteFill}
                     contentInset={{ top: raisedAtRest }}
@@ -66,7 +72,7 @@ export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, 
                     {...handlers}
                     contentContainerStyle={{ flexGrow: 1, justifyContent: centered ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                 >
-                    {children}
+                    <RowFoldContext value={fold}>{children}</RowFoldContext>
                 </ScrollView>
             </Animated.View>
         </GestureDetector>

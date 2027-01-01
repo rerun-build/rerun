@@ -1,11 +1,11 @@
 import { SANTA_SUIT } from '@rerun/contracts'
 import { useEffect, useId } from 'react'
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
-import Animated, { Easing, cancelAnimation, useAnimatedReaction, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue } from 'react-native-reanimated'
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg'
 
 import { BUDDY_FACE_CENTER, BuddyFace, buddyEyeLine } from '@/components/buddy/BuddyFace'
-import { useBlinkScale, useBuddyClock } from '@/components/buddy/motion'
+import { BLINK_SECONDS, useBlinkScale, useBuddyClock } from '@/components/buddy/motion'
 import { useFestive } from '@/components/festive/festive'
 import { SantaBeard } from '@/components/festive/SantaBeard'
 import { SantaHat } from '@/components/festive/SantaHat'
@@ -85,10 +85,12 @@ type ForemanOrbProps = {
     animated?: boolean
     // Holds the ball still in its resting pose, for one that is out of sight.
     paused?: boolean
+    // How far it is into its movements, 0 to 1, so several balls on a screen never bounce as one.
+    phase?: number
     style?: StyleProp<ViewStyle>
 }
 
-export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = true, paused = false, style }: ForemanOrbProps) {
+export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = true, paused = false, phase = 0, style }: ForemanOrbProps) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const reducedMotion = useReducedMotion()
     const small = size < SMALL_BELOW
@@ -96,21 +98,10 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const paint: { stops: readonly (readonly [number, string])[]; bounce: string } = santa ? SANTA_SUIT : GLASS
     const faceScale = small ? SMALL_FACE_SCALE : FACE_SCALE
     const motion = MOTION[state]
-    const moving = animated && !reducedMotion && motion.amp > 0
-
-    const phase = useSharedValue(0)
-    useEffect(() => {
-        if (!moving) {
-            cancelAnimation(phase)
-            phase.value = 0
-            return
-        }
-        phase.value = withRepeat(withTiming(1, { duration: (motion.period * 1000) / 2, easing: Easing.inOut(Easing.quad) }), -1, true)
-    }, [moving, motion.period, phase])
 
     const living = animated && !paused && !reducedMotion
     const thinking = state === 'thinking'
-    const clock = useSharedValue(startClock())
+    const clock = useSharedValue(startClock(phase))
     const pose = useSharedValue(restingPose(facing))
     const lifeInput = useSharedValue({ thinking, facing })
     useEffect(() => {
@@ -119,6 +110,13 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     // The ball lives on the buddies' clock: it moves as often as they do, and stops with them when
     // the screen they are on is covered.
     const ticking = useBuddyClock(living)
+    const bouncing = motion.amp > 0 ? ticking : null
+    // How high the ball is in its bounce, 0 on the floor to 1.
+    const lift = useDerivedValue(() => {
+        if (!bouncing) return 0
+        const turn = (bouncing.value / motion.period + phase) % 1
+        return (1 - Math.cos(turn * 2 * Math.PI)) / 2
+    })
     useAnimatedReaction(
         () => (ticking ? ticking.value : null),
         (now, before) => {
@@ -141,7 +139,7 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const mood = thinking ? 'working' : 'idle'
     const eyeDepth = EYE_Y / FACE_EYE_SHARE
     const eyeLine = (buddyEyeLine({ mouth: 'none', mood, depth: eyeDepth }) - EYE_Y) * faceScale * unit
-    const blink = useBlinkScale(living ? BLINK_OFFSET : null)
+    const blink = useBlinkScale(living ? BLINK_OFFSET + phase * BLINK_SECONDS : null)
     const face = useAnimatedStyle(() => ({ opacity: pose.value.faceShown ? 1 : 0, transform: layerTransform(pose.value.face, unit) }))
     const eyes = useAnimatedStyle(() => {
         const gaze = pose.value.eyes
@@ -153,19 +151,17 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const height = (size * VIEW_HEIGHT) / (RADIUS * 2)
     const bounce = useAnimatedStyle(() => {
         const amp = motion.amp
-        const lift = phase.value
         return {
             transform: [
-                { translateY: (-lift * amp * 170 * width) / VIEW_WIDTH },
-                { scaleX: 1 + amp * 0.7 - lift * amp },
-                { scaleY: 1 - amp * 0.7 + lift * amp },
+                { translateY: (-lift.value * amp * 170 * width) / VIEW_WIDTH },
+                { scaleX: 1 + amp * 0.7 - lift.value * amp },
+                { scaleY: 1 - amp * 0.7 + lift.value * amp },
             ],
         }
     })
     const shadow = useAnimatedStyle(() => {
         const amp = motion.amp
-        const lift = phase.value
-        return { opacity: 1 - lift * 0.45, transform: [{ scale: 1 + amp * 0.7 - lift * amp * 3.7 }] }
+        return { opacity: 1 - lift.value * 0.45, transform: [{ scale: 1 + amp * 0.7 - lift.value * amp * 3.7 }] }
     })
 
     const inset = (size * MARGIN) / (RADIUS * 2)

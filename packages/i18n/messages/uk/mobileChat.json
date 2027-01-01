@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Чекає на вас",
         "error": "Помилка",
-        "running": "Виконується",
         "open": "Відкрити розмову {title}",
         "opener": {
             "schedule": "Запланований запуск · {name}",

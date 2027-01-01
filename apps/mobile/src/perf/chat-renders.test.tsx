@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import type { ThreadActivity } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Platform } from 'react-native'
 import { useEffect, useMemo, useState } from 'react'
@@ -34,6 +35,17 @@ jest.mock('@/chat/useCoworkerChat', () => {
 jest.mock('@/auth/AuthProvider', () => {
     const auth = { session: { access_token: 't' }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }
     return { useAuth: () => auth }
+})
+const mockActivities = { set: (_next: ReadonlyMap<string, ThreadActivity>) => {} }
+jest.mock('@/components/chat/threads/useThreadActivities', () => {
+    const { useState } = jest.requireActual<typeof import('react')>('react')
+    return {
+        useThreadActivities: () => {
+            const [activities, setActivities] = useState<ReadonlyMap<string, ThreadActivity>>(() => new Map())
+            mockActivities.set = setActivities
+            return activities
+        },
+    }
 })
 jest.mock('@/chat/useQueuedMessage', () => {
     const queue = { queue: [], restoredIds: [], editingId: null, startEdit: () => {}, cancelEdit: () => {}, saveEdit: () => {}, enqueue: () => {}, remove: () => {}, promote: () => {}, move: () => {}, rebind: () => {}, clear: () => {} }
@@ -179,6 +191,17 @@ describeOnIos('a conversation of 200 messages', () => {
             await act(async () => threadList.set(generalThreads()))
         })
         expect(counts.ThreadBranch ?? 0).toBe(0)
+    })
+
+    it('redraws only the row whose coworker moves on to something else', async () => {
+        await openGeneral(longTranscript())
+        await act(async () => threadList.set(generalThreads().map((thread, i) => (i < 3 ? { ...thread, status: 'working' } : thread))))
+        await act(async () => mockActivities.set(new Map([0, 1, 2].map(i => [`perf-thread-${i}`, { act: 'thinking', label: 'Thinking' }]))))
+        const counts = await measure('one activity changing in General', async () => {
+            await act(async () => mockActivities.set(new Map([0, 1, 2].map(i => [`perf-thread-${i}`, i === 1 ? { act: 'writing', label: 'Writing' } : { act: 'thinking', label: 'Thinking' }]))))
+        })
+        expect(counts.ThreadBranch).toBe(1)
+        expect(counts.MessageView ?? 0).toBe(0)
     })
 
     it('redraws its messages within budget while a reply streams in', async () => {

@@ -19,6 +19,7 @@ import { NewThreadPullHint } from './pull-new-thread/NewThreadPullHint'
 import { RunStatus } from './RunStatus'
 import { ChatScreen } from './screen/ChatScreen'
 import type { useScreenInThread } from './screen/useScreenInThread'
+import { useRowsFolding } from './threads/row-fold'
 import { Transcript } from './Transcript'
 import type { useTranscriptWindow } from './transcript-window'
 import type { UploadAttachment } from './useAttachmentTransfers'
@@ -60,6 +61,7 @@ type ConversationTranscriptProps = {
 // the list appears, still rises.
 export function ConversationTranscript({ chat, coworker, transcript, shown, loadingOlder, thread, liveScreen, takeover, takeoverPending, onTakeControl, pending, awaitedApprover, unknownCall, webUrl, caller, upload, onAnswer, onDismiss, shownError, pausedUntil, errorActions, phase, newThreadPull }: ConversationTranscriptProps) {
     const { blockRef, measureBlock } = thread
+    const rowsFolding = useRowsFolding(transcript.threadRows)
     return (
         <LayoutAnimationConfig skipEntering={!chat.busy}>
             {loadingOlder && !shown.hasEarlier && (
@@ -72,7 +74,7 @@ export function ConversationTranscript({ chat, coworker, transcript, shown, load
                     <Transcript {...transcript} from={range.from} to={range.to} />
                 </View>
             ))}
-            <Animated.View key="recent" layout={layoutTransition} style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
+            <Animated.View key="recent" layout={rowsFolding ? undefined : layoutTransition} style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
                 {shown.recent ? <Transcript {...transcript} from={shown.recent.from} to={shown.recent.to} /> : transcript.threadRows.leading.length > 0 && <Transcript {...transcript} from={0} to={0} />}
                 {pending && !takeoverPending && (
                     <Animated.View key={pending.toolCallId} ref={blockRef} entering={RISE_IN_BLOCK} onLayout={event => measureBlock(event.nativeEvent.layout.height, pending.toolCallId)}>

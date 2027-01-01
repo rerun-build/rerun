@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Чака те",
         "error": "Грешка",
-        "running": "Работи",
         "open": "Отваряне на разговор {title}",
         "opener": {
             "schedule": "Планирано изпълнение · {name}",

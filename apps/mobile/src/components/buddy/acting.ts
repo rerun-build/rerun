@@ -119,14 +119,15 @@ export function valueAt(track: Pick<Track, 'at' | 'pace'>, values: number[], pha
 
 const READS = I18nManager.isRTL ? -1 : 1
 
-// The style of a view that plays `track`, `side` being the points its shares are counted on. `mirrored`:
+// The style of a view that plays `track`, `side` being the points its shares are counted on. `offset`: the
+// seconds it is ahead, `phase` the share of its period. `mirrored`:
 // its sideways moves follow the way the person reads. Without a clock (reduced motion), it stands still.
-export function useTrack(track: Track | undefined, side: number, { offset = 0, mirrored = false }: { offset?: number; mirrored?: boolean } = {}) {
+export function useTrack(track: Track | undefined, side: number, { offset = 0, phase: ahead = 0, mirrored = false }: { offset?: number; phase?: number; mirrored?: boolean } = {}) {
     const ticking = useBuddyClock(track !== undefined)
     const reads = mirrored ? READS : 1
     return useAnimatedStyle(() => {
         if (!ticking || !track) return { opacity: 1, transform: [] }
-        const phase = ((ticking.value + offset) % track.period) / track.period
+        const phase = ((ticking.value + offset) / track.period + ahead) % 1
         const read = (values: number[] | undefined, still: number) => {
             'worklet'
             return values ? valueAt(track, values, phase) : still

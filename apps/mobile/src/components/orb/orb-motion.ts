@@ -73,8 +73,12 @@ export type OrbClock = {
     nextSpin: number
 }
 
-export function startClock(): OrbClock {
-    return { tuning: { ...TUNING.idle }, gaze: 0, turn: 0, sheen: 0, spin: 1, spinSide: 1, nextSpin: 0 }
+// Its gaze and its turns are sums of waves: this far along them, no two orbs look the same way.
+const WAVE_SPREAD = 20
+
+// `phase`: how far it is into its movements, 0 to 1.
+export function startClock(phase = 0): OrbClock {
+    return { tuning: { ...TUNING.idle }, gaze: phase * WAVE_SPREAD, turn: phase * WAVE_SPREAD, sheen: phase, spin: 1, spinSide: 1, nextSpin: phase * SPIN_EVERY }
 }
 
 export type OrbPose = { face: Matrix; faceShown: boolean; eyes: Matrix; sheen: Matrix }

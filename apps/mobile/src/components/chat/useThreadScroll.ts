@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { NativeScrollEvent, ScrollViewInstance, ViewInstance } from 'react-native'
 import { useReducedMotion } from 'react-native-reanimated'
 
@@ -58,6 +58,10 @@ export function useThreadScroll({ history, messageCount, focusMessageId, topInse
         const taller = next.viewport > 0 && next.content > next.viewport + 1
         if (taller !== overflows) setOverflows(taller)
     }
+    const endOffset = useCallback(() => {
+        const { content, viewport } = metrics.current
+        return stuck.current && viewport > 0 && content > viewport ? content - viewport : null
+    }, [])
     const scrollOffset = useRef(0)
     const focusRef = useRef<ViewInstance>(null)
     const focusedOnce = useRef(false)
@@ -196,6 +200,7 @@ export function useThreadScroll({ history, messageCount, focusMessageId, topInse
     return {
         scroll,
         scrollOffset,
+        endOffset,
         focusRef,
         // Following the end counts as being there, as on the web: the stream outruns the scroll for a
         // moment on every chunk, and the arrow must not blink through it.

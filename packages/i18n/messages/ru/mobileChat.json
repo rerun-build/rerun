@@ -386,7 +386,6 @@
     "threadBranch": {
         "needs": "Нужны вы",
         "error": "Ошибка",
-        "running": "Выполняется",
         "open": "Открыть беседу {title}",
         "opener": {
             "schedule": "Запуск по расписанию · {name}",
