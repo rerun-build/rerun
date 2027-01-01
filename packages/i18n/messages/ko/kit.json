@@ -256,7 +256,6 @@
         },
         "tabs": {
             "assistant": "질문",
-            "tasks": "작업",
             "routines": "루틴",
             "card": "카드"
         },

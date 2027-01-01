@@ -40,7 +40,7 @@ export function useForemanDrag({ panelRef, placement }: { panelRef: RefObject<HT
     const onPointerDown = useCallback(
         (event: ReactPointerEvent<HTMLElement>) => {
             if (event.button !== 0 || teardownRef.current || coversTheBoard()) return
-            if (event.target instanceof Element && event.target.closest('button, a, input, textarea, [role="menuitem"], [role="tablist"]')) return
+            if (event.target instanceof Element && event.target.closest('button, a, input, textarea, [role="menuitem"], [role="tablist"], [role="radiogroup"]')) return
             const panel = panelRef.current
             if (!panel) return
 

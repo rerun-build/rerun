@@ -83,4 +83,20 @@ describe('McpServerEditor', () => {
         expect(save).not.toHaveBeenCalled()
         expect(onSave).toHaveBeenCalledOnce()
     })
+
+    const radio = (name: string) => [...container.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(option => option.textContent === name)!
+
+    it('asks for an address once the transport is not stdio', async () => {
+        await create({})
+        expect(container.querySelector('[data-field="url"]')).toBeNull()
+        await act(async () => radio('http').click())
+        expect(radio('http').getAttribute('aria-checked')).toBe('true')
+        expect(container.querySelector('[data-field="url"]')).not.toBeNull()
+        expect(container.querySelector('[data-field="command"]')).toBeNull()
+    })
+
+    it('locks the transport of a server an app owns', async () => {
+        await act(async () => root.render(createElement(McpServerEditor, { agentId: 'agent-1', readOnly: true, onSave: vi.fn(), onDone: vi.fn(), onBack: vi.fn() })))
+        expect(['stdio', 'sse', 'http'].every(name => radio(name).disabled)).toBe(true)
+    })
 })

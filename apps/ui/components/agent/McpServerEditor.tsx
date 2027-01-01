@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
+import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useAgentVariables } from '@/hooks/useAgentVariables'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
@@ -24,6 +25,8 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
 
 const VARIABLE_TOKEN = '${NAME}'
+
+const TRANSPORT_OPTIONS = MCP_TRANSPORTS.map(value => ({ value, label: value }))
 
 const pairsText = (pairs: Record<string, string> | undefined) =>
     Object.entries(pairs ?? {})
@@ -199,13 +202,7 @@ export function McpServerEditor({
                 <Input label={t('name')} helperText={nameHelper} hideRequired disabled={fieldsLocked} value={form.name} onChange={e => updateForm({ name: e.target.value })} onPaste={onFieldPaste} placeholder="filesystem" className={cn('h-8 text-sm', tint)} />
 
                 <Field label={t('transport')} helperText={transportHelper}>
-                    <div className="flex gap-1 rounded-md border border-border p-0.5">
-                        {MCP_TRANSPORTS.map(option => (
-                            <button key={option} type="button" disabled={fieldsLocked} onClick={() => updateForm({ transport: option })} className={`flex-1 rounded px-2 py-1 text-xs transition-colors ${form.transport === option ? 'bg-accent text-foreground' : 'text-muted-foreground'}`}>
-                                {option}
-                            </button>
-                        ))}
-                    </div>
+                    <Segmented label={t('transport')} options={TRANSPORT_OPTIONS} value={form.transport ?? null} onChange={transport => updateForm({ transport })} disabled={fieldsLocked} />
                 </Field>
 
                 {form.transport === 'stdio' ? (

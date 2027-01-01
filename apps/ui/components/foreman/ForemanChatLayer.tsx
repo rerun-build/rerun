@@ -267,7 +267,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                         <ConversationContent
                             scrollClassName="max-md:flex max-md:flex-col md:[container-type:size]"
                             className={cn(
-                                framed ? cn(CHAT_THREAD_COLUMN, portrait && 'pt-[var(--chat-top)]') : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
+                                framed ? cn(CHAT_THREAD_COLUMN, portrait && 'pt-[var(--chat-top)]') : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-40' : 'pt-30'),
                                 'max-md:min-h-36'
                             )}
                         >

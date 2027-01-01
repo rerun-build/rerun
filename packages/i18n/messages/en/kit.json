@@ -352,7 +352,6 @@
         },
         "tabs": {
             "assistant": "Ask",
-            "tasks": "Tasks",
             "routines": "Routines",
             "card": "Card"
         },

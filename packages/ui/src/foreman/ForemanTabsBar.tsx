@@ -1,27 +1,23 @@
 'use client'
 
-import { Tabs, TabsList, TabsTrigger } from '../primitives'
-import { TooltipDisabledReason } from '../primitives/tooltip'
+import { CalendarClockIcon, CircleUserIcon, MessageCircleQuestionIcon } from '../icons'
 import { useKitTranslations } from '../locale'
+import { SidePanelTabSwitcher } from '../primitives'
 
-export type ForemanTab = 'assistant' | 'tasks' | 'routines'
-
-export const FOREMAN_TABS: readonly { id: ForemanTab; disabledReason?: string }[] = [{ id: 'assistant' }, { id: 'routines' }]
+export type ForemanTab = 'assistant' | 'routines'
 
 // `card`: the second tab holds the Chief of Staff's card, its routines one of the screens on it.
 export function ForemanTabsBar({ tab, onTabChange, card = false }: { tab: ForemanTab; onTabChange: (tab: ForemanTab) => void; card?: boolean }) {
     const t = useKitTranslations()
     return (
-        <Tabs value={tab} onValueChange={value => onTabChange(value as ForemanTab)} className="mx-2 border-b border-border">
-            <TabsList aria-label={t('foreman.tabsLabel')} className="h-9 gap-0">
-                {FOREMAN_TABS.map(({ id, disabledReason }) => (
-                    <TooltipDisabledReason key={id} reason={disabledReason} side="bottom" className="h-full rounded-md">
-                        <TabsTrigger value={id} disabled={Boolean(disabledReason)}>
-                            {t(card && id === 'routines' ? 'foreman.tabs.card' : `foreman.tabs.${id}`)}
-                        </TabsTrigger>
-                    </TooltipDisabledReason>
-                ))}
-            </TabsList>
-        </Tabs>
+        <SidePanelTabSwitcher
+            label={t('foreman.tabsLabel')}
+            value={tab}
+            onChange={onTabChange}
+            tabs={[
+                { id: 'assistant', icon: MessageCircleQuestionIcon, label: t('foreman.tabs.assistant') },
+                card ? { id: 'routines', icon: CircleUserIcon, label: t('foreman.tabs.card') } : { id: 'routines', icon: CalendarClockIcon, label: t('foreman.tabs.routines') },
+            ]}
+        />
     )
 }

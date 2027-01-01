@@ -12,6 +12,8 @@ export { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '.
 export { Segmented } from './segmented'
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from './select'
 export type { SegmentedOption, SegmentedVariant } from './segmented'
+export { SidePanelTabSwitcher } from './side-panel-tabs'
+export type { SidePanelSwitcherTab } from './side-panel-tabs'
 export { Switch } from './switch'
 export { Tooltip, TooltipContent, TooltipDisabledReason, TooltipLabeled, TooltipProvider, TooltipTrigger } from './tooltip'
 export { Stripes } from './stripes'

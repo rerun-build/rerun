@@ -12,9 +12,9 @@ import { useForemanStore } from '@/stores/foreman.store'
  * surface raised under its tabs; otherwise under the header laid over the column.
  */
 export function ForemanBoardRoutines({ framed, docked, hasCard }: { framed: boolean; docked: boolean; hasCard: boolean }) {
-    if (!hasCard) return <ForemanRoutines docked={docked} className={cn('min-h-0 flex-1', framed ? SHELL_SURFACE : 'pt-24')} />
+    if (!hasCard) return <ForemanRoutines docked={docked} className={cn('min-h-0 flex-1', framed ? SHELL_SURFACE : 'pt-28')} />
     return (
-        <div className={cn('flex min-h-0 flex-1 flex-col', framed ? cn('pt-4', SHELL_SURFACE) : 'pt-28 md:pt-24')}>
+        <div className={cn('flex min-h-0 flex-1 flex-col', framed ? cn('pt-4', SHELL_SURFACE) : 'pt-32 md:pt-28')}>
             <ForemanCard onClose={() => useForemanStore.getState().setTab('assistant')}>
                 <ForemanRoutines docked={docked} />
             </ForemanCard>

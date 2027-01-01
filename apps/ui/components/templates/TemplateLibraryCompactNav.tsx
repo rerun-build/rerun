@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import type { LibraryNavProps } from '@/components/templates/TemplateLibraryRail'
 import { TemplateLibrarySearch } from '@/components/templates/TemplateLibrarySearch'
 import { Button } from '@/components/ui/button'
+import { Segmented } from '@/components/ui/segmented'
 import { PlusIcon } from '@/lib/icons'
 import { LIBRARY_MODES } from '@/lib/templates/library-view'
 import { cn } from '@/lib/utils'
@@ -28,23 +29,21 @@ export function TemplateLibraryCompactNav({ view, mode, query, counts, onView, o
                     {t('newCoworker')}
                 </Button>
             </div>
-            <div className="grid grid-cols-2 gap-0.5 rounded-lg border bg-background/40 p-0.5">
-                {LIBRARY_MODES.map(target => (
-                    <button
-                        key={target}
-                        type="button"
-                        aria-pressed={openMode === target}
-                        onClick={() => onView({ kind: 'list', mode: target, category })}
-                        className={cn(
-                            'flex h-7 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-[13px] font-medium whitespace-nowrap transition-colors',
-                            openMode === target ? 'bg-foreground/[0.09] text-foreground' : 'text-muted-foreground hover:text-foreground',
-                        )}
-                    >
-                        <span className="truncate">{t(`mode.${target}`)}</span>
-                        {counts?.totals[target] != null && <span className="text-xs font-normal text-muted-foreground tabular-nums">{counts.totals[target]}</span>}
-                    </button>
-                ))}
-            </div>
+            <Segmented
+                label={t('templates')}
+                value={openMode}
+                onChange={target => onView({ kind: 'list', mode: target, category })}
+                options={LIBRARY_MODES.map(target => ({
+                    value: target,
+                    label: t(`mode.${target}`),
+                    content: (
+                        <>
+                            {t(`mode.${target}`)}
+                            {counts?.totals[target] != null && <span className="font-normal tabular-nums opacity-60">{counts.totals[target]}</span>}
+                        </>
+                    ),
+                }))}
+            />
             <HScrollFade className="-mx-1 gap-1.5 px-1" fadeClassName="from-popover">
                 <NavChip active={view.kind === 'discover'} onClick={() => onView({ kind: 'discover' })}>
                     {t('nav.discover')}

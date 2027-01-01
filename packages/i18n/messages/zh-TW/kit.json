@@ -256,7 +256,6 @@
         },
         "tabs": {
             "assistant": "詢問",
-            "tasks": "任務",
             "routines": "例行工作",
             "card": "卡片"
         },
