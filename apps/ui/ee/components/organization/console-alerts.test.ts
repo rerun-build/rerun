@@ -1,7 +1,7 @@
 import { MICROS_PER_CREDIT } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { alertOf, byRunway, countAlerts, runwayDays } from './console-alerts'
+import { alertOf, byRunway, runwayDays } from './console-alerts'
 import type { ConsoleWorkspace } from './types'
 
 const workspace = (overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 1, name: 'Acme', iconUrl: null, status: 'active', memberCount: 1, coworkerCount: 0, coworkers: [], pendingAdmin: null, creditMicros: 100 * MICROS_PER_CREDIT, creditGiven: true, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
@@ -37,10 +37,6 @@ describe('alertOf', () => {
         ['no credit ever given, on its own AI', { creditMicros: 0, creditGiven: false }, null],
     ] as [string, Partial<ConsoleWorkspace>, string | null][])('%s', (_, overrides, kind) => {
         expect(alertOf(workspace(overrides))?.kind ?? null).toBe(kind)
-    })
-
-    it('are counted', () => {
-        expect(countAlerts([workspace(), workspace({ diskPercent: 95 }), workspace({ status: 'outOfCredit' })])).toBe(2)
     })
 })
 

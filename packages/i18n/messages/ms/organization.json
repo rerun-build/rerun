@@ -9,22 +9,43 @@
         "brand": "Jenama",
         "domains": "Domain",
         "api": "API",
-        "reserve": "{amount} <hint>dalam simpanan</hint>",
-        "switch": "{name}, tukar ruang kerja",
-        "alerts": "{count, plural, other {# perlukan anda}}",
         "billing": "Pengebilan",
         "offer": "White label",
         "templates": "Templat",
         "apps": "Aplikasi",
-        "roles": "Peranan"
+        "roles": "Peranan",
+        "menu": "Menu",
+        "openMenu": "Buka menu",
+        "groups": {
+            "clients": "Pelanggan",
+            "experience": "Tetapan pelanggan",
+            "brand": "Jenama anda",
+            "organization": "Agensi anda"
+        },
+        "console": "Konsol {organization}",
+        "backToConsole": "Kembali ke konsol {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Jual semula {brand} di bawah jenama anda",
+        "expert": "Profil pakar",
+        "upgrade": "Naik taraf"
     },
     "suspended": {
         "title": "Organisasi ini digantung",
-        "description": "Ruang kerjanya dihentikan. Hanya pemilik masih boleh membayar dan membatalkan kunci API."
+        "toBilling": "Pergi ke Pengebilan",
+        "contact": "Hubungi sokongan",
+        "billing": {
+            "admin": "Ruang kerja pelanggan anda dihentikan. Langgan semula dari Pengebilan untuk mengembalikannya.",
+            "member": "Ruang kerja pelanggan anda dihentikan. Minta {name} melanggan semula.",
+            "anyMember": "Ruang kerja pelanggan anda dihentikan. Minta pentadbir pasukan anda melanggan semula."
+        },
+        "rerun": {
+            "admin": "Ruang kerja pelanggan anda dihentikan. Hubungi sokongan untuk mengangkatnya. Anda masih boleh membatalkan kunci API.",
+            "member": "Ruang kerja pelanggan anda dihentikan. Pentadbir boleh menghubungi sokongan untuk mengangkatnya."
+        }
     },
     "blocked": {
         "suspended": "Organisasi ini digantung",
-        "ownerOnly": "Hanya pemilik boleh buat ini"
+        "ownerOnly": "Hanya pentadbir boleh buat ini"
     },
     "roles": {
         "owner": "Pemilik",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Halaman ini tidak dapat dimuatkan",
-        "retry": "Cuba lagi"
+        "retry": "Cuba lagi",
+        "description": "Tiada apa diubah. Cuba lagi, atau hubungi sokongan jika terus gagal.",
+        "contact": "Hubungi sokongan"
     },
     "missing": {
         "title": "Ruang kerja tidak ditemui",
@@ -625,14 +648,7 @@
         "outOfCredit": "Kredit habis, coworker dijeda",
         "machine": "Mesin perlu diperiksa",
         "disk": "Cakera {percent}% penuh",
-        "invite": "Menunggu {email}",
-        "inviteExpired": "Jemputan {email} sudah luput",
-        "lowCredit": "{days, plural, =0 {Kredit kurang sehari} other {Kredit # hari lagi}}",
-        "actions": {
-            "addCredit": "Tambah kredit",
-            "seeMachine": "Lihat mesin",
-            "resend": "Hantar semula jemputan"
-        }
+        "lowCredit": "{days, plural, =0 {Kredit untuk kurang sehari} other {Kredit untuk # hari lagi}}"
     },
     "firstVisit": {
         "title": "{name} hampir dibuka.",
@@ -1530,5 +1546,41 @@
             "description": "Orangnya menjadi Ahli.",
             "confirm": "Padam"
         }
+    },
+    "menus": {
+        "organization": "Organisasi",
+        "newOrganization": "Organisasi baharu",
+        "account": "Akaun {name}",
+        "app": "Aplikasi",
+        "backToWorkspace": "Kembali ke {workspace}",
+        "backToApp": "Kembali ke aplikasi",
+        "accountSettings": "Tetapan akaun",
+        "signOut": "Log keluar",
+        "help": "Bantuan",
+        "call": "Tempah panggilan pengenalan",
+        "support": "Hubungi sokongan",
+        "docs": "Dokumen",
+        "connectTitle": "Jalankan konsol dari aplikasi AI",
+        "connectLine": "Sambung sekali. Kemudian minta ia mencipta pelanggan, memberi kredit atau menjemput rakan pasukan.",
+        "connect": "Sambung aplikasi AI",
+        "hide": "Sembunyi"
+    },
+    "held": {
+        "suspended": "Anda tidak boleh ubah ini semasa {organization} digantung",
+        "billingAdmin": "Langgan semula dari Pengebilan dan semuanya kembali.",
+        "billingMember": "Minta {name} melanggan semula.",
+        "billingAnyMember": "Minta pentadbir pasukan anda melanggan semula.",
+        "rerun": "Hubungi sokongan untuk mengangkatnya.",
+        "adminOnly": "Hanya pentadbir boleh buat ini",
+        "askAdmin": "Minta {name}, pentadbir pasukan anda.",
+        "askAnAdmin": "Minta pentadbir pasukan anda.",
+        "gotIt": "Faham",
+        "toBilling": "Pergi ke Pengebilan",
+        "contact": "Hubungi sokongan"
+    },
+    "trialBadge": {
+        "label": "Percubaan · {days}h",
+        "today": "Tamat hari ini",
+        "tooltip": "Percubaan percuma, {days, plural, other {# hari}} lagi. Tiada apa dicaj sebelum {date}. Buka Pengebilan."
     }
 }

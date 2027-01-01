@@ -4,27 +4,48 @@
         "workspaces": "Workspaces",
         "access": "Toegang",
         "models": "Modellen",
-        "credit": "Tegoed",
+        "credit": "Credits",
         "team": "Team",
         "brand": "Merk",
         "domains": "Domeinen",
         "api": "API",
-        "reserve": "{amount} <hint>in reserve</hint>",
-        "switch": "{name}, workspace wisselen",
-        "alerts": "{count, plural, one {# heeft je nodig} other {# hebben je nodig}}",
         "billing": "Facturatie",
         "offer": "White label",
         "templates": "Templates",
         "apps": "Apps",
-        "roles": "Rollen"
+        "roles": "Rollen",
+        "menu": "Menu",
+        "openMenu": "Menu openen",
+        "groups": {
+            "clients": "Klanten",
+            "experience": "Klantinstellingen",
+            "brand": "Je merk",
+            "organization": "Je bureau"
+        },
+        "console": "Console van {organization}",
+        "backToConsole": "Terug naar console van {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Verkoop {brand} onder jouw merk",
+        "expert": "Expertprofiel",
+        "upgrade": "Upgraden"
     },
     "suspended": {
         "title": "Deze organisatie is opgeschort",
-        "description": "De workspaces zijn gestopt. Alleen een eigenaar kan nog betalen en API-sleutels intrekken."
+        "toBilling": "Naar Facturatie",
+        "contact": "Contact met support",
+        "billing": {
+            "admin": "De workspaces van je klanten zijn gestopt. Neem via Facturatie weer een abonnement om ze terug te krijgen.",
+            "member": "De workspaces van je klanten zijn gestopt. Vraag {name} om weer een abonnement te nemen.",
+            "anyMember": "De workspaces van je klanten zijn gestopt. Vraag een admin van je team om weer een abonnement te nemen."
+        },
+        "rerun": {
+            "admin": "De workspaces van je klanten zijn gestopt. Neem contact op met support om dit op te heffen. API-sleutels kun je nog intrekken.",
+            "member": "De workspaces van je klanten zijn gestopt. Een admin kan contact opnemen met support om dit op te heffen."
+        }
     },
     "blocked": {
         "suspended": "Deze organisatie is opgeschort",
-        "ownerOnly": "Alleen een eigenaar kan dit doen"
+        "ownerOnly": "Alleen een admin kan dit"
     },
     "roles": {
         "owner": "Eigenaar",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Deze pagina kon niet worden geladen",
-        "retry": "Opnieuw proberen"
+        "retry": "Opnieuw proberen",
+        "description": "Er is niets gewijzigd. Probeer het opnieuw of neem contact op met support als het blijft mislukken.",
+        "contact": "Contact met support"
     },
     "missing": {
         "title": "Workspace niet gevonden",
@@ -622,17 +645,10 @@
         "ownAi": "Eigen AI"
     },
     "alerts": {
-        "outOfCredit": "Tegoed op, coworkers zijn gepauzeerd",
+        "outOfCredit": "Geen credits meer, coworkers zijn gepauzeerd",
         "machine": "De machine moet worden nagekeken",
         "disk": "Schijf {percent}% vol",
-        "invite": "Wacht op {email}",
-        "inviteExpired": "De uitnodiging van {email} is verlopen",
-        "lowCredit": "{days, plural, =0 {Tegoed voor minder dan een dag} one {Tegoed voor nog # dag} other {Tegoed voor nog # dagen}}",
-        "actions": {
-            "addCredit": "Tegoed toevoegen",
-            "seeMachine": "Machine bekijken",
-            "resend": "Opnieuw uitnodigen"
-        }
+        "lowCredit": "{days, plural, =0 {Credits voor minder dan een dag} one {Credits voor nog # dag} other {Credits voor nog # dagen}}"
     },
     "firstVisit": {
         "title": "{name} gaat bijna open.",
@@ -1530,5 +1546,41 @@
             "description": "De mensen worden Leden.",
             "confirm": "Verwijderen"
         }
+    },
+    "menus": {
+        "organization": "Organisaties",
+        "newOrganization": "Nieuwe organisatie",
+        "account": "Account van {name}",
+        "app": "App",
+        "backToWorkspace": "Terug naar {workspace}",
+        "backToApp": "Terug naar de app",
+        "accountSettings": "Accountinstellingen",
+        "signOut": "Uitloggen",
+        "help": "Help",
+        "call": "Kennismaking inplannen",
+        "support": "Contact met support",
+        "docs": "Docs",
+        "connectTitle": "Beheer je console vanuit je AI-app",
+        "connectLine": "Koppel hem één keer. Vraag daarna om een klant aan te maken, credits te geven of een teamgenoot uit te nodigen.",
+        "connect": "Je AI-app koppelen",
+        "hide": "Verbergen"
+    },
+    "held": {
+        "suspended": "Je kunt dit niet wijzigen zolang {organization} is opgeschort",
+        "billingAdmin": "Abonneer je via Facturatie opnieuw en alles komt terug.",
+        "billingMember": "Vraag {name} te abonneren.",
+        "billingAnyMember": "Vraag een admin van je team om weer een abonnement te nemen.",
+        "rerun": "Support kan dit opheffen.",
+        "adminOnly": "Alleen een admin kan dit",
+        "askAdmin": "Vraag het aan {name}, admin van je team.",
+        "askAnAdmin": "Vraag het aan een admin van je team.",
+        "gotIt": "Begrepen",
+        "toBilling": "Naar Facturatie",
+        "contact": "Contact met support"
+    },
+    "trialBadge": {
+        "label": "Proef · {days}d",
+        "today": "Loopt vandaag af",
+        "tooltip": "Gratis proefperiode, nog {days, plural, one {# dag} other {# dagen}}. Vóór {date} wordt niets afgeschreven. Facturatie openen."
     }
 }

@@ -9,22 +9,43 @@
         "brand": "品牌",
         "domains": "域名",
         "api": "API",
-        "reserve": "{amount} <hint>储备积分</hint>",
-        "switch": "{name}，切换工作区",
-        "alerts": "{count, plural, other {# 项需要您处理}}",
         "billing": "账单",
         "offer": "白标",
         "templates": "模板",
         "apps": "应用",
-        "roles": "角色"
+        "roles": "角色",
+        "menu": "菜单",
+        "openMenu": "打开菜单",
+        "groups": {
+            "clients": "客户",
+            "experience": "客户设置",
+            "brand": "您的品牌",
+            "organization": "您的代理公司"
+        },
+        "console": "{organization} 控制台",
+        "backToConsole": "返回 {organization} 控制台",
+        "consoleHint": "白标",
+        "offerHint": "以您的品牌转售 {brand}",
+        "expert": "专家资料",
+        "upgrade": "升级"
     },
     "suspended": {
         "title": "此组织已被暂停",
-        "description": "其工作区已停止。只有所有者仍可付款和撤销 API 密钥。"
+        "toBilling": "前往账单",
+        "contact": "联系支持",
+        "billing": {
+            "admin": "您客户的工作区已停用。请在账单中重新订阅以恢复。",
+            "member": "您客户的工作区已停用。请让 {name} 重新订阅。",
+            "anyMember": "您客户的工作区已停用。请让团队管理员重新订阅。"
+        },
+        "rerun": {
+            "admin": "您客户的工作区已停用。请联系支持解除。您仍可撤销 API 密钥。",
+            "member": "您客户的工作区已停用。管理员可联系支持解除。"
+        }
     },
     "blocked": {
         "suspended": "此组织已被暂停",
-        "ownerOnly": "只有所有者可以执行此操作"
+        "ownerOnly": "只有管理员可以执行此操作"
     },
     "roles": {
         "owner": "所有者",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "无法加载此页面",
-        "retry": "重试"
+        "retry": "重试",
+        "description": "未做任何更改。请重试，如持续失败请联系支持。",
+        "contact": "联系支持"
     },
     "missing": {
         "title": "未找到工作区",
@@ -622,17 +645,10 @@
         "ownAi": "自有 AI"
     },
     "alerts": {
-        "outOfCredit": "积分不足，同事已暂停",
+        "outOfCredit": "积分已用完，同事已暂停",
         "machine": "机器需要检查",
         "disk": "磁盘已用 {percent}%",
-        "invite": "等待 {email}",
-        "inviteExpired": "对 {email} 的邀请已过期",
-        "lowCredit": "{days, plural, =0 {积分不够用一天} other {积分还够用 # 天}}",
-        "actions": {
-            "addCredit": "添加积分",
-            "seeMachine": "查看机器",
-            "resend": "重发邀请"
-        }
+        "lowCredit": "{days, plural, =0 {积分不足一天} other {积分可用 # 天}}"
     },
     "firstVisit": {
         "title": "{name} 即将开放。",
@@ -1530,5 +1546,41 @@
             "description": "其成员将变为成员角色。",
             "confirm": "删除"
         }
+    },
+    "menus": {
+        "organization": "组织",
+        "newOrganization": "新建组织",
+        "account": "{name} 的账号",
+        "app": "应用",
+        "backToWorkspace": "返回 {workspace}",
+        "backToApp": "返回应用",
+        "accountSettings": "账号设置",
+        "signOut": "退出登录",
+        "help": "帮助",
+        "call": "预约介绍通话",
+        "support": "联系支持",
+        "docs": "文档",
+        "connectTitle": "从 AI 应用运行控制台",
+        "connectLine": "连接一次。然后让它创建客户、发放积分或邀请团队成员。",
+        "connect": "连接您的 AI 应用",
+        "hide": "隐藏"
+    },
+    "held": {
+        "suspended": "{organization} 停用期间无法更改",
+        "billingAdmin": "在账单中重新订阅即可全部恢复。",
+        "billingMember": "请让 {name} 重新订阅。",
+        "billingAnyMember": "请让团队管理员重新订阅。",
+        "rerun": "请联系支持解除。",
+        "adminOnly": "只有管理员可以执行此操作",
+        "askAdmin": "请联系团队管理员 {name}。",
+        "askAnAdmin": "请联系团队管理员。",
+        "gotIt": "知道了",
+        "toBilling": "前往账单",
+        "contact": "联系支持"
+    },
+    "trialBadge": {
+        "label": "试用 · {days} 天",
+        "today": "今天结束",
+        "tooltip": "免费试用，剩 {days, plural, other {# 天}}。{date} 前不扣款。打开账单。"
     }
 }

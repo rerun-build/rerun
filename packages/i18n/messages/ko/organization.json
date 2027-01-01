@@ -9,22 +9,43 @@
         "brand": "브랜드",
         "domains": "도메인",
         "api": "API",
-        "reserve": "{amount} <hint>보유</hint>",
-        "switch": "{name}, 워크스페이스 변경",
-        "alerts": "{count, plural, other {#건 확인 필요}}",
         "billing": "결제",
         "offer": "White label",
         "templates": "템플릿",
         "apps": "앱",
-        "roles": "역할"
+        "roles": "역할",
+        "menu": "메뉴",
+        "openMenu": "메뉴 열기",
+        "groups": {
+            "clients": "고객",
+            "experience": "고객 설정",
+            "brand": "내 브랜드",
+            "organization": "내 에이전시"
+        },
+        "console": "{organization} 콘솔",
+        "backToConsole": "{organization} 콘솔로 돌아가기",
+        "consoleHint": "White label",
+        "offerHint": "{brand}, 내 브랜드로 재판매",
+        "expert": "전문가 프로필",
+        "upgrade": "업그레이드"
     },
     "suspended": {
         "title": "이 조직은 정지되었어요",
-        "description": "워크스페이스가 중지되었어요. 소유자만 결제하고 API 키를 취소할 수 있어요."
+        "toBilling": "결제로 이동",
+        "contact": "지원팀 문의",
+        "billing": {
+            "admin": "고객 워크스페이스가 중지됐어요. 결제에서 다시 구독하면 돌아와요.",
+            "member": "고객 워크스페이스가 중지됐어요. {name} 님에게 다시 구독해 달라고 요청하세요.",
+            "anyMember": "고객 워크스페이스가 중지됐어요. 팀 관리자에게 다시 구독해 달라고 요청하세요."
+        },
+        "rerun": {
+            "admin": "고객 워크스페이스가 중지됐어요. 해제하려면 지원팀에 문의하세요. API 키는 계속 폐기할 수 있어요.",
+            "member": "고객 워크스페이스가 중지됐어요. 관리자가 지원팀에 문의해 해제할 수 있어요."
+        }
     },
     "blocked": {
         "suspended": "이 조직은 정지되었어요",
-        "ownerOnly": "소유자만 할 수 있어요"
+        "ownerOnly": "관리자만 할 수 있어요"
     },
     "roles": {
         "owner": "소유자",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "이 페이지를 불러오지 못했어요",
-        "retry": "다시 시도"
+        "retry": "다시 시도",
+        "description": "변경된 것은 없어요. 다시 시도하고, 계속 실패하면 지원팀에 문의하세요.",
+        "contact": "지원팀 문의"
     },
     "missing": {
         "title": "워크스페이스를 찾을 수 없어요",
@@ -622,17 +645,10 @@
         "ownAi": "자체 AI"
     },
     "alerts": {
-        "outOfCredit": "크레딧이 부족해 동료가 일시 중지됨",
+        "outOfCredit": "크레딧 소진, 동료가 일시 중지됐어요",
         "machine": "머신 확인이 필요해요",
         "disk": "디스크 {percent}% 사용",
-        "invite": "대기 중: {email}",
-        "inviteExpired": "초대 만료: {email}",
-        "lowCredit": "{days, plural, =0 {크레딧이 하루도 안 남음} other {크레딧이 #일 더 남음}}",
-        "actions": {
-            "addCredit": "크레딧 추가",
-            "seeMachine": "머신 보기",
-            "resend": "초대 다시 보내기"
-        }
+        "lowCredit": "{days, plural, =0 {크레딧이 하루도 안 남음} other {크레딧 #일 더 남음}}"
     },
     "firstVisit": {
         "title": "{name} 오픈이 거의 끝났어요.",
@@ -1530,5 +1546,41 @@
             "description": "이 역할의 구성원은 멤버가 돼요.",
             "confirm": "삭제"
         }
+    },
+    "menus": {
+        "organization": "조직",
+        "newOrganization": "새 조직",
+        "account": "{name} 계정",
+        "app": "앱",
+        "backToWorkspace": "{workspace}(으)로 돌아가기",
+        "backToApp": "앱으로 돌아가기",
+        "accountSettings": "계정 설정",
+        "signOut": "로그아웃",
+        "help": "도움말",
+        "call": "상담 예약",
+        "support": "지원팀 문의",
+        "docs": "문서",
+        "connectTitle": "AI 앱에서 콘솔 운영하기",
+        "connectLine": "한 번만 연결하세요. 그다음 고객 생성, 크레딧 지급, 팀원 초대를 요청하세요.",
+        "connect": "AI 앱 연결",
+        "hide": "숨기기"
+    },
+    "held": {
+        "suspended": "{organization} 일시 중지 중에는 바꿀 수 없어요",
+        "billingAdmin": "결제에서 다시 구독하면 모두 돌아와요.",
+        "billingMember": "{name} 님에게 다시 구독해 달라고 요청하세요.",
+        "billingAnyMember": "팀 관리자에게 다시 구독해 달라고 요청하세요.",
+        "rerun": "해제하려면 지원팀에 문의하세요.",
+        "adminOnly": "관리자만 할 수 있어요",
+        "askAdmin": "팀 관리자인 {name} 님에게 요청하세요.",
+        "askAnAdmin": "팀 관리자에게 요청하세요.",
+        "gotIt": "확인",
+        "toBilling": "결제로 이동",
+        "contact": "지원팀 문의"
+    },
+    "trialBadge": {
+        "label": "체험 · {days}일",
+        "today": "오늘 종료",
+        "tooltip": "무료 체험, {days, plural, other {#일}} 남음. {date} 전에는 청구되지 않아요. 결제를 여세요."
     }
 }

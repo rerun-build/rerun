@@ -9,22 +9,43 @@
         "brand": "Marke",
         "domains": "Domains",
         "api": "API",
-        "reserve": "{amount} <hint>in Reserve</hint>",
-        "switch": "{name}, Workspace wechseln",
-        "alerts": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
         "billing": "Abrechnung",
         "offer": "White Label",
         "templates": "Vorlagen",
         "apps": "Apps",
-        "roles": "Rollen"
+        "roles": "Rollen",
+        "menu": "Menü",
+        "openMenu": "Menü öffnen",
+        "groups": {
+            "clients": "Kunden",
+            "experience": "Kundeneinstellungen",
+            "brand": "Deine Marke",
+            "organization": "Deine Agentur"
+        },
+        "console": "Konsole von {organization}",
+        "backToConsole": "Zurück zur Konsole von {organization}",
+        "consoleHint": "White Label",
+        "offerHint": "Verkaufe {brand} unter deiner Marke",
+        "expert": "Expertenprofil",
+        "upgrade": "Upgrade"
     },
     "suspended": {
         "title": "Diese Organisation ist gesperrt",
-        "description": "Ihre Workspaces sind gestoppt. Nur Inhaber können noch bezahlen und API-Schlüssel widerrufen."
+        "toBilling": "Zur Abrechnung",
+        "contact": "Support kontaktieren",
+        "billing": {
+            "admin": "Die Workspaces deiner Kunden sind gestoppt. Schließe unter Abrechnung wieder ein Abo ab, um sie zurückzuholen.",
+            "member": "Die Workspaces deiner Kunden sind gestoppt. Bitte {name}, wieder ein Abo abzuschließen.",
+            "anyMember": "Die Workspaces deiner Kunden sind gestoppt. Bitte einen Admin deines Teams, wieder ein Abo abzuschließen."
+        },
+        "rerun": {
+            "admin": "Die Kunden-Workspaces sind gestoppt. Support hebt das auf. API-Schlüssel bleiben widerrufbar.",
+            "member": "Die Kunden-Workspaces sind gestoppt. Ein Admin kann den Support kontaktieren."
+        }
     },
     "blocked": {
         "suspended": "Diese Organisation ist gesperrt",
-        "ownerOnly": "Das können nur Inhaber"
+        "ownerOnly": "Das kann nur ein Admin"
     },
     "roles": {
         "owner": "Inhaber",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Diese Seite konnte nicht geladen werden",
-        "retry": "Erneut versuchen"
+        "retry": "Erneut versuchen",
+        "description": "Nichts wurde geändert. Versuch es erneut oder kontaktiere den Support, wenn es weiter fehlschlägt.",
+        "contact": "Support kontaktieren"
     },
     "missing": {
         "title": "Workspace nicht gefunden",
@@ -622,17 +645,10 @@
         "ownAi": "Eigene KI"
     },
     "alerts": {
-        "outOfCredit": "Kein Guthaben, die Coworker sind pausiert",
+        "outOfCredit": "Kein Guthaben, Coworker sind pausiert",
         "machine": "Die Maschine braucht Aufmerksamkeit",
         "disk": "Speicher zu {percent} % voll",
-        "invite": "Wartet auf {email}",
-        "inviteExpired": "Die Einladung von {email} ist abgelaufen",
-        "lowCredit": "{days, plural, =0 {Guthaben für weniger als einen Tag} one {Guthaben für noch # Tag} other {Guthaben für noch # Tage}}",
-        "actions": {
-            "addCredit": "Guthaben hinzufügen",
-            "seeMachine": "Maschine ansehen",
-            "resend": "Erneut einladen"
-        }
+        "lowCredit": "{days, plural, =0 {Guthaben für weniger als einen Tag} one {Guthaben für noch # Tag} other {Guthaben für noch # Tage}}"
     },
     "firstVisit": {
         "title": "{name} ist fast startklar.",
@@ -1530,5 +1546,41 @@
             "description": "Die Personen werden zu Mitgliedern.",
             "confirm": "Löschen"
         }
+    },
+    "menus": {
+        "organization": "Organisationen",
+        "newOrganization": "Neue Organisation",
+        "account": "Konto von {name}",
+        "app": "App",
+        "backToWorkspace": "Zurück zu {workspace}",
+        "backToApp": "Zurück zur App",
+        "accountSettings": "Kontoeinstellungen",
+        "signOut": "Abmelden",
+        "help": "Hilfe",
+        "call": "Kennenlerngespräch buchen",
+        "support": "Support kontaktieren",
+        "docs": "Docs",
+        "connectTitle": "Betreibe deine Konsole aus deiner KI-App",
+        "connectLine": "Einmal verbinden. Dann bitte sie, einen Kunden zu erstellen, Guthaben zu geben oder ein Teammitglied einzuladen.",
+        "connect": "KI-App verbinden",
+        "hide": "Ausblenden"
+    },
+    "held": {
+        "suspended": "Das kannst du nicht ändern, solange {organization} gesperrt ist",
+        "billingAdmin": "Schließe unter Abrechnung wieder ein Abo ab, und alles kommt zurück.",
+        "billingMember": "{name} muss neu abonnieren.",
+        "billingAnyMember": "Bitte einen Admin deines Teams, wieder ein Abo abzuschließen.",
+        "rerun": "Support hebt die Sperre auf.",
+        "adminOnly": "Das kann nur ein Admin",
+        "askAdmin": "Frag {name}, einen Admin deines Teams.",
+        "askAnAdmin": "Frag einen Admin deines Teams.",
+        "gotIt": "Verstanden",
+        "toBilling": "Zur Abrechnung",
+        "contact": "Support kontaktieren"
+    },
+    "trialBadge": {
+        "label": "Test · {days} T.",
+        "today": "Endet heute",
+        "tooltip": "Kostenloser Test, {days, plural, one {noch # Tag} other {noch # Tage}}. Vor dem {date} wird nichts abgebucht. Abrechnung öffnen."
     }
 }

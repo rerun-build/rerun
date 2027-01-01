@@ -1,6 +1,8 @@
 import { isOpenable, type ConsoleWorkspace } from './types'
 
 export const LOW_RUNWAY_DAYS = 14
+// Past it, credits last "over 99 days".
+export const LONG_RUNWAY_DAYS = 99
 export const DISK_CRITICAL = 90
 
 export type WorkspaceAlert =
@@ -42,10 +44,6 @@ function rank(workspace: ConsoleWorkspace): number {
 
 export function byAttention(workspaces: ConsoleWorkspace[]): ConsoleWorkspace[] {
     return [...workspaces].sort((a, b) => rank(a) - rank(b))
-}
-
-export function countAlerts(workspaces: ConsoleWorkspace[]): number {
-    return workspaces.filter(workspace => alertOf(workspace)).length
 }
 
 // Whose credit ends first: out of it, then the shortest runway, then the ones that spend nothing, and

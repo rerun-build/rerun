@@ -4,27 +4,48 @@
         "workspaces": "Pracovní prostory",
         "access": "Přístup",
         "models": "Modely",
-        "credit": "Kredit",
+        "credit": "Kredity",
         "team": "Tým",
         "brand": "Značka",
         "domains": "Domény",
         "api": "API",
-        "reserve": "{amount} <hint>v rezervě</hint>",
-        "switch": "{name}, změnit pracovní prostor",
-        "alerts": "{count, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}}",
         "billing": "Fakturace",
         "offer": "White label",
         "templates": "Šablony",
         "apps": "Aplikace",
-        "roles": "Role"
+        "roles": "Role",
+        "menu": "Menu",
+        "openMenu": "Otevřít menu",
+        "groups": {
+            "clients": "Klienti",
+            "experience": "Nastavení klientů",
+            "brand": "Tvoje značka",
+            "organization": "Tvoje agentura"
+        },
+        "console": "Konzole {organization}",
+        "backToConsole": "Zpět do konzole {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Prodávat {brand} pod svou značkou",
+        "expert": "Profil experta",
+        "upgrade": "Vyšší tarif"
     },
     "suspended": {
         "title": "Tato organizace je pozastavená",
-        "description": "Její pracovní prostory jsou zastavené. Jen vlastník může dál platit a rušit klíče API."
+        "toBilling": "Přejít do Fakturace",
+        "contact": "Kontaktovat podporu",
+        "billing": {
+            "admin": "Pracovní prostory klientů jsou zastavené. Obnov předplatné ve Fakturaci a vrátí se.",
+            "member": "Pracovní prostory klientů jsou zastavené. O obnovení předplatného požádej: {name}.",
+            "anyMember": "Pracovní prostory klientů jsou zastavené. Požádej správce týmu o obnovení předplatného."
+        },
+        "rerun": {
+            "admin": "Pracovní prostory klientů jsou zastavené. Kontaktuj podporu, aby to zrušila. Klíče API můžeš pořád zneplatnit.",
+            "member": "Pracovní prostory klientů jsou zastavené. Správce může požádat podporu o zrušení."
+        }
     },
     "blocked": {
         "suspended": "Tato organizace je pozastavená",
-        "ownerOnly": "Tohle může udělat jen vlastník"
+        "ownerOnly": "Tohle může jen správce"
     },
     "roles": {
         "owner": "Vlastník",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Stránku se nepodařilo načíst",
-        "retry": "Zkusit znovu"
+        "retry": "Zkusit znovu",
+        "description": "Nic se nezměnilo. Zkus to znovu, a pokud to selhává dál, kontaktuj podporu.",
+        "contact": "Kontaktovat podporu"
     },
     "missing": {
         "title": "Pracovní prostor nenalezen",
@@ -622,17 +645,10 @@
         "ownAi": "Vlastní AI"
     },
     "alerts": {
-        "outOfCredit": "Došel kredit, kolegové jsou pozastavení",
+        "outOfCredit": "Kredity došly, kolegové jsou pozastavení",
         "machine": "Stroj potřebuje kontrolu",
         "disk": "Disk plný z {percent} %",
-        "invite": "Čeká se na {email}",
-        "inviteExpired": "Pozvánka pro {email} vypršela",
-        "lowCredit": "{days, plural, =0 {Kredit na méně než den} one {Kredit ještě na # den} few {Kredit ještě na # dny} many {Kredit ještě na # dne} other {Kredit ještě na # dní}}",
-        "actions": {
-            "addCredit": "Přidat kredit",
-            "seeMachine": "Zobrazit stroj",
-            "resend": "Poslat znovu"
-        }
+        "lowCredit": "{days, plural, =0 {Kredity na méně než den} one {Kredity na další # den} few {Kredity na další # dny} many {Kredity na další # dne} other {Kredity na dalších # dní}}"
     },
     "firstVisit": {
         "title": "{name}: skoro otevřeno.",
@@ -1530,5 +1546,41 @@
             "description": "Lidé s touto rolí se stanou členy.",
             "confirm": "Smazat"
         }
+    },
+    "menus": {
+        "organization": "Organizace",
+        "newOrganization": "Nová organizace",
+        "account": "Účet: {name}",
+        "app": "Aplikace",
+        "backToWorkspace": "Zpět do {workspace}",
+        "backToApp": "Zpět do aplikace",
+        "accountSettings": "Nastavení účtu",
+        "signOut": "Odhlásit se",
+        "help": "Nápověda",
+        "call": "Domluvit úvodní hovor",
+        "support": "Kontaktovat podporu",
+        "docs": "Dokumentace",
+        "connectTitle": "Ovládej konzoli z aplikace AI",
+        "connectLine": "Připoj ji jednou. Pak ji požádej o vytvoření klienta, přidání kreditů nebo pozvání kolegy.",
+        "connect": "Připojit aplikaci AI",
+        "hide": "Skrýt"
+    },
+    "held": {
+        "suspended": "Dokud je {organization} pozastavená, nejde to změnit",
+        "billingAdmin": "Obnov předplatné ve Fakturaci a všechno se vrátí.",
+        "billingMember": "O obnovení předplatného požádej: {name}.",
+        "billingAnyMember": "Požádej správce týmu o obnovení předplatného.",
+        "rerun": "Kontaktuj podporu, aby to zrušila.",
+        "adminOnly": "Tohle může jen správce",
+        "askAdmin": "Požádej správce týmu: {name}.",
+        "askAnAdmin": "Požádej správce týmu.",
+        "gotIt": "Rozumím",
+        "toBilling": "Přejít do Fakturace",
+        "contact": "Kontaktovat podporu"
+    },
+    "trialBadge": {
+        "label": "Zkušební · {days} d",
+        "today": "Končí dnes",
+        "tooltip": "Zkušební období zdarma, {days, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}. Před {date} nic nestrhneme. Otevřít Fakturaci."
     }
 }

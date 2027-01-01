@@ -93,6 +93,46 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         return { data: elsewhere.some(inUse) }
     }
 
+    // As make_access_profile_default(): who followed the previous default stays on it, then the default moves.
+    function makeAccessProfileDefault({ p_organization_id, p_profile_id }: { p_organization_id: string; p_profile_id: string }): SupabaseResult {
+        const profiles = rowsOf('organization_access_profiles').filter(row => row.organization_id === p_organization_id)
+        const next = profiles.find(row => row.id === p_profile_id)
+        if (!next) return { data: null, error: { code: 'P0002', message: 'access profile not found' } }
+        const previous = profiles.find(row => row.is_default)
+        if (previous === next) return { data: null }
+        for (const row of rowsOf('workspaces')) if (previous && row.organization_id === p_organization_id && !row.access_profile_id) row.access_profile_id = previous.id
+        if (previous) previous.is_default = false
+        next.is_default = true
+        mirrorDefaultProfiles()
+        return { data: null }
+    }
+
+    // As make_ai_profile_default(): the same move, for what the coworkers run on.
+    function makeAiProfileDefault({ p_organization_id, p_profile_id }: { p_organization_id: string; p_profile_id: string }): SupabaseResult {
+        const profiles = rowsOf('organization_ai_profiles').filter(row => row.organization_id === p_organization_id)
+        const next = profiles.find(row => row.id === p_profile_id)
+        if (!next) return { data: null, error: { code: 'P0002', message: 'ai profile not found' } }
+        const previous = profiles.find(row => row.is_default)
+        if (previous === next) return { data: null }
+        for (const row of rowsOf('workspaces')) if (previous && row.organization_id === p_organization_id && !row.ai_profile_id) row.ai_profile_id = previous.id
+        if (previous) previous.is_default = false
+        next.is_default = true
+        return { data: null }
+    }
+
+    // As the trigger does: `workspace_defaults` always says what the default profile says.
+    function mirrorDefaultProfiles(): void {
+        for (const profile of rowsOf('organization_access_profiles').filter(row => row.is_default)) {
+            const organization = rowsOf('organizations').find(row => row.id === profile.organization_id)
+            if (organization) organization.workspace_defaults = profile.settings
+        }
+    }
+
+    // As user_identities(): the accounts asked for, in one go.
+    function userIdentities({ p_user_ids }: { p_user_ids: string[] }): SupabaseResult {
+        return { data: p_user_ids.filter(id => emails[id]).map(id => ({ id, email: emails[id], user_metadata: {}, app_metadata: {} })) }
+    }
+
     const db = fakeSupabase((table, calls) => {
         const planned = before?.(table, calls)
         if (planned) return planned
@@ -106,13 +146,21 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         if (table === 'rpc:open_notification_incident') return openIncident(calls[0].args[1] as { p_user_id: string; p_source_key: string })
         if (table === 'rpc:reaches_beyond_organization') return reachesBeyond(calls[0].args[1] as { p_user_id: string; p_organization_id: string })
         if (table === 'rpc:delete_workspace_role') return deleteWorkspaceRole(calls[0].args[1] as { p_workspace_id: number; p_role_id: string; p_replacement_id?: string })
+        if (table === 'rpc:make_access_profile_default') return makeAccessProfileDefault(calls[0].args[1] as { p_organization_id: string; p_profile_id: string })
+        if (table === 'rpc:make_ai_profile_default') return makeAiProfileDefault(calls[0].args[1] as { p_organization_id: string; p_profile_id: string })
+        if (table === 'rpc:user_identities') return userIdentities(calls[0].args[1] as { p_user_ids: string[] })
         const method = writeMethodOf(calls)
         if (!method) return read(table, calls)
         const write = calls.find(call => call.method === method)!
-        if (method === 'insert' || method === 'upsert') return insert(table, calls, write)
+        if (method === 'insert' || method === 'upsert') {
+            const inserted = insert(table, calls, write)
+            if (table === 'organization_access_profiles') mirrorDefaultProfiles()
+            return inserted
+        }
         const rows = matching(table, calls)
         if (method === 'delete') tables[table] = rowsOf(table).filter(row => !rows.includes(row))
         else for (const row of rows) Object.assign(row, write.args[0] as MemoryRow)
+        if (table === 'organization_access_profiles') mirrorDefaultProfiles()
         return shape(calls, rows)
     })
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: emails[id] ? { id, email: emails[id], user_metadata: {}, app_metadata: {} } : null } }) } } })

@@ -9,22 +9,43 @@
         "brand": "品牌",
         "domains": "網域",
         "api": "API",
-        "reserve": "{amount} <hint>儲備中</hint>",
-        "switch": "{name}，切換工作區",
-        "alerts": "{count, plural, other {# 項需要您處理}}",
         "billing": "帳單",
         "offer": "White Label",
         "templates": "範本",
         "apps": "應用程式",
-        "roles": "角色"
+        "roles": "角色",
+        "menu": "選單",
+        "openMenu": "開啟選單",
+        "groups": {
+            "clients": "客戶",
+            "experience": "客戶設定",
+            "brand": "您的品牌",
+            "organization": "您的代理公司"
+        },
+        "console": "{organization} 主控台",
+        "backToConsole": "返回 {organization} 主控台",
+        "consoleHint": "白牌",
+        "offerHint": "以您的品牌轉售 {brand}",
+        "expert": "專家檔案",
+        "upgrade": "升級"
     },
     "suspended": {
         "title": "此組織已停權",
-        "description": "其工作區已停止。只有擁有者仍可付款及撤銷 API 金鑰。"
+        "toBilling": "前往帳務",
+        "contact": "聯絡支援",
+        "billing": {
+            "admin": "您客戶的工作區已停用。請在帳務中重新訂閱以恢復。",
+            "member": "您客戶的工作區已停用。請 {name} 重新訂閱。",
+            "anyMember": "您客戶的工作區已停用。請團隊管理員重新訂閱。"
+        },
+        "rerun": {
+            "admin": "您客戶的工作區已停用。請聯絡支援解除。您仍可撤銷 API 金鑰。",
+            "member": "您客戶的工作區已停用。管理員可聯絡支援解除。"
+        }
     },
     "blocked": {
         "suspended": "此組織已停權",
-        "ownerOnly": "只有擁有者可以執行此操作"
+        "ownerOnly": "只有管理員可以執行此操作"
     },
     "roles": {
         "owner": "擁有者",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "無法載入此頁面",
-        "retry": "再試一次"
+        "retry": "再試一次",
+        "description": "未做任何變更。請重試，若持續失敗請聯絡支援。",
+        "contact": "聯絡支援"
     },
     "missing": {
         "title": "找不到工作區",
@@ -625,14 +648,7 @@
         "outOfCredit": "點數已用完，同事已暫停",
         "machine": "機器需要檢查",
         "disk": "磁碟已使用 {percent}%",
-        "invite": "等待 {email} 加入",
-        "inviteExpired": "{email} 的邀請已過期",
-        "lowCredit": "{days, plural, =0 {點數剩不到一天} other {點數還能用 # 天}}",
-        "actions": {
-            "addCredit": "新增點數",
-            "seeMachine": "查看機器",
-            "resend": "重新寄送邀請"
-        }
+        "lowCredit": "{days, plural, =0 {點數不足一天} other {點數還可用 # 天}}"
     },
     "firstVisit": {
         "title": "{name} 即將上線。",
@@ -1530,5 +1546,41 @@
             "description": "其成員將變為成員角色。",
             "confirm": "刪除"
         }
+    },
+    "menus": {
+        "organization": "組織",
+        "newOrganization": "新增組織",
+        "account": "{name} 的帳號",
+        "app": "應用程式",
+        "backToWorkspace": "返回 {workspace}",
+        "backToApp": "返回應用程式",
+        "accountSettings": "帳號設定",
+        "signOut": "登出",
+        "help": "說明",
+        "call": "預約介紹通話",
+        "support": "聯絡支援",
+        "docs": "文件",
+        "connectTitle": "從 AI 應用程式執行主控台",
+        "connectLine": "連接一次。之後請它建立客戶、發放點數或邀請團隊成員。",
+        "connect": "連接您的 AI 應用程式",
+        "hide": "隱藏"
+    },
+    "held": {
+        "suspended": "{organization} 停用期間無法變更",
+        "billingAdmin": "在帳務中重新訂閱即可全部恢復。",
+        "billingMember": "請 {name} 重新訂閱。",
+        "billingAnyMember": "請團隊管理員重新訂閱。",
+        "rerun": "請聯絡支援解除。",
+        "adminOnly": "只有管理員可以執行此操作",
+        "askAdmin": "請聯絡團隊管理員 {name}。",
+        "askAnAdmin": "請聯絡團隊管理員。",
+        "gotIt": "知道了",
+        "toBilling": "前往帳務",
+        "contact": "聯絡支援"
+    },
+    "trialBadge": {
+        "label": "試用 · {days} 天",
+        "today": "今天結束",
+        "tooltip": "免費試用，剩 {days, plural, other {# 天}}。{date} 前不收費。開啟帳務。"
     }
 }

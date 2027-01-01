@@ -11,6 +11,8 @@ export const site = {
     ogImageSize: { width: 2400, height: 1260 },
 } as const
 
+export const HELP_EMAIL = 'help@rerun.build'
+
 export function landingUrl(path: string): string {
     const base = (process.env.NEXT_PUBLIC_LANDING_URL ?? 'https://rerun.build').replace(/\/$/, '')
     return `${base}${path}`

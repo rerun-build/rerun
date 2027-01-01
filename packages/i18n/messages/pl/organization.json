@@ -4,27 +4,48 @@
         "workspaces": "Workspace’y",
         "access": "Dostęp",
         "models": "Modele",
-        "credit": "Środki",
+        "credit": "Kredyty",
         "team": "Zespół",
         "brand": "Marka",
         "domains": "Domeny",
         "api": "API",
-        "reserve": "<hint>W rezerwie:</hint> {amount}",
-        "switch": "{name}, zmień workspace",
-        "alerts": "{count, plural, one {# czeka na ciebie} few {# czekają na ciebie} many {# czeka na ciebie} other {# czeka na ciebie}}",
         "billing": "Płatności",
         "offer": "White label",
         "templates": "Szablony",
         "apps": "Aplikacje",
-        "roles": "Role"
+        "roles": "Role",
+        "menu": "Menu",
+        "openMenu": "Otwórz menu",
+        "groups": {
+            "clients": "Klienci",
+            "experience": "Ustawienia klientów",
+            "brand": "Twoja marka",
+            "organization": "Twoja agencja"
+        },
+        "console": "Konsola {organization}",
+        "backToConsole": "Wróć do konsoli {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Sprzedawaj {brand} pod swoją marką",
+        "expert": "Profil eksperta",
+        "upgrade": "Ulepsz plan"
     },
     "suspended": {
         "title": "Ta organizacja jest zawieszona",
-        "description": "Jej workspace’y są zatrzymane. Tylko właściciel może nadal płacić i unieważniać klucze API."
+        "toBilling": "Przejdź do Płatności",
+        "contact": "Kontakt z pomocą",
+        "billing": {
+            "admin": "Workspace’y klientów są zatrzymane. Wznów subskrypcję w Płatnościach, aby je przywrócić.",
+            "member": "Workspace’y klientów są zatrzymane. Poproś o wznowienie subskrypcji: {name}.",
+            "anyMember": "Workspace’y klientów są zatrzymane. Poproś admina zespołu o wznowienie subskrypcji."
+        },
+        "rerun": {
+            "admin": "Workspace’y klientów są zatrzymane. Skontaktuj się z pomocą, aby to zdjąć. Klucze API nadal możesz unieważniać.",
+            "member": "Workspace’y klientów są zatrzymane. Admin może to zdjąć przez kontakt z pomocą."
+        }
     },
     "blocked": {
         "suspended": "Ta organizacja jest zawieszona",
-        "ownerOnly": "Może to zrobić tylko właściciel"
+        "ownerOnly": "Może to zrobić tylko admin"
     },
     "roles": {
         "owner": "Właściciel",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Nie udało się wczytać tej strony",
-        "retry": "Spróbuj ponownie"
+        "retry": "Spróbuj ponownie",
+        "description": "Nic się nie zmieniło. Spróbuj ponownie, a jeśli błąd wraca, skontaktuj się z pomocą.",
+        "contact": "Kontakt z pomocą"
     },
     "missing": {
         "title": "Nie znaleziono workspace",
@@ -622,17 +645,10 @@
         "ownAi": "Własne AI"
     },
     "alerts": {
-        "outOfCredit": "Brak środków, coworkerzy są wstrzymani",
+        "outOfCredit": "Brak kredytów, coworkerzy wstrzymani",
         "machine": "Sprawdź maszynę",
         "disk": "Dysk zapełniony w {percent}%",
-        "invite": "Oczekiwanie na {email}",
-        "inviteExpired": "Zaproszenie dla {email} wygasło",
-        "lowCredit": "{days, plural, =0 {Środki na mniej niż dzień} one {Środki jeszcze na # dzień} few {Środki jeszcze na # dni} many {Środki jeszcze na # dni} other {Środki jeszcze na # dnia}}",
-        "actions": {
-            "addCredit": "Dodaj środki",
-            "seeMachine": "Zobacz maszynę",
-            "resend": "Wyślij ponownie"
-        }
+        "lowCredit": "{days, plural, =0 {Kredytów na mniej niż dzień} one {Kredytów na jeszcze # dzień} few {Kredytów na jeszcze # dni} many {Kredytów na jeszcze # dni} other {Kredytów na jeszcze # dnia}}"
     },
     "firstVisit": {
         "title": "{name}: prawie gotowe do startu.",
@@ -1530,5 +1546,41 @@
             "description": "Osoby z tą rolą zostaną członkami.",
             "confirm": "Usuń"
         }
+    },
+    "menus": {
+        "organization": "Organizacje",
+        "newOrganization": "Nowa organizacja",
+        "account": "Konto: {name}",
+        "app": "Aplikacja",
+        "backToWorkspace": "Wróć do {workspace}",
+        "backToApp": "Wróć do aplikacji",
+        "accountSettings": "Ustawienia konta",
+        "signOut": "Wyloguj",
+        "help": "Pomoc",
+        "call": "Umów rozmowę wstępną",
+        "support": "Kontakt z pomocą",
+        "docs": "Dokumentacja",
+        "connectTitle": "Prowadź konsolę z aplikacji AI",
+        "connectLine": "Połącz raz. Potem poproś o utworzenie klienta, przyznanie kredytów lub zaproszenie osoby.",
+        "connect": "Połącz aplikację AI",
+        "hide": "Ukryj"
+    },
+    "held": {
+        "suspended": "Nie można tego zmienić, dopóki {organization} jest zawieszona",
+        "billingAdmin": "Wznów subskrypcję w Płatnościach, a wszystko wróci.",
+        "billingMember": "Poproś o wznowienie subskrypcji: {name}.",
+        "billingAnyMember": "Poproś admina zespołu o wznowienie subskrypcji.",
+        "rerun": "Skontaktuj się z pomocą, aby to zdjąć.",
+        "adminOnly": "Może to zrobić tylko admin",
+        "askAdmin": "Poproś admina zespołu: {name}.",
+        "askAnAdmin": "Poproś admina zespołu.",
+        "gotIt": "Rozumiem",
+        "toBilling": "Przejdź do Płatności",
+        "contact": "Kontakt z pomocą"
+    },
+    "trialBadge": {
+        "label": "Okres próbny · {days} d",
+        "today": "Kończy się dziś",
+        "tooltip": "Darmowy okres próbny, {days, plural, one {został # dzień} few {zostały # dni} many {zostało # dni} other {zostało # dnia}}. Nic nie pobierzemy przed {date}. Otwórz Płatności."
     }
 }

@@ -9,22 +9,43 @@
         "brand": "ブランド",
         "domains": "ドメイン",
         "api": "API",
-        "reserve": "{amount} <hint>予備</hint>",
-        "switch": "{name}、ワークスペースを切り替え",
-        "alerts": "{count, plural, other {#件の対応が必要}}",
         "billing": "請求",
         "offer": "ホワイトラベル",
         "templates": "テンプレート",
         "apps": "アプリ",
-        "roles": "ロール"
+        "roles": "ロール",
+        "menu": "メニュー",
+        "openMenu": "メニューを開く",
+        "groups": {
+            "clients": "クライアント",
+            "experience": "クライアント設定",
+            "brand": "ブランド",
+            "organization": "代理店"
+        },
+        "console": "{organization}コンソール",
+        "backToConsole": "{organization}コンソールに戻る",
+        "consoleHint": "ホワイトラベル",
+        "offerHint": "{brand}を自社ブランドで再販",
+        "expert": "エキスパートプロフィール",
+        "upgrade": "アップグレード"
     },
     "suspended": {
         "title": "この組織は停止されています",
-        "description": "ワークスペースは停止中です。支払いとAPIキーの取り消しは、オーナーのみ行えます。"
+        "toBilling": "請求へ",
+        "contact": "サポートに連絡",
+        "billing": {
+            "admin": "クライアントのワークスペースは停止中です。再開するには請求から再度登録してください。",
+            "member": "クライアントのワークスペースは停止中です。{name}さんに再登録を依頼してください。",
+            "anyMember": "クライアントのワークスペースは停止中です。チームの管理者に再登録を依頼してください。"
+        },
+        "rerun": {
+            "admin": "クライアントのワークスペースは停止中です。解除するにはサポートに連絡してください。APIキーの取り消しは引き続き可能です。",
+            "member": "クライアントのワークスペースは停止中です。管理者がサポートに連絡すると解除できます。"
+        }
     },
     "blocked": {
         "suspended": "この組織は停止されています",
-        "ownerOnly": "この操作はオーナーのみ行えます"
+        "ownerOnly": "管理者のみ可能です"
     },
     "roles": {
         "owner": "オーナー",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "このページを読み込めませんでした",
-        "retry": "再試行"
+        "retry": "再試行",
+        "description": "変更はありません。再試行し、失敗が続く場合はサポートに連絡してください。",
+        "contact": "サポートに連絡"
     },
     "missing": {
         "title": "ワークスペースが見つかりません",
@@ -622,17 +645,10 @@
         "ownAi": "独自のAI"
     },
     "alerts": {
-        "outOfCredit": "クレジット不足のため、コワーカーは一時停止中です",
+        "outOfCredit": "クレジット切れ、コワーカーは一時停止中",
         "machine": "マシンの確認が必要です",
         "disk": "ディスク使用率{percent}%",
-        "invite": "{email}の参加待ち",
-        "inviteExpired": "{email}への招待の期限が切れました",
-        "lowCredit": "{days, plural, =0 {クレジットの残りは1日未満} other {クレジットの残りはあと#日分}}",
-        "actions": {
-            "addCredit": "クレジットを追加",
-            "seeMachine": "マシンを表示",
-            "resend": "招待を再送信"
-        }
+        "lowCredit": "{days, plural, =0 {クレジットは1日未満} other {クレジットはあと#日分}}"
     },
     "firstVisit": {
         "title": "{name}の公開まであと少しです。",
@@ -1530,5 +1546,41 @@
             "description": "メンバーは「メンバー」ロールになります。",
             "confirm": "削除"
         }
+    },
+    "menus": {
+        "organization": "組織",
+        "newOrganization": "新しい組織",
+        "account": "{name}のアカウント",
+        "app": "アプリ",
+        "backToWorkspace": "{workspace}に戻る",
+        "backToApp": "アプリに戻る",
+        "accountSettings": "アカウント設定",
+        "signOut": "サインアウト",
+        "help": "ヘルプ",
+        "call": "紹介の通話を予約",
+        "support": "サポートに連絡",
+        "docs": "ドキュメント",
+        "connectTitle": "AIアプリからコンソールを操作",
+        "connectLine": "一度接続すれば、クライアント作成、クレジット付与、チームメイト招待を依頼できます。",
+        "connect": "AIアプリを接続",
+        "hide": "非表示"
+    },
+    "held": {
+        "suspended": "{organization}の停止中は変更できません",
+        "billingAdmin": "請求から再度登録すると、すべて元に戻ります。",
+        "billingMember": "{name}さんに再登録を依頼してください。",
+        "billingAnyMember": "チームの管理者に再登録を依頼してください。",
+        "rerun": "解除するにはサポートに連絡してください。",
+        "adminOnly": "管理者のみ可能です",
+        "askAdmin": "チームの管理者{name}さんに依頼してください。",
+        "askAnAdmin": "チームの管理者に依頼してください。",
+        "gotIt": "OK",
+        "toBilling": "請求へ",
+        "contact": "サポートに連絡"
+    },
+    "trialBadge": {
+        "label": "トライアル · {days}日",
+        "today": "今日終了",
+        "tooltip": "無料トライアル、{days, plural, other {残り#日}}。{date}まで請求はありません。請求を開きます。"
     }
 }

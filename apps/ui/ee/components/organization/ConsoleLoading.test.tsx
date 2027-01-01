@@ -24,22 +24,27 @@ describe('ConsoleLoading', () => {
     }
 
     it.each([
-        ['/organization', 'h1', 'Workspaces'],
-        ['/organization/credit', 'h1', 'Credit'],
+        ['/organization/workspaces', 'h1', 'Workspaces'],
+        ['/organization/credit', 'h1', 'Credits'],
         ['/organization/brand', 'h1', 'Brand'],
-        ['/organization/domains', 'main', 'Included'],
-        ['/organization/team', 'h1', 'Team'],
+        ['/organization/domains', 'h1', 'Domains'],
         ['/organization/workspaces/7', 'main', 'People'],
-    ])('draws the page of %s under the bar', async (pathname, selector, text) => {
+    ])('draws the page of %s beside the rail', async (pathname, selector, text) => {
         await load(pathname)
         expect(container.querySelector('nav')).not.toBeNull()
         expect(container.querySelector(selector)!.textContent).toContain(text)
         expect(container.querySelector('main [data-slot="skeleton"]')).not.toBeNull()
     })
 
-    it('shows no bar on the way to a new workspace', async () => {
+    it.each(['/organization/team', '/organization/api', '/organization/getting-started'])('draws a page still to come for %s', async pathname => {
+        await load(pathname)
+        expect(container.querySelector('nav')).not.toBeNull()
+        expect(container.querySelector('main [aria-busy] [data-slot="skeleton"]')).not.toBeNull()
+    })
+
+    it('keeps the rail beside the steps of a new client', async () => {
         await load('/organization/workspaces/new')
-        expect(container.querySelector('nav')).toBeNull()
-        expect(container.querySelector('h1')!.textContent).toBe('Who is it for?')
+        expect(container.querySelector('nav')).not.toBeNull()
+        expect(container.querySelector('h1')!.textContent).toBe('Who is this workspace for?')
     })
 })

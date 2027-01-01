@@ -3,12 +3,11 @@ import type { OrganizationDomain } from '@/ee/services/organization-domains.serv
 import type { EmailDomainProblem, WorkspaceRoleEntry } from '@rerun/contracts'
 import type { OrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import type { DomainProblem } from '@/ee/lib/organizations/domain-state'
-import type { OrganizationTeam } from '@/ee/services/organization-team.service'
 import type { OrganizationWorkspaceDetail, OrganizationWorkspaceSummary } from '@/ee/services/organization-workspaces.service'
 import type { MemberEntry, InviteEntry } from '@/app/api/_services/members.service'
 
-import { consoleStatusOf, type ConsoleDomain, type ConsoleEmailDomain, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleWorkspace, type OrganizationRole } from './types'
-import type { MachinePerformance } from './MachineSection'
+import { consoleStatusOf, type ConsoleDomain, type ConsoleEmailDomain, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleWorkspace } from './types'
+import type { MachinePerformance } from './client/ClientMachine'
 
 // What the services answer, as the views draw it.
 
@@ -39,15 +38,6 @@ export function consoleMembersOf({ members, invites, roles }: WorkspacePeople, s
     }
 }
 
-export type Team = Pick<OrganizationTeam, 'members' | 'invitations'>
-
-export function consoleTeamOf({ members, invitations }: Team, selfId: string): { people: ConsolePerson<OrganizationRole>[]; invitations: ConsoleInvitation[] } {
-    return {
-        people: members.map(({ userId, name, email, avatarUrl, role }) => ({ userId, name, email, photo: avatarUrl, role, isSelf: userId === selfId })),
-        invitations: invitations.map(({ id, email, role }) => ({ id, email, role })),
-    }
-}
-
 // The pages already shown stay under a fresh first one, unless so much happened since that the two no
 // longer touch.
 export function mergeCreditHistory(fresh: OrganizationCredit, known: OrganizationCredit): OrganizationCredit {
@@ -58,12 +48,10 @@ export function mergeCreditHistory(fresh: OrganizationCredit, known: Organizatio
     return { ...fresh, movements: [...fresh.movements, ...older], nextBeforeSeq: known.nextBeforeSeq }
 }
 
-export function consoleDomainOf({ problem, ...domain }: OrganizationDomain, words: (problem: DomainProblem) => string): ConsoleDomain {
-    return { ...domain, error: problem && words(problem) }
+export function consoleDomainOf(domain: OrganizationDomain, words: (problem: DomainProblem) => string): ConsoleDomain {
+    return { ...domain, error: domain.problem && words(domain.problem) }
 }
 
 export function consoleEmailOf<T extends { domain: OrganizationEmailDomain | null }>({ domain, ...email }: T, words: (problem: EmailDomainProblem) => string): Omit<T, 'domain'> & { domain: ConsoleEmailDomain | null } {
-    if (!domain) return { ...email, domain: null }
-    const { problem, ...rest } = domain
-    return { ...email, domain: { ...rest, error: problem && words(problem) } }
+    return { ...email, domain: domain && { ...domain, error: domain.problem && words(domain.problem) } }
 }

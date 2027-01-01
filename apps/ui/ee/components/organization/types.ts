@@ -1,15 +1,17 @@
-import type { OrganizationTemplateReach, OrganizationTemplateReachKind } from '@rerun/contracts'
+import type { EmailDomainProblem, OrganizationTemplateReach, OrganizationTemplateReachKind } from '@rerun/contracts'
 
-import type { DomainStatus } from '@/ee/lib/organizations/domain-state'
+import type { DomainProblem, DomainStatus } from '@/ee/lib/organizations/domain-state'
 import type { OrganizationMachineState, OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import type { OrganizationCoworker } from '@/ee/services/organization-workspaces.service'
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
 import type { DnsRecord } from '@/components/domains/DnsRecordFields'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'templates' | 'roles' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing' | 'apps'
+export type ConsoleSection = 'workspaces' | 'templates' | 'roles' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing' | 'apps' | 'expert'
 
 export type OrganizationRole = 'owner' | 'admin'
+
+export type SuspendedBy = 'billing' | 'rerun'
 
 export type OrganizationIdentity = { name: string; iconUrl: string | null }
 
@@ -58,9 +60,10 @@ export type ConsoleMachine = { state: MachineState; disk: { usedMb: number; tota
 
 export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string; billingUrl: string }
 
-export type ConsoleDomain = { id: string; hostname: string; status: DomainStatus; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
+// `error` is its `problem` in the language of the person.
+export type ConsoleDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; failing: boolean; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
 
-export type ConsoleEmailDomain = { domain: string; address: string; status: 'pending' | 'verified' | 'error'; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
+export type ConsoleEmailDomain = { domain: string; address: string; status: 'pending' | 'verified' | 'error'; problem: EmailDomainProblem | null; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
 
 // `address` is what the emails leave from today, `available` whether a domain of their own may be added here.
 export type ConsoleEmailSending = { domain: ConsoleEmailDomain | null; address: string; available: boolean }
@@ -73,6 +76,11 @@ export type TemplateReach = OrganizationTemplateReach
 
 export type TemplateReachKind = OrganizationTemplateReachKind
 
+// Why a template did not reach a client: what the client is, or what became of the install.
+export type TemplateInstallProblem = 'archived' | 'suspended' | 'restoring' | 'machine' | 'outdated' | 'empty' | 'stopped' | 'partial' | 'failed'
+
+export type ConsoleTemplateInstall = { workspaceId: number } & ({ status: 'waiting'; problem: null } | { status: 'failed'; problem: TemplateInstallProblem })
+
 export type ConsoleTemplate = {
     id: string
     name: string
@@ -81,7 +89,11 @@ export type ConsoleTemplate = {
     // The workspace it was captured from, gone when that workspace was deleted since.
     source: { id: number; name: string } | null
     reach: TemplateReach
-    installCount: number
+    // The clients that have it, then those it is on its way to or could not reach.
+    installedIn: number[]
+    installs: ConsoleTemplateInstall[]
+    // The template of Rerun's library it is a copy of.
+    originTemplateId: string | null
     capturedAt: string
     // The install instructions of the Chief of Staff, null when it is asked nothing.
     chiefOfStaffInstall: string | null

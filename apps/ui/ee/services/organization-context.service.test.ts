@@ -52,12 +52,12 @@ describe('requireOrganizationContext', () => {
         await expect(requireOrganizationContext()).rejects.toMatchObject({ code: 'notAuthorized' })
     })
 
-    it('is the earliest of someone in two teams, and the one of the host they visit', async () => {
+    it('is the one a person runs before a team that invited them earlier, and the one of the host they visit', async () => {
         world.rows('organization_members').push({ organization_id: HAVRE, user_id: OWNER, role: 'admin', created_at: '2026-10-01T00:00:00.000Z' })
-        await expect(requireOrganizationContext()).resolves.toMatchObject({ organization: { id: HAVRE }, role: 'admin' })
-
-        mocks.getBrand.mockResolvedValue({ ...RERUN_BRAND, organizationId: NORDLYS })
         await expect(requireOrganizationContext()).resolves.toMatchObject({ organization: { id: NORDLYS }, role: 'owner' })
+
+        mocks.getBrand.mockResolvedValue({ ...RERUN_BRAND, organizationId: HAVRE })
+        await expect(requireOrganizationContext()).resolves.toMatchObject({ organization: { id: HAVRE }, role: 'admin' })
     })
 
     it('refuses the team of another organization on the host of one', async () => {

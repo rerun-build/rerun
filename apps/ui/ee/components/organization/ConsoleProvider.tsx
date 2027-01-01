@@ -6,17 +6,21 @@ import { useTranslations } from 'next-intl'
 
 import { loadOrganizationOverviewAction } from '@/ee/actions/organization.actions'
 import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
+import type { OrganizationSetup } from '@/ee/lib/organizations/setup'
 import type { OrganizationOverview } from '@/ee/services/organization-overview.service'
 
 import { consoleWorkspaceOf } from './console-data'
-import { consoleStatusOf, holdsPlace, isBusy, type ConsoleWorkspace, type OrganizationRole, type WriteBlock } from './types'
+import { consoleStatusOf, holdsPlace, isBusy, type ConsoleWorkspace, type OrganizationRole, type SuspendedBy, type WriteBlock } from './types'
 import { useConsoleData } from './useConsoleData'
+import type { RailViewer } from './frame/RailMenus'
 
-export type ConsoleViewer = { name: string | null; email: string | null; photo: string | null }
+export type ConsoleViewer = RailViewer
 
-type Console = { userId: string; role: OrganizationRole; suspended: boolean; billingNotice?: BillingNotice | null; selfBilled?: boolean; appsPack?: boolean; viewer: ConsoleViewer; brand: Brand }
+// `planNotStarted`: opened without a card, its free trial starts with its first client. `origin` is where the console
+// is served, for an organization with no address of its own.
+type Console = { userId: string; role: OrganizationRole; suspended: boolean; suspendedBy?: SuspendedBy; adminName?: string | null; billingNotice?: BillingNotice | null; selfBilled?: boolean; planNotStarted?: boolean; appsPack?: boolean; origin?: string; viewer: ConsoleViewer; brand: Brand }
 
-type SharedConsole = Console & { workspaces: ConsoleWorkspace[]; maxWorkspaces: number; placesTaken: number; reserveMicros: number; reload: () => Promise<void> }
+type SharedConsole = Console & { workspaces: ConsoleWorkspace[]; maxWorkspaces: number; placesTaken: number; reserveMicros: number; setup: OrganizationSetup | null; reload: () => Promise<void> }
 
 const ConsoleContext = createContext<SharedConsole | null>(null)
 
@@ -29,7 +33,7 @@ export function ConsoleProvider({ overview, children, ...console }: Console & { 
     const { data, reload } = useConsoleData(use(overview), loadOrganizationOverviewAction, { waiting: anyBusy })
     const workspaces = useMemo(() => data.workspaces.map(workspace => consoleWorkspaceOf(workspace, t('unnamed'))), [data.workspaces, t])
     const placesTaken = workspaces.filter(workspace => holdsPlace(workspace.status)).length
-    return <ConsoleContext.Provider value={{ ...console, workspaces, maxWorkspaces: data.maxWorkspaces, placesTaken, reserveMicros: data.reserveMicros, reload }}>{children}</ConsoleContext.Provider>
+    return <ConsoleContext.Provider value={{ ...console, workspaces, maxWorkspaces: data.maxWorkspaces, placesTaken, reserveMicros: data.reserveMicros, setup: data.setup, reload }}>{children}</ConsoleContext.Provider>
 }
 
 export function useConsole(): SharedConsole {
@@ -47,6 +51,6 @@ export function useWriteBlock(min: OrganizationRole = 'admin'): WriteBlock | nul
 // An owner of an organization that pays on its own may buy one more place from wherever the maximum
 // stops them, up to what is sold without the team.
 export function useCanAddPlace(): boolean {
-    const { role, suspended, selfBilled, billingNotice, maxWorkspaces } = useConsole()
-    return role === 'owner' && !suspended && !!selfBilled && !billingNotice && maxWorkspaces < WHITE_LABEL_SELF_SERVE_MAX
+    const { role, suspended, selfBilled, planNotStarted, billingNotice, maxWorkspaces } = useConsole()
+    return role === 'owner' && !suspended && !!selfBilled && !planNotStarted && !billingNotice && maxWorkspaces < WHITE_LABEL_SELF_SERVE_MAX
 }

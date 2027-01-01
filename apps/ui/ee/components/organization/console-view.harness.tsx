@@ -1,3 +1,4 @@
+import { MotionGlobalConfig } from 'motion/react'
 import { act, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, vi } from 'vitest'
@@ -12,6 +13,8 @@ let root: Root
 export function mountsConsoleView(): void {
     beforeEach(() => {
         ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+        // happy-dom rejects the animation of an element that leaves.
+        MotionGlobalConfig.skipAnimations = true
         container = document.createElement('div')
         document.body.appendChild(container)
         root = createRoot(container)

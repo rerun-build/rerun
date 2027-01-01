@@ -9,22 +9,43 @@
         "brand": "Thương hiệu",
         "domains": "Tên miền",
         "api": "API",
-        "reserve": "{amount} <hint>dự trữ</hint>",
-        "switch": "{name}, đổi workspace",
-        "alerts": "{count, plural, other {# cần bạn}}",
         "billing": "Thanh toán",
         "offer": "White label",
         "templates": "Mẫu",
         "apps": "Ứng dụng",
-        "roles": "Vai trò"
+        "roles": "Vai trò",
+        "menu": "Menu",
+        "openMenu": "Mở menu",
+        "groups": {
+            "clients": "Khách hàng",
+            "experience": "Cài đặt khách hàng",
+            "brand": "Thương hiệu của bạn",
+            "organization": "Agency của bạn"
+        },
+        "console": "Bảng điều khiển {organization}",
+        "backToConsole": "Về bảng điều khiển {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Bán lại {brand} dưới thương hiệu của bạn",
+        "expert": "Hồ sơ chuyên gia",
+        "upgrade": "Nâng cấp"
     },
     "suspended": {
         "title": "Tổ chức này đã bị tạm ngưng",
-        "description": "Các workspace của tổ chức đã dừng. Chỉ chủ sở hữu mới còn có thể thanh toán và thu hồi API key."
+        "toBilling": "Đến Thanh toán",
+        "contact": "Liên hệ hỗ trợ",
+        "billing": {
+            "admin": "Workspace của khách hàng đã dừng. Đăng ký lại trong mục Thanh toán để khôi phục.",
+            "member": "Workspace của khách hàng đã dừng. Hãy nhờ {name} đăng ký lại.",
+            "anyMember": "Workspace của khách hàng đã dừng. Hãy nhờ một quản trị viên trong nhóm đăng ký lại."
+        },
+        "rerun": {
+            "admin": "Workspace của khách hàng đã dừng. Liên hệ hỗ trợ để mở lại. Bạn vẫn thu hồi được khóa API.",
+            "member": "Workspace của khách hàng đã dừng. Quản trị viên có thể liên hệ hỗ trợ để mở lại."
+        }
     },
     "blocked": {
         "suspended": "Tổ chức này đã bị tạm ngưng",
-        "ownerOnly": "Chỉ chủ sở hữu mới làm được việc này"
+        "ownerOnly": "Chỉ quản trị viên mới làm được"
     },
     "roles": {
         "owner": "Chủ sở hữu",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Không thể tải trang này",
-        "retry": "Thử lại"
+        "retry": "Thử lại",
+        "description": "Chưa thay đổi gì. Thử lại, hoặc liên hệ hỗ trợ nếu vẫn lỗi.",
+        "contact": "Liên hệ hỗ trợ"
     },
     "missing": {
         "title": "Không tìm thấy workspace",
@@ -622,17 +645,10 @@
         "ownAi": "AI riêng"
     },
     "alerts": {
-        "outOfCredit": "Hết credit, các coworker đã bị tạm dừng",
+        "outOfCredit": "Hết credit, coworker đang tạm dừng",
         "machine": "Máy cần được kiểm tra",
         "disk": "Ổ đĩa đã đầy {percent}%",
-        "invite": "Đang chờ {email}",
-        "inviteExpired": "Lời mời của {email} đã hết hạn",
-        "lowCredit": "{days, plural, =0 {Credit còn dùng được chưa đến một ngày} other {Credit còn dùng được # ngày nữa}}",
-        "actions": {
-            "addCredit": "Thêm credit",
-            "seeMachine": "Xem máy",
-            "resend": "Gửi lại lời mời"
-        }
+        "lowCredit": "{days, plural, =0 {Credit còn chưa đến một ngày} other {Credit còn đủ # ngày}}"
     },
     "firstVisit": {
         "title": "{name} sắp sẵn sàng.",
@@ -1530,5 +1546,41 @@
             "description": "Họ sẽ thành Thành viên.",
             "confirm": "Xóa"
         }
+    },
+    "menus": {
+        "organization": "Tổ chức",
+        "newOrganization": "Tổ chức mới",
+        "account": "Tài khoản của {name}",
+        "app": "Ứng dụng",
+        "backToWorkspace": "Về {workspace}",
+        "backToApp": "Về ứng dụng",
+        "accountSettings": "Cài đặt tài khoản",
+        "signOut": "Đăng xuất",
+        "help": "Trợ giúp",
+        "call": "Đặt lịch giới thiệu",
+        "support": "Liên hệ hỗ trợ",
+        "docs": "Tài liệu",
+        "connectTitle": "Vận hành bảng điều khiển từ ứng dụng AI",
+        "connectLine": "Kết nối một lần. Rồi yêu cầu nó tạo khách hàng, cấp credit hay mời đồng đội.",
+        "connect": "Kết nối ứng dụng AI",
+        "hide": "Ẩn"
+    },
+    "held": {
+        "suspended": "Không đổi được khi {organization} đang bị tạm ngưng",
+        "billingAdmin": "Đăng ký lại trong Thanh toán là mọi thứ trở lại.",
+        "billingMember": "Hãy nhờ {name} đăng ký lại.",
+        "billingAnyMember": "Hãy nhờ quản trị viên của nhóm đăng ký lại.",
+        "rerun": "Liên hệ hỗ trợ để mở lại.",
+        "adminOnly": "Chỉ quản trị viên mới làm được",
+        "askAdmin": "Hãy hỏi {name}, quản trị viên của nhóm.",
+        "askAnAdmin": "Hãy hỏi quản trị viên của nhóm.",
+        "gotIt": "Đã hiểu",
+        "toBilling": "Đến Thanh toán",
+        "contact": "Liên hệ hỗ trợ"
+    },
+    "trialBadge": {
+        "label": "Dùng thử · {days} ngày",
+        "today": "Kết thúc hôm nay",
+        "tooltip": "Dùng thử miễn phí, còn {days, plural, other {# ngày}}. Không tính phí trước {date}. Mở Thanh toán."
     }
 }

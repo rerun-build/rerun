@@ -3,13 +3,15 @@
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireOrganizationContext } from '@/ee/services/organization-context.service'
 
-// Whether the app offers its reader the console of an organization.
-export async function inOrganizationTeamAction(): Promise<boolean> {
+export type OrganizationEntry = { name: string; iconUrl: string | null }
+
+// The organization whose console the app offers its reader, null for whoever is in no team.
+export async function organizationEntryAction(): Promise<OrganizationEntry | null> {
     try {
-        await requireOrganizationContext()
-        return true
+        const { organization } = await requireOrganizationContext()
+        return { name: organization.name, iconUrl: organization.icon_url }
     } catch (err) {
         if (!(err instanceof AuthorizationError)) console.error('[organizations] could not read whether the caller is in a team', err)
-        return false
+        return null
     }
 }

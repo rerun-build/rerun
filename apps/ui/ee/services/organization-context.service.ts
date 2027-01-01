@@ -12,7 +12,7 @@ import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export type OrganizationRole = 'owner' | 'admin'
 
-const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'wordmark_light_url', 'wordmark_dark_url', 'sign_in_panel', 'sign_in_image_url', 'password_sign_in', 'color', 'chief_of_staff_image_url', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'billing_currency', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme', 'trial_ends_at', 'trial_converted_at', 'apps_pack', 'ai_data'] as const
+const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'wordmark_light_url', 'wordmark_dark_url', 'sign_in_panel', 'sign_in_image_url', 'password_sign_in', 'color', 'chief_of_staff_image_url', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'billing_currency', 'stripe_subscription_id', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme', 'trial_ends_at', 'trial_converted_at', 'apps_pack', 'ai_data'] as const
 
 export type OrganizationRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof ORGANIZATION_COLUMNS)[number]>
 
@@ -32,7 +32,10 @@ export function readOrganization(supabase: SupabaseClient<Database>, organizatio
     return selectMaybeSingle(supabase, 'organizations', ORGANIZATION_COLUMNS, { id: organizationId })
 }
 
-// The organization of the console: the one whose host is being visited, else the caller's earliest.
+const MEMBERSHIPS_READ = 100
+
+// The organization of the console: the one whose host is being visited, else the one the caller runs (just opened, it
+// is newer than a team that invited them before), else the earliest they are on.
 // Read with the token's identity alone: what the caller does here does not depend on the workspace
 // they have open, which may be one of their clients' or one just deleted.
 export async function requireOrganizationContext(min: OrganizationRole = 'admin'): Promise<OrganizationContext> {
@@ -48,10 +51,10 @@ export async function requireOrganizationContext(min: OrganizationRole = 'admin'
         ['organization_id', 'role'] as const,
         { user_id: identity.id, ...(organizationId ? { organization_id: organizationId } : {}) },
         { column: 'created_at' },
-        1,
+        MEMBERSHIPS_READ,
     )
     if (error) throw new Error(error.message)
-    const membership = memberships?.[0]
+    const membership = memberships?.find(({ role }) => role === 'owner') ?? memberships?.[0]
     if (!membership) throw new AuthorizationError()
 
     const { data: organization } = await readOrganization(supabase, membership.organization_id)

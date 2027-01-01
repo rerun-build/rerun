@@ -11,7 +11,7 @@ export const ROOT_MESSAGES = ['common', 'desktopShell', 'errors', 'layout', 'pub
 
 // The pictures of an agency's console in the white label showcase: its branches only, the console's
 // namespace being by far the largest.
-const AGENCY_SHOWCASE_KEYS = ['notifications.inbox.peek', 'organization.alerts', 'organization.blocked', 'organization.credit', 'organization.firstVisit', 'organization.preview', 'organization.runway', 'organization.start', 'organization.status', 'organization.workspaces'] as const
+const AGENCY_SHOWCASE_KEYS = ['notifications.inbox.peek', 'organization.alerts', 'organization.client.menu', 'organization.credit', 'organization.crew', 'organization.danger', 'organization.held', 'organization.preview', 'organization.start.summary', 'organization.status', 'organization.workspaces'] as const
 
 // The sign-in pages, with the showcase panels beside the form.
 const SIGN_IN_MESSAGES = ['agent', 'apps', 'auth', 'billing', 'builder', 'chat', 'chatErrors.limits.titles', 'common', 'computers', 'connections', 'coworkerShare', 'desktop.teach', 'desktopShell', 'dialogs', 'errors', 'files', 'layout', 'managed', 'onboarding', 'published', 'services', 'subRuns', 'templates', 'tools', 'ui', 'vault.usagePrice', 'workspace', 'workspaceView', ...AGENCY_SHOWCASE_KEYS] as const

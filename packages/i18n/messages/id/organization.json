@@ -9,22 +9,43 @@
         "brand": "Merek",
         "domains": "Domain",
         "api": "API",
-        "reserve": "{amount} <hint>di cadangan</hint>",
-        "switch": "{name}, ganti workspace",
-        "alerts": "{count, plural, other {# butuh Anda}}",
         "billing": "Penagihan",
         "offer": "White label",
         "templates": "Template",
         "apps": "Aplikasi",
-        "roles": "Peran"
+        "roles": "Peran",
+        "menu": "Menu",
+        "openMenu": "Buka menu",
+        "groups": {
+            "clients": "Klien",
+            "experience": "Pengaturan klien",
+            "brand": "Merek Anda",
+            "organization": "Agensi Anda"
+        },
+        "console": "Konsol {organization}",
+        "backToConsole": "Kembali ke konsol {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Jual kembali {brand} dengan merek Anda",
+        "expert": "Profil expert",
+        "upgrade": "Upgrade"
     },
     "suspended": {
         "title": "Organisasi ini ditangguhkan",
-        "description": "Workspace-nya dihentikan. Hanya pemilik yang masih bisa membayar dan mencabut kunci API."
+        "toBilling": "Buka Penagihan",
+        "contact": "Hubungi dukungan",
+        "billing": {
+            "admin": "Workspace klien Anda dihentikan. Berlangganan lagi dari Penagihan untuk mengaktifkannya.",
+            "member": "Workspace klien Anda dihentikan. Minta {name} berlangganan lagi.",
+            "anyMember": "Workspace klien Anda dihentikan. Minta admin tim Anda berlangganan lagi."
+        },
+        "rerun": {
+            "admin": "Workspace klien Anda dihentikan. Hubungi dukungan untuk mencabutnya. Anda tetap dapat mencabut kunci API.",
+            "member": "Workspace klien Anda dihentikan. Admin dapat menghubungi dukungan untuk mencabutnya."
+        }
     },
     "blocked": {
         "suspended": "Organisasi ini ditangguhkan",
-        "ownerOnly": "Hanya pemilik yang bisa melakukan ini"
+        "ownerOnly": "Hanya admin yang dapat melakukan ini"
     },
     "roles": {
         "owner": "Pemilik",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Halaman ini tidak bisa dimuat",
-        "retry": "Coba lagi"
+        "retry": "Coba lagi",
+        "description": "Tidak ada yang diubah. Coba lagi, atau hubungi dukungan jika terus gagal.",
+        "contact": "Hubungi dukungan"
     },
     "missing": {
         "title": "Workspace tidak ditemukan",
@@ -625,14 +648,7 @@
         "outOfCredit": "Kredit habis, coworker dijeda",
         "machine": "Mesin perlu diperiksa",
         "disk": "Disk {percent}% penuh",
-        "invite": "Menunggu {email}",
-        "inviteExpired": "Undangan {email} kedaluwarsa",
-        "lowCredit": "{days, plural, =0 {Kredit kurang dari sehari} other {Kredit untuk # hari lagi}}",
-        "actions": {
-            "addCredit": "Tambah kredit",
-            "seeMachine": "Lihat mesin",
-            "resend": "Kirim ulang"
-        }
+        "lowCredit": "{days, plural, =0 {Kredit untuk kurang dari sehari} other {Kredit untuk # hari lagi}}"
     },
     "firstVisit": {
         "title": "{name} hampir buka.",
@@ -1530,5 +1546,41 @@
             "description": "Orangnya menjadi Anggota.",
             "confirm": "Hapus"
         }
+    },
+    "menus": {
+        "organization": "Organisasi",
+        "newOrganization": "Organisasi baru",
+        "account": "Akun {name}",
+        "app": "Aplikasi",
+        "backToWorkspace": "Kembali ke {workspace}",
+        "backToApp": "Kembali ke aplikasi",
+        "accountSettings": "Pengaturan akun",
+        "signOut": "Keluar",
+        "help": "Bantuan",
+        "call": "Jadwalkan panggilan perkenalan",
+        "support": "Hubungi dukungan",
+        "docs": "Dokumen",
+        "connectTitle": "Jalankan konsol dari aplikasi AI",
+        "connectLine": "Hubungkan sekali. Lalu minta membuat klien, memberi kredit, atau mengundang rekan tim.",
+        "connect": "Hubungkan aplikasi AI",
+        "hide": "Sembunyikan"
+    },
+    "held": {
+        "suspended": "Anda tidak bisa mengubah ini saat {organization} ditangguhkan",
+        "billingAdmin": "Berlangganan lagi dari Penagihan dan semuanya kembali.",
+        "billingMember": "Minta {name} berlangganan lagi.",
+        "billingAnyMember": "Minta admin tim Anda berlangganan lagi.",
+        "rerun": "Hubungi dukungan untuk mencabutnya.",
+        "adminOnly": "Hanya admin yang dapat melakukan ini",
+        "askAdmin": "Minta {name}, admin tim Anda.",
+        "askAnAdmin": "Minta admin tim Anda.",
+        "gotIt": "Mengerti",
+        "toBilling": "Buka Penagihan",
+        "contact": "Hubungi dukungan"
+    },
+    "trialBadge": {
+        "label": "Uji coba · {days}h",
+        "today": "Berakhir hari ini",
+        "tooltip": "Uji coba gratis, {days, plural, other {sisa # hari}}. Tidak ada yang ditagih sebelum {date}. Buka Penagihan."
     }
 }

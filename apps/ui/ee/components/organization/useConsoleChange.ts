@@ -53,7 +53,8 @@ export function useConsoleChange<Name extends string = never>(reload: () => Prom
 
     // One at a time: a second click while one is under way does nothing. Left pending once it went
     // through for a change that leaves the page.
-    async function run(name: Name, action: () => Promise<ConsoleResult>, { leave, done }: { leave?: () => void; done?: () => void } = {}): Promise<void> {
+    // `refused` answers true for a refusal the page says in its own place.
+    async function run(name: Name, action: () => Promise<ConsoleResult>, { leave, done, refused }: { leave?: () => void; done?: () => void; refused?: (refusal: Refused) => boolean } = {}): Promise<void> {
         if (running.current) return
         running.current = true
         setPending(name)
@@ -62,10 +63,23 @@ export function useConsoleChange<Name extends string = never>(reload: () => Prom
             markConsoleChanged()
             return leave()
         }
-        if ((await change(async () => result)).ok) done?.()
+        const answer = await submit(async () => result)
+        if (answer.ok) done?.()
+        else if (!refused?.(answer)) toast.error(errorText(answer))
         running.current = false
         setPending(null)
     }
 
-    return { pending, run, submit, change }
+    // Another page takes over, Stripe's: its button stays busy until this one is gone.
+    async function leaveFor(name: Name, send: () => Promise<ConsoleResult<{ url: string }>>): Promise<void> {
+        let url = ''
+        const ask = async () => {
+            const result = await send()
+            if (result.ok) url = result.url
+            return result
+        }
+        await run(name, ask, { leave: () => window.location.assign(url) })
+    }
+
+    return { pending, run, leaveFor, submit, change }
 }

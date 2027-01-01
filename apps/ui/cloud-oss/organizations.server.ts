@@ -1,8 +1,9 @@
 import type { User } from '@supabase/supabase-js'
-import type { BillingInterval, Brand, OrganizationCoworkerImage } from '@rerun/contracts'
+import type { AccessProfile, AiDataSettings, AiProfile, BillingInterval, Brand, CatalogEntry, OpenRouterModel, OrganizationCoworkerImage, OrganizationApiAccess, OrganizationModelKey, OrganizationPaymentsPage, WhiteLabelStripeTier, WorkspaceFeatures, WorkspaceModels } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 
 import type { OrganizationPassword, PasswordGrant, PasswordSave, PasswordSignIn, PasswordSignInAsk, PasswordWrite } from '@/lib/auth/organization-password'
+import type { OrganizationAppSlug } from '@/lib/apps/types'
 import type { ImageFile } from '@/lib/images/upload'
 
 // No organization in this build: every workspace carries Rerun's own brand, every host is Rerun's, and
@@ -122,6 +123,54 @@ export async function coworkerImagesOfWorkspace(_workspaceId: number): Promise<{
 }
 
 export async function hostCoworkerImage(_organizationId: string, _folder: string, _file: ImageFile): Promise<string> {
+    throw new Error(NO_ORGANIZATIONS)
+}
+
+// Nothing is sold to an organization here, so nothing was paid.
+export async function readOrganizationPayments(_cursor: string | null): Promise<OrganizationPaymentsPage> {
+    return { payments: [], next: null }
+}
+
+export type OrganizationApiKeyOrigin = 'console' | 'mcp' | 'agent_setup'
+export type OrganizationApiKeyEntry = {
+    id: string
+    name: string
+    prefix: string
+    access: OrganizationApiAccess
+    origin: OrganizationApiKeyOrigin | null
+    clientName: string | null
+    createdBy: { userId: string; email: string | null; name: string | null } | null
+    createdAt: string
+    expiresAt: string | null
+    lastUsedAt: string | null
+}
+export type OrganizationWebhook = { id: string; name: string; url: string; events: string[]; enabled: boolean; createdAt: string }
+
+// What the console of an organization reads on its own, a part at a time. `seatPrice`: the workspaces its plan pays for
+// and the grid of their price, null where Stripe bills none.
+export type ConsoleParts = {
+    apiKeys: OrganizationApiKeyEntry[]
+    webhooks: OrganizationWebhook[]
+    seatPrice: { seats: number | null; tiers: WhiteLabelStripeTier[] | null }
+}
+export type ConsolePart = keyof ConsoleParts
+
+export async function readConsolePart<Part extends ConsolePart>(_part: Part): Promise<ConsoleParts[Part]> {
+    throw new Error(NO_ORGANIZATIONS)
+}
+
+// What an organization decides for one of its clients, a part at a time. `own`: set for that client alone,
+// null while it follows a profile.
+export type ClientSettings = {
+    access: { profiles: AccessProfile[]; own: WorkspaceFeatures | null }
+    models: { profiles: AiProfile[]; keys: OrganizationModelKey[]; own: WorkspaceModels & { catalog: CatalogEntry[]; defaultCapUsd: number | null; onKey: boolean }; openRouterModels: OpenRouterModel[] }
+    aiData: { followsDefaults: boolean; settings: AiDataSettings }
+    proApps: { apps: { slug: OrganizationAppSlug; slots: number; accounts: number; slotCents: number }[]; manual: boolean }
+    replays: boolean
+}
+export type ClientSettingsPart = keyof ClientSettings
+
+export async function readClientSettings<Part extends ClientSettingsPart>(_part: Part, _workspaceId: number): Promise<ClientSettings[Part]> {
     throw new Error(NO_ORGANIZATIONS)
 }
 

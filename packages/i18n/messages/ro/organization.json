@@ -9,22 +9,43 @@
         "brand": "Brand",
         "domains": "Domenii",
         "api": "API",
-        "reserve": "{amount} <hint>în rezervă</hint>",
-        "switch": "{name}, schimbați spațiul de lucru",
-        "alerts": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
         "billing": "Facturare",
         "offer": "White label",
         "templates": "Șabloane",
         "apps": "Aplicații",
-        "roles": "Roluri"
+        "roles": "Roluri",
+        "menu": "Meniu",
+        "openMenu": "Deschideți meniul",
+        "groups": {
+            "clients": "Clienți",
+            "experience": "Setări clienți",
+            "brand": "Brandul dumneavoastră",
+            "organization": "Agenția dumneavoastră"
+        },
+        "console": "Consola {organization}",
+        "backToConsole": "Înapoi la consola {organization}",
+        "consoleHint": "White label",
+        "offerHint": "Revindeți {brand} sub brandul dumneavoastră",
+        "expert": "Profil de expert",
+        "upgrade": "Upgrade"
     },
     "suspended": {
         "title": "Această organizație este suspendată",
-        "description": "Spațiile ei de lucru sunt oprite. Doar un proprietar mai poate plăti și revoca cheile API."
+        "toBilling": "Mergeți la Facturare",
+        "contact": "Contactați asistența",
+        "billing": {
+            "admin": "Spațiile de lucru ale clienților sunt oprite. Reabonați-vă din Facturare pentru a le readuce.",
+            "member": "Spațiile de lucru ale clienților sunt oprite. Rugați pe {name} să se reaboneze.",
+            "anyMember": "Spațiile de lucru ale clienților sunt oprite. Rugați un administrator din echipă să se reaboneze."
+        },
+        "rerun": {
+            "admin": "Spațiile de lucru ale clienților sunt oprite. Contactați asistența pentru deblocare. Puteți în continuare să revocați cheile API.",
+            "member": "Spațiile de lucru ale clienților sunt oprite. Un administrator poate contacta asistența pentru deblocare."
+        }
     },
     "blocked": {
         "suspended": "Această organizație este suspendată",
-        "ownerOnly": "Doar un proprietar poate face acest lucru"
+        "ownerOnly": "Doar pentru administratori"
     },
     "roles": {
         "owner": "Proprietar",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Această pagină nu a putut fi încărcată",
-        "retry": "Încercați din nou"
+        "retry": "Încercați din nou",
+        "description": "Nimic nu s-a modificat. Încercați din nou sau contactați asistența dacă eșuează în continuare.",
+        "contact": "Contactați asistența"
     },
     "missing": {
         "title": "Spațiul de lucru nu a fost găsit",
@@ -625,14 +648,7 @@
         "outOfCredit": "Fără credit, coworkerii sunt în pauză",
         "machine": "Mașina necesită o verificare",
         "disk": "Disc plin {percent}%",
-        "invite": "Îl așteptăm pe {email}",
-        "inviteExpired": "Invitația pentru {email} a expirat",
-        "lowCredit": "{days, plural, =0 {Credit pentru mai puțin de o zi} one {Credit pentru încă # zi} few {Credit pentru încă # zile} other {Credit pentru încă # de zile}}",
-        "actions": {
-            "addCredit": "Adăugați credit",
-            "seeMachine": "Vedeți mașina",
-            "resend": "Retrimiteți invitația"
-        }
+        "lowCredit": "{days, plural, =0 {Credit pentru sub o zi} one {Credit pentru încă # zi} few {Credit pentru încă # zile} other {Credit pentru încă # de zile}}"
     },
     "firstVisit": {
         "title": "{name} este aproape deschis.",
@@ -1530,5 +1546,41 @@
             "description": "Persoanele devin Membri.",
             "confirm": "Ștergeți"
         }
+    },
+    "menus": {
+        "organization": "Organizații",
+        "newOrganization": "Organizație nouă",
+        "account": "Contul {name}",
+        "app": "Aplicație",
+        "backToWorkspace": "Înapoi la {workspace}",
+        "backToApp": "Înapoi la aplicație",
+        "accountSettings": "Setări cont",
+        "signOut": "Deconectați-vă",
+        "help": "Ajutor",
+        "call": "Programați un apel introductiv",
+        "support": "Contactați asistența",
+        "docs": "Docs",
+        "connectTitle": "Conduceți consola din aplicația AI",
+        "connectLine": "Conectați-o o dată. Apoi cereți-i să creeze un client, să acorde credit sau să invite un coleg.",
+        "connect": "Conectați aplicația AI",
+        "hide": "Ascundeți"
+    },
+    "held": {
+        "suspended": "Nu puteți schimba asta cât {organization} este suspendată",
+        "billingAdmin": "Reabonați-vă din Facturare și totul revine.",
+        "billingMember": "Rugați pe {name} să se reaboneze.",
+        "billingAnyMember": "Rugați un administrator din echipă să se reaboneze.",
+        "rerun": "Contactați asistența pentru deblocare.",
+        "adminOnly": "Doar pentru administratori",
+        "askAdmin": "Întrebați pe {name}, administrator în echipă.",
+        "askAnAdmin": "Întrebați un administrator din echipă.",
+        "gotIt": "Am înțeles",
+        "toBilling": "Mergeți la Facturare",
+        "contact": "Contactați asistența"
+    },
+    "trialBadge": {
+        "label": "Probă · {days} z",
+        "today": "Se termină azi",
+        "tooltip": "Probă gratuită, {days, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}. Nu se debitează nimic înainte de {date}. Deschideți Facturare."
     }
 }

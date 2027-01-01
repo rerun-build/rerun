@@ -9,22 +9,43 @@
         "brand": "Marka",
         "domains": "Alan adları",
         "api": "API",
-        "reserve": "{amount} <hint>rezervde</hint>",
-        "switch": "{name}, çalışma alanını değiştir",
-        "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
         "billing": "Faturalandırma",
         "offer": "White label",
         "templates": "Şablonlar",
         "apps": "Uygulamalar",
-        "roles": "Roller"
+        "roles": "Roller",
+        "menu": "Menü",
+        "openMenu": "Menüyü aç",
+        "groups": {
+            "clients": "Müşteriler",
+            "experience": "Müşteri ayarları",
+            "brand": "Markanız",
+            "organization": "Ajansınız"
+        },
+        "console": "{organization} konsolu",
+        "backToConsole": "{organization} konsoluna dön",
+        "consoleHint": "Beyaz etiket",
+        "offerHint": "{brand} ürününü kendi markanızla satın",
+        "expert": "Uzman profili",
+        "upgrade": "Yükselt"
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
-        "description": "Çalışma alanları durduruldu. Yalnızca sahipler hâlâ ödeme yapabilir ve API anahtarlarını iptal edebilir."
+        "toBilling": "Faturalandırmaya git",
+        "contact": "Destekle iletişime geç",
+        "billing": {
+            "admin": "Müşterilerinizin çalışma alanları durduruldu. Geri getirmek için Faturalandırma'dan yeniden abone olun.",
+            "member": "Müşterilerinizin çalışma alanları durduruldu. Yeniden abone olmasını isteyin: {name}.",
+            "anyMember": "Müşterilerinizin çalışma alanları durduruldu. Ekibinizdeki bir yöneticiden yeniden abone olmasını isteyin."
+        },
+        "rerun": {
+            "admin": "Müşterilerinizin çalışma alanları durduruldu. Kaldırılması için destekle iletişime geçin. API anahtarlarını yine iptal edebilirsiniz.",
+            "member": "Müşterilerinizin çalışma alanları durduruldu. Kaldırılması için bir yönetici destekle iletişime geçebilir."
+        }
     },
     "blocked": {
         "suspended": "Bu kuruluş askıya alındı",
-        "ownerOnly": "Yalnızca sahipler yapabilir"
+        "ownerOnly": "Bunu yalnızca bir yönetici yapabilir"
     },
     "roles": {
         "owner": "Sahip",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "Bu sayfa yüklenemedi",
-        "retry": "Tekrar dene"
+        "retry": "Tekrar dene",
+        "description": "Hiçbir şey değişmedi. Tekrar deneyin; sorun sürerse destekle iletişime geçin.",
+        "contact": "Destekle iletişime geç"
     },
     "missing": {
         "title": "Çalışma alanı bulunamadı",
@@ -622,17 +645,10 @@
         "ownAi": "Kendi yapay zekâsı"
     },
     "alerts": {
-        "outOfCredit": "Kredi bitti, coworker'lar duraklatıldı",
+        "outOfCredit": "Kredi tükendi, coworker'lar duraklatıldı",
         "machine": "Makinenin kontrol edilmesi gerekiyor",
         "disk": "Disk %{percent} dolu",
-        "invite": "{email} bekleniyor",
-        "inviteExpired": "{email} davetinin süresi doldu",
-        "lowCredit": "{days, plural, =0 {Bir günden az yetecek kredi kaldı} one {# günlük kredi kaldı} other {# günlük kredi kaldı}}",
-        "actions": {
-            "addCredit": "Kredi ekle",
-            "seeMachine": "Makineyi gör",
-            "resend": "Daveti yeniden gönder"
-        }
+        "lowCredit": "{days, plural, =0 {Bir günden az kredi} one {# günlük daha kredi} other {# günlük daha kredi}}"
     },
     "firstVisit": {
         "title": "{name} neredeyse açılıyor.",
@@ -1530,5 +1546,41 @@
             "description": "Kişileri Üye olur.",
             "confirm": "Sil"
         }
+    },
+    "menus": {
+        "organization": "Kuruluşlar",
+        "newOrganization": "Yeni kuruluş",
+        "account": "{name} hesabı",
+        "app": "Uygulama",
+        "backToWorkspace": "Geri dön: {workspace}",
+        "backToApp": "Uygulamaya dön",
+        "accountSettings": "Hesap ayarları",
+        "signOut": "Çıkış yap",
+        "help": "Yardım",
+        "call": "Tanışma görüşmesi ayarlayın",
+        "support": "Destekle iletişime geç",
+        "docs": "Dokümanlar",
+        "connectTitle": "Konsolunuzu yapay zeka uygulamanızdan yönetin",
+        "connectLine": "Bir kez bağlayın. Sonra müşteri oluşturmasını, kredi vermesini veya ekip arkadaşı davet etmesini isteyin.",
+        "connect": "AI uygulaması bağla",
+        "hide": "Gizle"
+    },
+    "held": {
+        "suspended": "{organization} askıdayken bunu değiştiremezsiniz",
+        "billingAdmin": "Faturalandırma'dan yeniden abone olun, her şey geri gelsin.",
+        "billingMember": "Yeniden abone olmasını isteyin: {name}.",
+        "billingAnyMember": "Ekibinizin bir yöneticisinden yeniden abone olmasını isteyin.",
+        "rerun": "Kaldırmak için destek alın.",
+        "adminOnly": "Bunu yalnızca bir yönetici yapabilir",
+        "askAdmin": "Ekibinizin yöneticisine sorun: {name}.",
+        "askAnAdmin": "Ekibinizin bir yöneticisine sorun.",
+        "gotIt": "Anladım",
+        "toBilling": "Faturalandırmaya git",
+        "contact": "Destekle iletişime geç"
+    },
+    "trialBadge": {
+        "label": "Deneme · {days}g",
+        "today": "Bugün bitiyor",
+        "tooltip": "Ücretsiz deneme, {days, plural, one {# gün} other {# gün}} kaldı. {date} öncesinde ücret alınmaz. Faturalandırmayı aç."
     }
 }

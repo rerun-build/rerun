@@ -4,27 +4,48 @@
         "workspaces": "Workspaces",
         "access": "Acceso",
         "models": "Modelos",
-        "credit": "Crédito",
+        "credit": "Créditos",
         "team": "Equipo",
         "brand": "Marca",
         "domains": "Dominios",
         "api": "API",
-        "reserve": "{amount} <hint>en reserva</hint>",
-        "switch": "{name}, cambiar de workspace",
-        "alerts": "{count, plural, one {# te necesita} other {# te necesitan}}",
         "billing": "Facturación",
         "offer": "White label",
         "templates": "Plantillas",
         "apps": "Apps",
-        "roles": "Roles"
+        "roles": "Roles",
+        "menu": "Menú",
+        "openMenu": "Abrir menú",
+        "groups": {
+            "clients": "Clientes",
+            "experience": "Ajustes de clientes",
+            "brand": "Tu marca",
+            "organization": "Tu agencia"
+        },
+        "console": "Consola de {organization}",
+        "backToConsole": "Volver a la consola de {organization}",
+        "consoleHint": "Marca blanca",
+        "offerHint": "Revende {brand} con tu marca",
+        "expert": "Perfil de experto",
+        "upgrade": "Mejorar"
     },
     "suspended": {
         "title": "Esta organización está suspendida",
-        "description": "Sus workspaces están detenidos. Solo un propietario puede pagar y revocar claves de API."
+        "toBilling": "Ir a Facturación",
+        "contact": "Contactar con soporte",
+        "billing": {
+            "admin": "Los workspaces de tus clientes están detenidos. Vuelve a suscribirte en Facturación para recuperarlos.",
+            "member": "Los workspaces de tus clientes están detenidos. Pide a {name} que vuelva a suscribirse.",
+            "anyMember": "Los workspaces de tus clientes están detenidos. Pide a un admin de tu equipo que vuelva a suscribirse."
+        },
+        "rerun": {
+            "admin": "Los workspaces de tus clientes están detenidos. Contacta con soporte para levantar la suspensión. Aún puedes revocar claves de API.",
+            "member": "Workspaces de clientes detenidos. Un admin puede pedirlo a soporte."
+        }
     },
     "blocked": {
         "suspended": "Esta organización está suspendida",
-        "ownerOnly": "Solo un propietario puede hacerlo"
+        "ownerOnly": "Solo un admin puede hacerlo"
     },
     "roles": {
         "owner": "Propietario",
@@ -600,7 +621,9 @@
     },
     "failed": {
         "title": "No se pudo cargar esta página",
-        "retry": "Reintentar"
+        "retry": "Reintentar",
+        "description": "No se cambió nada. Inténtalo de nuevo o contacta con soporte si sigue fallando.",
+        "contact": "Contactar con soporte"
     },
     "missing": {
         "title": "Workspace no encontrado",
@@ -622,17 +645,10 @@
         "ownAi": "Su propia IA"
     },
     "alerts": {
-        "outOfCredit": "Sin crédito, los coworkers están en pausa",
+        "outOfCredit": "Sin créditos, coworkers en pausa",
         "machine": "Hay que revisar la máquina",
         "disk": "Disco lleno al {percent} %",
-        "invite": "Esperando a {email}",
-        "inviteExpired": "La invitación de {email} caducó",
-        "lowCredit": "{days, plural, =0 {Crédito para menos de un día} one {Crédito para # día más} other {Crédito para # días más}}",
-        "actions": {
-            "addCredit": "Añadir crédito",
-            "seeMachine": "Ver la máquina",
-            "resend": "Reenviar invitación"
-        }
+        "lowCredit": "{days, plural, =0 {Créditos para menos de un día} one {Créditos para # día más} other {Créditos para # días más}}"
     },
     "firstVisit": {
         "title": "{name} ya casi está en marcha.",
@@ -1530,5 +1546,41 @@
             "description": "Sus personas pasan a ser Miembros.",
             "confirm": "Eliminar"
         }
+    },
+    "menus": {
+        "organization": "Organizaciones",
+        "newOrganization": "Nueva organización",
+        "account": "Cuenta de {name}",
+        "app": "App",
+        "backToWorkspace": "Volver a {workspace}",
+        "backToApp": "Volver a la app",
+        "accountSettings": "Ajustes de la cuenta",
+        "signOut": "Cerrar sesión",
+        "help": "Ayuda",
+        "call": "Reservar una llamada inicial",
+        "support": "Contactar con soporte",
+        "docs": "Docs",
+        "connectTitle": "Gestiona tu consola desde tu app de IA",
+        "connectLine": "Conéctala una vez. Luego pídele crear un cliente, dar créditos o invitar a un compañero.",
+        "connect": "Conectar tu app de IA",
+        "hide": "Ocultar"
+    },
+    "held": {
+        "suspended": "No puedes cambiar esto mientras {organization} esté suspendida",
+        "billingAdmin": "Vuelve a suscribirte en Facturación y todo vuelve.",
+        "billingMember": "Pide a {name} que vuelva a suscribirse.",
+        "billingAnyMember": "Pide a un admin de tu equipo que vuelva a suscribirse.",
+        "rerun": "Contacta con soporte.",
+        "adminOnly": "Solo un admin puede hacerlo",
+        "askAdmin": "Pídeselo a {name}, admin de tu equipo.",
+        "askAnAdmin": "Pídeselo a un admin de tu equipo.",
+        "gotIt": "Entendido",
+        "toBilling": "Ir a Facturación",
+        "contact": "Contactar con soporte"
+    },
+    "trialBadge": {
+        "label": "Prueba · {days} d",
+        "today": "Termina hoy",
+        "tooltip": "Prueba gratis, {days, plural, one {queda # día} other {quedan # días}}. No se cobra nada antes del {date}. Abrir Facturación."
     }
 }
