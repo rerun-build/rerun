@@ -90,9 +90,9 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // While a copied link waits, that wait says it all: the title and the note come back with the button.
 function SignInStep({ title, note, children }: { title: string; note: string; children: ReactNode }) {
     return (
-        <div className="group/sign-in space-y-3">
-            <p className="text-sm font-medium group-has-data-[slot=connect-elsewhere]/sign-in:hidden">{title}</p>
-            <p className="text-xs text-muted-foreground group-has-data-[slot=connect-elsewhere]/sign-in:hidden">{note}</p>
+        <div className="space-y-3 has-data-[slot=connect-elsewhere]:[&>[data-sign-in-intro]]:hidden">
+            <p data-sign-in-intro className="text-sm font-medium">{title}</p>
+            <p data-sign-in-intro className="text-xs text-muted-foreground">{note}</p>
             {children}
         </div>
     )
