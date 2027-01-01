@@ -167,6 +167,32 @@ describe('POST /api/mcp/composio/[slug]', () => {
         expect(JSON.parse(body.result.content[0].text)).toEqual({ error })
     })
 
+    describe('a call Composio itself refuses', () => {
+        const refusedWith = async (status: number, detail: string) => {
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            vi.mocked(executeTool).mockRejectedValue(new ComposioApiError(status, `Composio POST /tools/execute/GMAIL_LIST_THREADS failed (${status}): ${detail}`))
+            const { result } = await (await POST(request(toolCall('GMAIL_LIST_THREADS')), context())).json()
+            expect(result.isError).toBe(true)
+            return JSON.parse(result.content[0].text).error
+        }
+
+        it.each([
+            ['in its usual words', '{"error":{"message":"The tool response payload is too large. Please reduce the amount of data requested — for example, use pagination, apply filters, limit the number of results, or request specific fields instead of full objects.","code":1613,"slug":"Upstream_PayloadTooLarge","status":413'],
+            ['in other words, under the same slug', '{"error":{"message":"Tool output exceeds the maximum size.","code":1613,"slug":"Upstream_PayloadTooLarge","status":413'],
+        ])('tells the coworker to ask for less when Composio says %s that the answer is too large, never that the app is down (RER-2128)', async (_wording, detail) => {
+            expect(await refusedWith(413, detail)).toBe(
+                "Gmail's answer is too large to come back. Gmail works, and the same call will fail again: ask for less, with fewer results per call and then the next page, a narrower search, or without the full content. If this call changes something, it may have gone through: check before you repeat it.",
+            )
+        })
+
+        it.each([
+            [503, 'Service Unavailable'],
+            [413, 'Request Entity Too Large'],
+        ])('still says the app is unavailable on a %i that is not about the answer: %s', async (status, detail) => {
+            expect(await refusedWith(status, detail)).toBe('Gmail is temporarily unavailable. Try again later.')
+        })
+    })
+
     // Composio sends the Customer ID typed when Google Ads was connected as the login-customer-id of every
     // call, so a connection reads that account and its sub-accounts only (RER-1165).
     describe('a Google Ads account the connection does not reach', () => {

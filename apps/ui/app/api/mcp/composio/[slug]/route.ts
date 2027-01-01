@@ -68,6 +68,19 @@ function toolFailureMessage(name: string, failedData: unknown): string {
     return `${name} answered${status === undefined ? '' : ` HTTP ${status}`}${detail ? `: ${detail}` : ''}`
 }
 
+// Composio runs the call, then refuses to return an answer over its size limit. A 413 about the request
+// itself says something else.
+function isAnswerTooLarge(err: unknown): boolean {
+    return err instanceof ComposioApiError && err.status === 413 && /response payload is too large|Upstream_PayloadTooLarge/i.test(err.message)
+}
+
+function answerTooLargeMessage(name: string): string {
+    return (
+        `${name}'s answer is too large to come back. ${name} works, and the same call will fail again: ask for less, with fewer results per call and then the next page, a narrower search, or without the full content. ` +
+        'If this call changes something, it may have gone through: check before you repeat it.'
+    )
+}
+
 function isNotConnectedError(message: string): boolean {
     return /connected account|no connection|not connected|inactive|expired/i.test(message)
 }
@@ -477,6 +490,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Tool failed'
+            if (isAnswerTooLarge(err)) {
+                console.error(`[composio:${slug}] tools/call ${name}: answer too large:`, message)
+                return toolError(id, answerTooLargeMessage(manifest.name))
+            }
             // Order matters: Composio reports a missing connected account as a 404 too, so the
             // not-connected check must run before the 404 → unknown-tool mapping.
             if (isNotConnectedError(message)) return notConnected(message)
