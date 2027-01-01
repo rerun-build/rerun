@@ -2,6 +2,7 @@ import { requestWorkspaceWake } from '@rerun/cloud/engines'
 
 import type { Database } from '@/app/api/database.types'
 import type { SlackEnvelope } from '@/app/api/_services/slack-inbound.service'
+import type { TeamsActivity } from '@/lib/apps/teams/events'
 import type { TelegramMessage, TelegramUpdate } from '@/lib/apps/telegram/events'
 import { createSealer } from '@/lib/crypto/seal'
 import type { TriggerFirePayload } from '@/lib/engine/client'
@@ -16,6 +17,7 @@ import { isWorkspaceAsleep } from './workspace-sleep.service'
 export type HeldSignal =
     | { kind: 'trigger'; engineAgentId: string; slug: string; call: TriggerFirePayload }
     | { kind: 'slack'; connectionId: string; envelope: SlackEnvelope }
+    | { kind: 'teams'; connectionId: string; activity: TeamsActivity }
     // `album`: the photos sent together, gathered when they came in.
     | { kind: 'telegram'; connectionId: string; update: TelegramUpdate; album: TelegramMessage[] }
 

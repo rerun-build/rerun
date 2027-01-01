@@ -1,6 +1,6 @@
 'use client'
 
-import { SlackIcon, TelegramIcon } from '@rerun/ui/experts'
+import { SlackIcon, TeamsIcon, TelegramIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
 import { groupByDay } from '@rerun/i18n/format'
 import { ScrambleText } from '@rerun/ui/motion'
@@ -487,6 +487,7 @@ function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, ins
                 <span className="flex min-w-0 items-center gap-1.5">
                     {isAutomated(entry) && !routine && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromSlack && <SlackIcon label={t('fromSlack')} className="size-3.5 shrink-0 text-muted-foreground" />}
+                    {entry.fromTeams && <TeamsIcon label={t('fromTeams')} className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromTelegram && <TelegramIcon label={t('fromTelegram')} className="size-3.5 shrink-0 text-muted-foreground" />}
                     <ScrambleText text={entry.title} shown={shownTitle} className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')} />
                     {running && (

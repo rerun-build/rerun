@@ -8,6 +8,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { heldSignalSealer, type HeldSignal } from './held-signals.service'
 import { handleSlackEvent } from './slack-inbound.service'
+import { handleTeamsActivity } from './teams-inbound.service'
 import { handleTelegramUpdate } from './telegram-inbound.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { isWorkspaceAsleep } from './workspace-sleep.service'
@@ -42,7 +43,9 @@ async function deliver(supabase: Client, workspaceId: number, signal: HeldSignal
         return
     }
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', [...CHANNEL_CONNECTION_COLUMNS, 'connected_by'] as const, { id: signal.connectionId, workspace_id: workspaceId })
-    if (connection) await handleTelegramUpdate(supabase, connection, signal.update, { album: signal.album })
+    if (!connection) return
+    if (signal.kind === 'teams') return handleTeamsActivity(supabase, connection, signal.activity)
+    await handleTelegramUpdate(supabase, connection, signal.update, { album: signal.album })
 }
 
 // One hub at a time: the restore and the sweep may both ask for the same workspace.

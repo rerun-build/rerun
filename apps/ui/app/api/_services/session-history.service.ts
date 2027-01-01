@@ -115,6 +115,7 @@ async function readHistoryPage(agentId: string, actor: Actor | undefined, filter
             firstMessage: null,
             archivedAt: null,
             fromSlack: false,
+            fromTeams: false,
             fromTelegram: false,
             limitResumesAt: null,
         })),
@@ -156,6 +157,7 @@ function historyEntryOf(r: HistoryRow, agentId: string, origins: Map<string, Con
         firstMessage: r.first_message,
         archivedAt: r.archived_at,
         fromSlack: !!r.channel?.startsWith('slack:'),
+        fromTeams: !!r.channel?.startsWith('teams:'),
         fromTelegram: !!r.channel?.startsWith('telegram:'),
         limitResumesAt: r.limit_resumes_at,
     }

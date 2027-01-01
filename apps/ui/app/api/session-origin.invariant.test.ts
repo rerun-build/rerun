@@ -26,6 +26,7 @@ const SESSIONLESS: Record<string, string> = {
     '/api/mcp/composio/slug': 'the boxes call it with their engine token',
     '/api/mcp/managed/provider': 'the boxes call it with their engine token',
     '/api/webhooks/slack/connectionId': 'Slack signs what it posts with the connection’s signing secret',
+    '/api/webhooks/teams/connectionId': 'Microsoft signs what it posts for the bot of the connection',
     '/api/webhooks/telegram/connectionId': 'Telegram posts with the secret of the connection',
     '/published-site/slug/path': 'answers on a published host only, and reads no session there',
 }

@@ -6,6 +6,7 @@ import { membersReachingBox } from '@/app/api/_auth/box-reach'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { relayToSlack } from '@/app/api/_services/slack-outbound.service'
+import { relayToTeams } from '@/app/api/_services/teams-outbound.service'
 import { relayToTelegram } from '@/app/api/_services/telegram-outbound.service'
 import { BANNER_WARM_INLINE_MS, alertBanner, buildUnsubscribeUrl, emailPortrait, pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
@@ -154,11 +155,12 @@ export async function recordNotification(token: string, payload: NotificationPay
     // Both after the response: they ask the machine that is waiting for it.
     if (notification.kind === 'error' && notification.metadata?.errorCode === RUN_ERROR_CODES.unauthorized) after(() => alertSignedOutAccounts(engine.workspaceId, provider))
     if (notification.kind === 'done' && isRunCompletion(notification.event) && provider && provider !== RERUN_CONNECTION_ID) after(() => closeReconnectedAccounts(engine.workspaceId, provider))
-    // A conversation started in Slack or Telegram answers there too, from the coworker's own app or bot.
+    // A conversation started in Slack, Teams or Telegram answers there too, from the coworker's own app or bot.
     const conversationId = audience.conversationId
     if (agent && conversationId) {
         const relay = { workspaceId: engine.workspaceId, agent: { id: agent.id, engine_agent_id: payload.agentId }, conversationId, notification }
         after(() => relayToSlack(supabase, relay).catch(err => console.error('[apps:slack] the answer did not reach Slack', err)))
+        after(() => relayToTeams(supabase, relay).catch(err => console.error('[apps:teams] the answer did not reach Teams', err)))
         after(() => relayToTelegram(supabase, relay).catch(err => console.error('[apps:telegram] the answer did not reach Telegram', err)))
     }
     // A routine that ended in silence rings nobody, but the phones still follow the status it left.
