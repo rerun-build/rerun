@@ -21,5 +21,5 @@ export const { quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>(
     limits: DEFAULT_QUOTAS,
     nouns: QUOTA_NOUNS,
     notice: (noun, overage) =>
-        `You are past the recommended ${noun} pace on Telegram (${overage}). This call went through. Check you are not repeating yourself or writing where nobody asked, tell the user once in one line, and go on only with what they asked for.`,
+        `This call went through. This coworker is past the recommended ${noun} pace on Telegram (${overage}). Past that pace, a repeated or unasked message floods the chat. The pace is advice: it blocks no call, and the user decides whether to go on.`,
 })

@@ -16,6 +16,18 @@ describe('paid app registry', () => {
         }
     })
 
+    it.each([
+        ['linkedin', 'invitation'],
+        ['whatsapp', 'message'],
+        ['slack', 'post'],
+        ['telegram', 'send'],
+    ] as const)('notes that %s is past its pace without giving an order, which the screening would withhold', (slug, action) => {
+        const notice = appDefinition(slug).quotaNotice(action, [5000, 5000])!
+        expect(notice).toContain('This call went through.')
+        expect(notice).toContain('5000 today')
+        expect(notice).not.toMatch(/\b(tell|let them|check you|keep doing|go on only|never refuse|offer it|stop)\b/i)
+    })
+
     it('hands out the Linkup part of a Linkup app only', () => {
         expect(linkupApp('whatsapp').platform).toBe('whatsapp')
         expect(linkupApp('linkedin').webhookEvents.length).toBeGreaterThan(0)

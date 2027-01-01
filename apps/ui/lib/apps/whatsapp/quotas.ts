@@ -26,5 +26,5 @@ export const { quotaLimits, quotaClaim, quotaNotice, quotaPace } = defineQuotas<
     limits: DEFAULT_QUOTAS,
     nouns: QUOTA_NOUNS,
     notice: (noun, overage) =>
-        `This WhatsApp number is past its recommended ${noun} pace (${overage}). This call went through. Each one more raises the risk of WhatsApp banning the number. Tell the user once, in one line, with the count and that risk, and let them choose between going on today and picking the rest up tomorrow. Going on is the user's call: keep doing what they ask, never refuse it because of this pace.`,
+        `This call went through. This WhatsApp number is past its recommended ${noun} pace (${overage}). Past that pace, WhatsApp may ban the number. The pace is advice: it blocks no call, and the user decides whether to go on.`,
 })

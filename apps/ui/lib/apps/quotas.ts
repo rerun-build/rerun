@@ -1,7 +1,10 @@
 // The daily and weekly pace a paid app recommends for each connected account, and the counters it is
-// measured against (count_app_usage). A pace never refuses a call: past it, the tool adds a notice so
-// the coworker tells the user the risk, and the user decides. Each app writes its own table; every
-// pace can be changed from the env without a deploy of code, e.g. LINKEDIN_QUOTA_INVITATION_DAY=40.
+// measured against (count_app_usage). A pace never refuses a call: past it, the tool adds a notice with
+// the count and the risk, and the user decides. The notice states facts and gives no order: the
+// screening of what tools return withholds a result that carries one, and the answer of the app with it.
+// What the coworker does of it is said in the description of the tools (PAST_PACE in directory.ts).
+// Each app writes its own table; every pace can be changed from the env without a deploy of code, e.g.
+// LINKEDIN_QUOTA_INVITATION_DAY=40.
 
 type QuotaWindow = 'day' | 'week'
 
@@ -37,7 +40,7 @@ export type QuotaTable<A extends string> = {
 
 const WINDOW_NOW: Record<QuotaWindow, string> = { day: 'today', week: 'this week' }
 
-export function defineQuotas<A extends string>({ envPrefix, limits, nouns, notice }: { envPrefix: string; limits: Record<A, QuotaLimit[]>; nouns: Record<A, string>; notice: (noun: string, overage: string, action: A) => string }): QuotaTable<A> {
+export function defineQuotas<A extends string>({ envPrefix, limits, nouns, notice }: { envPrefix: string; limits: Record<A, QuotaLimit[]>; nouns: Record<A, string>; notice: (noun: string, overage: string) => string }): QuotaTable<A> {
     const override = (action: A, window: QuotaWindow, env: Env): number | null => {
         const raw = env[`${envPrefix}_${action.toUpperCase()}_${window.toUpperCase()}`]
         if (!raw) return null
@@ -56,7 +59,7 @@ export function defineQuotas<A extends string>({ envPrefix, limits, nouns, notic
                 .map((limit, index) => ({ ...limit, count: counts[index] ?? 0 }))
                 .filter(limit => limit.count > limit.max)
             if (past.length === 0) return null
-            return notice(nouns[action], past.map(limit => `${limit.count} ${WINDOW_NOW[limit.window]}, ${limit.max} per ${limit.window} recommended`).join('; '), action)
+            return notice(nouns[action], past.map(limit => `${limit.count} ${WINDOW_NOW[limit.window]}, ${limit.max} per ${limit.window} recommended`).join('; '))
         },
         quotaPace: (action, env = process.env) => `Recommended ${nouns[action]} pace for this account: ${quotaLimits(action, env).map(limit => `${limit.max} per ${limit.window}`).join(', ')}.`,
     }

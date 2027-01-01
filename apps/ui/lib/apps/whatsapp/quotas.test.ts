@@ -16,7 +16,7 @@ describe('WhatsApp quotas', () => {
         expect(quotaNotice('new_conversation', [20], {})).toBeNull()
         const notice = quotaNotice('new_conversation', [21], {})!
         expect(notice).toContain('past its recommended new conversation pace (21 today, 20 per day recommended)')
-        expect(notice).toContain('risk of WhatsApp banning the number')
-        expect(notice).toContain("Going on is the user's call")
+        expect(notice).toContain('WhatsApp may ban the number')
+        expect(notice).toContain('the user decides')
     })
 })

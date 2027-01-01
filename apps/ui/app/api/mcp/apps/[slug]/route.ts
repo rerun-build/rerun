@@ -149,7 +149,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
         const failure =
-            app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }) : app.provider === 'telegram' ? await telegramToolFailure(supabase, err, { toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
+            app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, reads: tool.reads, connection }) : app.provider === 'telegram' ? await telegramToolFailure(supabase, err, { toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
         return toolError(id, failure)
     }
 }

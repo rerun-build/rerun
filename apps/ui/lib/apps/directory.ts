@@ -27,6 +27,18 @@ function listed(app: AppDirectory) {
     return ({ name, description, inputSchema, quota, reads }: AppTool): ListedTool => ({ name, description: quota ? `${description} ${app.quotaPace(quota.action)}` : description, inputSchema, ...(reads ? { annotations: { readOnlyHint: true } } : {}) })
 }
 
+// Only on what tools/list gives: a scope read with list_tools is a tool result, and the screening of
+// those withholds one that gives an order.
+const PAST_PACE = 'Past that pace calls still go through. The first time an answer says so, tell the user once, in one line, with the count and the risk, and do not repeat it later in the conversation. What they ask for past it is their decision: never hold it back because of the pace.'
+
+function loaded(app: AppDirectory) {
+    const list = listed(app)
+    return (tool: AppTool): ListedTool => {
+        const entry = list(tool)
+        return tool.quota ? { ...entry, description: `${entry.description} ${PAST_PACE}` } : entry
+    }
+}
+
 const ACCOUNT_PARAM = 'account'
 
 // Only for a coworker that holds several accounts: with one, there is nothing to name.
@@ -52,7 +64,7 @@ export function listedTools(app: AppDirectory, accounts: AgentConnection[] = [])
         .map(({ scope, tools, summary, requires }) => `- ${scope} (${tools} tools${requires ? `, needs ${requires}` : ''}): ${summary}`)
         .join('\n')
     const tools: ListedTool[] = [
-        ...app.tools.filter(tool => !tool.scope).map(listed(app)),
+        ...app.tools.filter(tool => !tool.scope).map(loaded(app)),
         {
             name: APP_LIST_TOOLS,
             description: `The ${app.name} tools that are not loaded, by scope. Free: nothing is sent, nothing counts toward a daily pace. Call it with a scope before the first task that needs it: it gives each tool of that scope, what it does and its parameters. Then run one with ${loadedAs(app, APP_RUN_TOOL)}. Scopes:\n${scopes}`,
@@ -60,7 +72,7 @@ export function listedTools(app: AppDirectory, accounts: AgentConnection[] = [])
         },
         {
             name: APP_RUN_TOOL,
-            description: `Run a ${app.name} tool read in ${loadedAs(app, APP_LIST_TOOLS)}, on the same account and with the same recommended daily pace as the loaded tools. Read its scope first: a tool or a parameter the scope does not list is refused.`,
+            description: `Run a ${app.name} tool read in ${loadedAs(app, APP_LIST_TOOLS)}, on the same account and with the same recommended daily pace as the loaded tools. ${PAST_PACE} Read its scope first: a tool or a parameter the scope does not list is refused.`,
             inputSchema: runSchema(app.tools.find(tool => tool.scope)),
         },
     ]

@@ -59,14 +59,19 @@ describe('the tools a paid app loads on every run', () => {
         expect(directory.inputSchema.properties.scope.enum).toEqual(Object.keys(app.scopes))
     })
 
-    it('ends the description of a metered tool with the pace recommended for the account', () => {
+    it('ends the description of a metered tool with the pace recommended for the account, and what to tell the user past it', () => {
         const listed = (name: string) => listedTools(linkedin).find(tool => tool.name === name)!.description
-        expect(listed('send_invitation')).toMatch(/Recommended invitation pace for this account: 25 per day, 150 per week\.$/)
-        expect(listed('get_my_profile')).not.toContain('Recommended')
+        expect(listed('send_invitation')).toMatch(/Recommended invitation pace for this account: 25 per day, 150 per week\. Past that pace .*tell the user once/)
+        expect(listed('get_my_profile')).not.toMatch(/Recommended|Past that pace/)
         const scope = readDirectory(linkedin, 'posts') as { tools: { name: string; description: string }[] }
         const metered = scope.tools.filter(tool => LINKEDIN_TOOLS.find(candidate => candidate.name === tool.name)?.quota)
         expect(metered.length).toBeGreaterThan(0)
         for (const tool of metered) expect(tool.description).toContain('pace for this account')
+    })
+
+    it.each([linkedin, whatsapp])('says what to tell the user past the pace on the tool that runs the others of $name, never in a scope, whose answer is screened', app => {
+        expect(listedTools(app).find(tool => tool.name === APP_RUN_TOOL)!.description).toContain('tell the user once')
+        for (const scope of Object.keys(app.scopes)) expect(JSON.stringify(readDirectory(app, scope))).not.toContain('tell the user once')
     })
 
     // A tool a description names with the server prefix is one the coworker can call as such.

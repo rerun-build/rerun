@@ -5,11 +5,11 @@ import { linkupApp } from '../registry'
 import type { AppSlug } from '../types'
 import { LinkupError } from './client'
 
-type FailedCall = { slug: AppSlug; toolName: string; connection: { id: string; workspace_id: number; label: string | null } }
+type FailedCall = { slug: AppSlug; toolName: string; reads?: boolean; connection: { id: string; workspace_id: number; label: string | null } }
 
 // What the coworker reads when a Linkup call fails, after acting on what the failure says of the
 // account: a rest when Linkup asks it to slow down, a reconnect when it was signed out.
-export async function linkupToolFailure(supabase: SupabaseClient<Database>, err: unknown, { slug, toolName, connection }: FailedCall): Promise<string> {
+export async function linkupToolFailure(supabase: SupabaseClient<Database>, err: unknown, { slug, toolName, reads, connection }: FailedCall): Promise<string> {
     const app = linkupApp(slug)
     if (!(err instanceof LinkupError)) {
         console.error(`[apps:${slug}] ${toolName} failed`, err)
@@ -34,5 +34,12 @@ export async function linkupToolFailure(supabase: SupabaseClient<Database>, err:
         return `${app.name} is out of credits for this action right now. Nothing was done. Tell the user and try again later.`
     }
     console.error(`[apps:${slug}] ${toolName} failed with ${err.code}`, err.message)
+    if (err.code === 'NETWORK_ERROR' || err.code === 'INTERNAL_ERROR') {
+        // Facts and no order: the screening of what tools return withholds an answer that gives one.
+        const connected = 'The account is still connected, there is nothing to reconnect.'
+        return reads
+            ? `${app.providerLabel} did not answer this call. ${connected} This call only reads, so running it again is safe.`
+            : `Outcome unknown, neither done nor failed: ${app.providerLabel} gave no answer in time. The call may still take effect, and running it again could do it twice. Their ${app.providerLabel} shows whether it did. ${connected}`
+    }
     return `${app.providerLabel} is unavailable right now. Nothing was sent. Try again later.`
 }

@@ -31,22 +31,13 @@ describe('quotaNotice', () => {
         expect(quotaNotice('invitation', [25, 150], {})).toBeNull()
     })
 
-    it('lets a read go past the pace, and offers paid data as the safer way', () => {
-        const notice = quotaNotice('content_read', [101], {})!
-        expect(notice).toContain('past its recommended post, comment and reaction read pace (101 today, 100 per day recommended)')
-        expect(notice).toContain('This call went through.')
-        expect(notice).toContain('offer it as the safer way')
-        for (const action of ['profile_view', 'search_result'] as const) {
-            expect(quotaNotice(action, [5000], {})).toContain('paid_data')
-        }
-    })
-
-    it('lets a send go past the pace, with no paid data, and leaves the choice to the user', () => {
-        for (const action of ['invitation', 'message', 'engagement', 'post', 'job_application'] as const) {
-            const notice = quotaNotice(action, [1000, 1000], {})!
-            expect(notice).toContain("Going on is the user's call")
-            expect(notice).not.toContain('paid_data')
-            expect(notice).not.toMatch(/do not retry|stop/i)
+    it('lets every action go past the pace, with the count and the risk', () => {
+        expect(quotaNotice('content_read', [101], {})).toContain('past its recommended post, comment and reaction read pace (101 today, 100 per day recommended)')
+        for (const action of ['profile_view', 'search_result', 'content_read', 'invitation', 'message', 'engagement', 'post', 'job_application'] as const) {
+            const notice = quotaNotice(action, [5000, 5000], {})!
+            expect(notice).toContain('This call went through.')
+            expect(notice).toContain('LinkedIn may restrict')
+            expect(notice).toContain('the user decides')
         }
     })
 

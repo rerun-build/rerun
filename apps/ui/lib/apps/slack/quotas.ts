@@ -21,5 +21,5 @@ export const { quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>(
     limits: DEFAULT_QUOTAS,
     nouns: QUOTA_NOUNS,
     notice: (noun, overage) =>
-        `You are past the recommended ${noun} pace in Slack (${overage}). This call went through. Check you are not repeating yourself or posting where nobody asked, tell the user once in one line, and go on only with what they asked for.`,
+        `This call went through. This coworker is past the recommended ${noun} pace in Slack (${overage}). Past that pace, a repeated or unasked post floods the channel. The pace is advice: it blocks no call, and the user decides whether to go on.`,
 })

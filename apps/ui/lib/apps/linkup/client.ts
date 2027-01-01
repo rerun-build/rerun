@@ -6,7 +6,9 @@
 
 // LINKUP_API_URL points the hub at a stand-in Linkup, for the local checks of the screens that read it.
 const baseUrl = () => process.env.LINKUP_API_URL || 'https://api.linkupapi.com'
-const TIMEOUT_MS = 60_000
+// Under the 60 s the engine waits on a tool call: past them it drops the call, and the coworker never
+// reads what linkupToolFailure says of the account.
+const TIMEOUT_MS = 55_000
 
 export type LinkupErrorCode =
     | 'INVALID_API_KEY'

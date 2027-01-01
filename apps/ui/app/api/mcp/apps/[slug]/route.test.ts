@@ -175,7 +175,7 @@ describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', (
 
     const getProfileCall = () => rpc('tools/call', { name: 'get_profile', arguments: { profile_url: 'https://www.linkedin.com/in/jane-doe' } })
 
-    it('still reads the profile, and adds a notice the coworker tells the user', async () => {
+    it('still reads the profile, and adds a notice with the count and the risk', async () => {
         withServiceRole(workspaceWithBoundAccount([101]))
 
         const result = await answer(getProfileCall())
@@ -184,7 +184,7 @@ describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', (
         expect(runAction).toHaveBeenCalled()
         expect(JSON.parse(result.content[0].text)).toEqual({ name: 'Jane Doe' })
         expect(result.content[1].text).toContain('past its recommended profile view pace (101 today, 100 per day recommended)')
-        expect(result.content[1].text).toContain("Going on is the user's call")
+        expect(result.content[1].text).toContain('the user decides')
     })
 
     it('reports the pace once, on the call that goes past it', async () => {
@@ -304,6 +304,25 @@ describe('POST /api/mcp/apps/[slug] when Linkup says the account stopped working
 
         expect(result.isError).toBe(true)
         expect(JSON.parse(result.content[0].text).error).toContain('Try again in a few minutes')
+        expect(signedOut(supabase)).toEqual([])
+    })
+
+    it.each(['NETWORK_ERROR', 'INTERNAL_ERROR'] as const)('says the account is still connected after a %s, and whether the call is safe to run again', async code => {
+        const supabase = workspaceWithBoundAccount()
+        withServiceRole(supabase)
+        vi.mocked(runAction).mockRejectedValue(new LinkupError(code, 'The operation was aborted due to timeout', 0))
+        const failure = async (call: Request) => JSON.parse((await answer(call)).content[0].text).error as string
+
+        const read = await failure(rpc('tools/call', { name: 'get_conversation', arguments: { profile_url: 'https://www.linkedin.com/in/bob' } }))
+        const sent = await failure(sendMessage())
+
+        for (const said of [read, sent]) {
+            expect(said).toContain('The account is still connected, there is nothing to reconnect')
+            expect(said).not.toContain('Nothing was sent')
+        }
+        expect(read).toContain('running it again is safe')
+        expect(sent).toContain('Outcome unknown')
+        expect(sent).toContain('could do it twice')
         expect(signedOut(supabase)).toEqual([])
     })
 

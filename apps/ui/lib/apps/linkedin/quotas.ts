@@ -8,9 +8,6 @@ export { isoWeekKey } from '@/lib/apps/quotas'
 
 export type QuotaAction = 'invitation' | 'message' | 'profile_view' | 'search_result' | 'content_read' | 'engagement' | 'post' | 'job_application' | 'attachment_download'
 
-// Reads paid data can take over once the account is past its pace of the day.
-const READ_ACTIONS: ReadonlySet<QuotaAction> = new Set(['profile_view', 'search_result', 'content_read'])
-
 const DEFAULT_QUOTAS: Record<QuotaAction, QuotaLimit[]> = {
     invitation: [
         { window: 'day', max: 25 },
@@ -39,15 +36,10 @@ const QUOTA_NOUNS: Record<QuotaAction, string> = {
     attachment_download: 'attachment download',
 }
 
-const PAST_PACE = "Each one more raises the risk of LinkedIn restricting the user's own account. Tell the user once, in one line, with the count and that risk."
-const USER_DECIDES = "Going on is the user's call: keep doing what they ask, never refuse it because of this pace."
-
 export const { quotaLimits, quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>({
     envPrefix: 'LINKEDIN_QUOTA',
     limits: DEFAULT_QUOTAS,
     nouns: QUOTA_NOUNS,
-    notice: (noun, overage, action) =>
-        READ_ACTIONS.has(action)
-            ? `This LinkedIn account is past its recommended ${noun} pace (${overage}). This call went through. ${PAST_PACE} If you have paid_data and it reads what the task still needs, offer it as the safer way. ${USER_DECIDES}`
-            : `This LinkedIn account is past its recommended ${noun} pace (${overage}). This call went through. ${PAST_PACE} Let them choose between going on today and picking the rest up tomorrow. ${USER_DECIDES}`,
+    notice: (noun, overage) =>
+        `This call went through. This LinkedIn account is past its recommended ${noun} pace (${overage}). Past that pace, LinkedIn may restrict the user's own account. The pace is advice: it blocks no call, and the user decides whether to go on.`,
 })
