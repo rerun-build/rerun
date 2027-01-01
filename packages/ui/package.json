@@ -29,6 +29,7 @@
         "./primitives": "./src/primitives/index.ts",
         "./primitives/spinner": "./src/primitives/spinner.tsx",
         "./primitives/mirrored-icon": "./src/primitives/mirrored-icon.tsx",
+        "./primitives/use-element-size": "./src/primitives/use-element-size.ts",
         "./primitives/use-is-mobile": "./src/primitives/use-is-mobile.ts",
         "./forms": "./src/forms/index.ts",
         "./foreman": "./src/foreman/index.ts",

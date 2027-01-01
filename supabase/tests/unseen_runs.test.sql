@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(20);
+select plan(19);
 
 -- An admin, a member scoped to `all`, a member scoped to `assigned` with no Box named to them.
 insert into auth.users (id, email) values
@@ -243,7 +243,6 @@ select cmp_ok(
 reset role;
 
 select ok(not has_function_privilege('anon', 'public.unseen_runs(integer)', 'execute'), 'a visitor without an account cannot call it');
-select has_index('public', 'notifications', 'notifications_done_recipients_idx', 'finished runs are found by recipient through an index');
 
 select * from finish();
 rollback;

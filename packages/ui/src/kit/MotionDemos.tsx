@@ -6,7 +6,7 @@ import { useState, type ComponentType, type ReactNode } from 'react'
 import { cn } from '../cn'
 import { Bell, Pencil, RefreshCw, Server, Share2, Wrench } from '../icons'
 import { useUiDirection } from '../locale'
-import { AnimatedList, AnimatedListItem, Appear, cssBezier, FILL, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, ScrambleText, SLIDE, type IconPose, type MotionPresetName } from '../motion'
+import { AnimatedList, AnimatedListItem, Appear, cssBezier, FILL, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, RING, ScrambleText, SLIDE, type IconPose, type MotionPresetName } from '../motion'
 import { Button } from '../primitives/button'
 import { Glide } from '../primitives/glide'
 import { AnimatedSize, StepTransition, useStepDirection } from '../steps'
@@ -323,6 +323,27 @@ export function FillDemo() {
         >
             <span key={mount} className="block h-1.5 w-56 overflow-hidden rounded-full bg-muted-foreground/20">
                 <motion.span {...FILL} animate={{ width: `${FILL_VALUES[step]}%` }} className="block h-full rounded-full bg-brand" />
+            </span>
+        </DemoFrame>
+    )
+}
+
+export function RingDemo() {
+    const [count, setCount] = useState(2)
+    return (
+        <DemoFrame
+            toolbar={
+                <>
+                    <Button size="xs" variant="outline" onClick={() => setCount(value => value + 1)}>
+                        New item
+                    </Button>
+                    <span className="font-mono text-[11px] text-foreground/40">RING</span>
+                </>
+            }
+        >
+            <span className="relative flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-destructive/12 px-1.5 text-[11px] font-semibold text-destructive tabular-nums">
+                <motion.span key={count} aria-hidden {...RING} className="pointer-events-none absolute inset-0 rounded-full border border-destructive" />
+                {count}
             </span>
         </DemoFrame>
     )

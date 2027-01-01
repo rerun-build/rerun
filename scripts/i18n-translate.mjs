@@ -30,6 +30,7 @@ import {
     maxLengthOf,
     MESSAGES_DIR,
     metaLengthNote,
+    notesFor,
     problemsOf,
     readGlossary,
     readLock,
@@ -128,7 +129,7 @@ const PAGE_TITLE_NOTE = 'The title of a page in search results. The English is i
 
 function contextFor(job, key) {
     const id = `${job.ns}.${key}`
-    const notes = [job.context[key], isPageTitleKey(id) ? PAGE_TITLE_NOTE : null, metaLengthNote(id)].filter(Boolean)
+    const notes = [...notesFor(job.context, key), isPageTitleKey(id) ? PAGE_TITLE_NOTE : null, metaLengthNote(id)].filter(Boolean)
     return notes.length ? { context: notes.join(' ') } : {}
 }
 

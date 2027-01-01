@@ -175,3 +175,11 @@ export const LAND: TargetAndTransition = {
     y: 0,
     transition: TRANSITION.slow,
 }
+
+// A count that just went up sends out one ring, which widens as it fades: once per arrival, never in a loop.
+// `<motion.span key={arrivals} {...RING} className="absolute inset-0 rounded-full border" />`
+export const RING = {
+    initial: { opacity: 0.8, scale: 1 },
+    animate: { opacity: 0, scale: 1.8 },
+    transition: { duration: 0.8, ease: 'easeOut' },
+} as const satisfies { initial: TargetAndTransition; animate: TargetAndTransition; transition: Transition }

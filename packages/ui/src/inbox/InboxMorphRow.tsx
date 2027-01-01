@@ -7,7 +7,7 @@ import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
 import { InboxIcon } from '../icons'
 import { useKitTranslations } from '../locale'
-import { MOTION } from '../motion'
+import { MOTION, RING } from '../motion'
 import { TRANSITION } from '../motion/tokens'
 import { AnimatedSize } from '../steps'
 import { AnnouncementLine } from './AnnouncementLine'
@@ -86,9 +86,7 @@ export function InboxMorphRow({ buttonRef, announcement, needs, pulse, reducedMo
                                         <motion.span
                                             key={pulse}
                                             aria-hidden
-                                            initial={{ opacity: 0.8, scale: 1 }}
-                                            animate={{ opacity: 0, scale: 1.8 }}
-                                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                                            {...RING}
                                             className="pointer-events-none absolute inset-0 rounded-full border border-destructive"
                                         />
                                     )}

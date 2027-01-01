@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { displayWidth, ENGLISH_ONLY_NAMESPACES, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, namespaces, orphanNotes, renderedLength, targetLocales, translatedNamespaces } from './catalog.mjs'
+import { displayWidth, ENGLISH_ONLY_NAMESPACES, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, namespaces, notesFor, orphanNotes, renderedLength, targetLocales, translatedNamespaces } from './catalog.mjs'
 
 describe('headlineCaseProblems', () => {
     it('accepts a headline-case title', () => {
@@ -165,6 +165,22 @@ describe('translatedNamespaces', () => {
 
     it('names only namespaces of the English source', () => {
         for (const ns of ENGLISH_ONLY_NAMESPACES) expect(namespaces()).toContain(ns)
+    })
+})
+
+describe('notesFor', () => {
+    const context = { 'composer.placeholder': 'Empty input.', composer: 'The chat input.', compose: 'Another group.' }
+
+    it('gives the note of the group, then the one of the key', () => {
+        expect(notesFor(context, 'composer.placeholder')).toEqual(['The chat input.', 'Empty input.'])
+    })
+
+    it('gives the note of the group to a key that has none', () => {
+        expect(notesFor(context, 'composer.send.label')).toEqual(['The chat input.'])
+    })
+
+    it('gives nothing to a key no note covers', () => {
+        expect(notesFor(context, 'composerTitle')).toEqual([])
     })
 })
 

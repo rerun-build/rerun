@@ -7,11 +7,11 @@ import path from 'node:path'
 export const ROOT = path.resolve(import.meta.dirname, '../..')
 export const PACKAGE_DIR = path.join(ROOT, 'packages/i18n')
 export const MESSAGES_DIR = path.join(PACKAGE_DIR, 'messages')
-export const LOCK_FILE = path.join(MESSAGES_DIR, '.i18n-lock.json')
+const LOCK_FILE = path.join(MESSAGES_DIR, '.i18n-lock.json')
 export const SOURCE_LOCALE = 'en'
 const CONTEXT_KEY = '_context'
 
-export function supportedLocales() {
+function supportedLocales() {
     const source = readFileSync(path.join(PACKAGE_DIR, 'src/locales.ts'), 'utf8')
     const block = source.match(/SUPPORTED_LOCALES = \{([\s\S]*?)\}/)?.[1] ?? ''
     return [...block.matchAll(/^\s*'?([a-z]{2}(?:-[A-Z]{2})?)'?:\s*'(stable|beta)'/gm)].map(([, locale, status]) => ({ locale, status }))
@@ -94,10 +94,20 @@ export function contextOf(tree) {
     return tree[CONTEXT_KEY] && typeof tree[CONTEXT_KEY] === 'object' ? tree[CONTEXT_KEY] : {}
 }
 
+const covers = (note, key) => key === note || key.startsWith(`${note}.`)
+
+/** What the translator is told about a key: the notes of the groups it sits in, the widest first, then its own. */
+export function notesFor(context, key) {
+    return Object.keys(context)
+        .filter(note => covers(note, key))
+        .sort((a, b) => a.length - b.length)
+        .map(note => context[note])
+}
+
 /** The notes whose string left the source, or never was there: a key or a group of keys they no longer name. */
 export function orphanNotes(tree) {
     const keys = Object.keys(flatten(tree))
-    return Object.keys(contextOf(tree)).filter(note => !keys.some(key => key === note || key.startsWith(`${note}.`)))
+    return Object.keys(contextOf(tree)).filter(note => !keys.some(key => covers(note, key)))
 }
 
 export function hashOf(text) {
@@ -120,7 +130,7 @@ export function readGlossary() {
 // `{name}`, `{count, plural, ...}` and `{when, date}` as "name", "count:plural", "when:date", and the
 // rich text tags as "<link>": what a translation must carry over unchanged. A small walk over the ICU
 // syntax, so the text of a branch (`=0 {coworkers}`) is never taken for an argument.
-export function placeholdersOf(message) {
+function placeholdersOf(message) {
     const found = new Set()
     const walkText = index => {
         while (index < message.length) {

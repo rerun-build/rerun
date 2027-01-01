@@ -39,6 +39,10 @@ export default defineConfig([
         '**/database.types.ts',
     ]),
     ...asWarnings(tseslint.configs.recommended),
+    // The same reading as apps/ui: a field taken out of a rest on purpose, an argument kept for the signature.
+    {
+        rules: { '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true, argsIgnorePattern: '^_' }] },
+    },
     {
         files: ['packages/ui/**/*.{ts,tsx}', 'packages/emails/**/*.tsx', 'apps/desktop-app/**/*.tsx'],
         plugins: { 'react-hooks': reactHooks },

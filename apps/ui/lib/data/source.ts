@@ -18,8 +18,8 @@ import type { EngineDbGroup, RowFile, RowFileStatus, RowFileUpload, RowFilter, T
 export type DataScope = { kind: 'agent'; agentId: string } | { kind: 'shared' }
 
 type DataReadParams = { limit: number; offset: number; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
-export type DataExportParams = { format: 'csv' | 'json'; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
-export type DataGroupParams = { groupBy: string; sum?: string; q?: string; where?: RowFilter[] }
+type DataExportParams = { format: 'csv' | 'json'; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
+type DataGroupParams = { groupBy: string; sum?: string; q?: string; where?: RowFilter[] }
 export type SqlValue = string | number | boolean | null
 
 /** Where a chat card asks the browser to land: a table, and the view it was drawn from. */

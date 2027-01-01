@@ -20,12 +20,14 @@ type ContentTranslation<T> = {
     rules: string
     schema: z.ZodType<T>
     content: unknown
+    /** How long the model may take: a long text needs more than the default. */
+    timeoutMs?: number
     /** Why a translation must be dropped, null when it holds. */
     problemOf: (translated: T) => string | null
 }
 
 /** Content written in English, in another language of the app with the glossary's words. Null when it failed: the reader keeps the English. */
-export async function translateContent<T>({ tag, locale, brief, rules, schema, content, problemOf }: ContentTranslation<T>): Promise<T | null> {
+export async function translateContent<T>({ tag, locale, brief, rules, schema, content, timeoutMs = TIMEOUT_MS, problemOf }: ContentTranslation<T>): Promise<T | null> {
     try {
         const { object } = await generateObject({
             model: openrouter(CONTENT_TRANSLATION_MODEL),
@@ -33,7 +35,7 @@ export async function translateContent<T>({ tag, locale, brief, rules, schema, c
             system: [brief(LANGUAGE_NAMES[locale] ?? locale), ...glossaryInstructions(glossary, locale), rules].join('\n\n'),
             prompt: JSON.stringify(content, null, 2),
             temperature: 0,
-            abortSignal: AbortSignal.timeout(TIMEOUT_MS),
+            abortSignal: AbortSignal.timeout(timeoutMs),
         })
         const translated = object as T
         const problem = problemOf(translated)
