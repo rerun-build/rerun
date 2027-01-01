@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "复制转写",
+        "draft": {
+            "ready": "未发送",
+            "sending": "正在发送..."
+        },
         "hideTranscript": "隐藏转写",
         "pause": "暂停",
         "play": "播放语音消息",

@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Transcript kopiëren",
+        "draft": {
+            "ready": "Niet verzonden",
+            "sending": "Verzenden..."
+        },
         "hideTranscript": "Transcript verbergen",
         "pause": "Pauzeren",
         "play": "Spraakbericht afspelen",

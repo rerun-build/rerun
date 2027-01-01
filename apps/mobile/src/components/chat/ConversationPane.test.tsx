@@ -7,6 +7,7 @@ import { asking, callingUnknown, chatIs, composerInput, conversation, describeOn
 import { ApiError } from '@/api/client'
 import { hangUpCall, placeCall } from '@/call/active-call'
 import type { VoiceSender } from '@/components/chat/useVoiceMessage'
+import { dropKeptRecordings } from '@/data/voice-drafts'
 
 // What one conversation on screen shows and does, whatever page holds it: its loading, failed and
 // empty states, the block that waits on an answer, and what a send does while a run holds the
@@ -370,8 +371,8 @@ describeOnIos('a question on the side', () => {
         expect(screen.getByText('Ask without stopping Pulse')).toBeTruthy()
 
         const voice = voiceOf()
-        expect(voice?.upload).toBeUndefined()
-        await act(async () => voice?.send('How far along are you?'))
+        if (!voice || 'keep' in voice) throw new Error('A question on the side is a dictation')
+        await act(async () => voice.send('How far along are you?'))
 
         expect(askSideQuestion).toHaveBeenCalledWith(expect.anything(), { kind: 'coworker', agentId: 'agent-1' }, 's1', 'How far along are you?', expect.anything())
         expect(uploadVoiceRecording).not.toHaveBeenCalled()
@@ -380,7 +381,27 @@ describeOnIos('a question on the side', () => {
 
     it('keeps the audio of a voice message outside of it', async () => {
         await openPane()
-        expect(voiceOf()?.upload).toEqual(expect.any(Function))
+        expect(voiceOf()).toEqual({ keep: expect.any(Function) })
+    })
+
+    it('keeps a voice message that could not leave in sight behind a question, which is answered first', async () => {
+        const { transcribeRecording } = jest.requireMock<{ transcribeRecording: jest.Mock }>('@/api/uploads')
+        transcribeRecording.mockRejectedValueOnce(new TypeError('Network request failed'))
+        await openPane()
+        const voice = voiceOf()
+        if (!voice || !('keep' in voice)) throw new Error('A voice message is kept')
+        await act(async () => voice.keep({ uri: 'file:///cache/take.m4a', durationMs: 1200, levels: [0.2] }))
+        expect(screen.getByText('Not sent')).toBeTruthy()
+        expect(screen.getByLabelText('Send the recording')).toBeEnabled()
+
+        await screen.unmount()
+        chatIs({ messages: [...conversation, asking] })
+        await openPane({ status: 'awaiting_question' })
+        expect(screen.getByText('Not sent')).toBeTruthy()
+        expect(screen.getByLabelText('Send the recording')).toBeDisabled()
+        await fireEvent.press(screen.getByLabelText('Discard recording'))
+        expect(screen.queryByText('Not sent')).toBeNull()
+        dropKeptRecordings(() => true)
     })
 })
 

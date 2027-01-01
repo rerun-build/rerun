@@ -28,15 +28,16 @@ export type VoicePlayback = {
  * Plays a voice message, held above the bubble so what sits under it (the transcript) follows the
  * same clock. The audio is fetched only on the first play, so opening a long conversation does not
  * pull every recording in it.
+ * `owner` is `phone` for a recording that has not left it yet: `src` is then its file here.
  */
-export function useVoicePlayback(voice: VoiceMessage, owner: FileOwner | null): VoicePlayback {
+export function useVoicePlayback(voice: Pick<VoiceMessage, 'src' | 'durationMs'>, owner: FileOwner | 'phone' | null): VoicePlayback {
     const caller = useCaller()
     const player = useAudioPlayer(null, { updateInterval: 100 })
     const status = useAudioPlayerStatus(player)
     const [loaded, setLoaded] = useState(false)
     const [loading, setLoading] = useState(false)
     const readable = playableOnIos(voice.src)
-    const playable = Boolean(owner && caller) && readable
+    const playable = (owner === 'phone' || Boolean(owner && caller)) && readable
 
     useEffect(() => {
         if (!status.didJustFinish) return
@@ -52,10 +53,11 @@ export function useVoicePlayback(voice: VoiceMessage, owner: FileOwner | null): 
             return
         }
         if (!loaded) {
-            if (!owner || !caller) return
+            if (!playable || !owner) return
             setLoading(true)
             try {
-                const uri = await cachedFile(caller, ownedFileUrl(owner, voice.src), voice.src.split('/').pop() ?? 'voice.m4a')
+                const uri = owner === 'phone' ? voice.src : caller && (await cachedFile(caller, ownedFileUrl(owner, voice.src), voice.src.split('/').pop() ?? 'voice.m4a'))
+                if (!uri) return
                 player.replace({ uri })
                 setLoaded(true)
             } catch {

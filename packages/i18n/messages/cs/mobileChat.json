@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Kopírovat přepis",
+        "draft": {
+            "ready": "Neodesláno",
+            "sending": "Odesílání..."
+        },
         "hideTranscript": "Skrýt přepis",
         "pause": "Pozastavit",
         "play": "Přehrát hlasovou zprávu",

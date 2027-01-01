@@ -8,7 +8,7 @@ import { useTranslations } from 'use-intl'
 
 import { cancelSubRun } from '@/api/chat'
 import { modelChip } from '@/api/models'
-import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
+import { transcribeRecording, uploadChatFile } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { useCalls } from '@/call/active-call'
@@ -23,6 +23,7 @@ import { endTiming } from '@/perf/timing'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import type { FileOwner } from '@/api/files'
 import { useConversationDraft, useKeepDraft } from '@/chat/useConversationDraft'
+import { useVoiceDrafts } from '@/chat/useVoiceDrafts'
 import { useAcknowledgeSeen } from '@/chat/useAcknowledgeSeen'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { useMessageTimes } from '@/chat/useMessageTimes'
@@ -209,10 +210,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     useLayoutEffect(() => {
         queueRef.current = queue
     })
-    const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
+    const conversation = chat.sessionId ?? (threadFeed ? 'general' : 'new')
+    const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, conversation)
     const composer = useRef<ComposerHandle>(null)
     const machine = useChatMachineGate()
-    const { attachments, setAttachments, settle, clear, upload } = useComposerAttachments(caller ? (file, signal) => uploadChatFile(caller, coworker.id, file.uri, file.name, signal) : undefined)
+    const { attachments, setAttachments, takeAll, upload } = useComposerAttachments(caller ? (file, signal) => uploadChatFile(caller, coworker.id, file.uri, file.name, signal) : undefined)
     const [uploading, setUploading] = useState(false)
     // A tap lands before the re-render that marks the files as on their way: the ref holds them back at once.
     const uploadingRef = useRef(false)
@@ -280,8 +282,36 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const { alert, readInPlace, acknowledge, runHeld } = usePendingAlert({ caller, chat, status, settled, onStatusChange })
     const unknownCall = pending || alert || !settled || !waitingOnHuman ? null : findUnknownPendingCall(chat.messages)
     const replies = !settled || pending || unknownCall || lastAssistant < 0 || lastAssistant !== chat.messages.length - 1 ? [] : quickRepliesOf(chat.messages[lastAssistant])
+    // While a run holds the conversation, what the person sends waits behind it and leaves once the run ends, the web's queue.
+    const send = (text: string, files?: Parameters<typeof chat.send>[1], answering?: string) => {
+        stick(true)
+        if (chat.busy) {
+            queue.enqueue(text, chat.activeRunId())
+            return
+        }
+        queuedSendRef.current = false
+        return answering ? chat.send(text, files, { answering }) : chat.send(text, files)
+    }
+
+    const { drafts, keep: keepVoice, send: sendVoice, discard } = useVoiceDrafts({
+        conversation: `${coworker.id}-${conversation}`,
+        bornIn: threadFeed && `${coworker.id}-general`,
+        newThreadOf: chat.sessionId || threadFeed ? undefined : coworker.id,
+        openThread,
+        caller,
+        owner: fileOwner,
+        messages: chat.messages,
+        status: chat.status,
+        queued: queue.queue,
+        shown: chat.history === 'ready',
+        read: chat.fresh,
+        reread: chat.reread,
+        deliver: text => void send(text),
+    })
+    // A question that takes the composer's place is answered first.
+    const voiceDraftActions = { send: composerReplaced ? undefined : sendVoice, discard }
     // A General with no message yet but threads already opened shows them, not the empty state, as on the web.
-    const empty = chat.history === 'ready' && chat.messages.length === 0 && !chat.busy && threadRows.leading.length === 0
+    const empty = chat.history === 'ready' && chat.messages.length === 0 && !chat.busy && threadRows.leading.length === 0 && drafts.length === 0
     // The empty state is centered in the room the keyboard leaves: it is not slid under the header.
     const lift = useKeyboardLift(covered, insets.bottom, !empty)
     const raisedAtRest = empty ? 0 : raise
@@ -305,18 +335,6 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         setConversationOnScreen(sessionId)
         return () => setConversationOnScreen(null)
     }, [sessionId, focused])
-
-    // While a run holds the conversation, what the person sends waits behind it and leaves on its
-    // own once the run ends, the web's queue.
-    const send = (text: string, files?: Parameters<typeof chat.send>[1], answering?: string) => {
-        stick(true)
-        if (chat.busy) {
-            queue.enqueue(text, chat.activeRunId())
-            return
-        }
-        queuedSendRef.current = false
-        return answering ? chat.send(text, files, { answering }) : chat.send(text, files)
-    }
 
     const takeover = useTakeoverRequest(coworker.id, coworker.name, takeoverPending, text => send(text, undefined, isForeman || !takeoverPending ? undefined : takeoverPending.toolCallId))
     const takeControl = () => {
@@ -352,12 +370,26 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // The message names the paths of its files, as on the web, and shows them from the phone until the
     // transcript comes back.
     const sendWithAttachments = async (text: string) => {
-        const arrived = await settle()
-        clear()
+        const arrived = await takeAll()
         if (!text && arrived.length === 0) return
         setQuote(null)
         if (arrived.length === 0) return void send(prependQuote(text, quote))
         send(prependQuote(appendAttachmentsRef(text, buildAttachmentsRef(arrived.map(({ path }) => path))), quote), filePartsOf(arrived.map(({ file }) => file)))
+    }
+
+    // Files that did not arrive stay in the composer, and the person is told.
+    const whileUploading = async <T,>(carry: () => Promise<T>): Promise<T> => {
+        uploadingRef.current = true
+        setUploading(true)
+        try {
+            return await carry()
+        } catch (error) {
+            Alert.alert(t('attachFailed'), attachFailureMessage(error))
+            throw error
+        } finally {
+            uploadingRef.current = false
+            setUploading(false)
+        }
     }
 
     const submit = async (text: string) => {
@@ -384,32 +416,22 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             send(prependQuote(message, quote))
             return
         }
-        uploadingRef.current = true
-        setUploading(true)
-        try {
-            await sendWithAttachments(message)
-            setDraft('')
-        } catch (error) {
-            Alert.alert(t('attachFailed'), attachFailureMessage(error))
-        } finally {
-            uploadingRef.current = false
-            setUploading(false)
-        }
+        await whileUploading(() => sendWithAttachments(message)).then(() => setDraft(''), () => {})
     }
 
-    // A voice message carries the attachments picked before it, their marker after its own, as on the web.
-    // A throw keeps the recording for a retry. On the side it is a dictation: no audio kept, only the question.
+    // A voice message carries the attachments and the quote picked before it, their marker after its own, as
+    // on the web. On the side it is a dictation: no audio kept, only the question.
     const voice: VoiceSender | undefined = !caller
         ? undefined
         : side.mode
           ? { transcribe: uri => transcribeRecording(caller, uri), send: async text => side.ask(text) }
           : {
-                upload: uri => uploadVoiceRecording(caller, endpoints.fileOwner(chat.sessionId), uri),
-                transcribe: uri => transcribeRecording(caller, uri),
-                send: async text => {
+                keep: recording => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
                     askForPushOnce(caller).catch(() => {})
-                    await sendWithAttachments(text)
+                    stick(true)
+                    keepVoice(recording, { quote, attachments: async () => (attachments.length === 0 ? [] : (await whileUploading(takeAll)).map(({ path }) => path)) })
+                    setQuote(null)
                 },
             }
 
@@ -542,7 +564,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         setDismissedCallId(toolCallId)
                                         void stopRun()
                                     }}
-                                    shownError={shownError} pausedUntil={limitPaused ? limitResumesAt : null} errorActions={errorActions} phase={phase} newThreadPull={pullsNewThread ? newThread.progress : null}
+                                    shownError={shownError} pausedUntil={limitPaused ? limitResumesAt : null} errorActions={errorActions} phase={phase} newThreadPull={pullsNewThread ? newThread.progress : null} voiceDrafts={drafts} voiceDraftActions={voiceDraftActions}
                                 />
                             )}
                         </TranscriptScrollView>

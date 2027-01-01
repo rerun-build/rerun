@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Sao chép bản ghi",
+        "draft": {
+            "ready": "Chưa gửi",
+            "sending": "Đang gửi..."
+        },
         "hideTranscript": "Ẩn bản ghi",
         "pause": "Tạm dừng",
         "play": "Phát tin nhắn thoại",

@@ -6,6 +6,7 @@ import Animated, { LayoutAnimationConfig } from 'react-native-reanimated'
 import type { Caller } from '@/api/client'
 import { transcribeRecording } from '@/api/uploads'
 import type { useCoworkerChat } from '@/chat/useCoworkerChat'
+import type { KeptVoiceDraft } from '@/chat/useVoiceDrafts'
 import { FADE_IN, FADE_OUT, RISE_IN_BLOCK, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
@@ -24,6 +25,7 @@ import { Transcript } from './Transcript'
 import type { useTranscriptWindow } from './transcript-window'
 import type { UploadAttachment } from './useAttachmentTransfers'
 import type { useThreadScroll } from './useThreadScroll'
+import { VoiceDraftMessage, type VoiceDraftActions } from './VoiceDraftMessage'
 
 type ConversationTranscriptProps = {
     chat: ReturnType<typeof useCoworkerChat>
@@ -53,13 +55,16 @@ type ConversationTranscriptProps = {
     phase: ComponentProps<typeof RunStatus>['phase']
     // How far the pull that opens a new thread has gone, null where there is none to open.
     newThreadPull: ComponentProps<typeof NewThreadPullHint>['progress'] | null
+    // What was spoken here and has not left yet, always at the end.
+    voiceDrafts: KeptVoiceDraft[]
+    voiceDraftActions: VoiceDraftActions
 }
 
 // What scrolls in a conversation once its history is in: the messages, then what the run waits on, the
 // live screen, the error and the run's status.
 // The transcript a conversation opens on is already there; the first bubble of a new conversation, sent as
 // the list appears, still rises.
-export function ConversationTranscript({ chat, coworker, transcript, shown, loadingOlder, thread, liveScreen, takeover, takeoverPending, onTakeControl, pending, awaitedApprover, unknownCall, webUrl, caller, upload, onAnswer, onDismiss, shownError, pausedUntil, errorActions, phase, newThreadPull }: ConversationTranscriptProps) {
+export function ConversationTranscript({ chat, coworker, transcript, shown, loadingOlder, thread, liveScreen, takeover, takeoverPending, onTakeControl, pending, awaitedApprover, unknownCall, webUrl, caller, upload, onAnswer, onDismiss, shownError, pausedUntil, errorActions, phase, newThreadPull, voiceDrafts, voiceDraftActions }: ConversationTranscriptProps) {
     const { blockRef, measureBlock } = thread
     const rowsFolding = useRowsFolding(transcript.threadRows)
     return (
@@ -107,6 +112,9 @@ export function ConversationTranscript({ chat, coworker, transcript, shown, load
                 {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
                 {pausedUntil ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={pausedUntil} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.retryError} {...errorActions} />}
                 {transcript.coworkerBelow && <Animated.View entering={FADE_IN} exiting={FADE_OUT} layout={layoutTransition}><RunStatus coworker={coworker} phase={phase} /></Animated.View>}
+                {voiceDrafts.map(draft => (
+                    <VoiceDraftMessage key={draft.id} draft={draft} {...voiceDraftActions} />
+                ))}
                 {newThreadPull && <NewThreadPullHint progress={newThreadPull} />}
             </Animated.View>
         </LayoutAnimationConfig>

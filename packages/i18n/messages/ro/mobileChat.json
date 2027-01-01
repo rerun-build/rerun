@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Copiați transcrierea",
+        "draft": {
+            "ready": "Netrimis",
+            "sending": "Se trimite..."
+        },
         "hideTranscript": "Ascundeți transcrierea",
         "pause": "Pauză",
         "play": "Redați mesajul vocal",

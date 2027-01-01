@@ -13,6 +13,7 @@ import { bootstrap } from '@/auth/sign-in'
 import { forgetStoredSession, readStoredSession, supabase } from '@/auth/supabase'
 import { forgetSupportChat } from '@/components/home/account-actions'
 import { cachedMe, clearLocalCache } from '@/data/local-cache'
+import { dropKeptRecordings } from '@/data/voice-drafts'
 import { forgetPerson, identifyPerson, registerWorkspace } from '@/lib/analytics'
 import { whenUnlocked } from '@/lib/keychain-read'
 import { registerDevice, unregisterDevice } from '@/notifications/push'
@@ -86,6 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [level, setLevel] = useState<{ userId: string; owes: boolean } | null>(null)
     const levelKnown = !rawSession || level?.userId === rawSession.user.id
     const owes = !!rawSession && levelKnown && !!level?.owes
+    const rawUserId = rawSession?.user.id
     const session = rawSession && levelKnown && !owes ? rawSession : null
     const secondStep = owes ? rawSession : null
     const ready = sessionRead && levelKnown
@@ -260,6 +262,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const signOut = useCallback(async () => {
         signingOut.current = true
         leave()
+        dropKeptRecordings(recording => recording.userId === rawUserId)
         clearWidgets().catch(error => console.warn('[widgets] not cleared', error))
         clearWatch()
         clearPushPortraits().catch(error => console.warn('[push] portraits not cleared', error))
@@ -285,7 +288,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         forgetGoogleAccount()
         forgetPerson().catch(() => {})
-    }, [leave])
+    }, [leave, rawUserId])
 
     return <AuthContext.Provider value={{ ready, session, secondStep, me, switchWorkspace, refreshMe, signOut }}>{children}</AuthContext.Provider>
 }

@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Salin transkrip",
+        "draft": {
+            "ready": "Belum terkirim",
+            "sending": "Mengirim..."
+        },
         "hideTranscript": "Sembunyikan transkrip",
         "pause": "Jeda",
         "play": "Putar pesan suara",

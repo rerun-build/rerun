@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "להעתיק תמלול",
+        "draft": {
+            "ready": "לא נשלח",
+            "sending": "שולח..."
+        },
         "hideTranscript": "להסתיר תמלול",
         "pause": "להשהות",
         "play": "להשמיע הודעה קולית",

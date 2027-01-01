@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "نسخ النص",
+        "draft": {
+            "ready": "لم يُرسل",
+            "sending": "جارٍ الإرسال..."
+        },
         "hideTranscript": "إخفاء النص",
         "pause": "إيقاف مؤقت",
         "play": "تشغيل الرسالة الصوتية",

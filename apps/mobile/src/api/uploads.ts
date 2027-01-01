@@ -22,8 +22,8 @@ function uploadAnswer<E extends UploadEndpoint>(endpoint: E, status: number, pay
     return readUploadAnswer(endpoint, payload)
 }
 
-async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, body: Blob): Promise<HubResponse<E>> {
-    const response = await fetch(uploadUrl(endpoint, query), { method: 'POST', headers: uploadHeaders(caller), body })
+async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, body: Blob, signal?: AbortSignal): Promise<HubResponse<E>> {
+    const response = await fetch(uploadUrl(endpoint, query), { method: 'POST', headers: uploadHeaders(caller), body, signal })
     return uploadAnswer(endpoint, response.status, await response.json().catch(() => null))
 }
 
@@ -59,17 +59,17 @@ export async function uploadSharedFile(caller: Caller, uri: string, fileName: st
 
 // A voice message's audio lands next to the conversation's other uploads, where the bubble plays it
 // back from, on the phone as on the web.
-export async function uploadVoiceRecording(caller: Caller, owner: FileOwner, uri: string): Promise<string> {
+export async function uploadVoiceRecording(caller: Caller, owner: FileOwner, uri: string, signal?: AbortSignal): Promise<string> {
     const blob = await bytesOf(uri)
     const name = `${Date.now().toString(36)}-${randomToken()}-voice.m4a`
     const common = { name, size: String(blob.size), dir: CHAT_ATTACHMENTS_DIR }
-    const uploaded = owner.kind === 'agent' ? postBytes(caller, mobileApi.uploadAgentFile, { agentId: owner.agentId, ...common }, blob) : postBytes(caller, mobileApi.uploadForemanFile, { sessionId: owner.sessionId, ...common }, blob)
+    const uploaded = owner.kind === 'agent' ? postBytes(caller, mobileApi.uploadAgentFile, { agentId: owner.agentId, ...common }, blob, signal) : postBytes(caller, mobileApi.uploadForemanFile, { sessionId: owner.sessionId, ...common }, blob, signal)
     const { path } = await uploaded
     return path
 }
 
 // The hub's transcription, the one the web's voice messages use. iOS records AAC in an m4a file.
-export async function transcribeRecording(caller: Caller, uri: string): Promise<string> {
-    const { text } = await postBytes(caller, mobileApi.transcribeVoice, { format: 'm4a' }, await bytesOf(uri))
+export async function transcribeRecording(caller: Caller, uri: string, signal?: AbortSignal): Promise<string> {
+    const { text } = await postBytes(caller, mobileApi.transcribeVoice, { format: 'm4a' }, await bytesOf(uri), signal)
     return text
 }

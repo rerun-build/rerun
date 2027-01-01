@@ -107,9 +107,12 @@ function abortedThrows(signal: AbortSignal) {
 export function useComposerAttachments(upload: UploadAttachment | undefined) {
     const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
     const { settle, handOver } = useAttachmentTransfers(attachments, (key, change) => setAttachments(current => patchAttachment(current, key, change)), upload)
-    const clear = () => {
+    // Where each file landed, the list emptied once they all have: one that failed leaves them all there.
+    const takeAll = async () => {
+        const arrived = await settle(attachments)
         handOver()
         setAttachments([])
+        return arrived
     }
-    return { attachments, setAttachments, settle: () => settle(attachments), clear, upload }
+    return { attachments, setAttachments, takeAll, upload }
 }

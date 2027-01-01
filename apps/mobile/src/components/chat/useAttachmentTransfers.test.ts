@@ -44,7 +44,7 @@ describe('useComposerAttachments', () => {
         const { result, sent, attach } = await setup()
         await attach(file('a.pdf'))
         await act(async () => sent[0].arrive('chat-uploads/a.pdf'))
-        await act(async () => expect(await result.current.settle()).toEqual([{ file: file('a.pdf'), path: 'chat-uploads/a.pdf' }]))
+        await act(async () => expect(await result.current.takeAll()).toEqual([{ file: file('a.pdf'), path: 'chat-uploads/a.pdf' }]))
         expect(sent).toHaveLength(1)
     })
 
@@ -87,7 +87,7 @@ describe('useComposerAttachments', () => {
 
         let settled: Promise<unknown> = Promise.resolve()
         await act(async () => {
-            settled = result.current.settle()
+            settled = result.current.takeAll()
         })
         await act(async () => sent[1].arrive('chat-uploads/a.pdf'))
         await expect(settled).resolves.toMatchObject([{ path: 'chat-uploads/a.pdf' }])
@@ -99,7 +99,7 @@ describe('useComposerAttachments', () => {
         await attach(file('a.pdf'))
         let outcome: unknown
         await act(async () => {
-            void result.current.settle().catch(error => (outcome = error))
+            void result.current.takeAll().catch((error: unknown) => (outcome = error))
         })
         await act(async () => sent[0].fail(new Error('Network request failed')))
         expect(outcome).toEqual(new Error('Network request failed'))
@@ -121,7 +121,7 @@ describe('useComposerAttachments', () => {
         const { result, sent, attach, unmount } = await setup()
         await attach(galleryAttachment({ id: 'sent', video: false }))
         await act(async () => sent[0].arrive('chat-uploads/sent.jpg'))
-        await act(async () => result.current.clear())
+        await act(async () => void (await result.current.takeAll()))
         await attach(galleryAttachment({ id: 'left', video: false }))
         await unmount()
         expect(jest.mocked(releaseGalleryItem).mock.calls).toEqual([['left']])

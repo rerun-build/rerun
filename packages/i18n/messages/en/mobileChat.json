@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Copy transcript",
+        "draft": {
+            "ready": "Not sent",
+            "sending": "Sending..."
+        },
         "hideTranscript": "Hide transcript",
         "pause": "Pause",
         "play": "Play voice message",

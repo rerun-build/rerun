@@ -329,7 +329,7 @@ describeOnIos('a voice message near the length cap (RER-1485)', () => {
     afterEach(() => jest.useRealTimers())
 
     const recordFor = async (elapsedMs: number) => {
-        const voice = { upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'a long story'), send: jest.fn(async () => {}) }
+        const voice = { keep: jest.fn() }
         await render(<Composer value="" onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" voice={voice} />)
         await fireEvent.press(screen.getByLabelText('Record a voice message'))
         await act(async () => {})
@@ -347,7 +347,7 @@ describeOnIos('a voice message near the length cap (RER-1485)', () => {
 
     it('stops at the cap and keeps send for the person to tap', async () => {
         const voice = await recordFor(MAX_RECORDING_MS)
-        expect(voice.send).not.toHaveBeenCalled()
+        expect(voice.keep).not.toHaveBeenCalled()
         expect(screen.getByTestId('voice-clock')).toHaveTextContent('5:00')
         expect(screen.getByLabelText('Recording stopped')).toBeTruthy()
         expect(screen.getByLabelText('Send the recording')).not.toBeBusy()

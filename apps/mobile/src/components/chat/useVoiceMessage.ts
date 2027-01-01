@@ -1,9 +1,10 @@
-import { appendVoiceMarker, buildVoiceMarker, MAX_RECORDING_MS } from '@rerun/contracts'
+import { MAX_RECORDING_MS } from '@rerun/contracts'
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio'
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Platform } from 'react-native'
 
+import type { RecordedVoice } from '@/chat/useVoiceDrafts'
 import { takeMicrophone } from '@/lib/microphone'
 
 // `held`: stopped at the length cap and kept, waiting for the person to send it or throw it away.
@@ -11,18 +12,13 @@ export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'held' | 'p
 
 export type VoiceMessageError = 'silent' | 'sendFailed'
 
-// What a recording needs from its conversation to leave: a place for the audio, what was said, the send.
-export type VoiceSender = {
-    /** Absent when the voice is a dictation: nothing is kept, and `send` gets the bare transcript. */
-    upload?: (uri: string) => Promise<string>
-    transcribe: (uri: string) => Promise<string>
-    send: (text: string) => Promise<void>
-}
+/** Where a recording goes: a message is handed over to its conversation, which keeps it until it has left; a dictation is only its words. */
+export type VoiceSender = { keep: (recording: RecordedVoice) => void } | { transcribe: (uri: string) => Promise<string>; send: (text: string) => Promise<void> }
 
 export type VoiceLiveState = { level: number; durationMs: number }
 
 // `sender`: the one a dictation started with, so leaving the side mode mid-take never turns the question into a message.
-type Recording = { uri: string; durationMs: number; levels: number[]; path?: string; sender?: VoiceSender }
+type Recording = RecordedVoice & { sender?: VoiceSender }
 
 const SAMPLE_MS = 50
 // Metering is in dBFS: speech sits roughly between -55 (quiet room) and -5 (close and loud).
@@ -34,9 +30,8 @@ function levelOf(metering: number | undefined) {
     return Math.min(1, Math.max(0, (metering - FLOOR_DB) / RANGE_DB))
 }
 
-// The composer's voice message, as on the web: record, upload the audio next to the conversation's
-// files while it is transcribed, then send the transcript with the marker that turns the bubble back
-// into a player. A recording that fails on its way out is kept for a retry.
+// The composer's microphone, as on the web: a voice message frees the composer as soon as it is spoken,
+// a dictation is transcribed here and waits for a retry when that fails.
 export function useVoiceMessage(sender: VoiceSender | undefined) {
     const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true })
     const [status, setStatus] = useState<VoiceMessageStatus>('idle')
@@ -57,28 +52,22 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     const process = useCallback(async (recording: Recording) => {
         const current = recording.sender ?? senderRef.current
         if (!current) return
+        if ('keep' in current) {
+            current.keep(recording)
+            setStatus('idle')
+            return
+        }
         pendingRef.current = recording
         setError(null)
         setStatus('processing')
         try {
-            const upload = current.upload
-            // A retry after a failed transcription reuses the file already uploaded instead of leaving an orphan copy.
-            const [path, transcript] = await Promise.all([
-                upload
-                    ? (recording.path ??
-                      upload(recording.uri).then(uploaded => {
-                          recording.path = uploaded
-                          return uploaded
-                      }))
-                    : null,
-                current.transcribe(recording.uri),
-            ])
-            if (!transcript.trim()) {
+            const transcript = (await current.transcribe(recording.uri)).trim()
+            if (!transcript) {
                 setError('silent')
                 setStatus('failed')
                 return
             }
-            await current.send(path === null ? transcript.trim() : appendVoiceMarker(transcript, buildVoiceMarker({ src: path, durationMs: recording.durationMs, levels: recording.levels })))
+            await current.send(transcript)
             pendingRef.current = null
             setStatus('idle')
         } catch {
@@ -162,7 +151,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     const start = useCallback(async () => {
         const take = ++takeRef.current
         heldRef.current = null
-        dictationRef.current = senderRef.current && !senderRef.current.upload ? senderRef.current : undefined
+        dictationRef.current = senderRef.current && !('keep' in senderRef.current) ? senderRef.current : undefined
         setStatus('starting')
         const { granted } = await requestRecordingPermissionsAsync()
         if (!granted) {

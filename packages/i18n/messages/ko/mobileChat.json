@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "녹취록 복사",
+        "draft": {
+            "ready": "전송되지 않음",
+            "sending": "보내는 중..."
+        },
         "hideTranscript": "녹취록 숨기기",
         "pause": "일시 정지",
         "play": "음성 메시지 재생",

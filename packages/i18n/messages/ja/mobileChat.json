@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "文字起こしをコピー",
+        "draft": {
+            "ready": "未送信",
+            "sending": "送信中..."
+        },
         "hideTranscript": "文字起こしを隠す",
         "pause": "一時停止",
         "play": "ボイスメッセージを再生",

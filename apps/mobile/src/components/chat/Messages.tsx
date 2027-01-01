@@ -67,7 +67,8 @@ function ExpandableText({ children }: { children: ReactNode }) {
 // `footer` sits under the bubble, outside the tap that brings the time up, so its buttons answer alone.
 // The tap that brings the time up lives inside the right-aligned column, so only the bubble answers it.
 // `messageId` lets the bubble be swiped to quote it; `quote` is the passage the message replies to.
-export function UserBubble({ text, media, owner = null, stamp, children, footer, messageId, quote, rises = true }: { text: string; media?: ViewerItem[]; owner?: FileOwner | null; stamp?: MessageStamp; children?: ReactNode; footer?: ReactNode; messageId?: string; quote?: MessageQuote | null; rises?: boolean }) {
+// `pale` is a message that has not left yet.
+export function UserBubble({ text, media, owner = null, stamp, children, footer, messageId, quote, rises = true, pale = false }: { text: string; media?: ViewerItem[]; owner?: FileOwner | null; stamp?: MessageStamp; children?: ReactNode; footer?: ReactNode; messageId?: string; quote?: MessageQuote | null; rises?: boolean; pale?: boolean }) {
     const theme = useTheme()
     const bubble = useBubbleFill(theme.foreground)
     const t = useTranslations('mobileChat.messages')
@@ -96,7 +97,7 @@ export function UserBubble({ text, media, owner = null, stamp, children, footer,
                     ))}
                     {(children || text.length > 0 || quote) && (
                         <SwipeToQuote side="user" messageId={messageId ?? ''} text={text}>
-                            <View style={{ backgroundColor: bubble.fill, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2, gap: spacing.sm }}>
+                            <View style={{ opacity: pale ? 0.6 : 1, backgroundColor: bubble.fill, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2, gap: spacing.sm }}>
                                 <BubbleInk value={bubble.ink}>
                                     {quote && <QuoteCard quote={quote} fill={bubble.fill} />}
                                     {children ??
@@ -116,10 +117,10 @@ export function UserBubble({ text, media, owner = null, stamp, children, footer,
     )
 }
 
-export function Action({ symbol, label, onPress, selected }: { symbol: IconName; label: string; onPress: () => void; selected?: boolean }) {
+export function Action({ symbol, label, onPress, selected, disabled = false }: { symbol: IconName; label: string; onPress: () => void; selected?: boolean; disabled?: boolean }) {
     const theme = useTheme()
     return (
-        <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={selected === undefined ? undefined : { selected }} hitSlop={8} style={({ pressed }) => ({ width: 36, height: 36, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}>
+        <Pressable onPress={onPress} accessibilityRole="button" disabled={disabled} accessibilityLabel={label} accessibilityState={selected === undefined ? { disabled } : { selected, disabled }} hitSlop={8} style={({ pressed }) => ({ width: 36, height: 36, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.35 : pressed ? 0.5 : 1 })}>
             <Icon name={symbol} size={17} color={selected ? theme.foreground : theme.mutedForeground} />
         </Pressable>
     )

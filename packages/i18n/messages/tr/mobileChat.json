@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "Dökümü kopyala",
+        "draft": {
+            "ready": "Gönderilmedi",
+            "sending": "Gönderiliyor..."
+        },
         "hideTranscript": "Dökümü gizle",
         "pause": "Duraklat",
         "play": "Sesli mesajı oynat",

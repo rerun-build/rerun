@@ -114,10 +114,25 @@ describe('a locked screen while a voice message records', () => {
     })
 })
 
+describe('a voice message', () => {
+    it('is handed over as it was recorded, and frees the composer', async () => {
+        const keep = jest.fn()
+        const { result } = await renderHook(() => useVoiceMessage({ keep }))
+        await act(async () => {
+            await result.current.start()
+        })
+        await act(async () => {
+            await result.current.finish()
+        })
+        expect(keep).toHaveBeenCalledWith(expect.objectContaining({ uri: 'file:///recording.m4a' }))
+        expect(result.current.status).toBe('idle')
+    })
+})
+
 describe('a dictation', () => {
     it('stays a question on the side when the side mode is left before it is sent', async () => {
         const dictation = { transcribe: jest.fn(async () => ' how far along? '), send: jest.fn(async () => {}) }
-        const message = { upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'how far along?'), send: jest.fn(async () => {}) }
+        const message = { keep: jest.fn() }
         const hook = await renderHook((current: VoiceSender) => useVoiceMessage(current), { initialProps: dictation as VoiceSender })
         await act(async () => {
             await hook.result.current.start()
@@ -127,8 +142,7 @@ describe('a dictation', () => {
             await hook.result.current.finish()
         })
         expect(dictation.send).toHaveBeenCalledWith('how far along?')
-        expect(message.upload).not.toHaveBeenCalled()
-        expect(message.send).not.toHaveBeenCalled()
+        expect(message.keep).not.toHaveBeenCalled()
     })
 })
 
@@ -136,7 +150,7 @@ describe('a recording that reaches the length cap (RER-1485)', () => {
     beforeEach(() => jest.useFakeTimers())
     afterEach(() => jest.useRealTimers())
 
-    const message = () => ({ upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'a long story'), send: jest.fn(async () => {}) })
+    const message = () => ({ keep: jest.fn() })
 
     async function toTheCap(current: VoiceSender) {
         const hook = await renderHook(() => useVoiceMessage(current))
@@ -155,8 +169,7 @@ describe('a recording that reaches the length cap (RER-1485)', () => {
         const { result } = await toTheCap(current)
         expect(result.current.status).toBe('held')
         expect(mockStop).toHaveBeenCalledTimes(1)
-        expect(current.transcribe).not.toHaveBeenCalled()
-        expect(current.send).not.toHaveBeenCalled()
+        expect(current.keep).not.toHaveBeenCalled()
         expect(deactivateKeepAwake).toHaveBeenCalled()
     })
 
@@ -167,8 +180,8 @@ describe('a recording that reaches the length cap (RER-1485)', () => {
             await result.current.finish()
         })
         expect(mockStop).toHaveBeenCalledTimes(1)
-        expect(current.send).toHaveBeenCalledTimes(1)
-        expect(current.send).toHaveBeenCalledWith(expect.stringContaining(`ms="${MAX_RECORDING_MS}"`))
+        expect(current.keep).toHaveBeenCalledTimes(1)
+        expect(current.keep).toHaveBeenCalledWith(expect.objectContaining({ uri: 'file:///recording.m4a', durationMs: MAX_RECORDING_MS }))
         expect(result.current.status).toBe('idle')
     })
 
@@ -180,8 +193,7 @@ describe('a recording that reaches the length cap (RER-1485)', () => {
         })
         expect(result.current.status).toBe('idle')
         expect(mockStop).toHaveBeenCalledTimes(1)
-        expect(current.upload).not.toHaveBeenCalled()
-        expect(current.send).not.toHaveBeenCalled()
+        expect(current.keep).not.toHaveBeenCalled()
     })
 
     it('waits the same way for an answer dictated to a question', async () => {

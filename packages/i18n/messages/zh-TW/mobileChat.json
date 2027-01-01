@@ -397,6 +397,10 @@
     },
     "voice": {
         "copyTranscript": "複製逐字稿",
+        "draft": {
+            "ready": "未傳送",
+            "sending": "傳送中..."
+        },
         "hideTranscript": "隱藏逐字稿",
         "pause": "暫停",
         "play": "播放語音訊息",

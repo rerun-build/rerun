@@ -90,6 +90,10 @@ jest.mock('@/data/local-cache', () => ({
     }),
     clearLocalCache: () => mockClearLocalCache(),
 }))
+let mockRecordings: { userId: string }[] = []
+jest.mock('@/data/voice-drafts', () => ({
+    dropKeptRecordings: (gone: (recording: { userId: string }) => boolean) => void (mockRecordings = mockRecordings.filter(recording => !gone(recording))),
+}))
 const mockStore = new Map<string, string>()
 // Who may read each entry: the Keychain keeps it beside the value.
 const mockAccess = new Map<string, string | undefined>()
@@ -347,6 +351,27 @@ describe('signing out', () => {
 
         expect(auth.me).toBeNull()
         expect(mockClearWidgets).toHaveBeenCalledTimes(1)
+    })
+
+    it('drops the voice messages the person had not sent, and only theirs', async () => {
+        mockRecordings = [{ userId: 'user-1' }, { userId: 'user-2' }]
+        mockBootstrap.mockResolvedValue(meOf(B))
+        await renderSignedIn()
+
+        await act(() => auth.signOut())
+
+        expect(mockRecordings).toEqual([{ userId: 'user-2' }])
+    })
+
+    it('keeps the voice messages not sent when the session ends on its own', async () => {
+        mockRecordings = [{ userId: 'user-1' }]
+        mockBootstrap.mockResolvedValue(meOf(B))
+        await renderSignedIn()
+
+        await act(async () => mockAuthListener('SIGNED_OUT', null))
+
+        expect(auth.session).toBeNull()
+        expect(mockRecordings).toEqual([{ userId: 'user-1' }])
     })
 
     it('unbinds the support chat, so the next account on this phone does not read its conversation', async () => {
