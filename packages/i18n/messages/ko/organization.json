@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "닫기",
-        "question": "조직 열기",
         "lead": "자체 브랜드로 고객에게 AI 동료를 재판매하세요.",
         "name": "조직 이름",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "1자에서 {max}자까지 입력하세요. '{' '}' < > # | 문자는 쓸 수 없어요.",
-        "workspaces": "고객 워크스페이스",
         "workspacesValue": "워크스페이스 {count, plural, other {#개}}",
         "fewer": "워크스페이스 하나 줄이기",
         "more": "워크스페이스 하나 늘리기",
         "moreThanMax": "{max}개 이상이 필요하신가요? <call>팀에 문의하세요</call>.",
-        "terms": "사업체를 대표하여 <terms>이용약관</terms>과 <partner>화이트 라벨 파트너 약관</partner>에 동의합니다.",
-        "submitTrial": "무료 체험 시작",
-        "cancelAnytime": "언제든 해지",
-        "noChargeToday": "오늘은 결제 없음",
-        "subscribe": "구독",
         "next": "계속",
         "back": "뒤로",
-        "edit": "편집",
-        "payment": "결제",
-        "email": "청구용 이메일",
-        "chargeLine": "{date}까지 무료, 이후 매월 <amount></amount>.",
-        "chargeNow": "오늘 <amount></amount>, 이후 매월 결제.",
-        "missing": {
-            "name": "조직 이름을 입력하세요",
-            "terms": "약관에 동의하세요",
-            "email": "청구용 이메일을 입력하세요"
-        },
         "signedInAs": "{email} 계정으로 로그인됨",
         "summary": {
             "title": "내 요금제",
@@ -817,25 +800,71 @@
                 "brand": "내 로고, 내 색상, 내 도메인",
                 "clients": "고객마다 워크스페이스와 전용 머신 하나",
                 "team": "모든 고객 워크스페이스에 내 팀 참여, 고객에게는 보이지 않아요",
-                "credit": "모델 크레딧은 {price}부터 별도 구매"
+                "credit": "모델 크레딧 별도 구매, {price}부터"
             }
         },
-        "owned": {
-            "title": "이미 {name}을 운영 중이에요",
-            "description": "콘솔에서 키워 보세요. 워크스페이스 추가, 고객용 크레딧, 브랜드, 팀 관리까지 할 수 있어요.",
-            "open": "콘솔 열기"
-        },
         "brand": {
-            "title": "나만의 브랜드로",
             "logo": "로고",
             "logoUpload": "로고 추가",
-            "custom": "다른 색상",
-            "surface": "화면"
+            "custom": "다른 색상"
         },
         "steps": {
-            "details": "에이전시",
-            "brand": "브랜드",
-            "trial": "무료 체험"
+            "organization": "조직",
+            "source": "유입 경로",
+            "team": "팀"
+        },
+        "nameMissing": "계속하려면 이름을 입력하세요.",
+        "nameTooLong": "{max}자 이내로 입력하세요. 현재 {length}자예요.",
+        "nameCharacters": "다음 문자를 삭제하세요: {characters}. 이름에는 '{' '}' < > # 및 |를 쓸 수 없어요.",
+        "organization": {
+            "title": "내 조직",
+            "kind": "어떤 일을 하시나요?",
+            "kinds": {
+                "agency": "에이전시",
+                "freelancer": "프리랜서",
+                "consultant": "컨설턴트",
+                "other": "기타"
+            },
+            "kindMissing": "계속하려면 하나를 선택하세요.",
+            "otherTeam": "{name} 팀에 속해 있어요. 이렇게 하면 내 새 조직이 만들어져요.",
+            "openOther": "대신 {name} 열기"
+        },
+        "source": {
+            "title": "어떻게 알게 되셨나요?",
+            "lead": "한 번만 누르면 돼요. 비슷한 분들을 어디서 만날지 알 수 있어요.",
+            "missing": "계속하려면 하나를 선택하세요.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook 또는 Instagram",
+                "ai": "ChatGPT 또는 다른 AI",
+                "appsumo": "AppSumo",
+                "referral": "친구나 동료",
+                "other": "기타"
+            },
+            "detail": {
+                "reddit": "어떤 서브레딧인가요?",
+                "youtube": "어떤 채널인가요?",
+                "x": "누구의 게시물인가요?",
+                "linkedin": "누구의 게시물인가요?",
+                "tiktok": "누구의 영상인가요?",
+                "ai": "어떤 AI인가요?",
+                "other": "어디에서요?"
+            },
+            "otherPlaceholder": "예: Google, 뉴스레터, 팟캐스트"
+        },
+        "team": {
+            "missing": "이메일을 추가하거나 지금은 건너뛰세요.",
+            "pending": "초대됨 · 아직 참여 전",
+            "cancel": "{email} 초대 취소",
+            "skip": "지금은 건너뛰기"
+        },
+        "rating": {
+            "score": "5점 만점에 {score}점",
+            "reviews": "{count, plural, other {리뷰 #개}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "이 카드는 이미 무료 체험을 사용했어요",
-            "description": "청구된 금액은 없고 조직도 열리지 않았어요. 같은 카드로 구독할 수 있고, 첫 달은 오늘 결제돼요.",
-            "back": "구독"
+            "description": "청구된 금액이 없고 조직도 생성되지 않았어요.",
+            "back": "양식으로 돌아가기"
         }
     },
     "billing": {

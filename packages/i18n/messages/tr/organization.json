@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Kapat",
-        "question": "Kuruluşunuzu açın",
         "lead": "Yapay zekâ coworker'larını kendi markanla müşterilerine yeniden sat.",
         "name": "Kuruluş adı",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "1 ile {max} karakter arasında, '{' '}' < > # veya | olmadan yazın.",
-        "workspaces": "Müşteri çalışma alanları",
         "workspacesValue": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}",
         "fewer": "Bir çalışma alanı daha az",
         "more": "Bir çalışma alanı daha fazla",
         "moreThanMax": "{max} üzerinde mi gerekiyor? <call>Ekibimizle konuş</call>.",
-        "terms": "İşletmem adına <terms>Hizmet Şartları</terms>'nı ve <partner>White Label Ortak Şartları</partner>'nı kabul ediyorum.",
-        "submitTrial": "Ücretsiz denememi başlat",
-        "cancelAnytime": "İstediğiniz zaman iptal",
-        "noChargeToday": "Bugün ücret alınmaz",
-        "subscribe": "Abone ol",
         "next": "Devam et",
         "back": "Geri",
-        "edit": "Düzenle",
-        "payment": "Ödeme",
-        "email": "Fatura e-postası",
-        "chargeLine": "{date} tarihine kadar ücretsiz, ardından ayda <amount></amount>.",
-        "chargeNow": "Bugün <amount></amount>, ardından her ay.",
-        "missing": {
-            "name": "Kuruluşunuza bir ad verin",
-            "terms": "Şartları kabul edin",
-            "email": "Bir fatura e-postası girin"
-        },
         "signedInAs": "{email} olarak giriş yapıldı",
         "summary": {
             "title": "Planınız",
@@ -817,25 +800,71 @@
                 "brand": "Logonuz, renginiz ve kendi alan adınız",
                 "clients": "Her müşteri için bir çalışma alanı ve özel bir makine",
                 "team": "Ekibiniz her müşteri çalışma alanında, onlara görünmeden",
-                "credit": "Model kredisi ayrıca satın alınır, {price}'dan başlayarak"
+                "credit": "Model kredisi ayrı, {price} ve üzeri"
             }
         },
-        "owned": {
-            "title": "Zaten {name} yönetiyorsunuz",
-            "description": "Konsolundan büyütün: daha fazla çalışma alanı, müşterileriniz için kredi, markanız ve ekibiniz.",
-            "open": "Konsolu aç"
-        },
         "brand": {
-            "title": "Kendinize göre",
             "logo": "Logo",
             "logoUpload": "Logonuzu ekleyin",
-            "custom": "Başka renk",
-            "surface": "Ekran"
+            "custom": "Başka renk"
         },
         "steps": {
-            "details": "Ajans",
-            "brand": "Marka",
-            "trial": "Ücretsiz deneme"
+            "organization": "Kuruluş",
+            "source": "Kaynak",
+            "team": "Ekip"
+        },
+        "nameMissing": "Devam etmek için bir ad girin.",
+        "nameTooLong": "En fazla {max} karakter olmalı. Bu {length} karakter.",
+        "nameCharacters": "{characters} silin. Ad '{' '}' < > # | içeremez.",
+        "organization": {
+            "title": "Kuruluşunuz",
+            "kind": "Sizi en iyi hangisi tanımlar?",
+            "kinds": {
+                "agency": "Ajans",
+                "freelancer": "Serbest çalışan",
+                "consultant": "Danışman",
+                "other": "Diğer"
+            },
+            "kindMissing": "Devam etmek için birini seçin.",
+            "otherTeam": "{name} ekibindesiniz. Bu işlem size ait yeni bir kuruluş oluşturur.",
+            "openOther": "Bunun yerine aç: {name}"
+        },
+        "source": {
+            "title": "Bizi nasıl buldunuz?",
+            "lead": "Tek dokunuş. Sizin gibi insanlarla nerede tanışacağımızı gösterir.",
+            "missing": "Devam etmek için birini seçin.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook veya Instagram",
+                "ai": "ChatGPT veya başka bir yapay zeka",
+                "appsumo": "AppSumo",
+                "referral": "Bir arkadaş veya iş arkadaşı",
+                "other": "Diğer"
+            },
+            "detail": {
+                "reddit": "Hangi subreddit?",
+                "youtube": "Hangi kanal?",
+                "x": "Kimin gönderisi?",
+                "linkedin": "Kimin gönderisi?",
+                "tiktok": "Kimin videosu?",
+                "ai": "Hangisi?",
+                "other": "Nerede?"
+            },
+            "otherPlaceholder": "örn. Google, bir bülten, bir podcast"
+        },
+        "team": {
+            "missing": "Bir e-posta ekleyin veya şimdilik atlayın.",
+            "pending": "Davet edildi · henüz katılmadı",
+            "cancel": "{email} davetini iptal et",
+            "skip": "Şimdilik atla"
+        },
+        "rating": {
+            "score": "5 üzerinden {score}",
+            "reviews": "{count, plural, one {# yorum} other {# yorum}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Bu kart zaten ücretsiz denemede kullanıldı",
-            "description": "Hiçbir şey tahsil edilmedi ve hiçbir kuruluş açılmadı. Aynı kartla abone olabilirsiniz, ilk ay bugün ödenir.",
-            "back": "Abone ol"
+            "description": "Hiçbir ücret alınmadı ve kuruluş açılmadı.",
+            "back": "Forma dön"
         }
     },
     "billing": {

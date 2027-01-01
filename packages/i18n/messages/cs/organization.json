@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Zavřít",
-        "question": "Otevři si organizaci",
         "lead": "Prodávej AI kolegy svým klientům pod vlastní značkou.",
         "name": "Název organizace",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Použij 1 až {max} znaků, bez '{' '}' < > # a |.",
-        "workspaces": "Prostory klientů",
         "workspacesValue": "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}",
         "fewer": "O prostor méně",
         "more": "O prostor více",
         "moreThanMax": "Potřebuješ víc než {max}? <call>Ozvi se našemu týmu</call>.",
-        "terms": "Za svou firmu přijímám <terms>Podmínky služby</terms> a <partner>Podmínky partnera White label</partner>.",
-        "submitTrial": "Vyzkoušet zdarma",
-        "cancelAnytime": "Zruš kdykoli",
-        "noChargeToday": "Dnes nic neplatíš",
-        "subscribe": "Předplatit",
         "next": "Pokračovat",
         "back": "Zpět",
-        "edit": "Upravit",
-        "payment": "Platba",
-        "email": "Fakturační e-mail",
-        "chargeLine": "Do {date} zdarma, pak <amount></amount> měsíčně.",
-        "chargeNow": "Dnes <amount></amount>, pak každý měsíc.",
-        "missing": {
-            "name": "Pojmenuj organizaci",
-            "terms": "Přijmi podmínky",
-            "email": "Zadej fakturační e-mail"
-        },
         "signedInAs": "Přihlášení: {email}",
         "summary": {
             "title": "Tvůj tarif",
@@ -820,22 +803,68 @@
                 "credit": "Kredit na modely se kupuje zvlášť, od {price}"
             }
         },
-        "owned": {
-            "title": "{name} už provozuješ",
-            "description": "Rozšiřuj ji z konzole: další prostory, kredit pro klienty, tvoje značka a tým.",
-            "open": "Otevřít konzoli"
-        },
         "brand": {
-            "title": "Udělej si to po svém",
             "logo": "Logo",
             "logoUpload": "Přidat logo",
-            "custom": "Jiná barva",
-            "surface": "Obrazovka"
+            "custom": "Jiná barva"
         },
         "steps": {
-            "details": "Agentura",
-            "brand": "Značka",
-            "trial": "Zkušební období"
+            "organization": "Organizace",
+            "source": "Zdroj",
+            "team": "Tým"
+        },
+        "nameMissing": "Pro pokračování zadej název.",
+        "nameTooLong": "Nejvýš {max} znaků. Tento má {length}.",
+        "nameCharacters": "Odstraň {characters}. Název nesmí obsahovat '{' '}' < > # ani |.",
+        "organization": {
+            "title": "Tvoje organizace",
+            "kind": "Co tě nejlíp vystihuje?",
+            "kinds": {
+                "agency": "Agentury",
+                "freelancer": "Freelancer",
+                "consultant": "Konzultant",
+                "other": "Ostatní"
+            },
+            "kindMissing": "Pro pokračování vyber.",
+            "otherTeam": "Jsi v týmu {name}. Tímhle vznikne nová vlastní organizace.",
+            "openOther": "Otevřít {name}"
+        },
+        "source": {
+            "title": "Odkud o nás víš?",
+            "lead": "Jedno klepnutí. Ukáže nám, kde potkat další takové lidi.",
+            "missing": "Pro pokračování vyber.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook nebo Instagram",
+                "ai": "ChatGPT nebo jiná AI",
+                "appsumo": "AppSumo",
+                "referral": "Známý nebo kolega z práce",
+                "other": "Ostatní"
+            },
+            "detail": {
+                "reddit": "Který subreddit?",
+                "youtube": "Který kanál?",
+                "x": "Čí příspěvek?",
+                "linkedin": "Čí příspěvek?",
+                "tiktok": "Čí video?",
+                "ai": "Které?",
+                "other": "Kde?"
+            },
+            "otherPlaceholder": "např. Google, newsletter, podcast"
+        },
+        "team": {
+            "missing": "Přidej e-mail, nebo to zatím přeskoč.",
+            "pending": "Pozváno · zatím bez připojení",
+            "cancel": "Zrušit pozvánku pro {email}",
+            "skip": "Zatím přeskočit"
+        },
+        "rating": {
+            "score": "Hodnocení {score} z 5",
+            "reviews": "{count, plural, one {# recenze} few {# recenze} many {# recenze} other {# recenzí}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Tahle karta už zkušební období měla",
-            "description": "Nic se neúčtovalo a žádná organizace se neotevřela. Můžeš si ji předplatit stejnou kartou, první měsíc se platí dnes.",
-            "back": "Předplatit"
+            "description": "Nic nebylo strženo a žádná organizace nevznikla.",
+            "back": "Zpět do formuláře"
         }
     },
     "billing": {

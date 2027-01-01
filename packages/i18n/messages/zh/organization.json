@@ -774,33 +774,16 @@
     "start": {
         "title": "白标",
         "close": "关闭",
-        "question": "开通您的组织",
         "lead": "以您自己的品牌向客户转售 AI 同事。",
         "name": "组织名称",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "请使用 1 至 {max} 个字符，不含 '{' '}' < > # 或 |。",
-        "workspaces": "客户工作区",
         "workspacesValue": "{count, plural, other {# 个工作区}}",
         "fewer": "减少一个工作区",
         "more": "增加一个工作区",
         "moreThanMax": "需要超过 {max} 个？<call>联系我们的团队</call>。",
-        "terms": "我代表我的企业接受<terms>服务条款</terms>和<partner>白标合作伙伴条款</partner>。",
-        "submitTrial": "开始我的免费试用",
-        "cancelAnytime": "随时取消",
-        "noChargeToday": "今天不扣款",
-        "subscribe": "订阅",
         "next": "继续",
         "back": "返回",
-        "edit": "编辑",
-        "payment": "付款",
-        "email": "账单邮箱",
-        "chargeLine": "{date} 前免费，之后每月 <amount></amount>。",
-        "chargeNow": "今天 <amount></amount>，之后每月扣费。",
-        "missing": {
-            "name": "请为您的组织命名",
-            "terms": "请接受条款",
-            "email": "请输入账单邮箱"
-        },
         "signedInAs": "已登录为 {email}",
         "summary": {
             "title": "您的方案",
@@ -817,25 +800,71 @@
                 "brand": "您的标志、您的品牌色和您自己的域名",
                 "clients": "每个客户一个工作区和一台专属机器",
                 "team": "您的团队可进入每个客户工作区，客户看不到",
-                "credit": "模型积分单独购买，{price} 起"
+                "credit": "模型积分另购，{price} 起"
             }
         },
-        "owned": {
-            "title": "您已经在运营 {name}",
-            "description": "在其控制台中扩容：更多工作区、为客户购买积分、管理您的品牌和团队。",
-            "open": "打开控制台"
-        },
         "brand": {
-            "title": "打造你的品牌",
             "logo": "Logo",
             "logoUpload": "添加 Logo",
-            "custom": "其他颜色",
-            "surface": "界面"
+            "custom": "其他颜色"
         },
         "steps": {
-            "details": "代理商",
-            "brand": "品牌",
-            "trial": "免费试用"
+            "organization": "组织",
+            "source": "来源",
+            "team": "团队"
+        },
+        "nameMissing": "请填写名称以继续。",
+        "nameTooLong": "请控制在 {max} 个字符内。当前为 {length} 个。",
+        "nameCharacters": "请删除 {characters}。名称不能包含 '{' '}' < > # 或 |。",
+        "organization": {
+            "title": "您的组织",
+            "kind": "哪项最符合您的情况？",
+            "kinds": {
+                "agency": "代理公司",
+                "freelancer": "自由职业者",
+                "consultant": "顾问",
+                "other": "其他"
+            },
+            "kindMissing": "请选择一项以继续。",
+            "otherTeam": "您已在 {name} 团队中。此操作将创建您自己的新组织。",
+            "openOther": "改为打开 {name}"
+        },
+        "source": {
+            "title": "您是怎么找到我们的？",
+            "lead": "点一下即可。帮我们知道去哪里找到更多像您这样的人。",
+            "missing": "请选择一项以继续。",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook 或 Instagram",
+                "ai": "ChatGPT 或其他 AI",
+                "appsumo": "AppSumo",
+                "referral": "朋友或同事",
+                "other": "其他"
+            },
+            "detail": {
+                "reddit": "哪个版块？",
+                "youtube": "哪个频道？",
+                "x": "谁的帖子？",
+                "linkedin": "谁的帖子？",
+                "tiktok": "谁的视频？",
+                "ai": "哪一个？",
+                "other": "在哪里？"
+            },
+            "otherPlaceholder": "例如 Google、新闻邮件、播客"
+        },
+        "team": {
+            "missing": "请添加邮箱，或暂时跳过。",
+            "pending": "已邀请 · 尚未加入",
+            "cancel": "取消对 {email} 的邀请",
+            "skip": "暂时跳过"
+        },
+        "rating": {
+            "score": "评分 {score}（满分 5）",
+            "reviews": "{count, plural, other {# 条评价}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "此银行卡已使用过免费试用",
-            "description": "未收取任何费用，也未开通组织。您可以使用同一张银行卡订阅，首月费用今天支付。",
-            "back": "订阅"
+            "description": "未扣款，也未开通任何组织。",
+            "back": "返回表单"
         }
     },
     "billing": {

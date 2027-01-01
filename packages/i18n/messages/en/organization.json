@@ -946,33 +946,16 @@
     "start": {
         "title": "White label",
         "close": "Close",
-        "question": "Open your organization",
         "lead": "Resell AI coworkers to your clients, under your own brand.",
         "name": "Organization name",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Use 1 to {max} characters, without '{' '}' < > # or |.",
-        "workspaces": "Client workspaces",
         "workspacesValue": "{count, plural, one {# workspace} other {# workspaces}}",
         "fewer": "One workspace less",
         "more": "One workspace more",
         "moreThanMax": "Need more than {max}? <call>Talk to our team</call>.",
-        "terms": "I accept the <terms>Terms of Service</terms> and the <partner>White Label Partner Terms</partner> on behalf of my business.",
-        "submitTrial": "Start my free trial",
-        "cancelAnytime": "Cancel anytime",
-        "noChargeToday": "No charge today",
-        "subscribe": "Subscribe",
         "next": "Continue",
         "back": "Back",
-        "edit": "Edit",
-        "payment": "Payment",
-        "email": "Billing email",
-        "chargeLine": "Free until {date}, then <amount></amount> a month.",
-        "chargeNow": "<amount></amount> today, then every month.",
-        "missing": {
-            "name": "Name your organization",
-            "terms": "Accept the terms",
-            "email": "Enter a billing email"
-        },
         "signedInAs": "Signed in as {email}",
         "summary": {
             "title": "Your plan",
@@ -989,25 +972,71 @@
                 "brand": "Your logo, your colour and your own domain",
                 "clients": "A workspace and a private machine per client",
                 "team": "Your team in every client workspace, invisible to them",
-                "credit": "Model credit bought apart, from {price}"
+                "credit": "Model credits bought apart, from {price}"
             }
         },
-        "owned": {
-            "title": "You already run {name}",
-            "description": "Grow it from its console: more workspaces, credit for your clients, your brand and your team.",
-            "open": "Open the console"
-        },
         "brand": {
-            "title": "Make it yours",
             "logo": "Logo",
             "logoUpload": "Add your logo",
-            "custom": "Another color",
-            "surface": "Screen"
+            "custom": "Another color"
         },
         "steps": {
-            "details": "Agency",
-            "brand": "Brand",
-            "trial": "Free trial"
+            "organization": "Organization",
+            "source": "Source",
+            "team": "Team"
+        },
+        "nameMissing": "Add a name to continue.",
+        "nameTooLong": "Keep it to {max} characters. This one has {length}.",
+        "nameCharacters": "Remove {characters}. Names can't use '{' '}' < > # or |.",
+        "organization": {
+            "title": "Your organization",
+            "kind": "What best describes you?",
+            "kinds": {
+                "agency": "Agency",
+                "freelancer": "Freelancer",
+                "consultant": "Consultant",
+                "other": "Other"
+            },
+            "kindMissing": "Pick one to continue.",
+            "otherTeam": "You're on the {name} team. This creates a new organization of your own.",
+            "openOther": "Open {name} instead"
+        },
+        "source": {
+            "title": "How did you find us?",
+            "lead": "One tap. It shows us where to meet more people like you.",
+            "missing": "Pick one to continue.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook or Instagram",
+                "ai": "ChatGPT or another AI",
+                "appsumo": "AppSumo",
+                "referral": "A friend or colleague",
+                "other": "Other"
+            },
+            "detail": {
+                "reddit": "Which subreddit?",
+                "youtube": "Which channel?",
+                "x": "Whose post?",
+                "linkedin": "Whose post?",
+                "tiktok": "Whose video?",
+                "ai": "Which one?",
+                "other": "Where?"
+            },
+            "otherPlaceholder": "e.g. Google, a newsletter, a podcast"
+        },
+        "team": {
+            "missing": "Add an email, or skip for now.",
+            "pending": "Invited · not joined yet",
+            "cancel": "Cancel the invitation of {email}",
+            "skip": "Skip for now"
+        },
+        "rating": {
+            "score": "Rated {score} out of 5",
+            "reviews": "{count, plural, one {# review} other {# reviews}}"
         }
     },
     "startDone": {
@@ -1028,8 +1057,8 @@
         },
         "trialUsed": {
             "title": "This card already had a free trial",
-            "description": "Nothing was charged and no organization was opened. You can subscribe with the same card, the first month paid today.",
-            "back": "Subscribe"
+            "description": "Nothing was charged and no organization was opened.",
+            "back": "Back to the form"
         }
     },
     "billing": {

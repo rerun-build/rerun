@@ -774,33 +774,16 @@
     "start": {
         "title": "ホワイトラベル",
         "close": "閉じる",
-        "question": "組織を開設",
         "lead": "AIコワーカーを、あなたのブランドでクライアントに再販しましょう。",
         "name": "組織名",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "1〜{max}文字で入力してください。'{' '}' < > # |は使用できません。",
-        "workspaces": "クライアントのワークスペース",
         "workspacesValue": "{count, plural, other {#ワークスペース}}",
         "fewer": "ワークスペースを1つ減らす",
         "more": "ワークスペースを1つ増やす",
         "moreThanMax": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
-        "terms": "事業者として<terms>利用規約</terms>と<partner>ホワイトラベルパートナー規約</partner>に同意します。",
-        "submitTrial": "無料トライアルを始める",
-        "cancelAnytime": "いつでも解約可能",
-        "noChargeToday": "本日のお支払いなし",
-        "subscribe": "契約する",
         "next": "続ける",
         "back": "戻る",
-        "edit": "編集",
-        "payment": "お支払い",
-        "email": "請求先メールアドレス",
-        "chargeLine": "{date}まで無料、その後は月額<amount></amount>。",
-        "chargeNow": "本日<amount></amount>、その後は毎月。",
-        "missing": {
-            "name": "組織に名前を付けてください",
-            "terms": "規約に同意してください",
-            "email": "請求先メールアドレスを入力してください"
-        },
         "signedInAs": "{email}でサインイン中",
         "summary": {
             "title": "ご利用プラン",
@@ -817,25 +800,71 @@
                 "brand": "あなたのロゴ、カラー、独自ドメイン",
                 "clients": "クライアントごとにワークスペースと専用マシン",
                 "team": "クライアントからは見えない形で、すべてのワークスペースにあなたのチームが参加",
-                "credit": "モデル用クレジットは別途購入、{price}から"
+                "credit": "モデル用クレジットは別売り、{price}から"
             }
         },
-        "owned": {
-            "title": "すでに{name}を運営しています",
-            "description": "コンソールから拡大しましょう：ワークスペースの追加、クライアントへのクレジット、ブランド、チーム。",
-            "open": "コンソールを開く"
-        },
         "brand": {
-            "title": "あなたらしく",
             "logo": "ロゴ",
             "logoUpload": "ロゴを追加",
-            "custom": "その他の色",
-            "surface": "画面"
+            "custom": "その他の色"
         },
         "steps": {
-            "details": "エージェンシー",
-            "brand": "ブランド",
-            "trial": "無料トライアル"
+            "organization": "組織",
+            "source": "経路",
+            "team": "チーム"
+        },
+        "nameMissing": "続けるには名前を入力してください。",
+        "nameTooLong": "{max}文字以内にしてください。現在{length}文字です。",
+        "nameCharacters": "{characters}を削除してください。名前に '{' '}' < > # | は使えません。",
+        "organization": {
+            "title": "組織",
+            "kind": "最も近いものはどれですか？",
+            "kinds": {
+                "agency": "代理店",
+                "freelancer": "フリーランス",
+                "consultant": "コンサルタント",
+                "other": "その他"
+            },
+            "kindMissing": "1つ選んで続けてください。",
+            "otherTeam": "{name}チームに参加しています。これは自分の新しい組織を作成します。",
+            "openOther": "代わりに{name}を開く"
+        },
+        "source": {
+            "title": "どこで知りましたか？",
+            "lead": "1回のタップで、同じような方に出会える場所がわかります。",
+            "missing": "1つ選んで続けてください。",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "FacebookまたはInstagram",
+                "ai": "ChatGPTなどのAI",
+                "appsumo": "AppSumo",
+                "referral": "友人や同僚",
+                "other": "その他"
+            },
+            "detail": {
+                "reddit": "どのサブレディット？",
+                "youtube": "どのチャンネル？",
+                "x": "誰の投稿？",
+                "linkedin": "誰の投稿？",
+                "tiktok": "誰の動画？",
+                "ai": "どのAI？",
+                "other": "どこで？"
+            },
+            "otherPlaceholder": "例：Google、ニュースレター、ポッドキャスト"
+        },
+        "team": {
+            "missing": "メールを追加するか、今はスキップしてください。",
+            "pending": "招待中 · 未参加",
+            "cancel": "{email}への招待を取り消す",
+            "skip": "今はスキップ"
+        },
+        "rating": {
+            "score": "5点満点中{score}",
+            "reviews": "{count, plural, other {#件のレビュー}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "このカードでは無料トライアルを利用済みです",
-            "description": "請求はなく、組織も開設されていません。同じカードで契約できます。初月分は本日のお支払いになります。",
-            "back": "契約する"
+            "description": "請求はなく、組織も開設されていません。",
+            "back": "フォームに戻る"
         }
     },
     "billing": {

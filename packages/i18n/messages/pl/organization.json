@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Zamknij",
-        "question": "Otwórz swoją organizację",
         "lead": "Sprzedawaj coworkerów AI swoim klientom pod własną marką.",
         "name": "Nazwa organizacji",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Od 1 do {max} znaków, bez '{' '}' < > # i |.",
-        "workspaces": "Workspace’y klientów",
         "workspacesValue": "{count, plural, one {# workspace} few {# workspace’y} many {# workspace’ów} other {# workspace’u}}",
         "fewer": "O jeden workspace mniej",
         "more": "O jeden workspace więcej",
         "moreThanMax": "Więcej niż {max}? <call>Napisz do zespołu</call>.",
-        "terms": "Akceptuję w imieniu mojej firmy <terms>Regulamin</terms> oraz <partner>Warunki partnerskie White Label</partner>.",
-        "submitTrial": "Zacznij za darmo",
-        "cancelAnytime": "Anuluj w dowolnej chwili",
-        "noChargeToday": "Dziś bez opłat",
-        "subscribe": "Subskrybuj",
         "next": "Kontynuuj",
         "back": "Wstecz",
-        "edit": "Edytuj",
-        "payment": "Płatność",
-        "email": "E-mail do płatności",
-        "chargeLine": "Za darmo do {date}, potem <amount></amount> miesięcznie.",
-        "chargeNow": "<amount></amount> dziś, potem co miesiąc.",
-        "missing": {
-            "name": "Nazwij swoją organizację",
-            "terms": "Zaakceptuj warunki",
-            "email": "Podaj e-mail do płatności"
-        },
         "signedInAs": "Zalogowano jako {email}",
         "summary": {
             "title": "Twój plan",
@@ -820,22 +803,68 @@
                 "credit": "Środki na modele kupowane osobno, od {price}"
             }
         },
-        "owned": {
-            "title": "Masz już organizację {name}",
-            "description": "Rozwijaj ją w konsoli: więcej workspace’ów, środki dla klientów, twoja marka i zespół.",
-            "open": "Otwórz konsolę"
-        },
         "brand": {
-            "title": "Dopasuj do siebie",
             "logo": "Logo",
             "logoUpload": "Dodaj logo",
-            "custom": "Inny kolor",
-            "surface": "Ekran"
+            "custom": "Inny kolor"
         },
         "steps": {
-            "details": "Agencja",
-            "brand": "Marka",
-            "trial": "Okres próbny"
+            "organization": "Organizacja",
+            "source": "Źródło",
+            "team": "Zespół"
+        },
+        "nameMissing": "Wpisz nazwę, aby kontynuować.",
+        "nameTooLong": "Maks. {max} znaków. Ta ma {length}.",
+        "nameCharacters": "Usuń {characters}. Nazwy nie mogą zawierać '{' '}' < > # ani |.",
+        "organization": {
+            "title": "Twoja organizacja",
+            "kind": "Co najlepiej cię opisuje?",
+            "kinds": {
+                "agency": "Agencje",
+                "freelancer": "Freelancer",
+                "consultant": "Doradztwo",
+                "other": "Inne"
+            },
+            "kindMissing": "Wybierz jedno, aby kontynuować.",
+            "otherTeam": "Jesteś w zespole {name}. To tworzy nową, twoją organizację.",
+            "openOther": "Otwórz {name}"
+        },
+        "source": {
+            "title": "Jak do nas trafiasz?",
+            "lead": "Jedno kliknięcie. Dzięki niemu wiemy, gdzie spotkać więcej takich osób.",
+            "missing": "Wybierz jedno, aby kontynuować.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook lub Instagram",
+                "ai": "ChatGPT lub inne AI",
+                "appsumo": "AppSumo",
+                "referral": "Znajomy lub ktoś z pracy",
+                "other": "Inne"
+            },
+            "detail": {
+                "reddit": "Który subreddit?",
+                "youtube": "Który kanał?",
+                "x": "Czyj post?",
+                "linkedin": "Czyj post?",
+                "tiktok": "Czyj film?",
+                "ai": "Które?",
+                "other": "Gdzie?"
+            },
+            "otherPlaceholder": "np. Google, newsletter, podcast"
+        },
+        "team": {
+            "missing": "Dodaj e-mail lub na razie pomiń.",
+            "pending": "Zaproszenie wysłane, czeka",
+            "cancel": "Anuluj zaproszenie dla {email}",
+            "skip": "Na razie pomiń"
+        },
+        "rating": {
+            "score": "Ocena {score} na 5",
+            "reviews": "{count, plural, one {# opinia} few {# opinie} many {# opinii} other {# opinii}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Ta karta miała już bezpłatny okres próbny",
-            "description": "Nic nie pobrano i nie otwarto organizacji. Możesz subskrybować tą samą kartą, płacąc za pierwszy miesiąc dziś.",
-            "back": "Subskrybuj"
+            "description": "Nic nie pobrano i nie otwarto organizacji.",
+            "back": "Wróć do formularza"
         }
     },
     "billing": {

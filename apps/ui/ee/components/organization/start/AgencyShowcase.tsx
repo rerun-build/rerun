@@ -1,8 +1,7 @@
 'use client'
 
-import { usePriceText } from '@/hooks/usePriceText'
-import { useCurrency } from '@rerun/ui/forms'
 import { MICROS_PER_CREDIT, TRIAL_DAYS, whiteLabelWorkspaceCents, type CoworkerLook } from '@rerun/contracts'
+import { useCurrency } from '@rerun/ui/forms'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -16,6 +15,7 @@ import { PanelStage } from '@/components/onboarding/panels/PanelStage'
 import { ShowcaseChapters } from '@/components/onboarding/showcase/Showcase'
 import { LaptopFrame, PhoneFrame } from '@/components/ui/device-frames'
 import type { AgencyOffer } from '@/ee/lib/organizations/agency-offer'
+import { usePriceText } from '@/hooks/usePriceText'
 import { brandSideStyle } from '@/lib/brand/css'
 import { GlobeIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -24,12 +24,13 @@ import { Browser } from '../Browser'
 import { AppPreview } from '../preview/AppPreview'
 import { AuthPreview } from '../preview/AuthPreview'
 import type { ConsoleWorkspace } from '../types'
-import { WorkspacesView } from '../WorkspacesView'
+import { WorkspacesView } from '../workspaces/WorkspacesView'
+import { AgencyPlan } from './AgencyPlan'
 import { HOUSE_BRAND, SHOWCASE_BRANDS, type ShowcaseBrand } from './showcase-brands'
-import { Summary } from './StartView'
 
 const BRAND_HOLD_MS = 2400
 const noop = () => {}
+const NO_ACTIONS = { onOpen: noop, onResend: noop, onCopyLink: noop, onAddCredits: noop, onArchive: noop, onRestore: noop }
 const MINUTE_MS = 60_000
 
 function useCyclingBrand(): { shown: ShowcaseBrand; index: number } {
@@ -222,7 +223,7 @@ function ConsoleSlide() {
             <Browser address={HOUSE_BRAND.address} className="h-full shadow-2xl shadow-black/30">
                 <div ref={frame} className="relative overflow-hidden" style={{ width: CONSOLE.width * CONSOLE.scale, height: CONSOLE.height * CONSOLE.scale }}>
                     <div className="dark origin-top-left rtl:origin-top-right bg-background text-foreground" style={{ ...brandSideStyle(HOUSE_BRAND.brand.color, 'dark'), width: CONSOLE.width, height: CONSOLE.height, transform: `scale(${CONSOLE.scale})` }}>
-                        <WorkspacesView workspaces={workspaces} maxWorkspaces={10} reserveMicros={2400 * MICROS_PER_CREDIT} block={null} resendingId={null} onAddCredit={noop} onResend={noop} />
+                        <WorkspacesView workspaces={workspaces} maxWorkspaces={10} block={null} pending={null} actions={NO_ACTIONS} />
                     </div>
                     <div className="absolute inset-0 origin-top-left rtl:origin-top-right" style={{ width: CONSOLE.width, height: CONSOLE.height, transform: `scale(${CONSOLE.scale})` }}>
                         <TeammateCursor x={cursor.x} y={cursor.y} clicking={clicking} color={color} />
@@ -238,33 +239,38 @@ function trialSlide(offer: AgencyOffer): ComponentType {
     return function TrialSlide() {
         return (
             <PanelStage width={448} height={600} maxScale={0.82} accent={<ForemanAccent facing="left" delay={0.4} className="right-8" />}>
-                <Summary workspaces={offer.workspaces} brand={{ name: HOUSE_BRAND.brand.name, address: HOUSE_BRAND.address }} trial={offer.trial} />
+                <AgencyPlan workspaces={offer.workspaces} brand={{ name: HOUSE_BRAND.brand.name, address: HOUSE_BRAND.address }} trial={offer.trial} />
             </PanelStage>
         )
     }
 }
 
-// The panel of the sign-in an agency meets on its way to the white label: what its clients will see,
-// in four chapters, then what it pays.
-export function AgencyShowcase({ offer }: { offer: AgencyOffer }) {
+// The panel beside the sign-in an agency meets on its way to the white label, then beside its sign-up: what
+// its clients will see, in three chapters. The sign-in adds what it pays; the sign-up asks for no card and
+// says no price.
+export function AgencyShowcase({ offer }: { offer: AgencyOffer | null }) {
     const { currency } = useCurrency()
     const money = usePriceText()
     const t = useTranslations('auth.page.agency.showcase')
-    const TrialSlide = useMemo(() => trialSlide(offer), [offer])
-    const price = money(whiteLabelWorkspaceCents(offer.workspaces, currency))
+    const plan = useMemo(() => (offer ? { offer, Slide: trialSlide(offer) } : null), [offer])
+    const price = offer ? money(whiteLabelWorkspaceCents(offer.workspaces, currency)) : ''
     return (
         <ShowcaseChapters
             chapters={[
                 { id: 'brand', Slide: BrandSlide, tab: t('brand.tab'), title: t('brand.title'), line: t('brand.line') },
                 { id: 'devices', Slide: DevicesSlide, tab: t('devices.tab'), title: t('devices.title'), line: t('devices.line') },
                 { id: 'clients', Slide: ConsoleSlide, tab: t('clients.tab'), title: t('clients.title'), line: t('clients.line') },
-                {
-                    id: 'trial',
-                    Slide: TrialSlide,
-                    tab: t('trial.tab'),
-                    title: offer.trial ? t('trial.title', { days: TRIAL_DAYS }) : t('trial.paidTitle'),
-                    line: offer.trial ? t('trial.line', { price, zero: money(0) }) : t('trial.paidLine', { price }),
-                },
+                ...(plan
+                    ? [
+                          {
+                              id: 'trial',
+                              Slide: plan.Slide,
+                              tab: t('trial.tab'),
+                              title: plan.offer.trial ? t('trial.title', { days: TRIAL_DAYS }) : t('trial.paidTitle'),
+                              line: plan.offer.trial ? t('trial.line', { price, zero: money(0) }) : t('trial.paidLine', { price }),
+                          },
+                      ]
+                    : []),
             ]}
         />
     )

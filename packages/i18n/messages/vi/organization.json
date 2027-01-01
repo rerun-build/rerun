@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Đóng",
-        "question": "Mở tổ chức của bạn",
         "lead": "Bán lại các coworker AI cho khách hàng của bạn, dưới thương hiệu của chính bạn.",
         "name": "Tên tổ chức",
         "namePlaceholder": "Studio Nordlys",
         "nameInvalid": "Dùng từ 1 đến {max} ký tự, không chứa '{' '}' < > # hoặc |.",
-        "workspaces": "Workspace của khách hàng",
         "workspacesValue": "{count, plural, other {# workspace}}",
         "fewer": "Bớt một workspace",
         "more": "Thêm một workspace",
         "moreThanMax": "Cần hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
-        "terms": "Tôi chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner> thay mặt doanh nghiệp của tôi.",
-        "submitTrial": "Bắt đầu dùng thử miễn phí",
-        "cancelAnytime": "Hủy bất cứ lúc nào",
-        "noChargeToday": "Không trừ tiền hôm nay",
-        "subscribe": "Đăng ký",
         "next": "Tiếp tục",
         "back": "Quay lại",
-        "edit": "Chỉnh sửa",
-        "payment": "Thanh toán",
-        "email": "Email thanh toán",
-        "chargeLine": "Miễn phí đến {date}, sau đó <amount></amount> mỗi tháng.",
-        "chargeNow": "<amount></amount> hôm nay, sau đó hàng tháng.",
-        "missing": {
-            "name": "Hãy đặt tên cho tổ chức của bạn",
-            "terms": "Hãy chấp nhận các điều khoản",
-            "email": "Nhập email thanh toán"
-        },
         "signedInAs": "Đã đăng nhập bằng {email}",
         "summary": {
             "title": "Gói của bạn",
@@ -820,22 +803,68 @@
                 "credit": "Credit model mua riêng, từ {price}"
             }
         },
-        "owned": {
-            "title": "Bạn đã vận hành {name}",
-            "description": "Mở rộng từ bảng điều khiển của nó: thêm workspace, credit cho khách hàng, thương hiệu và đội của bạn.",
-            "open": "Mở bảng điều khiển"
-        },
         "brand": {
-            "title": "Mang dấu ấn của bạn",
             "logo": "Logo",
             "logoUpload": "Thêm logo",
-            "custom": "Màu khác",
-            "surface": "Màn hình"
+            "custom": "Màu khác"
         },
         "steps": {
-            "details": "Agency",
-            "brand": "Thương hiệu",
-            "trial": "Dùng thử miễn phí"
+            "organization": "Tổ chức",
+            "source": "Nguồn",
+            "team": "Nhóm"
+        },
+        "nameMissing": "Thêm tên để tiếp tục.",
+        "nameTooLong": "Tối đa {max} ký tự. Tên này có {length}.",
+        "nameCharacters": "Xóa {characters}. Tên không được dùng '{' '}' < > # hoặc |.",
+        "organization": {
+            "title": "Tổ chức của bạn",
+            "kind": "Mô tả nào đúng nhất về bạn?",
+            "kinds": {
+                "agency": "Agency",
+                "freelancer": "Freelancer",
+                "consultant": "Tư vấn viên",
+                "other": "Khác"
+            },
+            "kindMissing": "Chọn một mục để tiếp tục.",
+            "otherTeam": "Bạn đang ở nhóm {name}. Thao tác này tạo một tổ chức mới của riêng bạn.",
+            "openOther": "Mở {name} thay vào đó"
+        },
+        "source": {
+            "title": "Bạn biết đến chúng tôi qua đâu?",
+            "lead": "Chỉ một chạm. Giúp chúng tôi biết nơi gặp thêm những người như bạn.",
+            "missing": "Chọn một mục để tiếp tục.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook hoặc Instagram",
+                "ai": "ChatGPT hoặc AI khác",
+                "appsumo": "AppSumo",
+                "referral": "Bạn bè hoặc đồng nghiệp",
+                "other": "Khác"
+            },
+            "detail": {
+                "reddit": "Subreddit nào?",
+                "youtube": "Kênh nào?",
+                "x": "Bài đăng của ai?",
+                "linkedin": "Bài đăng của ai?",
+                "tiktok": "Video của ai?",
+                "ai": "AI nào?",
+                "other": "Ở đâu?"
+            },
+            "otherPlaceholder": "ví dụ: Google, bản tin, podcast"
+        },
+        "team": {
+            "missing": "Thêm email, hoặc tạm bỏ qua.",
+            "pending": "Đã mời · chưa tham gia",
+            "cancel": "Hủy lời mời của {email}",
+            "skip": "Tạm bỏ qua"
+        },
+        "rating": {
+            "score": "Được đánh giá {score} trên 5",
+            "reviews": "{count, plural, other {# đánh giá}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Thẻ này đã dùng thử miễn phí rồi",
-            "description": "Không có khoản nào bị tính phí và không có tổ chức nào được mở. Bạn có thể đăng ký bằng cùng thẻ này, tháng đầu tiên thanh toán hôm nay.",
-            "back": "Đăng ký"
+            "description": "Không tính phí và không mở tổ chức nào.",
+            "back": "Quay lại biểu mẫu"
         }
     },
     "billing": {

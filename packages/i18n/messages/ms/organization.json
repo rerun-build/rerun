@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Tutup",
-        "question": "Buka organisasi anda",
         "lead": "Jual semula coworker AI kepada pelanggan anda, di bawah jenama sendiri.",
         "name": "Nama organisasi",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Guna 1 hingga {max} aksara, tanpa '{' '}' < > # atau |.",
-        "workspaces": "Ruang kerja pelanggan",
         "workspacesValue": "{count, plural, other {# ruang kerja}}",
         "fewer": "Kurang satu ruang kerja",
         "more": "Tambah satu ruang kerja",
         "moreThanMax": "Perlu lebih daripada {max}? <call>Bincang dengan pasukan kami</call>.",
-        "terms": "Saya menerima <terms>Terma Perkhidmatan</terms> dan <partner>Terma Rakan White Label</partner> bagi pihak perniagaan saya.",
-        "submitTrial": "Mulakan percubaan percuma",
-        "cancelAnytime": "Batalkan bila-bila masa",
-        "noChargeToday": "Tiada caj hari ini",
-        "subscribe": "Langgan",
         "next": "Teruskan",
         "back": "Kembali",
-        "edit": "Edit",
-        "payment": "Bayaran",
-        "email": "E-mel pengebilan",
-        "chargeLine": "Percuma sehingga {date}, kemudian <amount></amount> sebulan.",
-        "chargeNow": "<amount></amount> hari ini, kemudian setiap bulan.",
-        "missing": {
-            "name": "Namakan organisasi anda",
-            "terms": "Terima terma",
-            "email": "Masukkan e-mel pengebilan"
-        },
         "signedInAs": "Log masuk sebagai {email}",
         "summary": {
             "title": "Pelan anda",
@@ -820,22 +803,68 @@
                 "credit": "Kredit model dibeli berasingan, dari {price}"
             }
         },
-        "owned": {
-            "title": "Anda sudah mengendalikan {name}",
-            "description": "Kembangkan dari konsolnya: lebih ruang kerja, kredit untuk pelanggan, jenama dan pasukan anda.",
-            "open": "Buka konsol"
-        },
         "brand": {
-            "title": "Jadikan milik anda",
             "logo": "Logo",
             "logoUpload": "Tambah logo anda",
-            "custom": "Warna lain",
-            "surface": "Skrin"
+            "custom": "Warna lain"
         },
         "steps": {
-            "details": "Agensi",
-            "brand": "Jenama",
-            "trial": "Percubaan percuma"
+            "organization": "Organisasi",
+            "source": "Sumber",
+            "team": "Pasukan"
+        },
+        "nameMissing": "Tambah nama untuk teruskan.",
+        "nameTooLong": "Had {max} aksara. Yang ini {length}.",
+        "nameCharacters": "Buang {characters}. Nama tidak boleh mengandungi '{' '}' < > # atau |.",
+        "organization": {
+            "title": "Organisasi anda",
+            "kind": "Apa yang paling menggambarkan anda?",
+            "kinds": {
+                "agency": "Agensi",
+                "freelancer": "Pekerja bebas",
+                "consultant": "Perunding",
+                "other": "Lain-lain"
+            },
+            "kindMissing": "Pilih satu untuk teruskan.",
+            "otherTeam": "Anda dalam pasukan {name}. Ini mencipta organisasi baharu milik anda.",
+            "openOther": "Buka {name} sahaja"
+        },
+        "source": {
+            "title": "Bagaimana anda menemui kami?",
+            "lead": "Satu ketikan. Ia menunjukkan di mana untuk bertemu orang seperti anda.",
+            "missing": "Pilih satu untuk teruskan.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook atau Instagram",
+                "ai": "ChatGPT atau AI lain",
+                "appsumo": "AppSumo",
+                "referral": "Rakan atau rakan sekerja",
+                "other": "Lain-lain"
+            },
+            "detail": {
+                "reddit": "Subreddit yang mana?",
+                "youtube": "Saluran yang mana?",
+                "x": "Siaran siapa?",
+                "linkedin": "Siaran siapa?",
+                "tiktok": "Video siapa?",
+                "ai": "Yang mana?",
+                "other": "Di mana?"
+            },
+            "otherPlaceholder": "cth. Google, surat berita, podcast"
+        },
+        "team": {
+            "missing": "Tambah e-mel, atau langkau dahulu.",
+            "pending": "Dijemput · belum menyertai",
+            "cancel": "Batalkan jemputan {email}",
+            "skip": "Langkau dahulu"
+        },
+        "rating": {
+            "score": "Dinilai {score} daripada 5",
+            "reviews": "{count, plural, other {# ulasan}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Kad ini sudah guna percubaan",
-            "description": "Tiada apa dicaj dan tiada organisasi dibuka. Anda boleh melanggan dengan kad yang sama, bulan pertama dibayar hari ini.",
-            "back": "Langgan"
+            "description": "Tiada apa dicaj dan tiada organisasi dibuka.",
+            "back": "Kembali ke borang"
         }
     },
     "billing": {

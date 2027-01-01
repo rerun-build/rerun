@@ -774,33 +774,16 @@
     "start": {
         "title": "White label",
         "close": "Sluiten",
-        "question": "Open je organisatie",
         "lead": "Verkoop AI-coworkers door aan je klanten, onder je eigen merk.",
         "name": "Naam van de organisatie",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Gebruik 1 tot {max} tekens, zonder '{' '}' < > # of |.",
-        "workspaces": "Klantworkspaces",
         "workspacesValue": "{count, plural, one {# workspace} other {# workspaces}}",
         "fewer": "Eén workspace minder",
         "more": "Eén workspace meer",
         "moreThanMax": "Meer dan {max} nodig? <call>Praat met ons team</call>.",
-        "terms": "Ik accepteer de <terms>Servicevoorwaarden</terms> en de <partner>White Label-partnervoorwaarden</partner> namens mijn bedrijf.",
-        "submitTrial": "Mijn gratis proefperiode starten",
-        "cancelAnytime": "Altijd opzegbaar",
-        "noChargeToday": "Vandaag niets betalen",
-        "subscribe": "Abonneren",
         "next": "Doorgaan",
         "back": "Terug",
-        "edit": "Bewerken",
-        "payment": "Betaling",
-        "email": "Factuur-e-mail",
-        "chargeLine": "Gratis tot {date}, daarna <amount></amount> per maand.",
-        "chargeNow": "<amount></amount> vandaag, daarna elke maand.",
-        "missing": {
-            "name": "Geef je organisatie een naam",
-            "terms": "Accepteer de voorwaarden",
-            "email": "Vul een factuur-e-mail in"
-        },
         "signedInAs": "Ingelogd als {email}",
         "summary": {
             "title": "Je abonnement",
@@ -817,25 +800,71 @@
                 "brand": "Je logo, je kleur en je eigen domein",
                 "clients": "Een workspace en een privémachine per klant",
                 "team": "Je team in elke klantworkspace, onzichtbaar voor hen",
-                "credit": "Modeltegoed apart te koop, vanaf {price}"
+                "credit": "Modelcredits apart te koop, vanaf {price}"
             }
         },
-        "owned": {
-            "title": "Je beheert {name} al",
-            "description": "Laat hem groeien vanuit de console: meer workspaces, tegoed voor je klanten, je merk en je team.",
-            "open": "Console openen"
-        },
         "brand": {
-            "title": "Maak het van jou",
             "logo": "Logo",
             "logoUpload": "Logo toevoegen",
-            "custom": "Andere kleur",
-            "surface": "Scherm"
+            "custom": "Andere kleur"
         },
         "steps": {
-            "details": "Bureau",
-            "brand": "Merk",
-            "trial": "Gratis proef"
+            "organization": "Organisatie",
+            "source": "Bron",
+            "team": "Team"
+        },
+        "nameMissing": "Vul een naam in om door te gaan.",
+        "nameTooLong": "Houd het bij {max} tekens. Deze heeft er {length}.",
+        "nameCharacters": "Verwijder {characters}. Namen mogen geen '{' '}' < > # of | bevatten.",
+        "organization": {
+            "title": "Je organisatie",
+            "kind": "Wat omschrijft jou het best?",
+            "kinds": {
+                "agency": "Bureau",
+                "freelancer": "Freelancer",
+                "consultant": "Consultant",
+                "other": "Anders"
+            },
+            "kindMissing": "Kies er een om door te gaan.",
+            "otherTeam": "Je zit in het team van {name}. Dit maakt een nieuwe eigen organisatie aan.",
+            "openOther": "{name} openen"
+        },
+        "source": {
+            "title": "Hoe heb je ons gevonden?",
+            "lead": "Eén tik. Zo zien we waar we meer mensen zoals jij vinden.",
+            "missing": "Kies er een om door te gaan.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook of Instagram",
+                "ai": "ChatGPT of een andere AI",
+                "appsumo": "AppSumo",
+                "referral": "Een vriend of collega",
+                "other": "Anders"
+            },
+            "detail": {
+                "reddit": "Welke subreddit?",
+                "youtube": "Welk kanaal?",
+                "x": "Van wie was de post?",
+                "linkedin": "Van wie was de post?",
+                "tiktok": "Van wie was de video?",
+                "ai": "Welke?",
+                "other": "Waar?"
+            },
+            "otherPlaceholder": "bijv. Google, een nieuwsbrief, een podcast"
+        },
+        "team": {
+            "missing": "Voeg een e-mailadres toe of sla nu over.",
+            "pending": "Uitgenodigd · nog niet lid",
+            "cancel": "Uitnodiging van {email} intrekken",
+            "skip": "Nu overslaan"
+        },
+        "rating": {
+            "score": "Beoordeeld met {score} van 5",
+            "reviews": "{count, plural, one {# review} other {# reviews}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Met deze kaart is al een gratis proefperiode gebruikt",
-            "description": "Er is niets afgeschreven en er is geen organisatie geopend. Je kunt je met dezelfde kaart abonneren, de eerste maand wordt vandaag betaald.",
-            "back": "Abonneren"
+            "description": "Er is niets afgeschreven en geen organisatie geopend.",
+            "back": "Terug naar het formulier"
         }
     },
     "billing": {

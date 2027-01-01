@@ -1,11 +1,11 @@
 'use client'
 
-import { usePriceText } from '@/hooks/usePriceText'
-import { useCurrency } from '@rerun/ui/forms'
 import { TRIAL_DAYS, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { useCurrency } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 
 import type { AgencyOffer } from '@/ee/lib/organizations/agency-offer'
+import { usePriceText } from '@/hooks/usePriceText'
 
 // Beside the showcase the trial is enough; where the showcase is hidden (under `lg`), the price joins it.
 export function AgencySubtitle({ offer }: { offer: AgencyOffer }) {

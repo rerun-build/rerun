@@ -774,33 +774,16 @@
     "start": {
         "title": "White Label",
         "close": "Schließen",
-        "question": "Eröffne deine Organisation",
         "lead": "Verkaufe KI-Coworker unter deiner eigenen Marke an deine Kunden weiter.",
         "name": "Name der Organisation",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Verwende 1 bis {max} Zeichen, ohne '{' '}' < > # oder |.",
-        "workspaces": "Kunden-Workspaces",
         "workspacesValue": "{count, plural, one {# Workspace} other {# Workspaces}}",
         "fewer": "Einen Workspace weniger",
         "more": "Einen Workspace mehr",
         "moreThanMax": "Mehr als {max} nötig? <call>Sprich mit unserem Team</call>.",
-        "terms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <partner>White-Label-Partnerbedingungen</partner> im Namen meines Unternehmens.",
-        "submitTrial": "Kostenlosen Test starten",
-        "cancelAnytime": "Jederzeit kündbar",
-        "noChargeToday": "Heute keine Abbuchung",
-        "subscribe": "Abonnieren",
         "next": "Weiter",
         "back": "Zurück",
-        "edit": "Bearbeiten",
-        "payment": "Zahlung",
-        "email": "Rechnungs-E-Mail",
-        "chargeLine": "Kostenlos bis {date}, danach <amount></amount> pro Monat.",
-        "chargeNow": "<amount></amount> heute, danach jeden Monat.",
-        "missing": {
-            "name": "Gib deiner Organisation einen Namen",
-            "terms": "Akzeptiere die Bedingungen",
-            "email": "Gib eine Rechnungs-E-Mail ein"
-        },
         "signedInAs": "Angemeldet als {email}",
         "summary": {
             "title": "Dein Tarif",
@@ -817,25 +800,71 @@
                 "brand": "Dein Logo, deine Farbe und deine eigene Domain",
                 "clients": "Ein Workspace und eine private Maschine pro Kunde",
                 "team": "Dein Team in jedem Kunden-Workspace, für Kunden unsichtbar",
-                "credit": "Modell-Guthaben separat, ab {price}"
+                "credit": "Modell-Credits separat, ab {price}"
             }
         },
-        "owned": {
-            "title": "Du betreibst bereits {name}",
-            "description": "Baue es über die Konsole aus: mehr Workspaces, Guthaben für deine Kunden, deine Marke und dein Team.",
-            "open": "Konsole öffnen"
-        },
         "brand": {
-            "title": "Ihr eigener Look",
             "logo": "Logo",
             "logoUpload": "Logo hinzufügen",
-            "custom": "Andere Farbe",
-            "surface": "Ansicht"
+            "custom": "Andere Farbe"
         },
         "steps": {
-            "details": "Agentur",
-            "brand": "Marke",
-            "trial": "Gratis-Test"
+            "organization": "Organisation",
+            "source": "Quelle",
+            "team": "Team"
+        },
+        "nameMissing": "Gib einen Namen ein.",
+        "nameTooLong": "Höchstens {max} Zeichen. Dieser hat {length}.",
+        "nameCharacters": "Entferne {characters}. Namen dürfen nicht '{' '}' < > # oder | enthalten.",
+        "organization": {
+            "title": "Deine Organisation",
+            "kind": "Was beschreibt dich am besten?",
+            "kinds": {
+                "agency": "Agentur",
+                "freelancer": "Freelancer",
+                "consultant": "Berater",
+                "other": "Sonstiges"
+            },
+            "kindMissing": "Wähle eins, um fortzufahren.",
+            "otherTeam": "Du bist im Team {name}. Damit erstellst du eine eigene neue Organisation.",
+            "openOther": "Stattdessen {name} öffnen"
+        },
+        "source": {
+            "title": "Wie hast du uns gefunden?",
+            "lead": "Ein Tipp. So sehen wir, wo wir mehr Leute wie dich treffen.",
+            "missing": "Wähle eins, um fortzufahren.",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook oder Instagram",
+                "ai": "ChatGPT oder eine andere KI",
+                "appsumo": "AppSumo",
+                "referral": "Freunde oder Kollegen",
+                "other": "Sonstiges"
+            },
+            "detail": {
+                "reddit": "Welches Subreddit?",
+                "youtube": "Welcher Kanal?",
+                "x": "Wessen Beitrag?",
+                "linkedin": "Wessen Beitrag?",
+                "tiktok": "Wessen Video?",
+                "ai": "Welche?",
+                "other": "Wo?"
+            },
+            "otherPlaceholder": "z. B. Google, ein Newsletter, ein Podcast"
+        },
+        "team": {
+            "missing": "E-Mail eingeben oder auslassen.",
+            "pending": "Eingeladen · noch nicht beigetreten",
+            "cancel": "Einladung an {email} zurückziehen",
+            "skip": "Vorerst überspringen"
+        },
+        "rating": {
+            "score": "Bewertet mit {score} von 5",
+            "reviews": "{count, plural, one {# Bewertung} other {# Bewertungen}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "Diese Karte hatte schon einen kostenlosen Test",
-            "description": "Es wurde nichts abgebucht und keine Organisation geöffnet. Du kannst mit derselben Karte abonnieren, der erste Monat wird heute bezahlt.",
-            "back": "Abonnieren"
+            "description": "Es wurde nichts abgebucht und keine Organisation eröffnet.",
+            "back": "Zurück zum Formular"
         }
     },
     "billing": {

@@ -774,33 +774,16 @@
     "start": {
         "title": "White Label",
         "close": "關閉",
-        "question": "開啟您的組織",
         "lead": "以您自己的品牌向客戶轉售 AI 同事。",
         "name": "組織名稱",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "請使用 1 至 {max} 個字元，不可包含 '{' '}' < > # 或 |。",
-        "workspaces": "客戶工作區",
         "workspacesValue": "{count, plural, other {# 個工作區}}",
         "fewer": "減少一個工作區",
         "more": "增加一個工作區",
         "moreThanMax": "需要超過 {max} 個？<call>與我們的團隊聯絡</call>。",
-        "terms": "我代表我的企業接受<terms>服務條款</terms>與 <partner>White Label 合作夥伴條款</partner>。",
-        "submitTrial": "開始我的免費試用",
-        "cancelAnytime": "隨時取消",
-        "noChargeToday": "今天不扣款",
-        "subscribe": "訂閱",
         "next": "繼續",
         "back": "返回",
-        "edit": "編輯",
-        "payment": "付款",
-        "email": "帳單電子郵件",
-        "chargeLine": "{date} 前免費，之後每月 <amount></amount>。",
-        "chargeNow": "今天 <amount></amount>，之後每月扣款。",
-        "missing": {
-            "name": "請為您的組織命名",
-            "terms": "請接受條款",
-            "email": "請輸入帳單電子郵件"
-        },
         "signedInAs": "已以 {email} 登入",
         "summary": {
             "title": "您的方案",
@@ -817,25 +800,71 @@
                 "brand": "您的標誌、您的品牌色與您自己的網域",
                 "clients": "每位客戶一個工作區與一台專屬機器",
                 "team": "您的團隊可進入每個客戶工作區，客戶看不到",
-                "credit": "另行購買的模型點數，{price} 起"
+                "credit": "模型點數另購，{price} 起"
             }
         },
-        "owned": {
-            "title": "您已經在經營 {name}",
-            "description": "從其主控台擴充：更多工作區、客戶的點數、您的品牌與您的團隊。",
-            "open": "開啟主控台"
-        },
         "brand": {
-            "title": "打造你的品牌",
             "logo": "Logo",
             "logoUpload": "新增 Logo",
-            "custom": "其他顏色",
-            "surface": "畫面"
+            "custom": "其他顏色"
         },
         "steps": {
-            "details": "代理商",
-            "brand": "品牌",
-            "trial": "免費試用"
+            "organization": "組織",
+            "source": "來源",
+            "team": "團隊"
+        },
+        "nameMissing": "請填寫名稱以繼續。",
+        "nameTooLong": "請控制在 {max} 個字元以內。目前為 {length} 個。",
+        "nameCharacters": "請移除 {characters}。名稱不可包含 '{' '}' < > # 或 |。",
+        "organization": {
+            "title": "您的組織",
+            "kind": "哪一項最符合您？",
+            "kinds": {
+                "agency": "代理公司",
+                "freelancer": "自由工作者",
+                "consultant": "顧問",
+                "other": "其他"
+            },
+            "kindMissing": "請選擇一項以繼續。",
+            "otherTeam": "您已在 {name} 團隊中。此操作將建立您自己的新組織。",
+            "openOther": "改為開啟 {name}"
+        },
+        "source": {
+            "title": "您是怎麼找到我們的？",
+            "lead": "點一下即可。幫助我們知道去哪裡找到更多像您這樣的人。",
+            "missing": "請選擇一項以繼續。",
+            "options": {
+                "reddit": "Reddit",
+                "youtube": "YouTube",
+                "x": "X",
+                "linkedin": "LinkedIn",
+                "tiktok": "TikTok",
+                "meta": "Facebook 或 Instagram",
+                "ai": "ChatGPT 或其他 AI",
+                "appsumo": "AppSumo",
+                "referral": "朋友或同事",
+                "other": "其他"
+            },
+            "detail": {
+                "reddit": "哪個看板？",
+                "youtube": "哪個頻道？",
+                "x": "誰的貼文？",
+                "linkedin": "誰的貼文？",
+                "tiktok": "誰的影片？",
+                "ai": "哪一個？",
+                "other": "在哪裡？"
+            },
+            "otherPlaceholder": "例如 Google、電子報、Podcast"
+        },
+        "team": {
+            "missing": "請新增信箱，或暫時略過。",
+            "pending": "已邀請 · 尚未加入",
+            "cancel": "取消對 {email} 的邀請",
+            "skip": "暫時略過"
+        },
+        "rating": {
+            "score": "評分 {score}（滿分 5）",
+            "reviews": "{count, plural, other {# 則評價}}"
         }
     },
     "startDone": {
@@ -856,8 +885,8 @@
         },
         "trialUsed": {
             "title": "此信用卡已使用過免費試用",
-            "description": "未收取任何費用，也未開通組織。您可以使用同一張信用卡訂閱，首月費用今天支付。",
-            "back": "訂閱"
+            "description": "未收取任何費用，也未開通組織。",
+            "back": "返回表單"
         }
     },
     "billing": {
