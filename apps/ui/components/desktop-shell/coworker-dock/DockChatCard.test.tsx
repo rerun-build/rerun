@@ -123,4 +123,14 @@ describe('DockChatCard: a question the coworker asks (RER-638)', () => {
         await render(dockOf([]), { ...COWORKER, mood: 'working' } as CoworkerDockCoworker)
         expect(new Set(chat.revisions).size).toBe(4)
     })
+    // Its mood says nothing more when it already worked in another conversation: the time of its last one does.
+    it('reads the conversation again when a coworker already at work is written to elsewhere', async () => {
+        chat.current = controller()
+        const working = (since: string) => ({ ...COWORKER, mood: 'working', activity: { line: 'Working', since } }) as CoworkerDockCoworker
+        await render(dockOf([]), working('2026-12-02T08:21:04Z'))
+        await render(dockOf([]), working('2026-12-02T08:21:04Z'))
+        expect(new Set(chat.revisions).size).toBe(1)
+        await render(dockOf([]), working('2026-12-02T08:30:00Z'))
+        expect(new Set(chat.revisions).size).toBe(2)
+    })
 })

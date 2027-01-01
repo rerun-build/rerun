@@ -1,7 +1,7 @@
 'use client'
 
 import { track } from '@rerun/analytics/client'
-import { withoutLastTurn } from '@rerun/contracts'
+import { QUESTION_ATTEMPTS, questionRetryMs, sleep, withoutLastTurn } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -41,7 +41,7 @@ function beforeRunningReply(messages: UIMessage[]): UIMessage[] {
 
 /**
  * The conversations of one entry of the dock's rail, the one on screen (its latest when the card opens), and the replies streamed into it.
- * `revision` changes when the main window says something new about the entry (its mood, its notes): what the card shows is read again,
+ * `revision` changes when the main window says something new about the entry (its mood, its last activity, its notes): what the card shows is read again,
  * so a request answered or raised elsewhere shows as it stands.
  */
 export function useDockChat(entryId: string, revision: string) {
@@ -49,11 +49,14 @@ export function useDockChat(entryId: string, revision: string) {
     // The conversation on screen, kept when the list is read again. `null`: a new one; undefined until the list first comes.
     const [picked, setPicked] = useState<string | null | undefined>(undefined)
     const [loading, setLoading] = useState(false)
+    // A run started from another device is answering a question the transcript does not hold yet.
+    const [awaitingQuestion, setAwaitingQuestion] = useState(false)
     const [notice, setNotice] = useState<DockChatNotice | null>(null)
     // The conversation the card writes in, ahead of `picked` while a new one is being born.
     const session = useRef<DockChatSession | null>(null)
     const runId = useRef<string | null>(null)
     const opening = useRef(0)
+    const reading = useRef(0)
     // Bumped by a send: a transcript read back meanwhile would wipe the message that just left.
     const sending = useRef(0)
     const chatsRef = useRef<DockChat[] | null>(null)
@@ -132,22 +135,37 @@ export function useDockChat(entryId: string, revision: string) {
     })
 
     // A conversation's transcript, and a run still answering in it followed again; dropped once another
-    // conversation is opened or a message is sent.
+    // conversation is opened, a message is sent or the conversation is read again. The engine stores the
+    // question of a run a moment after it started: until then, the reply that closes the transcript is
+    // the previous one, which stays on screen.
     const readBack = useCallback(
-        (sessionId: string) => {
+        async (sessionId: string) => {
             const ticket = opening.current
             const sent = sending.current
-            void loadDockChat(entryId, sessionId).then(loaded => {
-                if (opening.current !== ticket || sending.current !== sent) return
+            const read = ++reading.current
+            for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
+                if (attempt > 0) await sleep(questionRetryMs(attempt))
+                if (reading.current !== read) return
+                const loaded = await loadDockChat(entryId, sessionId)
+                if (opening.current !== ticket || sending.current !== sent || reading.current !== read) return
+                // A read that fails during the wait leaves the conversation as it is on screen.
+                if (attempt > 0 && loaded.messages.length === 0) continue
+                const unasked = !!loaded.activeRunId && loaded.messages.at(-1)?.role === 'assistant' && attempt < QUESTION_ATTEMPTS - 1
                 setLoading(false)
-                setMessages(loaded.activeRunId ? beforeRunningReply(loaded.messages) : loaded.messages)
+                setAwaitingQuestion(unasked)
+                setMessages(loaded.activeRunId && !unasked ? beforeRunningReply(loaded.messages) : loaded.messages)
+                if (unasked) continue
                 if (!loaded.activeRunId) return
                 runId.current = loaded.activeRunId
                 void resumeStream().catch(() => {})
-            })
+                return
+            }
+            setAwaitingQuestion(false)
         },
         [entryId, setMessages, resumeStream]
     )
+
+    useEffect(() => () => void reading.current++, [])
 
     // Another conversation was picked: its transcript is read back. The one the card itself just started is already on screen.
     useEffect(() => {
@@ -156,13 +174,15 @@ export function useDockChat(entryId: string, revision: string) {
         void stop()
         runId.current = null
         setNotice(null)
+        setAwaitingQuestion(false)
         setMessages([])
         session.current = picked === null ? null : { id: picked, kind: chatsRef.current?.find(item => item.id === picked)?.kind ?? 'thread' }
         setLoading(picked !== null)
-        if (picked !== null) readBack(picked)
+        if (picked !== null) void readBack(picked)
     }, [picked, setMessages, readBack, stop])
 
-    const busy = isBusy(status)
+    const streaming = isBusy(status)
+    const busy = streaming || awaitingQuestion
 
     const readRevision = useRef(revision)
     useEffect(() => {
@@ -170,8 +190,8 @@ export function useDockChat(entryId: string, revision: string) {
         readRevision.current = revision
         void refresh()
         // A reply streaming in the card is already the conversation as it stands.
-        if (!busy && !loading && session.current?.id) readBack(session.current.id)
-    }, [revision, busy, loading, refresh, readBack])
+        if (!streaming && !loading && session.current?.id) void readBack(session.current.id)
+    }, [revision, streaming, loading, refresh, readBack])
 
     const hasGeneral = chats?.some(item => item.kind === 'general') ?? false
 
@@ -212,7 +232,7 @@ export function useDockChat(entryId: string, revision: string) {
     const shown = chats?.find(item => item.id === picked) ?? null
     const all = shownMessages(messages)
     const last = messages.at(-1)
-    const streamed = busy && last?.role === 'assistant' ? dockTextOf(last) : ''
+    const streamed = streaming && last?.role === 'assistant' ? dockTextOf(last) : ''
     const live: DockChatLive | null = !busy ? null : streamed ? { step: 'streaming', text: streamed } : { step: 'thinking' }
 
     return {

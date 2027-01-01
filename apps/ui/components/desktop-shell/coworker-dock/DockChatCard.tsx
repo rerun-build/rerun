@@ -36,7 +36,7 @@ type DockChatCardProps = {
 
 /** A coworker's card on the dock, the Chief of Staff's too: its latest conversation, a field under it, its other conversations and its notes one click away. */
 export function DockChatCard({ coworker, panel, layer, dock, nameOf, onOpenChat, onOpenNote, onMarkRead, onSettled }: DockChatCardProps) {
-    const revision = [coworker.mood, ...dock.panelNotes.map(item => `${item.id}:${item.status}:${item.updatedAt}`)].join('|')
+    const revision = [coworker.mood, coworker.activity?.since, ...dock.panelNotes.map(item => `${item.id}:${item.status}:${item.updatedAt}`)].join('|')
     const chat = useDockChat(coworker.id, revision)
     const note = dock.openNote
     const height = Math.min(MAX_HEIGHT, layer.height - MARGIN * 2)

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import type { DockChat } from '@/app/api/_services/dock-chat.service'
-import { act, createElement } from 'react'
+import { act, createElement, useLayoutEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -23,12 +23,16 @@ const { useDockChat } = await import('./useDockChat')
 
 const GENERAL: DockChat = { id: 'session-1', title: 'General', kind: 'general', status: 'idle', updatedAt: '2026-12-07T10:00:00.000Z', preview: 'Hello' }
 const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text', text }] })
+const FIRST_TURN = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
+const QUESTION = said('engine-u2', 'user', 'From my phone')
 const STREAM_HEADERS = { 'Content-Type': 'text/event-stream', 'x-vercel-ai-ui-message-stream': 'v1' }
 
 type Post = { url: string; body: Record<string, unknown> }
 
 let root: Root | null = null
 let posts: Post[] = []
+let snapshot: { messages: unknown[]; activeRunId: string | null }
+let replayed: string[] = []
 let answer: () => Response = () => new Response(null, { status: 500 })
 
 function streamed(headers: Record<string, string> = {}) {
@@ -42,13 +46,28 @@ function streamed(headers: Record<string, string> = {}) {
     return new Response(body, { headers: { ...STREAM_HEADERS, ...headers } })
 }
 
+// A run still answering: its stream stays open after its first words.
+function replaying(text: string) {
+    const encoder = new TextEncoder()
+    const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+            for (const chunk of [{ type: 'start' }, { type: 'text-start', id: 't' }, { type: 'text-delta', id: 't', delta: text }]) controller.enqueue(encoder.encode(`data: ${JSON.stringify(chunk)}\n\n`))
+        },
+    })
+    return new Response(body, { headers: STREAM_HEADERS })
+}
+
 function hub(input: string | URL | Request, init?: RequestInit) {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
     if (init?.method === 'POST') {
         posts.push({ url, body: JSON.parse(String(init.body)) as Record<string, unknown> })
         return Promise.resolve(answer())
     }
-    if (url.startsWith('/api/sessions/session-1/snapshot')) return Promise.resolve(Response.json({ messages: [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')], activeRunId: null }))
+    if (url.startsWith('/api/sessions/session-1/snapshot')) return Promise.resolve(Response.json(snapshot))
+    if (url.startsWith('/api/chat/resume')) {
+        replayed.push(new URL(url, 'http://hub').searchParams.get('runId')!)
+        return Promise.resolve(replaying('On my way'))
+    }
     return Promise.resolve(Response.json(null))
 }
 
@@ -58,14 +77,18 @@ async function settle() {
 }
 
 async function mountCard(entryId = 'agent-1') {
-    const card = { current: null as ReturnType<typeof useDockChat> | null }
-    function Card() {
-        card.current = useDockChat(entryId, 'r1')
+    const card = { current: null as ReturnType<typeof useDockChat> | null, revise: async (_revision: string) => {} }
+    function Card({ revision }: { revision: string }) {
+        const chat = useDockChat(entryId, revision)
+        useLayoutEffect(() => void Object.assign(card, { current: chat }))
         return null
     }
     root = createRoot(document.createElement('div'))
-    await act(async () => root!.render(createElement(Card)))
-    await settle()
+    card.revise = async revision => {
+        await act(async () => root!.render(createElement(Card, { revision })))
+        await settle()
+    }
+    await card.revise('r1')
     return card
 }
 
@@ -84,6 +107,8 @@ describe('useDockChat', () => {
     beforeEach(() => {
         dock.chats = [GENERAL]
         posts = []
+        replayed = []
+        snapshot = { messages: [...FIRST_TURN], activeRunId: null }
         vi.stubGlobal('fetch', vi.fn(hub))
     })
     afterEach(() => {
@@ -145,5 +170,81 @@ describe('useDockChat', () => {
 
         expect(posts[0].body).toMatchObject({ agentId: 'agent-1', kind: 'thread', text: 'A new task' })
         expect(card.current!.sessionId).toBe('session-2')
+    })
+
+    describe('a message sent from another device', () => {
+        it('shows its question and streams its reply', async () => {
+            const card = await mountCard()
+
+            snapshot = { messages: [...FIRST_TURN, QUESTION], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello', 'user: From my phone'])
+            expect(card.current!.live).toEqual({ step: 'streaming', text: 'On my way' })
+            expect(replayed).toEqual(['run-9'])
+        })
+
+        it('keeps the last reply on screen until its question is stored, then streams under it', async () => {
+            const card = await mountCard()
+
+            snapshot = { messages: [...FIRST_TURN], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello'])
+            expect(card.current!.live).toEqual({ step: 'thinking' })
+            expect(card.current!.busy).toBe(true)
+            expect(replayed).toEqual([])
+
+            snapshot = { messages: [...FIRST_TURN, QUESTION], activeRunId: 'run-9' }
+            await settle()
+            await settle()
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello', 'user: From my phone'])
+            expect(card.current!.live).toEqual({ step: 'streaming', text: 'On my way' })
+            expect(replayed).toEqual(['run-9'])
+        })
+
+        it('shows the whole turn when the run ends before its question was seen', async () => {
+            const card = await mountCard()
+            snapshot = { messages: [...FIRST_TURN], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            snapshot = { messages: [...FIRST_TURN, QUESTION, said('engine-a2', 'assistant', 'Done')], activeRunId: null }
+            await settle()
+            await settle()
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello', 'user: From my phone', 'assistant: Done'])
+            expect(card.current!.busy).toBe(false)
+            expect(replayed).toEqual([])
+        })
+
+        it('keeps the conversation on screen when a read fails during the wait', async () => {
+            const card = await mountCard()
+            snapshot = { messages: [...FIRST_TURN], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            snapshot = { messages: [], activeRunId: null }
+            await settle()
+            await settle()
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello'])
+            expect(card.current!.live).toEqual({ step: 'thinking' })
+        })
+
+        it('lets go of the wait when another conversation is picked', async () => {
+            const card = await mountCard()
+            snapshot = { messages: [...FIRST_TURN], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            act(() => card.current!.pick(null))
+            await settle()
+            snapshot = { messages: [...FIRST_TURN, QUESTION], activeRunId: 'run-9' }
+            await settle()
+            await settle()
+
+            expect(texts(card)).toEqual([])
+            expect(card.current!.busy).toBe(false)
+            expect(replayed).toEqual([])
+        })
     })
 })
