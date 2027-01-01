@@ -244,42 +244,14 @@
         "ownAi": "Own AI · no credit given"
     },
     "create": {
-        "title": "New workspace",
-        "question": "Who is it for?",
-        "close": "Close",
-        "logo": "Upload a logo",
-        "name": "Client",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "{max} characters at most",
-        "email": "Their admin",
-        "emailPlaceholder": "you@company.com",
-        "emailInvalid": "Enter a valid email address",
-        "logoTooLarge": "This image is larger than 8 MB",
-        "credit": "Credit to start with",
-        "noCredit": "None",
-        "submit": "Create and invite",
-        "mailTo": "To {email}",
-        "mailTitle": "The invitation email",
-        "done": {
-            "title": "{name} is ready.",
-            "description": "{email} has the invite. This link does the same:",
-            "sent": "{email} has the invite.",
-            "copyLink": "Copy the invitation link",
-            "creditFailed": "The credit could not be added. Add it from the workspace.",
-            "open": "See workspace"
-        },
         "addPlace": {
             "title": "You use your {count, plural, one {# workspace} other {# workspaces}}",
             "description": "Add one now: it is charged today, prorated, and every workspace keeps the price of the new total.",
             "add": "Add a workspace for {amount} more per month"
         },
-        "noCreditHint": "None: their coworkers run on their own Claude or ChatGPT.",
-        "templates": "Templates",
-        "templatesHint": "Installed once the workspace is set up. Each one is a copy.",
         "region": "Region",
         "regionFull": "No machine free here right now",
-        "regionsFull": "No region has a machine free right now",
-        "aiRegion": "AI providers"
+        "regionsFull": "No region has a machine free right now"
     },
     "detail": {
         "open": "Open",
@@ -818,43 +790,11 @@
         "lowCredit": "{days, plural, =0 {Credits for less than a day} one {Credits for # more day} other {Credits for # more days}}"
     },
     "firstVisit": {
-        "title": "{name} is almost open.",
-        "done": "Done",
-        "start": "Start",
-        "optional": "Optional",
-        "steps": {
-            "brand": "Set your brand",
-            "domain": "Connect your domain",
-            "emailDomain": "Send emails from your domain",
-            "workspace": "Create your first workspace",
-            "team": "Invite your team"
-        }
+        "steps": {}
     },
     "agentSetup": {
-        "title": "Let your agent set it up",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Copy prompt",
-        "copied": "Copied",
         "copyFailed": "Copy failed",
-        "show": "Show prompt",
-        "hide": "Hide prompt",
-        "prompt": "Set up my white label organization {name} through its organization API.\n\nConnect first. If you cannot connect yourself, tell me which of these to do:\n- In Claude, ChatGPT or Cursor: add a custom connector with the URL {mcpUrl}, and sign in when asked.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Anywhere else: the MCP server {mcpUrl} or the REST API {restUrl}, with the header Authorization: Bearer {key}. Reference: {docs}\n\nThen ask me for my agency's website, read it, ask me only what it does not say, and set up:\n1. The brand: name, logo, colour and theme, support email, terms, privacy, docs and billing links.\n2. The domains of the app, the pages and the emails. Give me every DNS record to add.\n3. The team: invite the people I name.\n4. A first client workspace, with the templates that fit it.\n\nShow me what you set at the end."
-    },
-    "setup": {
-        "title": "Going live",
-        "progress": "{done} of {total}",
-        "done": "Done",
-        "created": "Workspace created",
-        "credit": "{amount} credits added",
-        "creditMissing": "Credit added",
-        "adminJoins": "{email} joins",
-        "adminExpired": "The invitation of {email} expired",
-        "adminJoined": "Its admin joined",
-        "adminMissing": "Its admin joins",
-        "coworker": "First coworker hired",
-        "copyLink": "Copy link",
-        "resend": "Resend",
-        "invite": "Invite"
+        "prompt": "Set up my white label organization {name} through its organization API.\n\nConnect first. If you cannot connect yourself, tell me which of these to do:\n- In Claude, ChatGPT or Cursor: add a custom connector with the URL {mcpUrl}, and sign in when asked.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Anywhere else: the MCP server {mcpUrl} or the REST API {restUrl}, with the header Authorization: Bearer {key}. Reference: {docs}\n\nThen ask me for my agency's website, read it, ask me only what it does not say, and set up:\n1. The brand: name, logo, colour and theme, support email, terms, privacy, docs and billing links.\n2. The domains of the app, the pages and the emails. Give me every DNS record to add.\n3. The team: invite the people I name.\n\nShow me what you set at the end."
     },
     "preview": {
         "titles": {
@@ -2104,9 +2044,245 @@
         "none": "No coworker yet",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "gettingStarted": {
+        "title": "Getting started",
+        "lead": "{count, plural, one {# step} other {# steps}}: your first client live under your brand, then your profile on Rerun's Experts page.",
+        "allDone": "You're all set. Your clients' app carries your brand.",
+        "count": "{done} of {total}",
+        "progress": "{done} of {total} done",
+        "done": "Done",
+        "edit": "Edit",
+        "skipped": "Skipped",
+        "domainChecking": "Checking your domain. Usually a few minutes, up to an hour.",
+        "seeProgress": "See progress",
+        "invited": "{count, plural, one {# invitation sent.} other {# invitations sent.}}",
+        "steps": {
+            "brand": {
+                "title": "Add your logo and color",
+                "line": "Your clients see your logo and color in their app, not ours.",
+                "cta": "Add your brand"
+            },
+            "domain": {
+                "title": "Connect your domain",
+                "line": "Open your clients' app on your own address, like app.yourbrand.com.",
+                "cta": "Connect domain"
+            },
+            "client": {
+                "title": "Set up your first client",
+                "line": "Set up one client workspace and see it under your brand. Your {days}-day free trial starts there.",
+                "lineStarted": "Set up one client workspace and see it under your brand.",
+                "cta": "Create test client",
+                "ctaStarted": "New client",
+                "waitingForCard": "Waiting for your card",
+                "resume": "{name} is saved. Add your card to start your trial.",
+                "addCard": "Add card",
+                "unmade": "{name} is saved, but its workspace isn't created yet.",
+                "retry": "Try again",
+                "live": "{name} is ready.",
+                "liveTrial": "{name} is ready. Free trial until {date}."
+            }
+        },
+        "ai": {
+            "title": "Let your AI do the setup",
+            "line": "Paste one prompt into your AI app or coding agent. It adds your brand, your domain and your team for you.",
+            "copy": "Copy the prompt",
+            "copied": "Copied. Paste it into your AI app.",
+            "close": "Close"
+        },
+        "video": {
+            "title": "Welcome to {name}",
+            "lead": "Watch how your clients get AI coworkers under your brand.",
+            "play": "Play video: White label AI agents for agencies",
+            "sound": "Turn on sound",
+            "skip": "Skip for now",
+            "start": "Get started"
+        }
+    },
     "trialBadge": {
         "label": "Trial · {days}d",
         "today": "Ends today",
         "tooltip": "Free trial, {days, plural, one {# day} other {# days}} left. Nothing is charged before {date}. Open Billing."
+    },
+    "newClient": {
+        "title": "New client",
+        "back": "Getting started",
+        "backToWorkspaces": "Workspaces",
+        "progress": "Step {step} of {total}: {label}",
+        "next": "Next",
+        "previous": "Back",
+        "nothingCharged": "Nothing charged for {days, plural, one {# day} other {# days}}",
+        "create": "Create test client",
+        "createAndInvite": "Create and invite",
+        "createOnly": "Create client",
+        "steps": {
+            "client": {
+                "label": "Client",
+                "title": "Who is this workspace for?",
+                "lineTest": "Your test client. Invites go out when your trial starts.",
+                "line": "Invites go out by email and work for 7 days."
+            },
+            "regions": {
+                "label": "Regions",
+                "title": "Where does it run?",
+                "line": "Where their files stay and where their AI requests go."
+            },
+            "ai": {
+                "label": "AI and credits",
+                "title": "Which AI do they get?",
+                "line": "Pick the AI profile their coworkers use, and any credits to start with."
+            }
+        },
+        "client": {
+            "title": "Client",
+            "logo": "Logo",
+            "logoTooLarge": "This image is larger than {max} MB",
+            "logoType": "Use a PNG, JPG, SVG or WebP image",
+            "name": "Client name",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Give your client a name."
+        },
+        "invites": {
+            "label": "Invite people (optional)",
+            "info": "Each person gets an invite from your brand, valid 7 days. For a test, invite your own email to see what your client sees.",
+            "placeholder": "name@client.com",
+            "role": "Role",
+            "admin": {
+                "name": "Admin",
+                "line": "Runs the workspace and invites people."
+            },
+            "member": {
+                "name": "Member",
+                "line": "Works with the coworkers."
+            },
+            "add": "Add another",
+            "remove": "Remove {email}",
+            "removeRow": "Remove this row",
+            "empty": "Leave it empty and only your agency can get in.",
+            "invalid": "Enter a valid email address",
+            "twice": "This address is already in the list"
+        },
+        "aiRegion": {
+            "title": "AI region",
+            "line": "Where their AI requests are handled: anywhere, EU only or US only.",
+            "info": "Where their AI requests may go. Anywhere opens every model; a region keeps them with providers there."
+        },
+        "region": {
+            "title": "Region",
+            "line": "The country their machine and files stay in.",
+            "info": "The country their machine runs in. We picked the one closest to you."
+        },
+        "profile": {
+            "title": "AI profile",
+            "line": "The models their coworkers run on, and where each one comes from.",
+            "info": "A set of AI levels you can give to any client. Each level runs one model. Their coworkers pick a level. You choose its model and the source that runs it. Their admin can also connect their own Claude or ChatGPT plan, if you allow it under Access.",
+            "new": "New AI profile",
+            "manage": "Manage profiles in Models",
+            "created": "{name} is ready. Edit it any time in Models.",
+            "saved": "{name} saved."
+        },
+        "credits": {
+            "title": "Credits to start with",
+            "line": "Moved from your reserve. You can add more or take it back later.",
+            "reserve": "Your reserve: {credits} credits",
+            "forClient": "For {client}",
+            "thisClient": "this client",
+            "left": "Left in your reserve",
+            "none": "None",
+            "locked": "Rerun credits open when your plan starts.",
+            "lockedLine": "Until then, their coworkers run on their own Claude or ChatGPT, or on your OpenRouter key.",
+            "emptyReserve": "Your reserve is empty. Buy credits in Credits, then give some to this client.",
+            "noneWithCredit": "Levels paid with Rerun credits won't run until they have credits."
+        },
+        "checkout": {
+            "title": "Start your white label free trial",
+            "subtitle": "Nothing charged for {days, plural, one {# day} other {# days}}. We remind you the day before your first payment.",
+            "trial": "Free trial",
+            "dueToday": "due today",
+            "dueTodayTitle": "Due today",
+            "start": "Start my free trial",
+            "footnote": "No charge today · Cancel anytime before {date}",
+            "cancelAnytime": "Cancel anytime",
+            "updating": "Updating your price…",
+            "wait": "One moment…",
+            "confirming": "Your payment went through. We are opening your client…",
+            "slow": "This takes longer than usual. Keep this page open: your client opens on its own.",
+            "failed": "The payment did not go through. Try again.",
+            "terms": "I accept the <terms>Terms of Service</terms> and the <partner>White Label Partner Terms</partner> on behalf of my business.",
+            "termsMissing": "Accept the terms",
+            "notCharged": "Nothing was charged. Try another card.",
+            "tryAgain": "Try again",
+            "cardForm": {
+                "title": "We couldn't load the card form",
+                "line": "Check your connection, then try again."
+            },
+            "trialUsed": {
+                "title": "This card already had a free trial",
+                "line": "Subscribe now: {amount} today, and all {count, plural, one {# workspace opens} other {# workspaces open}} at once.",
+                "subscribe": "Subscribe for {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Your trial is on, but {name} wasn't created",
+                "title": "Your plan is on, but {name} wasn't created",
+                "line": "Try again: you won't pay twice."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} at {company}",
+            "rating": "{site}: {score} out of 5, {count, plural, one {# review} other {# reviews}}",
+            "reviews": "{count, plural, one {# review} other {# reviews}}",
+            "dueTodayTaxed": "due today, taxes included",
+            "returning": "We are checking your payment."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "For anyone who sells AI to clients, under their own name.",
+            "perMonth": "/month",
+            "trialPrice": "Free until {date}, then {amount} a month.",
+            "trialEnd": "the end of the trial",
+            "trialEndInfo": "On {date} we charge {amount} for {count, plural, one {# client workspace} other {# client workspaces}}, then every month, before tax. Cancel from Billing before then and nothing is charged.",
+            "trialWorkspace": "Your trial includes 1 client workspace. To open more, start your plan early.",
+            "billedMonthly": "Billed monthly, before tax.",
+            "workspaces": "Client workspaces in your plan",
+            "included": "Included",
+            "brand": "White label, under your own brand",
+            "brandInfoTitle": "What carries your brand",
+            "brandInfo": "Your name, logo, colour, domain and support email on the app, its emails and every Coworker.",
+            "clients": "A private workspace for each client",
+            "buildOnce": "Build once, install in every client",
+            "unlimited": "Unlimited Coworkers and users per client",
+            "access": "Set what each client sees",
+            "accessInfoTitle": "What each client sees",
+            "accessInfo": "Full access, Standard or Use only. Set each Coworker's setup to Edit, View or Hidden.",
+            "ai": "Runs on their AI plan or your credits",
+            "aiInfoTitle": "Who pays for the AI",
+            "aiInfo": "Each client signs in with its own ChatGPT or Claude plan, or uses credits you hand out. One plan can't be shared across clients.",
+            "resell": "Your clients pay you, at your price",
+            "expert": "Your agency, listed on Rerun’s Experts page",
+            "expertInfoTitle": "Rerun’s Experts page",
+            "expertInfo": "Businesses that want help with Rerun find you there. It goes live when your plan starts."
+        },
+        "ready": {
+            "title": "{name} is ready.",
+            "alone": "Only your agency can open it for now.",
+            "invitedOne": "{email} has the invite. It works for 7 days.",
+            "invited": "{count, plural, one {# person has} other {# people have}} the invite. It works for 7 days.",
+            "trial": "Your free trial runs until {date}.",
+            "creditFailed": "The credits could not be added. Add them from the client's page.",
+            "copyLink": "Copy invite link",
+            "linkCopied": "Invitation link copied.",
+            "open": "Open {name}",
+            "steps": "Back to Getting started",
+            "workspaces": "Back to Workspaces"
+        },
+        "limit": {
+            "title": "Your trial holds 1 client workspace",
+            "line": "Pay now to open all {count}: your trial ends and {amount} is charged today, before tax.",
+            "lineShort": "Pay now to open the others: your trial ends and your plan starts today.",
+            "pay": "Pay now to open {count}",
+            "payShort": "Pay now",
+            "wait": "Or wait: all {count} open on {date}.",
+            "waitShort": "Or wait: the others open on {date}.",
+            "member": "An admin of your team can open more."
+        },
+        "alreadyRuns": "You already run {organization}."
     }
 }

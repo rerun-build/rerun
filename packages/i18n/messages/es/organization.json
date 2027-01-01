@@ -72,42 +72,14 @@
         "ownAi": "Su propia IA · sin crédito dado"
     },
     "create": {
-        "title": "Nuevo workspace",
-        "question": "¿Para quién es?",
-        "close": "Cerrar",
-        "logo": "Subir un logo",
-        "name": "Cliente",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "{max} caracteres como máximo",
-        "email": "Su admin",
-        "emailPlaceholder": "tu@empresa.com",
-        "emailInvalid": "Escribe un email válido",
-        "logoTooLarge": "Esta imagen supera los 8 MB",
-        "credit": "Crédito inicial",
-        "noCredit": "Ninguno",
-        "submit": "Crear e invitar",
-        "mailTo": "Para {email}",
-        "mailTitle": "El email de invitación",
-        "done": {
-            "title": "{name} está listo.",
-            "description": "{email} tiene la invitación. Este enlace hace lo mismo:",
-            "sent": "{email} tiene la invitación.",
-            "copyLink": "Copiar el enlace de invitación",
-            "creditFailed": "No se pudo añadir el crédito. Añádelo desde el workspace.",
-            "open": "Ver el workspace"
-        },
         "addPlace": {
             "title": "Usas {count, plural, one {# workspace} other {# workspaces}}",
             "description": "Añade uno ahora: se cobra hoy, de forma proporcional, y todos los workspaces mantienen el precio del nuevo total.",
             "add": "Añadir un workspace por {amount} más al mes"
         },
-        "noCreditHint": "Ninguno: sus coworkers funcionan con su propio Claude o ChatGPT.",
-        "templates": "Plantillas",
-        "templatesHint": "Se instalan cuando el workspace está listo. Cada una es una copia.",
         "region": "Región",
         "regionFull": "Ninguna máquina libre aquí ahora mismo",
-        "regionsFull": "Ninguna región tiene una máquina libre ahora mismo",
-        "aiRegion": "Proveedores de IA"
+        "regionsFull": "Ninguna región tiene una máquina libre ahora mismo"
     },
     "detail": {
         "open": "Abrir",
@@ -645,44 +617,9 @@
         "disk": "Disco lleno al {percent} %",
         "lowCredit": "{days, plural, =0 {Créditos para menos de un día} one {Créditos para # día más} other {Créditos para # días más}}"
     },
-    "firstVisit": {
-        "title": "{name} ya casi está en marcha.",
-        "done": "Hecho",
-        "start": "Empezar",
-        "optional": "Opcional",
-        "steps": {
-            "brand": "Definir tu marca",
-            "domain": "Conectar tu dominio",
-            "emailDomain": "Envía los correos desde tu dominio",
-            "workspace": "Crear tu primer workspace",
-            "team": "Invitar a tu equipo"
-        }
-    },
     "agentSetup": {
-        "title": "Deja que tu agente lo configure",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Copiar prompt",
-        "copied": "Copiado",
         "copyFailed": "No se pudo copiar",
-        "show": "Mostrar prompt",
-        "hide": "Ocultar prompt",
-        "prompt": "Configura mi organización de marca blanca {name} a través de su API de organización.\n\nConéctate primero. Si no puedes conectarte tú mismo, dime cuál de estas opciones seguir:\n- En Claude, ChatGPT o Cursor: añade un conector personalizado con la URL {mcpUrl} e inicia sesión cuando te lo pida.\n- En Claude Code: {command}\n- En Codex: {codex}\n- En cualquier otro sitio: el servidor MCP {mcpUrl} o la API REST {restUrl}, con la cabecera Authorization: Bearer {key}. Referencia: {docs}\n\nDespués, pídeme el sitio web de mi agencia, léelo, pregúntame solo lo que no diga y configura:\n1. La marca: nombre, logotipo, color y tema, correo de soporte, enlaces a los términos, la privacidad, la documentación y la facturación.\n2. Los dominios de la app, de las páginas y de los correos. Dame cada registro DNS que hay que añadir.\n3. El equipo: invita a las personas que nombre.\n4. Un primer workspace de cliente, con las plantillas que le encajen.\n\nAl final, muéstrame lo que has configurado."
-    },
-    "setup": {
-        "title": "Puesta en línea",
-        "progress": "{done} de {total}",
-        "done": "Hecho",
-        "created": "Workspace creado",
-        "credit": "{amount} créditos añadidos",
-        "creditMissing": "Crédito añadido",
-        "adminJoins": "{email} se une",
-        "adminExpired": "La invitación de {email} caducó",
-        "adminJoined": "Su admin se unió",
-        "adminMissing": "Su admin se une",
-        "coworker": "Primer coworker contratado",
-        "copyLink": "Copiar enlace",
-        "resend": "Reenviar",
-        "invite": "Invitar"
+        "prompt": "Configura mi organización de marca blanca {name} a través de su API de organización.\n\nPrimero conéctate. Si no puedes hacerlo tú, dime cuál de estas cosas debo hacer:\n- En Claude, ChatGPT o Cursor: añadir un conector personalizado con la URL {mcpUrl} e iniciar sesión cuando se me pida.\n- En Claude Code: {command}\n- En Codex: {codex}\n- En cualquier otro sitio: el servidor MCP {mcpUrl} o la API REST {restUrl}, con la cabecera Authorization: Bearer {key}. Referencia: {docs}\n\nDespués pídeme la web de mi agencia, léela, pregúntame solo lo que no diga y configura:\n1. La marca: nombre, logo, color y tema, email de soporte y enlaces de términos, privacidad, documentación y facturación.\n2. Los dominios de la app, las páginas y los emails. Dame cada registro DNS que deba añadir.\n3. El equipo: invita a las personas que te indique.\n\nAl final, muéstrame lo que has configurado."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Aún sin coworker",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "gettingStarted": {
+        "title": "Primeros pasos",
+        "lead": "{count, plural, one {# paso} other {# pasos}}: tu primer cliente activo con tu marca y luego tu perfil en la página de Expertos de Rerun.",
+        "allDone": "Todo listo. La app de tus clientes lleva tu marca.",
+        "count": "{done} de {total}",
+        "progress": "{done} de {total} hechos",
+        "done": "Hecho",
+        "edit": "Editar",
+        "skipped": "Omitido",
+        "domainChecking": "Comprobando tu dominio. Suele tardar minutos, hasta una hora.",
+        "seeProgress": "Ver progreso",
+        "invited": "{count, plural, one {# invitación enviada.} other {# invitaciones enviadas.}}",
+        "steps": {
+            "brand": {
+                "title": "Añade tu logo y color",
+                "line": "Tus clientes ven tu logo y tu color en su app, no los nuestros.",
+                "cta": "Añadir tu marca"
+            },
+            "domain": {
+                "title": "Conecta tu dominio",
+                "line": "Abre la app de tus clientes en tu dirección, como app.yourbrand.com.",
+                "cta": "Conectar dominio"
+            },
+            "client": {
+                "title": "Configura tu primer cliente",
+                "line": "Configura un workspace de cliente y míralo con tu marca. Tu prueba gratis de {days} días empieza ahí.",
+                "lineStarted": "Configura un workspace de cliente y míralo con tu marca.",
+                "cta": "Crear cliente de prueba",
+                "ctaStarted": "Nuevo cliente",
+                "waitingForCard": "Esperando tu tarjeta",
+                "resume": "{name} está guardado. Añade tu tarjeta para empezar la prueba.",
+                "addCard": "Añadir tarjeta",
+                "unmade": "{name} está guardado, pero su workspace aún no se ha creado.",
+                "retry": "Reintentar",
+                "live": "{name} está listo.",
+                "liveTrial": "{name} está listo. Prueba gratis hasta el {date}."
+            }
+        },
+        "ai": {
+            "title": "Deja que tu IA lo configure",
+            "line": "Pega un prompt en tu app de IA o agente de código. Añade tu marca, tu dominio y tu equipo por ti.",
+            "copy": "Copiar el prompt",
+            "copied": "Copiado. Pégalo en tu app de IA.",
+            "close": "Cerrar"
+        },
+        "video": {
+            "title": "Esto es {name}",
+            "lead": "Mira cómo tus clientes consiguen coworkers de IA con tu marca.",
+            "play": "Ver vídeo: agentes de IA de marca blanca para agencias",
+            "sound": "Activar sonido",
+            "skip": "Omitir por ahora",
+            "start": "Empezar"
+        }
+    },
     "trialBadge": {
         "label": "Prueba · {days} d",
         "today": "Termina hoy",
         "tooltip": "Prueba gratis, {days, plural, one {queda # día} other {quedan # días}}. No se cobra nada antes del {date}. Abrir Facturación."
+    },
+    "newClient": {
+        "title": "Nuevo cliente",
+        "back": "Primeros pasos",
+        "backToWorkspaces": "Workspaces",
+        "progress": "Paso {step} de {total}: {label}",
+        "next": "Siguiente",
+        "previous": "Atrás",
+        "nothingCharged": "No se cobra nada durante {days, plural, one {# día} other {# días}}",
+        "create": "Crear cliente de prueba",
+        "createAndInvite": "Crear e invitar",
+        "createOnly": "Crear cliente",
+        "steps": {
+            "client": {
+                "label": "Cliente",
+                "title": "¿Para quién es este workspace?",
+                "lineTest": "Tu cliente de prueba. Las invitaciones salen al empezar la prueba.",
+                "line": "Las invitaciones van por email y funcionan 7 días."
+            },
+            "regions": {
+                "label": "Regiones",
+                "title": "¿Dónde funciona?",
+                "line": "Dónde se quedan sus archivos y adónde van sus peticiones de IA."
+            },
+            "ai": {
+                "label": "IA y créditos",
+                "title": "¿Qué IA tendrán?",
+                "line": "Elige el perfil de IA de sus coworkers y los créditos iniciales, si quieres."
+            }
+        },
+        "client": {
+            "title": "Cliente",
+            "logo": "Logo",
+            "logoTooLarge": "Esta imagen supera los {max} MB",
+            "logoType": "Usa una imagen PNG, JPG, SVG o WebP",
+            "name": "Nombre del cliente",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Ponle nombre a tu cliente."
+        },
+        "invites": {
+            "label": "Invitar personas (opcional)",
+            "info": "Cada persona recibe una invitación con tu marca, válida 7 días. Para probar, invita tu email y ve lo que ve tu cliente.",
+            "placeholder": "nombre@client.com",
+            "role": "Rol",
+            "admin": {
+                "name": "Admin",
+                "line": "Dirige el workspace e invita personas."
+            },
+            "member": {
+                "name": "Miembro",
+                "line": "Trabaja con los coworkers."
+            },
+            "add": "Añadir otro",
+            "remove": "Quitar {email}",
+            "removeRow": "Quitar esta fila",
+            "empty": "Déjalo vacío y solo tu agencia podrá entrar.",
+            "invalid": "Introduce un email válido",
+            "twice": "Esta dirección ya está en la lista"
+        },
+        "aiRegion": {
+            "title": "Región de IA",
+            "line": "Dónde se procesan sus peticiones de IA: cualquiera, solo UE o solo EE. UU.",
+            "info": "Adónde pueden ir sus peticiones de IA. Cualquier lugar abre todos los modelos; una región las mantiene con proveedores de allí."
+        },
+        "region": {
+            "title": "Región",
+            "line": "El país donde se quedan su máquina y sus archivos.",
+            "info": "El país donde funciona su máquina. Elegimos el más cercano a ti."
+        },
+        "profile": {
+            "title": "Perfil de IA",
+            "line": "Los modelos que usan sus coworkers y de dónde sale cada uno.",
+            "info": "Un conjunto de niveles de IA que puedes dar a cualquier cliente. Cada nivel usa un modelo. Sus coworkers eligen un nivel. Tú eliges su modelo y el origen que lo ejecuta. Su admin también puede conectar su propio plan de Claude o ChatGPT, si lo permites en Acceso.",
+            "new": "Nuevo perfil de IA",
+            "manage": "Gestionar perfiles en Modelos",
+            "created": "{name} está listo. Edítalo cuando quieras en Modelos.",
+            "saved": "{name} guardado."
+        },
+        "credits": {
+            "title": "Créditos iniciales",
+            "line": "Salen de tu reserva. Puedes añadir más o recuperarlos después.",
+            "reserve": "Tu reserva: {credits} créditos",
+            "forClient": "Para {client}",
+            "thisClient": "este cliente",
+            "left": "Queda en tu reserva",
+            "none": "Ninguno",
+            "locked": "Los créditos Rerun se abren cuando empieza tu plan.",
+            "lockedLine": "Hasta entonces, sus coworkers usan su propio Claude o ChatGPT, o tu clave de OpenRouter.",
+            "emptyReserve": "Tu reserva está vacía. Compra créditos en Créditos y da algunos a este cliente.",
+            "noneWithCredit": "Los niveles pagados con créditos Rerun no funcionan hasta que tengan créditos."
+        },
+        "checkout": {
+            "title": "Empieza tu prueba gratis de marca blanca",
+            "subtitle": "No se cobra nada durante {days, plural, one {# día} other {# días}}. Te avisamos el día antes del primer pago.",
+            "trial": "Prueba gratis",
+            "dueToday": "a pagar hoy",
+            "dueTodayTitle": "A pagar hoy",
+            "start": "Empezar mi prueba gratis",
+            "footnote": "Hoy no se cobra · Cancela cuando quieras antes del {date}",
+            "cancelAnytime": "Cancela cuando quieras",
+            "updating": "Actualizando tu precio…",
+            "wait": "Un momento…",
+            "confirming": "Tu pago se completó. Estamos abriendo tu cliente…",
+            "slow": "Está tardando más de lo habitual. Deja esta página abierta: tu cliente se abre solo.",
+            "failed": "El pago no se completó. Inténtalo de nuevo.",
+            "terms": "Acepto los <terms>Términos del servicio</terms> y los <partner>Términos para socios de marca blanca</partner> en nombre de mi empresa.",
+            "termsMissing": "Acepta los términos",
+            "notCharged": "No se cobró nada. Prueba con otra tarjeta.",
+            "tryAgain": "Reintentar",
+            "cardForm": {
+                "title": "No pudimos cargar el formulario de tarjeta",
+                "line": "Revisa tu conexión y vuelve a intentarlo."
+            },
+            "trialUsed": {
+                "title": "Esta tarjeta ya tuvo una prueba gratis",
+                "line": "Suscríbete ya: {amount} hoy y {count, plural, one {se abre # workspace} other {se abren los # workspaces}} a la vez.",
+                "subscribe": "Suscribirme por {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Tu prueba está activa, pero no se creó {name}",
+                "title": "Tu plan está activo, pero no se creó {name}",
+                "line": "Vuelve a intentarlo: no pagarás dos veces."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} en {company}",
+            "rating": "{site}: {score} de 5, {count, plural, one {# reseña} other {# reseñas}}",
+            "reviews": "{count, plural, one {# reseña} other {# reseñas}}",
+            "dueTodayTaxed": "a pagar hoy, impuestos incluidos",
+            "returning": "Estamos comprobando tu pago."
+        },
+        "plan": {
+            "name": "Marca blanca",
+            "line": "Para quien vende IA a clientes con su propio nombre.",
+            "perMonth": "/mes",
+            "trialPrice": "Gratis hasta el {date}, luego {amount} al mes.",
+            "trialEnd": "el fin de la prueba",
+            "trialEndInfo": "El {date} cobramos {amount} por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, y cada mes, sin impuestos. Cancela desde Facturación antes y no se cobra nada.",
+            "trialWorkspace": "Tu prueba incluye 1 workspace de cliente. Para abrir más, empieza tu plan antes.",
+            "billedMonthly": "Facturación mensual, sin impuestos.",
+            "workspaces": "Workspaces de clientes en tu plan",
+            "included": "Incluido",
+            "brand": "Marca blanca, con tu propia marca",
+            "brandInfoTitle": "Qué lleva tu marca",
+            "brandInfo": "Tu nombre, logo, color, dominio y email de soporte en la app, sus emails y cada coworker.",
+            "clients": "Un workspace privado por cliente",
+            "buildOnce": "Crea una vez, instala en cada cliente",
+            "unlimited": "Coworkers y usuarios ilimitados por cliente",
+            "access": "Decide qué ve cada cliente",
+            "accessInfoTitle": "Qué ve cada cliente",
+            "accessInfo": "Acceso completo, estándar o solo uso. Pon la configuración de cada coworker en Editar, Ver u Oculto.",
+            "ai": "Usa su plan de IA o tus créditos",
+            "aiInfoTitle": "Quién paga la IA",
+            "aiInfo": "Cada cliente inicia sesión con su propio plan de ChatGPT o Claude, o usa los créditos que repartes. Un plan no se puede compartir entre clientes.",
+            "resell": "Tus clientes te pagan, a tu precio",
+            "expert": "Tu agencia, en la página de Expertos de Rerun",
+            "expertInfoTitle": "Página de Expertos de Rerun",
+            "expertInfo": "Las empresas que quieren ayuda con Rerun te encuentran allí. Se publica cuando empiece tu plan."
+        },
+        "ready": {
+            "title": "{name} está listo.",
+            "alone": "Por ahora, solo tu agencia puede abrirlo.",
+            "invitedOne": "{email} tiene la invitación. Funciona 7 días.",
+            "invited": "{count, plural, one {# persona tiene} other {# personas tienen}} la invitación. Funciona 7 días.",
+            "trial": "Tu prueba gratis dura hasta el {date}.",
+            "creditFailed": "No se pudieron añadir los créditos. Añádelos desde la página del cliente.",
+            "copyLink": "Copiar enlace de invitación",
+            "linkCopied": "Enlace de invitación copiado.",
+            "open": "Abrir {name}",
+            "steps": "Volver a primeros pasos",
+            "workspaces": "Volver a Workspaces"
+        },
+        "limit": {
+            "title": "Tu prueba incluye 1 workspace de cliente",
+            "line": "Paga ahora para abrir los {count}: la prueba termina y se cobran {amount} hoy, sin impuestos.",
+            "lineShort": "Paga ahora para abrir los demás: la prueba termina y tu plan empieza hoy.",
+            "pay": "Pagar ahora para abrir {count}",
+            "payShort": "Pagar ahora",
+            "wait": "O espera: los {count} se abren el {date}.",
+            "waitShort": "O espera: los demás se abren el {date}.",
+            "member": "Un admin de tu equipo puede abrir más."
+        },
+        "alreadyRuns": "Ya gestionas {organization}."
     }
 }

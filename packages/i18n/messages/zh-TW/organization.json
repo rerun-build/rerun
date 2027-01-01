@@ -72,42 +72,14 @@
         "ownAi": "自有 AI · 未給點數"
     },
     "create": {
-        "title": "新增工作區",
-        "question": "這是為誰建立的？",
-        "close": "關閉",
-        "logo": "上傳標誌",
-        "name": "客戶",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "最多 {max} 個字元",
-        "email": "客戶的管理員",
-        "emailPlaceholder": "you@company.com",
-        "emailInvalid": "請輸入有效的電子郵件地址",
-        "logoTooLarge": "這張圖片超過 8 MB",
-        "credit": "初始點數",
-        "noCredit": "無",
-        "submit": "建立並邀請",
-        "mailTo": "寄給 {email}",
-        "mailTitle": "邀請郵件",
-        "done": {
-            "title": "{name} 已準備就緒。",
-            "description": "{email} 已收到邀請。這個連結的作用相同：",
-            "sent": "{email} 已收到邀請。",
-            "copyLink": "複製邀請連結",
-            "creditFailed": "無法新增點數。請從工作區新增。",
-            "open": "查看工作區"
-        },
         "addPlace": {
             "title": "您已使用 {count, plural, other {# 個工作區}}",
             "description": "立即新增一個：今天依比例收費，且每個工作區都適用新總數的價格。",
             "add": "新增一個工作區，每月多 {amount}"
         },
-        "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。",
-        "templates": "範本",
-        "templatesHint": "工作區設定完成後安裝。每個範本都是一份副本。",
         "region": "區域",
         "regionFull": "此處暫無空閒機器",
-        "regionsFull": "所有區域暫無空閒機器",
-        "aiRegion": "AI 供應商"
+        "regionsFull": "所有區域暫無空閒機器"
     },
     "detail": {
         "open": "開啟",
@@ -645,44 +617,9 @@
         "disk": "磁碟已使用 {percent}%",
         "lowCredit": "{days, plural, =0 {點數不足一天} other {點數還可用 # 天}}"
     },
-    "firstVisit": {
-        "title": "{name} 即將上線。",
-        "done": "完成",
-        "start": "開始",
-        "optional": "選填",
-        "steps": {
-            "brand": "設定您的品牌",
-            "domain": "連結您的網域",
-            "emailDomain": "從您的網域寄送郵件",
-            "workspace": "建立您的第一個工作區",
-            "team": "邀請您的團隊"
-        }
-    },
     "agentSetup": {
-        "title": "讓你的代理來設定",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "複製提示詞",
-        "copied": "已複製",
         "copyFailed": "複製失敗",
-        "show": "顯示提示詞",
-        "hide": "隱藏提示詞",
-        "prompt": "透過組織 API 設定我的白標組織 {name}。\n\n先連線。如果你無法自行連線，請告訴我該用下面哪種方式：\n- 在 Claude、ChatGPT 或 Cursor 中：以 URL {mcpUrl} 新增自訂連接器，並在提示時登入。\n- 在 Claude Code 中：{command}\n- 在 Codex 中：{codex}\n- 其他地方：MCP 伺服器 {mcpUrl} 或 REST API {restUrl}，加上標頭 Authorization: Bearer {key}。參考：{docs}\n\n接著向我索取我代理商的網站，閱讀它，只問我網站上沒有的資訊，並設定：\n1. 品牌：名稱、標誌、顏色與主題、支援信箱、條款、隱私、文件與帳單連結。\n2. 應用程式、頁面與電子郵件的網域。把需要新增的每筆 DNS 記錄都給我。\n3. 團隊：邀請我指名的人。\n4. 第一個客戶工作區，以及適合它的範本。\n\n最後告訴我你設定了什麼。"
-    },
-    "setup": {
-        "title": "準備上線",
-        "progress": "{done}/{total}",
-        "done": "完成",
-        "created": "已建立工作區",
-        "credit": "已新增 {amount} 點",
-        "creditMissing": "新增點數",
-        "adminJoins": "{email} 加入",
-        "adminExpired": "{email} 的邀請已過期",
-        "adminJoined": "管理員已加入",
-        "adminMissing": "管理員加入",
-        "coworker": "已加入第一位同事",
-        "copyLink": "複製連結",
-        "resend": "重新寄送",
-        "invite": "邀請"
+        "prompt": "請透過組織 API 設定我的白牌組織 {name}。\n\n先建立連接。若您無法自行連接，請告訴我執行下列哪一項：\n- 在 Claude、ChatGPT 或 Cursor：新增 URL 為 {mcpUrl} 的自訂連接器，並依提示登入。\n- 在 Claude Code：{command}\n- 在 Codex：{codex}\n- 其他環境：MCP 伺服器 {mcpUrl} 或 REST API {restUrl}，使用標頭 Authorization: Bearer {key}。參考文件：{docs}\n\n接著向我詢問代理公司的網站，閱讀後只問網站上沒有的內容，並完成設定：\n1. 品牌：名稱、標誌、顏色和主題、支援信箱、條款、隱私權、文件和帳務連結。\n2. 應用程式、頁面和郵件的網域。給我需要新增的每一筆 DNS 記錄。\n3. 團隊：邀請我指定的人員。\n\n最後向我展示您的設定結果。"
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "尚無同事",
         "coworkers": "{count, plural, other {# 位同事}}"
     },
+    "gettingStarted": {
+        "title": "開始使用",
+        "lead": "{count, plural, other {# 個步驟}}：讓第一位客戶以您的品牌上線，然後在 Rerun 專家頁面發布檔案。",
+        "allDone": "全部完成。客戶的應用程式已套用您的品牌。",
+        "count": "{done} / {total}",
+        "progress": "已完成 {done} / {total}",
+        "done": "完成",
+        "edit": "編輯",
+        "skipped": "已略過",
+        "domainChecking": "正在檢查網域。通常幾分鐘，最長一小時。",
+        "seeProgress": "查看進度",
+        "invited": "{count, plural, other {已寄出 # 份邀請。}}",
+        "steps": {
+            "brand": {
+                "title": "新增標誌和顏色",
+                "line": "客戶在應用程式中看到您的標誌和顏色，而非我們的。",
+                "cta": "新增品牌"
+            },
+            "domain": {
+                "title": "連接網域",
+                "line": "在您自己的位址開啟客戶應用程式，例如 app.yourbrand.com。",
+                "cta": "連接網域"
+            },
+            "client": {
+                "title": "設定第一位客戶",
+                "line": "設定一個客戶工作區，查看您品牌下的效果。您的 {days} 天免費試用從這裡開始。",
+                "lineStarted": "設定一個客戶工作區，查看您品牌下的效果。",
+                "cta": "建立測試客戶",
+                "ctaStarted": "新增客戶",
+                "waitingForCard": "等待您的卡片",
+                "resume": "{name} 已儲存。新增卡片以開始試用。",
+                "addCard": "新增卡片",
+                "unmade": "{name} 已儲存，但其工作區尚未建立。",
+                "retry": "重試",
+                "live": "{name} 已就緒。",
+                "liveTrial": "{name} 已就緒。免費試用至 {date}。"
+            }
+        },
+        "ai": {
+            "title": "讓 AI 完成設定",
+            "line": "將一段提示詞貼到您的 AI 應用程式或程式代理中。它會為您新增品牌、網域和團隊。",
+            "copy": "複製提示詞",
+            "copied": "已複製。請貼到您的 AI 應用程式。",
+            "close": "關閉"
+        },
+        "video": {
+            "title": "歡迎使用 {name}",
+            "lead": "觀看客戶如何以您的品牌獲得 AI 同事。",
+            "play": "播放影片：代理公司專用的白牌 AI 代理",
+            "sound": "開啟聲音",
+            "skip": "暫時略過",
+            "start": "開始使用"
+        }
+    },
     "trialBadge": {
         "label": "試用 · {days} 天",
         "today": "今天結束",
         "tooltip": "免費試用，剩 {days, plural, other {# 天}}。{date} 前不收費。開啟帳務。"
+    },
+    "newClient": {
+        "title": "新增客戶",
+        "back": "開始使用",
+        "backToWorkspaces": "工作區",
+        "progress": "第 {step} 步，共 {total} 步：{label}",
+        "next": "下一步",
+        "previous": "返回",
+        "nothingCharged": "{days, plural, other {# 天}}內不收費",
+        "create": "建立測試客戶",
+        "createAndInvite": "建立並邀請",
+        "createOnly": "建立客戶",
+        "steps": {
+            "client": {
+                "label": "客戶",
+                "title": "此工作區給誰使用？",
+                "lineTest": "您的測試客戶。試用開始後寄出邀請。",
+                "line": "邀請透過電子郵件寄出，7 天內有效。"
+            },
+            "regions": {
+                "label": "區域",
+                "title": "在哪裡執行？",
+                "line": "其檔案存放地點及 AI 請求的去向。"
+            },
+            "ai": {
+                "label": "AI 和點數",
+                "title": "他們使用哪種 AI？",
+                "line": "選擇其同事使用的 AI 設定檔，以及初始點數。"
+            }
+        },
+        "client": {
+            "title": "客戶",
+            "logo": "標誌",
+            "logoTooLarge": "此圖片超過 {max} MB",
+            "logoType": "請使用 PNG、JPG、SVG 或 WebP 圖片",
+            "name": "客戶名稱",
+            "namePlaceholder": "Acme",
+            "nameMissing": "請為客戶填寫名稱。"
+        },
+        "invites": {
+            "label": "邀請人員（選填）",
+            "info": "每人收到以您品牌寄出的邀請，7 天內有效。測試時可邀請自己的信箱，查看客戶所見。",
+            "placeholder": "name@client.com",
+            "role": "角色",
+            "admin": {
+                "name": "管理員",
+                "line": "管理工作區並邀請人員。"
+            },
+            "member": {
+                "name": "成員",
+                "line": "與同事協作。"
+            },
+            "add": "再新增一位",
+            "remove": "移除 {email}",
+            "removeRow": "移除此列",
+            "empty": "留空則只有您的代理公司可進入。",
+            "invalid": "請輸入有效的電子郵件地址",
+            "twice": "此地址已在清單中"
+        },
+        "aiRegion": {
+            "title": "AI 區域",
+            "line": "其 AI 請求的處理地點：任何地點、僅歐盟或僅美國。",
+            "info": "其 AI 請求可傳往之處。「任何地點」開放所有模型；指定區域則僅限當地供應商。"
+        },
+        "region": {
+            "title": "區域",
+            "line": "其機器和檔案所在的國家/地區。",
+            "info": "其機器執行所在的國家/地區。我們已選擇離您最近的。"
+        },
+        "profile": {
+            "title": "AI 設定檔",
+            "line": "其同事使用的模型及各自來源。",
+            "info": "一組可套用給任何客戶的 AI 等級。每個等級執行一個模型。其同事選擇等級。您選擇模型和執行來源。若在「存取權限」中允許，其管理員也可連接自己的 Claude 或 ChatGPT 方案。",
+            "new": "新增 AI 設定檔",
+            "manage": "在「模型」中管理設定檔",
+            "created": "{name} 已就緒。可隨時在「模型」中編輯。",
+            "saved": "已儲存 {name}。"
+        },
+        "credits": {
+            "title": "初始點數",
+            "line": "從您的儲備轉入。之後可追加或收回。",
+            "reserve": "您的儲備：{credits} 點",
+            "forClient": "分給 {client}",
+            "thisClient": "此客戶",
+            "left": "儲備剩餘",
+            "none": "無",
+            "locked": "方案開始後即可使用 Rerun 點數。",
+            "lockedLine": "在此之前，其同事使用自己的 Claude 或 ChatGPT，或您的 OpenRouter 金鑰。",
+            "emptyReserve": "您的儲備已空。在「點數」中購買後分給此客戶。",
+            "noneWithCredit": "以 Rerun 點數支付的等級在有點數前不會執行。"
+        },
+        "checkout": {
+            "title": "開始白牌免費試用",
+            "subtitle": "{days, plural, other {# 天}}內不收費。首次付款前一天我們會提醒您。",
+            "trial": "免費試用",
+            "dueToday": "今日應付",
+            "dueTodayTitle": "今日應付",
+            "start": "開始免費試用",
+            "footnote": "今日不收費 · {date} 前可隨時取消",
+            "cancelAnytime": "隨時可取消",
+            "updating": "正在更新價格…",
+            "wait": "請稍候…",
+            "confirming": "付款成功。正在開通客戶…",
+            "slow": "耗時比平常長。請保持此頁面開啟：客戶會自動開啟。",
+            "failed": "付款未成功。請重試。",
+            "terms": "我代表本企業接受<terms>服務條款</terms>和<partner>白牌合作夥伴條款</partner>。",
+            "termsMissing": "請接受條款",
+            "notCharged": "未收取任何費用。請換一張卡片。",
+            "tryAgain": "重試",
+            "cardForm": {
+                "title": "無法載入卡片表單",
+                "line": "請檢查網路連線後重試。"
+            },
+            "trialUsed": {
+                "title": "此卡片已用過免費試用",
+                "line": "立即訂閱：今天支付 {amount}，{count, plural, other {# 個工作區}}立即全部開放。",
+                "subscribe": "支付 {amount} 訂閱"
+            },
+            "notCreated": {
+                "titleTrial": "試用已開始，但 {name} 未建立",
+                "title": "方案已開始，但 {name} 未建立",
+                "line": "請重試：不會重複扣款。"
+            },
+            "quoted": "「{quote}」",
+            "role": "{company} {role}",
+            "rating": "{site}：{score}（滿分 5），{count, plural, other {# 則評價}}",
+            "reviews": "{count, plural, other {# 則評價}}",
+            "dueTodayTaxed": "今日應付（含稅）",
+            "returning": "正在核對您的付款。"
+        },
+        "plan": {
+            "name": "白牌",
+            "line": "適合以自有名義向客戶銷售 AI 的任何人。",
+            "perMonth": "/月",
+            "trialPrice": "免費至 {date}，之後每月 {amount}。",
+            "trialEnd": "試用結束時",
+            "trialEndInfo": "{date} 起將就 {count, plural, other {# 個客戶工作區}}收取 {amount}，之後每月收取（稅前）。在此之前於帳務取消則不收費。",
+            "trialWorkspace": "試用包含 1 個客戶工作區。如需開放更多，請提前開始方案。",
+            "billedMonthly": "按月計費（稅前）。",
+            "workspaces": "方案中的客戶工作區",
+            "included": "已包含",
+            "brand": "白牌，使用您自己的品牌",
+            "brandInfoTitle": "哪些內容帶有您的品牌",
+            "brandInfo": "應用程式、電子郵件和每位 Coworker 上的名稱、標誌、顏色、網域和支援信箱。",
+            "clients": "每位客戶一個私有工作區",
+            "buildOnce": "建置一次，安裝到每位客戶",
+            "unlimited": "每位客戶不限 Coworkers 和使用者",
+            "access": "設定每位客戶可見的內容",
+            "accessInfoTitle": "每位客戶可見的內容",
+            "accessInfo": "完整存取、標準或僅使用。每位 Coworker 的設定可設為編輯、檢視或隱藏。",
+            "ai": "使用其 AI 方案或您的點數執行",
+            "aiInfoTitle": "誰支付 AI 費用",
+            "aiInfo": "每位客戶登入自己的 ChatGPT 或 Claude 方案，或使用您分配的點數。一個方案無法跨客戶共用。",
+            "resell": "客戶依您的定價向您付款",
+            "expert": "您的代理公司列入 Rerun 專家頁面",
+            "expertInfoTitle": "Rerun 專家頁面",
+            "expertInfo": "需要 Rerun 協助的企業在此找到您。方案開始後上線。"
+        },
+        "ready": {
+            "title": "{name} 已就緒。",
+            "alone": "目前只有您的代理公司可以開啟。",
+            "invitedOne": "{email} 已收到邀請。7 天內有效。",
+            "invited": "{count, plural, other {# 人}}已收到邀請。7 天內有效。",
+            "trial": "免費試用至 {date}。",
+            "creditFailed": "無法新增點數。請在客戶頁面新增。",
+            "copyLink": "複製邀請連結",
+            "linkCopied": "邀請連結已複製。",
+            "open": "開啟 {name}",
+            "steps": "返回開始使用",
+            "workspaces": "返回工作區"
+        },
+        "limit": {
+            "title": "試用包含 1 個客戶工作區",
+            "line": "立即付款開放全部 {count} 個：試用結束，今天收取 {amount}（稅前）。",
+            "lineShort": "立即付款開放其餘：試用結束，方案今天開始。",
+            "pay": "立即付款開放 {count} 個",
+            "payShort": "立即付款",
+            "wait": "或等待：全部 {count} 個將於 {date} 開放。",
+            "waitShort": "或等待：其餘將於 {date} 開放。",
+            "member": "團隊管理員可開放更多。"
+        },
+        "alreadyRuns": "您已在經營 {organization}。"
     }
 }

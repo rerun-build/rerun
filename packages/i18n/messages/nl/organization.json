@@ -72,42 +72,14 @@
         "ownAi": "Eigen AI · geen tegoed gegeven"
     },
     "create": {
-        "title": "Nieuwe workspace",
-        "question": "Voor wie is het?",
-        "close": "Sluiten",
-        "logo": "Logo uploaden",
-        "name": "Klant",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Maximaal {max} tekens",
-        "email": "Hun admin",
-        "emailPlaceholder": "jij@bedrijf.nl",
-        "emailInvalid": "Vul een geldig e-mailadres in",
-        "logoTooLarge": "Deze afbeelding is groter dan 8 MB",
-        "credit": "Starttegoed",
-        "noCredit": "Geen",
-        "submit": "Maken en uitnodigen",
-        "mailTo": "Aan {email}",
-        "mailTitle": "De uitnodigingsmail",
-        "done": {
-            "title": "{name} staat klaar.",
-            "description": "{email} heeft de uitnodiging. Deze link doet hetzelfde:",
-            "sent": "{email} heeft de uitnodiging.",
-            "copyLink": "Uitnodigingslink kopiëren",
-            "creditFailed": "Het tegoed kon niet worden toegevoegd. Voeg het toe vanuit de workspace.",
-            "open": "Workspace bekijken"
-        },
         "addPlace": {
             "title": "Je gebruikt je {count, plural, one {# workspace} other {# workspaces}}",
             "description": "Voeg er nu een toe: die wordt vandaag naar rato in rekening gebracht, en elke workspace krijgt de prijs van het nieuwe totaal.",
             "add": "Een workspace toevoegen voor {amount} extra per maand"
         },
-        "noCreditHint": "Geen: hun coworkers draaien op hun eigen Claude of ChatGPT.",
-        "templates": "Templates",
-        "templatesHint": "Geïnstalleerd zodra de workspace klaarstaat. Elke template is een kopie.",
         "region": "Regio",
         "regionFull": "Hier is nu geen machine vrij",
-        "regionsFull": "In geen enkele regio is nu een machine vrij",
-        "aiRegion": "AI-providers"
+        "regionsFull": "In geen enkele regio is nu een machine vrij"
     },
     "detail": {
         "open": "Openen",
@@ -645,44 +617,9 @@
         "disk": "Schijf {percent}% vol",
         "lowCredit": "{days, plural, =0 {Credits voor minder dan een dag} one {Credits voor nog # dag} other {Credits voor nog # dagen}}"
     },
-    "firstVisit": {
-        "title": "{name} gaat bijna open.",
-        "done": "Klaar",
-        "start": "Beginnen",
-        "optional": "Optioneel",
-        "steps": {
-            "brand": "Je merk instellen",
-            "domain": "Je domein koppelen",
-            "emailDomain": "E-mails versturen vanaf je domein",
-            "workspace": "Je eerste workspace maken",
-            "team": "Je team uitnodigen"
-        }
-    },
     "agentSetup": {
-        "title": "Laat je agent het instellen",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Prompt kopiëren",
-        "copied": "Gekopieerd",
         "copyFailed": "Kopiëren mislukt",
-        "show": "Prompt tonen",
-        "hide": "Prompt verbergen",
-        "prompt": "Stel mijn white-label-organisatie {name} in via de organisatie-API.\n\nMaak eerst verbinding. Als je zelf geen verbinding kunt maken, zeg me welke van deze opties ik moet volgen:\n- In Claude, ChatGPT of Cursor: voeg een aangepaste connector toe met de URL {mcpUrl} en log in wanneer daarom wordt gevraagd.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Ergens anders: de MCP-server {mcpUrl} of de REST-API {restUrl}, met de header Authorization: Bearer {key}. Referentie: {docs}\n\nVraag me daarna om de website van mijn bureau, lees die, vraag me alleen wat er niet op staat en stel in:\n1. Het merk: naam, logo, kleur en thema, supportmail, links naar de voorwaarden, privacy, documentatie en facturering.\n2. De domeinen van de app, de pagina's en de e-mails. Geef me elk DNS-record dat ik moet toevoegen.\n3. Het team: nodig de mensen uit die ik noem.\n4. Een eerste klantworkspace, met de templates die erbij passen.\n\nLaat me aan het eind zien wat je hebt ingesteld."
-    },
-    "setup": {
-        "title": "Live gaan",
-        "progress": "{done} van {total}",
-        "done": "Klaar",
-        "created": "Workspace gemaakt",
-        "credit": "{amount} credits toegevoegd",
-        "creditMissing": "Tegoed toegevoegd",
-        "adminJoins": "{email} wordt lid",
-        "adminExpired": "De uitnodiging van {email} is verlopen",
-        "adminJoined": "De admin is lid geworden",
-        "adminMissing": "De admin wordt lid",
-        "coworker": "Eerste coworker aangenomen",
-        "copyLink": "Link kopiëren",
-        "resend": "Opnieuw versturen",
-        "invite": "Uitnodigen"
+        "prompt": "Stel mijn white-labelorganisatie {name} in via de organisatie-API.\n\nMaak eerst verbinding. Lukt dat niet zelf, zeg me dan welke van deze ik moet doen:\n- In Claude, ChatGPT of Cursor: een aangepaste connector toevoegen met de URL {mcpUrl} en inloggen als daarom gevraagd wordt.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Ergens anders: de MCP-server {mcpUrl} of de REST API {restUrl}, met de header Authorization: Bearer {key}. Referentie: {docs}\n\nVraag me daarna de website van mijn bureau, lees die, vraag alleen wat er niet staat en stel in:\n1. Het merk: naam, logo, kleur en thema, supportmail, links naar voorwaarden, privacy, docs en facturatie.\n2. De domeinen van de app, de pagina's en de e-mails. Geef me elk DNS-record dat ik moet toevoegen.\n3. Het team: nodig de mensen uit die ik noem.\n\nLaat me aan het eind zien wat je hebt ingesteld."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Nog geen coworker",
         "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
+    "gettingStarted": {
+        "title": "Aan de slag",
+        "lead": "{count, plural, one {# stap} other {# stappen}}: je eerste klant live onder jouw merk, en dan je profiel op de Experts-pagina van Rerun.",
+        "allDone": "Alles is klaar. De app van je klanten draagt jouw merk.",
+        "count": "{done} van {total}",
+        "progress": "{done} van {total} klaar",
+        "done": "Klaar",
+        "edit": "Bewerken",
+        "skipped": "Overgeslagen",
+        "domainChecking": "Je domein wordt gecontroleerd. Meestal een paar minuten, tot een uur.",
+        "seeProgress": "Voortgang bekijken",
+        "invited": "{count, plural, one {# uitnodiging verstuurd.} other {# uitnodigingen verstuurd.}}",
+        "steps": {
+            "brand": {
+                "title": "Voeg je logo en kleur toe",
+                "line": "Je klanten zien jouw logo en kleur in hun app, niet die van ons.",
+                "cta": "Je merk toevoegen"
+            },
+            "domain": {
+                "title": "Koppel je domein",
+                "line": "Open de app van je klanten op je eigen adres, zoals app.yourbrand.com.",
+                "cta": "Domein koppelen"
+            },
+            "client": {
+                "title": "Stel je eerste klant in",
+                "line": "Stel één klantworkspace in en bekijk hem onder jouw merk. Daar begint je gratis proefperiode van {days} dagen.",
+                "lineStarted": "Stel één klantworkspace in en bekijk hem onder jouw merk.",
+                "cta": "Testklant aanmaken",
+                "ctaStarted": "Nieuwe klant",
+                "waitingForCard": "Wacht op je kaart",
+                "resume": "{name} is opgeslagen. Voeg je kaart toe om je proefperiode te starten.",
+                "addCard": "Kaart toevoegen",
+                "unmade": "{name} is opgeslagen, maar de workspace is nog niet aangemaakt.",
+                "retry": "Opnieuw proberen",
+                "live": "{name} staat klaar.",
+                "liveTrial": "{name} staat klaar. Gratis proefperiode tot {date}."
+            }
+        },
+        "ai": {
+            "title": "Laat je AI de installatie doen",
+            "line": "Plak één prompt in je AI-app of coding agent. Die stelt je merk, domein en team voor je in.",
+            "copy": "Prompt kopiëren",
+            "copied": "Gekopieerd. Plak hem in je AI-app.",
+            "close": "Sluiten"
+        },
+        "video": {
+            "title": "Welkom bij {name}",
+            "lead": "Bekijk hoe je klanten AI-coworkers onder jouw merk krijgen.",
+            "play": "Video afspelen: white-label AI-agents voor bureaus",
+            "sound": "Geluid aanzetten",
+            "skip": "Nu overslaan",
+            "start": "Aan de slag"
+        }
+    },
     "trialBadge": {
         "label": "Proef · {days}d",
         "today": "Loopt vandaag af",
         "tooltip": "Gratis proefperiode, nog {days, plural, one {# dag} other {# dagen}}. Vóór {date} wordt niets afgeschreven. Facturatie openen."
+    },
+    "newClient": {
+        "title": "Nieuwe klant",
+        "back": "Aan de slag",
+        "backToWorkspaces": "Workspaces",
+        "progress": "Stap {step} van {total}: {label}",
+        "next": "Volgende",
+        "previous": "Terug",
+        "nothingCharged": "{days, plural, one {# dag} other {# dagen}} niets afgeschreven",
+        "create": "Testklant aanmaken",
+        "createAndInvite": "Aanmaken en uitnodigen",
+        "createOnly": "Klant aanmaken",
+        "steps": {
+            "client": {
+                "label": "Klant",
+                "title": "Voor wie is deze workspace?",
+                "lineTest": "Je testklant. Uitnodigingen gaan de deur uit als je proefperiode start.",
+                "line": "Uitnodigingen gaan per e-mail en werken 7 dagen."
+            },
+            "regions": {
+                "label": "Regio's",
+                "title": "Waar draait hij?",
+                "line": "Waar hun bestanden blijven en waar hun AI-verzoeken heengaan."
+            },
+            "ai": {
+                "label": "AI en credits",
+                "title": "Welke AI krijgen ze?",
+                "line": "Kies het AI-profiel van hun coworkers en eventuele startcredits."
+            }
+        },
+        "client": {
+            "title": "Klant",
+            "logo": "Logo",
+            "logoTooLarge": "Deze afbeelding is groter dan {max} MB",
+            "logoType": "Gebruik PNG, JPG, SVG of WebP",
+            "name": "Klantnaam",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Geef je klant een naam."
+        },
+        "invites": {
+            "label": "Mensen uitnodigen (optioneel)",
+            "info": "Iedereen krijgt een uitnodiging van jouw merk, 7 dagen geldig. Nodig voor een test je eigen e-mail uit om te zien wat je klant ziet.",
+            "placeholder": "naam@klant.nl",
+            "role": "Rol",
+            "admin": {
+                "name": "Admin",
+                "line": "Beheert de workspace en nodigt mensen uit."
+            },
+            "member": {
+                "name": "Lid",
+                "line": "Werkt met de coworkers."
+            },
+            "add": "Nog een toevoegen",
+            "remove": "{email} verwijderen",
+            "removeRow": "Deze rij verwijderen",
+            "empty": "Laat leeg en alleen je bureau kan erin.",
+            "invalid": "Vul een geldig e-mailadres in",
+            "twice": "Dit adres staat al in de lijst"
+        },
+        "aiRegion": {
+            "title": "AI-regio",
+            "line": "Waar hun AI-verzoeken worden verwerkt: overal, alleen EU of alleen VS.",
+            "info": "Waar hun AI-verzoeken heen mogen. Overal opent elk model; een regio houdt ze bij providers daar."
+        },
+        "region": {
+            "title": "Regio",
+            "line": "Het land waarin hun machine en bestanden blijven.",
+            "info": "Het land waarin hun machine draait. We kozen het dichtstbijzijnde."
+        },
+        "profile": {
+            "title": "AI-profiel",
+            "line": "De modellen van hun coworkers en waar elk vandaan komt.",
+            "info": "Een set AI-niveaus die je aan elke klant kunt geven. Elk niveau draait één model. Hun coworkers kiezen een niveau. Jij kiest het model en de bron. Hun admin kan ook een eigen Claude- of ChatGPT-abonnement koppelen, als je dat onder Toegang toestaat.",
+            "new": "Nieuw AI-profiel",
+            "manage": "Profielen beheren in Modellen",
+            "created": "{name} staat klaar. Bewerk het altijd in Modellen.",
+            "saved": "{name} opgeslagen."
+        },
+        "credits": {
+            "title": "Startcredits",
+            "line": "Uit je reserve. Je kunt later meer geven of ze terugnemen.",
+            "reserve": "Je reserve: {credits} credits",
+            "forClient": "Voor {client}",
+            "thisClient": "deze klant",
+            "left": "Over in je reserve",
+            "none": "Geen",
+            "locked": "Rerun-credits komen beschikbaar als je abonnement start.",
+            "lockedLine": "Tot dan draaien hun coworkers op hun eigen Claude of ChatGPT, of op je OpenRouter-sleutel.",
+            "emptyReserve": "Je reserve is leeg. Koop credits bij Credits en geef er dan wat aan deze klant.",
+            "noneWithCredit": "Niveaus die met Rerun-credits worden betaald, draaien pas als er credits zijn."
+        },
+        "checkout": {
+            "title": "Start je gratis white-labelproefperiode",
+            "subtitle": "{days, plural, one {# dag} other {# dagen}} niets afgeschreven. We herinneren je de dag voor je eerste betaling.",
+            "trial": "Gratis proefperiode",
+            "dueToday": "vandaag te betalen",
+            "dueTodayTitle": "Vandaag te betalen",
+            "start": "Gratis starten",
+            "footnote": "Vandaag geen kosten · Altijd opzegbaar vóór {date}",
+            "cancelAnytime": "Altijd opzegbaar",
+            "updating": "Je prijs bijwerken…",
+            "wait": "Een moment…",
+            "confirming": "Je betaling is gelukt. We openen je klant…",
+            "slow": "Dit duurt langer dan normaal. Houd deze pagina open: je klant opent vanzelf.",
+            "failed": "De betaling is niet gelukt. Probeer het opnieuw.",
+            "terms": "Ik accepteer de <terms>Servicevoorwaarden</terms> en de <partner>White Label-partnervoorwaarden</partner> namens mijn bedrijf.",
+            "termsMissing": "Accepteer de voorwaarden",
+            "notCharged": "Er is niets afgeschreven. Probeer een andere kaart.",
+            "tryAgain": "Opnieuw proberen",
+            "cardForm": {
+                "title": "Het kaartformulier kon niet laden",
+                "line": "Controleer je verbinding en probeer het opnieuw."
+            },
+            "trialUsed": {
+                "title": "Deze kaart had al een gratis proefperiode",
+                "line": "Abonneer nu: {amount} vandaag, en {count, plural, one {alle # workspace gaat} other {alle # workspaces gaan}} meteen open.",
+                "subscribe": "Abonneren voor {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Je proefperiode loopt, maar {name} is niet aangemaakt",
+                "title": "Je abonnement loopt, maar {name} is niet aangemaakt",
+                "line": "Opnieuw: niet dubbel betaald."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} bij {company}",
+            "rating": "{site}: {score} van 5, {count, plural, one {# review} other {# reviews}}",
+            "reviews": "{count, plural, one {# review} other {# reviews}}",
+            "dueTodayTaxed": "vandaag te betalen, inclusief btw",
+            "returning": "We controleren je betaling."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Voor iedereen die AI onder eigen naam aan klanten verkoopt.",
+            "perMonth": "/maand",
+            "trialPrice": "Gratis tot {date}, daarna {amount} per maand.",
+            "trialEnd": "het einde van de proefperiode",
+            "trialEndInfo": "Op {date} schrijven we {amount} af voor {count, plural, one {# klantworkspace} other {# klantworkspaces}}, daarna elke maand, exclusief btw. Zeg eerder op via Facturatie en er wordt niets afgeschreven.",
+            "trialWorkspace": "Je proefperiode bevat 1 klantworkspace. Wil je er meer openen, start je abonnement eerder.",
+            "billedMonthly": "Per maand, excl. btw.",
+            "workspaces": "Klantworkspaces in je abonnement",
+            "included": "Inbegrepen",
+            "brand": "White label, onder je eigen merk",
+            "brandInfoTitle": "Wat jouw merk draagt",
+            "brandInfo": "Je naam, logo, kleur, domein en supportmail op de app, de e-mails en elke Coworker.",
+            "clients": "Een privé-workspace voor elke klant",
+            "buildOnce": "Eén keer bouwen, bij elke klant installeren",
+            "unlimited": "Onbeperkt Coworkers en gebruikers per klant",
+            "access": "Bepaal wat elke klant ziet",
+            "accessInfoTitle": "Wat elke klant ziet",
+            "accessInfo": "Volledig, Standaard of Alleen gebruik. Per Coworker: Bewerken, Bekijken, Verborgen.",
+            "ai": "Draait op hun AI-abonnement of jouw credits",
+            "aiInfoTitle": "Wie de AI betaalt",
+            "aiInfo": "Elke klant logt in met een eigen ChatGPT- of Claude-abonnement, of gebruikt credits die jij uitdeelt. Eén abonnement delen tussen klanten kan niet.",
+            "resell": "Je klanten betalen jou, tegen jouw prijs",
+            "expert": "Je bureau, vermeld op de Experts-pagina van Rerun",
+            "expertInfoTitle": "De Experts-pagina van Rerun",
+            "expertInfo": "Bedrijven die hulp met Rerun willen, vinden je daar. Het gaat live als je abonnement start."
+        },
+        "ready": {
+            "title": "{name} staat klaar.",
+            "alone": "Voorlopig kan alleen je bureau hem openen.",
+            "invitedOne": "{email} heeft de uitnodiging. Ze werkt 7 dagen.",
+            "invited": "{count, plural, one {# persoon heeft} other {# mensen hebben}} de uitnodiging. Ze werkt 7 dagen.",
+            "trial": "Je gratis proefperiode loopt tot {date}.",
+            "creditFailed": "De credits konden niet worden toegevoegd. Voeg ze toe op de pagina van de klant.",
+            "copyLink": "Uitnodigingslink kopiëren",
+            "linkCopied": "Uitnodigingslink gekopieerd.",
+            "open": "{name} openen",
+            "steps": "Terug naar Aan de slag",
+            "workspaces": "Terug naar Workspaces"
+        },
+        "limit": {
+            "title": "Je proefperiode bevat 1 klantworkspace",
+            "line": "Betaal nu om alle {count} te openen: je proefperiode eindigt en {amount} wordt vandaag afgeschreven, exclusief btw.",
+            "lineShort": "Betaal nu om de andere te openen: je proefperiode eindigt en je abonnement start vandaag.",
+            "pay": "Nu betalen om {count} te openen",
+            "payShort": "Nu betalen",
+            "wait": "Of wacht: alle {count} gaan open op {date}.",
+            "waitShort": "Of wacht: de andere gaan open op {date}.",
+            "member": "Een admin van je team kan er meer openen."
+        },
+        "alreadyRuns": "Je beheert al {organization}."
     }
 }

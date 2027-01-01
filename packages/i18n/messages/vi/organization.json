@@ -72,42 +72,14 @@
         "ownAi": "AI riêng · không cấp credit"
     },
     "create": {
-        "title": "Workspace mới",
-        "question": "Dành cho ai?",
-        "close": "Đóng",
-        "logo": "Tải lên logo",
-        "name": "Khách hàng",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Tối đa {max} ký tự",
-        "email": "Quản trị viên của họ",
-        "emailPlaceholder": "you@company.com",
-        "emailInvalid": "Nhập địa chỉ email hợp lệ",
-        "logoTooLarge": "Hình ảnh này lớn hơn 8 MB",
-        "credit": "Credit ban đầu",
-        "noCredit": "Không có",
-        "submit": "Tạo và mời",
-        "mailTo": "Gửi tới {email}",
-        "mailTitle": "Email mời",
-        "done": {
-            "title": "{name} đã sẵn sàng.",
-            "description": "{email} đã nhận lời mời. Liên kết này cũng có tác dụng tương tự:",
-            "sent": "{email} đã nhận lời mời.",
-            "copyLink": "Sao chép liên kết mời",
-            "creditFailed": "Không thể thêm credit. Hãy thêm từ workspace.",
-            "open": "Xem workspace"
-        },
         "addPlace": {
             "title": "Bạn đang dùng {count, plural, other {# workspace}}",
             "description": "Hãy thêm một workspace ngay: sẽ tính phí hôm nay theo tỷ lệ, và mọi workspace giữ mức giá của tổng mới.",
             "add": "Thêm một workspace với thêm {amount} mỗi tháng"
         },
-        "noCreditHint": "Không có: coworker của họ chạy bằng Claude hoặc ChatGPT của riêng họ.",
-        "templates": "Mẫu",
-        "templatesHint": "Được cài sau khi workspace thiết lập xong. Mỗi cái là một bản sao.",
         "region": "Khu vực",
         "regionFull": "Hiện không có máy trống ở đây",
-        "regionsFull": "Hiện không khu vực nào có máy trống",
-        "aiRegion": "Nhà cung cấp AI"
+        "regionsFull": "Hiện không khu vực nào có máy trống"
     },
     "detail": {
         "open": "Mở",
@@ -645,44 +617,9 @@
         "disk": "Ổ đĩa đã đầy {percent}%",
         "lowCredit": "{days, plural, =0 {Credit còn chưa đến một ngày} other {Credit còn đủ # ngày}}"
     },
-    "firstVisit": {
-        "title": "{name} sắp sẵn sàng.",
-        "done": "Xong",
-        "start": "Bắt đầu",
-        "optional": "Tùy chọn",
-        "steps": {
-            "brand": "Thiết lập thương hiệu của bạn",
-            "domain": "Kết nối tên miền của bạn",
-            "emailDomain": "Gửi email từ tên miền của bạn",
-            "workspace": "Tạo workspace đầu tiên",
-            "team": "Mời đội của bạn"
-        }
-    },
     "agentSetup": {
-        "title": "Để agent của bạn thiết lập",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Sao chép prompt",
-        "copied": "Đã sao chép",
         "copyFailed": "Không sao chép được",
-        "show": "Hiện prompt",
-        "hide": "Ẩn prompt",
-        "prompt": "Hãy thiết lập tổ chức white label {name} của tôi qua API tổ chức của nó.\n\nHãy kết nối trước. Nếu bạn không tự kết nối được, hãy cho tôi biết nên làm cách nào dưới đây:\n- Trong Claude, ChatGPT hoặc Cursor: thêm connector tùy chỉnh với URL {mcpUrl}, và đăng nhập khi được yêu cầu.\n- Trong Claude Code: {command}\n- Trong Codex: {codex}\n- Ở nơi khác: máy chủ MCP {mcpUrl} hoặc REST API {restUrl}, với header Authorization: Bearer {key}. Tham khảo: {docs}\n\nSau đó hỏi tôi website của agency, đọc nó, chỉ hỏi tôi những gì website không nói, và thiết lập:\n1. Thương hiệu: tên, logo, màu và giao diện, email hỗ trợ, liên kết điều khoản, quyền riêng tư, tài liệu và thanh toán.\n2. Các tên miền của ứng dụng, các trang và email. Đưa tôi mọi bản ghi DNS cần thêm.\n3. Nhóm: mời những người tôi nêu tên.\n4. Workspace khách hàng đầu tiên, với các template phù hợp.\n\nCuối cùng, cho tôi xem những gì bạn đã thiết lập."
-    },
-    "setup": {
-        "title": "Đưa vào hoạt động",
-        "progress": "{done} trên {total}",
-        "done": "Xong",
-        "created": "Đã tạo workspace",
-        "credit": "Đã thêm {amount} credit",
-        "creditMissing": "Đã thêm credit",
-        "adminJoins": "{email} tham gia",
-        "adminExpired": "Lời mời của {email} đã hết hạn",
-        "adminJoined": "Quản trị viên của nó đã tham gia",
-        "adminMissing": "Quản trị viên của nó tham gia",
-        "coworker": "Đã thuê coworker đầu tiên",
-        "copyLink": "Sao chép liên kết",
-        "resend": "Gửi lại",
-        "invite": "Mời"
+        "prompt": "Thiết lập tổ chức white label {name} của tôi qua API tổ chức.\n\nKết nối trước. Nếu bạn không tự kết nối được, hãy cho tôi biết cần làm việc nào:\n- Trong Claude, ChatGPT hoặc Cursor: thêm trình kết nối tùy chỉnh với URL {mcpUrl} và đăng nhập khi được hỏi.\n- Trong Claude Code: {command}\n- Trong Codex: {codex}\n- Nơi khác: máy chủ MCP {mcpUrl} hoặc REST API {restUrl}, với header Authorization: Bearer {key}. Tài liệu: {docs}\n\nSau đó hỏi tôi trang web của agency, đọc nó, chỉ hỏi tôi những gì trang không nêu, rồi thiết lập:\n1. Thương hiệu: tên, logo, màu và giao diện, email hỗ trợ, liên kết điều khoản, quyền riêng tư, tài liệu và thanh toán.\n2. Tên miền của ứng dụng, trang và email. Đưa tôi mọi bản ghi DNS cần thêm.\n3. Nhóm: mời những người tôi nêu tên.\n\nCuối cùng cho tôi xem những gì bạn đã đặt."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Chưa có coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "gettingStarted": {
+        "title": "Bắt đầu",
+        "lead": "{count, plural, other {# bước}}: khách hàng đầu tiên hoạt động dưới thương hiệu của bạn, rồi hồ sơ trên trang Experts của Rerun.",
+        "allDone": "Xong cả rồi. Ứng dụng của khách hàng mang thương hiệu của bạn.",
+        "count": "{done}/{total}",
+        "progress": "Đã xong {done}/{total}",
+        "done": "Xong",
+        "edit": "Sửa",
+        "skipped": "Đã bỏ qua",
+        "domainChecking": "Đang kiểm tra tên miền. Thường vài phút, tối đa một giờ.",
+        "seeProgress": "Xem tiến độ",
+        "invited": "{count, plural, other {Đã gửi # lời mời.}}",
+        "steps": {
+            "brand": {
+                "title": "Thêm logo và màu",
+                "line": "Khách hàng thấy logo và màu của bạn trong ứng dụng, không phải của chúng tôi.",
+                "cta": "Thêm thương hiệu"
+            },
+            "domain": {
+                "title": "Kết nối tên miền",
+                "line": "Mở ứng dụng của khách hàng trên địa chỉ của bạn, ví dụ app.yourbrand.com.",
+                "cta": "Kết nối tên miền"
+            },
+            "client": {
+                "title": "Thiết lập khách hàng đầu tiên",
+                "line": "Thiết lập một workspace khách hàng và xem nó dưới thương hiệu của bạn. Bản dùng thử miễn phí {days} ngày bắt đầu từ đó.",
+                "lineStarted": "Thiết lập một workspace khách hàng và xem nó dưới thương hiệu của bạn.",
+                "cta": "Tạo khách hàng thử nghiệm",
+                "ctaStarted": "Khách hàng mới",
+                "waitingForCard": "Đang chờ thẻ của bạn",
+                "resume": "Đã lưu {name}. Thêm thẻ để bắt đầu dùng thử.",
+                "addCard": "Thêm thẻ",
+                "unmade": "Đã lưu {name}, nhưng workspace chưa được tạo.",
+                "retry": "Thử lại",
+                "live": "{name} đã sẵn sàng.",
+                "liveTrial": "{name} đã sẵn sàng. Dùng thử miễn phí đến {date}."
+            }
+        },
+        "ai": {
+            "title": "Để AI thiết lập giúp",
+            "line": "Dán một prompt vào ứng dụng AI hoặc agent lập trình. Nó thêm thương hiệu, tên miền và nhóm giúp bạn.",
+            "copy": "Sao chép prompt",
+            "copied": "Đã sao chép. Dán vào ứng dụng AI của bạn.",
+            "close": "Đóng"
+        },
+        "video": {
+            "title": "Chào mừng đến với {name}",
+            "lead": "Xem khách hàng dùng coworker AI dưới thương hiệu của bạn ra sao.",
+            "play": "Phát video: AI agent white label cho agency",
+            "sound": "Bật âm thanh",
+            "skip": "Tạm bỏ qua",
+            "start": "Bắt đầu"
+        }
+    },
     "trialBadge": {
         "label": "Dùng thử · {days} ngày",
         "today": "Kết thúc hôm nay",
         "tooltip": "Dùng thử miễn phí, còn {days, plural, other {# ngày}}. Không tính phí trước {date}. Mở Thanh toán."
+    },
+    "newClient": {
+        "title": "Khách hàng mới",
+        "back": "Bắt đầu",
+        "backToWorkspaces": "Workspace",
+        "progress": "Bước {step}/{total}: {label}",
+        "next": "Tiếp",
+        "previous": "Quay lại",
+        "nothingCharged": "Không tính phí trong {days, plural, other {# ngày}}",
+        "create": "Tạo khách hàng thử nghiệm",
+        "createAndInvite": "Tạo và mời",
+        "createOnly": "Tạo khách hàng",
+        "steps": {
+            "client": {
+                "label": "Khách hàng",
+                "title": "Workspace này dành cho ai?",
+                "lineTest": "Khách hàng thử nghiệm của bạn. Lời mời được gửi khi dùng thử bắt đầu.",
+                "line": "Lời mời gửi qua email và có hiệu lực 7 ngày."
+            },
+            "regions": {
+                "label": "Khu vực",
+                "title": "Chạy ở đâu?",
+                "line": "Nơi tệp được lưu và nơi yêu cầu AI được gửi đến."
+            },
+            "ai": {
+                "label": "AI và credit",
+                "title": "Họ dùng AI nào?",
+                "line": "Chọn hồ sơ AI cho coworker và số credit ban đầu."
+            }
+        },
+        "client": {
+            "title": "Khách hàng",
+            "logo": "Logo",
+            "logoTooLarge": "Ảnh này lớn hơn {max} MB",
+            "logoType": "Dùng ảnh PNG, JPG, SVG hoặc WebP",
+            "name": "Tên khách hàng",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Đặt tên cho khách hàng."
+        },
+        "invites": {
+            "label": "Mời người (không bắt buộc)",
+            "info": "Mỗi người nhận lời mời từ thương hiệu của bạn, hiệu lực 7 ngày. Để thử, mời email của chính bạn để xem khách hàng thấy gì.",
+            "placeholder": "name@client.com",
+            "role": "Vai trò",
+            "admin": {
+                "name": "Quản trị viên",
+                "line": "Vận hành workspace và mời người."
+            },
+            "member": {
+                "name": "Thành viên",
+                "line": "Làm việc với các coworker."
+            },
+            "add": "Thêm người nữa",
+            "remove": "Xóa {email}",
+            "removeRow": "Xóa dòng này",
+            "empty": "Để trống thì chỉ agency của bạn vào được.",
+            "invalid": "Nhập địa chỉ email hợp lệ",
+            "twice": "Địa chỉ này đã có trong danh sách"
+        },
+        "aiRegion": {
+            "title": "Khu vực AI",
+            "line": "Nơi xử lý yêu cầu AI: mọi nơi, chỉ EU hoặc chỉ Hoa Kỳ.",
+            "info": "Nơi yêu cầu AI được gửi. Mọi nơi mở tất cả model; chọn khu vực thì chỉ dùng nhà cung cấp ở đó."
+        },
+        "region": {
+            "title": "Khu vực",
+            "line": "Quốc gia đặt máy và tệp của họ.",
+            "info": "Quốc gia đặt máy. Chúng tôi đã chọn nơi gần bạn nhất."
+        },
+        "profile": {
+            "title": "Hồ sơ AI",
+            "line": "Model coworker dùng và nguồn của từng model.",
+            "info": "Bộ cấp độ AI bạn gán được cho bất kỳ khách hàng nào. Mỗi cấp chạy một model. Coworker chọn cấp độ. Bạn chọn model và nguồn chạy nó. Quản trị viên của họ cũng có thể kết nối gói Claude hoặc ChatGPT riêng, nếu bạn cho phép trong Quyền truy cập.",
+            "new": "Hồ sơ AI mới",
+            "manage": "Quản lý hồ sơ trong Model",
+            "created": "{name} đã sẵn sàng. Sửa bất cứ lúc nào trong Model.",
+            "saved": "Đã lưu {name}."
+        },
+        "credits": {
+            "title": "Credit ban đầu",
+            "line": "Chuyển từ khoản dự trữ. Bạn có thể thêm hoặc thu hồi sau.",
+            "reserve": "Khoản dự trữ của bạn: {credits} credit",
+            "forClient": "Cho {client}",
+            "thisClient": "khách hàng này",
+            "left": "Còn lại trong khoản dự trữ",
+            "none": "Không có",
+            "locked": "Credit Rerun mở khi gói bắt đầu.",
+            "lockedLine": "Trước đó, coworker chạy bằng Claude hoặc ChatGPT riêng, hoặc khóa OpenRouter của bạn.",
+            "emptyReserve": "Khoản dự trữ đã hết. Mua credit trong mục Credit, rồi cấp cho khách hàng này.",
+            "noneWithCredit": "Cấp độ trả bằng credit Rerun không chạy cho đến khi họ có credit."
+        },
+        "checkout": {
+            "title": "Bắt đầu dùng thử white label miễn phí",
+            "subtitle": "Không tính phí trong {days, plural, other {# ngày}}. Chúng tôi nhắc bạn một ngày trước lần thanh toán đầu tiên.",
+            "trial": "Dùng thử miễn phí",
+            "dueToday": "phải trả hôm nay",
+            "dueTodayTitle": "Phải trả hôm nay",
+            "start": "Bắt đầu dùng thử miễn phí",
+            "footnote": "Hôm nay không tính phí · Hủy bất cứ lúc nào trước {date}",
+            "cancelAnytime": "Hủy bất cứ lúc nào",
+            "updating": "Đang cập nhật giá…",
+            "wait": "Chờ một chút…",
+            "confirming": "Thanh toán thành công. Chúng tôi đang mở khách hàng của bạn…",
+            "slow": "Lâu hơn bình thường. Hãy giữ trang này mở: khách hàng sẽ tự mở.",
+            "failed": "Thanh toán không thành công. Thử lại.",
+            "terms": "Tôi thay mặt doanh nghiệp của mình chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner>.",
+            "termsMissing": "Hãy chấp nhận điều khoản",
+            "notCharged": "Không tính phí gì. Thử thẻ khác.",
+            "tryAgain": "Thử lại",
+            "cardForm": {
+                "title": "Không tải được biểu mẫu thẻ",
+                "line": "Kiểm tra kết nối rồi thử lại."
+            },
+            "trialUsed": {
+                "title": "Thẻ này đã dùng thử miễn phí",
+                "line": "Đăng ký ngay: {amount} hôm nay, và {count, plural, other {# workspace mở}} cùng lúc.",
+                "subscribe": "Đăng ký với {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Đã bắt đầu dùng thử, nhưng chưa tạo được {name}",
+                "title": "Gói đã bật, nhưng chưa tạo được {name}",
+                "line": "Thử lại: bạn sẽ không bị trả hai lần."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} tại {company}",
+            "rating": "{site}: {score} trên 5, {count, plural, other {# đánh giá}}",
+            "reviews": "{count, plural, other {# đánh giá}}",
+            "dueTodayTaxed": "phải trả hôm nay, gồm thuế",
+            "returning": "Đang kiểm tra thanh toán."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Cho bất kỳ ai bán AI cho khách hàng dưới tên riêng.",
+            "perMonth": "/tháng",
+            "trialPrice": "Miễn phí đến {date}, sau đó {amount} mỗi tháng.",
+            "trialEnd": "khi hết dùng thử",
+            "trialEndInfo": "Ngày {date} chúng tôi tính {amount} cho {count, plural, other {# workspace khách hàng}}, rồi hằng tháng, chưa gồm thuế. Hủy trong mục Thanh toán trước đó thì không tính phí.",
+            "trialWorkspace": "Bản dùng thử gồm 1 workspace khách hàng. Muốn mở thêm, hãy bắt đầu gói sớm.",
+            "billedMonthly": "Tính phí hằng tháng, chưa gồm thuế.",
+            "workspaces": "Workspace khách hàng trong gói",
+            "included": "Đã gồm",
+            "brand": "White label, dưới thương hiệu của bạn",
+            "brandInfoTitle": "Những gì mang thương hiệu của bạn",
+            "brandInfo": "Tên, logo, màu, tên miền và email hỗ trợ của bạn trên ứng dụng, email và mọi coworker.",
+            "clients": "Workspace riêng cho mỗi khách hàng",
+            "buildOnce": "Xây một lần, cài cho mọi khách hàng",
+            "unlimited": "Không giới hạn coworker và người dùng mỗi khách hàng",
+            "access": "Đặt mỗi khách hàng thấy gì",
+            "accessInfoTitle": "Mỗi khách hàng thấy gì",
+            "accessInfo": "Toàn quyền, Tiêu chuẩn hoặc Chỉ dùng. Đặt thiết lập mỗi coworker là Sửa, Xem hoặc Ẩn.",
+            "ai": "Chạy bằng gói AI của họ hoặc credit của bạn",
+            "aiInfoTitle": "Ai trả cho AI",
+            "aiInfo": "Mỗi khách hàng đăng nhập bằng gói ChatGPT hoặc Claude riêng, hoặc dùng credit bạn cấp. Không thể dùng chung một gói cho nhiều khách hàng.",
+            "resell": "Khách hàng trả cho bạn, theo giá của bạn",
+            "expert": "Agency của bạn, được liệt kê trên trang Experts của Rerun",
+            "expertInfoTitle": "Trang Experts của Rerun",
+            "expertInfo": "Doanh nghiệp cần giúp về Rerun tìm thấy bạn ở đó. Hồ sơ hiện khi gói bắt đầu."
+        },
+        "ready": {
+            "title": "{name} đã sẵn sàng.",
+            "alone": "Hiện chỉ agency của bạn mở được.",
+            "invitedOne": "{email} đã nhận lời mời. Hiệu lực 7 ngày.",
+            "invited": "{count, plural, other {# người đã nhận}} lời mời. Hiệu lực 7 ngày.",
+            "trial": "Bản dùng thử miễn phí kéo dài đến {date}.",
+            "creditFailed": "Không thêm được credit. Hãy thêm từ trang của khách hàng.",
+            "copyLink": "Sao chép liên kết mời",
+            "linkCopied": "Đã sao chép liên kết mời.",
+            "open": "Mở {name}",
+            "steps": "Về mục Bắt đầu",
+            "workspaces": "Về Workspace"
+        },
+        "limit": {
+            "title": "Bản dùng thử gồm 1 workspace khách hàng",
+            "line": "Trả ngay để mở cả {count}: dùng thử kết thúc và {amount} được tính hôm nay, chưa gồm thuế.",
+            "lineShort": "Trả ngay để mở các workspace còn lại: dùng thử kết thúc và gói bắt đầu hôm nay.",
+            "pay": "Trả ngay để mở {count}",
+            "payShort": "Trả ngay",
+            "wait": "Hoặc chờ: cả {count} sẽ mở vào {date}.",
+            "waitShort": "Hoặc chờ: các workspace còn lại mở vào {date}.",
+            "member": "Quản trị viên của nhóm có thể mở thêm."
+        },
+        "alreadyRuns": "Bạn đã vận hành {organization}."
     }
 }

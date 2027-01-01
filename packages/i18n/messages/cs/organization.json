@@ -72,42 +72,14 @@
         "ownAi": "Vlastní AI · bez přiděleného kreditu"
     },
     "create": {
-        "title": "Nový pracovní prostor",
-        "question": "Pro koho je?",
-        "close": "Zavřít",
-        "logo": "Nahrát logo",
-        "name": "Klient",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Nejvýše {max} znaků",
-        "email": "Jejich správce",
-        "emailPlaceholder": "ty@firma.cz",
-        "emailInvalid": "Zadej platnou e-mailovou adresu",
-        "logoTooLarge": "Tento obrázek je větší než 8 MB",
-        "credit": "Počáteční kredit",
-        "noCredit": "Žádný",
-        "submit": "Vytvořit a pozvat",
-        "mailTo": "Komu: {email}",
-        "mailTitle": "E-mail s pozvánkou",
-        "done": {
-            "title": "{name}: vše je připraveno.",
-            "description": "Na adresu {email} odešla pozvánka. Tento odkaz udělá totéž:",
-            "sent": "Na adresu {email} odešla pozvánka.",
-            "copyLink": "Kopírovat odkaz s pozvánkou",
-            "creditFailed": "Kredit se nepodařilo přidat. Přidej ho z pracovního prostoru.",
-            "open": "Zobrazit pracovní prostor"
-        },
         "addPlace": {
             "title": "Využíváš {count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}",
             "description": "Přidej další: platí se hned, poměrně, a každý pracovní prostor bude za cenu podle nového počtu.",
             "add": "Přidat pracovní prostor za {amount} měsíčně navíc"
         },
-        "noCreditHint": "Žádný: jejich kolegové běží na jejich vlastním Claude nebo ChatGPT.",
-        "templates": "Šablony",
-        "templatesHint": "Nainstalují se, až bude pracovní prostor nastavený. Každá je kopie.",
         "region": "Region",
         "regionFull": "Teď tu není volný žádný stroj",
-        "regionsFull": "V žádném regionu teď není volný stroj",
-        "aiRegion": "Poskytovatelé AI"
+        "regionsFull": "V žádném regionu teď není volný stroj"
     },
     "detail": {
         "open": "Otevřít",
@@ -645,44 +617,9 @@
         "disk": "Disk plný z {percent} %",
         "lowCredit": "{days, plural, =0 {Kredity na méně než den} one {Kredity na další # den} few {Kredity na další # dny} many {Kredity na další # dne} other {Kredity na dalších # dní}}"
     },
-    "firstVisit": {
-        "title": "{name}: skoro otevřeno.",
-        "done": "Hotovo",
-        "start": "Začít",
-        "optional": "Nepovinné",
-        "steps": {
-            "brand": "Nastav svou značku",
-            "domain": "Připoj svou doménu",
-            "emailDomain": "Posílej e-maily z vlastní domény",
-            "workspace": "Vytvoř první pracovní prostor",
-            "team": "Pozvi svůj tým"
-        }
-    },
     "agentSetup": {
-        "title": "Nech to nastavit agenta",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Kopírovat prompt",
-        "copied": "Zkopírováno",
         "copyFailed": "Kopírování selhalo",
-        "show": "Zobrazit prompt",
-        "hide": "Skrýt prompt",
-        "prompt": "Nastav mou white label organizaci {name} přes její organizační API.\n\nNejdřív se připoj. Pokud to nejde samo, řekni mi, co z tohohle mám udělat:\n- V Claude, ChatGPT nebo Cursor: přidej vlastní konektor s adresou {mcpUrl} a přihlas se, až budeš vyzván.\n- V Claude Code: {command}\n- V Codex: {codex}\n- Kdekoli jinde: server MCP {mcpUrl} nebo REST API {restUrl} s hlavičkou Authorization: Bearer {key}. Dokumentace: {docs}\n\nPak si ode mě vyžádej web mé agentury, přečti ho, zeptej se jen na to, co na něm není, a nastav:\n1. Značku: název, logo, barvu a motiv, e-mail podpory, podmínky, soukromí a odkazy na dokumentaci a fakturaci.\n2. Domény aplikace, stránek a e-mailů. Dej mi všechny záznamy DNS, které mám přidat.\n3. Tým: pozvi lidi, které jmenuji.\n4. První pracovní prostor klienta se šablonami, které se k němu hodí.\n\nNa konci mi ukaž, co je nastavené."
-    },
-    "setup": {
-        "title": "Spuštění",
-        "progress": "{done} z {total}",
-        "done": "Hotovo",
-        "created": "Pracovní prostor vytvořen",
-        "credit": "Přidáno {amount} kreditů",
-        "creditMissing": "Kredit přidán",
-        "adminJoins": "{email} se připojí",
-        "adminExpired": "Pozvánka pro {email} vypršela",
-        "adminJoined": "Správce se připojil",
-        "adminMissing": "Připojí se správce",
-        "coworker": "První kolega přijat",
-        "copyLink": "Kopírovat odkaz",
-        "resend": "Poslat znovu",
-        "invite": "Pozvat"
+        "prompt": "Nastav mou white label organizaci {name} přes její API organizace.\n\nNejdřív se připoj. Pokud se nemůžeš připojit sám od sebe, řekni mi, co z toho mám udělat:\n- V Claude, ChatGPT nebo Cursor: přidej vlastní konektor s URL {mcpUrl} a po výzvě se přihlas.\n- V Claude Code: {command}\n- V Codex: {codex}\n- Kdekoli jinde: server MCP {mcpUrl} nebo REST API {restUrl} s hlavičkou Authorization: Bearer {key}. Dokumentace: {docs}\n\nPak se mě zeptej na web mé agentury, přečti ho, ptej se jen na to, co na něm chybí, a nastav:\n1. Značku: název, logo, barvu a motiv, e-mail podpory, odkazy na podmínky, soukromí, dokumentaci a fakturaci.\n2. Domény aplikace, stránek a e-mailů. Dej mi všechny DNS záznamy k přidání.\n3. Tým: pozvi lidi, které jmenuji.\n\nNa konci mi ukaž, co je nastavené."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Zatím žádný kolega",
         "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}"
     },
+    "gettingStarted": {
+        "title": "Začínáme",
+        "lead": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}: první klient živě pod tvou značkou a potom profil na stránce expertů Rerun.",
+        "allDone": "Vše je hotové. Aplikace klientů nese tvou značku.",
+        "count": "{done} z {total}",
+        "progress": "Hotovo {done} z {total}",
+        "done": "Hotovo",
+        "edit": "Upravit",
+        "skipped": "Přeskočeno",
+        "domainChecking": "Kontrolujeme doménu. Obvykle pár minut, nejvýš hodina.",
+        "seeProgress": "Zobrazit postup",
+        "invited": "{count, plural, one {# pozvánka odeslána.} few {# pozvánky odeslány.} many {# pozvánky odesláno.} other {# pozvánek odesláno.}}",
+        "steps": {
+            "brand": {
+                "title": "Přidej logo a barvu",
+                "line": "Klienti vidí v aplikaci tvé logo a barvu, ne naše.",
+                "cta": "Přidat značku"
+            },
+            "domain": {
+                "title": "Připoj doménu",
+                "line": "Otevírej aplikaci klientů na vlastní adrese, třeba app.yourbrand.com.",
+                "cta": "Připojit doménu"
+            },
+            "client": {
+                "title": "Nastav prvního klienta",
+                "line": "Nastav jeden pracovní prostor klienta a prohlédni si ho pod svou značkou. Tam začne {days}denní zkušební období.",
+                "lineStarted": "Nastav jeden pracovní prostor klienta a prohlédni si ho pod svou značkou.",
+                "cta": "Vytvořit testovacího klienta",
+                "ctaStarted": "Nový klient",
+                "waitingForCard": "Čeká na tvou kartu",
+                "resume": "Uloženo: {name}. Přidej kartu a začni zkušební období.",
+                "addCard": "Přidat kartu",
+                "unmade": "Uloženo: {name}, ale pracovní prostor zatím není vytvořený.",
+                "retry": "Zkusit znovu",
+                "live": "{name}: hotovo.",
+                "liveTrial": "{name}: hotovo. Zkušební období zdarma do {date}."
+            }
+        },
+        "ai": {
+            "title": "Nastavení nech na AI",
+            "line": "Vlož jeden prompt do aplikace AI či programovacího agenta. Přidá za tebe značku, doménu i tým.",
+            "copy": "Zkopírovat prompt",
+            "copied": "Zkopírováno. Vlož do aplikace AI.",
+            "close": "Zavřít"
+        },
+        "video": {
+            "title": "Vítej v {name}",
+            "lead": "Podívej se, jak klienti získají kolegy AI pod tvou značkou.",
+            "play": "Přehrát video: White label AI agents for agencies",
+            "sound": "Zapnout zvuk",
+            "skip": "Zatím přeskočit",
+            "start": "Začínáme"
+        }
+    },
     "trialBadge": {
         "label": "Zkušební · {days} d",
         "today": "Končí dnes",
         "tooltip": "Zkušební období zdarma, {days, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}. Před {date} nic nestrhneme. Otevřít Fakturaci."
+    },
+    "newClient": {
+        "title": "Nový klient",
+        "back": "Začínáme",
+        "backToWorkspaces": "Pracovní prostory",
+        "progress": "Krok {step} z {total}: {label}",
+        "next": "Další",
+        "previous": "Zpět",
+        "nothingCharged": "Nic nestrhneme {days, plural, one {# den} few {# dny} many {# dne} other {# dní}}",
+        "create": "Vytvořit testovacího klienta",
+        "createAndInvite": "Vytvořit a pozvat",
+        "createOnly": "Vytvořit klienta",
+        "steps": {
+            "client": {
+                "label": "Klient",
+                "title": "Pro koho je tento pracovní prostor?",
+                "lineTest": "Tvůj testovací klient. Pozvánky odejdou, až začne zkušební období.",
+                "line": "Pozvánky odejdou e-mailem a platí 7 dní."
+            },
+            "regions": {
+                "label": "Regiony",
+                "title": "Kde poběží?",
+                "line": "Kde zůstávají soubory a kam jdou požadavky na AI."
+            },
+            "ai": {
+                "label": "AI a kredity",
+                "title": "Jakou AI dostanou?",
+                "line": "Vyber profil AI pro jejich kolegy a případně kredity na začátek."
+            }
+        },
+        "client": {
+            "title": "Klient",
+            "logo": "Logo",
+            "logoTooLarge": "Obrázek je větší než {max} MB",
+            "logoType": "Použij obrázek PNG, JPG, SVG nebo WebP",
+            "name": "Název klienta",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Zadej název klienta."
+        },
+        "invites": {
+            "label": "Pozvat lidi (volitelné)",
+            "info": "Každý dostane pozvánku od tvé značky platnou 7 dní. Na zkoušku pozvi vlastní e-mail a uvidíš, co vidí klient.",
+            "placeholder": "jmeno@klient.com",
+            "role": "Role",
+            "admin": {
+                "name": "Správce",
+                "line": "Spravuje pracovní prostor a zve lidi."
+            },
+            "member": {
+                "name": "Člen",
+                "line": "Pracuje s kolegy."
+            },
+            "add": "Přidat dalšího",
+            "remove": "Odebrat {email}",
+            "removeRow": "Odebrat tento řádek",
+            "empty": "Nech prázdné a dovnitř se dostane jen tvoje agentura.",
+            "invalid": "Zadej platnou e-mailovou adresu",
+            "twice": "Tato adresa už v seznamu je"
+        },
+        "aiRegion": {
+            "title": "Region AI",
+            "line": "Kde se zpracovávají požadavky na AI: kdekoli, jen EU nebo jen USA.",
+            "info": "Kam mohou jít požadavky na AI. Kdekoli otevírá všechny modely, region je nechá u tamních poskytovatelů."
+        },
+        "region": {
+            "title": "Region",
+            "line": "Země, kde zůstávají stroj a soubory.",
+            "info": "Země, kde stroj běží. Vybrali jsme tu nejbližší."
+        },
+        "profile": {
+            "title": "Profil AI",
+            "line": "Modely, na kterých běží jejich kolegové, a odkud se berou.",
+            "info": "Sada úrovní AI, kterou můžeš dát kterémukoli klientovi. Každá úroveň běží na jednom modelu. Kolegové si vyberou úroveň. Ty vybíráš model a zdroj, který ho pohání. Jejich správce si může připojit i vlastní předplatné Claude nebo ChatGPT, pokud to povolíš v Přístupu.",
+            "new": "Nový profil AI",
+            "manage": "Spravovat profily v Modelech",
+            "created": "{name}: hotovo. Upravíš ho kdykoli v Modelech.",
+            "saved": "Uloženo: {name}."
+        },
+        "credits": {
+            "title": "Kredity na začátek",
+            "line": "Přesunou se z tvé rezervy. Později můžeš přidat další nebo je vzít zpět.",
+            "reserve": "Tvoje rezerva: {credits} kreditů",
+            "forClient": "Pro: {client}",
+            "thisClient": "tento klient",
+            "left": "Zbyde v rezervě",
+            "none": "Žádné",
+            "locked": "Kredity Rerun se otevřou se spuštěním tarifu.",
+            "lockedLine": "Do té doby jejich kolegové běží na vlastním Claude nebo ChatGPT, případně na tvém klíči OpenRouter.",
+            "emptyReserve": "Rezerva je prázdná. Kup kredity v Kreditech a pak je přiděl tomuto klientovi.",
+            "noneWithCredit": "Úrovně placené kredity Rerun nepoběží, dokud nemají kredity."
+        },
+        "checkout": {
+            "title": "Začni zkušební období white label",
+            "subtitle": "Nic nestrhneme {days, plural, one {# den} few {# dny} many {# dne} other {# dní}}. Den před první platbou ti to připomeneme.",
+            "trial": "Zkušební období",
+            "dueToday": "k úhradě dnes",
+            "dueTodayTitle": "K úhradě dnes",
+            "start": "Vyzkoušet zdarma",
+            "footnote": "Dnes nic neplatíš · Zrušíš kdykoli před {date}",
+            "cancelAnytime": "Zrušíš kdykoli",
+            "updating": "Aktualizuje se cena…",
+            "wait": "Okamžik…",
+            "confirming": "Platba prošla. Otevíráme tvého klienta…",
+            "slow": "Trvá to déle než obvykle. Nech stránku otevřenou: klient se otevře sám.",
+            "failed": "Platba neprošla. Zkus to znovu.",
+            "terms": "Za svou firmu přijímám <terms>Podmínky služby</terms> a <partner>Podmínky white label partnera</partner>.",
+            "termsMissing": "Přijmi podmínky",
+            "notCharged": "Nic nebylo strženo. Zkus jinou kartu.",
+            "tryAgain": "Zkusit znovu",
+            "cardForm": {
+                "title": "Formulář karty se nepodařilo načíst",
+                "line": "Zkontroluj připojení a zkus to znovu."
+            },
+            "trialUsed": {
+                "title": "Tato karta už zkušební období měla",
+                "line": "Předplať si hned: dnes {amount} a {count, plural, one {# pracovní prostor se otevře} few {všechny # prostory se otevřou} many {# prostoru se otevře} other {všech # prostorů se otevře}} naráz.",
+                "subscribe": "Předplatit za {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Zkušební období běží, ale {name} se nevytvořil",
+                "title": "Tarif běží, ale {name} se nevytvořil",
+                "line": "Zkus to znovu: nezaplatíš dvakrát."
+            },
+            "quoted": "„{quote}“",
+            "role": "{role}, {company}",
+            "rating": "{site}: {score} z 5, {count, plural, one {# recenze} few {# recenze} many {# recenze} other {# recenzí}}",
+            "reviews": "{count, plural, one {# recenze} few {# recenze} many {# recenze} other {# recenzí}}",
+            "dueTodayTaxed": "k úhradě dnes včetně daní",
+            "returning": "Ověřujeme tvou platbu."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Pro každého, kdo prodává AI klientům pod vlastním jménem.",
+            "perMonth": "/měs.",
+            "trialPrice": "Zdarma do {date}, potom {amount} měsíčně.",
+            "trialEnd": "konce zkušebního období",
+            "trialEndInfo": "{date} strhneme {amount} za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}} a pak každý měsíc, bez daně. Když to předtím zrušíš ve Fakturaci, nic nestrhneme.",
+            "trialWorkspace": "Zkušební období zahrnuje 1 pracovní prostor klienta. Pro další spusť tarif dřív.",
+            "billedMonthly": "Účtováno měsíčně, bez daně.",
+            "workspaces": "Pracovní prostory klientů v tarifu",
+            "included": "V ceně",
+            "brand": "White label pod tvou značkou",
+            "brandInfoTitle": "Co nese tvou značku",
+            "brandInfo": "Tvůj název, logo, barva, doména a e-mail podpory v aplikaci, v e-mailech a u každého kolegy.",
+            "clients": "Soukromý pracovní prostor pro každého klienta",
+            "buildOnce": "Vytvoř jednou, instaluj každému klientovi",
+            "unlimited": "Neomezený počet kolegů a uživatelů na klienta",
+            "access": "Nastav, co vidí každý klient",
+            "accessInfoTitle": "Co vidí každý klient",
+            "accessInfo": "Plný, standardní nebo jen používání. Nastavení každého kolegy lze upravovat, jen zobrazit nebo skrýt.",
+            "ai": "Běží na jejich předplatném AI nebo tvých kreditech",
+            "aiInfoTitle": "Kdo platí za AI",
+            "aiInfo": "Každý klient se přihlásí vlastním předplatným ChatGPT nebo Claude, nebo používá kredity, které rozdáš. Jedno předplatné nelze sdílet mezi klienty.",
+            "resell": "Klienti platí tobě za tvoji cenu",
+            "expert": "Tvoje agentura na stránce expertů Rerun",
+            "expertInfoTitle": "Stránka expertů Rerun",
+            "expertInfo": "Najdou tě tam firmy, které chtějí s Rerun pomoct. Zveřejní se, až začne tarif."
+        },
+        "ready": {
+            "title": "{name}: hotovo.",
+            "alone": "Zatím ho může otevřít jen tvoje agentura.",
+            "invitedOne": "{email} má pozvánku. Platí 7 dní.",
+            "invited": "{count, plural, one {# člověk má} few {# lidé mají} many {# člověka má} other {# lidí má}} pozvánku. Platí 7 dní.",
+            "trial": "Zkušební období zdarma trvá do {date}.",
+            "creditFailed": "Kredity se nepodařilo přidat. Přidej je na stránce klienta.",
+            "copyLink": "Zkopírovat odkaz pozvánky",
+            "linkCopied": "Odkaz pozvánky zkopírován.",
+            "open": "Otevřít {name}",
+            "steps": "Zpět na Začínáme",
+            "workspaces": "Zpět na pracovní prostory"
+        },
+        "limit": {
+            "title": "Zkouška zahrnuje 1 prostor",
+            "line": "Zaplať teď a otevři všechny ({count}): zkušební období skončí a dnes se strhne {amount} bez daně.",
+            "lineShort": "Zaplať teď a otevři ostatní: zkušební období skončí a tarif začne dnes.",
+            "pay": "Zaplatit a otevřít {count}",
+            "payShort": "Zaplatit hned",
+            "wait": "Nebo počkej: {date} se otevřou všechny ({count}).",
+            "waitShort": "Nebo počkej: ostatní se otevřou {date}.",
+            "member": "Další může otevřít správce týmu."
+        },
+        "alreadyRuns": "Už spravuješ {organization}."
     }
 }

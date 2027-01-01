@@ -72,42 +72,14 @@
         "ownAi": "AI sendiri · tanpa kredit"
     },
     "create": {
-        "title": "Workspace baru",
-        "question": "Untuk siapa?",
-        "close": "Tutup",
-        "logo": "Unggah logo",
-        "name": "Klien",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Maksimal {max} karakter",
-        "email": "Admin mereka",
-        "emailPlaceholder": "anda@perusahaan.com",
-        "emailInvalid": "Masukkan alamat email yang valid",
-        "logoTooLarge": "Gambar ini lebih dari 8 MB",
-        "credit": "Kredit awal",
-        "noCredit": "Tidak ada",
-        "submit": "Buat dan undang",
-        "mailTo": "Ke {email}",
-        "mailTitle": "Email undangan",
-        "done": {
-            "title": "{name} sudah siap.",
-            "description": "{email} sudah menerima undangan. Link ini sama:",
-            "sent": "{email} sudah menerima undangan.",
-            "copyLink": "Salin link undangan",
-            "creditFailed": "Kredit tidak bisa ditambahkan. Tambahkan dari workspace.",
-            "open": "Lihat workspace"
-        },
         "addPlace": {
             "title": "{count, plural, other {Anda memakai # workspace Anda}}",
             "description": "Tambah satu sekarang: ditagih hari ini secara prorata, dan tiap workspace mengikuti harga total baru.",
             "add": "Tambah workspace seharga {amount} lebih per bulan"
         },
-        "noCreditHint": "Tidak ada: coworker berjalan dengan Claude atau ChatGPT mereka sendiri.",
-        "templates": "Template",
-        "templatesHint": "Diinstal setelah workspace siap. Masing-masing berupa salinan.",
         "region": "Wilayah",
         "regionFull": "Tidak ada mesin kosong di sini",
-        "regionsFull": "Belum ada wilayah dengan mesin kosong",
-        "aiRegion": "Penyedia AI"
+        "regionsFull": "Belum ada wilayah dengan mesin kosong"
     },
     "detail": {
         "open": "Buka",
@@ -645,44 +617,9 @@
         "disk": "Disk {percent}% penuh",
         "lowCredit": "{days, plural, =0 {Kredit untuk kurang dari sehari} other {Kredit untuk # hari lagi}}"
     },
-    "firstVisit": {
-        "title": "{name} hampir buka.",
-        "done": "Selesai",
-        "start": "Mulai",
-        "optional": "Opsional",
-        "steps": {
-            "brand": "Atur merek",
-            "domain": "Hubungkan domain",
-            "emailDomain": "Kirim email dari domain Anda",
-            "workspace": "Buat workspace pertama",
-            "team": "Undang tim"
-        }
-    },
     "agentSetup": {
-        "title": "Biarkan agen Anda menyiapkannya",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Salin prompt",
-        "copied": "Disalin",
         "copyFailed": "Gagal menyalin",
-        "show": "Lihat prompt",
-        "hide": "Sembunyikan prompt",
-        "prompt": "Siapkan organisasi white label saya {name} lewat API organisasinya.\n\nHubungkan dulu. Jika Anda tidak bisa menghubungkan sendiri, beri tahu saya mana yang harus dilakukan:\n- Di Claude, ChatGPT, atau Cursor: tambahkan konektor kustom dengan URL {mcpUrl}, lalu masuk saat diminta.\n- Di Claude Code: {command}\n- Di Codex: {codex}\n- Di tempat lain: server MCP {mcpUrl} atau REST API {restUrl}, dengan header Authorization: Bearer {key}. Referensi: {docs}\n\nLalu tanyakan situs web agensi saya, baca, tanyakan hanya yang tidak disebut di sana, dan siapkan:\n1. Merek: nama, logo, warna dan tema, email dukungan, link ketentuan, privasi, dokumentasi, dan penagihan.\n2. Domain aplikasi, halaman, dan email. Beri saya semua record DNS yang harus ditambahkan.\n3. Tim: undang orang yang saya sebutkan.\n4. Workspace klien pertama, dengan template yang cocok.\n\nTunjukkan yang Anda atur di akhir."
-    },
-    "setup": {
-        "title": "Menuju peluncuran",
-        "progress": "{done} dari {total}",
-        "done": "Selesai",
-        "created": "Workspace dibuat",
-        "credit": "{amount} kredit ditambahkan",
-        "creditMissing": "Kredit ditambahkan",
-        "adminJoins": "{email} bergabung",
-        "adminExpired": "Undangan {email} kedaluwarsa",
-        "adminJoined": "Admin bergabung",
-        "adminMissing": "Admin bergabung",
-        "coworker": "Coworker pertama direkrut",
-        "copyLink": "Salin link",
-        "resend": "Kirim ulang",
-        "invite": "Undang"
+        "prompt": "Siapkan organisasi white label saya {name} lewat API organisasinya.\n\nHubungkan dulu. Jika Anda tidak bisa terhubung sendiri, beri tahu saya mana yang harus dilakukan:\n- Di Claude, ChatGPT, atau Cursor: tambahkan konektor kustom dengan URL {mcpUrl}, lalu masuk saat diminta.\n- Di Claude Code: {command}\n- Di Codex: {codex}\n- Di tempat lain: server MCP {mcpUrl} atau REST API {restUrl}, dengan header Authorization: Bearer {key}. Referensi: {docs}\n\nLalu minta situs web agensi saya, baca, tanyakan hanya yang tidak disebut di sana, dan siapkan:\n1. Merek: nama, logo, warna dan tema, email dukungan, link ketentuan, privasi, dokumen, dan penagihan.\n2. Domain aplikasi, halaman, dan email. Beri saya semua record DNS yang harus ditambahkan.\n3. Tim: undang orang yang saya sebutkan.\n\nTunjukkan yang Anda atur di akhir."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Belum ada coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "gettingStarted": {
+        "title": "Memulai",
+        "lead": "{count, plural, other {# langkah}}: klien pertama aktif dengan merek Anda, lalu profil Anda di halaman Expert Rerun.",
+        "allDone": "Semua siap. Aplikasi klien memakai merek Anda.",
+        "count": "{done} dari {total}",
+        "progress": "{done} dari {total} selesai",
+        "done": "Selesai",
+        "edit": "Edit",
+        "skipped": "Dilewati",
+        "domainChecking": "Memeriksa domain. Biasanya beberapa menit, maksimal satu jam.",
+        "seeProgress": "Lihat progres",
+        "invited": "{count, plural, other {# undangan terkirim.}}",
+        "steps": {
+            "brand": {
+                "title": "Tambah logo dan warna",
+                "line": "Klien melihat logo dan warna Anda di aplikasi mereka, bukan milik kami.",
+                "cta": "Tambah merek"
+            },
+            "domain": {
+                "title": "Hubungkan domain Anda",
+                "line": "Buka aplikasi klien di alamat sendiri, seperti app.merekanda.com.",
+                "cta": "Hubungkan domain"
+            },
+            "client": {
+                "title": "Siapkan klien pertama Anda",
+                "line": "Siapkan satu workspace klien dan lihat dengan merek Anda. Uji coba gratis {days} hari dimulai di sana.",
+                "lineStarted": "Siapkan satu workspace klien dan lihat dengan merek Anda.",
+                "cta": "Buat klien uji coba",
+                "ctaStarted": "Klien baru",
+                "waitingForCard": "Menunggu kartu Anda",
+                "resume": "{name} disimpan. Tambah kartu untuk memulai uji coba.",
+                "addCard": "Tambah kartu",
+                "unmade": "{name} disimpan, tetapi workspace-nya belum dibuat.",
+                "retry": "Coba lagi",
+                "live": "{name} siap.",
+                "liveTrial": "{name} siap. Uji coba gratis sampai {date}."
+            }
+        },
+        "ai": {
+            "title": "Biarkan AI Anda menyiapkannya",
+            "line": "Tempel satu prompt ke aplikasi AI atau coding agent. Prompt itu menambahkan merek, domain, dan tim Anda.",
+            "copy": "Salin prompt",
+            "copied": "Disalin. Tempel ke aplikasi AI Anda.",
+            "close": "Tutup"
+        },
+        "video": {
+            "title": "Selamat datang di {name}",
+            "lead": "Lihat cara klien mendapat coworker AI dengan merek Anda.",
+            "play": "Putar video: agen AI white label untuk agensi",
+            "sound": "Nyalakan suara",
+            "skip": "Lewati dulu",
+            "start": "Mulai"
+        }
+    },
     "trialBadge": {
         "label": "Uji coba · {days}h",
         "today": "Berakhir hari ini",
         "tooltip": "Uji coba gratis, {days, plural, other {sisa # hari}}. Tidak ada yang ditagih sebelum {date}. Buka Penagihan."
+    },
+    "newClient": {
+        "title": "Klien baru",
+        "back": "Memulai",
+        "backToWorkspaces": "Workspace",
+        "progress": "Langkah {step} dari {total}: {label}",
+        "next": "Lanjut",
+        "previous": "Kembali",
+        "nothingCharged": "Tidak ada tagihan selama {days, plural, other {# hari}}",
+        "create": "Buat klien uji coba",
+        "createAndInvite": "Buat dan undang",
+        "createOnly": "Buat klien",
+        "steps": {
+            "client": {
+                "label": "Klien",
+                "title": "Workspace ini untuk siapa?",
+                "lineTest": "Klien uji coba Anda. Undangan dikirim saat uji coba dimulai.",
+                "line": "Undangan dikirim lewat email dan berlaku 7 hari."
+            },
+            "regions": {
+                "label": "Wilayah",
+                "title": "Di mana dijalankan?",
+                "line": "Tempat file disimpan dan permintaan AI dikirim."
+            },
+            "ai": {
+                "label": "AI dan kredit",
+                "title": "AI apa yang mereka dapat?",
+                "line": "Pilih profil AI untuk coworker mereka, dan kredit awal jika ada."
+            }
+        },
+        "client": {
+            "title": "Klien",
+            "logo": "Logo",
+            "logoTooLarge": "Gambar ini lebih besar dari {max} MB",
+            "logoType": "Gunakan gambar PNG, JPG, SVG, atau WebP",
+            "name": "Nama klien",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Beri nama klien Anda."
+        },
+        "invites": {
+            "label": "Undang orang (opsional)",
+            "info": "Tiap orang mendapat undangan dari merek Anda, berlaku 7 hari. Untuk uji coba, undang email sendiri agar melihat yang dilihat klien.",
+            "placeholder": "nama@klien.com",
+            "role": "Peran",
+            "admin": {
+                "name": "Admin",
+                "line": "Mengelola workspace dan mengundang orang."
+            },
+            "member": {
+                "name": "Anggota",
+                "line": "Bekerja dengan coworker."
+            },
+            "add": "Tambah lagi",
+            "remove": "Hapus {email}",
+            "removeRow": "Hapus baris ini",
+            "empty": "Jika kosong, hanya agensi Anda yang bisa masuk.",
+            "invalid": "Masukkan alamat email yang valid",
+            "twice": "Alamat ini sudah ada di daftar"
+        },
+        "aiRegion": {
+            "title": "Wilayah AI",
+            "line": "Tempat permintaan AI diproses: mana saja, hanya UE, atau hanya AS.",
+            "info": "Ke mana permintaan AI boleh dikirim. Mana saja membuka semua model; wilayah membatasinya ke penyedia di sana."
+        },
+        "region": {
+            "title": "Wilayah",
+            "line": "Negara tempat mesin dan file mereka.",
+            "info": "Negara tempat mesin berjalan. Kami memilih yang terdekat dengan Anda."
+        },
+        "profile": {
+            "title": "Profil AI",
+            "line": "Model yang dipakai coworker, dan asal masing-masing.",
+            "info": "Kumpulan level AI yang bisa diberikan ke klien mana pun. Tiap level menjalankan satu model. Coworker memilih level. Anda memilih model dan sumbernya. Admin mereka juga bisa menghubungkan paket Claude atau ChatGPT sendiri, jika Anda izinkan di Akses.",
+            "new": "Profil AI baru",
+            "manage": "Kelola profil di Model",
+            "created": "{name} siap. Edit kapan saja di Model.",
+            "saved": "{name} disimpan."
+        },
+        "credits": {
+            "title": "Kredit awal",
+            "line": "Dipindah dari cadangan. Bisa ditambah atau ditarik nanti.",
+            "reserve": "Cadangan Anda: {credits} kredit",
+            "forClient": "Untuk {client}",
+            "thisClient": "klien ini",
+            "left": "Sisa di cadangan",
+            "none": "Tidak ada",
+            "locked": "Kredit Rerun terbuka saat paket dimulai.",
+            "lockedLine": "Sampai saat itu, coworker mereka berjalan dengan Claude atau ChatGPT sendiri, atau kunci OpenRouter Anda.",
+            "emptyReserve": "Cadangan kosong. Beli kredit di Kredit, lalu berikan ke klien ini.",
+            "noneWithCredit": "Level yang dibayar kredit Rerun tidak berjalan sampai ada kredit."
+        },
+        "checkout": {
+            "title": "Mulai uji coba gratis white label",
+            "subtitle": "Tidak ada tagihan selama {days, plural, other {# hari}}. Kami ingatkan sehari sebelum pembayaran pertama.",
+            "trial": "Uji coba gratis",
+            "dueToday": "jatuh tempo hari ini",
+            "dueTodayTitle": "Jatuh tempo hari ini",
+            "start": "Mulai uji coba gratis",
+            "footnote": "Tanpa tagihan hari ini · Batalkan kapan saja sebelum {date}",
+            "cancelAnytime": "Batalkan kapan saja",
+            "updating": "Memperbarui harga…",
+            "wait": "Tunggu sebentar…",
+            "confirming": "Pembayaran berhasil. Kami membuka klien Anda…",
+            "slow": "Ini lebih lama dari biasanya. Biarkan halaman terbuka: klien terbuka sendiri.",
+            "failed": "Pembayaran gagal. Coba lagi.",
+            "terms": "Saya menerima <terms>Ketentuan Layanan</terms> dan <partner>Ketentuan Mitra White Label</partner> atas nama bisnis saya.",
+            "termsMissing": "Terima ketentuannya",
+            "notCharged": "Tidak ada yang ditagih. Coba kartu lain.",
+            "tryAgain": "Coba lagi",
+            "cardForm": {
+                "title": "Formulir kartu gagal dimuat",
+                "line": "Periksa koneksi, lalu coba lagi."
+            },
+            "trialUsed": {
+                "title": "Kartu ini sudah pernah dapat uji coba gratis",
+                "line": "Berlangganan sekarang: {amount} hari ini, dan {count, plural, other {semua # workspace terbuka}} sekaligus.",
+                "subscribe": "Berlangganan seharga {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Uji coba aktif, tetapi {name} belum dibuat",
+                "title": "Paket aktif, tetapi {name} belum dibuat",
+                "line": "Coba lagi, tanpa bayar ganda."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} di {company}",
+            "rating": "{site}: {score} dari 5, {count, plural, other {# ulasan}}",
+            "reviews": "{count, plural, other {# ulasan}}",
+            "dueTodayTaxed": "jatuh tempo hari ini, termasuk pajak",
+            "returning": "Kami memeriksa pembayaran Anda."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Untuk siapa pun yang menjual AI ke klien, atas nama sendiri.",
+            "perMonth": "/bulan",
+            "trialPrice": "Gratis sampai {date}, lalu {amount} per bulan.",
+            "trialEnd": "akhir uji coba",
+            "trialEndInfo": "Pada {date} kami menagih {amount} untuk {count, plural, other {# workspace klien}}, lalu tiap bulan, belum termasuk pajak. Batalkan dari Penagihan sebelum itu dan tidak ada yang ditagih.",
+            "trialWorkspace": "Uji coba mencakup 1 workspace klien. Untuk membuka lebih banyak, mulai paket lebih awal.",
+            "billedMonthly": "Ditagih bulanan, belum termasuk pajak.",
+            "workspaces": "Workspace klien dalam paket",
+            "included": "Termasuk",
+            "brand": "White label, dengan merek sendiri",
+            "brandInfoTitle": "Yang memakai merek Anda",
+            "brandInfo": "Nama, logo, warna, domain, dan email dukungan Anda di aplikasi, emailnya, dan tiap coworker.",
+            "clients": "Workspace privat untuk tiap klien",
+            "buildOnce": "Buat sekali, pasang di semua klien",
+            "unlimited": "Coworker dan pengguna tanpa batas per klien",
+            "access": "Atur yang dilihat tiap klien",
+            "accessInfoTitle": "Yang dilihat tiap klien",
+            "accessInfo": "Akses penuh, Standar, atau Hanya pakai. Atur penyiapan tiap coworker ke Edit, Lihat, atau Tersembunyi.",
+            "ai": "Berjalan dengan paket AI mereka atau kredit Anda",
+            "aiInfoTitle": "Siapa yang membayar AI",
+            "aiInfo": "Tiap klien masuk dengan paket ChatGPT atau Claude sendiri, atau memakai kredit dari Anda. Satu paket tidak bisa dibagi antarklien.",
+            "resell": "Klien membayar Anda, dengan harga Anda",
+            "expert": "Agensi Anda tercantum di halaman Expert Rerun",
+            "expertInfoTitle": "Halaman Expert Rerun",
+            "expertInfo": "Bisnis yang mencari bantuan soal Rerun menemukan Anda di sana. Tayang saat paket dimulai."
+        },
+        "ready": {
+            "title": "{name} siap.",
+            "alone": "Saat ini hanya agensi Anda yang bisa membuka.",
+            "invitedOne": "{email} sudah menerima undangan. Berlaku 7 hari.",
+            "invited": "{count, plural, other {# orang sudah}} menerima undangan. Berlaku 7 hari.",
+            "trial": "Uji coba gratis berlaku sampai {date}.",
+            "creditFailed": "Kredit gagal ditambahkan. Tambahkan dari halaman klien.",
+            "copyLink": "Salin link undangan",
+            "linkCopied": "Link undangan disalin.",
+            "open": "Buka {name}",
+            "steps": "Kembali ke Memulai",
+            "workspaces": "Kembali ke Workspace"
+        },
+        "limit": {
+            "title": "Uji coba memuat 1 workspace klien",
+            "line": "Bayar sekarang untuk membuka semua {count}: uji coba berakhir dan {amount} ditagih hari ini, belum termasuk pajak.",
+            "lineShort": "Bayar sekarang untuk membuka yang lain: uji coba berakhir dan paket dimulai hari ini.",
+            "pay": "Bayar, buka {count}",
+            "payShort": "Bayar sekarang",
+            "wait": "Atau tunggu: semua {count} terbuka pada {date}.",
+            "waitShort": "Atau tunggu: yang lain terbuka pada {date}.",
+            "member": "Admin tim Anda bisa membuka lebih banyak."
+        },
+        "alreadyRuns": "Anda sudah menjalankan {organization}."
     }
 }

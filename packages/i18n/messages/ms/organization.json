@@ -72,42 +72,14 @@
         "ownAi": "AI sendiri · tiada kredit diberi"
     },
     "create": {
-        "title": "Ruang kerja baharu",
-        "question": "Untuk siapa?",
-        "close": "Tutup",
-        "logo": "Muat naik logo",
-        "name": "Pelanggan",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Paling banyak {max} aksara",
-        "email": "Pentadbir mereka",
-        "emailPlaceholder": "anda@syarikat.com",
-        "emailInvalid": "Masukkan alamat e-mel yang sah",
-        "logoTooLarge": "Imej ini melebihi 8 MB",
-        "credit": "Kredit permulaan",
-        "noCredit": "Tiada",
-        "submit": "Cipta dan jemput",
-        "mailTo": "Kepada {email}",
-        "mailTitle": "E-mel jemputan",
-        "done": {
-            "title": "{name} sudah sedia.",
-            "description": "{email} sudah terima jemputan. Pautan ini sama fungsinya:",
-            "sent": "{email} sudah terima jemputan.",
-            "copyLink": "Salin pautan jemputan",
-            "creditFailed": "Kredit tidak dapat ditambah. Tambah dari ruang kerja.",
-            "open": "Lihat ruang kerja"
-        },
         "addPlace": {
             "title": "Anda guna {count, plural, other {# ruang kerja}}",
             "description": "Tambah satu sekarang: dicaj hari ini mengikut prorata, dan setiap ruang kerja kekal dengan harga jumlah baharu.",
             "add": "Tambah ruang kerja dengan {amount} lagi sebulan"
         },
-        "noCreditHint": "Tiada: coworker mereka berjalan pada Claude atau ChatGPT sendiri.",
-        "templates": "Templat",
-        "templatesHint": "Dipasang setelah ruang kerja disediakan. Setiap satu ialah salinan.",
         "region": "Wilayah",
         "regionFull": "Tiada mesin kosong di sini buat masa ini",
-        "regionsFull": "Tiada wilayah ada mesin kosong buat masa ini",
-        "aiRegion": "Penyedia AI"
+        "regionsFull": "Tiada wilayah ada mesin kosong buat masa ini"
     },
     "detail": {
         "open": "Buka",
@@ -645,44 +617,9 @@
         "disk": "Cakera {percent}% penuh",
         "lowCredit": "{days, plural, =0 {Kredit untuk kurang sehari} other {Kredit untuk # hari lagi}}"
     },
-    "firstVisit": {
-        "title": "{name} hampir dibuka.",
-        "done": "Selesai",
-        "start": "Mula",
-        "optional": "Pilihan",
-        "steps": {
-            "brand": "Tetapkan jenama anda",
-            "domain": "Sambungkan domain anda",
-            "emailDomain": "Hantar e-mel dari domain anda",
-            "workspace": "Cipta ruang kerja pertama anda",
-            "team": "Jemput pasukan anda"
-        }
-    },
     "agentSetup": {
-        "title": "Biar ejen anda sediakan",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Salin prompt",
-        "copied": "Disalin",
         "copyFailed": "Gagal menyalin",
-        "show": "Tunjuk prompt",
-        "hide": "Sembunyikan prompt",
-        "prompt": "Sediakan organisasi white label saya {name} melalui API organisasinya.\n\nSambung dahulu. Jika anda tidak dapat menyambung sendiri, beritahu saya yang mana perlu saya buat:\n- Dalam Claude, ChatGPT atau Cursor: tambah penyambung tersuai dengan URL {mcpUrl}, dan log masuk apabila diminta.\n- Dalam Claude Code: {command}\n- Dalam Codex: {codex}\n- Di tempat lain: pelayan MCP {mcpUrl} atau REST API {restUrl}, dengan pengepala Authorization: Bearer {key}. Rujukan: {docs}\n\nKemudian minta laman web agensi saya, bacanya, tanya saya hanya apa yang tidak dinyatakan, dan sediakan:\n1. Jenama: nama, logo, warna dan tema, e-mel sokongan, pautan terma, privasi, dokumen dan pengebilan.\n2. Domain aplikasi, halaman dan e-mel. Beri saya setiap rekod DNS untuk ditambah.\n3. Pasukan: jemput orang yang saya namakan.\n4. Ruang kerja pelanggan pertama, dengan templat yang sesuai.\n\nTunjukkan apa yang anda tetapkan pada akhirnya."
-    },
-    "setup": {
-        "title": "Memulakan operasi",
-        "progress": "{done} daripada {total}",
-        "done": "Selesai",
-        "created": "Ruang kerja dicipta",
-        "credit": "{amount} kredit ditambah",
-        "creditMissing": "Kredit ditambah",
-        "adminJoins": "{email} menyertai",
-        "adminExpired": "Jemputan {email} sudah luput",
-        "adminJoined": "Pentadbirnya sudah menyertai",
-        "adminMissing": "Pentadbirnya menyertai",
-        "coworker": "Coworker pertama diambil",
-        "copyLink": "Salin pautan",
-        "resend": "Hantar semula",
-        "invite": "Jemput"
+        "prompt": "Sediakan organisasi white label saya {name} melalui API organisasinya.\n\nSambung dahulu. Jika anda tidak dapat menyambung sendiri, beritahu saya yang mana perlu dibuat:\n- Di Claude, ChatGPT atau Cursor: tambah penyambung tersuai dengan URL {mcpUrl}, dan log masuk apabila diminta.\n- Di Claude Code: {command}\n- Di Codex: {codex}\n- Di tempat lain: pelayan MCP {mcpUrl} atau REST API {restUrl}, dengan header Authorization: Bearer {key}. Rujukan: {docs}\n\nKemudian minta laman web agensi saya, baca, tanya saya hanya perkara yang tiada di situ, dan sediakan:\n1. Jenama: nama, logo, warna dan tema, e-mel sokongan, pautan terma, privasi, dokumen dan pengebilan.\n2. Domain aplikasi, halaman dan e-mel. Beri saya semua rekod DNS untuk ditambah.\n3. Pasukan: jemput orang yang saya namakan.\n\nTunjukkan apa yang anda tetapkan di akhir."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Belum ada coworker",
         "coworkers": "{count, plural, other {# coworker}}"
     },
+    "gettingStarted": {
+        "title": "Bermula",
+        "lead": "{count, plural, other {# langkah}}: pelanggan pertama aktif di bawah jenama anda, kemudian profil anda di halaman Pakar Rerun.",
+        "allDone": "Semua sedia. Aplikasi pelanggan membawa jenama anda.",
+        "count": "{done} daripada {total}",
+        "progress": "{done} daripada {total} selesai",
+        "done": "Selesai",
+        "edit": "Edit",
+        "skipped": "Dilangkau",
+        "domainChecking": "Menyemak domain anda. Biasanya beberapa minit, sehingga sejam.",
+        "seeProgress": "Lihat kemajuan",
+        "invited": "{count, plural, other {# jemputan dihantar.}}",
+        "steps": {
+            "brand": {
+                "title": "Tambah logo dan warna",
+                "line": "Pelanggan melihat logo dan warna anda dalam aplikasi, bukan milik kami.",
+                "cta": "Tambah jenama"
+            },
+            "domain": {
+                "title": "Sambung domain anda",
+                "line": "Buka aplikasi pelanggan pada alamat sendiri, seperti app.jenamaanda.com.",
+                "cta": "Sambung domain"
+            },
+            "client": {
+                "title": "Sediakan pelanggan pertama anda",
+                "line": "Sediakan satu ruang kerja pelanggan dan lihat di bawah jenama anda. Percubaan percuma {days} hari bermula di situ.",
+                "lineStarted": "Sediakan satu ruang kerja pelanggan dan lihat di bawah jenama anda.",
+                "cta": "Cipta pelanggan percubaan",
+                "ctaStarted": "Pelanggan baharu",
+                "waitingForCard": "Menunggu kad anda",
+                "resume": "{name} disimpan. Tambah kad untuk memulakan percubaan.",
+                "addCard": "Tambah kad",
+                "unmade": "{name} disimpan, tetapi ruang kerjanya belum dicipta.",
+                "retry": "Cuba lagi",
+                "live": "{name} sedia.",
+                "liveTrial": "{name} sedia. Percubaan percuma sehingga {date}."
+            }
+        },
+        "ai": {
+            "title": "Biar AI anda menyediakannya",
+            "line": "Tampal satu gesaan ke aplikasi AI atau coding agent. Ia menambah jenama, domain dan pasukan anda.",
+            "copy": "Salin gesaan",
+            "copied": "Disalin. Tampal ke aplikasi AI anda.",
+            "close": "Tutup"
+        },
+        "video": {
+            "title": "Selamat datang ke {name}",
+            "lead": "Lihat bagaimana pelanggan mendapat coworker AI di bawah jenama anda.",
+            "play": "Mainkan video: ejen AI white label untuk agensi",
+            "sound": "Hidupkan bunyi",
+            "skip": "Langkau dahulu",
+            "start": "Mula"
+        }
+    },
     "trialBadge": {
         "label": "Percubaan · {days}h",
         "today": "Tamat hari ini",
         "tooltip": "Percubaan percuma, {days, plural, other {# hari}} lagi. Tiada apa dicaj sebelum {date}. Buka Pengebilan."
+    },
+    "newClient": {
+        "title": "Pelanggan baharu",
+        "back": "Bermula",
+        "backToWorkspaces": "Ruang kerja",
+        "progress": "Langkah {step} daripada {total}: {label}",
+        "next": "Seterusnya",
+        "previous": "Kembali",
+        "nothingCharged": "Tiada caj selama {days, plural, other {# hari}}",
+        "create": "Cipta pelanggan percubaan",
+        "createAndInvite": "Cipta dan jemput",
+        "createOnly": "Cipta pelanggan",
+        "steps": {
+            "client": {
+                "label": "Pelanggan",
+                "title": "Ruang kerja ini untuk siapa?",
+                "lineTest": "Pelanggan percubaan anda. Jemputan dihantar apabila percubaan bermula.",
+                "line": "Jemputan dihantar melalui e-mel dan sah 7 hari."
+            },
+            "regions": {
+                "label": "Rantau",
+                "title": "Di mana ia berjalan?",
+                "line": "Tempat fail disimpan dan permintaan AI dihantar."
+            },
+            "ai": {
+                "label": "AI dan kredit",
+                "title": "AI mana mereka dapat?",
+                "line": "Pilih profil AI coworker mereka, dan kredit permulaan jika ada."
+            }
+        },
+        "client": {
+            "title": "Pelanggan",
+            "logo": "Logo",
+            "logoTooLarge": "Imej ini lebih besar daripada {max} MB",
+            "logoType": "Guna imej PNG, JPG, SVG atau WebP",
+            "name": "Nama pelanggan",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Beri nama pelanggan anda."
+        },
+        "invites": {
+            "label": "Jemput orang (pilihan)",
+            "info": "Setiap orang mendapat jemputan daripada jenama anda, sah 7 hari. Untuk ujian, jemput e-mel sendiri bagi melihat apa pelanggan lihat.",
+            "placeholder": "nama@pelanggan.com",
+            "role": "Peranan",
+            "admin": {
+                "name": "Pentadbir",
+                "line": "Mengurus ruang kerja dan menjemput orang."
+            },
+            "member": {
+                "name": "Ahli",
+                "line": "Bekerja dengan coworker."
+            },
+            "add": "Tambah lagi",
+            "remove": "Buang {email}",
+            "removeRow": "Buang baris ini",
+            "empty": "Jika kosong, hanya agensi anda boleh masuk.",
+            "invalid": "Masukkan alamat e-mel yang sah",
+            "twice": "Alamat ini sudah ada dalam senarai"
+        },
+        "aiRegion": {
+            "title": "Rantau AI",
+            "line": "Tempat permintaan AI mereka diproses: mana-mana, EU sahaja atau AS sahaja.",
+            "info": "Ke mana permintaan AI boleh pergi. Mana-mana membuka semua model; rantau mengehadkannya kepada pembekal di situ."
+        },
+        "region": {
+            "title": "Rantau",
+            "line": "Negara tempat mesin dan fail mereka.",
+            "info": "Negara tempat mesin berjalan. Kami memilih yang paling dekat dengan anda."
+        },
+        "profile": {
+            "title": "Profil AI",
+            "line": "Model yang coworker mereka guna, dan dari mana setiap satu datang.",
+            "info": "Set tahap AI yang boleh diberi kepada mana-mana pelanggan. Setiap tahap menjalankan satu model. Coworker memilih tahap. Anda memilih model dan sumbernya. Pentadbir mereka juga boleh menyambung pelan Claude atau ChatGPT sendiri, jika anda benarkan di Akses.",
+            "new": "Profil AI baharu",
+            "manage": "Urus profil di Model",
+            "created": "{name} sedia. Edit bila-bila masa di Model.",
+            "saved": "{name} disimpan."
+        },
+        "credits": {
+            "title": "Kredit permulaan",
+            "line": "Dipindah dari simpanan. Boleh ditambah atau ditarik kemudian.",
+            "reserve": "Simpanan anda: {credits} kredit",
+            "forClient": "Untuk {client}",
+            "thisClient": "pelanggan ini",
+            "left": "Baki dalam simpanan",
+            "none": "Tiada",
+            "locked": "Kredit Rerun dibuka apabila pelan bermula.",
+            "lockedLine": "Sehingga itu, coworker mereka berjalan pada Claude atau ChatGPT sendiri, atau kunci OpenRouter anda.",
+            "emptyReserve": "Simpanan kosong. Beli kredit di Kredit, kemudian beri kepada pelanggan ini.",
+            "noneWithCredit": "Tahap yang dibayar kredit Rerun tidak berjalan sehingga ada kredit."
+        },
+        "checkout": {
+            "title": "Mulakan percubaan percuma white label",
+            "subtitle": "Tiada caj selama {days, plural, other {# hari}}. Kami ingatkan sehari sebelum bayaran pertama.",
+            "trial": "Percubaan percuma",
+            "dueToday": "hari ini",
+            "dueTodayTitle": "Hari ini",
+            "start": "Mulakan percubaan percuma",
+            "footnote": "Tiada caj hari ini · Batalkan bila-bila masa sebelum {date}",
+            "cancelAnytime": "Batalkan bila-bila masa",
+            "updating": "Mengemas kini harga…",
+            "wait": "Sebentar…",
+            "confirming": "Bayaran berjaya. Kami membuka pelanggan anda…",
+            "slow": "Ini lebih lama daripada biasa. Biarkan halaman terbuka: pelanggan dibuka sendiri.",
+            "failed": "Bayaran gagal. Cuba lagi.",
+            "terms": "Saya menerima <terms>Terma Perkhidmatan</terms> dan <partner>Terma Rakan White Label</partner> bagi pihak perniagaan saya.",
+            "termsMissing": "Terima terma",
+            "notCharged": "Tiada apa dicaj. Cuba kad lain.",
+            "tryAgain": "Cuba lagi",
+            "cardForm": {
+                "title": "Borang kad gagal dimuatkan",
+                "line": "Semak sambungan anda, kemudian cuba lagi."
+            },
+            "trialUsed": {
+                "title": "Kad ini sudah mendapat percubaan percuma",
+                "line": "Langgan sekarang: {amount} hari ini, dan {count, plural, other {semua # ruang kerja dibuka}} serentak.",
+                "subscribe": "Langgan pada {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Percubaan aktif, tetapi {name} belum dicipta",
+                "title": "Pelan aktif, tetapi {name} belum dicipta",
+                "line": "Cuba lagi: tiada bayaran dua kali."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role} di {company}",
+            "rating": "{site}: {score} daripada 5, {count, plural, other {# ulasan}}",
+            "reviews": "{count, plural, other {# ulasan}}",
+            "dueTodayTaxed": "hari ini, termasuk cukai",
+            "returning": "Kami menyemak bayaran anda."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Untuk sesiapa yang menjual AI kepada pelanggan, atas nama sendiri.",
+            "perMonth": "/bulan",
+            "trialPrice": "Percuma sehingga {date}, kemudian {amount} sebulan.",
+            "trialEnd": "tamat percubaan",
+            "trialEndInfo": "Pada {date} kami mengecaj {amount} untuk {count, plural, other {# ruang kerja pelanggan}}, kemudian setiap bulan, sebelum cukai. Batalkan dari Pengebilan sebelum itu dan tiada apa dicaj.",
+            "trialWorkspace": "Percubaan merangkumi 1 ruang kerja pelanggan. Untuk membuka lagi, mulakan pelan lebih awal.",
+            "billedMonthly": "Dibil bulanan, sebelum cukai.",
+            "workspaces": "Ruang kerja pelanggan dalam pelan",
+            "included": "Disertakan",
+            "brand": "White label, di bawah jenama sendiri",
+            "brandInfoTitle": "Apa yang membawa jenama anda",
+            "brandInfo": "Nama, logo, warna, domain dan e-mel sokongan anda pada aplikasi, e-melnya dan setiap coworker.",
+            "clients": "Ruang kerja peribadi untuk setiap pelanggan",
+            "buildOnce": "Bina sekali, pasang pada setiap pelanggan",
+            "unlimited": "Coworker dan pengguna tanpa had setiap pelanggan",
+            "access": "Tetapkan apa setiap pelanggan lihat",
+            "accessInfoTitle": "Apa setiap pelanggan lihat",
+            "accessInfo": "Akses penuh, Standard atau Guna sahaja. Tetapkan penyediaan setiap coworker kepada Edit, Lihat atau Tersembunyi.",
+            "ai": "Berjalan pada pelan AI mereka atau kredit anda",
+            "aiInfoTitle": "Siapa bayar AI",
+            "aiInfo": "Setiap pelanggan log masuk dengan pelan ChatGPT atau Claude sendiri, atau guna kredit daripada anda. Satu pelan tidak boleh dikongsi antara pelanggan.",
+            "resell": "Pelanggan membayar anda, pada harga anda",
+            "expert": "Agensi anda, disenaraikan di halaman Pakar Rerun",
+            "expertInfoTitle": "Halaman Pakar Rerun",
+            "expertInfo": "Perniagaan yang mahu bantuan Rerun menemui anda di situ. Tersiar apabila pelan bermula."
+        },
+        "ready": {
+            "title": "{name} sedia.",
+            "alone": "Buat masa ini, hanya agensi anda boleh membukanya.",
+            "invitedOne": "{email} sudah menerima jemputan. Sah 7 hari.",
+            "invited": "{count, plural, other {# orang sudah}} menerima jemputan. Sah 7 hari.",
+            "trial": "Percubaan percuma berjalan sehingga {date}.",
+            "creditFailed": "Kredit gagal ditambah. Tambah dari halaman pelanggan.",
+            "copyLink": "Salin pautan jemputan",
+            "linkCopied": "Pautan jemputan disalin.",
+            "open": "Buka {name}",
+            "steps": "Kembali ke Bermula",
+            "workspaces": "Kembali ke Ruang kerja"
+        },
+        "limit": {
+            "title": "Percubaan memuatkan 1 ruang kerja pelanggan",
+            "line": "Bayar sekarang untuk membuka semua {count}: percubaan tamat dan {amount} dicaj hari ini, sebelum cukai.",
+            "lineShort": "Bayar sekarang untuk membuka yang lain: percubaan tamat dan pelan bermula hari ini.",
+            "pay": "Bayar sekarang untuk buka {count}",
+            "payShort": "Bayar sekarang",
+            "wait": "Atau tunggu: semua {count} dibuka pada {date}.",
+            "waitShort": "Atau tunggu: yang lain dibuka pada {date}.",
+            "member": "Pentadbir pasukan anda boleh buka lagi."
+        },
+        "alreadyRuns": "Anda sudah mengurus {organization}."
     }
 }

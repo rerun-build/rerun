@@ -72,42 +72,14 @@
         "ownAi": "자체 AI · 크레딧 없음"
     },
     "create": {
-        "title": "새 워크스페이스",
-        "question": "누구를 위한 워크스페이스인가요?",
-        "close": "닫기",
-        "logo": "로고 업로드",
-        "name": "고객",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "최대 {max}자",
-        "email": "고객 측 관리자",
-        "emailPlaceholder": "you@company.com",
-        "emailInvalid": "올바른 이메일 주소를 입력하세요",
-        "logoTooLarge": "이미지가 8MB보다 커요",
-        "credit": "시작 크레딧",
-        "noCredit": "없음",
-        "submit": "만들고 초대",
-        "mailTo": "받는 사람: {email}",
-        "mailTitle": "초대 이메일",
-        "done": {
-            "title": "{name} 준비 완료.",
-            "description": "초대장을 보냈어요: {email}. 이 링크로도 똑같이 초대할 수 있어요:",
-            "sent": "초대장을 보냈어요: {email}",
-            "copyLink": "초대 링크 복사",
-            "creditFailed": "크레딧을 추가하지 못했어요. 워크스페이스에서 추가하세요.",
-            "open": "워크스페이스 보기"
-        },
         "addPlace": {
             "title": "워크스페이스 {count, plural, other {#개}}를 사용 중이에요",
             "description": "지금 하나를 추가하세요. 오늘 일할 계산으로 결제되고, 모든 워크스페이스에 새 합계 기준 가격이 적용돼요.",
             "add": "워크스페이스 추가 (월 {amount} 추가)"
         },
-        "noCreditHint": "없음: 동료가 자체 Claude 또는 ChatGPT로 실행돼요.",
-        "templates": "템플릿",
-        "templatesHint": "워크스페이스 설정이 끝나면 설치돼요. 각각 사본이에요.",
         "region": "지역",
         "regionFull": "지금 이곳에는 사용 가능한 머신이 없어요",
-        "regionsFull": "지금 사용 가능한 머신이 있는 지역이 없어요",
-        "aiRegion": "AI 제공업체"
+        "regionsFull": "지금 사용 가능한 머신이 있는 지역이 없어요"
     },
     "detail": {
         "open": "열기",
@@ -645,44 +617,9 @@
         "disk": "디스크 {percent}% 사용",
         "lowCredit": "{days, plural, =0 {크레딧이 하루도 안 남음} other {크레딧 #일 더 남음}}"
     },
-    "firstVisit": {
-        "title": "{name} 오픈이 거의 끝났어요.",
-        "done": "완료",
-        "start": "시작",
-        "optional": "선택 사항",
-        "steps": {
-            "brand": "브랜드 설정",
-            "domain": "도메인 연결",
-            "emailDomain": "내 도메인에서 이메일 보내기",
-            "workspace": "첫 워크스페이스 만들기",
-            "team": "팀 초대"
-        }
-    },
     "agentSetup": {
-        "title": "에이전트에게 설정을 맡기세요",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "프롬프트 복사",
-        "copied": "복사됨",
         "copyFailed": "복사하지 못했어요",
-        "show": "프롬프트 보기",
-        "hide": "프롬프트 숨기기",
-        "prompt": "내 화이트 라벨 조직 {name}을(를) 조직 API로 설정해 줘.\n\n먼저 연결해 줘. 직접 연결할 수 없다면 아래 중 무엇을 하면 되는지 알려 줘:\n- Claude, ChatGPT, Cursor에서: URL {mcpUrl}(으)로 사용자 지정 커넥터를 추가하고, 요청되면 로그인해.\n- Claude Code에서: {command}\n- Codex에서: {codex}\n- 그 밖의 곳에서: MCP 서버 {mcpUrl} 또는 REST API {restUrl}, 헤더 Authorization: Bearer {key} 사용. 참고: {docs}\n\n그다음 내 에이전시 웹사이트를 물어보고, 읽고, 거기에 없는 것만 물어본 뒤 설정해 줘:\n1. 브랜드: 이름, 로고, 색상과 테마, 지원 이메일, 약관·개인정보·문서·결제 링크.\n2. 앱, 페이지, 이메일의 도메인. 추가해야 할 DNS 레코드를 모두 알려 줘.\n3. 팀: 내가 말하는 사람들을 초대해.\n4. 첫 번째 고객 워크스페이스와 그에 맞는 템플릿.\n\n마지막에 설정한 내용을 보여 줘."
-    },
-    "setup": {
-        "title": "오픈 준비",
-        "progress": "{done}/{total}",
-        "done": "완료",
-        "created": "워크스페이스 생성됨",
-        "credit": "크레딧 {amount} 추가됨",
-        "creditMissing": "크레딧 추가됨",
-        "adminJoins": "참여 대기: {email}",
-        "adminExpired": "초대 만료: {email}",
-        "adminJoined": "관리자가 참여함",
-        "adminMissing": "관리자 참여",
-        "coworker": "첫 동료 채용됨",
-        "copyLink": "링크 복사",
-        "resend": "다시 보내기",
-        "invite": "초대"
+        "prompt": "조직 API로 내 White label 조직 {name} 설정해 줘.\n\n먼저 연결해. 직접 연결할 수 없으면 아래 중 무엇을 해야 하는지 알려 줘.\n- Claude, ChatGPT 또는 Cursor: URL {mcpUrl}로 커스텀 커넥터를 추가하고 요청 시 로그인.\n- Claude Code: {command}\n- Codex: {codex}\n- 그 외: MCP 서버 {mcpUrl} 또는 REST API {restUrl}, 헤더 Authorization: Bearer {key}. 참고 문서: {docs}\n\n그다음 내 에이전시 웹사이트를 물어보고 읽은 뒤, 거기에 없는 것만 묻고 아래를 설정해 줘.\n1. 브랜드: 이름, 로고, 색상과 테마, 지원 이메일, 이용약관, 개인정보 처리방침, 문서 및 결제 링크.\n2. 앱, 페이지, 이메일 도메인. 추가할 DNS 레코드를 모두 알려 줘.\n3. 팀: 내가 알려 주는 사람 초대.\n\n마지막에 설정한 내용을 보여 줘."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "아직 동료 없음",
         "coworkers": "{count, plural, other {동료 #명}}"
     },
+    "gettingStarted": {
+        "title": "시작하기",
+        "lead": "{count, plural, other {#단계}}: 첫 고객을 내 브랜드로 운영하고, Rerun의 Experts 페이지에 프로필을 올려요.",
+        "allDone": "모두 끝났어요. 고객 앱에 내 브랜드가 적용됐어요.",
+        "count": "{total}개 중 {done}개",
+        "progress": "{total}개 중 {done}개 완료",
+        "done": "완료",
+        "edit": "편집",
+        "skipped": "건너뜀",
+        "domainChecking": "도메인을 확인 중이에요. 보통 몇 분, 길면 1시간 걸려요.",
+        "seeProgress": "진행 상황 보기",
+        "invited": "{count, plural, other {초대 #건을 보냈어요.}}",
+        "steps": {
+            "brand": {
+                "title": "로고와 색상 추가",
+                "line": "고객은 앱에서 우리가 아닌 내 로고와 색상을 봐요.",
+                "cta": "브랜드 추가"
+            },
+            "domain": {
+                "title": "도메인 연결",
+                "line": "app.yourbrand.com 같은 내 주소로 고객 앱을 여세요.",
+                "cta": "도메인 연결"
+            },
+            "client": {
+                "title": "첫 고객 설정하기",
+                "line": "고객 워크스페이스 하나를 설정하고 내 브랜드로 확인하세요. {days}일 무료 체험은 거기서 시작돼요.",
+                "lineStarted": "고객 워크스페이스 하나를 설정하고 내 브랜드로 확인하세요.",
+                "cta": "테스트 고객 만들기",
+                "ctaStarted": "새 고객",
+                "waitingForCard": "카드 대기 중",
+                "resume": "{name} 저장됨. 체험을 시작하려면 카드를 추가하세요.",
+                "addCard": "카드 추가",
+                "unmade": "{name} 저장됨. 하지만 워크스페이스는 아직 생성되지 않았어요.",
+                "retry": "다시 시도",
+                "live": "{name} 준비 완료.",
+                "liveTrial": "{name} 준비 완료. {date}까지 무료 체험."
+            }
+        },
+        "ai": {
+            "title": "AI에게 설정 맡기기",
+            "line": "프롬프트 하나를 AI 앱이나 코딩 에이전트에 붙여넣으세요. 브랜드, 도메인, 팀을 대신 추가해 줘요.",
+            "copy": "프롬프트 복사",
+            "copied": "복사됨. AI 앱에 붙여넣으세요.",
+            "close": "닫기"
+        },
+        "video": {
+            "title": "{name}에 오신 것을 환영해요",
+            "lead": "고객이 내 브랜드의 AI 동료를 어떻게 사용하는지 확인하세요.",
+            "play": "영상 재생: 에이전시를 위한 White label AI 에이전트",
+            "sound": "소리 켜기",
+            "skip": "지금은 건너뛰기",
+            "start": "시작하기"
+        }
+    },
     "trialBadge": {
         "label": "체험 · {days}일",
         "today": "오늘 종료",
         "tooltip": "무료 체험, {days, plural, other {#일}} 남음. {date} 전에는 청구되지 않아요. 결제를 여세요."
+    },
+    "newClient": {
+        "title": "새 고객",
+        "back": "시작하기",
+        "backToWorkspaces": "워크스페이스",
+        "progress": "{total}단계 중 {step}단계: {label}",
+        "next": "다음",
+        "previous": "이전",
+        "nothingCharged": "{days, plural, other {#일}} 동안 청구 없음",
+        "create": "테스트 고객 만들기",
+        "createAndInvite": "만들고 초대",
+        "createOnly": "고객 만들기",
+        "steps": {
+            "client": {
+                "label": "고객",
+                "title": "누구를 위한 워크스페이스인가요?",
+                "lineTest": "테스트 고객이에요. 초대는 체험이 시작될 때 발송돼요.",
+                "line": "초대는 이메일로 발송되며 7일 동안 유효해요."
+            },
+            "regions": {
+                "label": "지역",
+                "title": "어디에서 실행할까요?",
+                "line": "파일이 보관되는 곳과 AI 요청이 전달되는 곳이에요."
+            },
+            "ai": {
+                "label": "AI 및 크레딧",
+                "title": "어떤 AI를 제공할까요?",
+                "line": "동료가 사용할 AI 프로필과 시작 크레딧을 선택하세요."
+            }
+        },
+        "client": {
+            "title": "고객",
+            "logo": "로고",
+            "logoTooLarge": "이미지가 {max}MB보다 커요",
+            "logoType": "PNG, JPG, SVG 또는 WebP 이미지를 사용하세요",
+            "name": "고객 이름",
+            "namePlaceholder": "Acme",
+            "nameMissing": "고객 이름을 입력하세요."
+        },
+        "invites": {
+            "label": "사람 초대 (선택)",
+            "info": "각 사람은 내 브랜드의 초대를 받으며 7일 동안 유효해요. 테스트하려면 내 이메일을 초대해 고객에게 어떻게 보이는지 확인하세요.",
+            "placeholder": "name@client.com",
+            "role": "역할",
+            "admin": {
+                "name": "관리자",
+                "line": "워크스페이스를 운영하고 사람을 초대해요."
+            },
+            "member": {
+                "name": "멤버",
+                "line": "동료와 함께 일해요."
+            },
+            "add": "하나 더 추가",
+            "remove": "{email} 제거",
+            "removeRow": "이 행 제거",
+            "empty": "비워 두면 내 에이전시만 들어올 수 있어요.",
+            "invalid": "올바른 이메일 주소를 입력하세요",
+            "twice": "이미 목록에 있는 주소예요"
+        },
+        "aiRegion": {
+            "title": "AI 지역",
+            "line": "AI 요청이 처리되는 곳: 전 세계, EU만, 또는 미국만.",
+            "info": "AI 요청이 갈 수 있는 곳이에요. 전 세계는 모든 모델을 열고, 지역을 정하면 그 지역 제공업체에만 머물러요."
+        },
+        "region": {
+            "title": "지역",
+            "line": "머신과 파일이 머무는 국가예요.",
+            "info": "머신이 실행되는 국가예요. 가장 가까운 곳을 골랐어요."
+        },
+        "profile": {
+            "title": "AI 프로필",
+            "line": "동료가 사용할 모델과 각 모델의 출처예요.",
+            "info": "어느 고객에게나 지정할 수 있는 AI 레벨 모음이에요. 레벨마다 모델 하나를 실행하고 동료가 레벨을 선택해요. 모델과 출처는 내가 정해요. 접근 권한에서 허용하면 고객 관리자가 자체 Claude나 ChatGPT 요금제를 연결할 수도 있어요.",
+            "new": "새 AI 프로필",
+            "manage": "모델에서 프로필 관리",
+            "created": "{name} 준비 완료. 모델에서 언제든 편집하세요.",
+            "saved": "{name} 저장됨."
+        },
+        "credits": {
+            "title": "시작 크레딧",
+            "line": "보유분에서 옮겨요. 나중에 더 추가하거나 회수할 수 있어요.",
+            "reserve": "내 보유분: {credits} 크레딧",
+            "forClient": "{client}용",
+            "thisClient": "이 고객",
+            "left": "남는 보유분",
+            "none": "없음",
+            "locked": "Rerun 크레딧은 요금제가 시작되면 열려요.",
+            "lockedLine": "그때까지 동료는 자체 Claude나 ChatGPT, 또는 내 OpenRouter 키로 실행돼요.",
+            "emptyReserve": "보유분이 비어 있어요. 크레딧에서 구매한 뒤 이 고객에게 지급하세요.",
+            "noneWithCredit": "Rerun 크레딧으로 결제하는 레벨은 크레딧이 생기기 전까지 실행되지 않아요."
+        },
+        "checkout": {
+            "title": "White label 무료 체험 시작",
+            "subtitle": "{days, plural, other {#일}} 동안 청구 없음. 첫 결제 전날에 알려 드려요.",
+            "trial": "무료 체험",
+            "dueToday": "오늘 결제액",
+            "dueTodayTitle": "오늘 결제",
+            "start": "무료 체험 시작",
+            "footnote": "오늘 청구 없음 · {date} 전 언제든 해지",
+            "cancelAnytime": "언제든 해지",
+            "updating": "가격 업데이트 중…",
+            "wait": "잠시만요…",
+            "confirming": "결제가 완료됐어요. 고객을 여는 중이에요…",
+            "slow": "평소보다 오래 걸리고 있어요. 이 페이지를 열어 두세요. 고객이 자동으로 열려요.",
+            "failed": "결제에 실패했어요. 다시 시도하세요.",
+            "terms": "내 사업체를 대표해 <terms>서비스 이용약관</terms>과 <partner>White Label 파트너 약관</partner>에 동의합니다.",
+            "termsMissing": "약관에 동의하세요",
+            "notCharged": "청구된 금액이 없어요. 다른 카드를 사용하세요.",
+            "tryAgain": "다시 시도",
+            "cardForm": {
+                "title": "카드 입력란을 불러오지 못했어요",
+                "line": "연결을 확인한 뒤 다시 시도하세요."
+            },
+            "trialUsed": {
+                "title": "이 카드는 이미 무료 체험을 사용했어요",
+                "line": "지금 구독: 오늘 {amount}, {count, plural, other {워크스페이스 #개}}가 한 번에 열려요.",
+                "subscribe": "{amount}에 구독"
+            },
+            "notCreated": {
+                "titleTrial": "체험은 시작됐지만 {name} 생성에 실패했어요",
+                "title": "요금제는 시작됐지만 {name} 생성에 실패했어요",
+                "line": "다시 시도하세요. 두 번 결제되지 않아요."
+            },
+            "quoted": "“{quote}”",
+            "role": "{company} · {role}",
+            "rating": "{site}: 5점 만점에 {score}점, {count, plural, other {리뷰 #개}}",
+            "reviews": "{count, plural, other {리뷰 #개}}",
+            "dueTodayTaxed": "오늘 결제액, 세금 포함",
+            "returning": "결제를 확인하고 있어요."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "자기 이름으로 고객에게 AI를 판매하는 모든 분을 위해.",
+            "perMonth": "/월",
+            "trialPrice": "{date}까지 무료, 이후 월 {amount}.",
+            "trialEnd": "체험 종료일",
+            "trialEndInfo": "{date}에 {count, plural, other {고객 워크스페이스 #개}} 요금 {amount}이 청구되고 이후 매월 청구돼요(세금 별도). 그 전에 결제에서 해지하면 아무것도 청구되지 않아요.",
+            "trialWorkspace": "체험판에는 고객 워크스페이스 1개가 포함돼요. 더 열려면 요금제를 일찍 시작하세요.",
+            "billedMonthly": "월 단위 청구, 세금 별도.",
+            "workspaces": "요금제의 고객 워크스페이스",
+            "included": "포함",
+            "brand": "내 브랜드의 White label",
+            "brandInfoTitle": "내 브랜드가 적용되는 곳",
+            "brandInfo": "앱, 이메일, 모든 동료에 내 이름, 로고, 색상, 도메인, 지원 이메일.",
+            "clients": "고객마다 전용 워크스페이스",
+            "buildOnce": "한 번 만들어 모든 고객에 설치",
+            "unlimited": "고객당 동료와 사용자 무제한",
+            "access": "고객마다 보이는 것 설정",
+            "accessInfoTitle": "고객에게 보이는 것",
+            "accessInfo": "전체 접근, 표준, 또는 사용만. 각 동료 설정을 편집, 보기 또는 숨김으로 지정하세요.",
+            "ai": "고객의 AI 요금제 또는 내 크레딧으로 실행",
+            "aiInfoTitle": "AI 비용 부담",
+            "aiInfo": "각 고객은 자체 ChatGPT나 Claude 요금제로 로그인하거나 내가 지급한 크레딧을 써요. 요금제 하나를 여러 고객이 공유할 수 없어요.",
+            "resell": "고객은 내가 정한 가격으로 나에게 결제",
+            "expert": "Rerun의 Experts 페이지에 등록되는 내 에이전시",
+            "expertInfoTitle": "Rerun의 Experts 페이지",
+            "expertInfo": "Rerun 도움이 필요한 기업이 거기서 나를 찾아요. 요금제가 시작되면 공개돼요."
+        },
+        "ready": {
+            "title": "{name} 준비 완료.",
+            "alone": "지금은 내 에이전시만 열 수 있어요.",
+            "invitedOne": "{email}에 초대를 보냈어요. 7일 동안 유효해요.",
+            "invited": "{count, plural, other {#명}}에게 초대를 보냈어요. 7일 동안 유효해요.",
+            "trial": "무료 체험은 {date}까지예요.",
+            "creditFailed": "크레딧을 추가하지 못했어요. 고객 페이지에서 추가하세요.",
+            "copyLink": "초대 링크 복사",
+            "linkCopied": "초대 링크를 복사했어요.",
+            "open": "{name} 열기",
+            "steps": "시작하기로 돌아가기",
+            "workspaces": "워크스페이스로 돌아가기"
+        },
+        "limit": {
+            "title": "체험판에서는 고객 워크스페이스 1개를 사용할 수 있어요",
+            "line": "지금 결제하고 {count}개 모두 열기: 체험이 종료되고 오늘 {amount}(세금 별도)이 청구돼요.",
+            "lineShort": "지금 결제하고 나머지 열기: 체험이 종료되고 요금제가 오늘 시작돼요.",
+            "pay": "지금 결제하고 {count}개 열기",
+            "payShort": "지금 결제",
+            "wait": "또는 기다리세요: {date}에 {count}개가 모두 열려요.",
+            "waitShort": "또는 기다리세요: {date}에 나머지가 열려요.",
+            "member": "팀 관리자가 더 열 수 있어요."
+        },
+        "alreadyRuns": "이미 {organization} 조직을 운영 중이에요."
     }
 }

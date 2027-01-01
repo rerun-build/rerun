@@ -72,42 +72,14 @@
         "ownAi": "Kendi yapay zekâsı · kredi verilmedi"
     },
     "create": {
-        "title": "Yeni çalışma alanı",
-        "question": "Kimin için?",
-        "close": "Kapat",
-        "logo": "Logo yükle",
-        "name": "Müşteri",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "En fazla {max} karakter",
-        "email": "Yöneticisi",
-        "emailPlaceholder": "siz@sirket.com",
-        "emailInvalid": "Geçerli bir e-posta adresi girin",
-        "logoTooLarge": "Bu görsel 8 MB'tan büyük",
-        "credit": "Başlangıç kredisi",
-        "noCredit": "Yok",
-        "submit": "Oluştur ve davet et",
-        "mailTo": "Kime: {email}",
-        "mailTitle": "Davet e-postası",
-        "done": {
-            "title": "{name} hazır.",
-            "description": "Davet {email} adresine gönderildi. Bu bağlantı da aynı işi görür:",
-            "sent": "Davet {email} adresine gönderildi.",
-            "copyLink": "Davet bağlantısını kopyala",
-            "creditFailed": "Kredi eklenemedi. Çalışma alanından ekleyin.",
-            "open": "Çalışma alanını gör"
-        },
         "addPlace": {
             "title": "{count, plural, one {# çalışma alanınızı} other {# çalışma alanınızı}} kullanıyorsunuz",
             "description": "Şimdi bir tane ekleyin: bugün orantılı olarak tahsil edilir ve her çalışma alanı yeni toplamın fiyatını alır.",
             "add": "Aylık {amount} daha fazlasına bir çalışma alanı ekle"
         },
-        "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır.",
-        "templates": "Şablonlar",
-        "templatesHint": "Çalışma alanı kurulduktan sonra yüklenir. Her biri bir kopyadır.",
         "region": "Bölge",
         "regionFull": "Şu anda burada boş makine yok",
-        "regionsFull": "Şu anda hiçbir bölgede boş makine yok",
-        "aiRegion": "Yapay zeka sağlayıcıları"
+        "regionsFull": "Şu anda hiçbir bölgede boş makine yok"
     },
     "detail": {
         "open": "Aç",
@@ -645,44 +617,9 @@
         "disk": "Disk %{percent} dolu",
         "lowCredit": "{days, plural, =0 {Bir günden az kredi} one {# günlük daha kredi} other {# günlük daha kredi}}"
     },
-    "firstVisit": {
-        "title": "{name} neredeyse açılıyor.",
-        "done": "Bitti",
-        "start": "Başla",
-        "optional": "İsteğe bağlı",
-        "steps": {
-            "brand": "Markanızı ayarlayın",
-            "domain": "Alan adınızı bağlayın",
-            "emailDomain": "E-postaları alan adınızdan gönderin",
-            "workspace": "İlk çalışma alanınızı oluşturun",
-            "team": "Ekibinizi davet edin"
-        }
-    },
     "agentSetup": {
-        "title": "Kurulumu ajanına bırak",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Prompt'u kopyala",
-        "copied": "Kopyalandı",
         "copyFailed": "Kopyalanamadı",
-        "show": "Prompt'u göster",
-        "hide": "Prompt'u gizle",
-        "prompt": "Beyaz etiket kuruluşum {name} için kurulumu, kuruluş API'si üzerinden yap.\n\nÖnce bağlan. Kendin bağlanamıyorsan, bunlardan hangisini yapmam gerektiğini söyle:\n- Claude, ChatGPT veya Cursor'da: {mcpUrl} URL'siyle özel bir bağlayıcı ekle ve istendiğinde oturum aç.\n- Claude Code'da: {command}\n- Codex'te: {codex}\n- Başka bir yerde: MCP sunucusu {mcpUrl} veya REST API {restUrl}, Authorization: Bearer {key} başlığıyla. Başvuru: {docs}\n\nSonra bana ajansımın web sitesini sor, oku, yalnızca sitede olmayanları sor ve şunları kur:\n1. Marka: ad, logo, renk ve tema, destek e-postası, koşullar, gizlilik, dokümantasyon ve faturalandırma bağlantıları.\n2. Uygulamanın, sayfaların ve e-postaların alan adları. Eklenecek her DNS kaydını bana ver.\n3. Ekip: adını verdiğim kişileri davet et.\n4. Uygun şablonlarla ilk müşteri çalışma alanı.\n\nSonunda neleri kurduğunu göster."
-    },
-    "setup": {
-        "title": "Yayına alma",
-        "progress": "{done} / {total}",
-        "done": "Bitti",
-        "created": "Çalışma alanı oluşturuldu",
-        "credit": "{amount} kredi eklendi",
-        "creditMissing": "Kredi eklendi",
-        "adminJoins": "{email} katılır",
-        "adminExpired": "{email} davetinin süresi doldu",
-        "adminJoined": "Yöneticisi katıldı",
-        "adminMissing": "Yöneticisi katılır",
-        "coworker": "İlk coworker işe alındı",
-        "copyLink": "Bağlantıyı kopyala",
-        "resend": "Yeniden gönder",
-        "invite": "Davet et"
+        "prompt": "Beyaz etiket kuruluşum {name} için kurulumu kuruluş API'si üzerinden yap.\n\nÖnce bağlan. Kendin bağlanamıyorsan şunlardan hangisini yapmam gerektiğini söyle:\n- Claude, ChatGPT veya Cursor'da: {mcpUrl} URL'sine sahip özel bir bağlayıcı ekle ve istenince giriş yap.\n- Claude Code'da: {command}\n- Codex'te: {codex}\n- Başka her yerde: {mcpUrl} MCP sunucusu veya {restUrl} REST API'si, Authorization: Bearer {key} başlığıyla. Referans: {docs}\n\nSonra ajansımın web sitesini iste, oku, yalnızca sitede yazmayanları sor ve şunları ayarla:\n1. Marka: ad, logo, renk ve tema, destek e-postası, koşullar, gizlilik, dokümanlar ve faturalandırma bağlantıları.\n2. Uygulama, sayfa ve e-posta alan adları. Eklemem gereken her DNS kaydını ver.\n3. Ekip: adını verdiğim kişileri davet et.\n\nSonunda neleri ayarladığını göster."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Henüz coworker yok",
         "coworkers": "{count, plural, one {# coworker} other {# coworker}}"
     },
+    "gettingStarted": {
+        "title": "Başlarken",
+        "lead": "{count, plural, one {# adım} other {# adım}}: önce ilk müşteriniz markanız altında canlı, sonra Rerun Uzmanlar sayfasında profiliniz.",
+        "allDone": "Her şey hazır. Müşterilerinizin uygulaması markanızı taşıyor.",
+        "count": "{done} / {total}",
+        "progress": "{total} adımın {done} tamam",
+        "done": "Tamamlandı",
+        "edit": "Düzenle",
+        "skipped": "Atlandı",
+        "domainChecking": "Alan adınız denetleniyor. Genellikle birkaç dakika, en fazla bir saat.",
+        "seeProgress": "İlerlemeyi gör",
+        "invited": "{count, plural, one {# davet gönderildi.} other {# davet gönderildi.}}",
+        "steps": {
+            "brand": {
+                "title": "Logonuzu ve renginizi ekleyin",
+                "line": "Müşterileriniz uygulamada bizim değil sizin logonuzu ve renginizi görür.",
+                "cta": "Markanızı ekleyin"
+            },
+            "domain": {
+                "title": "Alan adınızı bağlayın",
+                "line": "Müşterilerinizin uygulamasını app.yourbrand.com gibi kendi adresinizde açın.",
+                "cta": "Alan adını bağla"
+            },
+            "client": {
+                "title": "İlk müşterinizi kurun",
+                "line": "Bir müşteri çalışma alanı kurun ve markanız altında görün. {days} günlük ücretsiz denemeniz orada başlar.",
+                "lineStarted": "Bir müşteri çalışma alanı kurun ve markanız altında görün.",
+                "cta": "Test müşterisi oluştur",
+                "ctaStarted": "Yeni müşteri",
+                "waitingForCard": "Kartınızı bekliyor",
+                "resume": "{name} kaydedildi. Denemenizi başlatmak için kartınızı ekleyin.",
+                "addCard": "Kart ekle",
+                "unmade": "{name} kaydedildi ama çalışma alanı henüz oluşturulmadı.",
+                "retry": "Tekrar dene",
+                "live": "{name} hazır.",
+                "liveTrial": "{name} hazır. Ücretsiz deneme bitişi: {date}."
+            }
+        },
+        "ai": {
+            "title": "Kurulumu yapay zekanız yapsın",
+            "line": "Yapay zeka uygulamanıza veya kodlama ajanınıza tek bir komut yapıştırın. Markanızı, alan adınızı ve ekibinizi sizin için ekler.",
+            "copy": "Komut metnini kopyala",
+            "copied": "Kopyalandı. Yapay zeka uygulamanıza yapıştırın.",
+            "close": "Kapat"
+        },
+        "video": {
+            "title": "Hoş geldiniz: {name}",
+            "lead": "Müşterilerin markanızla AI coworker alışını izleyin.",
+            "play": "Videoyu oynat: White label AI agents for agencies",
+            "sound": "Sesi aç",
+            "skip": "Şimdilik atla",
+            "start": "Başlarken"
+        }
+    },
     "trialBadge": {
         "label": "Deneme · {days}g",
         "today": "Bugün bitiyor",
         "tooltip": "Ücretsiz deneme, {days, plural, one {# gün} other {# gün}} kaldı. {date} öncesinde ücret alınmaz. Faturalandırmayı aç."
+    },
+    "newClient": {
+        "title": "Yeni müşteri",
+        "back": "Başlarken",
+        "backToWorkspaces": "Çalışma alanları",
+        "progress": "Adım {step} / {total}: {label}",
+        "next": "İleri",
+        "previous": "Geri",
+        "nothingCharged": "{days, plural, one {# gün} other {# gün}} boyunca ücret alınmaz",
+        "create": "Test müşterisi oluştur",
+        "createAndInvite": "Oluştur ve davet et",
+        "createOnly": "Müşteri oluştur",
+        "steps": {
+            "client": {
+                "label": "Müşteri",
+                "title": "Bu çalışma alanı kimin için?",
+                "lineTest": "Test müşteriniz. Davetler denemeniz başlayınca gönderilir.",
+                "line": "Davetler e-postayla gönderilir ve 7 gün geçerlidir."
+            },
+            "regions": {
+                "label": "Bölgeler",
+                "title": "Nerede çalışacak?",
+                "line": "Dosyalarının kaldığı ve yapay zeka isteklerinin gittiği yer."
+            },
+            "ai": {
+                "label": "Yapay zeka ve krediler",
+                "title": "Hangi yapay zekayı alıyorlar?",
+                "line": "Coworker'larının kullanacağı yapay zeka profilini ve başlangıç kredisini seçin."
+            }
+        },
+        "client": {
+            "title": "Müşteri",
+            "logo": "Logo",
+            "logoTooLarge": "Bu görsel {max} MB'den büyük",
+            "logoType": "PNG, JPG, SVG veya WebP görsel kullanın",
+            "name": "Müşteri adı",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Müşterinize bir ad verin."
+        },
+        "invites": {
+            "label": "Kişileri davet edin (isteğe bağlı)",
+            "info": "Her kişi markanızdan 7 gün geçerli bir davet alır. Denemek için kendi e-postanızı davet edip müşterinizin ne gördüğünü görün.",
+            "placeholder": "ad@musteri.com",
+            "role": "Rol",
+            "admin": {
+                "name": "Yönetici",
+                "line": "Çalışma alanını yönetir ve kişi davet eder."
+            },
+            "member": {
+                "name": "Üye",
+                "line": "Coworker'larla çalışır."
+            },
+            "add": "Bir kişi daha ekle",
+            "remove": "Çıkar: {email}",
+            "removeRow": "Bu satırı kaldır",
+            "empty": "Boş bırakırsanız yalnızca ajansınız girebilir.",
+            "invalid": "Geçerli bir e-posta adresi girin",
+            "twice": "Bu adres zaten listede"
+        },
+        "aiRegion": {
+            "title": "Yapay zeka bölgesi",
+            "line": "Yapay zeka isteklerinin işlendiği yer: her yer, yalnızca AB veya yalnızca ABD.",
+            "info": "Yapay zeka isteklerinin gidebileceği yer. Her yer tüm modelleri açar; bölge seçimi istekleri oradaki sağlayıcılarda tutar."
+        },
+        "region": {
+            "title": "Bölge",
+            "line": "Makinelerinin ve dosyalarının kaldığı ülke.",
+            "info": "Makinelerinin çalıştığı ülke. Size en yakın olanı seçtik."
+        },
+        "profile": {
+            "title": "Yapay zeka profili",
+            "line": "Coworker'larının çalıştığı modeller ve her birinin kaynağı.",
+            "info": "İstediğiniz müşteriye verebileceğiniz bir yapay zeka seviyeleri seti. Her seviye tek model çalıştırır. Coworker'ları bir seviye seçer. Modeli ve onu çalıştıran kaynağı siz seçersiniz. Erişim'de izin verirseniz yöneticileri kendi Claude veya ChatGPT planını da bağlayabilir.",
+            "new": "Yeni yapay zeka profili",
+            "manage": "Profilleri Modeller'den yönetin",
+            "created": "{name} hazır. İstediğiniz zaman Modeller'den düzenleyin.",
+            "saved": "{name} kaydedildi."
+        },
+        "credits": {
+            "title": "Başlangıç kredisi",
+            "line": "Rezervinizden aktarılır. Daha sonra ekleyebilir veya geri alabilirsiniz.",
+            "reserve": "Rezerviniz: {credits} kredi",
+            "forClient": "{client} için",
+            "thisClient": "bu müşteri",
+            "left": "Rezervinizde kalan",
+            "none": "Yok",
+            "locked": "Rerun kredisi planınız başladığında açılır.",
+            "lockedLine": "O zamana kadar coworker'ları kendi Claude veya ChatGPT hesabıyla ya da sizin OpenRouter anahtarınızla çalışır.",
+            "emptyReserve": "Rezerviniz boş. Krediler'den kredi alın, sonra bu müşteriye verin.",
+            "noneWithCredit": "Rerun kredisiyle ödenen seviyeler, kredileri olana kadar çalışmaz."
+        },
+        "checkout": {
+            "title": "Beyaz etiket ücretsiz denemenizi başlatın",
+            "subtitle": "{days, plural, one {# gün} other {# gün}} boyunca ücret alınmaz. İlk ödemenizden bir gün önce hatırlatırız.",
+            "trial": "Ücretsiz deneme",
+            "dueToday": "bugün ödenecek",
+            "dueTodayTitle": "Bugün ödenecek",
+            "start": "Ücretsiz denememi başlat",
+            "footnote": "Bugün ücret yok · {date} öncesinde istediğiniz zaman iptal edin",
+            "cancelAnytime": "Her an iptal",
+            "updating": "Fiyatınız güncelleniyor…",
+            "wait": "Bir saniye…",
+            "confirming": "Ödemeniz gerçekleşti. Müşteriniz açılıyor…",
+            "slow": "Bu normalden uzun sürüyor. Sayfayı açık tutun: müşteriniz kendiliğinden açılır.",
+            "failed": "Ödeme gerçekleşmedi. Tekrar deneyin.",
+            "terms": "İşletmem adına <terms>Hizmet Koşulları</terms>'nı ve <partner>Beyaz Etiket İş Ortağı Koşulları</partner>'nı kabul ediyorum.",
+            "termsMissing": "Koşulları kabul edin",
+            "notCharged": "Ücret alınmadı. Başka bir kart deneyin.",
+            "tryAgain": "Tekrar dene",
+            "cardForm": {
+                "title": "Kart formu yüklenemedi",
+                "line": "Bağlantınızı kontrol edin, ardından tekrar deneyin."
+            },
+            "trialUsed": {
+                "title": "Bu kart zaten ücretsiz denemede kullanıldı",
+                "line": "Şimdi abone olun: bugün {amount}, {count, plural, one {# çalışma alanının tümü} other {# çalışma alanının tümü}} hemen açılır.",
+                "subscribe": "{amount} karşılığında abone ol"
+            },
+            "notCreated": {
+                "titleTrial": "Denemeniz başladı ama {name} oluşturulamadı",
+                "title": "Planınız aktif ama {name} oluşturulamadı",
+                "line": "Tekrar deneyin: iki kez ödemezsiniz."
+            },
+            "quoted": "“{quote}”",
+            "role": "{role}, {company}",
+            "rating": "{site}: 5 üzerinden {score}, {count, plural, one {# yorum} other {# yorum}}",
+            "reviews": "{count, plural, one {# yorum} other {# yorum}}",
+            "dueTodayTaxed": "bugün ödenecek, vergiler dahil",
+            "returning": "Ödemeniz denetleniyor."
+        },
+        "plan": {
+            "name": "Beyaz etiket",
+            "line": "Müşterilerine kendi adıyla yapay zeka satan herkes için.",
+            "perMonth": "/ay",
+            "trialPrice": "{date} tarihine kadar ücretsiz, sonra aylık {amount}.",
+            "trialEnd": "deneme süresinin sonu",
+            "trialEndInfo": "{date} tarihinde {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için {amount} çekeriz, sonra her ay (vergiler hariç). Daha önce Faturalandırma'dan iptal ederseniz ücret alınmaz.",
+            "trialWorkspace": "Denemeniz 1 müşteri çalışma alanı içerir. Daha fazlasını açmak için planınızı erken başlatın.",
+            "billedMonthly": "Aylık faturalandırılır, vergiler hariç.",
+            "workspaces": "Planınızdaki müşteri çalışma alanları",
+            "included": "Dahil",
+            "brand": "Kendi markanız altında beyaz etiket",
+            "brandInfoTitle": "Markanızı taşıyanlar",
+            "brandInfo": "Adınız, logonuz, renginiz, alan adınız ve destek e-postanız uygulamada, e-postalarda ve her Coworker'da.",
+            "clients": "Her müşteriye özel çalışma alanı",
+            "buildOnce": "Bir kez kurun, her müşteriye yükleyin",
+            "unlimited": "Müşteri başına sınırsız Coworker ve kullanıcı",
+            "access": "Müşterinin gördüğünü seçin",
+            "accessInfoTitle": "Her müşterinin gördüğü",
+            "accessInfo": "Tam erişim, Standart veya Yalnızca kullanım. Her Coworker'ın kurulumunu Düzenleme, Görüntüleme veya Gizli yapın.",
+            "ai": "Onların AI planı veya sizin krediniz",
+            "aiInfoTitle": "Yapay zekayı kim ödüyor",
+            "aiInfo": "Her müşteri kendi ChatGPT veya Claude planıyla giriş yapar ya da dağıttığınız kredileri kullanır. Bir plan müşteriler arasında paylaşılamaz.",
+            "resell": "Müşterileriniz size, sizin fiyatınızdan öder",
+            "expert": "Ajansınız Rerun Uzmanlar sayfasında",
+            "expertInfoTitle": "Rerun Uzmanlar sayfası",
+            "expertInfo": "Rerun konusunda yardım isteyen işletmeler sizi orada bulur. Planınız başlayınca yayına girer."
+        },
+        "ready": {
+            "title": "{name} hazır.",
+            "alone": "Şimdilik yalnızca ajansınız açabilir.",
+            "invitedOne": "{email} davet aldı. 7 gün geçerli.",
+            "invited": "{count, plural, one {# kişi} other {# kişi}} davet aldı. 7 gün geçerli.",
+            "trial": "Ücretsiz denemeniz {date} tarihine kadar sürer.",
+            "creditFailed": "Krediler eklenemedi. Müşteri sayfasından ekleyin.",
+            "copyLink": "Davet bağlantısını kopyala",
+            "linkCopied": "Davet bağlantısı kopyalandı.",
+            "open": "Aç: {name}",
+            "steps": "Başlarken'e dön",
+            "workspaces": "Çalışma alanlarına dön"
+        },
+        "limit": {
+            "title": "Denemeniz 1 müşteri çalışma alanı içerir",
+            "line": "{count} alanın tümünü açmak için şimdi ödeyin: denemeniz biter ve bugün {amount} çekilir (vergiler hariç).",
+            "lineShort": "Diğerlerini açmak için şimdi ödeyin: denemeniz biter ve planınız bugün başlar.",
+            "pay": "Öde ve {count} alan aç",
+            "payShort": "Şimdi öde",
+            "wait": "Ya da {date}: {count} alan açılır.",
+            "waitShort": "Ya da diğerleri {date}’de.",
+            "member": "Daha fazlasını ekibinizin bir yöneticisi açabilir."
+        },
+        "alreadyRuns": "{organization} zaten sizin yönetiminizde."
     }
 }

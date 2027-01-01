@@ -72,42 +72,14 @@
         "ownAi": "AI propriu · fără credit acordat"
     },
     "create": {
-        "title": "Spațiu de lucru nou",
-        "question": "Pentru cine este?",
-        "close": "Închideți",
-        "logo": "Încărcați un logo",
-        "name": "Client",
-        "namePlaceholder": "Acme",
-        "nameTooLong": "Cel mult {max} caractere",
-        "email": "Administratorul clientului",
-        "emailPlaceholder": "nume@companie.ro",
-        "emailInvalid": "Introduceți o adresă de e-mail validă",
-        "logoTooLarge": "Această imagine depășește 8 MB",
-        "credit": "Credit inițial",
-        "noCredit": "Fără",
-        "submit": "Creați și invitați",
-        "mailTo": "Către {email}",
-        "mailTitle": "E-mailul de invitație",
-        "done": {
-            "title": "{name} este gata.",
-            "description": "{email} a primit invitația. Acest link face același lucru:",
-            "sent": "{email} a primit invitația.",
-            "copyLink": "Copiați linkul de invitație",
-            "creditFailed": "Creditul nu a putut fi adăugat. Adăugați-l din spațiul de lucru.",
-            "open": "Vedeți spațiul de lucru"
-        },
         "addPlace": {
             "title": "Folosiți {count, plural, one {# spațiu de lucru, cât aveți} few {toate cele # spații de lucru} other {toate cele # de spații de lucru}}",
             "description": "Adăugați unul acum: se facturează astăzi, proporțional, și fiecare spațiu de lucru primește prețul noului total.",
             "add": "Adăugați un spațiu de lucru pentru încă {amount} pe lună"
         },
-        "noCreditHint": "Fără: coworkerii lor rulează pe propriul Claude sau ChatGPT.",
-        "templates": "Șabloane",
-        "templatesHint": "Se instalează după ce spațiul de lucru este configurat. Fiecare este o copie.",
         "region": "Regiune",
         "regionFull": "Nicio mașină liberă aici momentan",
-        "regionsFull": "Nicio regiune nu are o mașină liberă momentan",
-        "aiRegion": "Furnizori de IA"
+        "regionsFull": "Nicio regiune nu are o mașină liberă momentan"
     },
     "detail": {
         "open": "Deschideți",
@@ -645,44 +617,9 @@
         "disk": "Disc plin {percent}%",
         "lowCredit": "{days, plural, =0 {Credit pentru sub o zi} one {Credit pentru încă # zi} few {Credit pentru încă # zile} other {Credit pentru încă # de zile}}"
     },
-    "firstVisit": {
-        "title": "{name} este aproape deschis.",
-        "done": "Gata",
-        "start": "Începeți",
-        "optional": "Opțional",
-        "steps": {
-            "brand": "Setați brandul",
-            "domain": "Conectați domeniul",
-            "emailDomain": "Trimiteți e-mailurile de pe domeniul dvs.",
-            "workspace": "Creați primul spațiu de lucru",
-            "team": "Invitați-vă echipa"
-        }
-    },
     "agentSetup": {
-        "title": "Lasă agentul tău să o configureze",
-        "description": "Claude, ChatGPT, Cursor",
-        "copy": "Copiază promptul",
-        "copied": "Copiat",
         "copyFailed": "Copierea a eșuat",
-        "show": "Arată promptul",
-        "hide": "Ascunde promptul",
-        "prompt": "Configurează organizația mea white label {name} prin API-ul ei de organizație.\n\nConectează-te mai întâi. Dacă nu te poți conecta singur, spune-mi pe care dintre aceste variante să o urmez:\n- În Claude, ChatGPT sau Cursor: adaugă un conector personalizat cu URL-ul {mcpUrl} și autentifică-te când ți se cere.\n- În Claude Code: {command}\n- În Codex: {codex}\n- Oriunde altundeva: serverul MCP {mcpUrl} sau API-ul REST {restUrl}, cu antetul Authorization: Bearer {key}. Referință: {docs}\n\nApoi cere-mi site-ul agenției mele, citește-l, întreabă-mă doar ce nu spune și configurează:\n1. Brandul: nume, logo, culoare și temă, e-mail de suport, linkuri către termeni, confidențialitate, documentație și facturare.\n2. Domeniile aplicației, ale paginilor și ale e-mailurilor. Dă-mi fiecare înregistrare DNS de adăugat.\n3. Echipa: invită persoanele pe care le numesc.\n4. Un prim spațiu de lucru pentru un client, cu șabloanele potrivite.\n\nLa final, arată-mi ce ai configurat."
-    },
-    "setup": {
-        "title": "Punere în funcțiune",
-        "progress": "{done} din {total}",
-        "done": "Gata",
-        "created": "Spațiu de lucru creat",
-        "credit": "Credite adăugate: {amount}",
-        "creditMissing": "Credit adăugat",
-        "adminJoins": "{email} se alătură",
-        "adminExpired": "Invitația pentru {email} a expirat",
-        "adminJoined": "Administratorul s-a alăturat",
-        "adminMissing": "Administratorul se alătură",
-        "coworker": "Primul coworker angajat",
-        "copyLink": "Copiați linkul",
-        "resend": "Retrimiteți",
-        "invite": "Invitați"
+        "prompt": "Configurați organizația mea white label {name} prin API-ul ei de organizație.\n\nConectați-vă mai întâi. Dacă nu vă puteți conecta singur, spuneți-mi pe care dintre acestea să o fac:\n- În Claude, ChatGPT sau Cursor: adaug un conector personalizat cu URL-ul {mcpUrl} și mă conectez când mi se cere.\n- În Claude Code: {command}\n- În Codex: {codex}\n- Oriunde altundeva: serverul MCP {mcpUrl} sau REST API {restUrl}, cu antetul Authorization: Bearer {key}. Referință: {docs}\n\nApoi cereți-mi site-ul agenției, citiți-l, întrebați-mă doar ce nu spune și configurați:\n1. Brandul: nume, logo, culoare și temă, e-mail de asistență, termeni, confidențialitate, linkuri de documentație și facturare.\n2. Domeniile aplicației, ale paginilor și ale e-mailurilor. Dați-mi fiecare înregistrare DNS de adăugat.\n3. Echipa: invitați persoanele pe care le numesc.\n\nArătați-mi la final ce ați setat."
     },
     "preview": {
         "titles": {
@@ -1932,9 +1869,245 @@
         "none": "Niciun coworker încă",
         "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
     },
+    "gettingStarted": {
+        "title": "Primii pași",
+        "lead": "{count, plural, one {# pas} few {# pași} other {# de pași}}: primul client activ sub brandul dumneavoastră, apoi profilul pe pagina Experți Rerun.",
+        "allDone": "Totul e gata. Aplicația clienților poartă brandul dumneavoastră.",
+        "count": "{done} din {total}",
+        "progress": "{done} din {total} finalizate",
+        "done": "Gata",
+        "edit": "Editați",
+        "skipped": "Omis",
+        "domainChecking": "Verificăm domeniul. De obicei câteva minute, până la o oră.",
+        "seeProgress": "Vedeți progresul",
+        "invited": "{count, plural, one {# invitație trimisă.} few {# invitații trimise.} other {# de invitații trimise.}}",
+        "steps": {
+            "brand": {
+                "title": "Adăugați logoul și culoarea",
+                "line": "Clienții văd logoul și culoarea dumneavoastră în aplicație, nu pe ale noastre.",
+                "cta": "Adăugați brandul"
+            },
+            "domain": {
+                "title": "Conectați domeniul",
+                "line": "Deschideți aplicația clienților la adresa dumneavoastră, de exemplu app.branduldvs.com.",
+                "cta": "Conectați domeniul"
+            },
+            "client": {
+                "title": "Configurați primul client",
+                "line": "Configurați un spațiu de lucru client și vedeți-l sub brandul dumneavoastră. Proba gratuită de {days} zile începe acolo.",
+                "lineStarted": "Configurați un spațiu de lucru client și vedeți-l sub brandul dumneavoastră.",
+                "cta": "Creați client de test",
+                "ctaStarted": "Client nou",
+                "waitingForCard": "Se așteaptă cardul",
+                "resume": "{name} este salvat. Adăugați cardul pentru a începe proba.",
+                "addCard": "Adăugați cardul",
+                "unmade": "{name} este salvat, dar spațiul de lucru nu e creat încă.",
+                "retry": "Reîncercați",
+                "live": "{name} e gata.",
+                "liveTrial": "{name} e gata. Probă gratuită până pe {date}."
+            }
+        },
+        "ai": {
+            "title": "Lăsați AI-ul să facă configurarea",
+            "line": "Lipiți un prompt în aplicația AI ori agentul de cod. Adaugă brandul, domeniul și echipa.",
+            "copy": "Copiați promptul",
+            "copied": "Copiat. Lipiți-l în aplicația AI.",
+            "close": "Închideți"
+        },
+        "video": {
+            "title": "Bun venit la {name}",
+            "lead": "Vedeți cum primesc clienții coworkeri AI sub brandul dumneavoastră.",
+            "play": "Redați videoclipul: agenți AI white label pentru agenții",
+            "sound": "Activați sunetul",
+            "skip": "Omiteți deocamdată",
+            "start": "Începeți"
+        }
+    },
     "trialBadge": {
         "label": "Probă · {days} z",
         "today": "Se termină azi",
         "tooltip": "Probă gratuită, {days, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}. Nu se debitează nimic înainte de {date}. Deschideți Facturare."
+    },
+    "newClient": {
+        "title": "Client nou",
+        "back": "Primii pași",
+        "backToWorkspaces": "Spații de lucru",
+        "progress": "Pasul {step} din {total}: {label}",
+        "next": "Înainte",
+        "previous": "Înapoi",
+        "nothingCharged": "Nimic debitat timp de {days, plural, one {# zi} few {# zile} other {# de zile}}",
+        "create": "Creați client de test",
+        "createAndInvite": "Creați și invitați",
+        "createOnly": "Creați client",
+        "steps": {
+            "client": {
+                "label": "Client",
+                "title": "Pentru cine e spațiul de lucru?",
+                "lineTest": "Clientul de test. Invitațiile pleacă la începerea probei.",
+                "line": "Invitațiile pleacă pe e-mail și sunt valabile 7 zile."
+            },
+            "regions": {
+                "label": "Regiuni",
+                "title": "Unde rulează?",
+                "line": "Unde rămân fișierele și unde ajung cererile AI."
+            },
+            "ai": {
+                "label": "AI și credit",
+                "title": "Ce AI primesc?",
+                "line": "Alegeți profilul AI al coworkerilor și eventualul credit de început."
+            }
+        },
+        "client": {
+            "title": "Client",
+            "logo": "Logo",
+            "logoTooLarge": "Imaginea depășește {max} MB",
+            "logoType": "Folosiți o imagine PNG, JPG, SVG sau WebP",
+            "name": "Numele clientului",
+            "namePlaceholder": "Acme",
+            "nameMissing": "Dați un nume clientului."
+        },
+        "invites": {
+            "label": "Invitați persoane (opțional)",
+            "info": "Fiecare primește o invitație de la brandul dumneavoastră, valabilă 7 zile. Pentru test, invitați propriul e-mail și vedeți ce vede clientul.",
+            "placeholder": "nume@client.ro",
+            "role": "Rol",
+            "admin": {
+                "name": "Administrator",
+                "line": "Administrează spațiul și invită persoane."
+            },
+            "member": {
+                "name": "Membru",
+                "line": "Lucrează cu coworkerii."
+            },
+            "add": "Adăugați altul",
+            "remove": "Eliminați {email}",
+            "removeRow": "Eliminați rândul",
+            "empty": "Lăsați gol și doar agenția dumneavoastră poate intra.",
+            "invalid": "Introduceți o adresă de e-mail validă",
+            "twice": "Adresa este deja în listă"
+        },
+        "aiRegion": {
+            "title": "Regiune AI",
+            "line": "Unde sunt procesate cererile AI: oriunde, doar UE sau doar SUA.",
+            "info": "Unde pot ajunge cererile AI. Oriunde deschide toate modelele; o regiune le păstrează la furnizori de acolo."
+        },
+        "region": {
+            "title": "Regiune",
+            "line": "Țara în care rămân mașina și fișierele.",
+            "info": "Țara în care rulează mașina. Am ales-o pe cea mai apropiată de dumneavoastră."
+        },
+        "profile": {
+            "title": "Profil AI",
+            "line": "Modelele pe care rulează coworkerii și de unde vine fiecare.",
+            "info": "Un set de niveluri AI pe care îl puteți da oricărui client. Fiecare nivel rulează un model. Coworkerii aleg un nivel. Dumneavoastră alegeți modelul și sursa. Administratorul lor își poate conecta propriul plan Claude sau ChatGPT, dacă permiteți în Acces.",
+            "new": "Profil AI nou",
+            "manage": "Gestionați profilurile în Modele",
+            "created": "{name} e gata. Editați-l oricând în Modele.",
+            "saved": "{name} salvat."
+        },
+        "credits": {
+            "title": "Credit de început",
+            "line": "Trecut din rezervă. Puteți adăuga sau recupera mai târziu.",
+            "reserve": "Rezerva: {credits} credite",
+            "forClient": "Pentru {client}",
+            "thisClient": "acest client",
+            "left": "Rămas în rezervă",
+            "none": "Niciunul",
+            "locked": "Creditele Rerun se deschid când începe planul.",
+            "lockedLine": "Până atunci, coworkerii rulează pe propriul Claude sau ChatGPT, ori pe cheia dumneavoastră OpenRouter.",
+            "emptyReserve": "Rezerva este goală. Cumpărați credit în Credit, apoi dați-l acestui client.",
+            "noneWithCredit": "Nivelurile plătite cu credit Rerun nu rulează până nu există credit."
+        },
+        "checkout": {
+            "title": "Începeți proba gratuită white label",
+            "subtitle": "Nimic debitat timp de {days, plural, one {# zi} few {# zile} other {# de zile}}. Vă amintim cu o zi înaintea primei plăți.",
+            "trial": "Probă gratuită",
+            "dueToday": "de plată azi",
+            "dueTodayTitle": "De plată azi",
+            "start": "Începeți proba gratuită",
+            "footnote": "Fără plată azi · Anulați oricând înainte de {date}",
+            "cancelAnytime": "Anulați oricând",
+            "updating": "Actualizăm prețul…",
+            "wait": "O clipă…",
+            "confirming": "Plata a trecut. Deschidem clientul…",
+            "slow": "Durează mai mult decât de obicei. Păstrați pagina deschisă: clientul se deschide singur.",
+            "failed": "Plata nu a trecut. Încercați din nou.",
+            "terms": "Accept <terms>Termenii serviciului</terms> și <partner>Termenii pentru parteneri White Label</partner> în numele firmei mele.",
+            "termsMissing": "Acceptați termenii",
+            "notCharged": "Nu s-a debitat nimic. Încercați alt card.",
+            "tryAgain": "Reîncercați",
+            "cardForm": {
+                "title": "Formularul de card nu s-a încărcat",
+                "line": "Verificați conexiunea, apoi încercați din nou."
+            },
+            "trialUsed": {
+                "title": "Acest card a avut deja o probă gratuită",
+                "line": "Abonați-vă acum: {amount} azi, iar {count, plural, one {# spațiu de lucru se deschide} few {toate cele # spații de lucru se deschid} other {toate cele # de spații de lucru se deschid}} dintr-o dată.",
+                "subscribe": "Abonați-vă cu {amount}"
+            },
+            "notCreated": {
+                "titleTrial": "Proba e activă, dar {name} nu a fost creat",
+                "title": "Planul e activ, dar {name} nu a fost creat",
+                "line": "Reîncercați: nu plătiți de două ori."
+            },
+            "quoted": "„{quote}”",
+            "role": "{role} la {company}",
+            "rating": "{site}: {score} din 5, {count, plural, one {# recenzie} few {# recenzii} other {# de recenzii}}",
+            "reviews": "{count, plural, one {# recenzie} few {# recenzii} other {# de recenzii}}",
+            "dueTodayTaxed": "de plată azi, cu taxe",
+            "returning": "Verificăm plata."
+        },
+        "plan": {
+            "name": "White label",
+            "line": "Pentru oricine vinde AI clienților sub propriul nume.",
+            "perMonth": "/lună",
+            "trialPrice": "Gratuit până pe {date}, apoi {amount} pe lună.",
+            "trialEnd": "finalul probei",
+            "trialEndInfo": "Pe {date} debităm {amount} pentru {count, plural, one {# spațiu de lucru client} few {# spații de lucru client} other {# de spații de lucru client}}, apoi lunar, fără taxe. Anulați din Facturare înainte și nu se debitează nimic.",
+            "trialWorkspace": "Proba include 1 spațiu de lucru client. Pentru mai multe, începeți planul mai devreme.",
+            "billedMonthly": "Facturat lunar, fără taxe.",
+            "workspaces": "Spații de lucru client în plan",
+            "included": "Inclus",
+            "brand": "White label, sub brandul dumneavoastră",
+            "brandInfoTitle": "Ce poartă brandul",
+            "brandInfo": "Numele, logoul, culoarea, domeniul și e-mailul de asistență pe aplicație, e-mailuri și fiecare Coworker.",
+            "clients": "Un spațiu de lucru privat pentru fiecare client",
+            "buildOnce": "Creați o dată, instalați la fiecare client",
+            "unlimited": "Coworkeri și utilizatori nelimitați per client",
+            "access": "Alegeți ce vede fiecare client",
+            "accessInfoTitle": "Ce vede fiecare client",
+            "accessInfo": "Acces complet, Standard sau Doar utilizare. Configurarea fiecărui Coworker: Editare, Vizualizare sau Ascuns.",
+            "ai": "Pe planul lor AI sau creditul dvs.",
+            "aiInfoTitle": "Cine plătește AI-ul",
+            "aiInfo": "Fiecare client se conectează cu propriul plan ChatGPT sau Claude, ori folosește creditul acordat. Un plan nu poate fi împărțit între clienți.",
+            "resell": "Clienții vă plătesc, la prețul dumneavoastră",
+            "expert": "Agenția, listată pe pagina Experți Rerun",
+            "expertInfoTitle": "Pagina Experți Rerun",
+            "expertInfo": "Firmele care vor ajutor cu Rerun vă găsesc acolo. Devine public când începe planul."
+        },
+        "ready": {
+            "title": "{name} e gata.",
+            "alone": "Doar agenția dumneavoastră îl poate deschide.",
+            "invitedOne": "{email} a primit invitația. Este valabilă 7 zile.",
+            "invited": "{count, plural, one {# persoană a primit invitația.} few {# persoane au primit invitația.} other {# de persoane au primit invitația.}} Este valabilă 7 zile.",
+            "trial": "Proba gratuită durează până pe {date}.",
+            "creditFailed": "Creditul nu a putut fi adăugat. Adăugați-l din pagina clientului.",
+            "copyLink": "Copiați linkul",
+            "linkCopied": "Link de invitație copiat.",
+            "open": "Deschideți {name}",
+            "steps": "Înapoi la Primii pași",
+            "workspaces": "Înapoi la Spații de lucru"
+        },
+        "limit": {
+            "title": "Proba include 1 spațiu de lucru client",
+            "line": "Plătiți acum pentru toate cele {count}: proba se încheie și {amount} se debitează azi, fără taxe.",
+            "lineShort": "Plătiți acum pentru celelalte: proba se încheie și planul începe azi.",
+            "pay": "Plătiți pentru {count}",
+            "payShort": "Plătiți acum",
+            "wait": "Sau toate {count} pe {date}.",
+            "waitShort": "Sau așteptați: celelalte se deschid pe {date}.",
+            "member": "Un administrator poate deschide mai multe."
+        },
+        "alreadyRuns": "Conduceți deja {organization}."
     }
 }
