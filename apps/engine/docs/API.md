@@ -108,7 +108,7 @@ version the folder is at against the one this build takes it to.
   which is a run in flight with no conversation), `backgroundCommands` the commands a coworker left
   running after its turn (`nohup … &`) and started less than 12 hours ago, which hold an update back like a
   run, `desktopViewers` the open screen connections.
-- `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
+- `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `published.files` (`/agents/:id/published`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.azure`, `connections.microsoft`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `vault.api` (a `secret` item takes `api`, see [`POST /vault`](#post-vault)), `foreman.vault`, `foreman.agent` (the Chief of
@@ -1739,15 +1739,16 @@ subscription and moves on once, in the same order.
 
 ## Files
 
-Three roots share one router:
+Four roots share one router:
 
 - **Per-agent (private):** `/agents/:id/files` → the agent's `agents/<id>/workspace/`. This is the same jail the `fs_*` tools use.
 - **Shared (global):** `/shared/files` → `shared/`, a common space every agent can read and write (the `shared_*` tools). Use it to move files between agents.
 - **Skill folder:** `/agents/:id/skills/:slug/files` → `agents/<id>/skills/<slug>/`.
+- **Published:** `/agents/:id/published` → `agents/<id>/published/`, what the agent's published links serve. Files are capped at 200 MB there.
 
 All paths are relative to the root. Traversal (`../…`) or absolute paths outside the root return
 `400 Path escapes the root`. A missing file answers `404 { "error": "file not found" }`, a full disk
-`507`. Below, `<base>` is any of the three prefixes.
+`507`. Below, `<base>` is any of the four prefixes.
 
 ### `GET <base>?path=<dir>`
 
@@ -1810,6 +1811,16 @@ curl -X PUT "$BASE/shared/files/raw?dir=images&name=photo.png" --data-binary @ph
 ```
 
 Returns `{ "path": "images/photo.png", "bytes": 12345 }` `201`, `400` over the cap, `507` when the disk is full.
+
+### `POST /agents/:id/published/copy`
+
+Copy a new version of a published link out of the agent's workspace (`"scope": "agent"`) or the shared folder (`"shared"`), without the bytes leaving the machine. Each file lands at `<slug>/<version>/<index>`, its place in `paths` (300 at most). The version appears once every file is copied, and not at all if one fails. Announced by the `published.files` capability.
+
+```json
+{ "scope": "agent", "paths": ["site/index.html", "site/main.css"], "slug": "q2-report-k3m9xqw7pt", "version": "1798700000000" }
+```
+
+Returns `{ "sizes": [1204, 310] }` `201`, `404` when a file is missing, `507` when the disk is full.
 
 ### `POST <base>/move`
 

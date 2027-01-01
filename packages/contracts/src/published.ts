@@ -34,6 +34,20 @@ export const publishedLinkChangedSchema = z.object({ file: publishedLinkSchema }
 // where pages have no host of their own: the link then shows as its card.
 export const publishedPageOpenSchema = z.object({ url: z.string().nullable() })
 
+export const MAX_PUBLISHED_FILES = 300
+
+// A version of a link, copied on the machine from the folder of its coworker (or the shared one) to
+// `<slug>/<version>/<index>`: each file under its place in `paths`, so no name of a page reaches a path.
+export const publishedCopySchema = z.object({
+    scope: z.enum(['agent', 'shared']),
+    paths: z.array(z.string().min(1)).min(1).max(MAX_PUBLISHED_FILES),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    version: z.string().regex(/^[a-z0-9-]+$/),
+})
+export type PublishedCopy = z.infer<typeof publishedCopySchema>
+
+export const publishedCopyResultSchema = z.object({ sizes: z.array(z.number()) })
+
 // A link as a card names it: its host, and its path when it has one.
 export function publishedHostOf(url: string): string {
     try {

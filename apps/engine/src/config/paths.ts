@@ -173,6 +173,10 @@ export function returnWorkspace(borrowerId: string): void {
 
 export const workspaceDir = (id: string) => resolve(agentDir(lentWorkspaces.get(id) ?? id), 'workspace')
 
+// The published version of the coworker's pages and files, one folder per link. Outside `workspace/`, so
+// editing the source changes nothing online. Not an ARCHIVE_ROOTS entry: a copy of a coworker holds no link.
+export const publishedDir = (id: string) => resolve(agentDir(id), 'published')
+
 export const agentDataDir = (id: string) => resolve(agentDir(id), 'data')
 
 // Cookies, consents and cleared challenges outlive a single call. Not an ARCHIVE_ROOTS entry, so an

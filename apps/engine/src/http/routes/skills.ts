@@ -1,14 +1,13 @@
 import { Hono } from 'hono'
-import type { Context } from 'hono'
 import { Readable } from 'node:stream'
 import { z } from 'zod'
 import { create } from 'tar'
 import { connectorSkillReadOnlyError, MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES, skillFilePayloadSchema } from '@rerun/contracts'
 import { agentSkillShelf, deleteSkill, listSkills, parseSkillMarkdown, readSkill, skillExists, skillSlugFor, writeSkill, writeSkillFolder } from '../../skills/loader.js'
 import { skillDir, skillsDir } from '../../config/paths.js'
+import { requireAgent } from '../agent-param.js'
 import { createFilesRouter } from './files.js'
 import { listUsableSkillSummaries } from '../../skills/brain.js'
-import { agentExists } from '../../agents/loader.js'
 import { connectorSkillOwners } from '../../services/registry.js'
 import { badRequest, notFound } from '../../lib/errors.js'
 
@@ -22,12 +21,6 @@ export function skillImportSizeError(entries: { path: string; bytes: number }[])
         if (total > MAX_SKILL_FOLDER_BYTES) return 'Skill folder is too large (max 50 MB)'
     }
     return null
-}
-
-function requireAgent(c: Context): string {
-    const agentId = c.req.param('id')!
-    if (!agentExists(agentId)) throw notFound('agent')
-    return agentId
 }
 
 export function createSkillFilesRouter(): Hono {

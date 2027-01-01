@@ -100,7 +100,7 @@ const wholeFolder = (node: Node | null, path: string): StorageItem[] => (node &&
 type Coworker = { id: string; name: string; root: Node | null; uploads: Node | null }
 
 const COWORKER_PART_DIRS: Record<CoworkerPart, string[]> = {
-    files: ['workspace'],
+    files: ['workspace', 'published'],
     database: ['data'],
     memory: ['memory'],
     skills: ['skills'],

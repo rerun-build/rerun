@@ -96,6 +96,10 @@ export const ENGINE_CAPABILITY_FILES_STREAM = 'files.stream'
 // `GET .../files/zip?path=<folder>` streams a folder back as one ZIP.
 export const ENGINE_CAPABILITY_FILES_ZIP = 'files.zip'
 
+// `/agents/:id/published` keeps what a coworker published on the machine, and `POST .../published/copy`
+// copies a new version there from its folder or the shared one.
+export const ENGINE_CAPABILITY_PUBLISHED_FILES = 'published.files'
+
 // The foreman's own workspace takes the files of a chat message, and its runs can be read back.
 export const ENGINE_CAPABILITY_FOREMAN_FILES = 'foreman.files'
 

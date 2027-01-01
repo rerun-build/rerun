@@ -4,6 +4,10 @@ export const TEXT_FILE_PAGE_CHARS = 100_000
 
 export const MAX_UPLOAD_FILE_BYTES = 100 * 1024 * 1024
 
+// A single file a coworker publishes, copied beside its published pages: above the upload cap, since a
+// video a social network fetches by its address never goes through an upload.
+export const MAX_PUBLISHED_FILE_BYTES = 200 * 1024 * 1024
+
 // The JSON write path holds the whole body in memory on a 512 MB Box, so it gets a bound of its own
 // far below the upload cap. Past this size a file is downloaded and edited elsewhere.
 export const MAX_TEXT_WRITE_CHARS = 1_000_000

@@ -81,6 +81,7 @@ Everything lives under `RERUN_DATA_DIR` (default `~/.rerun`, `/data` in the Dock
       config.json               AgentConfig (model, tools, MCP, self-improvement, setup)
       .env                      the coworker's own variables (chmod 600, never returned)
       workspace/                private root of the fs_* tools and working directory of the shell
+      published/<slug>/<version>/  what its published links serve, copied at each publish
       skills/<slug>/SKILL.md    a reusable procedure (frontmatter + markdown) and its files
       schedules/<slug>.md       a scheduled task (cron/one-shot frontmatter + prompt)
       triggers/<slug>.md        a webhook trigger (frontmatter + prompt, holds its token)

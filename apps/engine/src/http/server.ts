@@ -31,6 +31,7 @@ import { doctorRoutes } from './routes/doctor.js'
 import { resourceRoutes } from './routes/resources.js'
 import { storageRoutes } from './routes/storage.js'
 import { createFilesRouter } from './routes/files.js'
+import { createPublishedRouter } from './routes/published.js'
 import { sharedFileMetaHooks } from '../brain/files.js'
 import { brainRoutes } from './routes/brain.js'
 import { brainSkillRoutes } from './routes/brain-skills.js'
@@ -108,6 +109,7 @@ export function createServer(): Hono {
             return workspaceDir(id)
         })
     )
+    api.route('/agents/:id/published', createPublishedRouter())
     api.route('/shared/files', createFilesRouter(() => sharedDir(), sharedFileMetaHooks))
     api.route('/shared/data', createDataRouter(() => getSharedDb(), { hidden: SHARED_HIDDEN_TABLES, sourceAgentIds: () => listAgentIdsOnDisk(), filesRoot: () => sharedDir() }))
     api.route('/usage', workspaceUsageRoutes)

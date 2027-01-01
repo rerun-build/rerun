@@ -65,7 +65,7 @@ export type FileChangeHooks = {
     removed: (path: string) => Promise<void>
 }
 
-export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileChangeHooks): Hono {
+export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileChangeHooks, maxUploadBytes = MAX_UPLOAD_FILE_BYTES): Hono {
     const router = new Hono()
 
     // Asking for a file that is not there is an answer, not a failure: an agent that installed no
@@ -154,9 +154,9 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
         // `Content-Length` is a forbidden header for fetch, so the sender passes the size here instead.
         // It only buys an early refusal; the cap that counts runs inside the pipe.
         const declared = Number(c.req.query('size') ?? 0)
-        if (declared > MAX_UPLOAD_FILE_BYTES) throw badRequest(`This file is larger than the ${MAX_UPLOAD_FILE_BYTES / 1024 / 1024} MB upload limit.`)
+        if (declared > maxUploadBytes) throw badRequest(`This file is larger than the ${maxUploadBytes / 1024 / 1024} MB upload limit.`)
 
-        const bytes = await store.writeStream(getRoot(c), path, body, MAX_UPLOAD_FILE_BYTES)
+        const bytes = await store.writeStream(getRoot(c), path, body, maxUploadBytes)
         await hooks?.written(path)
         return c.json({ path, bytes }, 201)
     })

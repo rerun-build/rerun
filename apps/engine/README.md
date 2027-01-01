@@ -74,6 +74,7 @@ agents/<id>/
   workspace/                private root of the fs_* tools and working directory of the shell
                             (which is not confined to it); .rerun/services.json lists its apps,
                             .rerun/tool-results/ keeps whole the tool results cut at 40,000 chars
+  published/<slug>/<version>/  what its published links serve, copied from its files at each publish (never archived)
   skills/<slug>/SKILL.md    reusable procedures, with bundled files beside them
   memory/<id>.md            durable memories (markdown + frontmatter)
   schedules/<slug>.md       scheduled tasks (cron or one-shot)

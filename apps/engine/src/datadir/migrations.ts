@@ -21,6 +21,7 @@ import { soundChatOnly } from './steps/18-sound-chat-only.js'
 import { remoteComputersSigned } from './steps/19-remote-computers-signed.js'
 import { spaceRoutes } from './steps/20-space-routes.js'
 import { healthData } from './steps/21-health-data.js'
+import { publishedFiles } from './steps/22-published-files.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -217,6 +218,14 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 21,
         id: 'health-data',
         up: () => healthData(stepIo()),
+    },
+    {
+        // The published version of each coworker's pages and files, kept on the machine. Empty at first:
+        // what was published before is brought over by the hub. An engine from before this step never
+        // reads the folder.
+        version: 22,
+        id: 'published-files',
+        up: () => publishedFiles(stepIo()),
     },
 ]
 
