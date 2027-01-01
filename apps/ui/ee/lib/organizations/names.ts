@@ -3,6 +3,8 @@
 export const ORGANIZATION_NAME_MAX = 40
 const FORBIDDEN_IN_NAME = /[{}<>#|\p{Cc}]/u
 
+export const cleanName = (raw: string) => raw.trim().replace(/\s+/g, ' ')
+
 export function isOrganizationName(raw: string): boolean {
     const name = raw.trim()
     return name.length >= 1 && name.length <= ORGANIZATION_NAME_MAX && !FORBIDDEN_IN_NAME.test(name)

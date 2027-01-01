@@ -18,21 +18,33 @@ export class FeatureUnavailableError extends AccessDeniedError {
     }
 }
 
-type OrganizationColumns = Pick<Database['public']['Tables']['workspaces']['Row'], 'organization_id' | 'organization_settings'>
+// A read that failed opens nothing: without it, a restricted client would be given everything.
+const unreadable = (error: { message: string }) => new Error(`Could not read what this workspace may do: ${error.message}`)
+
+type OrganizationColumns = Pick<Database['public']['Tables']['workspaces']['Row'], 'organization_id' | 'organization_settings' | 'access_profile_id'>
 
 // The same answer as `workspaceFeaturesOf`, for a caller that already holds the workspace row.
 export async function featuresOfWorkspaceRow(workspace: OrganizationColumns | null): Promise<WorkspaceFeatures> {
     if (!workspace?.organization_id) return FULL_ACCESS
     const own = ownWorkspaceSettings(workspace.organization_settings)
     if (own) return effectiveWorkspaceFeatures(own.features)
-    const { data: organization } = await selectMaybeSingle(createServiceRoleClient(), 'organizations', ['workspace_defaults'] as const, { id: workspace.organization_id })
+    const supabase = createServiceRoleClient()
+    if (workspace.access_profile_id) {
+        const { data: profile, error } = await selectMaybeSingle(supabase, 'organization_access_profiles', ['settings'] as const, { id: workspace.access_profile_id, organization_id: workspace.organization_id })
+        if (error) throw unreadable(error)
+        if (profile) return effectiveWorkspaceFeatures(readWorkspaceSettings(profile.settings).features)
+    }
+    // The settings of the default profile, which the database keeps there.
+    const { data: organization, error } = await selectMaybeSingle(supabase, 'organizations', ['workspace_defaults'] as const, { id: workspace.organization_id })
+    if (error) throw unreadable(error)
     return effectiveWorkspaceFeatures(readWorkspaceSettings(organization?.workspace_defaults).features)
 }
 
 // What the client of a workspace may do, as its organization set it. A workspace no organization runs
 // has everything. Read with the service role: a member never reads its organization's row.
 export const workspaceFeaturesOf = memoizedPerRequest(cache(async (workspaceId: number): Promise<WorkspaceFeatures> => {
-    const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id', 'organization_settings'] as const, { id: workspaceId })
+    const { data: workspace, error } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id', 'organization_settings', 'access_profile_id'] as const, { id: workspaceId })
+    if (error) throw unreadable(error)
     return featuresOfWorkspaceRow(workspace)
 }))
 

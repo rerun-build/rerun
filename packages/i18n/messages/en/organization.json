@@ -219,11 +219,6 @@
         "suspended": "This organization is suspended",
         "ownerOnly": "Only an admin can do this"
     },
-    "roles": {
-        "owner": "Owner",
-        "admin": "Admin",
-        "member": "Member"
-    },
     "status": {
         "active": "Live",
         "archived": "Archived",
@@ -1170,8 +1165,6 @@
     },
     "access": {
         "title": "Access",
-        "hint": "What your clients can do in their workspaces. Each workspace follows these defaults unless you change its own.",
-        "discard": "Discard",
         "presets": {
             "label": "Start from",
             "full": "Full access",
@@ -1184,7 +1177,8 @@
             "description": "Instructions, skills, memory and tools",
             "edit": "Edit",
             "view": "View",
-            "hidden": "Hidden"
+            "hidden": "Hidden",
+            "info": "Hidden also turns off Computer, Share links and API keys. Each of them could show how a coworker is set up."
         },
         "groups": {
             "workspace": "Workspace",
@@ -1194,7 +1188,7 @@
         "features": {
             "billing": {
                 "label": "Billing",
-                "description": "Billing link and credit gauge"
+                "description": "Billing link and credits gauge"
             },
             "credits": {
                 "label": "Credits",
@@ -1274,16 +1268,176 @@
             }
         },
         "lockedByConfig": "Off while coworker setup is hidden",
-        "detail": {
-            "useDefaults": "Use your defaults",
-            "useDefaultsHint": "Set on the <link>Access</link> page"
-        },
         "leave": {
             "title": "Leave without saving?",
             "description": "Your changes to access will be lost.",
             "confirm": "Leave",
             "stay": "Stay"
-        }
+        },
+        "lead": "Choose what’s in each client’s workspace. A part you turn off here is off for every person at that client, whatever their role.",
+        "newProfile": "New profile",
+        "close": "Close",
+        "default": "Default",
+        "offForThem": "Off for them",
+        "more": "+{count}",
+        "actions": "Actions for {name}",
+        "clientCount": "{count, plural, =0 {No clients yet} one {# client} other {# clients}}",
+        "applies": "{count, plural, =0 {No clients on it yet.} one {Applies to # client.} other {Applies to # clients.}}",
+        "chooseClients": "Choose clients",
+        "rename": "Rename",
+        "duplicate": "Duplicate",
+        "makeDefault": "Make default",
+        "delete": "Delete",
+        "deleteBlocked": "Move its clients first.",
+        "copyName": "{count, plural, =1 {{name} copy} other {{name} copy {count}}}",
+        "band": {
+            "title": "What a profile decides",
+            "line": "Which parts of the app their team can use. Set it once, give it to as many clients as you like.",
+            "switches": "{count, plural, one {# switch} other {# switches}}"
+        },
+        "summary": {
+            "allOn": "Everything on",
+            "chatOnly": "Everything off: they only chat",
+            "off": "Off: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Only on: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Start from",
+            "line": "Picking one sets everything below, except Chief of Staff and Credits. You can still change anything after."
+        },
+        "starts": {
+            "useOnly": "They chat with what you built. Nothing else.",
+            "standard": "They build. You keep billing, AI and the API.",
+            "full": "Everything on. They run it like you do."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Build coworkers",
+            "apps": "Apps",
+            "routines": "Routines",
+            "ownAi": "Own AI",
+            "billing": "Billing",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Your own mix",
+            "line": "Picked for you when the settings below match none of the others."
+        },
+        "effects": {
+            "billing": {
+                "on": "They see their credits and your payment link.",
+                "off": "They don’t see their credits or your payment link."
+            },
+            "credits": {
+                "on": "Coworkers run on the included models and paid data.",
+                "off": "Included models and paid data stop, for your team too."
+            },
+            "aiProviders": {
+                "on": "They plug in their own AI plans and API keys.",
+                "off": "They only run on the AI you give them."
+            },
+            "modelPicker": {
+                "on": "They pick the model of each coworker and chat.",
+                "off": "Every coworker keeps the model you set."
+            },
+            "inviteMembers": {
+                "on": "Their admins add their own people.",
+                "off": "Only your team adds their people."
+            },
+            "brain": {
+                "on": "They browse the Brain and shared files.",
+                "off": "No Brain. Files sent in a chat still open."
+            },
+            "vault": {
+                "on": "They add keys and apps their coworkers share.",
+                "off": "No Vault. Your team handles their keys."
+            },
+            "usage": {
+                "on": "They see what they spend and what ran.",
+                "off": "No Usage page: they don’t see what they spend."
+            },
+            "auditLog": {
+                "on": "They see who did what in the workspace.",
+                "off": "No log of who did what."
+            },
+            "chiefOfStaff": {
+                "on": "Their assistant builds and runs coworkers, under your name.",
+                "off": "No Chief of Staff here, for your team too."
+            },
+            "createCoworkers": {
+                "on": "They add, install and delete coworkers.",
+                "off": "They only use the coworkers you set up."
+            },
+            "rerunTemplates": {
+                "on": "Rerun’s free templates sit next to yours.",
+                "off": "Their library shows only your templates."
+            },
+            "computer": {
+                "on": "They open a coworker’s screen, files and terminal.",
+                "off": "No screen or files. Files sent in a chat still open."
+            },
+            "connectApps": {
+                "on": "They and their coworkers connect new apps.",
+                "off": "No new apps, not even through a coworker or routine."
+            },
+            "routines": {
+                "on": "Coworkers run tasks on a schedule.",
+                "off": "No routine runs, your team’s included."
+            },
+            "triggers": {
+                "on": "Other apps can wake a coworker with a webhook.",
+                "off": "Other apps can’t wake a coworker anymore."
+            },
+            "shareLinks": {
+                "on": "They share a coworker with a link.",
+                "off": "They can’t share a coworker by link."
+            },
+            "publish": {
+                "on": "They and their coworkers publish files as web pages.",
+                "off": "Nothing gets published, not even by a coworker."
+            },
+            "apiKeys": {
+                "on": "They create API keys and connect MCP clients.",
+                "off": "No API keys and no MCP access."
+            },
+            "webhooks": {
+                "on": "Their other tools get the workspace’s events.",
+                "off": "No events go out to their other tools."
+            }
+        },
+        "custom": {
+            "title": "Custom",
+            "line": "They keep their own settings until you put them on a profile."
+        },
+        "create": {
+            "title": "New access profile",
+            "line": "Name it and pick where it starts. Change the rest after.",
+            "submit": "Create"
+        },
+        "renameTitle": "Rename profile",
+        "name": "Name",
+        "namePlaceholder": "e.g. Clinics",
+        "clients": {
+            "title": "Clients on {name}",
+            "line": "A client has only one. Ticking it here moves it from its current one, right away.",
+            "here": "Already here",
+            "now": "Now on {name}",
+            "own": "On settings of their own",
+            "none": "Nothing changed.",
+            "warning": "This turns off {parts} for them now."
+        },
+        "deleteConfirm": {
+            "title": "Delete {name}?",
+            "description": "No client is on it."
+        },
+        "done": {
+            "created": "{name} created.",
+            "saved": "{count, plural, =0 {{name} saved.} one {{name} saved for # client.} other {{name} saved for # clients.}}",
+            "moved": "{count, plural, one {# client moved to {name}.} other {# clients moved to {name}.}}",
+            "madeDefault": "New clients now start on {name}.",
+            "deleted": "{name} deleted."
+        },
+        "discard": "Discard"
     },
     "models": {
         "title": "Models",
@@ -1695,28 +1849,136 @@
         "title": "Roles",
         "new": "New role",
         "empty": {
-            "title": "No roles yet",
-            "description": "Write one, every workspace gets it"
+            "title": "No role of your own yet",
+            "description": "Create one, then give it to people in your clients."
         },
-        "copyName": "{name} copy",
-        "closed": "Off in your Access defaults",
-        "reach": {
-            "menu": "Workspaces",
-            "title": "Where {name} applies",
-            "label": "Workspaces",
-            "all": {
-                "label": "All workspaces",
-                "summary": "New ones too"
-            },
-            "chosen": {
-                "label": "Chosen workspaces",
-                "summary": "Only the ones you pick"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} copy} other {{name} copy {count}}}",
+        "closed": "Off in your default access profile",
         "deleteConfirm": {
             "title": "Delete {name}?",
             "description": "Its people become Members.",
             "confirm": "Delete"
+        },
+        "lead": "Choose what each person at a client can do with what’s in their workspace. A part turned off in Access stays off, whatever their role.",
+        "create": "Create role",
+        "actions": "Actions for {name}",
+        "holders": "{count, plural, =0 {Nobody yet} one {# person} other {# people}}",
+        "own": {
+            "title": "Your roles",
+            "line": "In every client. Its admins can give them too."
+        },
+        "builtIn": {
+            "title": "Built in",
+            "line": "In every client. Shown as they come.",
+            "badge": "Built in"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Front desk",
+                "line": "Talks to coworkers, reads the Brain"
+            },
+            "accountManager": {
+                "name": "Account manager",
+                "line": "Runs coworkers, keeps the Brain up to date"
+            },
+            "reviewer": {
+                "name": "Reviewer",
+                "line": "Reads, changes nothing"
+            },
+            "blank": {
+                "name": "Blank",
+                "line": "Start from nothing"
+            }
+        },
+        "page": {
+            "lead": "Give it to people at your clients, then choose what it can do.",
+            "holders": "{count, plural, =0 {Nobody has it yet} one {# person has it} other {# people have it}}",
+            "empty": "It gives nothing yet. Choose what it can do below.",
+            "part": "{part} · {level}",
+            "levels": "What it can do",
+            "levelsLine": "Pick a level for each line. Each change is saved at once, for everyone who has this role.",
+            "limited": "{count, plural, =0 {In no client for now. Change it or give it to someone, and it reaches them all.} one {In # client for now. Change it or give it elsewhere, and it reaches them all.} other {In # clients for now. Change it or give it elsewhere, and it reaches them all.}}"
+        },
+        "summary": {
+            "nothing": "Can’t do anything yet",
+            "more": "{count, plural, one {# more} other {# more}}",
+            "sees": {
+                "coworkers": "Sees coworkers",
+                "conversations": "Sees conversations",
+                "chiefOfStaff": "Sees the Chief of Staff",
+                "boxes": "Sees Boxes",
+                "brain": "Sees the Brain",
+                "apps": "Sees apps and the Vault",
+                "publishing": "Sees published pages",
+                "computers": "Sees computers",
+                "ai": "Sees AI providers",
+                "members": "Sees members",
+                "workspace": "Sees workspace settings"
+            },
+            "worksOn": {
+                "coworkers": "Works with coworkers",
+                "conversations": "Works on conversations",
+                "chiefOfStaff": "Works with the Chief of Staff",
+                "boxes": "Works on Boxes",
+                "brain": "Works on the Brain",
+                "apps": "Works on apps and the Vault",
+                "publishing": "Works on published pages",
+                "computers": "Works on computers",
+                "ai": "Works on AI providers",
+                "members": "Works on members",
+                "workspace": "Works on workspace settings"
+            },
+            "manages": {
+                "coworkers": "Manages coworkers",
+                "conversations": "Manages conversations",
+                "chiefOfStaff": "Manages the Chief of Staff",
+                "boxes": "Manages Boxes",
+                "brain": "Manages the Brain",
+                "apps": "Manages apps and the Vault",
+                "publishing": "Manages published pages",
+                "computers": "Manages computers",
+                "ai": "Manages AI providers",
+                "members": "Manages members",
+                "workspace": "Manages workspace settings"
+            }
+        },
+        "parts": {
+            "coworkers": "The AI workers that do the tasks: talking to them, and their instructions, skills and routines.",
+            "conversations": "When a coworker asks a question or wants an OK before it acts.",
+            "chiefOfStaff": "The assistant that builds the team, briefs the coworkers and answers questions about the workspace.",
+            "boxes": "Groups of coworkers on the board, and who can reach each one.",
+            "brain": "The pages about the company that every coworker reads before it works.",
+            "apps": "The apps coworkers work in, signed in once and kept in the Vault.",
+            "publishing": "Pages and files coworkers make, shared in the workspace or by a public link.",
+            "computers": "A coworker’s own screen and files, and the computers people link to the workspace.",
+            "ai": "The AI accounts the workspace connects (a Claude or ChatGPT plan, or a key) and which model each coworker runs on.",
+            "members": "The people of this client’s workspace and the role each one has.",
+            "workspace": "Usage, the audit log, settings, the machine, API keys, webhooks and billing."
+        },
+        "info": {
+            "none": "{level}: they can’t do anything in this part.",
+            "level": "{level} lets them:",
+            "above": "Plus everything above."
+        },
+        "people": {
+            "title": "People",
+            "line": "A person has one role in each client. Giving them this one replaces it.",
+            "none": "Search above to give it to someone.",
+            "nobody": "Nobody has it yet.",
+            "noneJoined": "Nobody has joined a client yet.",
+            "add": "Add a person",
+            "search": "Search people or clients",
+            "noMatch": "No one matches.",
+            "hasIt": "Has it",
+            "lastAdmin": "Last Admin",
+            "makeMember": "Make Member",
+            "makeNamedMember": "Make {name} a Member"
+        },
+        "done": {
+            "created": "{name} created.",
+            "deleted": "{count, plural, =0 {{name} deleted.} one {{name} deleted. # person is now a Member.} other {{name} deleted. # people are now Members.}}",
+            "given": "{role} given to {name}.",
+            "reset": "{name} is now a Member."
         }
     },
     "menus": {
@@ -1749,6 +2011,10 @@
         "gotIt": "Got it",
         "toBilling": "Go to Billing",
         "contact": "Contact support"
+    },
+    "crew": {
+        "none": "No coworker yet",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
     "trialBadge": {
         "label": "Trial · {days}d",

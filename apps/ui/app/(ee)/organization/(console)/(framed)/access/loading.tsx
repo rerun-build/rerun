@@ -1,7 +1,1 @@
-'use client'
-
-import { AccessSkeleton } from '@/ee/components/organization/AccessView'
-
-export default function AccessLoading() {
-    return <AccessSkeleton />
-}
+export { ConsolePageSkeleton as default } from '@/ee/components/organization/frame/states'

@@ -47,11 +47,6 @@
         "suspended": "Această organizație este suspendată",
         "ownerOnly": "Doar pentru administratori"
     },
-    "roles": {
-        "owner": "Proprietar",
-        "admin": "Administrator",
-        "member": "Membru"
-    },
     "status": {
         "active": "Activ",
         "archived": "Arhivat",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Acces",
-        "hint": "Ce pot face clienții dumneavoastră în spațiile lor de lucru. Fiecare spațiu de lucru urmează aceste setări implicite, dacă nu le modificați pe ale lui.",
-        "discard": "Renunțați",
         "presets": {
             "label": "Porniți de la",
             "full": "Acces complet",
@@ -1012,7 +1005,8 @@
             "description": "Instrucțiuni, skill-uri, memorie și instrumente",
             "edit": "Editare",
             "view": "Vizualizare",
-            "hidden": "Ascunsă"
+            "hidden": "Ascunsă",
+            "info": "Ascuns dezactivează și Computer, Linkuri de partajare și Chei API. Fiecare ar putea arăta cum este configurat un coworker."
         },
         "groups": {
             "workspace": "Spațiu de lucru",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Dezactivat cât timp configurarea coworkerilor este ascunsă",
-        "detail": {
-            "useDefaults": "Folosiți setările implicite",
-            "useDefaultsHint": "Stabilite pe pagina <link>Acces</link>"
-        },
         "leave": {
             "title": "Ieșiți fără să salvați?",
             "description": "Modificările aduse accesului se pierd.",
             "confirm": "Ieșiți",
             "stay": "Rămâneți"
-        }
+        },
+        "lead": "Alegeți ce conține spațiul de lucru al fiecărui client. O parte dezactivată aici e oprită pentru toți oamenii acelui client, indiferent de rol.",
+        "newProfile": "Profil nou",
+        "close": "Închideți",
+        "default": "Implicit",
+        "offForThem": "Oprit pentru ei",
+        "more": "+{count}",
+        "actions": "Acțiuni pentru {name}",
+        "clientCount": "{count, plural, =0 {Niciun client încă} one {# client} few {# clienți} other {# de clienți}}",
+        "applies": "{count, plural, =0 {Niciun client pe el încă.} one {Se aplică la # client.} few {Se aplică la # clienți.} other {Se aplică la # de clienți.}}",
+        "chooseClients": "Alegeți clienți",
+        "rename": "Redenumiți",
+        "duplicate": "Duplicați",
+        "makeDefault": "Setați ca implicit",
+        "delete": "Ștergeți",
+        "deleteBlocked": "Mutați mai întâi clienții.",
+        "copyName": "{count, plural, =1 {Copie {name}} one {Copie {name} {count}} few {Copie {name} {count}} other {Copie {name} {count}}}",
+        "band": {
+            "title": "Ce decide un profil",
+            "line": "Ce părți ale aplicației poate folosi echipa lor. Setați o dată, dați-l oricâtor clienți doriți.",
+            "switches": "{count, plural, one {# comutator} few {# comutatoare} other {# de comutatoare}}"
+        },
+        "summary": {
+            "allOn": "Totul activat",
+            "chatOnly": "Totul oprit: doar discută",
+            "off": "Oprite: {names}{more, plural, =0 {} one { +{more}} few { +{more}} other { +{more}}}",
+            "on": "Doar active: {names}{more, plural, =0 {} one { +{more}} few { +{more}} other { +{more}}}"
+        },
+        "start": {
+            "title": "Porniți de la",
+            "line": "O alegere setează tot ce e mai jos, în afară de Chief of Staff și Credit. Puteți schimba orice după aceea."
+        },
+        "starts": {
+            "useOnly": "Discută cu ce ați construit. Nimic altceva.",
+            "standard": "Ei construiesc. Dvs.: facturare, AI, API.",
+            "full": "Totul activat. Conduc la fel ca dumneavoastră."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Creare coworkeri",
+            "apps": "Aplicații",
+            "routines": "Rutine",
+            "ownAi": "AI propriu",
+            "billing": "Facturare",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Combinație proprie",
+            "line": "Aleasă când setările de mai jos nu corespund celorlalte."
+        },
+        "effects": {
+            "billing": {
+                "on": "Își văd creditul și linkul dumneavoastră de plată.",
+                "off": "Nu își văd creditul și linkul de plată."
+            },
+            "credits": {
+                "on": "Coworkerii rulează pe modelele incluse și datele plătite.",
+                "off": "Modelele incluse și datele plătite se opresc, și la dvs."
+            },
+            "aiProviders": {
+                "on": "Își conectează propriile planuri AI și chei API.",
+                "off": "Rulează doar pe AI-ul pe care îl oferiți."
+            },
+            "modelPicker": {
+                "on": "Aleg modelul fiecărui coworker și chat.",
+                "off": "Coworkerii păstrează modelul ales de dvs."
+            },
+            "inviteMembers": {
+                "on": "Administratorii lor își adaugă oamenii.",
+                "off": "Doar echipa dumneavoastră le adaugă oamenii."
+            },
+            "brain": {
+                "on": "Răsfoiesc Brain și fișierele partajate.",
+                "off": "Fără Brain. Fișierele din chat se deschid."
+            },
+            "vault": {
+                "on": "Adaugă chei și aplicații folosite de coworkeri.",
+                "off": "Fără Vault. Cheile le gestionați dvs."
+            },
+            "usage": {
+                "on": "Văd ce cheltuie și ce a rulat.",
+                "off": "Fără pagina Utilizare: nu văd ce cheltuie."
+            },
+            "auditLog": {
+                "on": "Văd cine ce a făcut în spațiul de lucru.",
+                "off": "Fără jurnal despre cine ce a făcut."
+            },
+            "chiefOfStaff": {
+                "on": "Asistentul lor creează și conduce coworkeri, sub numele dumneavoastră.",
+                "off": "Fără Chief of Staff, nici pentru echipa dvs."
+            },
+            "createCoworkers": {
+                "on": "Adaugă, instalează și șterg coworkeri.",
+                "off": "Folosesc doar coworkerii configurați de dumneavoastră."
+            },
+            "rerunTemplates": {
+                "on": "Șabloanele gratuite Rerun apar lângă ale dumneavoastră.",
+                "off": "Biblioteca arată doar șabloanele dumneavoastră."
+            },
+            "computer": {
+                "on": "Deschid ecranul, fișierele și terminalul unui coworker.",
+                "off": "Fără ecran sau fișiere. Fișierele trimise în chat se deschid."
+            },
+            "connectApps": {
+                "on": "Ei și coworkerii lor conectează aplicații noi.",
+                "off": "Fără aplicații noi, nici prin coworker sau rutină."
+            },
+            "routines": {
+                "on": "Coworkerii rulează sarcini programate.",
+                "off": "Nicio rutină nu rulează, inclusiv ale echipei."
+            },
+            "triggers": {
+                "on": "Alte aplicații pot trezi un coworker printr-un webhook.",
+                "off": "Alte aplicații nu mai pot trezi un coworker."
+            },
+            "shareLinks": {
+                "on": "Partajează un coworker printr-un link.",
+                "off": "Nu pot partaja un coworker prin link."
+            },
+            "publish": {
+                "on": "Ei și coworkerii publică fișiere ca pagini web.",
+                "off": "Nu se publică nimic, nici măcar de un coworker."
+            },
+            "apiKeys": {
+                "on": "Creează chei API și conectează clienți MCP.",
+                "off": "Fără chei API și fără acces MCP."
+            },
+            "webhooks": {
+                "on": "Celelalte instrumente primesc evenimentele spațiului.",
+                "off": "Nu pleacă evenimente către celelalte instrumente."
+            }
+        },
+        "custom": {
+            "title": "Personalizat",
+            "line": "Își păstrează setările până îi puneți pe un profil."
+        },
+        "create": {
+            "title": "Profil de acces nou",
+            "line": "Denumiți-l și alegeți punctul de plecare. Restul îl schimbați după.",
+            "submit": "Creați"
+        },
+        "renameTitle": "Redenumiți profilul",
+        "name": "Nume",
+        "namePlaceholder": "de ex. Clinici",
+        "clients": {
+            "title": "Clienți pe {name}",
+            "line": "Un client are un singur profil. Bifarea aici îl mută imediat din cel actual.",
+            "here": "Deja aici",
+            "now": "Acum pe {name}",
+            "own": "Cu setări proprii",
+            "none": "Nimic modificat.",
+            "warning": "Dezactivează {parts} pentru ei acum."
+        },
+        "deleteConfirm": {
+            "title": "Ștergeți {name}?",
+            "description": "Niciun client nu este pe el."
+        },
+        "done": {
+            "created": "{name} creat.",
+            "saved": "{count, plural, =0 {{name} salvat.} one {{name} salvat pentru # client.} few {{name} salvat pentru # clienți.} other {{name} salvat pentru # de clienți.}}",
+            "moved": "{count, plural, one {# client mutat pe {name}.} few {# clienți mutați pe {name}.} other {# de clienți mutați pe {name}.}}",
+            "madeDefault": "Clienții noi pornesc acum pe {name}.",
+            "deleted": "{name} șters."
+        },
+        "discard": "Renunțați"
     },
     "models": {
         "title": "Modele",
@@ -1523,28 +1677,136 @@
         "title": "Roluri",
         "new": "Rol nou",
         "empty": {
-            "title": "Niciun rol încă",
-            "description": "Scrieți unul, toate îl primesc"
+            "title": "Niciun rol propriu încă",
+            "description": "Creați unul, apoi dați-l persoanelor din clienți."
         },
-        "copyName": "Copie a {name}",
-        "closed": "Dezactivat în accesul dvs. implicit",
-        "reach": {
-            "menu": "Spații de lucru",
-            "title": "Unde se aplică {name}",
-            "label": "Spații de lucru",
-            "all": {
-                "label": "Toate spațiile de lucru",
-                "summary": "Și cele noi"
-            },
-            "chosen": {
-                "label": "Spații de lucru alese",
-                "summary": "Doar cele pe care le alegeți"
-            }
-        },
+        "copyName": "{count, plural, =1 {Copie {name}} one {Copie {name} {count}} few {Copie {name} {count}} other {Copie {name} {count}}}",
+        "closed": "Oprit în profilul de acces implicit",
         "deleteConfirm": {
             "title": "Ștergeți {name}?",
             "description": "Persoanele devin Membri.",
             "confirm": "Ștergeți"
+        },
+        "lead": "Alegeți ce poate face fiecare persoană dintr-un client cu ce e în spațiul de lucru. O parte oprită în Acces rămâne oprită, indiferent de rol.",
+        "create": "Creați rol",
+        "actions": "Acțiuni pentru {name}",
+        "holders": "{count, plural, =0 {Nimeni încă} one {# persoană} few {# persoane} other {# de persoane}}",
+        "own": {
+            "title": "Rolurile dumneavoastră",
+            "line": "În fiecare client. Administratorii lor le pot acorda și ei."
+        },
+        "builtIn": {
+            "title": "Integrate",
+            "line": "În fiecare client. Afișate așa cum vin.",
+            "badge": "Integrat"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Recepție",
+                "line": "Discută cu coworkerii, citește Brain"
+            },
+            "accountManager": {
+                "name": "Manager de cont",
+                "line": "Conduce coworkerii, ține Brain la zi"
+            },
+            "reviewer": {
+                "name": "Revizor",
+                "line": "Citește, nu modifică nimic"
+            },
+            "blank": {
+                "name": "Gol",
+                "line": "Porniți de la zero"
+            }
+        },
+        "page": {
+            "lead": "Dați-l persoanelor din clienți, apoi alegeți ce poate face.",
+            "holders": "{count, plural, =0 {Nimeni nu îl are încă} one {# persoană îl are} few {# persoane îl au} other {# de persoane îl au}}",
+            "empty": "Nu oferă încă nimic. Alegeți mai jos ce poate face.",
+            "part": "{part} · {level}",
+            "levels": "Ce poate face",
+            "levelsLine": "Alegeți un nivel pentru fiecare linie. Fiecare modificare se salvează imediat, pentru toți cei cu acest rol.",
+            "limited": "{count, plural, =0 {Deocamdată în niciun client. Modificați-l sau dați-l cuiva și ajunge la toți.} one {Deocamdată în # client. Modificați-l sau dați-l în altă parte și ajunge la toți.} few {Deocamdată în # clienți. Modificați-l sau dați-l în altă parte și ajunge la toți.} other {Deocamdată în # de clienți. Modificați-l sau dați-l în altă parte și ajunge la toți.}}"
+        },
+        "summary": {
+            "nothing": "Nu poate face încă nimic",
+            "more": "{count, plural, one {încă #} few {încă #} other {încă #}}",
+            "sees": {
+                "coworkers": "Vede coworkeri",
+                "conversations": "Vede conversații",
+                "chiefOfStaff": "Vede Chief of Staff",
+                "boxes": "Vede Boxes",
+                "brain": "Vede Brain",
+                "apps": "Vede aplicațiile și Vault",
+                "publishing": "Vede paginile publicate",
+                "computers": "Vede computerele",
+                "ai": "Vede furnizorii AI",
+                "members": "Vede membrii",
+                "workspace": "Vede setările spațiului"
+            },
+            "worksOn": {
+                "coworkers": "Lucrează cu coworkeri",
+                "conversations": "Lucrează la conversații",
+                "chiefOfStaff": "Lucrează cu Chief of Staff",
+                "boxes": "Lucrează pe Boxes",
+                "brain": "Lucrează în Brain",
+                "apps": "Lucrează cu aplicațiile și Vault",
+                "publishing": "Lucrează la paginile publicate",
+                "computers": "Lucrează pe computere",
+                "ai": "Lucrează cu furnizorii AI",
+                "members": "Lucrează cu membrii",
+                "workspace": "Lucrează la setările spațiului"
+            },
+            "manages": {
+                "coworkers": "Administrează coworkerii",
+                "conversations": "Administrează conversațiile",
+                "chiefOfStaff": "Administrează Chief of Staff",
+                "boxes": "Administrează Boxes",
+                "brain": "Administrează Brain",
+                "apps": "Administrează aplicațiile și Vault",
+                "publishing": "Administrează paginile publicate",
+                "computers": "Administrează computerele",
+                "ai": "Administrează furnizorii AI",
+                "members": "Administrează membrii",
+                "workspace": "Administrează setările spațiului"
+            }
+        },
+        "parts": {
+            "coworkers": "Lucrătorii AI care fac sarcinile: discuțiile cu ei și instrucțiunile, skill-urile și rutinele lor.",
+            "conversations": "Când un coworker pune o întrebare sau cere un OK înainte de a acționa.",
+            "chiefOfStaff": "Asistentul care formează echipa, instruiește coworkerii și răspunde la întrebări despre spațiul de lucru.",
+            "boxes": "Grupuri de coworkeri pe panou și cine poate ajunge la fiecare.",
+            "brain": "Paginile despre companie pe care fiecare coworker le citește înainte de lucru.",
+            "apps": "Aplicațiile în care lucrează coworkerii, conectate o dată și păstrate în Vault.",
+            "publishing": "Pagini și fișiere create de coworkeri, partajate în spațiu sau prin link public.",
+            "computers": "Ecranul și fișierele unui coworker și computerele legate de oameni la spațiu.",
+            "ai": "Conturile AI conectate la spațiu (plan Claude sau ChatGPT, ori o cheie) și pe ce model rulează fiecare coworker.",
+            "members": "Oamenii din spațiul de lucru al clientului și rolul fiecăruia.",
+            "workspace": "Utilizare, jurnal de audit, setări, mașină, chei API, webhookuri și facturare."
+        },
+        "info": {
+            "none": "{level}: nu pot face nimic în această parte.",
+            "level": "{level} le permite să:",
+            "above": "Plus tot ce e mai sus."
+        },
+        "people": {
+            "title": "Persoane",
+            "line": "O persoană are un singur rol în fiecare client. Acordarea acestuia îl înlocuiește.",
+            "none": "Căutați mai sus pentru a-l da cuiva.",
+            "nobody": "Nimeni nu îl are încă.",
+            "noneJoined": "Nimeni nu s-a alăturat încă unui client.",
+            "add": "Adăugați o persoană",
+            "search": "Căutați persoane sau clienți",
+            "noMatch": "Niciun rezultat.",
+            "hasIt": "Îl are",
+            "lastAdmin": "Ultimul administrator",
+            "makeMember": "Faceți Membru",
+            "makeNamedMember": "Faceți pe {name} Membru"
+        },
+        "done": {
+            "created": "{name} creat.",
+            "deleted": "{count, plural, =0 {{name} șters.} one {{name} șters. # persoană este acum Membru.} few {{name} șters. # persoane sunt acum Membri.} other {{name} șters. # de persoane sunt acum Membri.}}",
+            "given": "{role} acordat lui {name}.",
+            "reset": "{name} este acum Membru."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Am înțeles",
         "toBilling": "Mergeți la Facturare",
         "contact": "Contactați asistența"
+    },
+    "crew": {
+        "none": "Niciun coworker încă",
+        "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
     },
     "trialBadge": {
         "label": "Probă · {days} z",

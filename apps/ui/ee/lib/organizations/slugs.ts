@@ -3,7 +3,7 @@ import { slugify } from '@rerun/contracts'
 // The label of an organization's default address, `<slug>.rerun.work`. Mirrors the check of
 // `organizations.slug`, minus a double dash: `xn--` is how a browser writes another alphabet.
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/
-const MAX_SLUG_LENGTH = 40
+export const MAX_SLUG_LENGTH = 40
 
 // Addresses of ours, of the mail of the domain (`resend` and `rsend` carry the
 // records Resend reads), and the ones a client would take for ours.

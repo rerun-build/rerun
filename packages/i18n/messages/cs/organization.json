@@ -47,11 +47,6 @@
         "suspended": "Tato organizace je pozastavená",
         "ownerOnly": "Tohle může jen správce"
     },
-    "roles": {
-        "owner": "Vlastník",
-        "admin": "Správce",
-        "member": "Člen"
-    },
     "status": {
         "active": "Aktivní",
         "archived": "Archivováno",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Přístup",
-        "hint": "Co mohou klienti ve svých prostorech. Každý prostor se řídí těmito výchozími hodnotami, dokud mu nenastavíš vlastní.",
-        "discard": "Zahodit",
         "presets": {
             "label": "Vycházet z",
             "full": "Plný přístup",
@@ -1012,7 +1005,8 @@
             "description": "Instrukce, dovednosti, paměť a nástroje",
             "edit": "Upravit",
             "view": "Zobrazit",
-            "hidden": "Skryto"
+            "hidden": "Skryto",
+            "info": "Skrytí vypne také Počítač, odkazy ke sdílení a klíče API. Každé z toho by mohlo ukázat, jak je kolega nastavený."
         },
         "groups": {
             "workspace": "Pracovní prostor",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "Fakturace",
-                "description": "Odkaz na fakturaci a ukazatel kreditu"
+                "description": "Odkaz na platbu a ukazatel kreditů"
             },
             "credits": {
                 "label": "Kredity",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Vypnuto, když je nastavení kolegů skryté",
-        "detail": {
-            "useDefaults": "Použít výchozí",
-            "useDefaultsHint": "Nastavené na stránce <link>Přístup</link>"
-        },
         "leave": {
             "title": "Odejít bez uložení?",
             "description": "Změny přístupu se ztratí.",
             "confirm": "Odejít",
             "stay": "Zůstat"
-        }
+        },
+        "lead": "Vyber, co bude v pracovním prostoru každého klienta. Co tu vypneš, je vypnuté pro všechny lidi klienta bez ohledu na roli.",
+        "newProfile": "Nový profil",
+        "close": "Zavřít",
+        "default": "Výchozí",
+        "offForThem": "Pro ně vypnuto",
+        "more": "+{count}",
+        "actions": "Akce pro {name}",
+        "clientCount": "{count, plural, =0 {Zatím žádní klienti} one {# klient} few {# klienti} many {# klienta} other {# klientů}}",
+        "applies": "{count, plural, =0 {Zatím na něm nejsou klienti.} one {Platí pro # klienta.} few {Platí pro # klienty.} many {Platí pro # klienta.} other {Platí pro # klientů.}}",
+        "chooseClients": "Vybrat klienty",
+        "rename": "Přejmenovat",
+        "duplicate": "Duplikovat",
+        "makeDefault": "Nastavit jako výchozí",
+        "delete": "Smazat",
+        "deleteBlocked": "Nejdřív přesuň jeho klienty.",
+        "copyName": "{count, plural, =1 {{name} kopie} other {{name} kopie {count}}}",
+        "band": {
+            "title": "O čem rozhoduje profil",
+            "line": "Které části aplikace může jejich tým používat. Nastav to jednou a přiřaď libovolnému počtu klientů.",
+            "switches": "{count, plural, one {# přepínač} few {# přepínače} many {# přepínače} other {# přepínačů}}"
+        },
+        "summary": {
+            "allOn": "Všechno zapnuto",
+            "chatOnly": "Všechno vypnuto: jen chatují",
+            "off": "Vypnuto: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Zapnuto jen: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Vycházet z",
+            "line": "Výběr nastaví vše níže kromě Chief of Staff a Kreditů. Potom můžeš cokoli změnit."
+        },
+        "starts": {
+            "useOnly": "Chatují s tím, co postavíš. Nic víc.",
+            "standard": "Stavějí sami. Fakturaci, AI a API si necháš.",
+            "full": "Všechno zapnuto. Spravují to jako ty."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Stavba kolegů",
+            "apps": "Aplikace",
+            "routines": "Rutiny",
+            "ownAi": "Vlastní AI",
+            "billing": "Fakturace",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Vlastní mix",
+            "line": "Vybere se, když nastavení níže neodpovídají žádné z ostatních možností."
+        },
+        "effects": {
+            "billing": {
+                "on": "Vidí své kredity a tvůj odkaz na platbu.",
+                "off": "Nevidí své kredity ani odkaz na platbu."
+            },
+            "credits": {
+                "on": "Kolegové běží na zahrnutých modelech a placených datech.",
+                "off": "Zahrnuté modely a placená data se zastaví, i pro tvůj tým."
+            },
+            "aiProviders": {
+                "on": "Připojují vlastní předplatná AI a klíče API.",
+                "off": "Běží jen na AI, kterou jim dáš."
+            },
+            "modelPicker": {
+                "on": "Vybírají model každého kolegy a chatu.",
+                "off": "Každý kolega si nechá model, který nastavíš."
+            },
+            "inviteMembers": {
+                "on": "Jejich správci přidávají vlastní lidi.",
+                "off": "Jejich lidi přidává jen tvůj tým."
+            },
+            "brain": {
+                "on": "Procházejí Brain a sdílené soubory.",
+                "off": "Žádný Brain. Soubory z chatu se dál otevírají."
+            },
+            "vault": {
+                "on": "Přidávají klíče a aplikace sdílené kolegy.",
+                "off": "Žádný Vault. Jejich klíče spravuje tvůj tým."
+            },
+            "usage": {
+                "on": "Vidí, co utratili a co běželo.",
+                "off": "Žádná stránka Využití: nevidí, co utrácejí."
+            },
+            "auditLog": {
+                "on": "Vidí, kdo co v pracovním prostoru udělal.",
+                "off": "Žádný záznam, kdo co udělal."
+            },
+            "chiefOfStaff": {
+                "on": "Asistent vytváří a řídí kolegy pod tvým názvem.",
+                "off": "Žádný Chief of Staff, ani pro tvůj tým."
+            },
+            "createCoworkers": {
+                "on": "Přidávají, instalují a mažou kolegy.",
+                "off": "Používají jen kolegy, které nastavíš."
+            },
+            "rerunTemplates": {
+                "on": "Bezplatné šablony Rerun jsou vedle tvých.",
+                "off": "V knihovně vidí jen tvoje šablony."
+            },
+            "computer": {
+                "on": "Otevírají obrazovku, soubory a terminál kolegy.",
+                "off": "Žádná obrazovka ani soubory. Soubory z chatu se dál otevírají."
+            },
+            "connectApps": {
+                "on": "Oni i jejich kolegové připojují nové aplikace.",
+                "off": "Žádné nové aplikace, ani přes kolegu či rutinu."
+            },
+            "routines": {
+                "on": "Kolegové plní úkoly podle rozvrhu.",
+                "off": "Neběží žádná rutina, ani tvého týmu."
+            },
+            "triggers": {
+                "on": "Jiné aplikace můžou kolegu probudit webhookem.",
+                "off": "Jiné aplikace už kolegu neprobudí."
+            },
+            "shareLinks": {
+                "on": "Sdílejí kolegu odkazem.",
+                "off": "Nemůžou kolegu sdílet odkazem."
+            },
+            "publish": {
+                "on": "Oni i jejich kolegové zveřejňují soubory jako webové stránky.",
+                "off": "Nic se nezveřejní, ani přes kolegu."
+            },
+            "apiKeys": {
+                "on": "Vytvářejí klíče API a připojují klienty MCP.",
+                "off": "Žádné klíče API ani přístup MCP."
+            },
+            "webhooks": {
+                "on": "Jejich nástroje dostávají události.",
+                "off": "Do jejich nástrojů nic neodchází."
+            }
+        },
+        "custom": {
+            "title": "Vlastní",
+            "line": "Nechají si vlastní nastavení, dokud je nezařadíš do profilu."
+        },
+        "create": {
+            "title": "Nový profil přístupu",
+            "line": "Pojmenuj ho a vyber výchozí bod. Zbytek změníš potom.",
+            "submit": "Vytvořit"
+        },
+        "renameTitle": "Přejmenovat profil",
+        "name": "Název",
+        "namePlaceholder": "např. Kliniky",
+        "clients": {
+            "title": "Klienti na profilu {name}",
+            "line": "Klient má jen jeden. Zaškrtnutím ho tady hned přesuneš z toho současného.",
+            "here": "Už je tady",
+            "now": "Teď na {name}",
+            "own": "Na vlastním nastavení",
+            "none": "Nic se nezměnilo.",
+            "warning": "Teď jim to vypne: {parts}."
+        },
+        "deleteConfirm": {
+            "title": "Smazat {name}?",
+            "description": "Není na něm žádný klient."
+        },
+        "done": {
+            "created": "Vytvořeno: {name}.",
+            "saved": "{count, plural, =0 {Uloženo: {name}.} one {Uloženo {name} pro # klienta.} few {Uloženo {name} pro # klienty.} many {Uloženo {name} pro # klienta.} other {Uloženo {name} pro # klientů.}}",
+            "moved": "{count, plural, one {# klient přesunut na {name}.} few {# klienti přesunuti na {name}.} many {# klienta přesunuto na {name}.} other {# klientů přesunuto na {name}.}}",
+            "madeDefault": "Noví klienti teď začínají na {name}.",
+            "deleted": "Smazáno: {name}."
+        },
+        "discard": "Zahodit"
     },
     "models": {
         "title": "Modely",
@@ -1523,28 +1677,136 @@
         "title": "Role",
         "new": "Nová role",
         "empty": {
-            "title": "Zatím žádné role",
-            "description": "Vytvoř jednu a dostane ji každý prostor"
+            "title": "Zatím žádná vlastní role",
+            "description": "Vytvoř ji a pak ji přiděl lidem u klientů."
         },
-        "copyName": "{name} (kopie)",
-        "closed": "Vypnuto ve výchozím přístupu",
-        "reach": {
-            "menu": "Prostory",
-            "title": "Kde platí {name}",
-            "label": "Prostory",
-            "all": {
-                "label": "Všechny prostory",
-                "summary": "I ty nové"
-            },
-            "chosen": {
-                "label": "Vybrané prostory",
-                "summary": "Jen ty, které vybereš"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} kopie} other {{name} kopie {count}}}",
+        "closed": "Vypnuto ve výchozím profilu přístupu",
         "deleteConfirm": {
             "title": "Smazat {name}?",
             "description": "Lidé s touto rolí se stanou členy.",
             "confirm": "Smazat"
+        },
+        "lead": "Vyber, co smí každý člověk u klienta dělat s tím, co je v pracovním prostoru. Co je vypnuté v Přístupu, zůstane vypnuté bez ohledu na roli.",
+        "create": "Vytvořit roli",
+        "actions": "Akce pro {name}",
+        "holders": "{count, plural, =0 {Zatím nikdo} one {# člověk} few {# lidé} many {# člověka} other {# lidí}}",
+        "own": {
+            "title": "Tvoje role",
+            "line": "U každého klienta. Jejich správci je mohou přidělovat také."
+        },
+        "builtIn": {
+            "title": "Vestavěné",
+            "line": "U každého klienta. Zobrazené tak, jak jsou.",
+            "badge": "Vestavěné"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Recepce",
+                "line": "Mluví s kolegy, čte Brain"
+            },
+            "accountManager": {
+                "name": "Account manažer",
+                "line": "Řídí kolegy a udržuje Brain aktuální"
+            },
+            "reviewer": {
+                "name": "Kontrolor",
+                "line": "Čte, nic nemění"
+            },
+            "blank": {
+                "name": "Prázdná",
+                "line": "Začít od nuly"
+            }
+        },
+        "page": {
+            "lead": "Přiděl ji lidem u klientů a pak vyber, co smí.",
+            "holders": "{count, plural, =0 {Zatím ji nikdo nemá} one {Má ji # člověk} few {Mají ji # lidé} many {Má ji # člověka} other {Má ji # lidí}}",
+            "empty": "Zatím nic nedává. Níže vyber, co smí.",
+            "part": "{part} · {level}",
+            "levels": "Co smí",
+            "levelsLine": "Vyber úroveň pro každý řádek. Každá změna se hned uloží všem, kdo tuto roli mají.",
+            "limited": "{count, plural, =0 {Zatím u žádného klienta. Změň ji nebo ji někomu přiděl a projeví se u všech.} one {Zatím u # klienta. Změň ji nebo ji přiděl jinde a projeví se u všech.} few {Zatím u # klientů. Změň ji nebo ji přiděl jinde a projeví se u všech.} many {Zatím u # klienta. Změň ji nebo ji přiděl jinde a projeví se u všech.} other {Zatím u # klientů. Změň ji nebo ji přiděl jinde a projeví se u všech.}}"
+        },
+        "summary": {
+            "nothing": "Zatím nesmí nic",
+            "more": "{count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}",
+            "sees": {
+                "coworkers": "Vidí kolegy",
+                "conversations": "Vidí konverzace",
+                "chiefOfStaff": "Vidí Chief of Staff",
+                "boxes": "Vidí Boxes",
+                "brain": "Vidí Brain",
+                "apps": "Vidí aplikace a Vault",
+                "publishing": "Vidí zveřejněné stránky",
+                "computers": "Vidí počítače",
+                "ai": "Vidí poskytovatele AI",
+                "members": "Vidí členy",
+                "workspace": "Vidí nastavení prostoru"
+            },
+            "worksOn": {
+                "coworkers": "Pracuje s kolegy",
+                "conversations": "Pracuje s konverzacemi",
+                "chiefOfStaff": "Pracuje s Chief of Staff",
+                "boxes": "Pracuje s Boxes",
+                "brain": "Pracuje s Brain",
+                "apps": "Pracuje s aplikacemi a Vault",
+                "publishing": "Pracuje se zveřejněnými stránkami",
+                "computers": "Pracuje s počítači",
+                "ai": "Pracuje s poskytovateli AI",
+                "members": "Pracuje se členy",
+                "workspace": "Pracuje s nastavením prostoru"
+            },
+            "manages": {
+                "coworkers": "Spravuje kolegy",
+                "conversations": "Spravuje konverzace",
+                "chiefOfStaff": "Spravuje Chief of Staff",
+                "boxes": "Spravuje Boxes",
+                "brain": "Spravuje Brain",
+                "apps": "Spravuje aplikace a Vault",
+                "publishing": "Spravuje zveřejněné stránky",
+                "computers": "Spravuje počítače",
+                "ai": "Spravuje poskytovatele AI",
+                "members": "Spravuje členy",
+                "workspace": "Spravuje nastavení prostoru"
+            }
+        },
+        "parts": {
+            "coworkers": "Pracovníci AI, kteří plní úkoly: rozhovory s nimi, jejich pokyny, dovednosti a rutiny.",
+            "conversations": "Když se kolega na něco ptá nebo chce před akcí souhlas.",
+            "chiefOfStaff": "Asistent, který sestavuje tým, zadává úkoly kolegům a odpovídá na otázky o pracovním prostoru.",
+            "boxes": "Skupiny kolegů na nástěnce a kdo se ke každému dostane.",
+            "brain": "Stránky o firmě, které si každý kolega přečte před prací.",
+            "apps": "Aplikace, ve kterých kolegové pracují, jednou přihlášené a uložené ve Vault.",
+            "publishing": "Stránky a soubory od kolegů, sdílené v pracovním prostoru nebo veřejným odkazem.",
+            "computers": "Vlastní obrazovka a soubory kolegy a počítače, které lidé připojí k prostoru.",
+            "ai": "Účty AI, které prostor připojí (předplatné Claude nebo ChatGPT, případně klíč), a model každého kolegy.",
+            "members": "Lidé v pracovním prostoru klienta a jejich role.",
+            "workspace": "Využití, záznam činností, nastavení, stroj, klíče API, webhooky a fakturace."
+        },
+        "info": {
+            "none": "{level}: v této části nesmí nic.",
+            "level": "{level} umožňuje:",
+            "above": "A navíc vše výše."
+        },
+        "people": {
+            "title": "Lidé",
+            "line": "Člověk má u každého klienta jednu roli. Tato ji nahradí.",
+            "none": "Vyhledej výše, komu ji přidělit.",
+            "nobody": "Zatím ji nikdo nemá.",
+            "noneJoined": "Ke klientovi se zatím nikdo nepřidal.",
+            "add": "Přidat člověka",
+            "search": "Hledat lidi nebo klienty",
+            "noMatch": "Nikdo neodpovídá.",
+            "hasIt": "Už má",
+            "lastAdmin": "Poslední správce",
+            "makeMember": "Udělat členem",
+            "makeNamedMember": "Udělat {name} členem"
+        },
+        "done": {
+            "created": "Vytvořeno: {name}.",
+            "deleted": "{count, plural, =0 {Smazáno: {name}.} one {Smazáno: {name}. # člověk má teď roli Člen.} few {Smazáno: {name}. # lidé mají teď roli Člen.} many {Smazáno: {name}. # člověka má teď roli Člen.} other {Smazáno: {name}. # lidí má teď roli Člen.}}",
+            "given": "Role {role} přidělena: {name}.",
+            "reset": "{name}: teď člen."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Rozumím",
         "toBilling": "Přejít do Fakturace",
         "contact": "Kontaktovat podporu"
+    },
+    "crew": {
+        "none": "Zatím žádný kolega",
+        "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}"
     },
     "trialBadge": {
         "label": "Zkušební · {days} d",

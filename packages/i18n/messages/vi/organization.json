@@ -47,11 +47,6 @@
         "suspended": "Tổ chức này đã bị tạm ngưng",
         "ownerOnly": "Chỉ quản trị viên mới làm được"
     },
-    "roles": {
-        "owner": "Chủ sở hữu",
-        "admin": "Quản trị viên",
-        "member": "Thành viên"
-    },
     "status": {
         "active": "Đang hoạt động",
         "archived": "Đã lưu trữ",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Quyền truy cập",
-        "hint": "Những gì khách hàng của bạn làm được trong workspace của họ. Mỗi workspace theo các mặc định này trừ khi bạn thay đổi riêng cho nó.",
-        "discard": "Bỏ thay đổi",
         "presets": {
             "label": "Bắt đầu từ",
             "full": "Toàn quyền",
@@ -1012,7 +1005,8 @@
             "description": "Hướng dẫn, skill, bộ nhớ và công cụ",
             "edit": "Chỉnh sửa",
             "view": "Xem",
-            "hidden": "Ẩn"
+            "hidden": "Ẩn",
+            "info": "Chọn Ẩn cũng tắt Máy tính, Liên kết chia sẻ và Khóa API. Mỗi thứ đều có thể lộ cách coworker được thiết lập."
         },
         "groups": {
             "workspace": "Workspace",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Đang tắt khi phần thiết lập coworker bị ẩn",
-        "detail": {
-            "useDefaults": "Dùng mặc định của bạn",
-            "useDefaultsHint": "Đặt tại trang <link>Quyền truy cập</link>"
-        },
         "leave": {
             "title": "Rời đi mà không lưu?",
             "description": "Các thay đổi về quyền truy cập của bạn sẽ bị mất.",
             "confirm": "Rời đi",
             "stay": "Ở lại"
-        }
+        },
+        "lead": "Chọn nội dung trong workspace của từng khách hàng. Phần bạn tắt ở đây sẽ tắt với mọi người của khách hàng đó, bất kể vai trò.",
+        "newProfile": "Hồ sơ mới",
+        "close": "Đóng",
+        "default": "Mặc định",
+        "offForThem": "Tắt với họ",
+        "more": "+{count}",
+        "actions": "Thao tác với {name}",
+        "clientCount": "{count, plural, =0 {Chưa có khách hàng} other {# khách hàng}}",
+        "applies": "{count, plural, =0 {Chưa có khách hàng nào dùng.} other {Áp dụng cho # khách hàng.}}",
+        "chooseClients": "Chọn khách hàng",
+        "rename": "Đổi tên",
+        "duplicate": "Nhân bản",
+        "makeDefault": "Đặt làm mặc định",
+        "delete": "Xóa",
+        "deleteBlocked": "Chuyển khách hàng đi trước.",
+        "copyName": "{count, plural, =1 {{name} bản sao} other {{name} bản sao {count}}}",
+        "band": {
+            "title": "Hồ sơ quyết định điều gì",
+            "line": "Phần nào của ứng dụng nhóm họ được dùng. Đặt một lần, áp dụng cho bao nhiêu khách hàng tùy ý.",
+            "switches": "{count, plural, other {# công tắc}}"
+        },
+        "summary": {
+            "allOn": "Bật hết",
+            "chatOnly": "Tắt hết: họ chỉ chat",
+            "off": "Tắt: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Chỉ bật: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Bắt đầu từ",
+            "line": "Chọn một mục sẽ đặt mọi thứ bên dưới, trừ Chief of Staff và Credit. Sau đó bạn vẫn đổi được."
+        },
+        "starts": {
+            "useOnly": "Họ chat với những gì bạn đã xây. Không gì khác.",
+            "standard": "Họ tự xây. Bạn giữ thanh toán, AI và API.",
+            "full": "Bật hết. Họ vận hành như bạn."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Tạo coworker",
+            "apps": "Ứng dụng",
+            "routines": "Tác vụ định kỳ",
+            "ownAi": "AI riêng",
+            "billing": "Thanh toán",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Tự phối",
+            "line": "Được chọn khi cài đặt bên dưới không khớp mục nào khác."
+        },
+        "effects": {
+            "billing": {
+                "on": "Họ thấy credit và liên kết thanh toán của bạn.",
+                "off": "Họ không thấy credit hay liên kết thanh toán của bạn."
+            },
+            "credits": {
+                "on": "Coworker chạy trên model và dữ liệu trả phí đi kèm.",
+                "off": "Model và dữ liệu trả phí đi kèm dừng, cả với nhóm bạn."
+            },
+            "aiProviders": {
+                "on": "Họ dùng gói AI và khóa API của riêng họ.",
+                "off": "Họ chỉ chạy trên AI bạn cung cấp."
+            },
+            "modelPicker": {
+                "on": "Họ chọn model cho từng coworker và chat.",
+                "off": "Mọi coworker giữ model bạn đặt."
+            },
+            "inviteMembers": {
+                "on": "Quản trị viên của họ tự thêm người.",
+                "off": "Chỉ nhóm bạn thêm người cho họ."
+            },
+            "brain": {
+                "on": "Họ duyệt Brain và tệp dùng chung.",
+                "off": "Không có Brain. Tệp gửi trong chat vẫn mở được."
+            },
+            "vault": {
+                "on": "Họ thêm khóa và ứng dụng để coworker dùng chung.",
+                "off": "Không có Vault. Nhóm bạn quản lý khóa của họ."
+            },
+            "usage": {
+                "on": "Họ thấy mình chi bao nhiêu và đã chạy gì.",
+                "off": "Không có trang Mức sử dụng: họ không thấy mình chi bao nhiêu."
+            },
+            "auditLog": {
+                "on": "Họ thấy ai làm gì trong workspace.",
+                "off": "Không có nhật ký ai làm gì."
+            },
+            "chiefOfStaff": {
+                "on": "Trợ lý của họ tạo và vận hành coworker, dưới tên của bạn.",
+                "off": "Không có Chief of Staff ở đây, cả với nhóm bạn."
+            },
+            "createCoworkers": {
+                "on": "Họ thêm, cài đặt và xóa coworker.",
+                "off": "Họ chỉ dùng coworker bạn thiết lập."
+            },
+            "rerunTemplates": {
+                "on": "Mẫu miễn phí của Rerun nằm cạnh mẫu của bạn.",
+                "off": "Thư viện chỉ hiện mẫu của bạn."
+            },
+            "computer": {
+                "on": "Họ mở màn hình, tệp và terminal của coworker.",
+                "off": "Không có màn hình hay tệp. Tệp gửi trong chat vẫn mở được."
+            },
+            "connectApps": {
+                "on": "Họ và coworker kết nối ứng dụng mới.",
+                "off": "Không có ứng dụng mới, kể cả qua coworker hay tác vụ định kỳ."
+            },
+            "routines": {
+                "on": "Coworker chạy công việc theo lịch.",
+                "off": "Không tác vụ định kỳ nào chạy, kể cả của nhóm bạn."
+            },
+            "triggers": {
+                "on": "Ứng dụng khác đánh thức coworker bằng webhook được.",
+                "off": "Ứng dụng khác không còn đánh thức được coworker."
+            },
+            "shareLinks": {
+                "on": "Họ chia sẻ coworker bằng liên kết.",
+                "off": "Họ không chia sẻ được coworker bằng liên kết."
+            },
+            "publish": {
+                "on": "Họ và coworker xuất bản tệp thành trang web.",
+                "off": "Không xuất bản gì, kể cả qua coworker."
+            },
+            "apiKeys": {
+                "on": "Họ tạo khóa API và kết nối client MCP.",
+                "off": "Không có khóa API và không truy cập MCP."
+            },
+            "webhooks": {
+                "on": "Công cụ khác của họ nhận sự kiện của workspace.",
+                "off": "Không gửi sự kiện nào đến công cụ khác."
+            }
+        },
+        "custom": {
+            "title": "Tùy chỉnh",
+            "line": "Họ giữ cài đặt riêng cho đến khi bạn gán vào một hồ sơ."
+        },
+        "create": {
+            "title": "Hồ sơ quyền mới",
+            "line": "Đặt tên và chọn điểm bắt đầu. Đổi phần còn lại sau.",
+            "submit": "Tạo"
+        },
+        "renameTitle": "Đổi tên hồ sơ",
+        "name": "Tên",
+        "namePlaceholder": "ví dụ: Phòng khám",
+        "clients": {
+            "title": "Khách hàng dùng {name}",
+            "line": "Mỗi khách hàng chỉ có một hồ sơ. Đánh dấu ở đây sẽ chuyển họ khỏi hồ sơ hiện tại ngay.",
+            "here": "Đã ở đây",
+            "now": "Đang dùng {name}",
+            "own": "Đang dùng cài đặt riêng",
+            "none": "Không có gì thay đổi.",
+            "warning": "Thao tác này tắt {parts} với họ ngay."
+        },
+        "deleteConfirm": {
+            "title": "Xóa {name}?",
+            "description": "Không có khách hàng nào dùng."
+        },
+        "done": {
+            "created": "Đã tạo {name}.",
+            "saved": "{count, plural, =0 {Đã lưu {name}.} other {Đã lưu {name} cho # khách hàng.}}",
+            "moved": "{count, plural, other {Đã chuyển # khách hàng sang {name}.}}",
+            "madeDefault": "Khách hàng mới giờ bắt đầu với {name}.",
+            "deleted": "Đã xóa {name}."
+        },
+        "discard": "Bỏ thay đổi"
     },
     "models": {
         "title": "Model",
@@ -1523,28 +1677,136 @@
         "title": "Vai trò",
         "new": "Vai trò mới",
         "empty": {
-            "title": "Chưa có vai trò",
-            "description": "Tạo một vai trò, mọi workspace đều nhận được"
+            "title": "Chưa có vai trò riêng nào",
+            "description": "Tạo một vai trò, rồi gán cho người ở khách hàng."
         },
-        "copyName": "Bản sao của {name}",
-        "closed": "Đã tắt trong quyền truy cập mặc định",
-        "reach": {
-            "menu": "Workspace",
-            "title": "Nơi {name} áp dụng",
-            "label": "Workspace",
-            "all": {
-                "label": "Tất cả workspace",
-                "summary": "Cả workspace mới"
-            },
-            "chosen": {
-                "label": "Workspace đã chọn",
-                "summary": "Chỉ những workspace bạn chọn"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} bản sao} other {{name} bản sao {count}}}",
+        "closed": "Tắt trong hồ sơ quyền mặc định",
         "deleteConfirm": {
             "title": "Xóa {name}?",
             "description": "Họ sẽ thành Thành viên.",
             "confirm": "Xóa"
+        },
+        "lead": "Chọn mỗi người ở khách hàng được làm gì trong workspace. Phần đã tắt trong Quyền truy cập vẫn tắt, bất kể vai trò.",
+        "create": "Tạo vai trò",
+        "actions": "Thao tác với {name}",
+        "holders": "{count, plural, =0 {Chưa có ai} other {# người}}",
+        "own": {
+            "title": "Vai trò của bạn",
+            "line": "Có ở mọi khách hàng. Quản trị viên của họ cũng gán được."
+        },
+        "builtIn": {
+            "title": "Có sẵn",
+            "line": "Có ở mọi khách hàng. Hiển thị như mặc định.",
+            "badge": "Có sẵn"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Lễ tân",
+                "line": "Nói chuyện với coworker, đọc Brain"
+            },
+            "accountManager": {
+                "name": "Quản lý khách hàng",
+                "line": "Vận hành coworker, giữ Brain luôn cập nhật"
+            },
+            "reviewer": {
+                "name": "Người duyệt",
+                "line": "Chỉ đọc, không thay đổi"
+            },
+            "blank": {
+                "name": "Trống",
+                "line": "Bắt đầu từ con số không"
+            }
+        },
+        "page": {
+            "lead": "Gán cho người ở khách hàng, rồi chọn họ được làm gì.",
+            "holders": "{count, plural, =0 {Chưa ai có} other {# người có}}",
+            "empty": "Chưa cấp quyền gì. Chọn quyền bên dưới.",
+            "part": "{part} · {level}",
+            "levels": "Được làm gì",
+            "levelsLine": "Chọn cấp độ cho từng dòng. Mỗi thay đổi được lưu ngay cho mọi người có vai trò này.",
+            "limited": "{count, plural, =0 {Hiện chưa có ở khách hàng nào. Đổi hoặc gán cho ai đó thì sẽ tới tất cả.} other {Hiện có ở # khách hàng. Đổi hoặc gán ở nơi khác thì sẽ tới tất cả.}}"
+        },
+        "summary": {
+            "nothing": "Chưa làm được gì",
+            "more": "{count, plural, other {# mục nữa}}",
+            "sees": {
+                "coworkers": "Xem coworker",
+                "conversations": "Xem cuộc trò chuyện",
+                "chiefOfStaff": "Xem Chief of Staff",
+                "boxes": "Xem Boxes",
+                "brain": "Xem Brain",
+                "apps": "Xem ứng dụng và Vault",
+                "publishing": "Xem trang đã xuất bản",
+                "computers": "Xem máy tính",
+                "ai": "Xem nhà cung cấp AI",
+                "members": "Xem thành viên",
+                "workspace": "Xem cài đặt workspace"
+            },
+            "worksOn": {
+                "coworkers": "Làm việc với coworker",
+                "conversations": "Thao tác trên cuộc trò chuyện",
+                "chiefOfStaff": "Làm việc với Chief of Staff",
+                "boxes": "Thao tác trên Boxes",
+                "brain": "Thao tác trên Brain",
+                "apps": "Thao tác trên ứng dụng và Vault",
+                "publishing": "Thao tác trên trang đã xuất bản",
+                "computers": "Thao tác trên máy tính",
+                "ai": "Thao tác trên nhà cung cấp AI",
+                "members": "Thao tác với thành viên",
+                "workspace": "Thao tác trên cài đặt workspace"
+            },
+            "manages": {
+                "coworkers": "Quản lý coworker",
+                "conversations": "Quản lý cuộc trò chuyện",
+                "chiefOfStaff": "Quản lý Chief of Staff",
+                "boxes": "Quản lý Boxes",
+                "brain": "Quản lý Brain",
+                "apps": "Quản lý ứng dụng và Vault",
+                "publishing": "Quản lý trang đã xuất bản",
+                "computers": "Quản lý máy tính",
+                "ai": "Quản lý nhà cung cấp AI",
+                "members": "Quản lý thành viên",
+                "workspace": "Quản lý cài đặt workspace"
+            }
+        },
+        "parts": {
+            "coworkers": "Nhân sự AI làm công việc: trò chuyện với chúng, chỉ dẫn, skill và tác vụ định kỳ của chúng.",
+            "conversations": "Khi coworker hỏi hoặc cần đồng ý trước khi làm.",
+            "chiefOfStaff": "Trợ lý xây đội, giao việc cho coworker và trả lời câu hỏi về workspace.",
+            "boxes": "Các nhóm coworker trên bảng, và ai liên hệ được với từng coworker.",
+            "brain": "Các trang về công ty mà mọi coworker đọc trước khi làm việc.",
+            "apps": "Ứng dụng coworker làm việc, đăng nhập một lần và lưu trong Vault.",
+            "publishing": "Trang và tệp coworker tạo, chia sẻ trong workspace hoặc qua liên kết công khai.",
+            "computers": "Màn hình và tệp riêng của coworker, cùng máy tính mọi người liên kết với workspace.",
+            "ai": "Tài khoản AI workspace kết nối (gói Claude hoặc ChatGPT, hay khóa) và model mỗi coworker dùng.",
+            "members": "Những người trong workspace của khách hàng này và vai trò của từng người.",
+            "workspace": "Mức sử dụng, nhật ký kiểm tra, cài đặt, máy, khóa API, webhook và thanh toán."
+        },
+        "info": {
+            "none": "{level}: họ không làm được gì ở phần này.",
+            "level": "{level} cho phép họ:",
+            "above": "Và mọi quyền ở trên."
+        },
+        "people": {
+            "title": "Mọi người",
+            "line": "Mỗi người có một vai trò ở mỗi khách hàng. Gán vai trò này sẽ thay vai trò cũ.",
+            "none": "Tìm ở trên để gán cho ai đó.",
+            "nobody": "Chưa ai có.",
+            "noneJoined": "Chưa ai tham gia khách hàng nào.",
+            "add": "Thêm người",
+            "search": "Tìm người hoặc khách hàng",
+            "noMatch": "Không có ai khớp.",
+            "hasIt": "Đã có",
+            "lastAdmin": "Admin cuối",
+            "makeMember": "Đổi thành Thành viên",
+            "makeNamedMember": "Đổi {name} thành Thành viên"
+        },
+        "done": {
+            "created": "Đã tạo {name}.",
+            "deleted": "{count, plural, =0 {Đã xóa {name}.} other {Đã xóa {name}. # người giờ là Thành viên.}}",
+            "given": "Đã gán {role} cho {name}.",
+            "reset": "{name} giờ là Thành viên."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Đã hiểu",
         "toBilling": "Đến Thanh toán",
         "contact": "Liên hệ hỗ trợ"
+    },
+    "crew": {
+        "none": "Chưa có coworker",
+        "coworkers": "{count, plural, other {# coworker}}"
     },
     "trialBadge": {
         "label": "Dùng thử · {days} ngày",

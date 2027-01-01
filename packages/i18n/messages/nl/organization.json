@@ -47,11 +47,6 @@
         "suspended": "Deze organisatie is opgeschort",
         "ownerOnly": "Alleen een admin kan dit"
     },
-    "roles": {
-        "owner": "Eigenaar",
-        "admin": "Admin",
-        "member": "Lid"
-    },
     "status": {
         "active": "Live",
         "archived": "Gearchiveerd",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Toegang",
-        "hint": "Wat je klanten in hun workspaces kunnen doen. Elke workspace volgt deze standaarden, tenzij je die van de workspace zelf aanpast.",
-        "discard": "Verwerpen",
         "presets": {
             "label": "Begin met",
             "full": "Volledige toegang",
@@ -1012,7 +1005,8 @@
             "description": "Instructies, skills, geheugen en tools",
             "edit": "Bewerken",
             "view": "Bekijken",
-            "hidden": "Verborgen"
+            "hidden": "Verborgen",
+            "info": "Verborgen zet ook Computer, deellinks en API-sleutels uit. Elk daarvan kan laten zien hoe een coworker is ingesteld."
         },
         "groups": {
             "workspace": "Workspace",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Uit zolang de coworker-instellingen verborgen zijn",
-        "detail": {
-            "useDefaults": "Je standaarden gebruiken",
-            "useDefaultsHint": "Ingesteld op de pagina <link>Toegang</link>"
-        },
         "leave": {
             "title": "Verlaten zonder opslaan?",
             "description": "Je wijzigingen aan de toegang gaan verloren.",
             "confirm": "Verlaten",
             "stay": "Blijven"
-        }
+        },
+        "lead": "Kies wat er in de workspace van elke klant zit. Wat je hier uitzet, staat uit voor iedereen bij die klant, ongeacht de rol.",
+        "newProfile": "Nieuw profiel",
+        "close": "Sluiten",
+        "default": "Standaard",
+        "offForThem": "Voor hen uit",
+        "more": "+{count}",
+        "actions": "Acties voor {name}",
+        "clientCount": "{count, plural, =0 {Nog geen klanten} one {# klant} other {# klanten}}",
+        "applies": "{count, plural, =0 {Er zijn nog geen klanten.} one {Geldt voor # klant.} other {Geldt voor # klanten.}}",
+        "chooseClients": "Klanten kiezen",
+        "rename": "Naam wijzigen",
+        "duplicate": "Dupliceren",
+        "makeDefault": "Als standaard instellen",
+        "delete": "Verwijderen",
+        "deleteBlocked": "Verplaats eerst de klanten.",
+        "copyName": "{count, plural, =1 {{name} kopie} other {{name} kopie {count}}}",
+        "band": {
+            "title": "Wat een profiel bepaalt",
+            "line": "Welke delen van de app hun team kan gebruiken. Stel het één keer in en geef het aan zoveel klanten als je wilt.",
+            "switches": "{count, plural, one {# schakelaar} other {# schakelaars}}"
+        },
+        "summary": {
+            "allOn": "Alles aan",
+            "chatOnly": "Alles uit: ze chatten alleen",
+            "off": "Uit: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Alleen aan: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Beginnen vanaf",
+            "line": "Een keuze stelt alles hieronder in, behalve Chief of Staff en Credits. Daarna kun je alles nog wijzigen."
+        },
+        "starts": {
+            "useOnly": "Ze chatten met wat jij hebt gebouwd. Verder niets.",
+            "standard": "Zij bouwen. Jij houdt facturatie, AI en de API.",
+            "full": "Alles aan. Ze beheren het zoals jij."
+        },
+        "gets": {
+            "chat": "Chatten",
+            "build": "Coworkers bouwen",
+            "apps": "Apps",
+            "routines": "Routines",
+            "ownAi": "Eigen AI",
+            "billing": "Facturatie",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Je eigen mix",
+            "line": "Gekozen voor je als de instellingen hieronder met geen van de andere overeenkomen."
+        },
+        "effects": {
+            "billing": {
+                "on": "Ze zien hun credits en je betaallink.",
+                "off": "Ze zien hun credits en je betaallink niet."
+            },
+            "credits": {
+                "on": "Coworkers draaien op de meegeleverde modellen en betaalde data.",
+                "off": "Meegeleverde modellen en betaalde data stoppen, ook voor jouw team."
+            },
+            "aiProviders": {
+                "on": "Ze koppelen hun eigen AI-abonnementen en API-sleutels.",
+                "off": "Ze draaien alleen op de AI die jij ze geeft."
+            },
+            "modelPicker": {
+                "on": "Ze kiezen het model van elke coworker en chat.",
+                "off": "Elke coworker houdt het model dat jij instelt."
+            },
+            "inviteMembers": {
+                "on": "Hun admins voegen hun eigen mensen toe.",
+                "off": "Alleen jouw team voegt hun mensen toe."
+            },
+            "brain": {
+                "on": "Ze bladeren door het Brain en gedeelde bestanden.",
+                "off": "Geen Brain. Bestanden uit een chat openen nog wel."
+            },
+            "vault": {
+                "on": "Ze voegen sleutels en apps toe die hun coworkers delen.",
+                "off": "Geen Vault. Jouw team beheert hun sleutels."
+            },
+            "usage": {
+                "on": "Ze zien wat ze uitgeven en wat er draaide.",
+                "off": "Geen Verbruik-pagina: ze zien niet wat ze uitgeven."
+            },
+            "auditLog": {
+                "on": "Ze zien wie wat deed in de workspace.",
+                "off": "Geen logboek van wie wat deed."
+            },
+            "chiefOfStaff": {
+                "on": "Hun assistent bouwt en beheert coworkers, onder jouw naam.",
+                "off": "Hier geen Chief of Staff, ook niet voor jouw team."
+            },
+            "createCoworkers": {
+                "on": "Ze beheren zelf hun coworkers.",
+                "off": "Ze gebruiken alleen de coworkers die jij instelt."
+            },
+            "rerunTemplates": {
+                "on": "De gratis templates van Rerun staan naast die van jou.",
+                "off": "Hun bibliotheek toont alleen jouw templates."
+            },
+            "computer": {
+                "on": "Ze openen het scherm, de bestanden en de terminal van een coworker.",
+                "off": "Geen scherm of bestanden. Bestanden uit een chat openen nog wel."
+            },
+            "connectApps": {
+                "on": "Ze koppelen met hun coworkers nieuwe apps.",
+                "off": "Geen nieuwe apps, ook niet via een coworker of routine."
+            },
+            "routines": {
+                "on": "Coworkers voeren taken uit volgens een schema.",
+                "off": "Geen routine draait, ook niet die van jouw team."
+            },
+            "triggers": {
+                "on": "Andere apps kunnen een coworker wekken met een webhook.",
+                "off": "Andere apps kunnen geen coworker meer wekken."
+            },
+            "shareLinks": {
+                "on": "Ze delen een coworker via een link.",
+                "off": "Ze kunnen geen coworker via een link delen."
+            },
+            "publish": {
+                "on": "Ze publiceren met hun coworkers bestanden als webpagina's.",
+                "off": "Er wordt niets gepubliceerd, ook niet door een coworker."
+            },
+            "apiKeys": {
+                "on": "Ze maken API-sleutels en koppelen MCP-clients.",
+                "off": "Geen API-sleutels en geen MCP-toegang."
+            },
+            "webhooks": {
+                "on": "Hun andere tools krijgen de events van de workspace.",
+                "off": "Er gaan geen events naar hun andere tools."
+            }
+        },
+        "custom": {
+            "title": "Aangepast",
+            "line": "Ze houden eigen instellingen tot je ze op een profiel zet."
+        },
+        "create": {
+            "title": "Nieuw toegangsprofiel",
+            "line": "Geef het een naam en kies waar het begint. De rest wijzig je later.",
+            "submit": "Aanmaken"
+        },
+        "renameTitle": "Profiel hernoemen",
+        "name": "Naam",
+        "namePlaceholder": "bijv. Klinieken",
+        "clients": {
+            "title": "Klanten op {name}",
+            "line": "Een klant heeft er maar één. Aanvinken verplaatst hem meteen van het huidige.",
+            "here": "Staat er al",
+            "now": "Nu op {name}",
+            "own": "Met eigen instellingen",
+            "none": "Niets gewijzigd.",
+            "warning": "Hiermee gaat {parts} nu voor hen uit."
+        },
+        "deleteConfirm": {
+            "title": "{name} verwijderen?",
+            "description": "Er zit geen klant op."
+        },
+        "done": {
+            "created": "{name} aangemaakt.",
+            "saved": "{count, plural, =0 {{name} opgeslagen.} one {{name} opgeslagen voor # klant.} other {{name} opgeslagen voor # klanten.}}",
+            "moved": "{count, plural, one {# klant verplaatst naar {name}.} other {# klanten verplaatst naar {name}.}}",
+            "madeDefault": "Nieuwe klanten starten nu op {name}.",
+            "deleted": "{name} verwijderd."
+        },
+        "discard": "Verwerpen"
     },
     "models": {
         "title": "Modellen",
@@ -1523,28 +1677,136 @@
         "title": "Rollen",
         "new": "Nieuwe rol",
         "empty": {
-            "title": "Nog geen rollen",
-            "description": "Maak er een, elke workspace krijgt hem"
+            "title": "Nog geen eigen rol",
+            "description": "Maak er een en geef die aan mensen bij je klanten."
         },
-        "copyName": "Kopie van {name}",
-        "closed": "Uit in je standaardtoegang",
-        "reach": {
-            "menu": "Workspaces",
-            "title": "Waar {name} geldt",
-            "label": "Workspaces",
-            "all": {
-                "label": "Alle workspaces",
-                "summary": "Nieuwe ook"
-            },
-            "chosen": {
-                "label": "Gekozen workspaces",
-                "summary": "Alleen de workspaces die je kiest"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} kopie} other {{name} kopie {count}}}",
+        "closed": "Uit in je standaard toegangsprofiel",
         "deleteConfirm": {
             "title": "{name} verwijderen?",
             "description": "De mensen worden Leden.",
             "confirm": "Verwijderen"
+        },
+        "lead": "Kies wat elke persoon bij een klant kan doen met wat in de workspace zit. Wat in Toegang uitstaat, blijft uit, ongeacht de rol.",
+        "create": "Rol aanmaken",
+        "actions": "Acties voor {name}",
+        "holders": "{count, plural, =0 {Nog niemand} one {# persoon} other {# mensen}}",
+        "own": {
+            "title": "Je rollen",
+            "line": "Bij elke klant. De admins daar kunnen ze ook toekennen."
+        },
+        "builtIn": {
+            "title": "Ingebouwd",
+            "line": "Bij elke klant. Zoals meegeleverd.",
+            "badge": "Ingebouwd"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Receptie",
+                "line": "Praat met coworkers, leest het Brain"
+            },
+            "accountManager": {
+                "name": "Accountmanager",
+                "line": "Beheert coworkers, houdt het Brain actueel"
+            },
+            "reviewer": {
+                "name": "Reviewer",
+                "line": "Leest, wijzigt niets"
+            },
+            "blank": {
+                "name": "Leeg",
+                "line": "Vanaf nul beginnen"
+            }
+        },
+        "page": {
+            "lead": "Geef hem aan mensen bij je klanten en kies wat hij mag.",
+            "holders": "{count, plural, =0 {Nog niemand heeft hem} one {# persoon heeft hem} other {# mensen hebben hem}}",
+            "empty": "Hij geeft nog niets. Kies hieronder wat hij mag.",
+            "part": "{part} · {level}",
+            "levels": "Wat hij mag",
+            "levelsLine": "Kies per regel een niveau. Elke wijziging wordt meteen opgeslagen, voor iedereen met deze rol.",
+            "limited": "{count, plural, =0 {Voorlopig bij geen klant. Wijzig hem of geef hem aan iemand, dan bereikt hij ze allemaal.} one {Voorlopig bij # klant. Wijzig hem of geef hem elders, dan bereikt hij ze allemaal.} other {Voorlopig bij # klanten. Wijzig hem of geef hem elders, dan bereikt hij ze allemaal.}}"
+        },
+        "summary": {
+            "nothing": "Kan nog niets",
+            "more": "{count, plural, one {nog #} other {nog #}}",
+            "sees": {
+                "coworkers": "Ziet coworkers",
+                "conversations": "Ziet gesprekken",
+                "chiefOfStaff": "Ziet de Chief of Staff",
+                "boxes": "Ziet Boxes",
+                "brain": "Ziet het Brain",
+                "apps": "Ziet apps en de Vault",
+                "publishing": "Ziet gepubliceerde pagina's",
+                "computers": "Ziet computers",
+                "ai": "Ziet AI-providers",
+                "members": "Ziet leden",
+                "workspace": "Ziet workspace-instellingen"
+            },
+            "worksOn": {
+                "coworkers": "Werkt met coworkers",
+                "conversations": "Werkt aan gesprekken",
+                "chiefOfStaff": "Werkt met de Chief of Staff",
+                "boxes": "Werkt aan Boxes",
+                "brain": "Werkt aan het Brain",
+                "apps": "Werkt aan apps en de Vault",
+                "publishing": "Werkt aan gepubliceerde pagina's",
+                "computers": "Werkt aan computers",
+                "ai": "Werkt aan AI-providers",
+                "members": "Werkt aan leden",
+                "workspace": "Werkt aan workspace-instellingen"
+            },
+            "manages": {
+                "coworkers": "Beheert coworkers",
+                "conversations": "Beheert gesprekken",
+                "chiefOfStaff": "Beheert de Chief of Staff",
+                "boxes": "Beheert Boxes",
+                "brain": "Beheert het Brain",
+                "apps": "Beheert apps en de Vault",
+                "publishing": "Beheert gepubliceerde pagina's",
+                "computers": "Beheert computers",
+                "ai": "Beheert AI-providers",
+                "members": "Beheert leden",
+                "workspace": "Beheert workspace-instellingen"
+            }
+        },
+        "parts": {
+            "coworkers": "De AI-medewerkers die de taken doen: met ze praten, en hun instructies, skills en routines.",
+            "conversations": "Als een coworker een vraag stelt of een OK wil voor hij handelt.",
+            "chiefOfStaff": "De assistent die het team bouwt, de coworkers brieft en vragen over de workspace beantwoordt.",
+            "boxes": "Groepen coworkers op het bord, en wie elk kan bereiken.",
+            "brain": "De pagina's over het bedrijf die elke coworker leest voor hij werkt.",
+            "apps": "De apps waarin coworkers werken, één keer ingelogd en bewaard in de Vault.",
+            "publishing": "Pagina's en bestanden van coworkers, gedeeld in de workspace of via een openbare link.",
+            "computers": "Het eigen scherm en de bestanden van een coworker, en de computers die mensen aan de workspace koppelen.",
+            "ai": "De AI-accounts van de workspace (een Claude- of ChatGPT-abonnement, of een sleutel) en het model van elke coworker.",
+            "members": "De mensen in de workspace van deze klant en ieders rol.",
+            "workspace": "Verbruik, auditlogboek, instellingen, de machine, API-sleutels, webhooks en facturatie."
+        },
+        "info": {
+            "none": "{level}: ze kunnen niets in dit onderdeel.",
+            "level": "Met {level} kunnen ze:",
+            "above": "Plus alles hierboven."
+        },
+        "people": {
+            "title": "Mensen",
+            "line": "Iemand heeft bij elke klant één rol. Deze geven vervangt de huidige.",
+            "none": "Zoek hierboven om hem aan iemand te geven.",
+            "nobody": "Nog niemand heeft hem.",
+            "noneJoined": "Nog niemand is lid van een klant.",
+            "add": "Persoon toevoegen",
+            "search": "Mensen of klanten zoeken",
+            "noMatch": "Niemand gevonden.",
+            "hasIt": "Heeft hem",
+            "lastAdmin": "Laatste Admin",
+            "makeMember": "Lid maken",
+            "makeNamedMember": "{name} Lid maken"
+        },
+        "done": {
+            "created": "{name} aangemaakt.",
+            "deleted": "{count, plural, =0 {{name} verwijderd.} one {{name} verwijderd. # persoon is nu Lid.} other {{name} verwijderd. # mensen zijn nu Leden.}}",
+            "given": "{role} aan {name} gegeven.",
+            "reset": "{name} is nu Lid."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Begrepen",
         "toBilling": "Naar Facturatie",
         "contact": "Contact met support"
+    },
+    "crew": {
+        "none": "Nog geen coworker",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}"
     },
     "trialBadge": {
         "label": "Proef · {days}d",

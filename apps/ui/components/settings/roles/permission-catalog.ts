@@ -54,7 +54,7 @@ export function groupLevel(group: RungGroup, granted: ReadonlySet<PermissionKey>
 }
 
 // The rungs a group has: a group with nothing to read starts at write.
-function levelTiers(group: RungGroup): Tier[] {
+export function levelTiers(group: RungGroup): Tier[] {
     return [...new Set<Tier>(group.permissions.map(permission => permission.tier))].sort((a, b) => a - b)
 }
 

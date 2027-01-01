@@ -47,11 +47,6 @@
         "suspended": "이 조직은 정지되었어요",
         "ownerOnly": "관리자만 할 수 있어요"
     },
-    "roles": {
-        "owner": "소유자",
-        "admin": "관리자",
-        "member": "멤버"
-    },
     "status": {
         "active": "운영 중",
         "archived": "보관됨",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "접근 권한",
-        "hint": "고객이 워크스페이스에서 할 수 있는 일이에요. 각 워크스페이스는 따로 변경하지 않으면 이 기본값을 따라요.",
-        "discard": "버리기",
         "presets": {
             "label": "시작 프리셋",
             "full": "전체 접근",
@@ -1012,7 +1005,8 @@
             "description": "지침, 스킬, 메모리, 도구",
             "edit": "편집",
             "view": "보기",
-            "hidden": "숨김"
+            "hidden": "숨김",
+            "info": "숨김으로 설정하면 컴퓨터, 공유 링크, API 키도 꺼져요. 모두 동료의 설정 방식을 드러낼 수 있어요."
         },
         "groups": {
             "workspace": "워크스페이스",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "결제",
-                "description": "결제 링크와 크레딧 게이지"
+                "description": "결제 링크 및 크레딧 게이지"
             },
             "credits": {
                 "label": "크레딧",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "동료 설정이 숨겨진 동안 꺼짐",
-        "detail": {
-            "useDefaults": "기본값 사용",
-            "useDefaultsHint": "<link>접근 권한</link> 페이지에서 설정해요"
-        },
         "leave": {
             "title": "저장하지 않고 나갈까요?",
             "description": "접근 권한 변경 사항이 사라져요.",
             "confirm": "나가기",
             "stay": "머무르기"
-        }
+        },
+        "lead": "각 고객 워크스페이스에 포함할 항목을 선택하세요. 여기서 끈 부분은 역할과 관계없이 그 고객의 모든 사람에게 꺼져요.",
+        "newProfile": "새 프로필",
+        "close": "닫기",
+        "default": "기본",
+        "offForThem": "사용 불가",
+        "more": "+{count}",
+        "actions": "{name} 작업",
+        "clientCount": "{count, plural, =0 {아직 고객 없음} other {고객 #곳}}",
+        "applies": "{count, plural, =0 {아직 적용된 고객이 없어요.} other {고객 #곳에 적용돼요.}}",
+        "chooseClients": "고객 선택",
+        "rename": "이름 바꾸기",
+        "duplicate": "복제",
+        "makeDefault": "기본으로 설정",
+        "delete": "삭제",
+        "deleteBlocked": "먼저 고객을 옮기세요.",
+        "copyName": "{count, plural, =1 {{name} 사본} other {{name} 사본 {count}}}",
+        "band": {
+            "title": "프로필이 정하는 것",
+            "line": "고객 팀이 쓸 수 있는 앱 기능이에요. 한 번 설정하면 원하는 만큼 많은 고객에게 적용할 수 있어요.",
+            "switches": "{count, plural, other {스위치 #개}}"
+        },
+        "summary": {
+            "allOn": "모두 켜짐",
+            "chatOnly": "모두 꺼짐: 채팅만 가능",
+            "off": "꺼짐: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "켜짐만: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "시작 설정",
+            "line": "하나를 선택하면 Chief of Staff와 크레딧을 제외한 아래 항목이 모두 설정돼요. 이후에도 바꿀 수 있어요."
+        },
+        "starts": {
+            "useOnly": "만들어 둔 것과 채팅만 해요.",
+            "standard": "고객이 직접 만들어요. 결제, AI, API는 내가 관리해요.",
+            "full": "모두 켜짐. 나처럼 운영해요."
+        },
+        "gets": {
+            "chat": "채팅",
+            "build": "동료 만들기",
+            "apps": "앱",
+            "routines": "루틴",
+            "ownAi": "자체 AI",
+            "billing": "결제",
+            "api": "API"
+        },
+        "mix": {
+            "label": "직접 구성",
+            "line": "아래 설정이 다른 항목과 일치하지 않으면 자동으로 선택돼요."
+        },
+        "effects": {
+            "billing": {
+                "on": "크레딧과 내 결제 링크가 보여요.",
+                "off": "크레딧과 내 결제 링크가 보이지 않아요."
+            },
+            "credits": {
+                "on": "동료가 포함된 모델과 유료 데이터를 사용해요.",
+                "off": "포함된 모델과 유료 데이터가 팀에도 중지돼요."
+            },
+            "aiProviders": {
+                "on": "자체 AI 요금제와 API 키를 연결해요.",
+                "off": "내가 제공한 AI만 사용해요."
+            },
+            "modelPicker": {
+                "on": "각 동료와 채팅의 모델을 직접 선택해요.",
+                "off": "모든 동료가 내가 정한 모델을 유지해요."
+            },
+            "inviteMembers": {
+                "on": "고객 관리자가 직접 사람을 추가해요.",
+                "off": "내 팀만 사람을 추가해요."
+            },
+            "brain": {
+                "on": "Brain과 공유 파일을 둘러봐요.",
+                "off": "Brain 없음. 채팅에서 보낸 파일은 열 수 있어요."
+            },
+            "vault": {
+                "on": "동료가 공유하는 키와 앱을 추가해요.",
+                "off": "Vault 없음. 내 팀이 키를 관리해요."
+            },
+            "usage": {
+                "on": "지출과 실행 내역이 보여요.",
+                "off": "사용량 페이지 없음: 지출이 보이지 않아요."
+            },
+            "auditLog": {
+                "on": "워크스페이스에서 누가 무엇을 했는지 보여요.",
+                "off": "활동 기록 없음."
+            },
+            "chiefOfStaff": {
+                "on": "어시스턴트가 내 이름으로 동료를 만들고 운영해요.",
+                "off": "Chief of Staff 없음, 내 팀도 마찬가지예요."
+            },
+            "createCoworkers": {
+                "on": "동료를 추가, 설치, 삭제해요.",
+                "off": "내가 설정한 동료만 사용해요."
+            },
+            "rerunTemplates": {
+                "on": "Rerun의 무료 템플릿이 내 템플릿 옆에 표시돼요.",
+                "off": "라이브러리에 내 템플릿만 표시돼요."
+            },
+            "computer": {
+                "on": "동료의 화면, 파일, 터미널을 열어요.",
+                "off": "화면과 파일 없음. 채팅에서 보낸 파일은 열 수 있어요."
+            },
+            "connectApps": {
+                "on": "고객과 동료가 새 앱을 연결해요.",
+                "off": "동료나 루틴을 통해서도 새 앱을 연결할 수 없어요."
+            },
+            "routines": {
+                "on": "동료가 일정에 따라 작업을 실행해요.",
+                "off": "내 팀의 것을 포함해 루틴이 실행되지 않아요."
+            },
+            "triggers": {
+                "on": "다른 앱이 웹훅으로 동료를 깨울 수 있어요.",
+                "off": "다른 앱이 더 이상 동료를 깨울 수 없어요."
+            },
+            "shareLinks": {
+                "on": "링크로 동료를 공유해요.",
+                "off": "링크로 동료를 공유할 수 없어요."
+            },
+            "publish": {
+                "on": "고객과 동료가 파일을 웹 페이지로 게시해요.",
+                "off": "동료를 통해서도 아무것도 게시되지 않아요."
+            },
+            "apiKeys": {
+                "on": "API 키를 만들고 MCP 클라이언트를 연결해요.",
+                "off": "API 키와 MCP 접근 없음."
+            },
+            "webhooks": {
+                "on": "다른 도구가 워크스페이스 이벤트를 받아요.",
+                "off": "다른 도구로 이벤트가 나가지 않아요."
+            }
+        },
+        "custom": {
+            "title": "사용자 지정",
+            "line": "프로필에 넣기 전까지 자체 설정을 유지해요."
+        },
+        "create": {
+            "title": "새 접근 프로필",
+            "line": "이름을 정하고 시작 설정을 고르세요. 나머지는 나중에 바꿔요.",
+            "submit": "만들기"
+        },
+        "renameTitle": "프로필 이름 바꾸기",
+        "name": "이름",
+        "namePlaceholder": "예: 클리닉",
+        "clients": {
+            "title": "{name} 적용 고객",
+            "line": "고객은 프로필을 하나만 가질 수 있어요. 여기서 선택하면 현재 프로필에서 바로 옮겨져요.",
+            "here": "이미 적용됨",
+            "now": "현재 프로필: {name}",
+            "own": "자체 설정 사용 중",
+            "none": "변경된 것이 없어요.",
+            "warning": "지금 이 고객에게서 {parts} 기능이 꺼져요."
+        },
+        "deleteConfirm": {
+            "title": "{name} 삭제할까요?",
+            "description": "적용된 고객이 없어요."
+        },
+        "done": {
+            "created": "{name} 생성됨.",
+            "saved": "{count, plural, =0 {{name} 저장됨.} other {고객 #곳에 {name} 저장됨.}}",
+            "moved": "{count, plural, other {고객 #곳을 {name}(으)로 옮겼어요.}}",
+            "madeDefault": "이제 새 고객은 {name}에서 시작해요.",
+            "deleted": "{name} 삭제됨."
+        },
+        "discard": "버리기"
     },
     "models": {
         "title": "모델",
@@ -1523,28 +1677,136 @@
         "title": "역할",
         "new": "새 역할",
         "empty": {
-            "title": "아직 역할 없음",
-            "description": "하나 만들면 모든 워크스페이스에 적용돼요"
+            "title": "아직 직접 만든 역할이 없어요",
+            "description": "역할을 만든 뒤 고객의 사람들에게 지정하세요."
         },
-        "copyName": "{name} 사본",
-        "closed": "기본 액세스에서 꺼짐",
-        "reach": {
-            "menu": "워크스페이스",
-            "title": "적용 대상: {name}",
-            "label": "워크스페이스",
-            "all": {
-                "label": "모든 워크스페이스",
-                "summary": "새 워크스페이스 포함"
-            },
-            "chosen": {
-                "label": "선택한 워크스페이스",
-                "summary": "선택한 곳만"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} 사본} other {{name} 사본 {count}}}",
+        "closed": "기본 접근 프로필에서 꺼짐",
         "deleteConfirm": {
             "title": "'{name}' 삭제할까요?",
             "description": "이 역할의 구성원은 멤버가 돼요.",
             "confirm": "삭제"
+        },
+        "lead": "고객의 각 사람이 워크스페이스에서 할 수 있는 일을 선택하세요. 접근 권한에서 끈 항목은 역할과 관계없이 꺼져 있어요.",
+        "create": "역할 만들기",
+        "actions": "{name} 작업",
+        "holders": "{count, plural, =0 {아직 없음} other {#명}}",
+        "own": {
+            "title": "내 역할",
+            "line": "모든 고객에게 있어요. 고객 관리자도 지정할 수 있어요."
+        },
+        "builtIn": {
+            "title": "기본 제공",
+            "line": "모든 고객에게 있어요. 제공된 그대로 표시돼요.",
+            "badge": "기본 제공"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "프런트 데스크",
+                "line": "동료와 대화하고 Brain 읽기"
+            },
+            "accountManager": {
+                "name": "어카운트 매니저",
+                "line": "동료를 운영하고 Brain 최신 상태 유지"
+            },
+            "reviewer": {
+                "name": "검토자",
+                "line": "읽기만 하고 변경 없음"
+            },
+            "blank": {
+                "name": "빈 역할",
+                "line": "처음부터 시작"
+            }
+        },
+        "page": {
+            "lead": "고객의 사람들에게 지정한 뒤 할 수 있는 일을 선택하세요.",
+            "holders": "{count, plural, =0 {아직 지정된 사람 없음} other {#명에게 지정됨}}",
+            "empty": "아직 권한이 없어요. 아래에서 할 수 있는 일을 선택하세요.",
+            "part": "{part} · {level}",
+            "levels": "할 수 있는 일",
+            "levelsLine": "항목마다 레벨을 선택하세요. 변경하면 이 역할의 모든 사람에게 바로 저장돼요.",
+            "limited": "{count, plural, =0 {현재 어느 고객에도 없어요. 바꾸거나 누군가에게 지정하면 모두에게 적용돼요.} other {현재 고객 #곳에 있어요. 바꾸거나 다른 곳에 지정하면 모두에게 적용돼요.}}"
+        },
+        "summary": {
+            "nothing": "아직 할 수 있는 일 없음",
+            "more": "{count, plural, other {외 #개}}",
+            "sees": {
+                "coworkers": "동료 보기",
+                "conversations": "대화 보기",
+                "chiefOfStaff": "Chief of Staff 보기",
+                "boxes": "Boxes 보기",
+                "brain": "Brain 보기",
+                "apps": "앱과 Vault 보기",
+                "publishing": "게시된 페이지 보기",
+                "computers": "컴퓨터 보기",
+                "ai": "AI 제공업체 보기",
+                "members": "멤버 보기",
+                "workspace": "워크스페이스 설정 보기"
+            },
+            "worksOn": {
+                "coworkers": "동료와 작업",
+                "conversations": "대화 작업",
+                "chiefOfStaff": "Chief of Staff와 작업",
+                "boxes": "Boxes 작업",
+                "brain": "Brain 작업",
+                "apps": "앱과 Vault 작업",
+                "publishing": "게시된 페이지 작업",
+                "computers": "컴퓨터 작업",
+                "ai": "AI 제공업체 작업",
+                "members": "멤버 작업",
+                "workspace": "워크스페이스 설정 작업"
+            },
+            "manages": {
+                "coworkers": "동료 관리",
+                "conversations": "대화 관리",
+                "chiefOfStaff": "Chief of Staff 관리",
+                "boxes": "Boxes 관리",
+                "brain": "Brain 관리",
+                "apps": "앱과 Vault 관리",
+                "publishing": "게시된 페이지 관리",
+                "computers": "컴퓨터 관리",
+                "ai": "AI 제공업체 관리",
+                "members": "멤버 관리",
+                "workspace": "워크스페이스 설정 관리"
+            }
+        },
+        "parts": {
+            "coworkers": "작업을 수행하는 AI 동료: 대화, 지침, 스킬, 루틴.",
+            "conversations": "동료가 질문하거나 실행 전에 승인을 요청할 때.",
+            "chiefOfStaff": "팀을 구성하고 동료에게 지시하며 워크스페이스에 대한 질문에 답하는 어시스턴트.",
+            "boxes": "보드의 동료 그룹, 그리고 각 동료에게 접근할 수 있는 사람.",
+            "brain": "모든 동료가 일하기 전에 읽는 회사 소개 페이지.",
+            "apps": "동료가 작업하는 앱. 한 번 로그인하면 Vault에 보관돼요.",
+            "publishing": "동료가 만든 페이지와 파일. 워크스페이스 안에서 또는 공개 링크로 공유해요.",
+            "computers": "동료의 자체 화면과 파일, 그리고 워크스페이스에 연결한 컴퓨터.",
+            "ai": "워크스페이스가 연결한 AI 계정(Claude나 ChatGPT 요금제 또는 키)과 각 동료가 쓰는 모델.",
+            "members": "이 고객 워크스페이스의 사람들과 각자의 역할.",
+            "workspace": "사용량, 감사 로그, 설정, 머신, API 키, 웹훅, 결제."
+        },
+        "info": {
+            "none": "{level}: 이 영역에서는 아무것도 할 수 없어요.",
+            "level": "{level} 권한으로 할 수 있는 일:",
+            "above": "위의 모든 권한 포함."
+        },
+        "people": {
+            "title": "사람",
+            "line": "한 사람은 고객마다 역할 하나를 가져요. 이 역할을 주면 기존 역할이 바뀌어요.",
+            "none": "위에서 검색해 지정하세요.",
+            "nobody": "아직 지정된 사람이 없어요.",
+            "noneJoined": "아직 고객에 참여한 사람이 없어요.",
+            "add": "사람 추가",
+            "search": "사람 또는 고객 검색",
+            "noMatch": "일치하는 사람이 없어요.",
+            "hasIt": "보유 중",
+            "lastAdmin": "마지막 관리자",
+            "makeMember": "멤버로 변경",
+            "makeNamedMember": "{name} 님을 멤버로 변경"
+        },
+        "done": {
+            "created": "{name} 생성됨.",
+            "deleted": "{count, plural, =0 {{name} 삭제됨.} other {{name} 삭제됨. #명이 이제 멤버예요.}}",
+            "given": "{name}에게 지정한 역할: {role}",
+            "reset": "{name} 님은 이제 멤버예요."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "확인",
         "toBilling": "결제로 이동",
         "contact": "지원팀 문의"
+    },
+    "crew": {
+        "none": "아직 동료 없음",
+        "coworkers": "{count, plural, other {동료 #명}}"
     },
     "trialBadge": {
         "label": "체험 · {days}일",

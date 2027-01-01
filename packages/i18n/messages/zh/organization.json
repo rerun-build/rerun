@@ -47,11 +47,6 @@
         "suspended": "此组织已被暂停",
         "ownerOnly": "只有管理员可以执行此操作"
     },
-    "roles": {
-        "owner": "所有者",
-        "admin": "管理员",
-        "member": "成员"
-    },
     "status": {
         "active": "已上线",
         "archived": "已归档",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "访问权限",
-        "hint": "您的客户可以在其工作区中做什么。除非您单独更改，每个工作区都沿用这些默认设置。",
-        "discard": "放弃",
         "presets": {
             "label": "起始方案",
             "full": "完全访问",
@@ -1012,7 +1005,8 @@
             "description": "指令、技能、记忆和工具",
             "edit": "编辑",
             "view": "查看",
-            "hidden": "隐藏"
+            "hidden": "隐藏",
+            "info": "“隐藏”还会关闭 Computer、分享链接和 API 密钥。它们都可能暴露同事的配置方式。"
         },
         "groups": {
             "workspace": "工作区",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "账单",
-                "description": "账单链接和积分余量"
+                "description": "账单链接和积分用量表"
             },
             "credits": {
                 "label": "积分",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "同事配置隐藏时不可用",
-        "detail": {
-            "useDefaults": "使用您的默认设置",
-            "useDefaultsHint": "在<link>访问权限</link>页面设置"
-        },
         "leave": {
             "title": "不保存就离开？",
             "description": "您对访问权限的更改将丢失。",
             "confirm": "离开",
             "stay": "留下"
-        }
+        },
+        "lead": "选择每个客户工作区包含的内容。在此关闭的部分对该客户的所有人员关闭，无论其角色。",
+        "newProfile": "新建权限配置",
+        "close": "关闭",
+        "default": "默认",
+        "offForThem": "对其关闭",
+        "more": "+{count}",
+        "actions": "{name} 的操作",
+        "clientCount": "{count, plural, =0 {暂无客户} other {# 个客户}}",
+        "applies": "{count, plural, =0 {尚无客户使用。} other {适用于 # 个客户。}}",
+        "chooseClients": "选择客户",
+        "rename": "重命名",
+        "duplicate": "复制",
+        "makeDefault": "设为默认",
+        "delete": "删除",
+        "deleteBlocked": "请先移走其客户。",
+        "copyName": "{count, plural, =1 {{name} 副本} other {{name} 副本 {count}}}",
+        "band": {
+            "title": "权限配置决定什么",
+            "line": "客户团队可使用应用的哪些部分。设置一次，可分配给任意数量的客户。",
+            "switches": "{count, plural, other {# 个开关}}"
+        },
+        "summary": {
+            "allOn": "全部开启",
+            "chatOnly": "全部关闭：仅聊天",
+            "off": "已关闭：{names}{more, plural, =0 {} other { +{more}}}",
+            "on": "仅开启：{names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "起始方案",
+            "line": "选择后会设置下方所有项（Chief of Staff 和积分除外）。之后仍可更改任何项。"
+        },
+        "starts": {
+            "useOnly": "他们只能与您搭建的内容聊天。",
+            "standard": "他们可搭建。账单、AI 和 API 由您保留。",
+            "full": "全部开启。他们像您一样运行。"
+        },
+        "gets": {
+            "chat": "聊天",
+            "build": "搭建同事",
+            "apps": "应用",
+            "routines": "例行任务",
+            "ownAi": "自带 AI",
+            "billing": "账单",
+            "api": "API"
+        },
+        "mix": {
+            "label": "自定义组合",
+            "line": "当下方设置与其他方案都不匹配时自动选中。"
+        },
+        "effects": {
+            "billing": {
+                "on": "他们可看到积分和您的付款链接。",
+                "off": "他们看不到积分或您的付款链接。"
+            },
+            "credits": {
+                "on": "同事使用内置模型和付费数据运行。",
+                "off": "内置模型和付费数据停用，您的团队也一样。"
+            },
+            "aiProviders": {
+                "on": "他们接入自己的 AI 套餐和 API 密钥。",
+                "off": "他们只能用您提供的 AI。"
+            },
+            "modelPicker": {
+                "on": "他们为每位同事和聊天选择模型。",
+                "off": "每位同事沿用您设置的模型。"
+            },
+            "inviteMembers": {
+                "on": "其管理员自行添加人员。",
+                "off": "只有您的团队能添加其人员。"
+            },
+            "brain": {
+                "on": "他们可浏览 Brain 和共享文件。",
+                "off": "无 Brain。聊天中发送的文件仍可打开。"
+            },
+            "vault": {
+                "on": "他们添加供同事共享的密钥和应用。",
+                "off": "无 Vault。由您的团队管理其密钥。"
+            },
+            "usage": {
+                "on": "他们可看到支出和运行记录。",
+                "off": "无用量页面：他们看不到支出。"
+            },
+            "auditLog": {
+                "on": "他们可看到工作区中谁做了什么。",
+                "off": "不记录操作日志。"
+            },
+            "chiefOfStaff": {
+                "on": "其助手以您的名称搭建和运行同事。",
+                "off": "此处无 Chief of Staff，您的团队也一样。"
+            },
+            "createCoworkers": {
+                "on": "他们添加、安装和删除同事。",
+                "off": "他们只能使用您设置的同事。"
+            },
+            "rerunTemplates": {
+                "on": "Rerun 免费模板与您的模板并列显示。",
+                "off": "其模板库只显示您的模板。"
+            },
+            "computer": {
+                "on": "他们可打开同事的屏幕、文件和终端。",
+                "off": "无屏幕或文件。聊天中发送的文件仍可打开。"
+            },
+            "connectApps": {
+                "on": "他们及其同事可连接新应用。",
+                "off": "不能连接新应用，同事或例行任务也不行。"
+            },
+            "routines": {
+                "on": "同事按计划运行任务。",
+                "off": "不运行任何例行任务，包括您团队的。"
+            },
+            "triggers": {
+                "on": "其他应用可通过 Webhook 唤醒同事。",
+                "off": "其他应用无法再唤醒同事。"
+            },
+            "shareLinks": {
+                "on": "他们可用链接分享同事。",
+                "off": "他们无法用链接分享同事。"
+            },
+            "publish": {
+                "on": "他们及其同事可将文件发布为网页。",
+                "off": "不发布任何内容，同事也不行。"
+            },
+            "apiKeys": {
+                "on": "他们可创建 API 密钥并连接 MCP 客户端。",
+                "off": "无 API 密钥和 MCP 访问。"
+            },
+            "webhooks": {
+                "on": "其他工具可接收工作区事件。",
+                "off": "不向其他工具发送事件。"
+            }
+        },
+        "custom": {
+            "title": "自定义",
+            "line": "它们沿用自己的设置，直到您为其指定权限配置。"
+        },
+        "create": {
+            "title": "新建权限配置",
+            "line": "命名并选择起始方案。其余之后再改。",
+            "submit": "创建"
+        },
+        "renameTitle": "重命名权限配置",
+        "name": "名称",
+        "namePlaceholder": "例如 Clinics",
+        "clients": {
+            "title": "{name} 上的客户",
+            "line": "每个客户只能有一个。在此勾选会立即将其从当前配置移过来。",
+            "here": "已在此",
+            "now": "当前在 {name}",
+            "own": "使用独立设置",
+            "none": "未做更改。",
+            "warning": "此操作现在将为其关闭{parts}。"
+        },
+        "deleteConfirm": {
+            "title": "删除 {name}？",
+            "description": "没有客户在使用它。"
+        },
+        "done": {
+            "created": "已创建 {name}。",
+            "saved": "{count, plural, =0 {{name} 已保存。} other {{name} 已为 # 个客户保存。}}",
+            "moved": "{count, plural, other {已将 # 个客户移至 {name}。}}",
+            "madeDefault": "新客户现在默认使用 {name}。",
+            "deleted": "已删除 {name}。"
+        },
+        "discard": "放弃"
     },
     "models": {
         "title": "模型",
@@ -1523,28 +1677,136 @@
         "title": "角色",
         "new": "新建角色",
         "empty": {
-            "title": "暂无角色",
-            "description": "创建一个，所有工作区都会获得"
+            "title": "还没有自定义角色",
+            "description": "创建一个，然后分配给客户中的人员。"
         },
-        "copyName": "{name} 副本",
-        "closed": "在默认访问权限中已关闭",
-        "reach": {
-            "menu": "工作区",
-            "title": "{name} 的适用范围",
-            "label": "工作区",
-            "all": {
-                "label": "所有工作区",
-                "summary": "包括新建的"
-            },
-            "chosen": {
-                "label": "指定工作区",
-                "summary": "仅您选择的工作区"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} 副本} other {{name} 副本 {count}}}",
+        "closed": "在默认权限配置中已关闭",
         "deleteConfirm": {
             "title": "删除 {name}？",
             "description": "其成员将变为成员角色。",
             "confirm": "删除"
+        },
+        "lead": "选择客户中每个人可对其工作区内容做什么。在“访问权限”中关闭的部分始终关闭，无论角色。",
+        "create": "创建角色",
+        "actions": "{name} 的操作",
+        "holders": "{count, plural, =0 {暂无人员} other {# 人}}",
+        "own": {
+            "title": "您的角色",
+            "line": "适用于每个客户。其管理员也可分配。"
+        },
+        "builtIn": {
+            "title": "内置",
+            "line": "适用于每个客户。按原样显示。",
+            "badge": "内置"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "前台",
+                "line": "与同事对话、阅读 Brain"
+            },
+            "accountManager": {
+                "name": "客户经理",
+                "line": "运行同事、维护 Brain"
+            },
+            "reviewer": {
+                "name": "审阅者",
+                "line": "仅查看，不做更改"
+            },
+            "blank": {
+                "name": "空白",
+                "line": "从零开始"
+            }
+        },
+        "page": {
+            "lead": "分配给客户中的人员，再选择其权限。",
+            "holders": "{count, plural, =0 {尚无人拥有} other {# 人拥有}}",
+            "empty": "目前未赋予任何权限。请在下方选择。",
+            "part": "{part} · {level}",
+            "levels": "可执行的操作",
+            "levelsLine": "为每行选择级别。每次更改立即保存，适用于拥有此角色的所有人。",
+            "limited": "{count, plural, =0 {目前不在任何客户中。更改或分配后会应用到所有客户。} other {目前在 # 个客户中。更改或分配到别处后会应用到所有客户。}}"
+        },
+        "summary": {
+            "nothing": "暂无任何权限",
+            "more": "{count, plural, other {另外 # 项}}",
+            "sees": {
+                "coworkers": "查看同事",
+                "conversations": "查看对话",
+                "chiefOfStaff": "查看 Chief of Staff",
+                "boxes": "查看 Boxes",
+                "brain": "查看 Brain",
+                "apps": "查看应用和 Vault",
+                "publishing": "查看已发布页面",
+                "computers": "查看计算机",
+                "ai": "查看 AI 提供商",
+                "members": "查看成员",
+                "workspace": "查看工作区设置"
+            },
+            "worksOn": {
+                "coworkers": "与同事协作",
+                "conversations": "处理对话",
+                "chiefOfStaff": "与 Chief of Staff 协作",
+                "boxes": "操作 Boxes",
+                "brain": "编辑 Brain",
+                "apps": "使用应用和 Vault",
+                "publishing": "处理已发布页面",
+                "computers": "操作计算机",
+                "ai": "配置 AI 提供商",
+                "members": "处理成员",
+                "workspace": "处理工作区设置"
+            },
+            "manages": {
+                "coworkers": "管理同事",
+                "conversations": "管理对话",
+                "chiefOfStaff": "管理 Chief of Staff",
+                "boxes": "管理 Boxes",
+                "brain": "管理 Brain",
+                "apps": "管理应用和 Vault",
+                "publishing": "管理已发布页面",
+                "computers": "管理计算机",
+                "ai": "管理 AI 提供商",
+                "members": "管理成员",
+                "workspace": "管理工作区设置"
+            }
+        },
+        "parts": {
+            "coworkers": "执行任务的 AI 员工：与其对话，以及其指令、技能和例行任务。",
+            "conversations": "同事提问或行动前需要确认时。",
+            "chiefOfStaff": "搭建团队、向同事布置任务并回答工作区问题的助手。",
+            "boxes": "看板上的同事分组，以及谁可以访问各组。",
+            "brain": "关于公司的页面，每位同事工作前都会阅读。",
+            "apps": "同事工作所用的应用，登录一次并保存在 Vault。",
+            "publishing": "同事制作的页面和文件，可在工作区内或通过公开链接分享。",
+            "computers": "同事自己的屏幕和文件，以及人员连接到工作区的计算机。",
+            "ai": "工作区连接的 AI 账号（Claude 或 ChatGPT 套餐，或密钥）以及每位同事使用的模型。",
+            "members": "此客户工作区的人员及其角色。",
+            "workspace": "用量、审计日志、设置、机器、API 密钥、Webhook 和账单。"
+        },
+        "info": {
+            "none": "{level}：此部分无任何权限。",
+            "level": "{level} 允许：",
+            "above": "以及以上所有权限。"
+        },
+        "people": {
+            "title": "人员",
+            "line": "每个人在每个客户中只有一个角色。分配此角色会替换原角色。",
+            "none": "在上方搜索以分配。",
+            "nobody": "尚无人拥有。",
+            "noneJoined": "尚无人加入任何客户。",
+            "add": "添加人员",
+            "search": "搜索人员或客户",
+            "noMatch": "没有匹配的人员。",
+            "hasIt": "已拥有",
+            "lastAdmin": "最后一位管理员",
+            "makeMember": "改为成员",
+            "makeNamedMember": "将 {name} 改为成员"
+        },
+        "done": {
+            "created": "已创建 {name}。",
+            "deleted": "{count, plural, =0 {已删除 {name}。} other {已删除 {name}。# 人现在是成员。}}",
+            "given": "已将 {role} 分配给 {name}。",
+            "reset": "{name} 现在是成员。"
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "知道了",
         "toBilling": "前往账单",
         "contact": "联系支持"
+    },
+    "crew": {
+        "none": "尚无同事",
+        "coworkers": "{count, plural, other {# 位同事}}"
     },
     "trialBadge": {
         "label": "试用 · {days} 天",

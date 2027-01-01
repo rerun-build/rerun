@@ -47,11 +47,6 @@
         "suspended": "この組織は停止されています",
         "ownerOnly": "管理者のみ可能です"
     },
-    "roles": {
-        "owner": "オーナー",
-        "admin": "管理者",
-        "member": "メンバー"
-    },
     "status": {
         "active": "稼働中",
         "archived": "アーカイブ済み",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "アクセス",
-        "hint": "クライアントがワークスペースでできること。各ワークスペースは、個別に変更しない限りこのデフォルトに従います。",
-        "discard": "破棄",
         "presets": {
             "label": "テンプレート",
             "full": "フルアクセス",
@@ -1012,7 +1005,8 @@
             "description": "指示、スキル、メモリ、ツール",
             "edit": "編集",
             "view": "閲覧",
-            "hidden": "非表示"
+            "hidden": "非表示",
+            "info": "「非表示」にするとComputer、共有リンク、APIキーもオフになります。いずれもコワーカーの設定がわかる可能性があるためです。"
         },
         "groups": {
             "workspace": "ワークスペース",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "請求",
-                "description": "請求リンクとクレジットのゲージ"
+                "description": "請求リンクとクレジットメーター"
             },
             "credits": {
                 "label": "クレジット",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "コワーカーの設定が非表示の間はオフ",
-        "detail": {
-            "useDefaults": "デフォルトを使用",
-            "useDefaultsHint": "<link>アクセス</link>ページで設定"
-        },
         "leave": {
             "title": "保存せずに移動しますか？",
             "description": "アクセスへの変更は失われます。",
             "confirm": "移動",
             "stay": "とどまる"
-        }
+        },
+        "lead": "各クライアントのワークスペースに含めるものを選びます。ここでオフにした項目は、ロールに関係なくそのクライアントの全員に対してオフになります。",
+        "newProfile": "新しいプロファイル",
+        "close": "閉じる",
+        "default": "デフォルト",
+        "offForThem": "対象外",
+        "more": "+{count}",
+        "actions": "{name}の操作",
+        "clientCount": "{count, plural, =0 {クライアントはまだありません} other {クライアント#件}}",
+        "applies": "{count, plural, =0 {適用中のクライアントはありません。} other {クライアント#件に適用中です。}}",
+        "chooseClients": "クライアントを選ぶ",
+        "rename": "名前を変更",
+        "duplicate": "複製",
+        "makeDefault": "デフォルトにする",
+        "delete": "削除",
+        "deleteBlocked": "先にクライアントを移してください。",
+        "copyName": "{count, plural, =1 {{name}のコピー} other {{name}のコピー{count}}}",
+        "band": {
+            "title": "プロファイルが決めること",
+            "line": "クライアントのチームが使えるアプリの範囲です。一度設定すれば、何社にでも適用できます。",
+            "switches": "{count, plural, other {#個のスイッチ}}"
+        },
+        "summary": {
+            "allOn": "すべてオン",
+            "chatOnly": "すべてオフ：チャットのみ",
+            "off": "オフ：{names}{more, plural, =0 {} other { +{more}}}",
+            "on": "オンのみ：{names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "開始の基準",
+            "line": "選ぶと下のすべてが設定されます（Chief of Staffとクレジットを除く）。後から何でも変更できます。"
+        },
+        "starts": {
+            "useOnly": "構築したものとチャットするのみです。",
+            "standard": "クライアントが構築します。請求、AI、APIはそちらで管理します。",
+            "full": "すべてオン。クライアントもあなたと同じように運営します。"
+        },
+        "gets": {
+            "chat": "チャット",
+            "build": "コワーカー構築",
+            "apps": "アプリ",
+            "routines": "ルーティン",
+            "ownAi": "自社AI",
+            "billing": "請求",
+            "api": "API"
+        },
+        "mix": {
+            "label": "カスタム構成",
+            "line": "下の設定がどれにも一致しない場合に自動で選ばれます。"
+        },
+        "effects": {
+            "billing": {
+                "on": "クレジットと支払いリンクが表示されます。",
+                "off": "クレジットも支払いリンクも表示されません。"
+            },
+            "credits": {
+                "on": "コワーカーは付属のモデルと有料データで実行します。",
+                "off": "付属のモデルと有料データは、自社チームも含めて停止します。"
+            },
+            "aiProviders": {
+                "on": "クライアントは自身のAIプランとAPIキーを接続します。",
+                "off": "提供されたAIのみで実行します。"
+            },
+            "modelPicker": {
+                "on": "コワーカーとチャットごとにモデルを選べます。",
+                "off": "すべてのコワーカーは設定されたモデルのままです。"
+            },
+            "inviteMembers": {
+                "on": "クライアントの管理者がメンバーを追加します。",
+                "off": "メンバーを追加できるのは自社チームのみです。"
+            },
+            "brain": {
+                "on": "Brainと共有ファイルを閲覧できます。",
+                "off": "Brainなし。チャットで送ったファイルは開けます。"
+            },
+            "vault": {
+                "on": "コワーカーが共有するキーとアプリを追加できます。",
+                "off": "Vaultなし。キーは自社チームが管理します。"
+            },
+            "usage": {
+                "on": "使用量と実行内容を確認できます。",
+                "off": "使用状況ページなし。使用量は表示されません。"
+            },
+            "auditLog": {
+                "on": "ワークスペースで誰が何をしたか確認できます。",
+                "off": "操作の記録はありません。"
+            },
+            "chiefOfStaff": {
+                "on": "アシスタントがお客様の名前でコワーカーを構築、運営します。",
+                "off": "Chief of Staffは自社チームも含めて使えません。"
+            },
+            "createCoworkers": {
+                "on": "コワーカーを追加、インストール、削除できます。",
+                "off": "設定されたコワーカーのみを使います。"
+            },
+            "rerunTemplates": {
+                "on": "Rerunの無料テンプレートが自社のものと並びます。",
+                "off": "ライブラリには自社のテンプレートのみ表示されます。"
+            },
+            "computer": {
+                "on": "コワーカーの画面、ファイル、ターミナルを開けます。",
+                "off": "画面とファイルは使えません。チャットで送ったファイルは開けます。"
+            },
+            "connectApps": {
+                "on": "本人とコワーカーが新しいアプリを接続できます。",
+                "off": "コワーカーやルーティン経由でも新しいアプリは接続できません。"
+            },
+            "routines": {
+                "on": "コワーカーがスケジュールでタスクを実行します。",
+                "off": "自社チーム分も含め、ルーティンは実行されません。"
+            },
+            "triggers": {
+                "on": "他のアプリがWebhookでコワーカーを起動できます。",
+                "off": "他のアプリはコワーカーを起動できなくなります。"
+            },
+            "shareLinks": {
+                "on": "リンクでコワーカーを共有できます。",
+                "off": "リンクでコワーカーを共有できません。"
+            },
+            "publish": {
+                "on": "本人とコワーカーがファイルをWebページとして公開できます。",
+                "off": "コワーカー経由でも何も公開できません。"
+            },
+            "apiKeys": {
+                "on": "APIキーの作成とMCPクライアントの接続ができます。",
+                "off": "APIキーもMCPアクセスもありません。"
+            },
+            "webhooks": {
+                "on": "他のツールがワークスペースのイベントを受け取ります。",
+                "off": "他のツールにイベントは送信されません。"
+            }
+        },
+        "custom": {
+            "title": "カスタム",
+            "line": "プロファイルを適用するまで独自の設定を維持します。"
+        },
+        "create": {
+            "title": "新しいアクセスプロファイル",
+            "line": "名前と開始の基準を選びます。残りは後で変更できます。",
+            "submit": "作成"
+        },
+        "renameTitle": "プロファイルの名前を変更",
+        "name": "名前",
+        "namePlaceholder": "例：Clinics",
+        "clients": {
+            "title": "{name}のクライアント",
+            "line": "クライアントに設定できるのは1つだけです。ここでチェックすると、現在のものからすぐに移ります。",
+            "here": "適用済み",
+            "now": "現在は{name}",
+            "own": "独自の設定を使用",
+            "none": "変更はありません。",
+            "warning": "これにより、{parts}が今すぐオフになります。"
+        },
+        "deleteConfirm": {
+            "title": "{name}を削除しますか？",
+            "description": "適用中のクライアントはありません。"
+        },
+        "done": {
+            "created": "{name}を作成しました。",
+            "saved": "{count, plural, =0 {{name}を保存しました。} other {{name}を#件のクライアントに保存しました。}}",
+            "moved": "{count, plural, other {#件のクライアントを{name}に移しました。}}",
+            "madeDefault": "新しいクライアントは{name}で開始します。",
+            "deleted": "{name}を削除しました。"
+        },
+        "discard": "破棄"
     },
     "models": {
         "title": "モデル",
@@ -1523,28 +1677,136 @@
         "title": "ロール",
         "new": "新しいロール",
         "empty": {
-            "title": "ロールはまだありません",
-            "description": "作成すると、すべてのワークスペースに適用されます"
+            "title": "独自のロールはまだありません",
+            "description": "作成して、クライアントのメンバーに付与します。"
         },
-        "copyName": "{name}のコピー",
-        "closed": "デフォルトのアクセスでオフ",
-        "reach": {
-            "menu": "ワークスペース",
-            "title": "{name}の適用先",
-            "label": "ワークスペース",
-            "all": {
-                "label": "すべてのワークスペース",
-                "summary": "新規も含む"
-            },
-            "chosen": {
-                "label": "選択したワークスペース",
-                "summary": "選んだものだけ"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name}のコピー} other {{name}のコピー{count}}}",
+        "closed": "デフォルトのアクセスプロファイルでオフ",
         "deleteConfirm": {
             "title": "{name}を削除しますか？",
             "description": "メンバーは「メンバー」ロールになります。",
             "confirm": "削除"
+        },
+        "lead": "クライアントの各メンバーがワークスペース内でできることを選びます。「アクセス」でオフにした部分は、ロールに関係なくオフのままです。",
+        "create": "ロールを作成",
+        "actions": "{name}の操作",
+        "holders": "{count, plural, =0 {まだいません} other {#人}}",
+        "own": {
+            "title": "自社ロール",
+            "line": "全クライアントに適用。クライアントの管理者も付与できます。"
+        },
+        "builtIn": {
+            "title": "組み込み",
+            "line": "全クライアントに適用。そのまま表示します。",
+            "badge": "組み込み"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "受付",
+                "line": "コワーカーと会話し、Brainを閲覧"
+            },
+            "accountManager": {
+                "name": "アカウント担当",
+                "line": "コワーカーを運用し、Brainを更新"
+            },
+            "reviewer": {
+                "name": "レビュアー",
+                "line": "閲覧のみ、変更なし"
+            },
+            "blank": {
+                "name": "空白",
+                "line": "何もない状態から"
+            }
+        },
+        "page": {
+            "lead": "クライアントのメンバーに付与し、できることを選びます。",
+            "holders": "{count, plural, =0 {まだ誰も持っていません} other {#人が保有}}",
+            "empty": "まだ何も許可していません。下で選んでください。",
+            "part": "{part} · {level}",
+            "levels": "できること",
+            "levelsLine": "行ごとにレベルを選びます。変更はすぐに保存され、このロールを持つ全員に反映されます。",
+            "limited": "{count, plural, =0 {現在どのクライアントにもありません。変更か付与をすると全員に反映されます。} other {現在クライアント#件にあります。変更や他への付与は全員に反映されます。}}"
+        },
+        "summary": {
+            "nothing": "まだ何もできません",
+            "more": "{count, plural, other {他#件}}",
+            "sees": {
+                "coworkers": "コワーカーを閲覧",
+                "conversations": "会話を閲覧",
+                "chiefOfStaff": "Chief of Staffを閲覧",
+                "boxes": "Boxesを閲覧",
+                "brain": "Brainを閲覧",
+                "apps": "アプリとVaultを閲覧",
+                "publishing": "公開ページを閲覧",
+                "computers": "コンピューターを閲覧",
+                "ai": "AIプロバイダーを閲覧",
+                "members": "メンバーを閲覧",
+                "workspace": "ワークスペース設定を閲覧"
+            },
+            "worksOn": {
+                "coworkers": "コワーカーと作業",
+                "conversations": "会話に対応",
+                "chiefOfStaff": "Chief of Staffと作業",
+                "boxes": "Boxesを操作",
+                "brain": "Brainを編集",
+                "apps": "アプリとVaultを利用",
+                "publishing": "公開ページを操作",
+                "computers": "コンピューターを操作",
+                "ai": "AIプロバイダーを操作",
+                "members": "メンバーを操作",
+                "workspace": "ワークスペース設定を操作"
+            },
+            "manages": {
+                "coworkers": "コワーカーを管理",
+                "conversations": "会話を管理",
+                "chiefOfStaff": "Chief of Staffを管理",
+                "boxes": "Boxesを管理",
+                "brain": "Brainを管理",
+                "apps": "アプリとVaultを管理",
+                "publishing": "公開ページを管理",
+                "computers": "コンピューターを管理",
+                "ai": "AIプロバイダーを管理",
+                "members": "メンバーを管理",
+                "workspace": "ワークスペース設定を管理"
+            }
+        },
+        "parts": {
+            "coworkers": "タスクを実行するAIワーカー。会話、指示、スキル、ルーティンを含みます。",
+            "conversations": "コワーカーが質問するときや、実行前に承認を求めるとき。",
+            "chiefOfStaff": "チームを作り、コワーカーに指示し、ワークスペースの質問に答えるアシスタント。",
+            "boxes": "ボード上のコワーカーのグループと、各グループにアクセスできる人。",
+            "brain": "会社について、すべてのコワーカーが作業前に読むページ。",
+            "apps": "コワーカーが使うアプリ。一度サインインしてVaultに保管します。",
+            "publishing": "コワーカーが作るページとファイル。ワークスペース内や公開リンクで共有します。",
+            "computers": "コワーカーの画面とファイル、ワークスペースに接続するコンピューター。",
+            "ai": "ワークスペースが接続するAIアカウント（ClaudeやChatGPTのプラン、またはキー）と各コワーカーのモデル。",
+            "members": "このクライアントのワークスペースのメンバーとロール。",
+            "workspace": "使用状況、監査ログ、設定、マシン、APIキー、Webhook、請求。"
+        },
+        "info": {
+            "none": "{level}：この部分では何もできません。",
+            "level": "{level}でできること：",
+            "above": "上記すべてに加えて。"
+        },
+        "people": {
+            "title": "メンバー",
+            "line": "1人につき各クライアントでロールは1つです。このロールを付与すると置き換わります。",
+            "none": "上で検索して付与してください。",
+            "nobody": "まだ誰も持っていません。",
+            "noneJoined": "クライアントに参加した人はまだいません。",
+            "add": "人を追加",
+            "search": "人やクライアントを検索",
+            "noMatch": "一致する人はいません。",
+            "hasIt": "保有済み",
+            "lastAdmin": "最後の管理者",
+            "makeMember": "メンバーにする",
+            "makeNamedMember": "{name}さんをメンバーにする"
+        },
+        "done": {
+            "created": "{name}を作成しました。",
+            "deleted": "{count, plural, =0 {{name}を削除しました。} other {{name}を削除しました。#人はメンバーになりました。}}",
+            "given": "{name}さんに{role}を付与しました。",
+            "reset": "{name}さんはメンバーになりました。"
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "OK",
         "toBilling": "請求へ",
         "contact": "サポートに連絡"
+    },
+    "crew": {
+        "none": "コワーカーはまだいません",
+        "coworkers": "{count, plural, other {コワーカー#人}}"
     },
     "trialBadge": {
         "label": "トライアル · {days}日",

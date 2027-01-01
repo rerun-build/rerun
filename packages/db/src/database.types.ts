@@ -1648,23 +1648,28 @@ export type Database = {
           email: string | null
           featured: boolean
           github_url: string | null
+          headline: string | null
           id: string
           invite_run_id: string | null
           invite_scheduled_at: string | null
           invited_at: string | null
           languages: string[]
           linkedin_url: string | null
+          links: string[]
           location: string | null
           name: string
           organization_id: string | null
+          projects: Json
           seo_indexed: boolean
           skills: string[]
           slug: string
           source: Database["public"]["Enums"]["expert_source"]
           status: Database["public"]["Enums"]["expert_status"]
+          submitted_at: string | null
           timezone: string | null
           type: Database["public"]["Enums"]["expert_type"]
           updated_at: string
+          video_url: string | null
           website_url: string | null
           x_url: string | null
         }
@@ -1689,23 +1694,28 @@ export type Database = {
           email?: string | null
           featured?: boolean
           github_url?: string | null
+          headline?: string | null
           id?: string
           invite_run_id?: string | null
           invite_scheduled_at?: string | null
           invited_at?: string | null
           languages?: string[]
           linkedin_url?: string | null
+          links?: string[]
           location?: string | null
           name: string
           organization_id?: string | null
+          projects?: Json
           seo_indexed?: boolean
           skills?: string[]
           slug: string
           source?: Database["public"]["Enums"]["expert_source"]
           status?: Database["public"]["Enums"]["expert_status"]
+          submitted_at?: string | null
           timezone?: string | null
           type: Database["public"]["Enums"]["expert_type"]
           updated_at?: string
+          video_url?: string | null
           website_url?: string | null
           x_url?: string | null
         }
@@ -1730,23 +1740,28 @@ export type Database = {
           email?: string | null
           featured?: boolean
           github_url?: string | null
+          headline?: string | null
           id?: string
           invite_run_id?: string | null
           invite_scheduled_at?: string | null
           invited_at?: string | null
           languages?: string[]
           linkedin_url?: string | null
+          links?: string[]
           location?: string | null
           name?: string
           organization_id?: string | null
+          projects?: Json
           seo_indexed?: boolean
           skills?: string[]
           slug?: string
           source?: Database["public"]["Enums"]["expert_source"]
           status?: Database["public"]["Enums"]["expert_status"]
+          submitted_at?: string | null
           timezone?: string | null
           type?: Database["public"]["Enums"]["expert_type"]
           updated_at?: string
+          video_url?: string | null
           website_url?: string | null
           x_url?: string | null
         }
@@ -2625,9 +2640,86 @@ export type Database = {
           },
         ]
       }
+      organization_access_profiles: {
+        Row: {
+          created_at: string
+          id: string
+          is_default: boolean
+          name: string
+          organization_id: string
+          settings: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          name: string
+          organization_id: string
+          settings?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          name?: string
+          organization_id?: string
+          settings?: Json
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_access_profiles_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_ai_profiles: {
+        Row: {
+          created_at: string
+          id: string
+          is_default: boolean
+          levels: Json
+          name: string
+          organization_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          levels?: Json
+          name: string
+          organization_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          levels?: Json
+          name?: string
+          organization_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_ai_profiles_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_api_keys: {
         Row: {
           access: string
+          client_name: string | null
           created_at: string
           created_by: string | null
           expires_at: string | null
@@ -2637,10 +2729,12 @@ export type Database = {
           last_used_at: string | null
           name: string
           organization_id: string
+          origin: string | null
           revoked_at: string | null
         }
         Insert: {
           access: string
+          client_name?: string | null
           created_at?: string
           created_by?: string | null
           expires_at?: string | null
@@ -2650,10 +2744,12 @@ export type Database = {
           last_used_at?: string | null
           name: string
           organization_id: string
+          origin?: string | null
           revoked_at?: string | null
         }
         Update: {
           access?: string
+          client_name?: string | null
           created_at?: string
           created_by?: string | null
           expires_at?: string | null
@@ -2663,6 +2759,7 @@ export type Database = {
           last_used_at?: string | null
           name?: string
           organization_id?: string
+          origin?: string | null
           revoked_at?: string | null
         }
         Relationships: [
@@ -2719,24 +2816,43 @@ export type Database = {
       }
       organization_checkout_starts: {
         Row: {
+          checkout_session_id: string | null
+          client: Json | null
           name: string
+          organization_id: string | null
           started_at: string
+          trial_refused_at: string | null
           user_id: string
           workspaces: number
         }
         Insert: {
+          checkout_session_id?: string | null
+          client?: Json | null
           name: string
+          organization_id?: string | null
           started_at?: string
+          trial_refused_at?: string | null
           user_id: string
           workspaces: number
         }
         Update: {
+          checkout_session_id?: string | null
+          client?: Json | null
           name?: string
+          organization_id?: string | null
           started_at?: string
+          trial_refused_at?: string | null
           user_id?: string
           workspaces?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "organization_checkout_starts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "organization_checkout_starts_user_id_fkey"
             columns: ["user_id"]
@@ -3016,6 +3132,47 @@ export type Database = {
           },
         ]
       }
+      organization_model_keys: {
+        Row: {
+          created_at: string
+          id: string
+          key_error: string | null
+          key_hint: string
+          key_sealed: string
+          name: string
+          organization_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          key_error?: string | null
+          key_hint: string
+          key_sealed: string
+          name: string
+          organization_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key_error?: string | null
+          key_hint?: string
+          key_sealed?: string
+          name?: string
+          organization_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_model_keys_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_role_templates: {
         Row: {
           created_at: string
@@ -3057,6 +3214,64 @@ export type Database = {
           },
         ]
       }
+      organization_template_installs: {
+        Row: {
+          created_at: string
+          organization_id: string
+          reason: string | null
+          run_id: string
+          started_at: string | null
+          status: string
+          template_id: string
+          updated_at: string
+          workspace_id: number
+        }
+        Insert: {
+          created_at?: string
+          organization_id: string
+          reason?: string | null
+          run_id: string
+          started_at?: string | null
+          status: string
+          template_id: string
+          updated_at?: string
+          workspace_id: number
+        }
+        Update: {
+          created_at?: string
+          organization_id?: string
+          reason?: string | null
+          run_id?: string
+          started_at?: string | null
+          status?: string
+          template_id?: string
+          updated_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_template_installs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_template_installs_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "templates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_template_installs_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organizations: {
         Row: {
           ai_data: Json | null
@@ -3082,7 +3297,9 @@ export type Database = {
           current_period_end: string | null
           deletion_notice_at: string | null
           docs_url: string | null
+          domain_step_skipped_at: string | null
           ended_at: string | null
+          expert_listing_manual: boolean
           icon_url: string | null
           id: string
           max_workspaces: number
@@ -3094,6 +3311,9 @@ export type Database = {
           model_source: string
           model_tiers: Json | null
           name: string
+          org_kind: string | null
+          org_source: string | null
+          org_source_detail: string | null
           password_sign_in: boolean
           privacy_url: string | null
           scheduled_seats: number | null
@@ -3144,7 +3364,9 @@ export type Database = {
           current_period_end?: string | null
           deletion_notice_at?: string | null
           docs_url?: string | null
+          domain_step_skipped_at?: string | null
           ended_at?: string | null
+          expert_listing_manual?: boolean
           icon_url?: string | null
           id?: string
           max_workspaces?: number
@@ -3156,6 +3378,9 @@ export type Database = {
           model_source?: string
           model_tiers?: Json | null
           name: string
+          org_kind?: string | null
+          org_source?: string | null
+          org_source_detail?: string | null
           password_sign_in?: boolean
           privacy_url?: string | null
           scheduled_seats?: number | null
@@ -3206,7 +3431,9 @@ export type Database = {
           current_period_end?: string | null
           deletion_notice_at?: string | null
           docs_url?: string | null
+          domain_step_skipped_at?: string | null
           ended_at?: string | null
+          expert_listing_manual?: boolean
           icon_url?: string | null
           id?: string
           max_workspaces?: number
@@ -3218,6 +3445,9 @@ export type Database = {
           model_source?: string
           model_tiers?: Json | null
           name?: string
+          org_kind?: string | null
+          org_source?: string | null
+          org_source_detail?: string | null
           password_sign_in?: boolean
           privacy_url?: string | null
           scheduled_seats?: number | null
@@ -4649,6 +4879,7 @@ export type Database = {
           organization_id: string | null
           organization_reach: string | null
           organization_workspace_ids: number[]
+          origin_template_id: string | null
           price_amount_cents: number
           price_currency: string
           price_synced_at: string | null
@@ -4695,6 +4926,7 @@ export type Database = {
           organization_id?: string | null
           organization_reach?: string | null
           organization_workspace_ids?: number[]
+          origin_template_id?: string | null
           price_amount_cents?: number
           price_currency?: string
           price_synced_at?: string | null
@@ -4741,6 +4973,7 @@ export type Database = {
           organization_id?: string | null
           organization_reach?: string | null
           organization_workspace_ids?: number[]
+          origin_template_id?: string | null
           price_amount_cents?: number
           price_currency?: string
           price_synced_at?: string | null
@@ -6055,8 +6288,10 @@ export type Database = {
 
       workspaces: {
         Row: {
+          access_profile_id: string | null
           addons_current_period_end: string | null
           ai_data: Json | null
+          ai_profile_id: string | null
           asleep_at: string | null
           attribution: Json | null
           billing_currency: string
@@ -6127,8 +6362,10 @@ export type Database = {
           wake_requested_at: string | null
         }
         Insert: {
+          access_profile_id?: string | null
           addons_current_period_end?: string | null
           ai_data?: Json | null
+          ai_profile_id?: string | null
           asleep_at?: string | null
           attribution?: Json | null
           billing_currency?: string
@@ -6199,8 +6436,10 @@ export type Database = {
           wake_requested_at?: string | null
         }
         Update: {
+          access_profile_id?: string | null
           addons_current_period_end?: string | null
           ai_data?: Json | null
+          ai_profile_id?: string | null
           asleep_at?: string | null
           attribution?: Json | null
           billing_currency?: string
@@ -6272,6 +6511,20 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "workspaces_access_profile_id_fkey"
+            columns: ["access_profile_id"]
+            isOneToOne: false
+            referencedRelation: "organization_access_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspaces_ai_profile_id_fkey"
+            columns: ["ai_profile_id"]
+            isOneToOne: false
+            referencedRelation: "organization_ai_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "workspaces_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -6334,16 +6587,20 @@ export type Database = {
           created_at: string | null
           featured: boolean | null
           github_url: string | null
+          headline: string | null
           id: string | null
           languages: string[] | null
           linkedin_url: string | null
+          links: string[] | null
           location: string | null
           name: string | null
+          projects: Json | null
           seo_indexed: boolean | null
           skills: string[] | null
           slug: string | null
           type: Database["public"]["Enums"]["expert_type"] | null
           updated_at: string | null
+          video_url: string | null
           website_url: string | null
           x_url: string | null
         }
@@ -6520,6 +6777,14 @@ export type Database = {
         Returns: boolean
       }
 
+      make_access_profile_default: {
+        Args: { p_organization_id: string; p_profile_id: string }
+        Returns: undefined
+      }
+      make_ai_profile_default: {
+        Args: { p_organization_id: string; p_profile_id: string }
+        Returns: undefined
+      }
       manageable_agent_ids: { Args: never; Returns: string[] }
       manageable_space_ids: { Args: never; Returns: string[] }
       mark_getting_started: {
@@ -6635,6 +6900,15 @@ export type Database = {
           slug: string | null
           source: Database["public"]["Enums"]["session_source"]
           title: string
+        }[]
+      }
+      user_identities: {
+        Args: { p_user_ids: string[] }
+        Returns: {
+          app_metadata: Json
+          email: string
+          id: string
+          user_metadata: Json
         }[]
       }
       visible_agent_ids: { Args: never; Returns: string[] }

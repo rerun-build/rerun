@@ -1,7 +1,1 @@
-'use client'
-
-import { RolesSkeleton } from '@/ee/components/organization/RolesView'
-
-export default function RolesLoading() {
-    return <RolesSkeleton />
-}
+export { ConsolePageSkeleton as default } from '@/ee/components/organization/frame/states'

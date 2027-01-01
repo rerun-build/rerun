@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CLIENT, CLIENT_ADMIN, HAVRE, organizationContext, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 
 vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: vi.fn(async () => {}) }))
-vi.mock('./organization-templates.service', () => ({ templateWorkspaces: async () => [] }))
-vi.mock('./organization-workspace-access.service', () => ({ loadOrganizationDefaults: async () => ({ features: {} }) }))
 
 const { createOrganizationRole, deleteOrganizationRole, listOrganizationRoles, pushOrganizationRolesInto, updateOrganizationRole } = await import('./organization-roles.service')
 

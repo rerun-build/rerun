@@ -47,11 +47,6 @@
         "suspended": "Questa organizzazione è sospesa",
         "ownerOnly": "Solo un admin può farlo"
     },
-    "roles": {
-        "owner": "Proprietario",
-        "admin": "Admin",
-        "member": "Membro"
-    },
     "status": {
         "active": "Attivo",
         "archived": "Archiviato",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Accesso",
-        "hint": "Cosa possono fare i tuoi clienti nei loro workspace. Ogni workspace segue questi valori predefiniti, a meno che tu non cambi i suoi.",
-        "discard": "Scarta",
         "presets": {
             "label": "Parti da",
             "full": "Accesso completo",
@@ -1012,7 +1005,8 @@
             "description": "Istruzioni, skill, memoria e strumenti",
             "edit": "Modifica",
             "view": "Visualizza",
-            "hidden": "Nascosta"
+            "hidden": "Nascosta",
+            "info": "Nascosto disattiva anche Computer, link di condivisione e chiavi API. Ognuno potrebbe mostrare com'è configurato un coworker."
         },
         "groups": {
             "workspace": "Workspace",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "Fatturazione",
-                "description": "Link di fatturazione e indicatore del credito"
+                "description": "Link fatture e barra crediti"
             },
             "credits": {
                 "label": "Crediti",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Disattivato finché la configurazione dei coworker è nascosta",
-        "detail": {
-            "useDefaults": "Usa i tuoi valori predefiniti",
-            "useDefaultsHint": "Impostati nella pagina <link>Accesso</link>"
-        },
         "leave": {
             "title": "Uscire senza salvare?",
             "description": "Le modifiche all'accesso andranno perse.",
             "confirm": "Esci",
             "stay": "Resta"
-        }
+        },
+        "lead": "Scegli cosa c'è nel workspace di ogni cliente. Ciò che disattivi qui è disattivato per tutte le persone di quel cliente, qualunque sia il ruolo.",
+        "newProfile": "Nuovo profilo",
+        "close": "Chiudi",
+        "default": "Predefinito",
+        "offForThem": "Disattivato per loro",
+        "more": "+{count}",
+        "actions": "Azioni per {name}",
+        "clientCount": "{count, plural, =0 {Ancora nessun cliente} one {# cliente} other {# clienti}}",
+        "applies": "{count, plural, =0 {Ancora nessun cliente.} one {Si applica a # cliente.} other {Si applica a # clienti.}}",
+        "chooseClients": "Scegli clienti",
+        "rename": "Rinomina",
+        "duplicate": "Duplica",
+        "makeDefault": "Rendi predefinito",
+        "delete": "Elimina",
+        "deleteBlocked": "Sposta prima i suoi clienti.",
+        "copyName": "{count, plural, =1 {Copia di {name}} other {Copia {count} di {name}}}",
+        "band": {
+            "title": "Cosa decide un profilo",
+            "line": "Quali parti dell'app può usare il team. Impostalo una volta e assegnalo a tutti i clienti che vuoi.",
+            "switches": "{count, plural, one {# interruttore} other {# interruttori}}"
+        },
+        "summary": {
+            "allOn": "Tutto attivo",
+            "chatOnly": "Tutto disattivato: possono solo chattare",
+            "off": "Disattivati: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Solo attivi: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Parti da",
+            "line": "La scelta imposta tutto qui sotto, tranne Chief of Staff e Crediti. Puoi cambiare tutto anche dopo."
+        },
+        "starts": {
+            "useOnly": "Chattano con ciò che hai creato. Nient'altro.",
+            "standard": "Creano loro. Tu tieni fatturazione, AI e API.",
+            "full": "Tutto attivo. Lo gestiscono come te."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Creare coworker",
+            "apps": "App",
+            "routines": "Routine",
+            "ownAi": "AI propria",
+            "billing": "Fatturazione",
+            "api": "API"
+        },
+        "mix": {
+            "label": "La tua combinazione",
+            "line": "Scelta per te quando le impostazioni sotto non corrispondono a nessun'altra."
+        },
+        "effects": {
+            "billing": {
+                "on": "Vedono i crediti e il tuo link di pagamento.",
+                "off": "Non vedono i crediti né il tuo link di pagamento."
+            },
+            "credits": {
+                "on": "I coworker usano i modelli inclusi e i dati a pagamento.",
+                "off": "Modelli inclusi e dati a pagamento si fermano, anche per il tuo team."
+            },
+            "aiProviders": {
+                "on": "Collegano i propri piani AI e chiavi API.",
+                "off": "Usano solo l'AI che dai loro."
+            },
+            "modelPicker": {
+                "on": "Scelgono il modello di ogni coworker e chat.",
+                "off": "Ogni coworker mantiene il modello che imposti."
+            },
+            "inviteMembers": {
+                "on": "I loro admin aggiungono le proprie persone.",
+                "off": "Solo il tuo team aggiunge le loro persone."
+            },
+            "brain": {
+                "on": "Sfogliano il Brain e i file condivisi.",
+                "off": "Niente Brain. I file inviati in chat si aprono comunque."
+            },
+            "vault": {
+                "on": "Aggiungono chiavi e app che i loro coworker condividono.",
+                "off": "Niente Vault. Le chiavi le gestisce il tuo team."
+            },
+            "usage": {
+                "on": "Vedono quanto spendono e cosa è stato eseguito.",
+                "off": "Niente pagina Utilizzo: non vedono quanto spendono."
+            },
+            "auditLog": {
+                "on": "Vedono chi ha fatto cosa nel workspace.",
+                "off": "Nessun registro azioni."
+            },
+            "chiefOfStaff": {
+                "on": "Il loro assistente crea e gestisce coworker, con il tuo nome.",
+                "off": "Niente Chief of Staff qui, anche per il tuo team."
+            },
+            "createCoworkers": {
+                "on": "Aggiungono, installano ed eliminano coworker.",
+                "off": "Usano solo i coworker che configuri."
+            },
+            "rerunTemplates": {
+                "on": "I template gratuiti di Rerun stanno accanto ai tuoi.",
+                "off": "La loro libreria mostra solo i tuoi template."
+            },
+            "computer": {
+                "on": "Aprono schermo, file e terminale di un coworker.",
+                "off": "Niente schermo né file. I file inviati in chat si aprono comunque."
+            },
+            "connectApps": {
+                "on": "Loro e i coworker collegano nuove app.",
+                "off": "Nessuna nuova app, nemmeno tramite coworker o routine."
+            },
+            "routines": {
+                "on": "I coworker eseguono attività programmate.",
+                "off": "Nessuna routine, comprese quelle del tuo team."
+            },
+            "triggers": {
+                "on": "Altre app possono attivare un coworker con un webhook.",
+                "off": "Le altre app non possono più attivare un coworker."
+            },
+            "shareLinks": {
+                "on": "Condividono un coworker con un link.",
+                "off": "Non possono condividere un coworker con un link."
+            },
+            "publish": {
+                "on": "Loro e i coworker pubblicano file come pagine web.",
+                "off": "Non si pubblica nulla, nemmeno un coworker."
+            },
+            "apiKeys": {
+                "on": "Creano chiavi API e collegano client MCP.",
+                "off": "Niente chiavi API né accesso MCP."
+            },
+            "webhooks": {
+                "on": "I loro altri strumenti ricevono gli eventi del workspace.",
+                "off": "Nessun evento ai loro altri strumenti."
+            }
+        },
+        "custom": {
+            "title": "Personalizzato",
+            "line": "Mantengono le proprie impostazioni finché non li assegni a un profilo."
+        },
+        "create": {
+            "title": "Nuovo profilo di accesso",
+            "line": "Dagli un nome e scegli da dove parte. Cambia il resto dopo.",
+            "submit": "Crea"
+        },
+        "renameTitle": "Rinomina profilo",
+        "name": "Nome",
+        "namePlaceholder": "es. Cliniche",
+        "clients": {
+            "title": "Clienti in {name}",
+            "line": "Un cliente ne ha uno solo. Selezionandolo qui lo sposti subito da quello attuale.",
+            "here": "Già qui",
+            "now": "Ora in {name}",
+            "own": "Con impostazioni proprie",
+            "none": "Non è cambiato nulla.",
+            "warning": "Così disattivi {parts} per loro subito."
+        },
+        "deleteConfirm": {
+            "title": "Eliminare {name}?",
+            "description": "Non ha nessun cliente."
+        },
+        "done": {
+            "created": "{name} creato.",
+            "saved": "{count, plural, =0 {{name} salvato.} one {{name} salvato per # cliente.} other {{name} salvato per # clienti.}}",
+            "moved": "{count, plural, one {# cliente spostato in {name}.} other {# clienti spostati in {name}.}}",
+            "madeDefault": "I nuovi clienti ora partono da {name}.",
+            "deleted": "{name} eliminato."
+        },
+        "discard": "Scarta"
     },
     "models": {
         "title": "Modelli",
@@ -1523,28 +1677,136 @@
         "title": "Ruoli",
         "new": "Nuovo ruolo",
         "empty": {
-            "title": "Nessun ruolo ancora",
-            "description": "Creane uno, ogni workspace lo riceve"
+            "title": "Ancora nessun ruolo tuo",
+            "description": "Creane uno, poi assegnalo alle persone dei clienti."
         },
-        "copyName": "Copia di {name}",
-        "closed": "Disattivato negli accessi predefiniti",
-        "reach": {
-            "menu": "Workspace",
-            "title": "Dove si applica {name}",
-            "label": "Workspace",
-            "all": {
-                "label": "Tutti i workspace",
-                "summary": "Anche i nuovi"
-            },
-            "chosen": {
-                "label": "Workspace scelti",
-                "summary": "Solo quelli che scegli"
-            }
-        },
+        "copyName": "{count, plural, =1 {Copia di {name}} other {Copia {count} di {name}}}",
+        "closed": "Disattivato nel profilo di accesso predefinito",
         "deleteConfirm": {
             "title": "Eliminare {name}?",
             "description": "Le sue persone diventano Membri.",
             "confirm": "Elimina"
+        },
+        "lead": "Scegli cosa può fare ogni persona di un cliente con ciò che c'è nel workspace. Una parte disattivata in Accesso resta disattivata, qualunque sia il ruolo.",
+        "create": "Crea ruolo",
+        "actions": "Azioni per {name}",
+        "holders": "{count, plural, =0 {Ancora nessuno} one {# persona} other {# persone}}",
+        "own": {
+            "title": "I tuoi ruoli",
+            "line": "In ogni cliente. Anche i loro admin possono assegnarli."
+        },
+        "builtIn": {
+            "title": "Integrati",
+            "line": "In ogni cliente. Mostrati come sono.",
+            "badge": "Integrato"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Reception",
+                "line": "Parla con i coworker, legge il Brain"
+            },
+            "accountManager": {
+                "name": "Account manager",
+                "line": "Gestisce i coworker, tiene aggiornato il Brain"
+            },
+            "reviewer": {
+                "name": "Revisore",
+                "line": "Legge, non modifica nulla"
+            },
+            "blank": {
+                "name": "Vuoto",
+                "line": "Parti da zero"
+            }
+        },
+        "page": {
+            "lead": "Assegnalo alle persone dei clienti, poi scegli cosa può fare.",
+            "holders": "{count, plural, =0 {Ancora nessuno ce l'ha} one {# persona ce l'ha} other {# persone ce l'hanno}}",
+            "empty": "Non dà ancora nulla. Scegli sotto cosa può fare.",
+            "part": "{part} · {level}",
+            "levels": "Cosa può fare",
+            "levelsLine": "Scegli un livello per ogni riga. Ogni modifica si salva subito, per tutti quelli che hanno questo ruolo.",
+            "limited": "{count, plural, =0 {Per ora in nessun cliente. Modificalo o assegnalo a qualcuno e arriva a tutti.} one {Per ora in # cliente. Modificalo o assegnalo altrove e arriva a tutti.} other {Per ora in # clienti. Modificalo o assegnalo altrove e arriva a tutti.}}"
+        },
+        "summary": {
+            "nothing": "Ancora non può fare nulla",
+            "more": "{count, plural, one {un altro} other {altri #}}",
+            "sees": {
+                "coworkers": "Vede i coworker",
+                "conversations": "Vede le conversazioni",
+                "chiefOfStaff": "Vede il Chief of Staff",
+                "boxes": "Vede i Boxes",
+                "brain": "Vede il Brain",
+                "apps": "Vede le app e il Vault",
+                "publishing": "Vede le pagine pubblicate",
+                "computers": "Vede i computer",
+                "ai": "Vede i provider AI",
+                "members": "Vede i membri",
+                "workspace": "Vede le impostazioni del workspace"
+            },
+            "worksOn": {
+                "coworkers": "Lavora con i coworker",
+                "conversations": "Lavora sulle conversazioni",
+                "chiefOfStaff": "Lavora con il Chief of Staff",
+                "boxes": "Lavora sui Boxes",
+                "brain": "Lavora sul Brain",
+                "apps": "Lavora su app e Vault",
+                "publishing": "Lavora sulle pagine pubblicate",
+                "computers": "Lavora sui computer",
+                "ai": "Lavora sui provider AI",
+                "members": "Lavora sui membri",
+                "workspace": "Lavora sulle impostazioni del workspace"
+            },
+            "manages": {
+                "coworkers": "Gestisce i coworker",
+                "conversations": "Gestisce le conversazioni",
+                "chiefOfStaff": "Gestisce il Chief of Staff",
+                "boxes": "Gestisce i Boxes",
+                "brain": "Gestisce il Brain",
+                "apps": "Gestisce app e Vault",
+                "publishing": "Gestisce le pagine pubblicate",
+                "computers": "Gestisce i computer",
+                "ai": "Gestisce i provider AI",
+                "members": "Gestisce i membri",
+                "workspace": "Gestisce le impostazioni del workspace"
+            }
+        },
+        "parts": {
+            "coworkers": "I lavoratori AI che svolgono le attività: parlarci, e le loro istruzioni, skill e routine.",
+            "conversations": "Quando un coworker fa una domanda o vuole un OK prima di agire.",
+            "chiefOfStaff": "L'assistente che crea il team, istruisce i coworker e risponde a domande sul workspace.",
+            "boxes": "Gruppi di coworker sulla board e chi può accedere a ciascuno.",
+            "brain": "Le pagine sull'azienda che ogni coworker legge prima di lavorare.",
+            "apps": "Le app in cui lavorano i coworker, collegate una volta e conservate nel Vault.",
+            "publishing": "Pagine e file creati dai coworker, condivisi nel workspace o con un link pubblico.",
+            "computers": "Schermo e file del coworker, e i computer che le persone collegano al workspace.",
+            "ai": "Gli account AI collegati al workspace (un piano Claude o ChatGPT, o una chiave) e il modello di ogni coworker.",
+            "members": "Le persone del workspace di questo cliente e il ruolo di ciascuna.",
+            "workspace": "Utilizzo, log di controllo, impostazioni, macchina, chiavi API, webhook e fatturazione."
+        },
+        "info": {
+            "none": "{level}: non possono fare nulla in questa parte.",
+            "level": "{level} permette di:",
+            "above": "Più tutto quello sopra."
+        },
+        "people": {
+            "title": "Persone",
+            "line": "Una persona ha un ruolo in ogni cliente. Assegnandole questo si sostituisce.",
+            "none": "Cerca sopra per assegnarlo a qualcuno.",
+            "nobody": "Ancora nessuno ce l'ha.",
+            "noneJoined": "Ancora nessuno si è unito a un cliente.",
+            "add": "Aggiungi persona",
+            "search": "Cerca persone o clienti",
+            "noMatch": "Nessuna corrispondenza.",
+            "hasIt": "Ce l'ha già",
+            "lastAdmin": "Ultimo Admin",
+            "makeMember": "Rendi Membro",
+            "makeNamedMember": "Rendi {name} Membro"
+        },
+        "done": {
+            "created": "{name} creato.",
+            "deleted": "{count, plural, =0 {{name} eliminato.} one {{name} eliminato. # persona ora è Membro.} other {{name} eliminato. # persone ora sono Membri.}}",
+            "given": "{role} assegnato a {name}.",
+            "reset": "{name} ora è Membro."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Ho capito",
         "toBilling": "Vai a Fatturazione",
         "contact": "Contatta l'assistenza"
+    },
+    "crew": {
+        "none": "Ancora nessun coworker",
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}"
     },
     "trialBadge": {
         "label": "Prova · {days} g",

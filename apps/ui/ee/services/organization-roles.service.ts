@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { readPermissionKeys, ROLE_NAME_MAX, type OrganizationRoleTemplate, type OrganizationRoleTemplateInput, type OrganizationRoleReach, type WorkspaceFeatures, type WorkspaceRoleEntry } from '@rerun/contracts'
+import { readPermissionKeys, ROLE_NAME_MAX, type OrganizationRoleTemplate, type OrganizationRoleTemplateInput, type OrganizationRoleReach, type WorkspaceRoleEntry } from '@rerun/contracts'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
@@ -13,8 +13,6 @@ import { AppError } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
-import { templateWorkspaces, type TemplateWorkspace } from './organization-templates.service'
-import { loadOrganizationDefaults } from './organization-workspace-access.service'
 
 // The roles an organization writes in its console: each is pushed into the workspaces it reaches as a
 // role of kind `organization`, which those workspaces give but never change. A change here is written
@@ -88,7 +86,7 @@ export async function listOrganizationRoles(ctx: OrganizationContext): Promise<O
     return rows.map(row => toRole(row, live, counts))
 }
 
-async function loadOrganizationRole(ctx: OrganizationContext, roleId: string): Promise<OrganizationRoleTemplate> {
+export async function loadOrganizationRole(ctx: OrganizationContext, roleId: string): Promise<OrganizationRoleTemplate> {
     const role = (await listOrganizationRoles(ctx)).find(candidate => candidate.id === roleId)
     if (!role) throw new AuthorizationError('roleNotFound')
     return role
@@ -228,13 +226,4 @@ export async function keepPushedRoles(ctx: OrganizationContext, workspaceId: num
 export async function listOrganizationWorkspaceRoles(ctx: OrganizationContext, workspaceId: number): Promise<WorkspaceRoleEntry[]> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     return listWorkspaceRoles(ctx.supabase, workspaceId)
-}
-
-// What the console's Roles page reads: the roles, the workspaces they may reach, and the features the
-// organization's defaults turn off, whose permissions it shows greyed.
-export type ConsoleRoles = { roles: OrganizationRoleTemplate[]; workspaces: TemplateWorkspace[]; features: WorkspaceFeatures }
-
-export async function loadConsoleRoles(ctx: OrganizationContext): Promise<ConsoleRoles> {
-    const [roles, workspaces, defaults] = await Promise.all([listOrganizationRoles(ctx), templateWorkspaces(ctx), loadOrganizationDefaults(ctx)])
-    return { roles, workspaces, features: defaults.features }
 }

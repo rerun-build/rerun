@@ -47,11 +47,6 @@
         "suspended": "Organisasi ini ditangguhkan",
         "ownerOnly": "Hanya admin yang dapat melakukan ini"
     },
-    "roles": {
-        "owner": "Pemilik",
-        "admin": "Admin",
-        "member": "Anggota"
-    },
     "status": {
         "active": "Aktif",
         "archived": "Diarsipkan",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Akses",
-        "hint": "Yang bisa dilakukan klien di workspace. Tiap workspace mengikuti default ini kecuali Anda ubah sendiri.",
-        "discard": "Buang",
         "presets": {
             "label": "Mulai dari",
             "full": "Akses penuh",
@@ -1012,7 +1005,8 @@
             "description": "Instruksi, skill, memori, dan alat",
             "edit": "Edit",
             "view": "Lihat",
-            "hidden": "Disembunyikan"
+            "hidden": "Disembunyikan",
+            "info": "Tersembunyi juga mematikan Komputer, Link berbagi, dan Kunci API. Masing-masing bisa memperlihatkan cara coworker diatur."
         },
         "groups": {
             "workspace": "Workspace",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Mati jika penyiapan disembunyikan",
-        "detail": {
-            "useDefaults": "Pakai default Anda",
-            "useDefaultsHint": "Diatur di halaman <link>Akses</link>"
-        },
         "leave": {
             "title": "Keluar tanpa menyimpan?",
             "description": "Perubahan akses akan hilang.",
             "confirm": "Keluar",
             "stay": "Tetap di sini"
-        }
+        },
+        "lead": "Pilih isi workspace tiap klien. Bagian yang Anda matikan di sini mati untuk semua orang di klien itu, apa pun perannya.",
+        "newProfile": "Profil baru",
+        "close": "Tutup",
+        "default": "Default",
+        "offForThem": "Mati untuk mereka",
+        "more": "+{count}",
+        "actions": "Tindakan untuk {name}",
+        "clientCount": "{count, plural, =0 {Belum ada klien} other {# klien}}",
+        "applies": "{count, plural, =0 {Belum ada klien di sini.} other {Berlaku untuk # klien.}}",
+        "chooseClients": "Pilih klien",
+        "rename": "Ganti nama",
+        "duplicate": "Duplikat",
+        "makeDefault": "Jadikan default",
+        "delete": "Hapus",
+        "deleteBlocked": "Pindahkan kliennya dulu.",
+        "copyName": "{count, plural, =1 {Salinan {name}} other {Salinan {name} {count}}}",
+        "band": {
+            "title": "Yang ditentukan profil",
+            "line": "Bagian aplikasi mana yang bisa dipakai tim mereka. Atur sekali, berikan ke klien sebanyak yang Anda mau.",
+            "switches": "{count, plural, other {# sakelar}}"
+        },
+        "summary": {
+            "allOn": "Semua aktif",
+            "chatOnly": "Semua mati: hanya chat",
+            "off": "Mati: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Hanya aktif: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Mulai dari",
+            "line": "Memilih satu akan mengatur semua di bawah, kecuali Chief of Staff dan Kredit. Anda tetap bisa mengubahnya."
+        },
+        "starts": {
+            "useOnly": "Mereka chat dengan yang Anda buat. Tidak lebih.",
+            "standard": "Mereka membangun. Anda pegang penagihan, AI, dan API.",
+            "full": "Semua aktif. Mereka menjalankannya seperti Anda."
+        },
+        "gets": {
+            "chat": "Chat",
+            "build": "Membuat coworker",
+            "apps": "Aplikasi",
+            "routines": "Tugas rutin",
+            "ownAi": "AI sendiri",
+            "billing": "Penagihan",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Campuran sendiri",
+            "line": "Dipilih otomatis bila pengaturan di bawah tidak cocok dengan yang lain."
+        },
+        "effects": {
+            "billing": {
+                "on": "Mereka melihat kredit dan link pembayaran Anda.",
+                "off": "Mereka tidak melihat kredit maupun link pembayaran Anda."
+            },
+            "credits": {
+                "on": "Coworker memakai model dan data berbayar yang termasuk.",
+                "off": "Model dan data berbayar yang termasuk berhenti, juga untuk tim Anda."
+            },
+            "aiProviders": {
+                "on": "Mereka memasang paket AI dan kunci API sendiri.",
+                "off": "Mereka hanya memakai AI yang Anda berikan."
+            },
+            "modelPicker": {
+                "on": "Mereka memilih model tiap coworker dan chat.",
+                "off": "Tiap coworker tetap memakai model yang Anda atur."
+            },
+            "inviteMembers": {
+                "on": "Admin mereka menambah orangnya sendiri.",
+                "off": "Hanya tim Anda yang menambah orangnya."
+            },
+            "brain": {
+                "on": "Mereka menjelajahi Brain dan file bersama.",
+                "off": "Tanpa Brain. File yang dikirim di chat tetap bisa dibuka."
+            },
+            "vault": {
+                "on": "Mereka menambah kunci dan aplikasi yang dibagikan coworker.",
+                "off": "Tanpa Vault. Tim Anda mengurus kuncinya."
+            },
+            "usage": {
+                "on": "Mereka melihat pengeluaran dan apa yang dijalankan.",
+                "off": "Tanpa halaman Penggunaan: mereka tidak melihat pengeluaran."
+            },
+            "auditLog": {
+                "on": "Mereka melihat siapa melakukan apa di workspace.",
+                "off": "Tanpa log siapa melakukan apa."
+            },
+            "chiefOfStaff": {
+                "on": "Asisten mereka membuat dan menjalankan coworker, atas nama Anda.",
+                "off": "Tanpa Chief of Staff di sini, juga untuk tim Anda."
+            },
+            "createCoworkers": {
+                "on": "Mereka menambah, memasang, dan menghapus coworker.",
+                "off": "Mereka hanya memakai coworker yang Anda siapkan."
+            },
+            "rerunTemplates": {
+                "on": "Template gratis Rerun ada di samping milik Anda.",
+                "off": "Pustaka mereka hanya menampilkan template Anda."
+            },
+            "computer": {
+                "on": "Mereka membuka layar, file, dan terminal coworker.",
+                "off": "Tanpa layar atau file. File yang dikirim di chat tetap bisa dibuka."
+            },
+            "connectApps": {
+                "on": "Mereka dan coworker menghubungkan aplikasi baru.",
+                "off": "Tidak ada aplikasi baru, bahkan lewat coworker atau tugas rutin."
+            },
+            "routines": {
+                "on": "Coworker menjalankan tugas terjadwal.",
+                "off": "Tak ada tugas rutin, juga tim Anda."
+            },
+            "triggers": {
+                "on": "Aplikasi lain bisa membangunkan coworker dengan webhook.",
+                "off": "Aplikasi lain tidak bisa lagi membangunkan coworker."
+            },
+            "shareLinks": {
+                "on": "Mereka membagikan coworker lewat link.",
+                "off": "Mereka tidak bisa membagikan coworker lewat link."
+            },
+            "publish": {
+                "on": "Mereka dan coworker menerbitkan file sebagai halaman web.",
+                "off": "Tidak ada yang diterbitkan, bahkan oleh coworker."
+            },
+            "apiKeys": {
+                "on": "Mereka membuat kunci API dan menghubungkan klien MCP.",
+                "off": "Tanpa kunci API dan akses MCP."
+            },
+            "webhooks": {
+                "on": "Alat lain mereka menerima peristiwa workspace.",
+                "off": "Tidak ada peristiwa dikirim ke alat lain mereka."
+            }
+        },
+        "custom": {
+            "title": "Kustom",
+            "line": "Mereka memakai pengaturan sendiri sampai Anda memasukkannya ke profil."
+        },
+        "create": {
+            "title": "Profil akses baru",
+            "line": "Beri nama dan pilih titik awalnya. Sisanya bisa diubah nanti.",
+            "submit": "Buat"
+        },
+        "renameTitle": "Ganti nama profil",
+        "name": "Nama",
+        "namePlaceholder": "misalnya Klinik",
+        "clients": {
+            "title": "Klien di {name}",
+            "line": "Satu klien hanya punya satu. Mencentangnya di sini langsung memindahkannya dari yang sekarang.",
+            "here": "Sudah di sini",
+            "now": "Sekarang di {name}",
+            "own": "Pakai pengaturan sendiri",
+            "none": "Tidak ada yang berubah.",
+            "warning": "Ini mematikan {parts} untuk mereka sekarang."
+        },
+        "deleteConfirm": {
+            "title": "Hapus {name}?",
+            "description": "Tidak ada klien di profil ini."
+        },
+        "done": {
+            "created": "{name} dibuat.",
+            "saved": "{count, plural, =0 {{name} disimpan.} other {{name} disimpan untuk # klien.}}",
+            "moved": "{count, plural, other {# klien dipindahkan ke {name}.}}",
+            "madeDefault": "Klien baru sekarang mulai di {name}.",
+            "deleted": "{name} dihapus."
+        },
+        "discard": "Buang"
     },
     "models": {
         "title": "Model",
@@ -1523,28 +1677,136 @@
         "title": "Peran",
         "new": "Peran baru",
         "empty": {
-            "title": "Belum ada peran",
-            "description": "Buat satu, semua workspace mendapatkannya"
+            "title": "Belum ada peran buatan sendiri",
+            "description": "Buat satu, lalu berikan ke orang di klien Anda."
         },
-        "copyName": "Salinan {name}",
-        "closed": "Nonaktif di default Akses",
-        "reach": {
-            "menu": "Workspace",
-            "title": "Tempat {name} berlaku",
-            "label": "Workspace",
-            "all": {
-                "label": "Semua workspace",
-                "summary": "Termasuk yang baru"
-            },
-            "chosen": {
-                "label": "Workspace terpilih",
-                "summary": "Hanya yang Anda pilih"
-            }
-        },
+        "copyName": "{count, plural, =1 {Salinan {name}} other {Salinan {name} {count}}}",
+        "closed": "Mati di profil akses default Anda",
         "deleteConfirm": {
             "title": "Hapus {name}?",
             "description": "Orangnya menjadi Anggota.",
             "confirm": "Hapus"
+        },
+        "lead": "Pilih yang bisa dilakukan tiap orang di klien pada isi workspace mereka. Bagian yang dimatikan di Akses tetap mati, apa pun perannya.",
+        "create": "Buat peran",
+        "actions": "Tindakan untuk {name}",
+        "holders": "{count, plural, =0 {Belum ada} other {# orang}}",
+        "own": {
+            "title": "Peran Anda",
+            "line": "Di semua klien. Admin mereka juga bisa memberikannya."
+        },
+        "builtIn": {
+            "title": "Bawaan",
+            "line": "Di semua klien. Ditampilkan apa adanya.",
+            "badge": "Bawaan"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Resepsionis",
+                "line": "Bicara dengan coworker, membaca Brain"
+            },
+            "accountManager": {
+                "name": "Manajer akun",
+                "line": "Menjalankan coworker, memperbarui Brain"
+            },
+            "reviewer": {
+                "name": "Peninjau",
+                "line": "Membaca, tidak mengubah apa pun"
+            },
+            "blank": {
+                "name": "Kosong",
+                "line": "Mulai dari nol"
+            }
+        },
+        "page": {
+            "lead": "Berikan ke orang di klien, lalu pilih yang bisa dilakukannya.",
+            "holders": "{count, plural, =0 {Belum ada yang memilikinya} other {# orang memilikinya}}",
+            "empty": "Belum memberi apa pun. Pilih yang bisa dilakukannya di bawah.",
+            "part": "{part} · {level}",
+            "levels": "Yang bisa dilakukan",
+            "levelsLine": "Pilih level untuk tiap baris. Tiap perubahan langsung disimpan, untuk semua yang punya peran ini.",
+            "limited": "{count, plural, =0 {Belum ada di klien mana pun. Ubah atau berikan ke seseorang, dan peran sampai ke semuanya.} other {Ada di # klien untuk saat ini. Ubah atau berikan di tempat lain, dan peran sampai ke semuanya.}}"
+        },
+        "summary": {
+            "nothing": "Belum bisa melakukan apa pun",
+            "more": "{count, plural, other {# lagi}}",
+            "sees": {
+                "coworkers": "Melihat coworker",
+                "conversations": "Melihat percakapan",
+                "chiefOfStaff": "Melihat Chief of Staff",
+                "boxes": "Melihat Boxes",
+                "brain": "Melihat Brain",
+                "apps": "Melihat aplikasi dan Vault",
+                "publishing": "Melihat halaman terbit",
+                "computers": "Melihat komputer",
+                "ai": "Melihat penyedia AI",
+                "members": "Melihat anggota",
+                "workspace": "Melihat pengaturan workspace"
+            },
+            "worksOn": {
+                "coworkers": "Bekerja dengan coworker",
+                "conversations": "Menangani percakapan",
+                "chiefOfStaff": "Bekerja dengan Chief of Staff",
+                "boxes": "Mengelola isi Boxes",
+                "brain": "Bekerja di Brain",
+                "apps": "Bekerja pada aplikasi dan Vault",
+                "publishing": "Bekerja pada halaman terbit",
+                "computers": "Bekerja dengan komputer",
+                "ai": "Bekerja dengan penyedia AI",
+                "members": "Bekerja dengan anggota",
+                "workspace": "Bekerja pada pengaturan workspace"
+            },
+            "manages": {
+                "coworkers": "Mengatur coworker",
+                "conversations": "Mengatur percakapan",
+                "chiefOfStaff": "Mengatur Chief of Staff",
+                "boxes": "Mengatur Boxes",
+                "brain": "Mengatur Brain",
+                "apps": "Mengatur aplikasi dan Vault",
+                "publishing": "Mengatur halaman terbit",
+                "computers": "Mengatur komputer",
+                "ai": "Mengatur penyedia AI",
+                "members": "Mengatur anggota",
+                "workspace": "Mengatur pengaturan workspace"
+            }
+        },
+        "parts": {
+            "coworkers": "Pekerja AI yang mengerjakan tugas: bicara dengan mereka, serta instruksi, skill, dan tugas rutin mereka.",
+            "conversations": "Saat coworker bertanya atau minta persetujuan sebelum bertindak.",
+            "chiefOfStaff": "Asisten yang membangun tim, memberi arahan ke coworker, dan menjawab pertanyaan tentang workspace.",
+            "boxes": "Grup coworker di papan, dan siapa yang bisa menjangkau masing-masing.",
+            "brain": "Halaman tentang perusahaan yang dibaca tiap coworker sebelum bekerja.",
+            "apps": "Aplikasi tempat coworker bekerja, masuk sekali dan disimpan di Vault.",
+            "publishing": "Halaman dan file buatan coworker, dibagikan di workspace atau lewat link publik.",
+            "computers": "Layar dan file milik coworker, serta komputer yang dihubungkan orang ke workspace.",
+            "ai": "Akun AI yang dihubungkan workspace (paket Claude atau ChatGPT, atau kunci) dan model yang dipakai tiap coworker.",
+            "members": "Orang di workspace klien ini dan peran masing-masing.",
+            "workspace": "Penggunaan, log audit, pengaturan, mesin, kunci API, webhook, dan penagihan."
+        },
+        "info": {
+            "none": "{level}: tidak bisa melakukan apa pun di bagian ini.",
+            "level": "{level} memungkinkan:",
+            "above": "Ditambah semua di atas."
+        },
+        "people": {
+            "title": "Orang",
+            "line": "Satu orang punya satu peran di tiap klien. Memberikan ini menggantikannya.",
+            "none": "Cari di atas untuk memberikannya ke seseorang.",
+            "nobody": "Belum ada yang memilikinya.",
+            "noneJoined": "Belum ada yang bergabung dengan klien.",
+            "add": "Tambah orang",
+            "search": "Cari orang atau klien",
+            "noMatch": "Tidak ada yang cocok.",
+            "hasIt": "Sudah punya",
+            "lastAdmin": "Admin terakhir",
+            "makeMember": "Jadikan Anggota",
+            "makeNamedMember": "Jadikan {name} Anggota"
+        },
+        "done": {
+            "created": "{name} dibuat.",
+            "deleted": "{count, plural, =0 {{name} dihapus.} other {{name} dihapus. # orang sekarang Anggota.}}",
+            "given": "{role} diberikan ke {name}.",
+            "reset": "{name} sekarang Anggota."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Mengerti",
         "toBilling": "Buka Penagihan",
         "contact": "Hubungi dukungan"
+    },
+    "crew": {
+        "none": "Belum ada coworker",
+        "coworkers": "{count, plural, other {# coworker}}"
     },
     "trialBadge": {
         "label": "Uji coba · {days}h",

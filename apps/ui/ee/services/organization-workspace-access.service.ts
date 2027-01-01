@@ -1,37 +1,25 @@
 import 'server-only'
 
-import { ownWorkspaceSettings, readWorkspaceSettings, sessionReplaysOf, withOrganizationSetting, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
+import { ownWorkspaceSettings, sessionReplaysOf, withOrganizationSetting, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
 
 import type { Database, Json } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
+import { assertWritable } from '@/ee/lib/organizations/writable'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
+import { assignAccessProfile, defaultAccessProfile, listAccessProfiles, updateAccessProfile } from './organization-access-profiles.service'
 import { requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
 
-// What a workspace of the organization lets its client do: its own settings, or the organization's
-// defaults while it has none (`followsDefaults`).
-export type WorkspaceAccess = { followsDefaults: boolean; settings: WorkspaceSettings }
+// What a workspace of the organization lets its client do: its own settings, or the ones of the access
+// profile it is on (`profile`). `followsDefaults`: that profile is the default one.
+export type WorkspaceAccess = { followsDefaults: boolean; profile: { id: string; name: string } | null; settings: WorkspaceSettings }
 
 export async function loadOrganizationDefaults(ctx: OrganizationContext): Promise<WorkspaceSettings> {
-    const { data, error } = await selectMaybeSingle(ctx.supabase, 'organizations', ['workspace_defaults'] as const, { id: ctx.organization.id })
-    if (error) throw new Error(error.message)
-    return readWorkspaceSettings(data?.workspace_defaults)
+    return (await defaultAccessProfile(ctx)).settings
 }
 
-function assertWritable(ctx: OrganizationContext): void {
-    if (ctx.organization.status !== 'active') throw new AuthorizationError('organizationSuspended')
-}
-
-// The workspaces that follow the defaults take the change at once; the ones with settings of their own keep them.
 export async function saveOrganizationDefaults(ctx: OrganizationContext, settings: WorkspaceSettings): Promise<WorkspaceSettings> {
-    assertWritable(ctx)
-    const parsed = workspaceSettingsSchema.parse(settings)
-    const { error } = await ctx.supabase
-        .from('organizations')
-        .update<Database['public']['Tables']['organizations']['Update']>({ workspace_defaults: parsed })
-        .eq('id', ctx.organization.id)
-    if (error) throw new Error(error.message)
-    return parsed
+    return (await updateAccessProfile(ctx, (await defaultAccessProfile(ctx)).id, { settings })).settings
 }
 
 async function storedOrganizationSettings(ctx: OrganizationContext, workspaceId: number): Promise<unknown> {
@@ -42,21 +30,25 @@ async function storedOrganizationSettings(ctx: OrganizationContext, workspaceId:
 
 export async function loadWorkspaceAccess(ctx: OrganizationContext, workspaceId: number): Promise<WorkspaceAccess> {
     await requireOrganizationWorkspace(ctx, workspaceId)
-    const [stored, defaults] = await Promise.all([storedOrganizationSettings(ctx, workspaceId), loadOrganizationDefaults(ctx)])
     // Read as the hub reads it (`workspaceFeaturesOf`): the console never shows closed what the hub leaves open.
-    const own = ownWorkspaceSettings(stored)
-    return own ? { followsDefaults: false, settings: own } : { followsDefaults: true, settings: defaults }
+    const own = ownWorkspaceSettings(await storedOrganizationSettings(ctx, workspaceId))
+    if (own) return { followsDefaults: false, profile: null, settings: own }
+    const profile = (await listAccessProfiles(ctx)).find(candidate => candidate.workspaceIds.includes(workspaceId))
+    if (!profile) throw new AuthorizationError('workspaceNotFound')
+    return { followsDefaults: profile.isDefault, profile: { id: profile.id, name: profile.name }, settings: profile.settings }
 }
 
-// `null` puts the workspace's access back on the organization's defaults; its models stay as they are.
+// `null` puts the workspace on the organization's default profile; its models stay as they are.
 export async function saveWorkspaceAccess(ctx: OrganizationContext, workspaceId: number, settings: WorkspaceSettings | null): Promise<WorkspaceAccess> {
     assertWritable(ctx)
     await requireOrganizationWorkspace(ctx, workspaceId)
-    const parsed = settings === null ? null : workspaceSettingsSchema.parse(settings)
-    const stored = await storedOrganizationSettings(ctx, workspaceId)
+    if (settings === null) {
+        await assignAccessProfile(ctx, (await defaultAccessProfile(ctx)).id, [workspaceId])
+        return loadWorkspaceAccess(ctx, workspaceId)
+    }
     const { error } = await ctx.supabase
         .from('workspaces')
-        .update<Database['public']['Tables']['workspaces']['Update']>({ organization_settings: withOrganizationSetting(stored, 'features', parsed?.features ?? null) as Json | null })
+        .update<Database['public']['Tables']['workspaces']['Update']>({ organization_settings: withOrganizationSetting(await storedOrganizationSettings(ctx, workspaceId), 'features', workspaceSettingsSchema.parse(settings).features) as Json | null })
         .eq('id', workspaceId)
         .eq('organization_id', ctx.organization.id)
     if (error) throw new Error(error.message)

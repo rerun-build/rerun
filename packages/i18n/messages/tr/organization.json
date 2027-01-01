@@ -47,11 +47,6 @@
         "suspended": "Bu kuruluş askıya alındı",
         "ownerOnly": "Bunu yalnızca bir yönetici yapabilir"
     },
-    "roles": {
-        "owner": "Sahip",
-        "admin": "Yönetici",
-        "member": "Üye"
-    },
     "status": {
         "active": "Yayında",
         "archived": "Arşivlendi",
@@ -998,8 +993,6 @@
     },
     "access": {
         "title": "Erişim",
-        "hint": "Müşterilerinizin çalışma alanlarında yapabilecekleri. Her çalışma alanı, kendi ayarlarını değiştirmediğiniz sürece bu varsayılanları izler.",
-        "discard": "Vazgeç",
         "presets": {
             "label": "Başlangıç",
             "full": "Tam erişim",
@@ -1012,7 +1005,8 @@
             "description": "Talimatlar, skill'ler, hafıza ve araçlar",
             "edit": "Düzenle",
             "view": "Görüntüle",
-            "hidden": "Gizli"
+            "hidden": "Gizli",
+            "info": "Gizlemek; Bilgisayar, paylaşım bağlantıları ve API anahtarlarını da kapatır. Her biri bir coworker'ın nasıl kurulduğunu gösterebilir."
         },
         "groups": {
             "workspace": "Çalışma alanı",
@@ -1022,7 +1016,7 @@
         "features": {
             "billing": {
                 "label": "Faturalandırma",
-                "description": "Faturalandırma bağlantısı ve kredi göstergesi"
+                "description": "Ödeme linki ve kredi ölçer"
             },
             "credits": {
                 "label": "Krediler",
@@ -1102,16 +1096,176 @@
             }
         },
         "lockedByConfig": "Coworker kurulumu gizliyken kapalı",
-        "detail": {
-            "useDefaults": "Varsayılanlarınızı kullanın",
-            "useDefaultsHint": "<link>Erişim</link> sayfasında ayarlanır"
-        },
         "leave": {
             "title": "Kaydetmeden çıkılsın mı?",
             "description": "Erişimde yaptığınız değişiklikler kaybolur.",
             "confirm": "Çık",
             "stay": "Kal"
-        }
+        },
+        "lead": "Her müşterinin çalışma alanında neler olacağını seçin. Burada kapattığınız bölüm, rolü ne olursa olsun o müşterideki herkese kapalıdır.",
+        "newProfile": "Yeni profil",
+        "close": "Kapat",
+        "default": "Varsayılan",
+        "offForThem": "Onlara kapalı",
+        "more": "+{count}",
+        "actions": "{name} için işlemler",
+        "clientCount": "{count, plural, =0 {Henüz müşteri yok} one {# müşteri} other {# müşteri}}",
+        "applies": "{count, plural, =0 {Henüz müşterisi yok.} one {# müşteriye uygulanır.} other {# müşteriye uygulanır.}}",
+        "chooseClients": "Müşteri seç",
+        "rename": "Yeniden adlandır",
+        "duplicate": "Çoğalt",
+        "makeDefault": "Varsayılan yap",
+        "delete": "Sil",
+        "deleteBlocked": "Önce müşterilerini taşıyın.",
+        "copyName": "{count, plural, =1 {{name} kopyası} other {{name} kopyası {count}}}",
+        "band": {
+            "title": "Profil neyi belirler",
+            "line": "Ekiplerinin uygulamanın hangi bölümlerini kullanabileceği. Bir kez ayarlayın, istediğiniz kadar müşteriye verin.",
+            "switches": "{count, plural, one {# anahtar} other {# anahtar}}"
+        },
+        "summary": {
+            "allOn": "Her şey açık",
+            "chatOnly": "Her şey kapalı: yalnızca sohbet eder",
+            "off": "Kapalı: {names}{more, plural, =0 {} other { +{more}}}",
+            "on": "Yalnızca açık: {names}{more, plural, =0 {} other { +{more}}}"
+        },
+        "start": {
+            "title": "Başlangıç",
+            "line": "Birini seçmek, Chief of Staff ve Krediler dışında aşağıdaki her şeyi ayarlar. Sonradan her şeyi değiştirebilirsiniz."
+        },
+        "starts": {
+            "useOnly": "Sizin kurduklarınızla sohbet ederler. Başka bir şey yok.",
+            "standard": "Onlar kurar. Faturalandırma, yapay zeka ve API sizde kalır.",
+            "full": "Her şey açık. Sizin gibi yönetirler."
+        },
+        "gets": {
+            "chat": "Sohbet",
+            "build": "Coworker kurma",
+            "apps": "Uygulamalar",
+            "routines": "Rutinler",
+            "ownAi": "Kendi yapay zekası",
+            "billing": "Faturalandırma",
+            "api": "API"
+        },
+        "mix": {
+            "label": "Kendi karışımınız",
+            "line": "Aşağıdaki ayarlar diğerleriyle eşleşmediğinde sizin için seçilir."
+        },
+        "effects": {
+            "billing": {
+                "on": "Kredilerini ve ödeme bağlantınızı görürler.",
+                "off": "Kredilerini veya ödeme bağlantınızı görmezler."
+            },
+            "credits": {
+                "on": "Coworker'lar dahil modeller ve ücretli verilerle çalışır.",
+                "off": "Dahil modeller ve ücretli veriler durur, ekibiniz için de."
+            },
+            "aiProviders": {
+                "on": "Kendi yapay zeka planlarını ve API anahtarlarını bağlarlar.",
+                "off": "Yalnızca sizin verdiğiniz yapay zekayla çalışırlar."
+            },
+            "modelPicker": {
+                "on": "Her coworker ve sohbetin modelini onlar seçer.",
+                "off": "Her coworker sizin belirlediğiniz modeli kullanır."
+            },
+            "inviteMembers": {
+                "on": "Yöneticileri kendi kişilerini ekler.",
+                "off": "Kişilerini yalnızca sizin ekibiniz ekler."
+            },
+            "brain": {
+                "on": "Brain'e ve paylaşılan dosyalara göz atarlar.",
+                "off": "Brain yok. Sohbette gönderilen dosyalar yine açılır."
+            },
+            "vault": {
+                "on": "Coworker'larının paylaştığı anahtar ve uygulamaları eklerler.",
+                "off": "Vault yok. Anahtarlarını sizin ekibiniz yönetir."
+            },
+            "usage": {
+                "on": "Ne harcadıklarını ve neyin çalıştığını görürler.",
+                "off": "Kullanım sayfası yok: ne harcadıklarını görmezler."
+            },
+            "auditLog": {
+                "on": "Çalışma alanında kimin ne yaptığını görürler.",
+                "off": "Kimin ne yaptığının kaydı yok."
+            },
+            "chiefOfStaff": {
+                "on": "Asistanları sizin adınızla coworker kurar ve yönetir.",
+                "off": "Chief of Staff yok, ekibiniz için de."
+            },
+            "createCoworkers": {
+                "on": "Coworker ekler, yükler ve silerler.",
+                "off": "Yalnızca sizin kurduğunuz coworker'ları kullanırlar."
+            },
+            "rerunTemplates": {
+                "on": "Rerun'un ücretsiz şablonları sizinkilerin yanında durur.",
+                "off": "Kitaplıklarında yalnızca sizin şablonlarınız görünür."
+            },
+            "computer": {
+                "on": "Bir coworker'ın ekranını, dosyalarını ve terminalini açarlar.",
+                "off": "Ekran veya dosya yok. Sohbette gönderilen dosyalar yine açılır."
+            },
+            "connectApps": {
+                "on": "Kendileri ve coworker'ları yeni uygulama bağlar.",
+                "off": "Yeni uygulama yok, coworker veya rutin üzerinden bile."
+            },
+            "routines": {
+                "on": "Coworker'lar görevleri zamanlamayla çalıştırır.",
+                "off": "Hiçbir rutin çalışmaz, ekibinizinkiler dahil."
+            },
+            "triggers": {
+                "on": "Diğer uygulamalar bir coworker'ı webhook ile uyandırabilir.",
+                "off": "Diğer uygulamalar artık coworker'ı uyandıramaz."
+            },
+            "shareLinks": {
+                "on": "Coworker'ı bağlantıyla paylaşırlar.",
+                "off": "Coworker'ı bağlantıyla paylaşamazlar."
+            },
+            "publish": {
+                "on": "Kendileri ve coworker'ları dosyaları web sayfası olarak yayımlar.",
+                "off": "Hiçbir şey yayımlanmaz, coworker tarafından bile."
+            },
+            "apiKeys": {
+                "on": "API anahtarı oluşturur ve MCP istemcisi bağlarlar.",
+                "off": "API anahtarı ve MCP erişimi yok."
+            },
+            "webhooks": {
+                "on": "Diğer araçları çalışma alanının olaylarını alır.",
+                "off": "Diğer araçlarına hiçbir olay gönderilmez."
+            }
+        },
+        "custom": {
+            "title": "Özel",
+            "line": "Siz bir profile alana kadar kendi ayarlarını korurlar."
+        },
+        "create": {
+            "title": "Yeni erişim profili",
+            "line": "Ad verin ve başlangıç noktasını seçin. Gerisini sonra değiştirin.",
+            "submit": "Oluştur"
+        },
+        "renameTitle": "Profili yeniden adlandır",
+        "name": "Ad",
+        "namePlaceholder": "örn. Klinikler",
+        "clients": {
+            "title": "{name}: müşteri",
+            "line": "Her müşterinin yalnızca biri olur. Burada işaretlemek onu hemen mevcut profilinden taşır.",
+            "here": "Zaten burada",
+            "now": "Şu an {name} profilinde",
+            "own": "Kendi ayarlarında",
+            "none": "Hiçbir şey değişmedi.",
+            "warning": "Bu, onlar için şunları hemen kapatır: {parts}."
+        },
+        "deleteConfirm": {
+            "title": "{name} silinsin mi?",
+            "description": "Bu profilde müşteri yok."
+        },
+        "done": {
+            "created": "{name} oluşturuldu.",
+            "saved": "{count, plural, =0 {{name} kaydedildi.} one {{name}, # müşteri için kaydedildi.} other {{name}, # müşteri için kaydedildi.}}",
+            "moved": "{count, plural, one {# müşteri {name} profiline taşındı.} other {# müşteri {name} profiline taşındı.}}",
+            "madeDefault": "Yeni müşteriler artık {name} ile başlar.",
+            "deleted": "{name} silindi."
+        },
+        "discard": "Vazgeç"
     },
     "models": {
         "title": "Modeller",
@@ -1523,28 +1677,136 @@
         "title": "Roller",
         "new": "Yeni rol",
         "empty": {
-            "title": "Henüz rol yok",
-            "description": "Bir tane yazın, her çalışma alanı alsın"
+            "title": "Henüz kendi rolünüz yok",
+            "description": "Bir rol oluşturup müşterilerinizdeki kişilere verin."
         },
-        "copyName": "{name} kopyası",
-        "closed": "Varsayılan erişimlerinizde kapalı",
-        "reach": {
-            "menu": "Çalışma alanları",
-            "title": "{name} nerede geçerli",
-            "label": "Çalışma alanları",
-            "all": {
-                "label": "Tüm çalışma alanları",
-                "summary": "Yeniler de dahil"
-            },
-            "chosen": {
-                "label": "Seçilen çalışma alanları",
-                "summary": "Yalnızca seçtikleriniz"
-            }
-        },
+        "copyName": "{count, plural, =1 {{name} kopyası} other {{name} kopyası {count}}}",
+        "closed": "Varsayılan erişim profilinizde kapalı",
         "deleteConfirm": {
             "title": "{name} silinsin mi?",
             "description": "Kişileri Üye olur.",
             "confirm": "Sil"
+        },
+        "lead": "Bir müşterideki her kişinin çalışma alanındakilerle neler yapabileceğini seçin. Erişim'de kapalı bölüm, rol ne olursa olsun kapalı kalır.",
+        "create": "Rol oluştur",
+        "actions": "{name} için işlemler",
+        "holders": "{count, plural, =0 {Henüz kimse yok} one {# kişi} other {# kişi}}",
+        "own": {
+            "title": "Rolleriniz",
+            "line": "Her müşteride. Yöneticileri de verebilir."
+        },
+        "builtIn": {
+            "title": "Yerleşik",
+            "line": "Her müşteride. Olduğu gibi gösterilir.",
+            "badge": "Yerleşik"
+        },
+        "starts": {
+            "frontDesk": {
+                "name": "Resepsiyon",
+                "line": "Coworker'larla konuşur, Brain'i okur"
+            },
+            "accountManager": {
+                "name": "Müşteri yöneticisi",
+                "line": "Coworker'ları yönetir, Brain'i güncel tutar"
+            },
+            "reviewer": {
+                "name": "Denetçi",
+                "line": "Okur, hiçbir şeyi değiştirmez"
+            },
+            "blank": {
+                "name": "Boş",
+                "line": "Sıfırdan başlayın"
+            }
+        },
+        "page": {
+            "lead": "Müşterilerinizdeki kişilere verin, sonra neler yapabileceğini seçin.",
+            "holders": "{count, plural, =0 {Henüz kimsede yok} one {# kişide var} other {# kişide var}}",
+            "empty": "Henüz hiçbir yetki vermiyor. Aşağıdan neler yapabileceğini seçin.",
+            "part": "{part} · {level}",
+            "levels": "Neler yapabilir",
+            "levelsLine": "Her satır için bir seviye seçin. Her değişiklik bu role sahip herkes için hemen kaydedilir.",
+            "limited": "{count, plural, =0 {Şimdilik hiçbir müşteride yok. Değiştirin veya birine verin, hepsine ulaşır.} one {Şimdilik # müşteride. Değiştirin veya başka yerde verin, hepsine ulaşır.} other {Şimdilik # müşteride. Değiştirin veya başka yerde verin, hepsine ulaşır.}}"
+        },
+        "summary": {
+            "nothing": "Henüz hiçbir şey yapamaz",
+            "more": "{count, plural, one {# kişi daha} other {# kişi daha}}",
+            "sees": {
+                "coworkers": "Coworker'ları görür",
+                "conversations": "Konuşmaları görür",
+                "chiefOfStaff": "Chief of Staff'i görür",
+                "boxes": "Boxes'ı görür",
+                "brain": "Brain'i görür",
+                "apps": "Uygulamaları ve Vault'u görür",
+                "publishing": "Yayımlanan sayfaları görür",
+                "computers": "Bilgisayarları görür",
+                "ai": "AI kaynaklarını görür",
+                "members": "Üyeleri görür",
+                "workspace": "Çalışma alanı ayarlarını görür"
+            },
+            "worksOn": {
+                "coworkers": "Coworker'larla çalışır",
+                "conversations": "Konuşmalar üzerinde çalışır",
+                "chiefOfStaff": "Chief of Staff ile çalışır",
+                "boxes": "Boxes üzerinde çalışır",
+                "brain": "Brain üzerinde çalışır",
+                "apps": "Uygulamalar ve Vault üzerinde çalışır",
+                "publishing": "Yayımlanan sayfalar üzerinde çalışır",
+                "computers": "Bilgisayarlarda çalışır",
+                "ai": "AI kaynaklarıyla çalışır",
+                "members": "Üyeler üzerinde çalışır",
+                "workspace": "Çalışma alanı ayarlarında çalışır"
+            },
+            "manages": {
+                "coworkers": "Coworker'ları yönetir",
+                "conversations": "Konuşmaları yönetir",
+                "chiefOfStaff": "Chief of Staff'i yönetir",
+                "boxes": "Boxes'ı yönetir",
+                "brain": "Brain'i yönetir",
+                "apps": "Uygulamaları ve Vault'u yönetir",
+                "publishing": "Yayımlanan sayfaları yönetir",
+                "computers": "Bilgisayarları yönetir",
+                "ai": "AI kaynaklarını yönetir",
+                "members": "Üyeleri yönetir",
+                "workspace": "Çalışma alanı ayarlarını yönetir"
+            }
+        },
+        "parts": {
+            "coworkers": "Görevleri yapan yapay zeka çalışanları: onlarla konuşma, talimatları, skill'leri ve rutinleri.",
+            "conversations": "Coworker bir soru sorduğunda veya harekete geçmeden önce onay istediğinde.",
+            "chiefOfStaff": "Ekibi kuran, coworker'ları bilgilendiren ve çalışma alanıyla ilgili soruları yanıtlayan asistan.",
+            "boxes": "Panodaki coworker grupları ve her birine kimlerin ulaşabileceği.",
+            "brain": "Her coworker'ın çalışmadan önce okuduğu şirket sayfaları.",
+            "apps": "Coworker'ların çalıştığı uygulamalar; bir kez giriş yapılır ve Vault'ta saklanır.",
+            "publishing": "Coworker'ların ürettiği, çalışma alanında veya herkese açık bağlantıyla paylaşılan sayfa ve dosyalar.",
+            "computers": "Bir coworker'ın kendi ekranı ve dosyaları ile kişilerin çalışma alanına bağladığı bilgisayarlar.",
+            "ai": "Çalışma alanının bağladığı yapay zeka hesapları (Claude veya ChatGPT planı ya da anahtar) ve her coworker'ın modeli.",
+            "members": "Bu müşterinin çalışma alanındaki kişiler ve her birinin rolü.",
+            "workspace": "Kullanım, işlem kaydı, ayarlar, makine, API anahtarları, webhook'lar ve faturalandırma."
+        },
+        "info": {
+            "none": "{level}: bu bölümde hiçbir şey yapamazlar.",
+            "level": "{level} şunlara izin verir:",
+            "above": "Ayrıca yukarıdakilerin hepsi."
+        },
+        "people": {
+            "title": "Kişiler",
+            "line": "Bir kişinin her müşteride tek rolü olur. Bunu vermek mevcut rolün yerini alır.",
+            "none": "Birine vermek için yukarıdan arayın.",
+            "nobody": "Henüz kimsede yok.",
+            "noneJoined": "Henüz bir müşteriye katılan yok.",
+            "add": "Kişi ekle",
+            "search": "Kişi veya müşteri ara",
+            "noMatch": "Eşleşen kimse yok.",
+            "hasIt": "Onda var",
+            "lastAdmin": "Son Yönetici",
+            "makeMember": "Üye yap",
+            "makeNamedMember": "{name} kişisini Üye yap"
+        },
+        "done": {
+            "created": "{name} oluşturuldu.",
+            "deleted": "{count, plural, =0 {{name} silindi.} one {{name} silindi. # kişi artık Üye.} other {{name} silindi. # kişi artık Üye.}}",
+            "given": "{role} rolü verildi: {name}.",
+            "reset": "{name} artık Üye."
         }
     },
     "menus": {
@@ -1577,6 +1839,10 @@
         "gotIt": "Anladım",
         "toBilling": "Faturalandırmaya git",
         "contact": "Destekle iletişime geç"
+    },
+    "crew": {
+        "none": "Henüz coworker yok",
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}"
     },
     "trialBadge": {
         "label": "Deneme · {days}g",
