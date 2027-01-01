@@ -9762,6 +9762,119 @@
                 "x-mobile-api": "listGeneralThreads"
             }
         },
+        "/api/v1/agents/{id}/threads/activity": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "activities": {
+                                            "items": {
+                                                "properties": {
+                                                    "doing": {
+                                                        "oneOf": [
+                                                            {
+                                                                "properties": {
+                                                                    "phase": {
+                                                                        "enum": [
+                                                                            "thinking"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "phase"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "properties": {
+                                                                    "phase": {
+                                                                        "enum": [
+                                                                            "writing"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "phase"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "properties": {
+                                                                    "input": {
+                                                                        "additionalProperties": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "type": "object"
+                                                                    },
+                                                                    "phase": {
+                                                                        "enum": [
+                                                                            "tool"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    },
+                                                                    "tool": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "phase",
+                                                                    "tool"
+                                                                ],
+                                                                "type": "object"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "threadId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "threadId",
+                                                    "doing"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "activities"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listThreadActivities"
+            }
+        },
         "/api/v1/agents/{id}/vault": {
             "get": {
                 "parameters": [

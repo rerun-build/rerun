@@ -1,5 +1,6 @@
 import { generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesQuerySchema, threadPlacesSchema } from './conversation.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint } from './hub-endpoint.js'
+import { threadActivitiesSchema } from './run-doing.js'
 import { createThreadFolderSchema, fileConversationSchema, renameThreadFolderSchema, threadFolderSchema, threadFoldersSchema } from './thread-folders.js'
 
 // The calls of a coworker's Threads sheet: its places, General's threads and the folders they are filed in.
@@ -7,6 +8,8 @@ import { createThreadFolderSchema, fileConversationSchema, renameThreadFolderSch
 export const threadSheetEndpoints = {
     // The threads General hangs between its messages, a page at a time from the newest.
     listGeneralThreads: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/threads', query: generalThreadPageQuerySchema, response: generalThreadPageSchema }),
+    // What the coworker is doing right now in each of its running threads, asked again while General is on screen.
+    listThreadActivities: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/threads/activity', response: threadActivitiesSchema }),
     // How many threads each place of the Threads sheet holds, one place per routine.
     listThreadPlaces: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/thread-places', query: threadPlacesQuerySchema, response: threadPlacesSchema }),
     // The folders the caller sorts the coworker's conversations into, two levels deep.

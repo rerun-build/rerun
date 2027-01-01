@@ -56,6 +56,7 @@ const engine = vi.hoisted(() => ({
     finishTakeover: vi.fn<Engine['finishTakeover']>(),
     setBrainAgentBoxes: vi.fn<Engine['setBrainAgentBoxes']>(),
     chat: vi.fn<Engine['chat']>(),
+    listLiveRuns: vi.fn<Engine['listLiveRuns']>(),
     supportsThreadFolders: vi.fn<Engine['supportsThreadFolders']>(),
     listThreadFolders: vi.fn<Engine['listThreadFolders']>(),
     createThreadFolder: vi.fn<Engine['createThreadFolder']>(),

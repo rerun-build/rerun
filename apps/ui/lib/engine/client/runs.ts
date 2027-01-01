@@ -1,11 +1,13 @@
 import {
     auditEventsResponseSchema,
     engineRewindSchema,
+    liveRunsSchema,
     usageRunsResponseSchema,
     type AuditEventInput,
     type AuditEventsResponse,
     type EngineRewind,
     type EngineRewindQuery,
+    type LiveRun,
     type UsageRunsQuery,
     type UsageRunsResponse,
 } from '@rerun/contracts'
@@ -26,7 +28,11 @@ import {
     type EngineToolCall,
     type EngineUsageBucket,
 } from '../types'
-import { request } from './http'
+import { buildHeaders, fetchEngine, refusedRequest, request } from './http'
+
+// Asked again every few seconds: an engine that is slow to answer is left for the next time. Given up by hand,
+// since `fetchEngine` takes a timeout for a machine that moved, and forgets where it is.
+const LIVE_RUNS_MS = 3_000
 
 const runPath = (agentId: string, runId: string) => `/agents/${encodeURIComponent(agentId)}/runs/${encodeURIComponent(runId)}`
 
@@ -42,6 +48,24 @@ export async function listRuns(conn: EngineConnection, agentId: string, { limit,
     if (triggerSlug) params.set('triggerSlug', triggerSlug)
     const qs = params.size > 0 ? `?${params}` : ''
     return request(conn, `/agents/${encodeURIComponent(agentId)}/runs${qs}`, { method: 'GET' }, d => engineRunsListSchema.parse(d).runs)
+}
+
+// What each conversation at work is doing right now. None on an engine that predates the route.
+export async function listLiveRuns(conn: EngineConnection, agentId: string): Promise<LiveRun[]> {
+    const path = `/agents/${encodeURIComponent(agentId)}/runs/live`
+    const givenUp = new AbortController()
+    const timer = setTimeout(() => givenUp.abort(), LIVE_RUNS_MS)
+    try {
+        const res = await fetchEngine(`${conn.baseUrl}${path}`, { headers: buildHeaders(conn), signal: givenUp.signal })
+        if (res.status === 404) return []
+        if (!res.ok) throw await refusedRequest(res, 'GET', path, { quoteBody: false })
+        return liveRunsSchema.parse(await res.json()).runs
+    } catch (err) {
+        if (givenUp.signal.aborted) return []
+        throw err
+    } finally {
+        clearTimeout(timer)
+    }
 }
 
 export async function getRun(conn: EngineConnection, agentId: string, runId: string): Promise<EngineRunDetail> {

@@ -187,7 +187,7 @@ export { getMeeting, leaveMeeting, retryMeeting } from './client/meetings'
 export { createTrigger, deleteTrigger, fireTrigger, getTrigger, listTriggers, rotateTriggerToken, runHeldMessage, updateTrigger } from './client/triggers'
 export type { TriggerCreateParams, TriggerFireOutcome, TriggerFirePayload, TriggerUpdateParams } from './client/triggers'
 
-export { cancelRun, cancelSubRun, getAgentStats, getAgentUsage, getRun, getRunSteps, getRunTools, listAuditEvents, listRuns, listUsageRuns, readEngineRewind, recordAuditEvent } from './client/runs'
+export { cancelRun, cancelSubRun, getAgentStats, getAgentUsage, getRun, getRunSteps, getRunTools, listAuditEvents, listLiveRuns, listRuns, listUsageRuns, readEngineRewind, recordAuditEvent } from './client/runs'
 export type { RunFilter } from './client/runs'
 
 export {
