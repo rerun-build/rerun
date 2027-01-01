@@ -13,6 +13,8 @@ const dock = vi.hoisted(() => ({ chats: [] as unknown[] }))
 vi.mock('@/app/api/_actions/dock-chat.actions', () => ({ listDockChatsAction: vi.fn(async () => dock.chats) }))
 // Kept off the network and the realtime channel: the card follows its conversation itself.
 vi.mock('@/app/api/_actions/agent.actions', () => ({ getRunAction: vi.fn(async () => null) }))
+const run = vi.hoisted(() => ({ state: null as { runId: string; startedAt?: string; underWay?: boolean } | null }))
+vi.mock('@/lib/boot/read-boot-part', () => ({ readBootPartFor: vi.fn(async () => run.state) }))
 vi.mock('@/hooks/useTranscriptCatchUp', () => ({ useTranscriptCatchUp: () => {} }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ refreshWorkspaceConnections: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
@@ -22,7 +24,7 @@ const { useDockChat } = await import('./useDockChat')
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const GENERAL: DockChat = { id: 'session-1', title: 'General', kind: 'general', status: 'idle', updatedAt: '2026-12-07T10:00:00.000Z', preview: 'Hello' }
-const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text', text }] })
+const said = (id: string, role: 'user' | 'assistant', text: string, createdAt?: string) => ({ id, role, parts: [{ type: 'text', text }], ...(createdAt && { metadata: { createdAt } }) })
 const FIRST_TURN = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
 const QUESTION = said('engine-u2', 'user', 'From my phone')
 const STREAM_HEADERS = { 'Content-Type': 'text/event-stream', 'x-vercel-ai-ui-message-stream': 'v1' }
@@ -108,6 +110,7 @@ describe('useDockChat', () => {
         dock.chats = [GENERAL]
         posts = []
         replayed = []
+        run.state = null
         snapshot = { messages: [...FIRST_TURN], activeRunId: null }
         vi.stubGlobal('fetch', vi.fn(hub))
     })
@@ -201,6 +204,34 @@ describe('useDockChat', () => {
 
             expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello', 'user: From my phone'])
             expect(card.current!.live).toEqual({ step: 'streaming', text: 'On my way' })
+            expect(replayed).toEqual(['run-9'])
+        })
+
+        it('does not take a message left unanswered for its question', async () => {
+            const leftUnanswered = said('engine-u2', 'user', 'Left unanswered', '2026-12-31T08:50:00.000Z')
+            const card = await mountCard()
+            run.state = { runId: 'run-9', startedAt: '2026-12-31T09:00:00.000Z', underWay: false }
+            snapshot = { messages: [...FIRST_TURN, leftUnanswered], activeRunId: 'run-9' }
+            await card.revise('r2')
+
+            expect(card.current!.live).toEqual({ step: 'thinking' })
+            expect(replayed).toEqual([])
+
+            snapshot = { messages: [...FIRST_TURN, leftUnanswered, said('engine-u3', 'user', 'From my phone', '2026-12-31T09:01:10.000Z')], activeRunId: 'run-9' }
+            await settle()
+            await settle()
+
+            expect(texts(card)).toEqual(['user: Hi', 'assistant: Hello', 'user: Left unanswered', 'user: From my phone'])
+            expect(replayed).toEqual(['run-9'])
+        })
+
+        it('follows a run carried on without a question once it is under way', async () => {
+            const card = await mountCard()
+            run.state = { runId: 'run-9', startedAt: '2026-12-31T09:00:00.000Z', underWay: true }
+            snapshot = { messages: [...FIRST_TURN], activeRunId: 'run-9' }
+            await card.revise('r2')
+            await settle()
+
             expect(replayed).toEqual(['run-9'])
         })
 

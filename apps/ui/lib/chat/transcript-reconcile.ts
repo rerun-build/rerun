@@ -1,4 +1,4 @@
-import { hitlKindOf, isToolPart, QUICK_REPLIES_TOOL, toolNameOf } from '@rerun/contracts'
+import { hitlKindOf, isToolPart, QUICK_REPLIES_TOOL, toolNameOf, writtenBefore, type TimedMessage } from '@rerun/contracts'
 
 type PartLike = { type: string; text?: string; toolCallId?: string; toolName?: string; state?: string }
 type MessageLike = { role: string; parts: readonly PartLike[] }
@@ -28,9 +28,11 @@ export function historyCovers(live: readonly MessageLike[], history: readonly Me
 /**
  * Whether the persisted transcript ends on a question the live one lacks, or already shows unanswered.
  * A question stored before its answer is, on its own, no new one: the live side may hold that answer.
+ * Nor is one older than the run that is followed (`startedAt`), left unanswered by a turn that failed.
  */
-export function showsNewQuestion(live: readonly MessageLike[], history: readonly MessageLike[]): boolean {
-    if (history.at(-1)?.role !== 'user') return false
+export function showsNewQuestion(live: readonly MessageLike[], history: readonly (MessageLike & Pick<TimedMessage, 'metadata'>)[], startedAt?: string): boolean {
+    const asked = history.at(-1)
+    if (asked?.role !== 'user' || writtenBefore(asked, startedAt)) return false
     return live.at(-1)?.role !== 'assistant' || userTurns(history) > userTurns(live)
 }
 

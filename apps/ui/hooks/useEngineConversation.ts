@@ -1,7 +1,7 @@
 'use client'
 
 import { useChat } from '@ai-sdk/react'
-import { contextStatsOf, conversationTokensOf, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
+import { contextStatsOf, conversationTokensOf, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, REQUEST_ALREADY_ANSWERED, runUnderWay, sleep, turnOpenerId, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
 import type { ChatOnDataCallback, ChatOnErrorCallback, ChatOnFinishCallback, UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -272,28 +272,33 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
     // the reply would take the place of the last one this tab streamed. False when there is nothing to
     // replay anymore: the run ended meanwhile, or this chat left it.
     const questionShown = useCallback(
-        async (agentId: string, runId: string, { following, before, onEnded }: { following: () => boolean; before: UIMessage[]; onEnded: AttachOptions['onRun'] }): Promise<boolean> => {
+        async (agentId: string, runId: string, { run: found, following, before, onEnded }: { run: EngineRun | null; following: () => boolean; before: UIMessage[]; onEnded: AttachOptions['onRun'] }): Promise<boolean> => {
+            let known = found
             for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
                 const quick = attempt < QUESTION_QUICK_ATTEMPTS
                 if (attempt > 0) await sleep(questionRetryMs(attempt))
                 if (!following()) return false
+                // Said before the read: a question missing from it will not come.
+                const underWay = runUnderWay(known)
                 const read = await readHistoryOrNothing()
                 if (!following()) return false
                 const live = messagesRef.current
-                const asked = showsNewQuestion(live, read)
+                const asked = showsNewQuestion(live, read, known?.startedAt)
                 const replied = read.at(-1)?.role === 'assistant'
                 const answered = !asked && (userTurns(read) > userTurns(live) || (replied && live.at(-1)?.role === 'user'))
-                const last = attempt === QUESTION_ATTEMPTS - 1
+                const last = underWay || attempt === QUESTION_ATTEMPTS - 1
                 if (asked || answered || (last && historyCovers(live, read))) applyHistory(read)
                 if (asked) return true
                 // A reply this chat did not have when it attached is stored: the run is over, or about to be.
                 const over = replied && (before.at(-1)?.role !== 'assistant' || userTurns(read) > userTurns(before))
-                const run = quick && !over ? null : await readRun(agentId, runId)
+                const run = quick && !over && !underWay ? null : await readRun(agentId, runId)
                 if (!following()) return false
                 if (run && run.status !== 'running') {
                     onEnded?.(run)
                     return false
                 }
+                if (underWay && read.length > 0) return true
+                known = run ?? known
             }
             return true
         },
@@ -312,7 +317,9 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
             if (!mountedRef.current || !stillHere()) return
             onRun?.(run)
             const running = !run || run.status === 'running'
-            const replay = running && (!askedElsewhere || (await questionShown(agentId, runId, { following: () => mountedRef.current && stillHere() && !sending(), before, onEnded: onRun })))
+            // The failure of the turn before is over: another one is being answered.
+            if (running && askedElsewhere) setRunError(null)
+            const replay = running && (!askedElsewhere || (await questionShown(agentId, runId, { run, following: () => mountedRef.current && stillHere() && !sending(), before, onEnded: onRun })))
             if (replay) {
                 replayingRef.current = true
                 await resumeStream()

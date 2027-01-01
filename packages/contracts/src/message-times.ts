@@ -38,7 +38,7 @@ export function splitTurnsAtBreaks<M extends { id: string }>(turns: readonly Aut
 
 export type TimedMessage = { id: string; metadata?: unknown }
 
-export function messageCreatedAt(message: TimedMessage | undefined): string | undefined {
+export function messageCreatedAt(message: Partial<TimedMessage> | undefined): string | undefined {
     const createdAt = (message?.metadata as { createdAt?: unknown } | undefined)?.createdAt
     return typeof createdAt === 'string' ? createdAt : undefined
 }

@@ -10,12 +10,14 @@ import { sessionRows } from '@/hooks/useSessionRows'
 import { useCoworkerConversation } from './useCoworkerConversation'
 import { useCoworkerHistory } from './useCoworkerHistory'
 
-const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text', text }] }) as UIMessage
+const said = (id: string, role: 'user' | 'assistant', text: string, createdAt?: string) => ({ id, role, parts: [{ type: 'text', text }], ...(createdAt && { metadata: { createdAt } }) }) as UIMessage
+const BEFORE_THE_RUN = '2026-12-31T08:50:00.000Z'
+const DURING_THE_RUN = '2026-12-31T09:01:10.000Z'
 
 // The engine behind the conversation: what it stored, the run holding it, and the runs that ended.
-const engine = vi.hoisted(() => ({ stored: [] as unknown[], active: null as string | null, failures: 0, ended: new Set<string>() }))
+const engine = vi.hoisted(() => ({ stored: [] as unknown[], active: null as string | null, failures: 0, steps: 0, failed: null as string | null, ended: new Set<string>() }))
 
-vi.mock('@/app/api/_actions/agent.actions', () => ({ cancelRunAction: vi.fn(async () => true), getRunAction: vi.fn(async (_agentId: string, runId: string) => ({ status: engine.ended.has(runId) ? 'done' : 'running' })) }))
+vi.mock('@/app/api/_actions/agent.actions', () => ({ cancelRunAction: vi.fn(async () => true), getRunAction: vi.fn(async (_agentId: string, runId: string) => ({ status: runId === engine.failed ? 'error' : engine.ended.has(runId) ? 'done' : 'running', startedAt: '2026-12-31T09:00:00.000Z', stepCount: engine.steps })) }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ cancelSessionRunsAction: vi.fn(async () => true), finalizeSessionAction: vi.fn(async () => {}), fetchSessionActiveRun: async () => {
         if (engine.failures > 0) {
             engine.failures--
@@ -121,9 +123,12 @@ beforeEach(async () => {
     engine.stored = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
     engine.active = null
     engine.failures = 0
+    engine.steps = 0
+    engine.failed = null
     engine.ended = new Set()
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
         const runId = init?.method === 'POST' ? engine.active! : new URL(url, 'http://hub.test').searchParams.get('runId')!
+        if (init?.method !== 'POST' && runId === engine.failed) return new Response(null, { status: 204 })
         if (init?.method !== 'POST') resumed.push(runId)
         const body = new ReadableStream<Uint8Array>({ start: controller => void streams.set(runId, controller) })
         return new Response(body, { headers: { 'X-Session-Id': 'session-1', 'X-Run-Id': runId } })
@@ -234,10 +239,80 @@ describe('useCoworkerHistory on a run started from another device', () => {
     it('follows a run carried on without a question, after a bounded wait', async () => {
         await sendHere()
         await startElsewhere('run-resumed')
-        await wait(35_000)
+        await wait(125_000)
         await stream('run-resumed', 'Where I left off')
         expect(resumed).toEqual(['run-resumed'])
         expect(shown()).toEqual(['Hi', 'Hello', 'From here', 'Done here', 'Where I left off'])
+    })
+
+    it('follows a run carried on without a question as soon as it has taken a step', async () => {
+        await sendHere()
+        engine.steps = 1
+        await startElsewhere('run-resumed')
+        await stream('run-resumed', 'Where I left off')
+        expect(resumed).toEqual(['run-resumed'])
+        expect(shown()).toEqual(['Hi', 'Hello', 'From here', 'Done here', 'Where I left off'])
+    })
+
+    it('waits for its question while a long conversation is summarised first', async () => {
+        await sendHere()
+        await startElsewhere('run-phone')
+        await wait(78_000)
+        expect(resumed).toEqual([])
+        store(said('engine-u3', 'user', 'From the phone'))
+        await wait(3000)
+        await stream('run-phone', 'On it')
+        expect(shown()).toEqual(['Hi', 'Hello', 'From here', 'Done here', 'From the phone', 'On it'])
+    })
+
+    it('does not take a message left unanswered for its question', async () => {
+        engine.stored = [...engine.stored, said('engine-u2', 'user', 'Left unanswered', BEFORE_THE_RUN)]
+        await act(async () => root.unmount())
+        root = createRoot(document.createElement('div'))
+        await row(false)
+        await startElsewhere('run-phone')
+        await wait(70_000)
+        expect(resumed).toEqual([])
+        store(said('engine-u3', 'user', 'From the phone', DURING_THE_RUN))
+        await wait(3000)
+        await stream('run-phone', 'On it')
+        expect(shown()).toEqual(['Hi', 'Hello', 'Left unanswered', 'From the phone', 'On it'])
+    })
+
+    it('follows a run that carries the unanswered message on', async () => {
+        engine.stored = [...engine.stored, said('engine-u2', 'user', 'Left unanswered', BEFORE_THE_RUN)]
+        await act(async () => root.unmount())
+        root = createRoot(document.createElement('div'))
+        await row(false)
+        await startElsewhere('run-resumed')
+        await wait(5000)
+        expect(resumed).toEqual([])
+        engine.steps = 1
+        await wait(6000)
+        await stream('run-resumed', 'Where I left off')
+        expect(shown()).toEqual(['Hi', 'Hello', 'Left unanswered', 'Where I left off'])
+    })
+
+    it('follows it in a tab still showing the failure of its own turn', async () => {
+        engine.active = 'run-here'
+        await act(async () => void view.chat.send({ text: 'From here' }))
+        await row(true)
+        store(said('engine-u2', 'user', 'From here', BEFORE_THE_RUN))
+        emit('run-here', { type: 'error', errorText: 'model failed' })
+        engine.failed = 'run-here'
+        engine.active = null
+        await wait(5000)
+        await row(false)
+        expect(view.chat.runError).not.toBeNull()
+        await startElsewhere('run-phone')
+        await wait(5000)
+        expect(resumed).toEqual([])
+        expect(view.chat.runError).toBeNull()
+        store(said('engine-u3', 'user', 'From the phone', DURING_THE_RUN))
+        await wait(3000)
+        await stream('run-phone', 'On it')
+        expect(resumed).toEqual(['run-phone'])
+        expect(shown()).toEqual(['Hi', 'Hello', 'From here', 'From the phone', 'On it'])
     })
 
     it('shows the whole turn without a replay when it ended before its question was read', async () => {

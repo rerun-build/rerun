@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Tables } from '@/app/api/database.types'
 
-const engine = vi.hoisted(() => ({ stored: [] as unknown[], active: null as string | null, failures: 0, ended: new Set<string>(), reading: null as Promise<void> | null, naming: null as Promise<void> | null }))
+const engine = vi.hoisted(() => ({ stored: [] as unknown[], active: null as string | null, failures: 0, steps: 0, lastError: null as string | null, ended: new Set<string>(), reading: null as Promise<void> | null, naming: null as Promise<void> | null }))
 const gestures = vi.hoisted(() => ({ run: vi.fn() }))
 
 vi.mock('@/hooks/useRunReconnect', () => ({ useRunReconnect: () => false }))
@@ -17,7 +17,7 @@ vi.mock('@/components/foreman/foremanClientTools', () => ({ isForemanClientTool:
 vi.mock('@/app/api/_actions/agent.actions', () => ({
     getRunAction: async (_agentId: string, runId: string) => {
         await engine.naming
-        return { status: engine.ended.has(runId) ? 'done' : 'running' }
+        return { status: engine.ended.has(runId) ? 'done' : 'running', startedAt: '2026-12-31T09:00:00.000Z', stepCount: engine.steps }
     },
 }))
 vi.mock('@/app/api/_actions/session.actions', () => ({
@@ -36,7 +36,9 @@ const { useForemanChat } = await import('@/components/foreman/useForemanChat')
 const { useForemanStore } = await import('@/stores/foreman.store')
 const { sessionRows } = await import('@/hooks/useSessionRows')
 
-const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text', text }] }) as UIMessage
+const said = (id: string, role: 'user' | 'assistant', text: string, createdAt?: string) => ({ id, role, parts: [{ type: 'text', text }], ...(createdAt && { metadata: { createdAt } }) }) as UIMessage
+const BEFORE_THE_RUN = '2026-12-31T08:50:00.000Z'
+const DURING_THE_RUN = '2026-12-31T09:01:10.000Z'
 
 let root: Root
 const view = {} as { chat: ReturnType<typeof useForemanChat> }
@@ -97,6 +99,8 @@ beforeEach(async () => {
     engine.stored = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
     engine.active = null
     engine.failures = 0
+    engine.steps = 0
+    engine.lastError = null
     engine.ended = new Set()
     engine.reading = null
     engine.naming = null
@@ -112,7 +116,7 @@ beforeEach(async () => {
         await engine.reading
         const from = url.searchParams.get('from')
         const at = engine.stored.findIndex(message => (message as UIMessage).id === from)
-        return Response.json({ sessionId: 'thread-1', messages: engine.stored.slice(Math.max(at, 0)), olderCursor: null, from: at < 0 ? null : from, activeRunId: engine.active })
+        return Response.json({ sessionId: 'thread-1', messages: engine.stored.slice(Math.max(at, 0)), olderCursor: null, from: at < 0 ? null : from, activeRunId: engine.active, lastError: engine.lastError })
     })
     useForemanStore.setState({ surface: 'engine', open: true, generalId: 'general', sessionId: 'thread-1', draftId: null, engineRunId: null })
     root = createRoot(document.createElement('div'))
@@ -159,6 +163,35 @@ describe('useForemanChat on a run started from another device', () => {
         await wait(3000)
         await stream('run-phone', 'On it')
         expect(shown()).toEqual(['Hi', 'Hello', 'From here', 'Done here', 'From the phone', 'On it'])
+    })
+
+    it('waits for its question while a long conversation is summarised first, past a message left unanswered', async () => {
+        await act(async () => root.unmount())
+        store(said('engine-u2', 'user', 'Left unanswered', BEFORE_THE_RUN))
+        engine.lastError = 'model failed'
+        root = createRoot(document.createElement('div'))
+        await act(async () => root.render(createElement(Chat)))
+        await wait()
+        expect(view.chat.runError).toBe('model failed')
+
+        engine.active = 'run-phone'
+        await row('working')
+        await wait(78_000)
+        expect(resumed).toEqual([])
+        expect(view.chat.runError).toBeNull()
+        store(said('engine-u3', 'user', 'From the phone', DURING_THE_RUN))
+        await wait(3000)
+        await stream('run-phone', 'On it')
+        expect(shown()).toEqual(['Hi', 'Hello', 'Left unanswered', 'From the phone', 'On it'])
+        expect(view.chat.runError).toBeNull()
+    })
+
+    it('follows a run carried on without a question as soon as it has taken a step', async () => {
+        engine.active = 'run-resumed'
+        engine.steps = 1
+        await row('working')
+        await stream('run-resumed', 'Where I left off')
+        expect(resumed).toEqual(['run-resumed'])
     })
 
     it('lets go of a run that ended before its question was read, with the whole turn on screen', async () => {

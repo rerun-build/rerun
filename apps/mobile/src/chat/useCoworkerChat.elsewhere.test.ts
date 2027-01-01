@@ -14,7 +14,7 @@ jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_to
 
 let appStateListener: (state: AppStateStatus) => void = () => {}
 
-const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text' as const, text }] })
+const said = (id: string, role: 'user' | 'assistant', text: string, createdAt?: string) => ({ id, role, parts: [{ type: 'text' as const, text }], ...(createdAt && { metadata: { createdAt } }) })
 const BEFORE = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
 const QUESTION = said('engine-u2', 'user', 'From the desktop')
 const ANSWER = said('engine-a2', 'assistant', 'Done')
@@ -22,9 +22,9 @@ const ANSWER = said('engine-a2', 'assistant', 'Done')
 // A conversation open on the phone, at rest, which another device writes in.
 async function open() {
     const endpoints = fakeEndpoints(null)
-    const hub = { messages: BEFORE, updatedAt: 'v1', runId: null as string | null }
+    const hub = { messages: BEFORE, updatedAt: 'v1', runId: null as string | null, underWay: false }
     endpoints.messages = jest.fn(async () => ({ messages: hub.messages, etag: `"${hub.updatedAt}-${hub.messages.length}"`, updatedAt: hub.updatedAt }))
-    endpoints.activeRun = jest.fn(async () => ({ runId: hub.runId, lastError: null }))
+    endpoints.activeRun = jest.fn(async () => ({ runId: hub.runId, lastError: null, ...(hub.runId && { startedAt: '2026-12-31T09:00:00.000Z', underWay: hub.underWay }) }))
     const rendered = await renderHook(({ at }: { at: string }) => useCoworkerChat({ endpoints, initialSessionId: 's1', knownUpdatedAt: at }), { initialProps: { at: 'v1' } })
     await act(async () => {})
     jest.clearAllMocks()
@@ -102,7 +102,45 @@ describe('useCoworkerChat on a conversation on screen another device writes in',
         const { hub, listNames, wait } = await open()
         hub.runId = 'run-resumed'
         await listNames('v2')
-        await wait(35_000)
+        await wait(125_000)
+        expect(mockChat.resumeStream).toHaveBeenCalledTimes(1)
+    })
+
+    it('follows a run carried on without a question as soon as it is under way', async () => {
+        const { hub, listNames, wait } = await open()
+        hub.runId = 'run-resumed'
+        hub.underWay = true
+        await listNames('v2')
+        await wait(1_000)
+        expect(mockChat.resumeStream).toHaveBeenCalledTimes(1)
+    })
+
+    it('waits for its question while a long conversation is summarised first', async () => {
+        const { hub, listNames, wait } = await open()
+        hub.runId = 'run-desktop'
+        await listNames('v2')
+        await wait(78_000)
+        expect(mockChat.resumeStream).not.toHaveBeenCalled()
+
+        hub.messages = [...BEFORE, QUESTION]
+        await wait(3_000)
+        expect(mockChat.setMessages).toHaveBeenCalledWith([...BEFORE, QUESTION])
+        expect(mockChat.resumeStream).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not take a message left unanswered for its question', async () => {
+        const leftUnanswered = said('engine-u2', 'user', 'Left unanswered', '2026-12-31T08:50:00.000Z')
+        const { hub, listNames, wait } = await open()
+        hub.messages = [...BEFORE, leftUnanswered]
+        hub.runId = 'run-desktop'
+        await listNames('v2')
+        await wait(70_000)
+        expect(mockChat.resumeStream).not.toHaveBeenCalled()
+
+        const question = said('engine-u3', 'user', 'From the desktop', '2026-12-31T09:01:10.000Z')
+        hub.messages = [...BEFORE, leftUnanswered, question]
+        await wait(3_000)
+        expect(mockChat.setMessages).toHaveBeenCalledWith([...BEFORE, leftUnanswered, question])
         expect(mockChat.resumeStream).toHaveBeenCalledTimes(1)
     })
 
@@ -126,7 +164,7 @@ describe('useCoworkerChat on a conversation on screen another device writes in',
         await chat.listNames('v2')
         await leave(chat)
         chat.hub.messages = [...BEFORE, QUESTION]
-        await chat.wait(35_000)
+        await chat.wait(125_000)
         expect(mockChat.resumeStream).not.toHaveBeenCalled()
     })
 

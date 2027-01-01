@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
+import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, QUESTION_ATTEMPTS, QUESTION_QUICK_ATTEMPTS, questionRetryMs, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, withoutSpending, writtenBefore, type UsageSeed } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -180,12 +180,16 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             if (!runId || (elsewhere && runId === runRef.current)) return
             runRef.current = runId
             setRunStartedAt(Date.now())
-            if (messages.at(-1)?.role !== 'assistant') return resumeStream()
+            const askedIn = (transcript: typeof messages) => transcript.at(-1)?.role === 'user' && !writtenBefore(transcript.at(-1), run?.startedAt)
+            if (messages.length === 0 || askedIn(messages)) return resumeStream()
 
-            // The transcript ends on the turn before: replayed now, the reply would show without its question.
+            // The transcript ends on the turn before, or on a message a failed turn left unanswered: replayed now,
+            // the reply would show without its question.
             const ticket = ++questionTicket.current
             const givenUp = () => questionTicket.current !== ticket || streaming()
             setAwaitedQuestions(count => count + 1)
+            // Said before the transcript is read again: a question missing from it will not come.
+            let underWay = run?.underWay === true
             try {
                 for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
                     const quick = attempt < QUESTION_QUICK_ATTEMPTS
@@ -195,13 +199,15 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
                     if (givenUp()) return
                     if (again) {
                         taken(again)
-                        if (show(again).at(-1)?.role === 'user') break
+                        if (askedIn(show(again))) break
                     }
                     if (now && now.runId !== runId) {
                         newerRunRef.current = now.runId !== null
                         setReplayedError(now.lastError ?? null)
                         return
                     }
+                    if (again && underWay) break
+                    underWay ||= now?.underWay === true
                 }
                 await resumeStream()
             } finally {

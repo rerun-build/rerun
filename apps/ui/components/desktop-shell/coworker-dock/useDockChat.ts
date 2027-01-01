@@ -1,7 +1,7 @@
 'use client'
 
 import { track } from '@rerun/analytics/client'
-import { QUESTION_ATTEMPTS, questionRetryMs, sleep, withoutLastTurn } from '@rerun/contracts'
+import { QUESTION_ATTEMPTS, questionRetryMs, sleep, withoutLastTurn, writtenBefore } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -9,6 +9,7 @@ import { listDockChatsAction } from '@/app/api/_actions/dock-chat.actions'
 import type { DockChat } from '@/app/api/_services/dock-chat.service'
 import { useAgentModel } from '@/hooks/useAgentModel'
 import { useEngineConversation, type EngineConversationTransport } from '@/hooks/useEngineConversation'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
 import { randomUuid } from '@/lib/random-uuid'
@@ -143,14 +144,19 @@ export function useDockChat(entryId: string, revision: string) {
             const ticket = opening.current
             const sent = sending.current
             const read = ++reading.current
+            // Said before the transcript is read again: a question missing from it will not come.
+            let underWay = false
             for (let attempt = 0; attempt < QUESTION_ATTEMPTS; attempt++) {
                 if (attempt > 0) await sleep(questionRetryMs(attempt))
                 if (reading.current !== read) return
                 const loaded = await loadDockChat(entryId, sessionId)
+                const run = loaded.activeRunId ? await readBootPartFor('sessionRunState', sessionId).catch(() => null) : null
                 if (opening.current !== ticket || sending.current !== sent || reading.current !== read) return
                 // A read that fails during the wait leaves the conversation as it is on screen.
                 if (attempt > 0 && loaded.messages.length === 0) continue
-                const unasked = !!loaded.activeRunId && loaded.messages.at(-1)?.role === 'assistant' && attempt < QUESTION_ATTEMPTS - 1
+                const last = loaded.messages.at(-1)
+                const unasked = !!loaded.activeRunId && (last?.role === 'assistant' || writtenBefore(last, run?.startedAt)) && !underWay && attempt < QUESTION_ATTEMPTS - 1
+                underWay = run?.underWay === true
                 setLoading(false)
                 setAwaitingQuestion(unasked)
                 setMessages(loaded.activeRunId && !unasked ? beforeRunningReply(loaded.messages) : loaded.messages)

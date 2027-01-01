@@ -142,6 +142,12 @@ describe('showsNewQuestion', () => {
         expect(showsNewQuestion([], [user])).toBe(true)
     })
 
+    it('leaves a message older than the run, left unanswered by a turn that failed', () => {
+        const leftUnanswered = { ...user, id: 'u2', metadata: { createdAt: '2026-12-31T08:50:00.000Z' } }
+        expect(showsNewQuestion([user], [leftUnanswered], '2026-12-31T09:00:00.000Z')).toBe(false)
+        expect(showsNewQuestion([user], [leftUnanswered], '2026-12-31T08:49:58.000Z')).toBe(true)
+    })
+
     it('leaves a question whose answer is only on screen yet', () => {
         expect(showsNewQuestion([user, assistant], [user])).toBe(false)
     })
