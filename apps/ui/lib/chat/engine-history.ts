@@ -5,7 +5,7 @@ import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { encodePeaks } from '@/lib/voice/peaks'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { hitlKindOf } from '@/lib/chat-hitl'
-import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, unwrapToolOutputEnvelope, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type MessageReaction, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
+import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, REACT_TOOL, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, unwrapToolOutputEnvelope, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type MessageReaction, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 type TextPart = { type: 'text'; text: string }
@@ -236,11 +236,15 @@ export function toApiMessages(messages: HistoryMessage[]): ConversationMessage[]
 // Up to iOS 84 and Android 47, the app reads the computer card at `output.card` without unwrapping the history's envelope (RER-1483).
 const outputForApp = (toolName: string, output: unknown): unknown => (hitlKindOf(toolName) === 'computer' ? unwrapToolOutputEnvelope(output) : output)
 
+const isReactionCall = (part: UIMessagePart): boolean => 'toolName' in part && stripBridgePrefix(part.toolName) === REACT_TOOL
+
+// A reaction goes with the message it was set on: an app that does not know its call would draw it as a step.
+// A turn of nothing else keeps its message, empty, or the conversation would read as left without an answer.
 function assistantMessageForApi(message: HistoryMessage): ConversationMessage {
     return {
         id: message.id,
         role: 'assistant',
-        parts: message.parts.map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, outputForApp(part.toolName, part.output)) } : part)),
+        parts: message.parts.filter(part => !isReactionCall(part)).map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, outputForApp(part.toolName, part.output)) } : part)),
         ...(message.metadata?.createdAt && { metadata: { createdAt: message.metadata.createdAt } }),
     }
 }

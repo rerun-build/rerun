@@ -234,6 +234,15 @@ describe('a card and the message written after it', () => {
         ])
     })
 
+    // An app that does not know the call would draw it as a step, and a transcript that ends on the person
+    // reads as left without an answer.
+    it('sends the apps no reaction call, and an empty message for a turn of nothing else', () => {
+        const reaction = { type: 'tool-call', toolCallId: 'r1', toolName: 'mcp__rerun__react_to_message', input: { emoji: '👍' } }
+        const history = transformEngineMessages([assistant('a1', [reaction], 1), assistant('a2', [{ type: 'text', text: 'On it.' }, { ...reaction, toolCallId: 'r2' }], 2)])
+        expect(history[0].parts).toHaveLength(1)
+        expect(toApiMessages(history).map(message => message.parts)).toEqual([[], [{ type: 'text', text: 'On it.' }]])
+    })
+
     it('keeps the steps of a turn apart when no card is involved', () => {
         const read = { type: 'tool-call', toolCallId: 'c1', toolName: 'fs_read', input: {} }
         const messages = transformEngineMessages([assistant('a1', [read], 1), assistant('a2', [{ type: 'text', text: 'Done.' }], 2), assistant('a3', [{ type: 'text', text: 'One more thing.' }], 3)])

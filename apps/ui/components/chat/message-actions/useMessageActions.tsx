@@ -146,8 +146,8 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             const at = resolved ? resolved.list.findIndex(message => message.id === resolved.id) : -1
             const engineId = resolved ? engineMessageIdOf(resolved.id) : null
             if (!resolved || at < 0 || !engineId) return void toast.error(t('notReady'))
-            // The engine writes the message again under a new row: the id of the old one must not stay on it.
-            const original = resolved.list[at]
+            // The engine writes the message again under a new row: neither the id of the old one nor its reactions stay on it.
+            const original = withReactions(resolved.list[at], [])
             const kept = { ...original, id: generateId(), ...(text !== undefined && { parts: [{ type: 'text' as const, text }] }) }
             setMessages([...resolved.list.slice(0, at), kept])
             setSelectedId(null)

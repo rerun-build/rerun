@@ -72,7 +72,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, parseThreadNote, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, shownTaskOf, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, stoppedTaskOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, isReactionAlone, isUndrawnTool, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, parseThreadNote, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, shownTaskOf, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, stoppedTaskOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
@@ -267,6 +267,7 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
     const renderAssistantSteps = (): AssistantStep[] => {
         const lastPart = message.parts.length - 1
         const firstText = message.parts.findIndex(part => part.type === 'text' && !!part.text)
+        const withoutThoughts = !isActive && isReactionAlone(message.parts)
         const classify = (part: (typeof message.parts)[number], i: number): RenderStep => {
             const gkey = `${message.id}-${i}`
             if (part.type === 'text') {
@@ -275,6 +276,7 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                 return { kind: 'text', key: gkey, markdown: part.text, streaming, node: <MessageBubbles agentId={agentId} isAnimating={streaming} createdAt={i === firstText ? createdAt : undefined}>{part.text}</MessageBubbles> }
             }
             if (part.type === 'reasoning') {
+                if (withoutThoughts) return null
                 const rp = part as { text: string }
                 const streaming = isActive && i === lastPart
                 if (!rp.text && !streaming) return null
@@ -312,8 +314,9 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                 if (custom === null) return null
                 if (isValidElement(custom) && custom.type === UnderText) return { kind: 'under-text', key, node: custom }
                 if (custom !== undefined) return { kind: 'standalone', key, node: custom }
-                // Drawn as chips under the whole message, wherever the call sits among the parts.
-                if (toolName === QUICK_REPLIES_TOOL) return null
+                // The quick replies are chips under the whole message, wherever the call sits among the parts, and a
+                // reaction is a chip under the message it was set on.
+                if (isUndrawnTool(toolName)) return null
                 // A setup block still waiting is pinned above the composer, and once answered the
                 // user's reply draws a receipt that says what was asked: the step adds nothing
                 // either way. A failed call keeps its step, which is where the error shows.
