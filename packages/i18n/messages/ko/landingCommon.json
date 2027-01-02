@@ -1,6 +1,6 @@
 {
     "site": {
-        "title": "Rerun: 어떤 AI 모델로도 일하는 비즈니스 AI 에이전트",
+        "title": "Rerun - 어떤 AI 모델로도 일하는 비즈니스 AI 에이전트",
         "description": "영업, 지원, 마케팅, 관리를 맡을 AI 동료 팀. 노트북을 닫아도 ChatGPT나 Claude 요금제로 하루 종일 일해요. {trialDays}일 체험은 {free}."
     },
     "nav": {

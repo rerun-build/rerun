@@ -1,6 +1,6 @@
 {
     "site": {
-        "title": "Rerun：あらゆるAIモデルで動く、ビジネス向けAIエージェント",
+        "title": "Rerun - あらゆるAIモデルで動く、ビジネス向けAIエージェント",
         "description": "営業、サポート、マーケティング、事務を担うAIコワーカーのチーム。ノートPCを閉じても、ChatGPTやClaudeのプランで一日中働きます。{trialDays}日間のトライアルが{free}。"
     },
     "nav": {
