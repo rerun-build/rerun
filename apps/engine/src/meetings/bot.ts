@@ -1,7 +1,7 @@
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, rename, rm } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { mkdir, readdir, rename, rm } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { promisify } from 'node:util'
 import { env } from '../config/env.js'
@@ -9,6 +9,7 @@ import { meetScreensDir, meetToolsDir } from '../config/paths.js'
 import { canSudo, hasCommand, isRoot } from '../cli/commands/exec.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
+import { removeOtherVersions } from '../lib/tool-versions.js'
 import { HUB_ROUTES, hubBaseUrl, hubLinked } from '../runtime/hub-fetch.js'
 import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
 import { displayEnv, holdDisplay } from '../tools/virtual-display.js'
@@ -18,7 +19,7 @@ import { meetBotEventSchema, type MeetBotEvent } from './events.js'
 // Vexa's meeting bot: one process per call, on a screen of its own, that writes what happens in the call
 // on its stdout and takes what to write in the call chat on its stdin. The engine installs it the first
 // time a coworker is sent into a call, at the version pinned here, with the Chromium it runs on.
-const MEET_VERSION = '0.1.0'
+export const MEET_VERSION = '0.2.0'
 const MEET_PACKAGE = 'rerun-meet'
 
 // A developer's checkout or a test's fake bot, run instead of the pinned install.
@@ -37,15 +38,27 @@ let installing: Promise<string> | null = null
 
 const installedEntry = (dir: string) => resolve(dir, 'node_modules', MEET_PACKAGE, 'dist', 'cli.js')
 const browsersDir = (dir: string) => resolve(dir, 'browsers')
+const isInstalled = (dir: string): boolean => existsSync(installedEntry(dir)) && existsSync(browsersDir(dir))
 
 // The bot's entry point, installed first when it is not yet. Concurrent calls share one install.
 function ensureMeetInstalled(): Promise<string> {
     const configured = configuredBot()
     if (configured) return Promise.resolve(configured)
     const dir = meetToolsDir(MEET_VERSION)
-    if (existsSync(installedEntry(dir)) && existsSync(browsersDir(dir))) return Promise.resolve(installedEntry(dir))
+    if (isInstalled(dir)) return Promise.resolve(installedEntry(dir))
     installing ??= install(dir).finally(() => (installing = null))
     return installing
+}
+
+// What the boot does, so that no call waits for a new pin to download: a machine that has a bot moves to
+// the pin, one that never sat in a call stays without it.
+export async function updateInstalledMeet(): Promise<'absent' | 'current' | 'updated'> {
+    const dir = meetToolsDir(MEET_VERSION)
+    if (configuredBot() || isInstalled(dir)) return 'current'
+    const versions = (await readdir(dirname(dir)).catch(() => [])).filter(entry => !entry.includes('.staging-'))
+    if (versions.length === 0) return 'absent'
+    await ensureMeetInstalled()
+    return 'updated'
 }
 
 async function install(dir: string): Promise<string> {
@@ -54,11 +67,17 @@ async function install(dir: string): Promise<string> {
     await mkdir(staging, { recursive: true })
     const quiet = { env: childProcessEnv({}, { PLAYWRIGHT_BROWSERS_PATH: browsersDir(staging) }), timeout: INSTALL_TIMEOUT_MS, maxBuffer: 16 * 1024 * 1024 }
     logger.info({ version: MEET_VERSION }, 'installing the meeting bot')
-    await run('npm', ['install', '--prefix', staging, '--no-audit', '--no-fund', '--loglevel=error', `${MEET_PACKAGE}@${MEET_VERSION}`], quiet)
-    await run(process.execPath, [resolve(staging, 'node_modules', 'playwright', 'cli.js'), 'install', 'chromium'], quiet)
-    await installClipboard()
-    await rm(dir, { recursive: true, force: true })
-    await rename(staging, dir)
+    try {
+        await run('npm', ['install', '--prefix', staging, '--no-audit', '--no-fund', '--loglevel=error', `${MEET_PACKAGE}@${MEET_VERSION}`], quiet)
+        await run(process.execPath, [resolve(staging, 'node_modules', 'playwright', 'cli.js'), 'install', 'chromium'], quiet)
+        await installClipboard()
+        await rm(dir, { recursive: true, force: true })
+        await rename(staging, dir)
+    } catch (error) {
+        await rm(staging, { recursive: true, force: true })
+        throw error
+    }
+    await removeOtherVersions(dir).catch(err => logger.warn({ err }, 'an older meeting bot not removed'))
     return installedEntry(dir)
 }
 

@@ -1,5 +1,5 @@
 import { rm } from 'node:fs/promises'
-import { isMeetingOngoing, JOINABLE_MEETING_PROVIDERS, MEETING_MACHINE_SIZE, meetingProviderOf, type Meeting, type MeetingFailure, type MeetingRecap } from '@rerun/contracts'
+import { isMeetingOngoing, MEETING_MACHINE_SIZE, meetingProviderOf, type Meeting, type MeetingFailure, type MeetingRecap } from '@rerun/contracts'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { meetScreensRoot } from '../config/paths.js'
 import { getAgent } from '../agents/registry.js'
@@ -15,7 +15,7 @@ import { meetingSlots } from './slots.js'
 import { appendTranscript, startTranscript, transcriptPathOf } from './transcript.js'
 import { wakeOnEnd, wakeOnHeard, type MeetingWakeDeps } from './wake.js'
 
-export type MeetingRefusal = 'invalidLink' | 'unsupported' | 'unavailable' | 'notFound' | 'busy' | 'machineBusy' | 'over' | 'notEnded'
+export type MeetingRefusal = 'invalidLink' | 'unavailable' | 'notFound' | 'busy' | 'machineBusy' | 'over' | 'notEnded'
 
 export type MeetingOutcome<T> = { ok: true; value: T } | { ok: false; refusal: MeetingRefusal } | { ok: false; needsMachine: typeof MEETING_MACHINE_SIZE }
 
@@ -65,7 +65,6 @@ export async function joinMeeting(agent: LoadedAgent, sessionId: string, params:
     const url = params.url.trim()
     const provider = meetingProviderOf(url)
     if (!provider) return { ok: false, refusal: 'invalidLink' }
-    if (!JOINABLE_MEETING_PROVIDERS.includes(provider)) return { ok: false, refusal: 'unsupported' }
     const ongoing = await ongoingMeetings(agent.id)
     const same = ongoing.find(meeting => meeting.url === url)
     if (same) return { ok: true, value: same }

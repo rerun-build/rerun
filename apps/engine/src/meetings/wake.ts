@@ -21,9 +21,9 @@ export type MeetingWakeDeps = ConversationWait & { start?: typeof startHeadlessR
 
 const FAILURE_WORDS: Record<MeetingFailure, string> = {
     invalidLink: 'the link does not open a call',
-    denied: 'nobody let you in (the host refused, or left you in the waiting room until it gave up)',
+    denied: 'nobody let you in (the host refused, left you in the waiting room, or never started the call)',
     removed: 'someone removed you from the call',
-    unavailable: 'the call could not be reached from this machine (Google may have refused the guest, or the bot stopped)',
+    unavailable: 'the call could not be reached from this machine (the service may have refused the guest, or the bot stopped)',
     cancelled: 'the workspace machine was made smaller and no longer runs calls: calls need a Medium machine or larger',
     busy: 'you were already in another call when it started, and you sit in one call at a time',
 }
@@ -73,20 +73,20 @@ function heardReport(meeting: MeetingRow, heard: Heard[], tail: string): string 
         `You are in the call "${meeting.title}" (meeting ${meeting.id}). Someone spoke to you there:`,
         said,
         tail ? `The last lines of the call:\n${tail}` : '',
-        'Answer in the call chat with meeting_chat_send when you can help: an answer, a figure, a file or a fact you find with your tools. Keep it short and plain, the call chat shows plain text. When it was not for you or you have nothing useful to add, write nothing in the call. Do not write a message here either: the person sees the call on its card.',
+        'Answer in the call chat with meeting_chat_send (`meetingId`, `text`) when you can help: an answer, a figure, a file or a fact you find with your tools. Keep it short and plain, the call chat shows plain text. When it was not for you or you have nothing useful to add, write nothing in the call. Do not write a message here either: the person sees the call on its card.',
     ]
         .filter(Boolean)
         .join('\n\n')
 }
 
 export function endReport(meeting: MeetingRow): string {
-    if (meeting.state === 'failed') {
+    if (meeting.state === 'failed' && !meeting.liveAt) {
         const why = meeting.failure ? FAILURE_WORDS[meeting.failure] : 'the call could not be reached'
         return `You could not join the call "${meeting.title}": ${why}. Tell the person in one short line, and what they can do (send another link, let you in, try again from the card).`
     }
     const minutes = meeting.liveAt && meeting.endedAt ? Math.max(1, Math.round((Date.parse(meeting.endedAt) - Date.parse(meeting.liveAt)) / 60_000)) : null
     return [
-        `The call "${meeting.title}" (meeting ${meeting.id}) is over${minutes ? ` after ${minutes} min` : ''}. You have left it.`,
+        `The call "${meeting.title}" (meeting ${meeting.id}) is over${minutes ? ` after ${minutes} min` : ''}. ${meeting.failure === 'removed' ? 'Someone removed you from it: tell the person.' : 'You have left it.'}`,
         meeting.transcriptPath ? `What was said and written there is in your file ${meeting.transcriptPath}: read it.` : 'Nothing was transcribed.',
         'Write a short summary and the actions agreed, each with who does it, and record them with meeting_recap: the meeting card shows them. Then do the follow-up the person asked for when sending you (an email to the attendees, tasks, a note in a file), with your usual tools. Finish with a few lines here for the person.',
     ].join('\n\n')

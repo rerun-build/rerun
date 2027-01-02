@@ -9,8 +9,8 @@ const MEETING_PROVIDERS = ['meet', 'zoom', 'teams'] as const
 export const meetingProviderSchema = z.enum(MEETING_PROVIDERS)
 export type MeetingProvider = z.infer<typeof meetingProviderSchema>
 
-// The calls a coworker can sit in today. Zoom lets a bot in only through its Meeting SDK.
-export const JOINABLE_MEETING_PROVIDERS: readonly MeetingProvider[] = ['meet']
+// The calls a coworker can sit in today, in the order the app and the site name them.
+export const JOINABLE_MEETING_PROVIDERS: readonly MeetingProvider[] = ['meet', 'teams', 'zoom']
 
 const MEETING_STATES = ['joining', 'waiting', 'live', 'ended', 'failed'] as const
 export const meetingStateSchema = z.enum(MEETING_STATES)
@@ -81,17 +81,22 @@ const VIDEO_HOSTS: Record<MeetingProvider, RegExp> = {
     teams: /^teams\.microsoft\.com$|^teams\.live\.com$|(^|\.)teams\.microsoft\.us$/,
 }
 
+// The bot opens a Zoom call from its number only: a personal room (`/my/…`) or another page of zoom.us is no call.
+const ZOOM_MEETING_PATH = /\/(?:j|wc(?:\/join)?)\/\d+/
+
 // The provider of a call link, or null for a link that opens no call a coworker can join.
 export function meetingProviderOf(url: string): MeetingProvider | null {
-    let host: string
+    let parsed: URL
     try {
-        const parsed = new URL(url)
-        if (parsed.protocol !== 'https:') return null
-        host = parsed.hostname.toLowerCase()
+        parsed = new URL(url)
     } catch {
         return null
     }
-    return MEETING_PROVIDERS.find(provider => VIDEO_HOSTS[provider].test(host)) ?? null
+    if (parsed.protocol !== 'https:') return null
+    const host = parsed.hostname.toLowerCase()
+    const provider = MEETING_PROVIDERS.find(candidate => VIDEO_HOSTS[candidate].test(host)) ?? null
+    if (provider === 'zoom' && !ZOOM_MEETING_PATH.test(parsed.pathname)) return null
+    return provider
 }
 
 // How many calls the workspace's machine may sit in at once, all its coworkers together. `null`: no

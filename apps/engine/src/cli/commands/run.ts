@@ -37,7 +37,7 @@ import { clearAbandonedAgySignIns, closeAgySignIns } from '../../connections/agy
 import { clearAbandonedKimiSignIns, closeKimiSignIns } from '../../connections/kimi-sign-in.js'
 import { stopAllAcpHosts } from '../../agents/acp/cli-host.js'
 import { closeAllCalls } from '../../runtime/call/call-session.js'
-import { stopAllMeetBots } from '../../meetings/bot.js'
+import { MEET_VERSION, stopAllMeetBots, updateInstalledMeet } from '../../meetings/bot.js'
 import { resumeMeetings, stopMeetingPlans } from '../../meetings/service.js'
 import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
@@ -133,6 +133,10 @@ export async function runCommand(): Promise<void> {
     void updateInstalledKimi().then(
         outcome => outcome === 'updated' && logger.info({ kimi: KIMI_VERSION }, 'kimi CLI moved to its pin'),
         err => logger.warn({ err, kimi: KIMI_VERSION }, 'kimi CLI not moved to its pin'),
+    )
+    void updateInstalledMeet().then(
+        outcome => outcome === 'updated' && logger.info({ meet: MEET_VERSION }, 'meeting bot moved to its pin'),
+        err => logger.warn({ err, meet: MEET_VERSION }, 'meeting bot not moved to its pin'),
     )
     // Before the scheduler: a routine whose script is still out on its computer is not started beside it.
     if (remoteComputersEnabled()) {

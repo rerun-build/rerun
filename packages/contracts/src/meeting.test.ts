@@ -13,6 +13,15 @@ describe('meetingProviderOf', () => {
         expect(meetingProviderOf('https://notzoom.us/j/1')).toBeNull()
         expect(meetingProviderOf('not a link')).toBeNull()
     })
+
+    it('knows a Zoom call by its number only', () => {
+        expect(meetingProviderOf('https://app.zoom.us/wc/8312345678/join?pwd=x')).toBe('zoom')
+        expect(meetingProviderOf('https://app.zoom.us/wc/join/8312345678')).toBe('zoom')
+        expect(meetingProviderOf('https://zoomgov.com/j/1612345678')).toBe('zoom')
+        expect(meetingProviderOf('https://zoom.us/my/ava.martin')).toBeNull()
+        expect(meetingProviderOf('https://us05web.zoom.us/s/8312345678')).toBeNull()
+        expect(meetingProviderOf('https://zoom.us/pricing')).toBeNull()
+    })
 })
 
 describe('startedMeetingOf', () => {

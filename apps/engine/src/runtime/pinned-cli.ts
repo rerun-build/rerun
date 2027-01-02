@@ -8,6 +8,7 @@ import type { ReadableStream as WebReadableStream } from 'node:stream/web'
 import { x as untar } from 'tar'
 import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { removeOtherVersions } from '../lib/tool-versions.js'
 
 // A vendor CLI a box downloads on demand, at the version an engine release pins (Antigravity, Kimi
 // Code): one folder per version under the data dir's `tools/`, which the backups leave out.
@@ -74,13 +75,6 @@ export function pinnedCli(spec: PinnedCliSpec): PinnedCli {
         await pipeline(Readable.fromWeb(response.body as WebReadableStream<Uint8Array>), createWriteStream(target, { mode: 0o600 }))
     }
 
-    // Older pins left on disk would add hundreds of megabytes each.
-    async function removeOtherVersions(): Promise<void> {
-        for (const entry of await readdir(versionsRoot()).catch(() => [])) {
-            if (entry !== spec.version) await rm(join(versionsRoot(), entry), { recursive: true, force: true })
-        }
-    }
-
     async function install(): Promise<string> {
         const asset = spec.asset()
         if (!asset) throw spec.unavailable(`${spec.name} publishes no CLI for ${process.platform} ${process.arch}`)
@@ -109,7 +103,7 @@ export function pinnedCli(spec: PinnedCliSpec): PinnedCli {
             await rm(staging, { recursive: true, force: true })
             throw error
         }
-        await removeOtherVersions()
+        await removeOtherVersions(target)
         return installedPath()
     }
 

@@ -22,6 +22,10 @@ export type MeetingUpdate =
 
 const DENIED = new Set(['awaiting_admission_rejected', 'awaiting_admission_timeout'])
 
+// Google turned the guest away by itself: the host never saw a request. The bot gives it the reason of a
+// host's refusal, only its detail tells them apart.
+const REFUSED_BY_GOOGLE = 'google_meet_join_refused'
+
 // Null for what changes nothing in the meeting: a draft of a sentence still being said, a withdrawn
 // draft, the outcome of a chat line, or a state the card does not show.
 export function updateOf(event: MeetBotEvent): MeetingUpdate | null {
@@ -42,6 +46,7 @@ function stateOf(event: Extract<MeetBotEvent, { type: 'state' }>): MeetingUpdate
     if (event.status === 'awaiting_admission') return { ...base, state: 'waiting' }
     if (event.status === 'active') return { ...base, state: 'live' }
     if (event.reason === 'evicted') return { ...base, state: 'failed', failure: 'removed' }
+    if (event.detail?.startsWith(REFUSED_BY_GOOGLE)) return { ...base, state: 'failed', failure: 'unavailable' }
     if (event.reason && DENIED.has(event.reason)) return { ...base, state: 'failed', failure: 'denied' }
     // Asked to leave, wherever it stood: the waiting room included.
     if (event.reason === 'stopped') return { ...base, state: 'ended' }
