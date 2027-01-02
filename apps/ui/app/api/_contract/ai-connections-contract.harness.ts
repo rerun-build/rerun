@@ -119,8 +119,6 @@ export const codexApproved = { [CODEX_OAUTH.devicePollUrl]: () => Response.json(
 export function resetAiConnectionsContract(): void {
     vi.clearAllMocks()
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'contract-secret')
-    vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-    vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '50')
     openDatabase()
     engine.listConnections.mockResolvedValue({ connections: [claude, opencode, custom, rerun], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
     engine.supportsOpencode.mockResolvedValue(true)

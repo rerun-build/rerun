@@ -145,14 +145,14 @@ describe('GET /api/v1/ai-connections', () => {
         expect(view.connections[0]).toMatchObject({ kind: 'included', status: 'connected', isDefault: true, summary: "20% of this month's credits used" })
         const opus = view.connections[1].models.find((model: { id: string }) => model.id === 'claude-opus-5-5')
         expect(opus).toMatchObject({ enabled: true, locked: false })
-        expect(view.addable.map((entry: { provider: string }) => entry.provider)).toEqual(['claude', 'codex', 'anthropic', 'openai', 'google', 'openrouter'])
+        expect(view.addable.map((entry: { provider: string }) => entry.provider)).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter'])
         expect(view.addable[0]).toMatchObject({ kind: 'plan', suggestedName: 'Claude 2', guide: null })
-        expect(view.addable[2].guide).toMatchObject({ title: 'How to get your Anthropic key' })
+        expect(view.addable[3].guide).toMatchObject({ title: 'How to get your Anthropic key' })
     })
 
     it.each([
-        ['lifetime_restricted', ['codex', 'anthropic', 'openai', 'google', 'openrouter']],
-        ['lifetime', ['claude', 'codex', 'anthropic', 'openai', 'google', 'openrouter']],
+        ['lifetime_restricted', ['codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter']],
+        ['lifetime', ['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter']],
     ])('offers the Claude plan to a workspace on the %s plan only when it allows it', async (plan, providers) => {
         const onPlan = workspace as typeof workspace & { plan?: string }
         onPlan.plan = plan
@@ -179,15 +179,12 @@ describe('GET /api/v1/ai-connections', () => {
 })
 
 describe('OpenCode', () => {
-    const opencode = connection({ id: 'cnx-oc', name: 'OpenCode', provider: 'opencode', models: ['go/deepseek-v4-pro'] })
-    const addable = async (headers: Record<string, string> = {}) => ((await (await send(list.GET, 'GET', '', undefined, {}, headers)).json()) as { addable: { provider: string }[] }).addable.map(entry => entry.provider)
-    const iosBuild = (build: number) => ({ 'x-rerun-client': `ios/1.4.0 (${build})` })
+    const addable = async () => ((await (await send(list.GET, 'GET')).json()) as { addable: { provider: string }[] }).addable.map(entry => entry.provider)
 
     it('is offered only on a machine whose engine runs it', async () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        expect(await addable(iosBuild(40))).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter'])
+        expect(await addable()).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter'])
         engine.supportsOpencode.mockResolvedValue(false)
-        expect(await addable(iosBuild(40))).not.toContain('opencode')
+        expect(await addable()).not.toContain('opencode')
     })
 
     it('refuses to create one on an engine that predates it', async () => {
@@ -198,37 +195,21 @@ describe('OpenCode', () => {
         expect(await (await create()).json()).toEqual({ connectionId: 'cnx-new' })
         expect(engine.createConnection).toHaveBeenLastCalledWith(conn, expect.objectContaining({ provider: 'opencode', keys: { OPENCODE_API_KEY: 'oc_sk_key' }, models: expect.arrayContaining(['go/deepseek-v4-pro']) }))
     })
-
-    // An iOS build that predates OpenCode parses the provider strictly and would drop the whole list.
-    it('stays out of the list an older iOS build reads, or one that sends no header', async () => {
-        engine.listConnections.mockResolvedValue({ connections: [rerun, opencode], default: { connectionId: 'cnx-oc', model: 'go/deepseek-v4-pro' } })
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        const ids = async (headers: Record<string, string>) => ((await (await send(list.GET, 'GET', '', undefined, {}, headers)).json()) as { connections: { id: string }[] }).connections.map(entry => entry.id)
-        expect(await ids({})).toEqual(['rerun'])
-        expect(await ids(iosBuild(39))).toEqual(['rerun'])
-        expect(await addable(iosBuild(39))).not.toContain('opencode')
-        expect(await ids(iosBuild(40))).toEqual(['rerun', 'cnx-oc'])
-    })
 })
 
 describe('custom endpoints', () => {
-    const addable = async (headers: Record<string, string> = {}) => ((await (await send(list.GET, 'GET', '', undefined, {}, headers)).json()) as { addable: { provider: string }[] }).addable.map(entry => entry.provider)
+    const addable = async () => ((await (await send(list.GET, 'GET')).json()) as { addable: { provider: string }[] }).addable.map(entry => entry.provider)
     const create = (body: object) => send(list.POST, 'POST', '', { provider: 'custom', ...body })
 
-    it('are offered last among the API keys, only on a machine whose engine runs them, and to an iOS build that knows them', async () => {
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '50')
-        const current = { 'x-rerun-client': 'ios/1.5.0 (50)' }
-        expect(await addable(current)).not.toContain('custom')
+    it('are offered last among the API keys, only on a machine whose engine runs them', async () => {
+        expect(await addable()).not.toContain('custom')
         engine.supportsCustomProvider.mockResolvedValue(true)
-        expect(await addable(current)).toEqual(['claude', 'codex', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
-        expect(await addable({ 'x-rerun-client': 'ios/1.4.0 (49)' })).not.toContain('custom')
+        expect(await addable()).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
     })
 
     it('are offered with OpenCode to a workspace whose machine is not claimed yet, since plugging one in claims it', async () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '50')
         findWorkspaceEngine.mockResolvedValue(null)
-        expect(await addable({ 'x-rerun-client': 'ios/1.5.0 (50)' })).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
+        expect(await addable()).toEqual(['claude', 'codex', 'grok', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
     })
 
     it('are offered with OpenCode in the web list of a workspace whose machine is not claimed yet', async () => {

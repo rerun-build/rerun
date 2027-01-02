@@ -10,7 +10,7 @@ import { mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn, mintMicrosoftSignIn 
 import { EngineRequestError } from '@/lib/engine/client/errors'
 import type { BoxConnection } from '@/lib/engine/types'
 import { callRoute, expectContract } from '@/test/mobile-contract'
-import { shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity } from '@/test/shipped-ios'
 
 beforeEach(resetAiConnectionsContract)
 afterEach(restoreAiConnectionsContract)
@@ -22,7 +22,7 @@ describe('the AI providers of the mobile app', () => {
         expect(view.connections.map(connection => connection.id)).toEqual(['rerun', 'cnx-claude', 'cnx-oc', 'cnx-custom'])
         expect(view.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ kind: 'plan', status: 'connected', isDefault: true })
         expect(view.default).toMatchObject({ connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' })
-        expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
+        expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'grok', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
     })
 
     // A custom endpoint whose ids are UUIDs names its models in its own list: the app shows that name.
@@ -46,12 +46,11 @@ describe('the AI providers of the mobile app', () => {
         const { GET } = await import('@/app/api/v1/ai-connections/route')
         const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
         expect(view.connections.map(connection => connection.id)).toEqual(['cnx-claude', 'cnx-oc', 'cnx-custom'])
-        const shipped = shippedIosConnectionsViewSchema.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.1 (30)' })))
-        expect(shipped.connections.map(connection => connection.id)).toEqual(['cnx-claude'])
+        const shipped = shippedBeforeAntigravity.connectionsView.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.5 (68)' })))
+        expect(shipped.connections.map(connection => connection.id)).toEqual(['cnx-claude', 'cnx-oc', 'cnx-custom'])
     })
 
-    it('offers Grok to a build that knows it, on a machine that runs it', async () => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+    it('offers Grok on a machine that runs it', async () => {
         const { GET } = await import('@/app/api/v1/ai-connections/route')
         const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.6.0 (60)' }))) as z.infer<typeof aiConnectionsViewSchema>
         expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'grok', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
@@ -62,13 +61,14 @@ describe('the AI providers of the mobile app', () => {
         expect(older.addable.map(entry => entry.provider)).not.toContain('grok')
     })
 
-    // An iOS build from before OpenCode and custom endpoints parses the provider strictly: one it does
-    // not know anywhere in the answer fails the whole screen.
+    // A build parses the provider strictly: one it does not know anywhere in the answer fails the whole screen.
     it('keeps the providers an old iOS build does not know out of its answer', async () => {
+        engine.supportsAntigravity.mockResolvedValue(true)
+        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, boxConnection({ id: 'cnx-agy', name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'] })], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         const { GET } = await import('@/app/api/v1/ai-connections/route')
-        const view = shippedIosConnectionsViewSchema.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.1 (30)' })))
+        const view = shippedBeforeAntigravity.connectionsView.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.5 (68)' })))
         expect(view.connections.map(connection => connection.id)).toEqual(['rerun', 'cnx-claude'])
-        expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'anthropic', 'openai', 'google', 'openrouter'])
+        expect(view.addable.map(entry => entry.provider)).not.toContain('antigravity')
     })
 
     it('tells a Claude plan that ended, in an answer the builds already installed still read', async () => {
@@ -76,7 +76,7 @@ describe('the AI providers of the mobile app', () => {
         const { GET } = await import('@/app/api/v1/ai-connections/route')
         const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
         expect(view.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ status: 'reconnect', planEnded: true })
-        const shipped = shippedIosConnectionsViewSchema.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.1 (30)' })))
+        const shipped = shippedBeforeAntigravity.connectionsView.parse(await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.0.5 (68)' })))
         expect(shipped.connections.find(connection => connection.id === 'cnx-claude')).toMatchObject({ status: 'reconnect' })
     })
 

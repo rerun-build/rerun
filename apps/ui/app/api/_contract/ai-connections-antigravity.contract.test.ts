@@ -22,7 +22,6 @@ describe('the Google AI plan sign-in of the mobile app', () => {
     })
 
     it('offers the plan on a machine that runs it, to a build that knows it', async () => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         const { GET } = await import('@/app/api/v1/ai-connections/route')
         const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.9.0 (90)' }))) as z.infer<typeof aiConnectionsViewSchema>

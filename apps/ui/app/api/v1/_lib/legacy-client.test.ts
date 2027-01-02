@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentViewSchema, boardAgentSchema, COWORKER_COLORS, coworkerLookSchema, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { shippedBeforeAntigravity, shippedBeforeAzure, shippedBeforeGrok, shippedBeforeKimi, shippedBeforeMicrosoft, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity, shippedBeforeAzure, shippedBeforeKimi, shippedBeforeMicrosoft } from '@/test/shipped-ios'
 import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns } from './legacy-client'
 
 const request = (client?: string) => new Request('https://app.rerun.build/api/v1/agents/a1', { headers: client ? { 'x-rerun-client': client } : {} })
@@ -48,141 +46,49 @@ const agentView: AgentView = agentViewSchema.parse({
 afterEach(() => vi.unstubAllEnvs())
 
 describe('clientKnowsProvider', () => {
-    it('trusts only an iOS build at or past the first one that parses OpenCode', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        expect(clientKnowsProvider(request('ios/1.4.0 (40)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request('ios/1.4.0 (41)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request('ios/1.3.0 (39)'), 'opencode')).toBe(false)
-        expect(clientKnowsProvider(request(), 'opencode')).toBe(false)
-        expect(clientKnowsProvider(request('curl/8'), 'opencode')).toBe(false)
+    it('trusts only a build at or past the first one of its platform that parses the provider', () => {
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        expect(clientKnowsProvider(request('ios/1.0.6 (90)'), 'antigravity')).toBe(true)
+        expect(clientKnowsProvider(request('ios/1.0.6 (91)'), 'antigravity')).toBe(true)
+        expect(clientKnowsProvider(request('ios/1.0.5 (89)'), 'antigravity')).toBe(false)
+        expect(clientKnowsProvider(request('android/1.0.6 (50)'), 'antigravity')).toBe(true)
+        expect(clientKnowsProvider(request('android/1.0.5 (49)'), 'antigravity')).toBe(false)
+        expect(clientKnowsProvider(request(), 'antigravity')).toBe(false)
+        expect(clientKnowsProvider(request('curl/8'), 'antigravity')).toBe(false)
     })
 
     it('holds each provider to its own first build', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '52')
-        expect(clientKnowsProvider(request('ios/1.4.0 (45)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request('ios/1.4.0 (45)'), 'custom')).toBe(false)
-        expect(clientKnowsProvider(request('ios/1.5.0 (52)'), 'custom')).toBe(true)
-        expect(clientKnowsProvider(request(), 'anthropic')).toBe(true)
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
+        expect(clientKnowsProvider(request('ios/1.0.6 (95)'), 'antigravity')).toBe(true)
+        expect(clientKnowsProvider(request('ios/1.0.6 (95)'), 'kimi')).toBe(false)
+        expect(clientKnowsProvider(request('ios/1.0.6 (100)'), 'kimi')).toBe(true)
     })
 
     it('trusts no build while the first one is not set', () => {
-        expect(clientKnowsProvider(request('ios/9.9.9 (999)'), 'opencode')).toBe(false)
+        expect(clientKnowsProvider(request('ios/9.9.9 (999)'), 'antigravity')).toBe(false)
+        expect(clientKnowsProvider(request('android/9.9.9 (999)'), 'antigravity')).toBe(false)
     })
 
-    it('trusts every Android build with OpenCode and custom endpoints: the Android app was born knowing them', () => {
-        expect(clientKnowsProvider(request('android/1.0.0 (1)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request('android/1.0.0 (1)'), 'custom')).toBe(true)
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '52')
-        expect(clientKnowsProvider(request('android/1.0.0 (1)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request('android/1.0.0 (1)'), 'custom')).toBe(true)
-    })
-
-    it('holds each platform to its own first build of Grok, and none while it is not set', () => {
-        expect(clientKnowsProvider(request('ios/9.9.9 (999)'), 'grok')).toBe(false)
-        expect(clientKnowsProvider(request('android/9.9.9 (999)'), 'grok')).toBe(false)
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
-        expect(clientKnowsProvider(request('ios/1.6.0 (60)'), 'grok')).toBe(true)
-        expect(clientKnowsProvider(request('ios/1.5.9 (59)'), 'grok')).toBe(false)
-        expect(clientKnowsProvider(request('android/1.6.0 (25)'), 'grok')).toBe(true)
-        expect(clientKnowsProvider(request('android/1.5.9 (24)'), 'grok')).toBe(false)
-        expect(clientKnowsProvider(request('android/1.6.0 (60)'), 'opencode')).toBe(true)
-        expect(clientKnowsProvider(request(), 'grok')).toBe(false)
+    it.each(['anthropic', 'opencode', 'custom', 'grok'] as const)('trusts every build with %s, which the oldest one still served knows', provider => {
+        for (const client of ['ios/1.0.5 (68)', 'android/1.0.5 (33)', undefined]) expect(clientKnowsProvider(request(client), provider)).toBe(true)
     })
 
     it('reads a header it cannot parse as an old build, whatever platform it names', () => {
-        expect(clientKnowsProvider(request('android/1.0.0'), 'opencode')).toBe(false)
-        expect(clientKnowsProvider(request('windows/1.0.0 (1)'), 'opencode')).toBe(false)
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '1')
+        expect(clientKnowsProvider(request('android/1.0.0'), 'antigravity')).toBe(false)
+        expect(clientKnowsProvider(request('windows/1.0.0 (1)'), 'antigravity')).toBe(false)
     })
 })
 
-// The point of the filter: what an older build receives parses with the schemas it was built with,
-// even with OpenCode as the machine's default and as a coworker's pin.
-describe('responses for an older build', () => {
-    const old = request('ios/1.3.0 (39)')
-
-    it('parse with the provider list that build knows', () => {
-        expect(shippedIosConnectionsViewSchema.safeParse(view).success).toBe(false)
-        expect(shippedIosConnectionsViewSchema.safeParse(aiConnectionsForClient(old, view)).success).toBe(true)
-        expect(shippedIosAgentModelsSchema.safeParse(models).success).toBe(false)
-        expect(shippedIosAgentModelsSchema.safeParse(agentModelsForClient(old, models)).success).toBe(true)
-        expect(shippedIosAgentViewSchema.safeParse(agentView).success).toBe(false)
-        expect(shippedIosAgentViewSchema.safeParse(agentViewForClient(old, agentView)).success).toBe(true)
-    })
-
-    it('reads an OpenCode pin as following the machine, and the resolution as unknown', () => {
-        const detail = agentViewForClient(old, agentView).detail!
-        expect(detail.config).toMatchObject({ provider: null, model: null })
-        expect(detail).toMatchObject({ resolvedProvider: null, resolvedModel: null })
-    })
-
-    it('leaves everything else as it was', () => {
-        expect(aiConnectionsForClient(old, view).connections.map(c => c.id)).toEqual(['rerun'])
-        expect(aiConnectionsForClient(old, view).addable.map(a => a.provider)).toEqual(['claude'])
-        expect(agentModelsForClient(old, models).groups.map(g => g.connectionId)).toEqual(['rerun'])
-    })
-
-    it('keeps OpenCode for an Android build, with no first build set', () => {
-        const android = request('android/1.0.0 (1)')
-        expect(aiConnectionsForClient(android, view)).toEqual(view)
-        expect(agentModelsForClient(android, models)).toEqual(models)
-        expect(agentViewForClient(android, agentView)).toEqual(agentView)
-    })
-
-    it('hands a build that knows every provider the response untouched', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_MICROSOFT_BUILD', '40')
-        const current = request('ios/1.4.0 (40)')
+describe('responses for a build that knows every provider', () => {
+    it('are left untouched', () => {
+        for (const provider of ['ANTIGRAVITY', 'KIMI', 'AZURE', 'MICROSOFT']) vi.stubEnv(`MOBILE_IOS_${provider}_BUILD`, '90')
+        const current = request('ios/1.0.6 (90)')
         expect(aiConnectionsForClient(current, view)).toBe(view)
         expect(agentModelsForClient(current, models)).toBe(models)
         expect(agentViewForClient(current, agentView)).toBe(agentView)
-    })
-})
-
-// Grok came after every build in people's hands, Android ones included.
-describe('responses for a build from before Grok', () => {
-    const grokView: AiConnectionsView = {
-        ...view,
-        connections: [...view.connections, { id: 'cnx-grok', name: 'Grok', provider: 'grok', kind: 'plan', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: '', extraModels: [], planWindows: [] }],
-        addable: [...view.addable, { provider: 'grok', kind: 'plan', title: 'Grok', hint: '', suggestedName: 'Grok', guide: null }],
-    }
-    const grokModels: AgentModels = { ...models, groups: [...models.groups, { connectionId: 'cnx-grok', label: 'Grok', provider: 'grok', models: [{ id: 'grok-4.6', label: 'Grok 4.6' }], defaultModel: 'grok-4.6' }] }
-    const onGrok: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'grok', connectionId: 'cnx-grok', model: 'grok-4.6' }, resolvedConnectionId: 'cnx-grok', resolvedProvider: 'grok', resolvedModel: 'grok-4.6' } })
-
-    it.each(['android/1.0.4 (18)', 'ios/1.0.6 (51)', 'ios/1.0.6'])('leaves Grok out for %s, which then parses the answer', client => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
-        const req = request(client)
-        expect(shippedBeforeGrok.connectionsView.safeParse(grokView).success).toBe(false)
-        expect(shippedBeforeGrok.connectionsView.safeParse(aiConnectionsForClient(req, grokView)).success).toBe(true)
-        expect(shippedBeforeGrok.agentModels.safeParse(agentModelsForClient(req, grokModels)).success).toBe(true)
-        expect(shippedBeforeGrok.agentView.safeParse(onGrok).success).toBe(false)
-        expect(shippedBeforeGrok.agentView.safeParse(agentViewForClient(req, onGrok)).success).toBe(true)
-        expect(agentViewForClient(req, onGrok).detail).toMatchObject({ resolvedProvider: null, config: { provider: null, model: null } })
-    })
-
-    it('hands Grok to the builds that know it, on either platform', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
-        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '25')
-        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_KIMI_BUILD', '25')
-        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '60')
-        vi.stubEnv('MOBILE_IOS_MICROSOFT_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_AZURE_BUILD', '25')
-        vi.stubEnv('MOBILE_ANDROID_MICROSOFT_BUILD', '25')
-        expect(aiConnectionsForClient(request('ios/1.6.0 (60)'), grokView)).toBe(grokView)
-        expect(aiConnectionsForClient(request('android/1.6.0 (25)'), grokView)).toBe(grokView)
     })
 })
 
@@ -197,8 +103,6 @@ describe('responses for a build from before Antigravity', () => {
     const onAgy: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'antigravity', connectionId: 'cnx-agy', model: 'agy/gemini-4-hydrogen' }, resolvedConnectionId: 'cnx-agy', resolvedProvider: 'antigravity', resolvedModel: 'agy/gemini-4-hydrogen' } })
 
     it.each(['android/1.0.9 (45)', 'ios/1.0.9 (84)', 'ios/1.0.6'])('leaves Gemini out for %s, which then parses the answer', client => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
         const req = request(client)
@@ -211,10 +115,6 @@ describe('responses for a build from before Antigravity', () => {
     })
 
     it('hands Gemini to the builds that know it, on either platform', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
         vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '90')
@@ -239,8 +139,6 @@ describe('responses for a build from before Kimi', () => {
     const onKimi: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'kimi', connectionId: 'cnx-kimi', model: 'kimi/kimi-for-coding' }, resolvedConnectionId: 'cnx-kimi', resolvedProvider: 'kimi', resolvedModel: 'kimi/kimi-for-coding' } })
 
     it.each(['android/1.1.0 (55)', 'ios/1.1.0 (95)', 'ios/1.0.6'])('leaves Kimi out for %s, which then parses the answer', client => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
         vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
@@ -255,10 +153,6 @@ describe('responses for a build from before Kimi', () => {
     })
 
     it('hands Kimi to the builds that know it, on either platform', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
         vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
@@ -283,10 +177,6 @@ describe('responses for a build from before Microsoft Azure', () => {
     const azureModels: AgentModels = { ...models, groups: [...models.groups, { connectionId: 'cnx-az', label: 'Microsoft Azure', provider: 'azure', models: [{ id: 'gpt-5.4-mini', label: 'GPT-5.4 mini' }], defaultModel: 'gpt-5.4-mini' }] }
     const onAzure: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'azure', connectionId: 'cnx-az', model: 'gpt-5.4-mini' }, resolvedConnectionId: 'cnx-az', resolvedProvider: 'azure', resolvedModel: 'gpt-5.4-mini' } })
     const knowEverythingBefore = () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
         vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
@@ -327,81 +217,11 @@ describe('responses for a build from before Microsoft 365 Copilot', () => {
     const onCopilot: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'microsoft', connectionId: 'cnx-ms', model: 'copilot/gpt-5.6-think' }, resolvedConnectionId: 'cnx-ms', resolvedProvider: 'microsoft', resolvedModel: 'copilot/gpt-5.6-think' } })
 
     it.each(['android/1.1.0 (60)', 'ios/1.1.0 (100)'])('leaves Microsoft 365 Copilot out for %s, which then parses the answer', client => {
-        for (const [name, build] of Object.entries({ MOBILE_IOS_OPENCODE_BUILD: '40', MOBILE_IOS_CUSTOM_BUILD: '40', MOBILE_IOS_GROK_BUILD: '60', MOBILE_ANDROID_GROK_BUILD: '25', MOBILE_IOS_ANTIGRAVITY_BUILD: '90', MOBILE_ANDROID_ANTIGRAVITY_BUILD: '50', MOBILE_IOS_KIMI_BUILD: '100', MOBILE_ANDROID_KIMI_BUILD: '60', MOBILE_IOS_AZURE_BUILD: '100', MOBILE_ANDROID_AZURE_BUILD: '60', MOBILE_IOS_MICROSOFT_BUILD: '110', MOBILE_ANDROID_MICROSOFT_BUILD: '70' })) vi.stubEnv(name, build)
+        for (const [name, build] of Object.entries({ MOBILE_IOS_ANTIGRAVITY_BUILD: '90', MOBILE_ANDROID_ANTIGRAVITY_BUILD: '50', MOBILE_IOS_KIMI_BUILD: '100', MOBILE_ANDROID_KIMI_BUILD: '60', MOBILE_IOS_AZURE_BUILD: '100', MOBILE_ANDROID_AZURE_BUILD: '60', MOBILE_IOS_MICROSOFT_BUILD: '110', MOBILE_ANDROID_MICROSOFT_BUILD: '70' })) vi.stubEnv(name, build)
         const req = request(client)
         expect(shippedBeforeMicrosoft.connectionsView.safeParse(copilotView).success).toBe(false)
         expect(shippedBeforeMicrosoft.connectionsView.safeParse(aiConnectionsForClient(req, copilotView)).success).toBe(true)
         expect(shippedBeforeMicrosoft.agentView.safeParse(agentViewForClient(req, onCopilot)).success).toBe(true)
-    })
-})
-
-// Android 26, the Play Store build, offered Custom endpoint with no Base URL field: Connect sent no
-// address and the hub answered "Invalid request" every time (RER-1060).
-describe('Android builds without the Base URL field', () => {
-    const customView: AiConnectionsView = {
-        ...view,
-        connections: [...view.connections, { id: 'cnx-custom', name: 'Uncensored', provider: 'custom', kind: 'key', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: 'https://llm.example.com/v1', extraModels: [], planWindows: [] }],
-        addable: [...view.addable, { provider: 'custom', kind: 'key', title: 'Custom endpoint', hint: '', suggestedName: 'Custom endpoint', guide: null }],
-    }
-
-    it.each(['android/1.0.4 (26)', 'android/1.0.4 (30)'])('no longer offers to add one to %s, and still lists the ones already there', client => {
-        const answer = aiConnectionsForClient(request(client), customView)
-        expect(answer.addable.map(entry => entry.provider)).toEqual(['claude', 'opencode'])
-        expect(answer.connections.map(connection => connection.id)).toEqual(['rerun', 'cnx-oc', 'cnx-custom'])
-    })
-
-    it('offers it from Android 31, whose form asks for the address', () => {
-        expect(aiConnectionsForClient(request('android/1.0.5 (31)'), customView)).toEqual(customView)
-    })
-
-    it('leaves the iPhone builds to their own first build', () => {
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '26')
-        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '26')
-        expect(aiConnectionsForClient(request('ios/1.0.4 (26)'), customView)).toEqual(customView)
-    })
-})
-
-// The App Store builds parse OpenCode from build 30: a hub that names no first build hid it from every
-// iPhone, the machine's default included (RER-396). Leaves with iOS 29, whose snapshot it reads.
-describe('the first iOS build of OpenCode', () => {
-    const FIRST_IOS_BUILD = '30'
-    const shippedIos = (build: number) => readFileSync(path.resolve(import.meta.dirname, `../../../../../mobile/api-contract/shipped/ios-${build}.json`), 'utf8')
-    const goWindows = [
-        { name: '5 hours', usedPercent: 0, reset: null },
-        { name: 'Week', usedPercent: 100, reset: 'Mon' },
-        { name: 'Month', usedPercent: 50, reset: 'Dec 24' },
-    ]
-    const workspace: AiConnectionsView = {
-        ...view,
-        connections: [
-            view.connections[0],
-            { ...view.connections[1], name: 'OpenCode Go', planWindows: goWindows },
-            { id: 'cnx-codex', name: 'ChatGPT', provider: 'codex', kind: 'plan', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: '', extraModels: [], planWindows: [] },
-            { id: 'cnx-custom', name: 'Ollama', provider: 'custom', kind: 'key', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: 'http://ollama.local/v1', extraModels: [], planWindows: [] },
-            { id: 'cnx-grok', name: 'Grok', provider: 'grok', kind: 'plan', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: '', extraModels: [], planWindows: [] },
-        ],
-    }
-    const iphone = request('ios/1.0.3 (45)')
-
-    it('is known by the oldest iPhone build the hub still serves', () => {
-        expect(Number(FIRST_IOS_BUILD)).toBeLessThanOrEqual(37)
-        expect(shippedIos(37)).toMatch(/"opencode"/)
-    })
-
-    it('hides it from an iPhone while the hub names no first build', () => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '54')
-        expect(aiConnectionsForClient(iphone, workspace).connections.map(c => c.id)).toEqual(['rerun', 'cnx-codex'])
-    })
-
-    it('hands it to an iPhone once the hub names it, with the plan usage of OpenCode Go, and keeps custom endpoints out', () => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '54')
-        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', FIRST_IOS_BUILD)
-        const answer = aiConnectionsForClient(iphone, workspace)
-        expect(answer.connections.map(c => c.id)).toEqual(['rerun', 'cnx-oc', 'cnx-codex'])
-        expect(answer.connections.find(c => c.id === answer.default.connectionId)).toMatchObject({ provider: 'opencode', kind: 'plan', planWindows: goWindows })
-        expect(agentModelsForClient(iphone, models)).toEqual(models)
-        expect(agentViewForClient(iphone, agentView)).toEqual(agentView)
-        expect(aiConnectionsForClient(request('ios/1.0.0 (29)'), workspace).connections.map(c => c.id)).toEqual(['rerun', 'cnx-codex'])
     })
 })
 

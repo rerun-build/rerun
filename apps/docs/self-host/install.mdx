@@ -307,6 +307,8 @@ If you started Rerun without running the check, `RERUN_ENGINE_API_KEY` is still 
 
 The engine migrates its data-dir on start. When a release adds database migrations, apply them too: `npx supabase db push` for a project on supabase.com, the same command with `--yes --db-url` and the address from [Install](#2-set-up-supabase) for open source Supabase, or `npx supabase migration up` for the local stack.
 
+If people use the store app with your install, set `MOBILE_IOS_MIN_BUILD=68` and `MOBILE_ANDROID_MIN_BUILD=33`: since January 2027, [older builds no longer work fully](/self-host/mobile#what-your-install-controls).
+
 Up to the end of December 2026, the files attached to Chief of Staff conversations were kept in a `foreman-files` Storage bucket. They now live in the Chief of Staff's folder on the workspace's server. To bring the older ones along, run once, from a checkout where `pnpm install` ran, on the machine that runs `docker compose`. The script reaches the engine compose started on `RERUN_ENGINE_PORT`, and a server you paired at its `engine_host`:
 
 ```bash

@@ -16,17 +16,6 @@ function shippedSchemas<Providers extends z.ZodType<string>>(provider: Providers
     }
 }
 
-// The iOS builds from before OpenCode and custom endpoints.
-export const shippedIosProviderSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter'])
-
-const shippedIos = shippedSchemas(shippedIosProviderSchema)
-export const shippedIosConnectionsViewSchema = shippedIos.connectionsView
-export const shippedIosAgentModelsSchema = shippedIos.agentModels
-export const shippedIosAgentViewSchema = shippedIos.agentView
-
-// Every build, iOS and Android, from before Grok.
-export const shippedBeforeGrok = shippedSchemas(providerSchema.exclude(['grok', 'antigravity', 'kimi', 'azure', 'microsoft']))
-
 // Every build, iOS and Android, from before Gemini by the Google AI plan (Antigravity).
 export const shippedBeforeAntigravity = shippedSchemas(providerSchema.exclude(['antigravity', 'kimi', 'azure', 'microsoft']))
 

@@ -5,13 +5,8 @@ import { clientOf } from './client-platform'
 // anywhere in a response fails the whole parse, and with it as the machine's default that is every
 // coworker's sheet. Until the build that knows a provider is the minimum, the routes those builds read
 // leave it out. Each provider names, per platform, the env var holding its first build; unset, every
-// build of that platform is treated as one that does not know it. A platform it does not name was
-// born knowing it: the Android app came after OpenCode and custom endpoints, not after Grok. Knowing a
-// custom endpoint is not adding one: see FIRST_ANDROID_BUILD_ADDING_CUSTOM.
-const FIRST_BUILD_ENV: Partial<Record<Provider, Partial<Record<ClientPlatform, string>>>> = {
-    opencode: { ios: 'MOBILE_IOS_OPENCODE_BUILD' },
-    custom: { ios: 'MOBILE_IOS_CUSTOM_BUILD' },
-    grok: { ios: 'MOBILE_IOS_GROK_BUILD', android: 'MOBILE_ANDROID_GROK_BUILD' },
+// build of that platform is treated as one that does not know it.
+const FIRST_BUILD_ENV: Partial<Record<Provider, Record<ClientPlatform, string>>> = {
     antigravity: { ios: 'MOBILE_IOS_ANTIGRAVITY_BUILD', android: 'MOBILE_ANDROID_ANTIGRAVITY_BUILD' },
     kimi: { ios: 'MOBILE_IOS_KIMI_BUILD', android: 'MOBILE_ANDROID_KIMI_BUILD' },
     azure: { ios: 'MOBILE_IOS_AZURE_BUILD', android: 'MOBILE_ANDROID_AZURE_BUILD' },
@@ -40,12 +35,7 @@ export function clientDrawsVaultForm(req: Request): boolean {
 export function clientKnowsProvider(req: Request, provider: Provider): boolean {
     const builds = FIRST_BUILD_ENV[provider]
     if (!builds) return true
-    const client = clientOf(req)
-    if (!client) return false
-    const name = builds[client.platform]
-    if (!name) return true
-    const first = firstBuild(name)
-    return first !== null && client.build >= first
+    return clientAtOrPast(req, builds)
 }
 
 function unknownTo(req: Request): ((provider: Provider | null | undefined) => boolean) | null {
@@ -53,23 +43,13 @@ function unknownTo(req: Request): ((provider: Provider | null | undefined) => bo
     return unknown.size ? provider => !!provider && unknown.has(provider) : null
 }
 
-// Android builds before 31 list Custom endpoint but their form has no Base URL field: Connect sent no
-// address and the hub refused it every time (RER-1060). They keep the custom connections they read.
-const FIRST_ANDROID_BUILD_ADDING_CUSTOM = 31
-
-function addsCustomWithoutAddress(req: Request): boolean {
-    const client = clientOf(req)
-    return client?.platform === 'android' && client.build < FIRST_ANDROID_BUILD_ADDING_CUSTOM
-}
-
 export function aiConnectionsForClient(req: Request, view: AiConnectionsView): AiConnectionsView {
     const unknownToLegacy = unknownTo(req)
-    const noCustomForm = view.addable.some(entry => entry.provider === 'custom') && addsCustomWithoutAddress(req)
-    if (!unknownToLegacy && !noCustomForm) return view
+    if (!unknownToLegacy) return view
     return {
         ...view,
-        connections: unknownToLegacy ? view.connections.filter(connection => !unknownToLegacy(connection.provider)) : view.connections,
-        addable: view.addable.filter(entry => !unknownToLegacy?.(entry.provider) && !(noCustomForm && entry.provider === 'custom')),
+        connections: view.connections.filter(connection => !unknownToLegacy(connection.provider)),
+        addable: view.addable.filter(entry => !unknownToLegacy(entry.provider)),
     }
 }
 

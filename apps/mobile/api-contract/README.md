@@ -30,9 +30,9 @@ into `packages/contracts/node_modules/.cache/mobile-contract`. The tests of the 
 
 ## Which builds are here
 
-iOS 37 and up and Android 6 and up, every build of the production channel the hub still serves: the
-builds below them ran the onboarding chat of the hub, retired on 2 December 2026 with
-`MOBILE_IOS_MIN_BUILD=37` and `MOBILE_ANDROID_MIN_BUILD=6`.
+iOS 68 and up and Android 33 and up, every build of the production channel the hub still serves: the
+builds below them followed the Chief of Staff through `foreman_conversations`, a copy of its
+conversations retired with `MOBILE_IOS_MIN_BUILD=68` and `MOBILE_ANDROID_MIN_BUILD=33`.
 
 ## Retiring a build
 

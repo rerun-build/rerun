@@ -205,15 +205,14 @@ const filesByFolder: Record<string, Awaited<ReturnType<Engine['listFiles']>>> = 
     ],
 }
 
-export const OLD_IOS = 'ios/1.3.2 (35)'
-export const CURRENT_IOS = 'ios/1.4.0 (40)'
+export const OLD_IOS = 'ios/1.0.5 (68)'
+export const CURRENT_IOS = 'ios/1.0.6 (100)'
 
 export function resetCoworkerContract() {
     for (const fn of Object.values(engine)) fn.mockReset()
     vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
         throw new Error(`No request leaves a contract test: ${String(input)}`)
     })
-    vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
     engine.getAgent.mockResolvedValue(scoutDetail)
     engine.createAgent.mockImplementation(async (_conn, params) => agentDetailSchema.parse({ id: params.config.name, config: { name: params.config.name, displayName: params.config.displayName }, soul: '' }))
     engine.deleteAgent.mockResolvedValue()
