@@ -195,6 +195,7 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     foremanCoworker: () => ({ card: false, agent: false }),
     agentThreads: id => threadsOf(id ?? ''),
     agentActivity: () => ({ activities: [] }),
+    teamActivity: () => ({ activities: [] }),
     agentArchived: () => ({ entries: [], total: 0 }),
     agentSkills: () => [],
     agentContext: () => ({

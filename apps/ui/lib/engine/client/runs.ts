@@ -50,9 +50,10 @@ export async function listRuns(conn: EngineConnection, agentId: string, { limit,
     return request(conn, `/agents/${encodeURIComponent(agentId)}/runs${qs}`, { method: 'GET' }, d => engineRunsListSchema.parse(d).runs)
 }
 
-// What each conversation at work is doing right now. None on an engine that predates the route.
-export async function listLiveRuns(conn: EngineConnection, agentId: string): Promise<LiveRun[]> {
-    const path = `/agents/${encodeURIComponent(agentId)}/runs/live`
+// What each conversation at work is doing right now, of every coworker of the machine when none is named.
+// None on an engine that predates the route.
+export async function listLiveRuns(conn: EngineConnection, agentId?: string): Promise<LiveRun[]> {
+    const path = agentId === undefined ? '/runs/live' : `/agents/${encodeURIComponent(agentId)}/runs/live`
     const givenUp = new AbortController()
     const timer = setTimeout(() => givenUp.abort(), LIVE_RUNS_MS)
     try {
