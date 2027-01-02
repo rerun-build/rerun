@@ -27,7 +27,8 @@ export type ComputerItem = {
 
 type ComputersEngineState = 'ok' | 'unreachable' | 'needs-update' | 'none'
 
-export type ComputersList = { computers: ComputerItem[]; engine: ComputersEngineState }
+// `machineTerminal`: the caller may open a terminal on the machine of the workspace itself.
+export type ComputersList = { computers: ComputerItem[]; engine: ComputersEngineState; machineTerminal?: boolean }
 
 // `manageable`: whether the caller may let its messages start a coworker.
 type LinkedMac = { id: string; name: string; manageable: boolean }

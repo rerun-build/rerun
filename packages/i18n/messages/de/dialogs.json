@@ -1080,6 +1080,7 @@
             "roleDeleted": "Rolle {target} gelöscht",
             "boxAccessChanged": "Hat geändert, auf welche Boxes {target} zugreifen kann",
             "boxVisibilityChanged": "Hat geändert, wer die Box {target} öffnen kann",
+            "terminalOpened": "Hat ein Terminal auf {target} geöffnet",
             "actionApproved": "Hat {target} freigegeben",
             "actionDenied": "Hat {target} abgelehnt",
             "pagePublished": "Hat {target} veröffentlicht",

@@ -1080,6 +1080,7 @@
             "roleDeleted": "Đã xóa vai trò {target}",
             "boxAccessChanged": "Đã đổi các Boxes mà {target} có thể truy cập",
             "boxVisibilityChanged": "Đã đổi người có thể mở Box {target}",
+            "terminalOpened": "Đã mở terminal trên {target}",
             "actionApproved": "Đã phê duyệt {target}",
             "actionDenied": "Đã từ chối {target}",
             "pagePublished": "Đã xuất bản {target}",

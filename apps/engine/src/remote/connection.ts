@@ -140,9 +140,10 @@ export class RemoteConnection {
         return () => this.eventListeners.delete(listener)
     }
 
-    onClose(listener: () => void): void {
+    onClose(listener: () => void): () => void {
         if (this.closed) listener()
         else this.closeListeners.add(listener)
+        return () => this.closeListeners.delete(listener)
     }
 
     close(code: number, reason: string): void {

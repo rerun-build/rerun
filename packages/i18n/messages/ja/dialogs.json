@@ -1080,6 +1080,7 @@
             "roleDeleted": "ロール{target}を削除しました",
             "boxAccessChanged": "{target}がアクセスできるBoxesを変更しました",
             "boxVisibilityChanged": "Box {target}を開けるユーザーを変更しました",
+            "terminalOpened": "{target}でターミナルを開きました",
             "actionApproved": "{target}を承認しました",
             "actionDenied": "{target}を拒否しました",
             "pagePublished": "{target}を公開しました",

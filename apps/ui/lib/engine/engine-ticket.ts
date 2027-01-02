@@ -2,6 +2,8 @@ import { createHmac, randomBytes } from 'crypto'
 
 import { DESKTOP_TICKET_TTL_MS, REMOTE_TICKET_TTL_MS, type DesktopViewMode, type RemoteComputerIdentity } from '@rerun/contracts'
 
+import { TERMINAL_GRANT_TTL_MS } from '@/lib/engine/terminal-grant'
+
 // The engine checks these in apps/engine/src/lib/signed-ticket.ts with the same key, so the Box key
 // itself never leaves the hub: what does is good for one WebSocket handshake within the minute.
 function signEngineTicket(engineApiKey: string, claims: Record<string, unknown>): string {
@@ -21,4 +23,10 @@ export function mintDesktopTicket(engineApiKey: string, { engineAgentId, mode, p
 // what the computer says, and spends the ticket on its first handshake (`jti`).
 export function mintRemoteTicket(engineApiKey: string, computer: RemoteComputerIdentity, now: number = Date.now()): string {
     return signEngineTicket(engineApiKey, { aud: 'remote', exp: now + REMOTE_TICKET_TTL_MS, jti: randomBytes(16).toString('base64url'), computer })
+}
+
+// A terminal, on the machine or on a linked computer. The grant says which one and for whom, and the
+// engine has the hub read it: the key that signs this ticket is within reach of every coworker there.
+export function mintTerminalTicket(engineApiKey: string, grant: string, now: number = Date.now()): string {
+    return signEngineTicket(engineApiKey, { aud: 'terminal', exp: now + TERMINAL_GRANT_TTL_MS, grant })
 }

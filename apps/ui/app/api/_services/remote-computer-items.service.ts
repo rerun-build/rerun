@@ -6,9 +6,10 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertRoleHolds, contextCan } from '@/app/api/_auth/permissions'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { computerAdminOf, setComputerAdmin } from '@/app/api/_services/remote-computer-admin.service'
-import { hasLinkedComputers, listWorkspaceComputers, liveRow, liveRowByHandle, type RemoteComputerRow, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { hasLinkedComputers, listWorkspaceComputers, liveRow, liveRowByHandle, machineOpensTerminals, type RemoteComputerRow, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { ComputerItem, ComputersList, ComputerStatus } from '@/lib/computers/types'
 import { AppError } from '@/lib/i18n/action-error'
+import { assertContextFeature, FeatureUnavailableError } from '@/lib/workspace/features.server'
 
 // A visitor who has not created an account has a workspace too, and no computers. Using them takes
 // `computers.use`.
@@ -72,6 +73,24 @@ async function toItems(ctx: WorkspaceContext, computers: WorkspaceComputer[]): P
 export async function workspaceComputerItems(ctx: WorkspaceContext): Promise<ComputersList> {
     const { computers, engine } = await listWorkspaceComputers(ctx.workspace.id)
     return { computers: await toItems(ctx, computers), engine }
+}
+
+// The same answer as the opening itself gives, before the button is shown.
+export async function mayOpenMachineTerminal(ctx: WorkspaceContext): Promise<boolean> {
+    if (!contextCan(ctx, 'workspace.machine')) return false
+    try {
+        await assertContextFeature(ctx, 'computer')
+    } catch (err) {
+        if (err instanceof FeatureUnavailableError) return false
+        throw err
+    }
+    return machineOpensTerminals(ctx.workspace.id)
+}
+
+// The computers of the workspace, its own machine among them for whoever may open a terminal on it.
+export async function computersPanel(ctx: WorkspaceContext): Promise<ComputersList> {
+    const [list, machineTerminal] = await Promise.all([workspaceComputerItems(ctx), mayOpenMachineTerminal(ctx)])
+    return { ...list, machineTerminal }
 }
 
 // What `#` offers in a composer, read each time one opens. A workspace without a computer, nearly

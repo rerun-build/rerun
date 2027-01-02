@@ -1080,6 +1080,7 @@
             "roleDeleted": "Удалена роль {target}",
             "boxAccessChanged": "Изменил(а) Boxes, доступные для {target}",
             "boxVisibilityChanged": "Изменил(а), кто может открыть Box {target}",
+            "terminalOpened": "Открыл(а) терминал на {target}",
             "actionApproved": "Одобрил(а): {target}",
             "actionDenied": "Отклонил(а): {target}",
             "pagePublished": "Опубликовал(а): {target}",

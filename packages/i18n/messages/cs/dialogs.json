@@ -1080,6 +1080,7 @@
             "roleDeleted": "Smazání role {target}",
             "boxAccessChanged": "Změna dostupných Boxes: {target}",
             "boxVisibilityChanged": "Změna toho, kdo může otevřít Box {target}",
+            "terminalOpened": "Otevření terminálu: {target}",
             "actionApproved": "Schválení: {target}",
             "actionDenied": "Zamítnutí: {target}",
             "pagePublished": "Zveřejnění: {target}",

@@ -306,6 +306,25 @@ person in the ticket may see that screen, as it opens and every minute after, an
 they may not, or when the hub has not answered for ten minutes. A ticket without a `person` opens nothing
 under a hub that answers that question. A bad ticket answers `401`, any other upgrade path `404`.
 
+### A terminal, on the same path
+
+A ticket `{ "aud": "terminal", "exp": <ms epoch>, "grant": "<signed by the hub>" }` opens a terminal instead of a
+screen, `?cols=` and `?rows=` giving its size: a shell on this machine, a shell on a linked computer, or the
+output of a job a coworker started there, only watched. `/health` lists `terminal` when this machine can open
+a shell of its own; a linked computer says so itself (see `GET /remote/ws`).
+
+Any coworker of the machine can read the key that signs the ticket, so the ticket decides nothing: the engine
+hands its `grant` back to the hub (`POST /api/engines/terminal`, `{ grant, opening }`), which signed it with a secret
+the machine never holds and answers what it opens and for whom. Each grant opens one terminal. The engine asks
+again every minute, and ends the terminal when the person may no longer be there, or when the hub has not
+answered for ten minutes. A hub that does not answer at the opening opens nothing.
+
+Frames are JSON text (`packages/contracts/src/remote-terminal.ts`). The client sends `input { data }`,
+`resize { cols, rows }` and `ack { chars }`, how much of the output it has read: past 512 KB unread a shell waits, a
+job goes on and only its latest output is kept. The engine sends `opened { title }`, `output { data }` and
+`exited { exitCode, reason }`, then closes. Closing the socket ends the shell, never the job. A machine keeps
+eight terminals open at once at most, and so does a computer.
+
 ### Tasks shown
 
 A person does a task once in the agent's own browser, and the engine runs it again step by step, with no
@@ -421,7 +440,9 @@ capabilities, facts), the engine answers `welcome` with the highest version both
 acknowledged with `ack`, and `status` when the person pauses it or switches a capability on or off).
 A capability newer than version 1 comes in a `status` event once the welcome names its version:
 `mcp` from version 2, `admin` from version 3, `apps` from version 4 (the Mac apps the owner switched on, listed
-in the `apps` field of the `status` event, reached with `apps.call`). `admin`: the owner switched on Admin
+in the `apps` field of the `status` event, reached with `apps.call`), `terminal` from version 7 (the owner
+switched on Terminal there: `terminal.open`, `terminal.input`, `terminal.resize`, `terminal.ack` and
+`terminal.close`, answered by the `terminal.output` and `terminal.exited` events). `admin`: the owner switched on Admin
 commands, on the computer itself or for this workspace from another device (`admin.sync`, version 6), its sudo
 password kept in that computer's keychain, never sent to the engine. Both ends ping every 25 s; two missed pings
 close the socket. Close codes: `4001` no hello, `4002` bad hello, `4003` no common

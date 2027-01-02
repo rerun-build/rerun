@@ -117,6 +117,10 @@ export const ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR = 'foreman.checkins.clear'
 // The box has a window manager and a VNC server, so its screen can be watched and driven.
 export const ENGINE_CAPABILITY_DESKTOP = 'desktop'
 
+// A person opens a terminal on the machine itself from the app, where node-pty loads on it. The one of a
+// linked computer is that computer's `terminal` capability.
+export const ENGINE_CAPABILITY_TERMINAL = 'terminal'
+
 // A person can show a coworker a task on its screen (`/agents/:id/teach`, `/agents/:id/taught-tasks`).
 export const ENGINE_CAPABILITY_TAUGHT_TASKS = 'desktop.tasks'
 

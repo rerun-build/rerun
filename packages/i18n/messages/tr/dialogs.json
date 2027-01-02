@@ -1080,6 +1080,7 @@
             "roleDeleted": "{target} rolü silindi",
             "boxAccessChanged": "{target} için erişilebilen Boxes değiştirildi",
             "boxVisibilityChanged": "{target} Box'ını kimlerin açabileceği değiştirildi",
+            "terminalOpened": "{target} üzerinde terminal açıldı",
             "actionApproved": "{target} onaylandı",
             "actionDenied": "{target} reddedildi",
             "pagePublished": "{target} yayınlandı",

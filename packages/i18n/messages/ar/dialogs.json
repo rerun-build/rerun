@@ -1080,6 +1080,7 @@
             "roleDeleted": "حذف الدور {target}",
             "boxAccessChanged": "غيّر Boxes التي يمكن لـ {target} الوصول إليها",
             "boxVisibilityChanged": "غيّر مَن يمكنه فتح Box {target}",
+            "terminalOpened": "فتح طرفية على {target}",
             "actionApproved": "وافق على {target}",
             "actionDenied": "رفض {target}",
             "pagePublished": "نشر {target}",

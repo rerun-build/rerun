@@ -6,6 +6,7 @@ import { DESKTOP_WS_PATH, REMOTE_WS_PATH } from '@rerun/contracts'
 import { desktopUpgradeHandler } from '../../desktop/bridge.js'
 import { attachUpgradeRouter } from '../../http/upgrade.js'
 import { remoteUpgradeHandler } from '../../remote/socket.js'
+import { terminalUpgradeHandler } from '../../terminal/socket.js'
 import { startMessageWakes } from '../../remote/message-wake.js'
 import { onRemoteConnect } from '../../remote/registry.js'
 import { startJobWakes } from '../../remote/job-wake.js'
@@ -180,7 +181,7 @@ export async function runCommand(): Promise<void> {
         void pairWithHub()
     })
     attachUpgradeRouter(server as Server, {
-        [DESKTOP_WS_PATH]: desktopUpgradeHandler(),
+        [DESKTOP_WS_PATH]: terminalUpgradeHandler({ otherwise: desktopUpgradeHandler() }),
         ...(remoteComputersEnabled() ? { [REMOTE_WS_PATH]: remoteUpgradeHandler() } : {}),
     })
     // The pooled MCP servers are closed before the process goes, within a short grace: one that does

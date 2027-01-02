@@ -1080,6 +1080,7 @@
             "roleDeleted": "מחק את התפקיד {target}",
             "boxAccessChanged": "שינה לאילו Boxes של {target} יש גישה",
             "boxVisibilityChanged": "שינה מי יכול לפתוח את ה-Box {target}",
+            "terminalOpened": "פתח מסוף ב-{target}",
             "actionApproved": "אישר את {target}",
             "actionDenied": "דחה את {target}",
             "pagePublished": "פרסם את {target}",

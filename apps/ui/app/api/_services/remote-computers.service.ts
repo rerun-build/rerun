@@ -7,7 +7,7 @@ import type { Database } from '@/app/api/database.types'
 import { agentIdMaps } from '@/app/api/_services/agent-id-maps'
 import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
-import { getEngineHealth, supportsRemoteComputers } from '@/lib/engine/client'
+import { getEngineHealth, supportsRemoteComputers, supportsTerminal } from '@/lib/engine/client'
 import { mintRemoteTicket } from '@/lib/engine/engine-ticket'
 import { addRemoteComputerRule, deleteRemoteComputer, deleteRemoteMcpLaunch, deleteRemoteScreenGrant, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
 import { getSessionEngineContext } from '@/app/api/_services/chat.service'
@@ -144,7 +144,8 @@ export async function connectComputer(token: string, appVersion: string | null):
 }
 
 export async function liveRow(workspaceId: number, computerId: string): Promise<RemoteComputerRow> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'remote_computers', REMOTE_COMPUTER_COLUMNS, { id: computerId, workspace_id: workspaceId, revoked_at: { isNull: true } })
+    const { data, error } = await selectMaybeSingle(createServiceRoleClient(), 'remote_computers', REMOTE_COMPUTER_COLUMNS, { id: computerId, workspace_id: workspaceId, revoked_at: { isNull: true } })
+    if (error) throw new Error(error.message)
     if (!data) throw new AppError('computerNotFound')
     return data
 }
@@ -269,6 +270,11 @@ async function forgetUnlinkedOnEngine(workspaceId: number, conn: EngineConnectio
     }
 }
 
+export async function machineOpensTerminals(workspaceId: number): Promise<boolean> {
+    const engine = await workspaceEngine(workspaceId)
+    return !!engine && supportsTerminal(engine.conn)
+}
+
 export async function hasLinkedComputers(workspaceId: number): Promise<boolean> {
     const { data } = await selectCount(createServiceRoleClient(), 'remote_computers', { workspace_id: workspaceId, revoked_at: { isNull: true } })
     return (data ?? 0) > 0
@@ -297,10 +303,17 @@ export async function computerJobs(workspaceId: number, computerId: string): Pro
     return offlineAsNull(() => listRemoteJobs(conn, row.id))
 }
 
-export async function computerJobLogs(workspaceId: number, handle: string, jobId: string): Promise<RemoteJobLogs | null> {
-    const row = await liveRowByHandle(workspaceId, handle)
-    const conn = await requireComputersEngine(workspaceId)
-    return offlineAsNull(() => getRemoteJobLogs(conn, row.id, jobId))
+// A job as its card in the chat follows it. `gone`: the computer was removed, or no longer knows the job;
+// without logs otherwise, the computer is offline.
+export async function readComputerJob(workspaceId: number, handle: string, jobId: string): Promise<{ logs: RemoteJobLogs | null; gone?: boolean }> {
+    try {
+        const row = await liveRowByHandle(workspaceId, handle)
+        const conn = await requireComputersEngine(workspaceId)
+        return { logs: await offlineAsNull(() => getRemoteJobLogs(conn, row.id, jobId)) }
+    } catch (err) {
+        if ((err instanceof AppError && err.code === 'computerNotFound') || (err instanceof EngineRequestError && err.status === 404)) return { logs: null, gone: true }
+        throw err
+    }
 }
 
 export async function stopComputerJob(workspaceId: number, computerId: string, jobId: string): Promise<RemoteJob | null> {
