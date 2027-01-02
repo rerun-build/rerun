@@ -473,7 +473,7 @@ describe('POST /api/webhooks/engine, notifications', () => {
 
         expect(response.status).toBe(202)
         const update = db.writes('sessions').find(write => write.method === 'update')
-        expect(update?.payload).toEqual({ status: 'idle', limit_resumes_at: null })
+        expect(update?.payload).toEqual({ status: 'idle', limit_resumes_at: null, last_message: 'Done with the report', last_message_from: 'agent', last_message_author_id: null, last_message_at: expect.any(String) })
         expect(captureServer).not.toHaveBeenCalled()
     })
 

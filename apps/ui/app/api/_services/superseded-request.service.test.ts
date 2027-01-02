@@ -13,7 +13,7 @@ vi.mock('@rerun/analytics/server', () => ({ captureServer: async () => {}, deter
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: async () => null }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE }) }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async () => null, resolveWorkspaceOwner: async () => null }))
-vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {}, recordSentMessage: async () => {} }))
+vi.mock('./session-preview.service', () => ({ previewUpdate: () => null, recordAgentReply: async () => {}, recordSentMessage: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./run-alert.service', () => ({ alertOnRunEnd: async () => {} }))
 vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => true }))
