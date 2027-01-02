@@ -2,13 +2,13 @@ import { FOREMAN_AGENT_ID, type Conversation } from '@rerun/contracts'
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native'
 import { Alert } from 'react-native'
 
-import { archiveConversation, markConversationUnread } from '@/api/chat'
+import { archiveConversation, deleteConversation, markConversationUnread } from '@/api/chat'
 import { HomeConversations } from '@/components/home/HomeConversations'
 import type { WorkspaceConversationList } from '@/data/useWorkspaceConversations'
 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
-jest.mock('@/api/chat', () => ({ archiveConversation: jest.fn(async () => {}), deleteConversation: jest.fn(), markConversationUnread: jest.fn(async () => {}) }))
+jest.mock('@/api/chat', () => ({ archiveConversation: jest.fn(async () => {}), deleteConversation: jest.fn(async () => {}), markConversationUnread: jest.fn(async () => {}) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }) }))
 
 const NAMES: Record<string, string> = { scout: 'Scout', writer: 'Writer', [FOREMAN_AGENT_ID]: 'Chief of Staff' }
@@ -17,7 +17,7 @@ const conversation = (id: string, agentId: string, more: Partial<Conversation> =
 
 const listOf = (...conversations: Conversation[]) => ({ state: 'ready', conversations, pins: [] as string[] | null, loadingOlder: false, reload: jest.fn(), loadOlder: jest.fn(), setPinned: jest.fn(async () => {}) }) satisfies WorkspaceConversationList
 
-const drawn = (list: WorkspaceConversationList, more: Partial<Parameters<typeof HomeConversations>[0]> = {}) => <HomeConversations list={list} nameOf={id => NAMES[id]} isOpen={() => false} onOpen={() => {}} onArchived={() => {}} asleep={false} {...more} />
+const drawn = (list: WorkspaceConversationList, more: Partial<Parameters<typeof HomeConversations>[0]> = {}) => <HomeConversations list={list} nameOf={id => NAMES[id]} isOpen={() => false} onOpen={() => {}} onGone={() => {}} asleep={false} {...more} />
 
 function selectedRow(title: string): boolean {
     let node = screen.getByText(title).parent
@@ -77,11 +77,11 @@ describe('HomeConversations', () => {
     })
 
     it('pins, marks unread and archives from a long press', async () => {
-        const onArchived = jest.fn()
+        const onGone = jest.fn()
         const leads = conversation('leads', 'scout')
         const list = listOf(leads)
-        await render(drawn(list, { onArchived }))
-        expect(itemsOf('About leads, Scout')).toEqual(['Pin to top', 'Mark as unread', 'Archive'])
+        await render(drawn(list, { onGone }))
+        expect(itemsOf('About leads, Scout')).toEqual(['Pin to top', 'Mark as unread', 'Archive', 'Delete'])
         const press = (item: string) => act(async () => void fireEvent.press(menuOf('About leads, Scout').getByText(item)))
         await press('Pin to top')
         expect(list.setPinned).toHaveBeenCalledWith('leads', true)
@@ -89,8 +89,23 @@ describe('HomeConversations', () => {
         expect(markConversationUnread).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'leads')
         await press('Archive')
         expect(archiveConversation).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'leads')
-        expect(onArchived).toHaveBeenCalledWith(leads)
+        expect(onGone).toHaveBeenCalledWith(leads)
         expect(list.reload).toHaveBeenCalledTimes(2)
+    })
+
+    it('deletes from a long press, once confirmed', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+        const onGone = jest.fn()
+        const leads = conversation('leads', 'scout')
+        const list = listOf(leads)
+        await render(drawn(list, { onGone }))
+        await act(async () => void fireEvent.press(menuOf('About leads, Scout').getByText('Delete')))
+        expect(alert).toHaveBeenCalledWith('Delete this conversation?', expect.any(String), expect.any(Array))
+        expect(deleteConversation).not.toHaveBeenCalled()
+        await act(async () => alert.mock.lastCall![2]!.find(button => button.style === 'destructive')!.onPress!())
+        expect(deleteConversation).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'leads')
+        expect(onGone).toHaveBeenCalledWith(leads)
+        expect(list.reload).toHaveBeenCalledTimes(1)
     })
 
     it('says why a pin was refused, and offers none on a hub older than them', async () => {
@@ -101,6 +116,6 @@ describe('HomeConversations', () => {
         await act(async () => void fireEvent.press(menuOf('About leads, Scout').getByText('Pin to top')))
         expect(alert).toHaveBeenCalledWith('Could not update the pin', 'You can pin up to 50 conversations.')
         await screen.rerender(drawn({ ...list, pins: null }))
-        expect(itemsOf('About leads, Scout')).toEqual(['Mark as unread', 'Archive'])
+        expect(itemsOf('About leads, Scout')).toEqual(['Mark as unread', 'Archive', 'Delete'])
     })
 })

@@ -141,7 +141,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
         go(isGeneral(conversation) ? generalHref(conversation.agentId, conversation.id) : threadHref(conversation.agentId, conversation.id))
     }
     const isOpen = (conversation: Conversation) => openPageId !== null && (openPageId === conversation.id || (openPageId === GENERAL_PAGE_ID && isGeneral(conversation) && openAgentId === conversation.agentId))
-    const leaveArchived = (conversation: Conversation) => {
+    const leaveGone = (conversation: Conversation) => {
         if (isOpen(conversation)) go(generalHref(conversation.agentId, coworkers?.find(coworker => coworker.id === conversation.agentId)?.generalSessionId))
     }
     const coworkerNames = new Map(coworkers?.map(coworker => [coworker.id, coworker.name]))
@@ -222,7 +222,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                             </AppText>
                         )}
 
-                        {listsConversations && board.state === 'ready' && <HomeConversations list={conversations} nameOf={nameOf} isOpen={isOpen} onOpen={openConversation} onArchived={leaveArchived} asleep={!!machineAway} />}
+                        {listsConversations && board.state === 'ready' && <HomeConversations list={conversations} nameOf={nameOf} isOpen={isOpen} onOpen={openConversation} onGone={leaveGone} asleep={!!machineAway} />}
 
                         {recent.map((coworker, index) => (
                             <Animated.View key={`recent:${coworker.id}`} layout={layout} entering={fill.rowEntering(index + 1)} exiting={FadeOut.duration(120)}>
