@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { adoptEngineSessionAction, archiveConversationAction, attention, chip, container, entry, listAgentSessionsAction, markUnread, minutesAgo, mountChatsList, onSelect, onThreadGone, places, render, restoreConversationAction, scrollToTheEnd, titles, toastError, UNFILED, unmountChatsList, unseen } from './agent-chats-list.harness'
+import { adoptEngineSessionAction, archiveConversationAction, attention, chip, container, entry, listAgentSessionsAction, listAgentThreadPlacesAction, markUnread, minutesAgo, mountChatsList, onSelect, onThreadGone, places, render, restoreConversationAction, scrollToTheEnd, serveActionsOneByOne, titles, toastError, UNFILED, unmountChatsList, unseen } from './agent-chats-list.harness'
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { SessionHistoryPage } from '@rerun/contracts'
@@ -30,6 +30,18 @@ describe('AgentChatsList', () => {
         await render()
 
         expect(notOpened()).toEqual([])
+    })
+
+    // RER-2150: each read of the list waited for the one before it, 13 s for a place opened on a slow hub.
+    it('shows the place opened without waiting for the other reads of the list', async () => {
+        serveActionsOneByOne()
+        listAgentThreadPlacesAction.mockReturnValue(new Promise(() => {}))
+        listAgentSessionsAction.mockImplementation(async (_agentId, filter) => ({ entries: filter === 'coworkers' ? [{ ...entry('asked', minutesAgo(1)), source: 'agent' as const }] : [entry('t1', minutesAgo(1))], before: null }))
+        await render()
+        expect(titles()).toEqual(['t1 title'])
+
+        await act(async () => chip('From coworkers').click())
+        expect(titles()).toEqual(['asked title'])
     })
 
     describe('« Mark as unread » in the menu of a row', () => {

@@ -29,6 +29,8 @@ vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({}))
 vi.mock('@/app/api/_actions/messages-trigger.actions', () => ({}))
 vi.mock('@/app/api/_actions/publish.actions', () => ({}))
 vi.mock('@/app/api/_actions/services.actions', () => ({}))
+vi.mock('@/app/api/_actions/session.actions', () => ({}))
+vi.mock('@/app/api/_actions/thread-folders.actions', () => ({}))
 vi.mock('@/app/api/_actions/vault.actions', () => ({}))
 vi.mock('@/app/api/_actions/workspace-db.actions', () => ({}))
 vi.mock('@/components/agent/AgentRunHistory', () => ({ adoptRunSession: vi.fn(), RunHistoryList: () => null }))
@@ -74,15 +76,19 @@ const { AgentPanelMemories } = await import('./AgentPanelMemories')
 const { AgentPanelScheduled } = await import('./AgentPanelScheduled')
 const { AgentPanelServices } = await import('./AgentPanelServices')
 const { AgentPanelTriggers } = await import('./AgentPanelTriggers')
+const { AgentChatsList } = await import('./sheet/AgentChatsList')
 const { MessagesTriggerEditor } = await import('./messages-trigger/MessagesTriggerEditor')
 const { CoworkerEmail } = await import('./email/CoworkerEmail')
 const { AgentPublishedPanel } = await import('@/components/published/AgentPublishedPanel')
 const { ForemanCheckinsRow, ForemanCheckinsScreen } = await import('@/components/foreman/ForemanCheckins')
+const { forgetLastKnown } = await import('@/lib/reads/last-known')
 const { useAddonsStore } = await import('@/stores/addons.store')
 const { ForemanRoutines } = await import('@/components/foreman/ForemanRoutines')
 
 const routine = { agentId: 'scout', slug: 'digest', name: 'Morning digest', enabled: true, cron: '0 8 * * *', runAt: null, timezone: 'UTC', everyWeeks: null, weeksFrom: null, lastRunAt: null, kind: 'instruction', runsOn: null, runsTask: false }
 const boardView = { id: 'by-stage', name: 'By stage', layout: 'board', groupBy: 'stage', fields: { title: 'company' } }
+
+const thread = { id: 't1', agentId: 'scout', engineSessionId: 'engine-t1', title: 'Quarterly review', status: 'idle', updatedAt: '2026-12-29T12:00:00Z', source: 'dashboard', originAgentId: null, originAgentName: null, automationName: null, outcome: null, kind: 'thread', createdAt: '2026-12-29T12:00:00Z', firstMessage: null, archivedAt: null }
 
 const slack = { slug: 'slack', connected: true, accounts: [{ id: 'a1', name: 'Team Slack', status: 'active' }], coworkers: [{ id: 'scout', name: 'Scout', accountId: 'a1', events: ['mention'] }], team: [], rules: {}, cost: null }
 
@@ -109,6 +115,11 @@ const HEALTHY: Record<string, unknown> = {
     agentMemories: [{ id: 'm1', content: 'Prefers short answers' }],
     memoryRecall: [{ id: 'm2', content: 'Works from Lyon' }],
     foremanCheckins: { available: true, proactive: { enabled: true, connectionId: null, model: null }, nextAt: null, checkins: [], canClear: true },
+    threadPage: { entries: [thread], before: null },
+    threadFolders: { folders: [], available: true },
+    threadPlaces: { chats: 1, fromCoworkers: 0, routines: [] },
+    agentArchived: { entries: [], total: 0 },
+    conversationsDeletable: true,
     agentEmail: { address: 'scout@mail.test', workspaceReceives: true },
 }
 
@@ -144,6 +155,7 @@ const SCREENS: Screen[] = [
     { screen: 'New iMessage trigger, its Macs', render: () => h(MessagesTriggerEditor, { agentId, onDone: () => {}, onBack: () => {} }), read: 'linkedMacs', content: 'Any new message', empty: 'No Mac linked' },
     { screen: 'New iMessage trigger, its conversations', render: () => h(MessagesTriggerEditor, { agentId, onDone: () => {}, onBack: () => {} }), read: 'macChats', content: 'Any new message' },
     { screen: 'Memories', render: () => h(AgentPanelMemories, { agentId }), read: 'agentMemories', content: 'Prefers short answers', empty: 'No memories yet' },
+    { screen: 'Conversations', render: () => h(AgentChatsList, { agentId, agentName: 'Scout', activeSessionId: null, initialFilter: 'all', onSelect: () => {}, onRename: async () => true, onThreadGone: () => {}, onCreateNew: () => {}, onClose: () => {} }), read: 'threadPage', content: 'Quarterly review', empty: 'No chat yet' },
     { screen: 'Check-ins', render: () => h(ForemanCheckinsScreen, { name: 'Chief of Staff', avatar: null, onBack: () => {}, onClose: () => {} }), read: 'foremanCheckins', content: 'Check in now' },
     { screen: 'E-mail', render: () => h(CoworkerEmail, { agentId: randomUuid(), name: 'Scout' }), read: 'agentEmail', content: 'scout@mail.test' },
 ]
@@ -181,6 +193,7 @@ async function open(element: ReactNode) {
 beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     localStorage.clear()
+    forgetLastKnown()
     useAddonsStore.setState(useAddonsStore.getInitialState())
     container = document.createElement('div')
     document.body.append(container)

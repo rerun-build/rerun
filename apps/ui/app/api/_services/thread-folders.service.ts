@@ -24,8 +24,8 @@ type FolderScope = { agentId: string; conn: EngineConnection; engineAgentId: str
 const FILED_COLUMNS = ['id', 'engine_session_id', 'source', 'title', 'automation_name'] as const
 
 // The places of the list wait on where threads are filed: a machine that hangs leaves them as they were
-// before folders rather than holding the list up. Past it, the list shows no folder section either.
-export const FOLDERS_READ_MS = 3_000
+// before folders rather than holding the list up.
+const FOLDERS_READ_MS = 3_000
 
 // Null when the caller sees none of the coworker's conversations, or when its engine predates folders.
 async function folderScope(agentId: string, actor?: Actor): Promise<FolderScope | null> {
@@ -146,9 +146,9 @@ export async function fileThread(agentId: string, sessionId: string, folderId: s
     await fileOnEngine(scope.conn, scope.engineAgentId, scope.owner, data.engine_session_id, folderId).catch(refusedByEngine)
 }
 
-/** A page of the coworker's history; asked for the threads of one folder or of none, it reads where each one is filed first. */
+/** A page of the coworker's history; asked for the threads of one folder or of none, it also reads where each one is filed. */
 export async function listSessionsOfPlace(agentId: string, actor: Actor | undefined, filter: SessionHistoryFilter, before: string | undefined, options: HistoryOptions, limit: number): Promise<SessionHistoryPage> {
-    const filed = options?.folder ? await filedThreads(agentId, actor) : undefined
+    const filed = options?.folder ? filedThreads(agentId, actor) : undefined
     return listAgentSessions(agentId, actor, filter, before, options, limit, filed)
 }
 

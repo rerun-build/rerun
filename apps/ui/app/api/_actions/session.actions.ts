@@ -46,13 +46,9 @@ export async function listAgentSessionsAction(agentId: string, filter: SessionHi
     return listSessionsOfPlace(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options), THREAD_PAGE_SIZE)
 }
 
-// Null when the read failed: the places then show without their counts. The list files threads in
-// folders, so a filed thread is left out of its place.
-export async function listAgentThreadPlacesAction(agentId: string): Promise<ThreadPlaces | null> {
-    return listThreadPlaces(agentId, undefined, true).catch(err => {
-        reportBestEffortFailure(err, 'thread places not read', { agentId })
-        return null
-    })
+// The list files threads in folders, so a filed thread is left out of its place.
+export async function listAgentThreadPlacesAction(agentId: string): Promise<ThreadPlaces> {
+    return listThreadPlaces(agentId, undefined, true)
 }
 
 // Null when the read failed: the threads General holds stay, and a page asked by scrolling can be retried.
@@ -73,7 +69,7 @@ export async function adoptEngineSessionAction(agentId: string, engineSessionId:
 }
 
 export async function listArchivedAgentSessionsAction(agentId: string): Promise<{ entries: SessionHistoryEntry[]; total: number }> {
-    return listArchivedAgentSessions(agentId).catch(() => ({ entries: [], total: 0 }))
+    return listArchivedAgentSessions(agentId)
 }
 
 export type ThreadActionResult = { ok: true } | ActionFailure

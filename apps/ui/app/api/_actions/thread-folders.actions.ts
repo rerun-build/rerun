@@ -1,18 +1,16 @@
 'use server'
 
 import { createThreadFolderSchema, fileConversationSchema, renameThreadFolderSchema, type ThreadFolder, type ThreadFolders } from '@rerun/contracts'
-import { createThreadFolder, deleteThreadFolder, fileThread, FOLDERS_READ_MS, listThreadFolders, renameThreadFolder } from '@/app/api/_services/thread-folders.service'
+import { createThreadFolder, deleteThreadFolder, fileThread, listThreadFolders, renameThreadFolder } from '@/app/api/_services/thread-folders.service'
 import { ApiError } from '@/lib/api-error'
-import { fallbackAfter } from '@/lib/fallback-after'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 
 type Done<T = object> = ({ ok: true } & T) | ActionFailure
 
 const refused = (err: unknown): ActionFailure => (err instanceof ApiError && err.code ? failure(err.code) : failureOf(err))
 
-// Unavailable when nothing could be read in time: the list then shows no folder section.
 export async function listThreadFoldersAction(agentId: string): Promise<ThreadFolders> {
-    return fallbackAfter(listThreadFolders(agentId), { folders: [], available: false }, FOLDERS_READ_MS)
+    return listThreadFolders(agentId)
 }
 
 export async function createThreadFolderAction(agentId: string, name: string, parentId: string | null): Promise<Done<{ folder: ThreadFolder }>> {
