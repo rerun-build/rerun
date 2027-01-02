@@ -7,7 +7,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
 type Speaker = 'user' | 'agent'
 
-function previewUpdate(text: string, from: Speaker, authorId: string | null): SessionUpdate | null {
+export function previewUpdate(text: string, from: Speaker, authorId: string | null): SessionUpdate | null {
     const preview = messagePreview(text)
     return preview ? { last_message: preview, last_message_from: from, last_message_author_id: authorId, last_message_at: new Date().toISOString() } : null
 }

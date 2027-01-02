@@ -17,7 +17,7 @@ vi.mock('@/lib/ai/generate-run-title', () => ({
 }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE }) }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async () => null, resolveWorkspaceOwner: async () => null }))
-vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
+vi.mock('./session-preview.service', () => ({ previewUpdate: () => null, recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
 vi.mock('./run-alert.service', () => ({ alertOnRunEnd: async (_workspaceId: number, end: unknown) => void state.runEnds.push(end) }))

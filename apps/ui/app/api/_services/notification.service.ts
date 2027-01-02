@@ -35,7 +35,7 @@ import { toJson } from '@rerun/db/json'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
 import { attempted, sendWithinCap } from './email-cap.service'
-import { recordAgentReply } from './session-preview.service'
+import { previewUpdate, recordAgentReply } from './session-preview.service'
 import { setAsideEarlierRequests } from './superseded-request.service'
 import { alertOnRunEnd } from './run-alert.service'
 import { participantIdOf, recordSessionParticipant } from './notification-audience.service'
@@ -132,13 +132,13 @@ export async function recordNotification(token: string, payload: NotificationPay
 
     // The engine is the source of truth for run completion. Mirror it onto the session
     // status so the UI unsticks from 'working' even when the SSE stream was cut. Best-effort.
-    await applySessionStatus(supabase, agent ?? null, notification)
+    const reply = agentReplyOf(notification)
+    const replied = await applySessionStatus(supabase, agent ?? null, notification, reply ? previewUpdate(reply, 'agent', null) : null)
     // After the response: a model call must not hold the engine's webhook open.
     after(() => retitleAutomatedRun(supabase, engine.workspaceId, agent?.id ?? null, notification))
-    const reply = agentReplyOf(notification)
     const agentId = agent?.id
     const engineSessionId = notification.sessionId
-    if (reply && agentId && engineSessionId) after(() => recordAgentReply(agentId, engineSessionId, reply))
+    if (reply && !replied && agentId && engineSessionId) after(() => recordAgentReply(agentId, engineSessionId, reply))
 
     // After the response, like the rest: the alerts a member set count the rows just written.
     if (agent && isRunCompletion(notification.event) && (notification.kind === 'error' || notification.kind === 'done')) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: notification.kind === 'error', engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
@@ -329,20 +329,24 @@ export async function touchConversation(workspaceId: number, engineAgentId: stri
     if (agent.kind === 'foreman') for (const row of touched ?? []) await copyToShippedForemanRow(row.id)
 }
 
-async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: string; kind: AgentKind } | null, notification: StoredNotification): Promise<void> {
+// `preview`, the line of the reply, goes in the same write: Realtime checks every write of `sessions`
+// against every open tab of every workspace (RER-2168). Answers whether the conversation's row was written.
+async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: string; kind: AgentKind } | null, notification: StoredNotification, preview: SessionUpdate | null = null): Promise<boolean> {
     const status = completionStatus(notification)
     const agentId = agent?.id
-    if (!status || !agentId || !notification.sessionId) return
+    if (!status || !agentId || !notification.sessionId) return false
+    let written = false
     try {
         // An archived conversation stays idle: the end of the run its archiving stopped must not bring
         // it back among what waits on someone.
-        let query = supabase.from('sessions').update<SessionUpdate>({ status, limit_resumes_at: limitResumesAt(notification) }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId).is('archived_at', null)
+        let query = supabase.from('sessions').update<SessionUpdate>({ status, limit_resumes_at: limitResumesAt(notification), ...preview }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId).is('archived_at', null)
         // The other awaiting_* states hold because the run stopped on them and never emitted its
         // `done`. An `info` notification does not stop the run, so that `done` does arrive, seconds
         // later: without this guard it would clear the acknowledgement the notification just asked for.
         if (status === 'idle') query = query.neq('status', 'awaiting_ack')
         const { data: updated, error, count } = await query.select('id')
         if (error) console.error('[notification] failed to update session status', error)
+        written = !!updated?.length
         if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
         // Postgres does not fail an UPDATE that matches nothing, so an unmirrored session would
         // silently keep whatever status it ends up with.
@@ -356,6 +360,7 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
     } catch (err) {
         console.error('[notification] failed to update session status', err)
     }
+    return written
 }
 
 // An error says how a coworker is doing only while it is the last thing it did, as the Chief of Staff

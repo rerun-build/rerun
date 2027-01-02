@@ -15,7 +15,7 @@ vi.mock('@rerun/analytics/server', () => ({ captureServer: async () => {}, deter
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: async () => null }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE }) }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async () => null, resolveWorkspaceOwner: async () => null }))
-vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
+vi.mock('./session-preview.service', () => ({ previewUpdate: () => null, recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
