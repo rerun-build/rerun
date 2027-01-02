@@ -387,3 +387,64 @@ describe('saving the auto top-up', () => {
         expect(mocks.stripe.subscriptions.retrieve).not.toHaveBeenCalled()
     })
 })
+
+describe('an organization whose quantity follows its workspaces', () => {
+    beforeEach(() => open({ row: { prorated_seats: true, max_workspaces: 300 }, running: 10 }))
+
+    it('keeps its ceiling whatever the subscription says', async () => {
+        live.quantity = 5
+        await inStep()
+        live.periodEnd = NEXT_PERIOD_END
+        await inStep()
+        expect(organization()).toMatchObject({ max_workspaces: 300, scheduled_seats: null, current_period_end: isoOf(NEXT_PERIOD_END) })
+    })
+
+    it('keeps the ceiling set since the row was read, and the rest of what the subscription says', async () => {
+        open({ running: 10 })
+        const before = await seats.readBillingRow(db(), NORDLYS)
+        Object.assign(organization(), { prorated_seats: true, max_workspaces: 300 })
+        Object.assign(live, { quantity: 7, status: 'past_due', periodEnd: NEXT_PERIOD_END })
+        await seats.writeSubscription(db(), before, subscription())
+        expect(organization()).toMatchObject({ max_workspaces: 300, scheduled_seats: null, subscription_status: 'past_due', current_period_end: isoOf(NEXT_PERIOD_END) })
+    })
+
+    it('follows the subscription again when it stopped since the row was read', async () => {
+        const before = await seats.readBillingRow(db(), NORDLYS)
+        Object.assign(organization(), { prorated_seats: false, max_workspaces: 10 })
+        live.quantity = 12
+        await seats.writeSubscription(db(), before, subscription())
+        expect(organization()).toMatchObject({ prorated_seats: false, max_workspaces: 12 })
+    })
+
+    it('has no place to price, buy, give up or keep', async () => {
+        await expect(seats.quoteSeats(db(), NORDLYS, 12, { trial: 'refuse' })).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        await expect(set(12)).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        await expect(seats.keepPaidSeats(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        expect(live.quantity).toBe(10)
+        expect(charges).toEqual([])
+    })
+
+    it('opens up to its ceiling without charging, even with an old rule to buy more', async () => {
+        open({ row: { ...RULE, prorated_seats: true, max_workspaces: 11 }, running: 10 })
+        await topUps.assertRoomForWorkspace(db(), NORDLYS)
+        world.rows('workspaces').push(workspaceRow(60))
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 11 } })
+        expect(charges).toEqual([])
+    })
+
+    it('opens nothing more while a payment is due', async () => {
+        open({ row: { prorated_seats: true, max_workspaces: 300, subscription_status: 'past_due' }, running: 10 })
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationSubscriptionNotActive' })
+    })
+
+    it('takes no auto top-up', async () => {
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, { enabled: true, threshold: 2, batch: 5, max: 20 })).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, { enabled: false, threshold: 2, batch: 5, max: 20 })).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        expect(organization().auto_top_up_enabled).toBeFalsy()
+    })
+})
+
+it('still opens workspaces on places paid ahead while a payment is late', async () => {
+    open({ row: { subscription_status: 'past_due' }, running: 9 })
+    await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).resolves.toBeUndefined()
+})

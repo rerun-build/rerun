@@ -6,8 +6,8 @@ import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { withPaidTime, type PaidTime } from '@/ee/lib/billing/currency-change'
 import { assertSubscriptionEditable } from '@/ee/lib/billing/organization-items'
-import { heldSeats, subscriptionColumns, type HeldSeats } from '@/ee/lib/billing/organization-seats'
-import { idOf, stripe } from '@/ee/lib/billing/stripe'
+import { heldSeats, standingColumns, type HeldSeats } from '@/ee/lib/billing/organization-seats'
+import { everyItem, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { isUnpaidTrial, seatItemOf } from '@/ee/lib/billing/white-label'
 import { updateWithPayment } from '@/ee/services/billing'
 import { countActiveWorkspaces } from '@/ee/services/organization-context.service'
@@ -32,6 +32,7 @@ const BILLING_COLUMNS = [
     'billing',
     'max_workspaces',
     'scheduled_seats',
+    'prorated_seats',
     'stripe_customer_id',
     'stripe_subscription_id',
     'subscription_status',
@@ -69,16 +70,25 @@ export async function organizationOfSubscription(supabase: Client, subscriptionI
 // The row brought to what the subscription says now. A new count lets the auto top-up tell its owners
 // again when it reaches its ceiling. `trial`: what this very event settled about its free trial.
 export async function writeSubscription(supabase: Client, row: BillingRow, subscription: Stripe.Subscription, trial: Partial<Pick<BillingRow, 'trial_ends_at' | 'trial_converted_at'>> = {}): Promise<void> {
-    const settled = { ...row, ...trial }
+    const { data, error } = await supabase
+        .from('organizations')
+        .update<OrganizationUpdate>({ ...standingColumns(subscription), ...trial, ...(row.prorated_seats ? {} : placesColumns(row, { ...row, ...trial }, subscription)) })
+        .eq('id', row.id)
+        .eq('prorated_seats', row.prorated_seats)
+        .select('id')
+    if (error) throw new Error(error.message)
+    if (data?.length) return
+    // Turned prorated, or back, since `row` was read: its maximum is no longer the same thing.
+    const current = await readBillingRow(supabase, row.id)
+    if (current.prorated_seats !== row.prorated_seats) await writeSubscription(supabase, current, subscription, trial)
+}
+
+function placesColumns(row: BillingRow, settled: BillingRow, subscription: Stripe.Subscription): OrganizationUpdate {
     const { seats, scheduled } = heldSeats(settled, subscription)
     // Until its first invoice is paid, an organization keeps what its trial held: Stripe calls the
     // subscription `active` an hour before it charges the card.
     const maxWorkspaces = isUnpaidTrial(settled) ? Math.min(seats, WHITE_LABEL_TRIAL_WORKSPACES) : seats
-    const { error } = await supabase
-        .from('organizations')
-        .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), ...trial, max_workspaces: maxWorkspaces, scheduled_seats: scheduled, ...(maxWorkspaces === row.max_workspaces ? {} : { auto_top_up_limit_noticed_at: null }) })
-        .eq('id', row.id)
-    if (error) throw new Error(error.message)
+    return { max_workspaces: maxWorkspaces, scheduled_seats: scheduled, ...(maxWorkspaces === row.max_workspaces ? {} : { auto_top_up_limit_noticed_at: null }) }
 }
 
 // --- One change at a time -------------------------------------------------------------------------
@@ -131,6 +141,13 @@ export async function requireEditableSeats(supabase: Client, organizationId: str
     return { row, subscription, item, activeWorkspaces, ...heldSeats(row, subscription) }
 }
 
+// Prorated, there is no place to buy ahead, to give up or to keep.
+export async function requireSellableSeats(supabase: Client, organizationId: string): Promise<EditableSeats> {
+    const editable = await requireEditableSeats(supabase, organizationId)
+    if (editable.row.prorated_seats) throw new AppError('organizationBillingManual')
+    return editable
+}
+
 // Never under the minimum nor under the workspaces running now, never above what is sold alone.
 export function assertSeats(seats: number, activeWorkspaces: number): void {
     if (!Number.isInteger(seats) || seats > WHITE_LABEL_SELF_SERVE_MAX) throw new AppError('organizationSeatsAboveMax', { max: WHITE_LABEL_SELF_SERVE_MAX })
@@ -181,6 +198,12 @@ export async function monthlyCentsAt(supabase: Client, organizationId: string, {
     return tieredMonthlyCents(tiers, seats) + proApps + machines
 }
 
+// The changes of a subscription that wait for an invoice to draw them.
+export async function pendingItemsOf(customer: string, subscriptionId: string): Promise<Stripe.InvoiceItem[]> {
+    const waiting = await everyItem(stripe.invoiceItems.list({ customer, pending: true, limit: 100 }))
+    return waiting.filter(item => idOf(item.parent?.subscription_details?.subscription) === subscriptionId)
+}
+
 // --- The price of another count -------------------------------------------------------------------
 
 export type SeatsQuote = {
@@ -198,7 +221,7 @@ export type SeatsQuote = {
 }
 
 export async function quoteSeats(supabase: Client, organizationId: string, seats: number, { trial }: { trial: 'quote' | 'refuse' }): Promise<SeatsQuote> {
-    const editable = await requireEditableSeats(supabase, organizationId)
+    const editable = await requireSellableSeats(supabase, organizationId)
     const trialing = editable.subscription.status === 'trialing'
     if (trialing && trial === 'refuse') throw new AppError('organizationTrialRunning')
     if (trialing || seats !== editable.seats) assertSeats(seats, editable.activeWorkspaces)
@@ -312,7 +335,7 @@ export async function refreshSeats(supabase: Client, { row, subscription }: Pick
 // paid for today cancels a cut.
 export async function setPaidSeats(supabase: Client, organizationId: string, seats: number, paidBy: PaidBy): Promise<SeatsRaise> {
     return withSeatsLock(supabase, organizationId, async () => {
-        const editable = await requireEditableSeats(supabase, organizationId)
+        const editable = await requireSellableSeats(supabase, organizationId)
         if (editable.subscription.status === 'trialing') throw new AppError('organizationTrialRunning')
         if (seats !== editable.seats) assertSeats(seats, editable.activeWorkspaces)
 
@@ -327,7 +350,7 @@ export async function setPaidSeats(supabase: Client, organizationId: string, sea
 // "Keep them": the cut that was to come is dropped, and nothing is charged for places already paid.
 export async function keepPaidSeats(supabase: Client, organizationId: string): Promise<void> {
     await withSeatsLock(supabase, organizationId, async () => {
-        const editable = await requireEditableSeats(supabase, organizationId)
+        const editable = await requireSellableSeats(supabase, organizationId)
         if (editable.scheduled !== null) await setQuantity(editable, editable.seats)
         await refreshSeats(supabase, editable)
     })

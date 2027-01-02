@@ -171,6 +171,14 @@ describe('creating a workspace', () => {
         expect(world.rows('workspaces')).toHaveLength(count)
     })
 
+    it('opens up to the ceiling of a prorated organization, unless a payment is due', async () => {
+        Object.assign(world.rows('organizations')[0]!, { billing: 'stripe', stripe_subscription_id: 'sub_1', prorated_seats: true, max_workspaces: 2, subscription_status: 'past_due' })
+        await expect(create()).rejects.toMatchObject({ code: 'organizationSubscriptionNotActive' })
+        world.rows('organizations')[0].subscription_status = 'active'
+        await create()
+        await expect(create({ name: 'One too many' })).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 2 } })
+    })
+
     it('refuses past the limit', async () => {
         world.rows('organizations')[0].max_workspaces = 1
         await expect(create()).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 1 } })

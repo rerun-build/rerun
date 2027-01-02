@@ -136,7 +136,7 @@ export async function saveWorkspaceProApps(ctx: OrganizationContext, workspaceId
         const others = (await runningWorkspaceIds(ctx.supabase, ctx.organization.id)).filter(id => id !== workspaceId)
         const othersSlots = await slotsOf(ctx.supabase, others)
         const quantities = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, othersSlots[slug] + slots[slug]])) as ProAppSlots
-        await setOrganizationAddOns(subscription, proAppItemsFor(quantities), { charge: true, idempotencyKey: `pro-apps-${requestId}`, endTrial })
+        await setOrganizationAddOns(subscription, proAppItemsFor(quantities), { charge: true, onNextInvoice: ctx.organization.prorated_seats, idempotencyKey: `pro-apps-${requestId}`, endTrial })
     }
     await writeSlots(ctx.supabase, workspaceId, slots)
     return loadWorkspaceProApps(ctx, workspaceId)

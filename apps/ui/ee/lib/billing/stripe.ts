@@ -250,3 +250,10 @@ export function quantitiesFromItems(items: Stripe.SubscriptionItem[]): { hasBase
 
     return { hasBase, quantities }
 }
+
+// Every page of a list Stripe answers by the hundred.
+export async function everyItem<T>(list: AsyncIterable<T>): Promise<T[]> {
+    const items: T[] = []
+    for await (const item of list) items.push(item)
+    return items
+}

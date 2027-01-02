@@ -83,6 +83,20 @@ describe('the accounts an organization gives a workspace', () => {
         expect(slotsOf(CLIENT)).toEqual({ whatsapp: 3, linkedin: 0 })
     })
 
+    it('leaves the charge to the next invoice when every change waits there', async () => {
+        onStripe()
+        world.rows('organizations')[0]!.prorated_seats = true
+
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 0 }, REQUEST)
+
+        expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith(
+            'sub_org',
+            { items: [{ price: 'price_whatsapp_slot', quantity: 2, metadata: { kind: 'organization_pro_app' } }], proration_behavior: 'create_prorations' },
+            { idempotencyKey: `pro-apps-${REQUEST}-raise` },
+        )
+        expect(slotsOf(CLIENT)).toMatchObject({ whatsapp: 2 })
+    })
+
     it('charges the raise and credits nothing for the cut made with it', async () => {
         onStripe()
         given(CLIENT, 'whatsapp', 1)

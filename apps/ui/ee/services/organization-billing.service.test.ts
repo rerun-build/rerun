@@ -454,6 +454,30 @@ describe('changing the currency of its invoices', () => {
     })
 })
 
+describe('an organization billed on the workspaces it runs', () => {
+    const prorated = (overrides: Record<string, unknown> = {}) => paidOrganization({ prorated_seats: true, max_workspaces: 300, ...overrides })
+
+    it('keeps its ceiling when a webhook brings another quantity', async () => {
+        open(prorated())
+        await applied(subscription({ quantity: 14, status: 'past_due' }))
+        expect(organization()).toMatchObject({ max_workspaces: 300, scheduled_seats: null, subscription_status: 'past_due' })
+    })
+
+    it('keeps its currency', async () => {
+        open(prorated())
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        await expect(billing.changeOrganizationCurrency(ctx(), 'eur')).rejects.toMatchObject({ code: 'currencyLocked' })
+        expect(mocks.replaceInCurrency).not.toHaveBeenCalled()
+    })
+
+    it('can come back with more workspaces than are sold alone', async () => {
+        open(prorated({ ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }), Array.from({ length: 120 }, (_, index) => workspaceRow(CLIENT + index)))
+        mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.test/renew' })
+        await billing.createOrganizationRenewalCheckout(ctx(), 100, 'usd')
+        expect(mocks.stripe.checkout.sessions.create).toHaveBeenCalledOnce()
+    })
+})
+
 describe('the console’s Billing', () => {
     it('says an organization billed by hand is', async () => {
         open(organizationRow())
