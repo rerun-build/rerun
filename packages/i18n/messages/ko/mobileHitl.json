@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "이 시작 허용",
             "failed": "컴퓨터에 저장되지 않았어요. 다시 시도하세요."
+        },
+        "admin": {
+            "title": "{coworker, select, none {#{computer}에서 관리자 명령이 필요해요} other {동료 {coworker}에게 #{computer}의 관리자 명령이 필요해요}}",
+            "note": "비밀번호는 컴퓨터에만 남아요. ‘컴퓨터’에서 언제든 끌 수 있어요.",
+            "notNow": "나중에",
+            "tonight": "오늘 밤까지 허용",
+            "longer": "다른 기간으로 허용",
+            "durations": {
+                "none": "종료일 없음",
+                "hour": "1시간 동안",
+                "tonight": "오늘 밤까지",
+                "week": "7일 동안"
+            },
+            "cancel": "취소",
+            "ownerOnly": "{owner, select, none {이 컴퓨터를 연결한 사람을 기다리는 중} other {이 컴퓨터를 연결한 {owner}님을 기다리는 중}}",
+            "needsPassword": "그 컴퓨터에서 한 번만, ‘내 계정’ > ‘이 컴퓨터’ > ‘관리자 명령’에서 비밀번호를 저장하고 ‘내 다른 기기에서 켜기’를 켜세요",
+            "refused": "컴퓨터가 받아들이지 않았어요. 동료가 화면을 사용 중이라면 끝난 뒤 다시 시도하세요.",
+            "noAnswer": "컴퓨터가 아직 응답하지 않았어요. 다시 온라인이 되면 관리자 명령이 켜져요.",
+            "loadFailed": "이 컴퓨터를 읽지 못했어요",
+            "retry": "다시 시도",
+            "failed": "전송되지 않았어요. 다시 시도하세요."
         }
     },
     "feature": {

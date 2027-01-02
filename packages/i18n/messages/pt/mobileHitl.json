@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Permitir esta inicialização",
             "failed": "Não salvo no computador. Tente novamente."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Comandos de administrador necessários em #{computer}} other {{coworker} precisa de Comandos de administrador em #{computer}}}",
+            "note": "A senha fica no computador. Desative quando quiser em Computadores.",
+            "notNow": "Agora não",
+            "tonight": "Permitir até hoje à noite",
+            "longer": "Permitir por outro período",
+            "durations": {
+                "none": "Sem data de término",
+                "hour": "Por 1 hora",
+                "tonight": "Até hoje à noite",
+                "week": "Por 7 dias"
+            },
+            "cancel": "Cancelar",
+            "ownerOnly": "{owner, select, none {Aguardando a pessoa que vinculou este computador} other {Aguardando {owner}, que vinculou este computador}}",
+            "needsPassword": "Uma única vez, nesse computador, em “Minha conta”, “Este computador”, “Comandos de administrador”: salve a senha dele e ative “Ativar pelos meus outros dispositivos”",
+            "refused": "O computador não aceitou. Se um coworker estiver usando a tela dele, tente de novo quando terminar.",
+            "noAnswer": "O computador ainda não respondeu. Os Comandos de administrador serão ativados quando ele voltar a ficar online.",
+            "loadFailed": "Não foi possível ler este computador",
+            "retry": "Tentar de novo",
+            "failed": "Não enviado. Tente de novo."
         }
     },
     "feature": {

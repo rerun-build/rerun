@@ -258,7 +258,21 @@
         "managersOnly": "Tohle může změnit jen správce nebo ten, kdo počítač propojil",
         "needsEngine": "Dostupné, až stroj pracovního prostoru odpoví",
         "link": "Propojit počítač",
-        "linkHint": "Otevři tento odkaz na počítači a nainstaluj {brand}"
+        "linkHint": "Otevři tento odkaz na počítači a nainstaluj {brand}",
+        "admin": {
+            "title": "Příkazy správce",
+            "hint": "sudo. Heslo zůstává na zařízení {name}",
+            "ownerOnly": "{owner, select, none {Změnit to může jen osoba, která ho připojila} other {Změnit to může jen uživatel {owner}, který ho připojil}}",
+            "needsPassword": "Jednou na zařízení {name} v části „Můj účet“, „Tento počítač“, „Příkazy správce“: ulož jeho heslo a zapni „Zapnout z mých dalších zařízení“",
+            "waiting": "Začne, až bude zařízení {name} znovu online",
+            "confirmTitle": "Zapnout příkazy správce na zařízení {name}?",
+            "confirmBody": "Kolegové tam pak budou moct spouštět příkazy jako správce. Každý příkaz se dál řídí režimem schvalování tohoto počítače.",
+            "confirmFullAccess": "Kolegové tam pak budou moct spouštět příkazy jako správce. Tento počítač má plný přístup: sudo běží bez dotazu.",
+            "fullAccess": "Plný přístup: sudo běží bez dotazu",
+            "howLong": "Jak dlouho",
+            "cancel": "Zrušit",
+            "refused": "Zařízení {name} to nepřijalo. Pokud jeho obrazovku používá kolega, zkus to znovu, až skončí."
+        }
     },
     "voice": {
         "title": "Hlas při hovoru",

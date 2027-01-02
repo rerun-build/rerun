@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Autoriser ce lancement",
             "failed": "Non enregistré sur l'ordinateur. Réessayez."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Commandes admin nécessaires sur #{computer}} other {{coworker} a besoin des commandes admin sur #{computer}}}",
+            "note": "Le mot de passe reste sur l’ordinateur. Désactivez à tout moment dans Ordinateurs.",
+            "notNow": "Plus tard",
+            "tonight": "Autoriser jusqu’à ce soir",
+            "longer": "Autoriser pour une autre durée",
+            "durations": {
+                "none": "Sans date de fin",
+                "hour": "Pendant 1 heure",
+                "tonight": "Jusqu'à ce soir",
+                "week": "Pendant 7 jours"
+            },
+            "cancel": "Annuler",
+            "ownerOnly": "{owner, select, none {En attente de la personne qui a relié cet ordinateur} other {En attente de {owner}, qui a relié cet ordinateur}}",
+            "needsPassword": "Une seule fois, sur cet ordinateur, dans « Mon compte », « Cet ordinateur », « Commandes admin » : enregistrez son mot de passe et activez « Activer depuis mes autres appareils »",
+            "refused": "L’ordinateur ne l’a pas pris en compte. Si un coworker utilise son écran, réessayez quand il aura terminé.",
+            "noAnswer": "L’ordinateur n’a pas encore répondu. Les commandes admin s’activeront quand il sera de nouveau en ligne.",
+            "loadFailed": "Impossible de lire cet ordinateur",
+            "retry": "Réessayer",
+            "failed": "Non envoyé. Réessayez."
         }
     },
     "feature": {

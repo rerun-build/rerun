@@ -1,6 +1,7 @@
+import { expiryOf } from '@rerun/contracts'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 
-import { allowOnComputer } from '@/api/computers'
+import { allowOnComputer, getComputerApprovals, setComputerAdmin } from '@/api/computers'
 import { showActionSheet } from '@/components/ui/system-dialogs'
 
 import { ComputerWidget } from './ComputerWidget'
@@ -8,7 +9,7 @@ import { ComputerWidget } from './ComputerWidget'
 jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
 jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
-jest.mock('@/api/computers', () => ({ allowOnComputer: jest.fn().mockResolvedValue(undefined) }))
+jest.mock('@/api/computers', () => ({ allowOnComputer: jest.fn().mockResolvedValue(undefined), getComputerApprovals: jest.fn(), setComputerAdmin: jest.fn() }))
 jest.mock('@/components/ui/system-dialogs', () => ({ showActionSheet: jest.fn() }))
 
 const WINDOW = { id: 'w1', app: 'Conductor', title: 'rerun-oss · release' }
@@ -112,5 +113,71 @@ describe('ComputerWidget for the launch of an MCP server', () => {
         const answered = { ...card(), pending: { ...card().pending, output: { status: 'delivered', card: { computerId: 'c1', always: null, mcpLaunch: withVariable } } } }
         await render(<ComputerWidget {...answered} />)
         expect(screen.getByText('${API_TOKEN}')).toBeTruthy()
+    })
+})
+
+// RER-2121: a command stopped on sudo, its Admin commands lent from the phone.
+describe('ComputerWidget for a command that needs sudo', () => {
+    const OFF = { on: false, until: null, mine: true, ready: true, pending: false, ownerName: 'Léa' }
+    const approvals = (admin?: typeof OFF) => ({ id: 'c1', name: 'Studio', handle: 'studio', canManage: true, settings: null, admin })
+    const commandInput = { computer: '#studio', reason: 'Update Xcode', commands: ['sudo softwareupdate -i -a'] }
+    const card = () => ({ ...props({}), pending: { kind: 'computer' as const, toolCallId: 'call-3', input: commandInput, output: { status: 'delivered', card: { computerId: 'c1', always: null, admin: true } } } })
+
+    beforeEach(() => {
+        jest.clearAllMocks()
+        jest.mocked(showActionSheet).mockReset()
+        jest.mocked(getComputerApprovals).mockResolvedValue(approvals(OFF))
+    })
+
+    it('lends them until tonight, then answers yes', async () => {
+        jest.mocked(setComputerAdmin).mockResolvedValue({ ...OFF, on: true })
+        const answered = card()
+        await render(<ComputerWidget {...answered} />)
+        expect(await screen.findByText('Julia needs Admin commands on #studio')).toBeTruthy()
+        expect(screen.getByText('sudo softwareupdate -i -a')).toBeTruthy()
+        await fireEvent.press(await screen.findByLabelText('Allow until tonight'))
+        await waitFor(() => expect(answered.onAnswer).toHaveBeenCalledTimes(1))
+        expect(setComputerAdmin).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'c1', { on: true, until: expiryOf('tonight') })
+        expect(answered.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*APPROVED\*\* — #studio/)
+    })
+
+    it('answers nothing when the computer did not take it, or the hub refused', async () => {
+        jest.mocked(setComputerAdmin).mockResolvedValueOnce(OFF).mockRejectedValueOnce(new Error('Only the person who linked this computer can change its Admin commands.'))
+        const answered = card()
+        await render(<ComputerWidget {...answered} />)
+        await fireEvent.press(await screen.findByLabelText('Allow until tonight'))
+        expect(await screen.findByText(/The computer did not take it/)).toBeTruthy()
+        await fireEvent.press(screen.getByLabelText('Allow until tonight'))
+        expect(await screen.findByText('Only the person who linked this computer can change its Admin commands.')).toBeTruthy()
+        expect(answered.onAnswer).not.toHaveBeenCalled()
+    })
+
+    it('tells another member who it waits for, and can still be put aside', async () => {
+        jest.mocked(getComputerApprovals).mockResolvedValue(approvals({ ...OFF, mine: false }))
+        const answered = card()
+        await render(<ComputerWidget {...answered} />)
+        expect(await screen.findByText('Waiting for Léa, who linked this computer')).toBeTruthy()
+        expect(screen.queryByLabelText('Allow until tonight')).toBeNull()
+        await fireEvent.press(screen.getByLabelText('Not now'))
+        expect(setComputerAdmin).not.toHaveBeenCalled()
+        expect(answered.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*DECLINED\*\* — #studio/)
+    })
+
+    it('says the read failed, and reads again', async () => {
+        jest.mocked(getComputerApprovals).mockRejectedValueOnce(new Error('offline'))
+        await render(<ComputerWidget {...card()} />)
+        expect(await screen.findByText("Couldn't read this computer")).toBeTruthy()
+        await fireEvent.press(screen.getByLabelText('Try again'))
+        expect(await screen.findByLabelText('Allow until tonight')).toBeTruthy()
+    })
+
+    it('gives way to the card of an ordinary command once sudo is lent, or cannot be from here', async () => {
+        jest.mocked(getComputerApprovals).mockResolvedValueOnce(approvals({ ...OFF, on: true }))
+        const { unmount } = await render(<ComputerWidget {...card()} />)
+        expect(await screen.findByLabelText('Allow')).toBeTruthy()
+        await unmount()
+        jest.mocked(getComputerApprovals).mockResolvedValueOnce(approvals())
+        await render(<ComputerWidget {...card()} />)
+        expect(await screen.findByLabelText('Allow')).toBeTruthy()
     })
 })

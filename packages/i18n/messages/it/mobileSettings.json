@@ -258,7 +258,21 @@
         "managersOnly": "Solo un admin o chi l'ha collegato può modificarlo",
         "needsEngine": "Disponibile quando la macchina del workspace risponde",
         "link": "Collega un computer",
-        "linkHint": "Apri questo link sul computer per installare {brand}"
+        "linkHint": "Apri questo link sul computer per installare {brand}",
+        "admin": {
+            "title": "Comandi admin",
+            "hint": "sudo. La password resta su {name}",
+            "ownerOnly": "{owner, select, none {Solo chi l’ha collegato può modificarlo} other {Solo {owner}, che l’ha collegato, può modificarlo}}",
+            "needsPassword": "Una sola volta, su {name}, in Il mio account, Questo computer, Comandi admin: salva la sua password e attiva «Attiva dagli altri miei dispositivi»",
+            "waiting": "Parte quando {name} torna online",
+            "confirmTitle": "Attivare i Comandi admin su {name}?",
+            "confirmBody": "I coworker potranno quindi eseguire lì comandi come amministratore. Ogni comando segue comunque la modalità di approvazione di questo computer.",
+            "confirmFullAccess": "I coworker potranno quindi eseguire lì comandi come amministratore. Questo computer è in Accesso completo: sudo viene eseguito senza chiedere.",
+            "fullAccess": "Accesso completo: sudo non chiede conferma",
+            "howLong": "Per quanto tempo",
+            "cancel": "Annulla",
+            "refused": "{name} non l’ha accettato. Se un coworker sta usando il suo schermo, riprova quando ha finito."
+        }
     },
     "voice": {
         "title": "Voce della chiamata",

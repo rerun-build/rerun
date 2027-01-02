@@ -258,7 +258,21 @@
         "managersOnly": "Chỉ quản trị viên hoặc người đã liên kết mới đổi được mục này",
         "needsEngine": "Dùng được khi máy chủ của workspace phản hồi",
         "link": "Liên kết máy tính",
-        "linkHint": "Mở liên kết này trên máy tính để cài đặt {brand}"
+        "linkHint": "Mở liên kết này trên máy tính để cài đặt {brand}",
+        "admin": {
+            "title": "Lệnh quản trị",
+            "hint": "sudo. Mật khẩu vẫn nằm trên {name}",
+            "ownerOnly": "{owner, select, none {Chỉ người đã liên kết máy mới có thể thay đổi} other {Chỉ {owner}, người đã liên kết máy, mới có thể thay đổi}}",
+            "needsPassword": "Làm một lần trên {name}, trong “Tài khoản của tôi”, “Máy tính này”, “Lệnh quản trị”: lưu mật khẩu của máy và bật “Bật từ các thiết bị khác của tôi”",
+            "waiting": "Bắt đầu khi {name} trực tuyến trở lại",
+            "confirmTitle": "Bật lệnh quản trị trên {name}?",
+            "confirmBody": "Khi đó coworker có thể chạy lệnh với quyền quản trị viên trên máy này. Mỗi lệnh vẫn tuân theo chế độ phê duyệt của máy tính này.",
+            "confirmFullAccess": "Khi đó coworker có thể chạy lệnh với quyền quản trị viên trên máy này. Máy tính này đang ở chế độ Toàn quyền truy cập: sudo chạy mà không hỏi.",
+            "fullAccess": "Toàn quyền truy cập: sudo chạy mà không hỏi",
+            "howLong": "Trong bao lâu",
+            "cancel": "Hủy",
+            "refused": "{name} chưa nhận thay đổi này. Nếu có coworker đang dùng màn hình, hãy thử lại khi họ xong."
+        }
     },
     "voice": {
         "title": "Giọng cuộc gọi",

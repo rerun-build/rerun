@@ -258,7 +258,21 @@
         "managersOnly": "只有管理员或关联它的人可以更改此项",
         "needsEngine": "工作区的机器响应后即可使用",
         "link": "关联电脑",
-        "linkHint": "在电脑上打开此链接以安装 {brand}"
+        "linkHint": "在电脑上打开此链接以安装 {brand}",
+        "admin": {
+            "title": "管理员命令",
+            "hint": "sudo。密码保留在 {name} 上",
+            "ownerOnly": "{owner, select, none {只有关联它的人可以更改此设置} other {只有关联它的 {owner} 可以更改此设置}}",
+            "needsPassword": "只需一次：在 {name} 上进入“我的账号”、“这台电脑”、“管理员命令”，保存其密码并开启“从我的其他设备开启”",
+            "waiting": "{name} 重新上线后开始",
+            "confirmTitle": "要在 {name} 上开启管理员命令吗？",
+            "confirmBody": "之后同事可以在该电脑上以管理员身份运行命令。每条命令仍遵循这台电脑的审批模式。",
+            "confirmFullAccess": "之后同事可以在该电脑上以管理员身份运行命令。这台电脑处于“完全访问”模式：sudo 无需询问即可运行。",
+            "fullAccess": "完全访问：sudo 无需询问即可运行",
+            "howLong": "时长",
+            "cancel": "取消",
+            "refused": "{name} 未接受此更改。如果有同事正在使用它的屏幕，请等其完成后重试。"
+        }
     },
     "voice": {
         "title": "通话语音",

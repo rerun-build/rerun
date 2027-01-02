@@ -258,7 +258,21 @@
         "managersOnly": "Doar un administrator sau persoana care l-a conectat poate schimba asta",
         "needsEngine": "Disponibil când mașina spațiului de lucru răspunde",
         "link": "Asociați un computer",
-        "linkHint": "Deschide acest link pe computer pentru a instala {brand}"
+        "linkHint": "Deschide acest link pe computer pentru a instala {brand}",
+        "admin": {
+            "title": "Comenzi de administrator",
+            "hint": "sudo. Parola rămâne pe {name}",
+            "ownerOnly": "{owner, select, none {Doar persoana care l-a conectat poate schimba asta} other {Doar {owner}, care l-a conectat, poate schimba asta}}",
+            "needsPassword": "O singură dată, pe {name}, în „Contul meu”, „Acest computer”, „Comenzi de administrator”: salvați parola și porniți „Activați de pe alte dispozitive ale mele”",
+            "waiting": "Începe când {name} este din nou online",
+            "confirmTitle": "Activați Comenzile de administrator pe {name}?",
+            "confirmBody": "Coworkerii pot apoi rula acolo comenzi ca administrator. Fiecare comandă respectă în continuare modul de aprobare al acestui computer.",
+            "confirmFullAccess": "Coworkerii pot apoi rula acolo comenzi ca administrator. Acest computer are Acces complet: sudo rulează fără să întrebe.",
+            "fullAccess": "Acces complet: sudo rulează fără să întrebe",
+            "howLong": "Cât timp",
+            "cancel": "Anulați",
+            "refused": "{name} nu a preluat modificarea. Dacă un coworker îi folosește ecranul, încercați din nou după ce termină."
+        }
     },
     "voice": {
         "title": "Vocea apelului",

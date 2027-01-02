@@ -11,6 +11,7 @@ import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
+import { ComputerAdminWidget } from './ComputerAdminWidget'
 import { HitlAction, HitlCard } from './HitlCard'
 import { McpLaunchWidget } from './McpLaunchWidget'
 import type { HitlWidgetProps } from './registry'
@@ -20,9 +21,16 @@ import type { HitlWidgetProps } from './registry'
 // longer, is written to the computer before the answer leaves; a failed write still answers yes, once.
 export function ComputerWidget(props: HitlWidgetProps) {
     const request = pendingComputerAccess(props.pending.input)
-    const { mcpLaunch } = computerCardFacts(props.pending.output)
+    const { mcpLaunch, admin, computerId } = computerCardFacts(props.pending.output)
     if (request.mcp) return <McpLaunchWidget {...props} server={request.mcp} launch={mcpLaunch} />
-    return request.window ? <ScreenWidget {...props} /> : <CommandsWidget {...props} />
+    if (request.window) return <ScreenWidget {...props} />
+    const commands = <CommandsWidget {...props} />
+    if (!admin || !computerId) return commands
+    return (
+        <ComputerAdminWidget {...props} computerId={computerId}>
+            {commands}
+        </ComputerAdminWidget>
+    )
 }
 
 function ScreenWidget({ pending, coworkerName, onAnswer }: HitlWidgetProps) {

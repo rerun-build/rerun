@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "允许此次启动",
             "failed": "未保存到电脑。请重试。"
+        },
+        "admin": {
+            "title": "{coworker, select, none {需要在 #{computer} 上使用管理员命令} other {{coworker} 需要在 #{computer} 上使用管理员命令}}",
+            "note": "密码保留在这台电脑上。您可随时在“电脑”中关闭。",
+            "notNow": "暂不",
+            "tonight": "允许到今晚",
+            "longer": "允许其他时长",
+            "durations": {
+                "none": "无结束日期",
+                "hour": "1 小时",
+                "tonight": "直到今晚",
+                "week": "7 天"
+            },
+            "cancel": "取消",
+            "ownerOnly": "{owner, select, none {正在等待关联这台电脑的人} other {正在等待关联这台电脑的 {owner}}}",
+            "needsPassword": "只需一次：在那台电脑上进入“我的账号”、“这台电脑”、“管理员命令”，保存其密码并开启“从我的其他设备开启”",
+            "refused": "电脑未接受此更改。如果有同事正在使用它的屏幕，请等其完成后重试。",
+            "noAnswer": "电脑尚未响应。它重新上线后，管理员命令将开启。",
+            "loadFailed": "无法读取这台电脑",
+            "retry": "重试",
+            "failed": "未发送。请重试。"
         }
     },
     "feature": {

@@ -258,7 +258,21 @@
         "managersOnly": "Seuls un admin ou la personne qui l'a lié peuvent modifier ceci",
         "needsEngine": "Disponible quand la machine du workspace répond",
         "link": "Lier un ordinateur",
-        "linkHint": "Ouvrez ce lien sur l’ordinateur pour installer {brand}"
+        "linkHint": "Ouvrez ce lien sur l’ordinateur pour installer {brand}",
+        "admin": {
+            "title": "Commandes admin",
+            "hint": "sudo. Le mot de passe reste sur {name}",
+            "ownerOnly": "{owner, select, none {Seule la personne qui l’a relié peut modifier ce réglage} other {Réglage réservé à {owner}, qui l’a relié}}",
+            "needsPassword": "Une seule fois, sur {name}, dans « Mon compte », « Cet ordinateur », « Commandes admin » : enregistrez son mot de passe et activez « Activer depuis mes autres appareils »",
+            "waiting": "Démarre quand {name} sera de nouveau en ligne",
+            "confirmTitle": "Activer les commandes admin sur {name} ?",
+            "confirmBody": "Les coworkers pourront alors y exécuter des commandes en tant qu’administrateur. Chaque commande suit toujours le mode d’approbation de cet ordinateur.",
+            "confirmFullAccess": "Les coworkers pourront alors y exécuter des commandes en tant qu’administrateur. Cet ordinateur est en accès complet : sudo s’exécute sans demander.",
+            "fullAccess": "Accès complet : sudo s’exécute sans demander",
+            "howLong": "Durée",
+            "cancel": "Annuler",
+            "refused": "{name} ne l’a pas pris en compte. Si un coworker utilise son écran, réessayez quand il aura terminé."
+        }
     },
     "voice": {
         "title": "Voix d’appel",

@@ -258,7 +258,21 @@
         "managersOnly": "Zmieni to tylko administrator lub osoba, która połączyła komputer",
         "needsEngine": "Dostępne, gdy maszyna workspace odpowie",
         "link": "Połącz komputer",
-        "linkHint": "Otwórz ten link na komputerze, aby zainstalować {brand}"
+        "linkHint": "Otwórz ten link na komputerze, aby zainstalować {brand}",
+        "admin": {
+            "title": "Polecenia administratora",
+            "hint": "sudo. Hasło zostaje na {name}",
+            "ownerOnly": "{owner, select, none {Zmienić to może tylko osoba, która połączyła komputer} other {Zmienić to może tylko {owner} (osoba, która połączyła komputer)}}",
+            "needsPassword": "Jednorazowo, na {name}, w „Moje konto”, „Ten komputer”, „Polecenia administratora”: zapisz hasło i włącz „Włączaj z innych moich urządzeń”",
+            "waiting": "Ruszy, gdy {name} wróci online",
+            "confirmTitle": "Włączyć Polecenia administratora na {name}?",
+            "confirmBody": "Coworkerzy będą tam mogli uruchamiać polecenia jako administrator. Każde polecenie nadal podlega trybowi zatwierdzania tego komputera.",
+            "confirmFullAccess": "Coworkerzy będą tam mogli uruchamiać polecenia jako administrator. Ten komputer ma Pełny dostęp: sudo działa bez pytania.",
+            "fullAccess": "Pełny dostęp: sudo działa bez pytania",
+            "howLong": "Jak długo",
+            "cancel": "Anuluj",
+            "refused": "{name} tego nie przyjął. Jeśli coworker używa jego ekranu, spróbuj ponownie, gdy skończy."
+        }
     },
     "voice": {
         "title": "Głos w rozmowie",

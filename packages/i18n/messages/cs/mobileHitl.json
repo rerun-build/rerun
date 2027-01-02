@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Povolit spuštění",
             "failed": "Na počítači neuloženo. Zkus to znovu."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Na #{computer} jsou potřeba příkazy správce} other {{coworker} potřebuje příkazy správce na #{computer}}}",
+            "note": "Heslo zůstává v počítači. Vypnout to můžeš kdykoli v sekci Počítače.",
+            "notNow": "Teď ne",
+            "tonight": "Povolit do večera",
+            "longer": "Povolit na jinou dobu",
+            "durations": {
+                "none": "Bez konce",
+                "hour": "Na 1 hodinu",
+                "tonight": "Do večera",
+                "week": "Na 7 dní"
+            },
+            "cancel": "Zrušit",
+            "ownerOnly": "{owner, select, none {Čeká se na osobu, která tento počítač připojila} other {Čeká se na uživatele {owner}, který tento počítač připojil}}",
+            "needsPassword": "Jednou na daném počítači v části „Můj účet“, „Tento počítač“, „Příkazy správce“: ulož jeho heslo a zapni „Zapnout z mých dalších zařízení“",
+            "refused": "Počítač to nepřijal. Pokud jeho obrazovku používá kolega, zkus to znovu, až skončí.",
+            "noAnswer": "Počítač zatím neodpověděl. Příkazy správce se zapnou, až bude znovu online.",
+            "loadFailed": "Tento počítač se nepodařilo načíst",
+            "retry": "Zkusit znovu",
+            "failed": "Neodesláno. Zkus to znovu."
         }
     },
     "feature": {

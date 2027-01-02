@@ -1,4 +1,4 @@
-import { mobileApi, type ComputerApprovals, type ComputerApprovalsPatch, type ComputerSummary, type RemoteComputerRule } from '@rerun/contracts'
+import { mobileApi, type ComputerApprovals, type ComputerAdmin, type ComputerApprovalsPatch, type ComputerSummary, type RemoteAdminChange, type RemoteComputerRule } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -22,4 +22,9 @@ export function getComputerApprovals(caller: Caller, computerId: string): Promis
 
 export function updateComputerApprovals(caller: Caller, computerId: string, patch: ComputerApprovalsPatch): Promise<ComputerApprovals> {
     return hub(mobileApi.updateComputerApprovals, { ...caller, params: { id: computerId }, body: patch })
+}
+
+// Admin commands, turned on or off by the person who linked the computer.
+export function setComputerAdmin(caller: Caller, computerId: string, change: RemoteAdminChange): Promise<ComputerAdmin> {
+    return hub(mobileApi.setComputerAdmin, { ...caller, params: { id: computerId }, body: change })
 }

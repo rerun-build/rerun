@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Diesen Start erlauben",
             "failed": "Nicht gespeichert. Versuche es erneut."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Admin-Befehle auf #{computer} nötig} other {{coworker} braucht Admin-Befehle auf #{computer}}}",
+            "note": "Das Passwort bleibt auf dem Computer. Jederzeit unter „Computer“ ausschaltbar.",
+            "notNow": "Nicht jetzt",
+            "tonight": "Bis heute Abend erlauben",
+            "longer": "Für eine andere Dauer erlauben",
+            "durations": {
+                "none": "Ohne Enddatum",
+                "hour": "Für 1 Stunde",
+                "tonight": "Bis heute Abend",
+                "week": "Für 7 Tage"
+            },
+            "cancel": "Abbrechen",
+            "ownerOnly": "{owner, select, none {Warten auf die Person, die diesen Computer verknüpft hat} other {Warten auf {owner}, von dort wurde dieser Computer verknüpft}}",
+            "needsPassword": "Einmalig auf diesem Computer unter „Mein Konto“, „Dieser Computer“, „Admin-Befehle“: Speichere sein Passwort und aktiviere „Von anderen Geräten aktivieren“",
+            "refused": "Der Computer hat es nicht übernommen. Falls ein Coworker seinen Bildschirm nutzt, versuche es erneut, sobald er fertig ist.",
+            "noAnswer": "Der Computer hat noch nicht geantwortet. Admin-Befehle werden aktiviert, sobald er wieder online ist.",
+            "loadFailed": "Computer nicht lesbar",
+            "retry": "Erneut versuchen",
+            "failed": "Nicht gesendet. Nochmal."
         }
     },
     "feature": {

@@ -206,7 +206,9 @@
         "addOns.wakes": "Title of the list of events (a message, a mention) that wake an AI coworker up and start its work, each with a switch.",
         "addOns.wakesOn": "Same title when there is only one event: the list below is the coworkers, each with a switch. {event} is like New email.",
         "addOns.machineOff": "The workspace's machine (the server its AI coworkers run on) did not answer.",
-        "addOns.usedBy": "Row label: which AI coworkers use the add-on's account. Its value is a number of coworkers."
+        "addOns.usedBy": "Row label: which AI coworkers use the add-on's account. Its value is a number of coworkers.",
+        "computers.admin.title": "\"Admin commands\" is the name of a setting of a person's linked computer: whether AI coworkers may run sudo (administrator) commands on it. Use the same words everywhere.",
+        "computers.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
     },
     "storage": {
         "title": "Storage",
@@ -318,7 +320,21 @@
         "managersOnly": "Only an admin or the person who linked it can change this",
         "needsEngine": "Available once the workspace's machine answers",
         "link": "Link a computer",
-        "linkHint": "Open this link on the computer to install {brand}"
+        "linkHint": "Open this link on the computer to install {brand}",
+        "admin": {
+            "title": "Admin commands",
+            "hint": "sudo. The password stays on {name}",
+            "ownerOnly": "{owner, select, none {Only the person who linked it can change this} other {Only {owner}, who linked it, can change this}}",
+            "needsPassword": "Once, on {name}, in My account, This computer, Admin commands: save its password and switch on Turn on from my other devices",
+            "waiting": "Starts when {name} is back online",
+            "confirmTitle": "Turn on Admin commands on {name}?",
+            "confirmBody": "Coworkers can then run commands as an administrator there. Each command still follows the approval mode of this computer.",
+            "confirmFullAccess": "Coworkers can then run commands as an administrator there. This computer is on Full access: sudo runs without asking.",
+            "fullAccess": "Full access: sudo runs without asking",
+            "howLong": "How long",
+            "cancel": "Cancel",
+            "refused": "{name} did not take it. If a coworker is using its screen, try again once it is done."
+        }
     },
     "voice": {
         "title": "Call voice",
