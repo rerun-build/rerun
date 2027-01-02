@@ -22,7 +22,7 @@ On Rerun Cloud, what a coworker reads through its tools (pages, search results, 
 
 Screening takes about a fifth of a second per piece, all pieces at once. If it does not answer within two seconds, the text goes through as it is: a coworker is never stopped because the screening is slow.
 
-Of what a tool returns, only the sentences are sent for screening: identifiers, numbers, the path of web addresses and the structure of a JSON result stay out, and a result made of nothing else is not screened. A message that starts a coworker is sent whole. Either way, your coworker reads the full text.
+Of what a tool returns, only the sentences are sent for screening: identifiers, numbers, the path of web addresses and the structure of a JSON result stay out, and a result made of nothing else is not screened. A message that starts a coworker is sent whole. Either way, your coworker reads the full text. A passage already found clean is not sent again the next time a coworker reads it: the workspace's machine recognizes it by a fingerprint, kept in memory only.
 
 What is sent goes to the screening model through OpenRouter, for security only. Rerun keeps a fingerprint of a flagged text, never its words.
 

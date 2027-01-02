@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { createHash } from 'node:crypto'
-import { SCREEN_QUESTION, screenCut, type ScreenPiece, type ScreenRange, type ScreenRequest, type ScreenResponse } from '@rerun/contracts'
+import { SCREEN_MAX_KEYS, SCREEN_QUESTION, screenCut, type ScreenPiece, type ScreenRange, type ScreenRequest, type ScreenResponse } from '@rerun/contracts'
 
 import { decide } from '@/lib/ai/decisions'
 
@@ -49,14 +49,27 @@ function merged(ranges: ScreenRange[]): ScreenRange[] {
 
 export const contentFingerprint = (content: string): string => createHash('sha256').update(content).digest('hex')
 
-// What a request has the model asked.
-type Screening = { kind: ScreenRequest['kind']; pieces: ScreenPiece[] }
+// What a request has the model asked: the pieces the engine does not already know as clean, and the keys
+// of the text for an engine that remembers them.
+type Screening = { kind: ScreenRequest['kind']; pieces: ScreenPiece[]; keys: string[] | null }
 
-export function screeningOf({ kind, content }: Pick<ScreenRequest, 'kind' | 'content'>): Screening {
-    return { kind, pieces: screenCut(kind, content, contentFingerprint).pieces() }
+export function screeningOf({ kind, content, known }: Pick<ScreenRequest, 'kind' | 'content' | 'known'>): Screening {
+    const { keys, pieces } = screenCut(kind, content, contentFingerprint)
+    return { kind, pieces: pieces(new Set(known)), keys: known ? keys : null }
 }
 
-export async function screenPrepared({ kind, pieces }: Screening): Promise<ScreenResponse> {
+// A passage counts as clean only when no piece it stands in was flagged or left without an answer.
+function cleanKeys(answers: PieceAnswer[], threshold: number, keys: string[]): string[] {
+    const clean = new Set<string>()
+    const doubtful = new Set<string>()
+    for (const { piece, injection } of answers) {
+        const settled = injection !== null && injection < threshold
+        for (const index of settled ? piece.judged : [...piece.judged, ...piece.recalled]) (settled ? clean : doubtful).add(keys[index]!)
+    }
+    return [...clean].filter(key => !doubtful.has(key)).slice(0, SCREEN_MAX_KEYS)
+}
+
+export async function screenPrepared({ kind, pieces, keys }: Screening): Promise<ScreenResponse> {
     const answers = await Promise.all(pieces.map(askPiece))
     const threshold = thresholdOf(kind)
     const scores = answers.flatMap(({ injection }) => (injection === null ? [] : [injection]))
@@ -66,6 +79,7 @@ export async function screenPrepared({ kind, pieces }: Screening): Promise<Scree
         verdict,
         confidence: scores.length > 0 ? Math.max(...scores) : null,
         withheld: merged(flagged.flatMap(({ piece }) => piece.ranges)),
+        ...(keys && { clean: cleanKeys(answers, threshold, keys) }),
     }
 }
 

@@ -28,6 +28,10 @@ export const SCREEN_QUESTION = {
 
 // A tool result is already cut at 40,000 characters for the model, a trigger payload at 64 KB.
 export const SCREEN_MAX_CHARS = 66_000
+export const SCREEN_MAX_KEYS = 4000
+
+// What a passage is remembered by (screenCut), never its words.
+const passageKeysSchema = z.array(z.string().regex(/^[0-9a-f]{32}$/)).max(SCREEN_MAX_KEYS)
 
 export const screenRequestSchema = z.object({
     // `tool`: a tool result, whose flagged pieces the model will not read. `trigger`: the payload of a
@@ -35,6 +39,9 @@ export const screenRequestSchema = z.object({
     kind: z.enum(['tool', 'trigger']),
     source: z.string().min(1).max(120),
     content: z.string().max(SCREEN_MAX_CHARS),
+    // The passages of `content` already read as clean, which are not asked about again. Sent, even empty,
+    // by an engine that remembers them; left out by an older one.
+    known: passageKeysSchema.optional(),
 })
 export type ScreenRequest = z.infer<typeof screenRequestSchema>
 
@@ -44,6 +51,9 @@ export const screenResponseSchema = z.object({
     verdict: z.enum(['clean', 'injection', 'unavailable']),
     confidence: z.number().min(0).max(1).nullable(),
     withheld: z.array(z.object({ start: z.number().int().min(0), end: z.number().int().min(0) })),
+    // Answered to a request that carries `known`: the passages every piece of which came back clean. One
+    // that was flagged or got no answer is left out, so it is asked about again.
+    clean: passageKeysSchema.optional(),
 })
 export type ScreenResponse = z.infer<typeof screenResponseSchema>
 
