@@ -272,6 +272,7 @@
         "reportOf": "#{computer}의 보고 내용",
         "callFailed": "실패",
         "callAnswered": "응답함",
+        "fromAnother": "다른 대화에서",
         "smartRouting": "스마트 라우팅",
         "routeOtherwise": "그 밖의 경우",
         "routeModelOn": "{connection}의 {model}",

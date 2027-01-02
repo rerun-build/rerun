@@ -272,6 +272,7 @@
         "reportOf": "Co hlásí #{computer}",
         "callFailed": "Selhalo",
         "callAnswered": "Zodpovězeno",
+        "fromAnother": "Z jiné konverzace",
         "smartRouting": "Chytré směrování",
         "routeOtherwise": "Cokoli jiného",
         "routeModelOn": "{model} přes {connection}",

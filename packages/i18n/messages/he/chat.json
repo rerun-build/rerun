@@ -894,6 +894,9 @@
         "open": "לפתוח",
         "forkedFrom": "פוצל מתוך"
     },
+    "threadNote": {
+        "fromAnother": "משיחה אחרת"
+    },
     "conversationLink": {
         "open": "לפתוח",
         "openTitle": "לפתוח את {title}",

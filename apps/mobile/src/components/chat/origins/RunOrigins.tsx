@@ -1,4 +1,4 @@
-import { modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type CallEnd, type ForkedFrom, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
+import { agentKindOfEngineId, modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type CallEnd, type ForkedFrom, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
 import { fullDateTime } from '@rerun/i18n/format'
 import * as Clipboard from 'expo-clipboard'
 import { useState, type ReactNode } from 'react'
@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from 'use-intl'
 import type { FileOwner } from '@/api/files'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
@@ -315,6 +316,21 @@ export function ForkedFromDivider({ from, onOpen }: { from: ForkedFrom; onOpen?:
                 { kind: 'text', text: t('forkedFrom') },
                 { kind: 'name', text: from.title },
                 ...(onOpen ? [{ kind: 'link' as const, text: t('open'), onPress: () => onOpen(from.sessionId) }] : []),
+            ]}
+        />
+    )
+}
+
+// Above what the coworker wrote here from another of its conversations.
+export function ThreadNoteDivider({ agentId, coworkerName }: { agentId: string; coworkerName: string }) {
+    const t = useTranslations('mobileChat.origins')
+    return (
+        <ThreadDivider
+            symbol="messages-square"
+            accessory={<CoworkerFace coworker={{ id: agentId, kind: agentKindOfEngineId(agentId), status: 'idle' }} size={20} animated={false} />}
+            pieces={[
+                { kind: 'name', text: coworkerName },
+                { kind: 'text', text: t('fromAnother') },
             ]}
         />
     )

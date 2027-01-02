@@ -894,6 +894,9 @@
         "open": "Отваряне",
         "forkedFrom": "Разклонено от"
     },
+    "threadNote": {
+        "fromAnother": "От друг разговор"
+    },
     "conversationLink": {
         "open": "Отваряне",
         "openTitle": "Отваряне на {title}",

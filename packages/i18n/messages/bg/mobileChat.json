@@ -272,6 +272,7 @@
         "reportOf": "Какво съобщи #{computer}",
         "callFailed": "Неуспешно",
         "callAnswered": "Отговорено",
+        "fromAnother": "От друг разговор",
         "smartRouting": "Интелигентно насочване",
         "routeOtherwise": "Всичко останало",
         "routeModelOn": "{model} през {connection}",

@@ -894,6 +894,9 @@
         "open": "Deschideți",
         "forkedFrom": "Ramificat din"
     },
+    "threadNote": {
+        "fromAnother": "Din altă conversație"
+    },
     "conversationLink": {
         "open": "Deschideți",
         "openTitle": "Deschideți {title}",

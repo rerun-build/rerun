@@ -1,10 +1,10 @@
-import { serializeApprovalDecisions } from '@rerun/contracts'
+import { buildThreadNoteMessage, serializeApprovalDecisions } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}), emitReplyWebhook: vi.fn(async () => {}), auditSourceOfRequest: vi.fn(async () => 'mobile'), selectMaybeSingle: vi.fn<(...query: unknown[]) => Promise<{ data: { kind: string } | null; error: null }>>(async () => ({ data: null, error: null })) }))
+const mocks = vi.hoisted(() => ({ chat: vi.fn(), getSessionMessages: vi.fn(), recordAudit: vi.fn(async () => {}), emitReplyWebhook: vi.fn(async () => {}), auditSourceOfRequest: vi.fn(async () => 'mobile'), selectMaybeSingle: vi.fn<(...query: unknown[]) => Promise<{ data: { kind: string } | null; error: null }>>(async () => ({ data: null, error: null })) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
-vi.mock('@/lib/engine/client', () => ({ chat: mocks.chat }))
+vi.mock('@/lib/engine/client', () => ({ chat: mocks.chat, getSessionMessages: mocks.getSessionMessages }))
 vi.mock('@/lib/brand/connection', () => ({ offersTeamRequests: vi.fn(async () => false) }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitReplyWebhook: mocks.emitReplyWebhook }))
 vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit, auditSourceOfRequest: mocks.auditSourceOfRequest }))
@@ -88,5 +88,26 @@ describe('a message in a General', () => {
         mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { kind: 'thread' }, error: null })
         await startChat(conn, 'eng-nova', { sessionId: 'engine-thread', message: 'Ask Sam for the quotes', author: { id: 'u1' } }, null)
         expect(mocks.chat.mock.calls[1][2]).not.toHaveProperty('general')
+    })
+})
+
+describe('a note posted from another conversation', () => {
+    const note = buildThreadNoteMessage({ fromSessionId: 'eng-origin', text: 'This offer is withdrawn.' })
+    const typed = { message: note, sessionId: 'eng-old', author: { id: 'u1' } }
+
+    it('goes through when the coworker posts it', async () => {
+        expect((await startChat(conn, 'eng-nova', typed, null, { threadNote: true })).ok).toBe(true)
+    })
+
+    it('is refused when a person types one, so nobody writes in the name of the coworker', async () => {
+        mocks.getSessionMessages.mockResolvedValue([{ id: '1', role: 'user', contentJson: JSON.stringify('Hello'), createdAt: '2027-01-02T09:00:00Z' }])
+        expect((await startChat(conn, 'eng-nova', typed, null)).status).toBe(400)
+        expect((await startChat(conn, 'eng-nova', { ...typed, sessionId: undefined }, null)).status).toBe(400)
+        expect(mocks.chat).not.toHaveBeenCalled()
+    })
+
+    it('is sent again when the answer to it is asked again', async () => {
+        mocks.getSessionMessages.mockResolvedValue([{ id: '1', role: 'user', contentJson: JSON.stringify(note), createdAt: '2027-01-02T09:00:00Z' }])
+        expect((await startChat(conn, 'eng-nova', typed, null)).ok).toBe(true)
     })
 })

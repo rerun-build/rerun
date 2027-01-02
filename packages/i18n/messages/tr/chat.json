@@ -894,6 +894,9 @@
         "open": "Aç",
         "forkedFrom": "Şuradan dallandırıldı"
     },
+    "threadNote": {
+        "fromAnother": "Başka bir konuşmadan"
+    },
     "conversationLink": {
         "open": "Aç",
         "openTitle": "{title} sohbetini aç",

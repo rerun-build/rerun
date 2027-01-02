@@ -894,6 +894,9 @@
         "open": "開啟",
         "forkedFrom": "分岔自"
     },
+    "threadNote": {
+        "fromAnother": "來自另一個對話"
+    },
     "conversationLink": {
         "open": "開啟",
         "openTitle": "開啟 {title}",

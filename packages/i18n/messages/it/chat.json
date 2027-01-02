@@ -894,6 +894,9 @@
         "open": "Apri",
         "forkedFrom": "Diramato da"
     },
+    "threadNote": {
+        "fromAnother": "Da un'altra conversazione"
+    },
     "conversationLink": {
         "open": "Apri",
         "openTitle": "Apri {title}",

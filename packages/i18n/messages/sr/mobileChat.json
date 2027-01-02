@@ -272,6 +272,7 @@
         "reportOf": "Извештај са #{computer}",
         "callFailed": "Неуспешно",
         "callAnswered": "Одговорено",
+        "fromAnother": "Из другог разговора",
         "smartRouting": "Паметно усмеравање",
         "routeOtherwise": "Све остало",
         "routeModelOn": "{model} преко {connection}",

@@ -272,6 +272,7 @@
         "reportOf": "Ce a raportat #{computer}",
         "callFailed": "Eșuat",
         "callAnswered": "A răspuns",
+        "fromAnother": "Din altă conversație",
         "smartRouting": "Rutare inteligentă",
         "routeOtherwise": "Orice altceva",
         "routeModelOn": "{model} prin {connection}",

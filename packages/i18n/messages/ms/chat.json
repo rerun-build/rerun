@@ -894,6 +894,9 @@
         "open": "Buka",
         "forkedFrom": "Dicabangkan daripada"
     },
+    "threadNote": {
+        "fromAnother": "Daripada perbualan lain"
+    },
     "conversationLink": {
         "open": "Buka",
         "openTitle": "Buka {title}",

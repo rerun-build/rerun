@@ -894,6 +894,9 @@
         "open": "Mở",
         "forkedFrom": "Tách nhánh từ"
     },
+    "threadNote": {
+        "fromAnother": "Từ cuộc trò chuyện khác"
+    },
     "conversationLink": {
         "open": "Mở",
         "openTitle": "Mở {title}",

@@ -272,6 +272,7 @@
         "reportOf": "#{computer}からの報告",
         "callFailed": "失敗",
         "callAnswered": "回答済み",
+        "fromAnother": "別の会話から",
         "smartRouting": "スマートルーティング",
         "routeOtherwise": "その他すべて",
         "routeModelOn": "{connection} の {model}",

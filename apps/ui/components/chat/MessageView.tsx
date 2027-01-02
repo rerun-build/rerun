@@ -51,6 +51,7 @@ import { MessagesRunBlock } from '@/components/chat/MessagesRunBlock'
 import { WebhookRunBlock } from '@/components/chat/WebhookRunBlock'
 import { ConversationLinkCard } from '@/components/chat/ConversationLinkCard'
 import { ForkedFromDivider } from '@/components/chat/fork/ForkedFromDivider'
+import { ThreadNoteBlock } from '@/components/chat/ThreadNoteBlock'
 import { RunOriginLink } from '@/components/chat/trigger-origin/RunOriginLink'
 import { ServiceInstalledBlock } from '@/components/services/ServiceInstalledBlock'
 import { PublishedChatCard } from '@/components/published/PublishedChatCard'
@@ -71,7 +72,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, shownTaskOf, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, stoppedTaskOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, parseThreadNote, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, shownTaskOf, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, pageStepLines, stoppedTaskOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
@@ -239,6 +240,8 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
     const meetingWake = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd && !callEnd && !forkedFrom ? parseMeetingWake(messageText(message)) : null
     const automated = !!scheduledRun || !!triggerPayload || !!jobEnd || !!callEnd
     if (meetingWake) return null
+    const threadNote = message.role === 'user' ? parseThreadNote(messageText(message)) : null
+    if (threadNote) return <ThreadNoteBlock agentId={agentId} coworkerName={coworkerName} note={threadNote} createdAt={createdAt} />
     // A reply opens on the passage it quotes; a voice message sent with files carries the attachments
     // marker after its voice marker.
     const spoken = message.role === 'user' && !install && !hitlReply && !automated

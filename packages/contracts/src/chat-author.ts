@@ -1,4 +1,4 @@
-import { parseInstallMessage } from './chat-run-origin.js'
+import { parseInstallMessage, parseThreadNote } from './chat-run-origin.js'
 import { messageText } from './message-text.js'
 
 export type AuthorProfile = { id: string; name: string; photo?: string }
@@ -25,14 +25,16 @@ export type AuthorTurn<M> = { key: string; authorId: string | undefined; relayed
 
 /**
  * Who typed a message, when someone did. A schedule, a trigger or the API leave it unsigned, and so
- * does an install guide: it is the template speaking, sent on the click of a button.
+ * does an install guide: it is the template speaking, sent on the click of a button. A note the coworker
+ * posted from another conversation is its own, whoever asked for it.
  */
 export function authorIdOf(message: AuthoredMessageLike): string | undefined {
     if (message.role !== 'user') return undefined
     const metadata = message.metadata as { authorId?: unknown; install?: unknown } | null | undefined
     const authorId = metadata?.authorId
     if (typeof authorId !== 'string' || !authorId || metadata?.install) return undefined
-    return parseInstallMessage(messageText(message)) ? undefined : authorId
+    const text = messageText(message)
+    return parseInstallMessage(text) || parseThreadNote(text) ? undefined : authorId
 }
 
 /** The Chief of Staff sent this message in its author's name, answering a card they were owed. */

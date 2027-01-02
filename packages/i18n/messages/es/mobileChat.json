@@ -272,6 +272,7 @@
         "reportOf": "Lo que informó #{computer}",
         "callFailed": "Falló",
         "callAnswered": "Respondió",
+        "fromAnother": "Desde otra conversación",
         "smartRouting": "Enrutamiento inteligente",
         "routeOtherwise": "Todo lo demás",
         "routeModelOn": "{model} en {connection}",

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { ApiError } from '@/lib/api-error'
+import { NOT_THE_COWORKERS_NOTE } from '@/lib/chat/thread-note'
 
 const engineChat = vi.fn()
 let status = 'awaiting_approval'
@@ -118,6 +119,12 @@ describe('replyToConversation', () => {
     it('says the conversation is archived when the hub or the machine refuses it as such', async () => {
         engineChat.mockImplementation(async () => Response.json({ code: 'session_archived' }, { status: 409 }))
         expect((await refusalOf(replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Thanks' }))).code).toBe('conversationArchived')
+        expect(recordMessageSent).not.toHaveBeenCalled()
+    })
+
+    it('refuses a note typed in the name of the coworker as a bad request, not as a machine that is down', async () => {
+        engineChat.mockImplementation(async () => Response.json({ error: NOT_THE_COWORKERS_NOTE }, { status: 400 }))
+        expect(await refusalOf(replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Thanks' }))).toMatchObject({ status: 400, code: 'invalidRequest' })
         expect(recordMessageSent).not.toHaveBeenCalled()
     })
 

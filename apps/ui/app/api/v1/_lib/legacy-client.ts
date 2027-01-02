@@ -1,4 +1,4 @@
-import { type AddonSlug, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, type MachineStorageView, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, type RoutineView, serializeServiceSetupResult, type StoragePlace } from '@rerun/contracts'
+import { type AddonSlug, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, messageText, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, parseThreadNote, type MachineStorageView, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, type RoutineView, serializeServiceSetupResult, type StoragePlace } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -291,6 +291,18 @@ function callEndInWords(text: string): string {
     return end ? `**${end.coworker}**: ${end.state === 'failed' ? 'failed' : 'answered'}\n\n${end.report}` : text
 }
 
+// A note the coworker posted from another conversation is drawn on its side only since these builds: an
+// older one would show the block's tags in the bubble of the person who asked for it. It reads whose
+// words they are instead, signed by nobody.
+const FIRST_THREAD_NOTE_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_THREAD_NOTE_BUILD', android: 'MOBILE_ANDROID_THREAD_NOTE_BUILD' }
+
+function threadNoteInWords(message: ConversationMessage): ConversationMessage {
+    const note = message.role === 'user' ? parseThreadNote(messageText(message)) : null
+    if (!note) return message
+    const { authorId: _, ...metadata } = message.metadata ?? {}
+    return { ...message, parts: [{ type: 'text', text: `**From another conversation**\n\n${note.text}` }], metadata }
+}
+
 // A coworker in a video call is woken by a message its card hides only since these builds: an older
 // one would show the block's tags in a bubble. It gets no such message at all, the card of the call
 // being a plain step there.
@@ -318,5 +330,6 @@ export function messagesForClient(req: Request, all: ConversationMessage[]): Con
     const chosen = clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
     const forked = clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))
     const ended = clientAtOrPast(req, FIRST_CALL_END_BUILD_ENV) ? forked : forked.map(withUserText(callEndInWords))
-    return clientAtOrPast(req, FIRST_CONVERSATION_LINK_BUILD_ENV) ? ended : ended.map(withConversationTitles)
+    const noted = clientAtOrPast(req, FIRST_THREAD_NOTE_BUILD_ENV) ? ended : ended.map(threadNoteInWords)
+    return clientAtOrPast(req, FIRST_CONVERSATION_LINK_BUILD_ENV) ? noted : noted.map(withConversationTitles)
 }

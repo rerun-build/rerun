@@ -894,6 +894,9 @@
         "open": "Otevřít",
         "forkedFrom": "Rozvětveno z"
     },
+    "threadNote": {
+        "fromAnother": "Z jiné konverzace"
+    },
     "conversationLink": {
         "open": "Otevřít",
         "openTitle": "Otevřít {title}",

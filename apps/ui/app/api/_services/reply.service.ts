@@ -8,6 +8,7 @@ import type { HistoryMessage } from '@/lib/chat/engine-history'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { ApiError } from '@/lib/api-error'
 import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
+import { NOT_THE_COWORKERS_NOTE } from '@/lib/chat/thread-note'
 import { replyTextOf } from '@/lib/chat/reply-text'
 import { refusal } from '@/lib/i18n/action-error'
 import { turnRulesFor } from '@/lib/workspace/features.server'
@@ -115,6 +116,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         if (stillRefused) throw new ApiError(403, await approverOnlyRefusal(stillRefused, target.conn.workspaceId))
         if (response.status === 409) throw toolCallId ? alreadyAnswered() : new ApiError(409, refusal('coworkerStillWorking'))
         if (response.status === 404 && body.includes(ENGINE_SESSION_NOT_FOUND)) throw new ApiError(404, refusal('conversationNotFound'))
+        if (response.status === 400 && body.includes(NOT_THE_COWORKERS_NOTE)) throw new ApiError(400, refusal('invalidRequest'))
         throw new ApiError(502, refusal('boxDidNotAnswer'))
     }
     discardBody(response)
