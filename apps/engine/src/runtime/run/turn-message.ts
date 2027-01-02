@@ -13,6 +13,8 @@ type TurnContext = { before: ContextPart[]; after: ContextPart[] }
 
 type TurnContextInput = {
     recall: string
+    // What people reacted to since the last turn (`reactions-block.ts`), empty when nobody did.
+    reactions?: string
     // The update of the workspace state, empty when the state rides in the system prompt.
     stateUpdate: string
     shared: boolean
@@ -36,10 +38,10 @@ const ROUTINE_IN_CONVERSATION_CUE = `This run of the routine happens in the conv
 // The state goes before the user's words and the rest after them: what the model reads last
 // before it answers is what the person wrote, or it takes the state's language for theirs.
 // A shared conversation already signs each turn with its sender.
-export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker, quickReplies = false, privateSetup = false }: TurnContextInput): TurnContext {
+export function turnContext({ recall, reactions = '', stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker, quickReplies = false, privateSetup = false }: TurnContextInput): TurnContext {
     const chat = trigger.source === 'chat' ? trigger : undefined
     const cues = chat ? [skippedAnswersBlock(userText), threadNoteBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText), quickReplies)] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
-    const suffix = [...cues, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
+    const suffix = [...cues, reactions, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
     return { before: stateUpdate ? [contextTextPart(stateUpdate)] : [], after: suffix ? [contextTextPart(suffix)] : [] }
 }
 

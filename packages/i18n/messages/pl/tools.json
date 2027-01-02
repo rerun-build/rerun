@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Podgląd ekranu #{computer}} click {Kliknięto na #{computer}} double_click {Kliknięto na #{computer}} right_click {Kliknięto na #{computer}} type {Pisano na #{computer}} key {Naciśnięto klawisze na #{computer}} scroll {Przewinięto na #{computer}} done {Oddano ekran #{computer}} other {Użyto ekranu #{computer}}}",
         "remote_mac_app": "Użyto: {app, select, reminders {Przypomnienia} notes {Notatki} messages {Wiadomości} mail {Mail} contacts {Kontakty} calendar {Kalendarz} other {aplikacja}} na #{computer}",
         "request_feature": "Szkic prośby do zespołu {brand}",
-        "routine_nothing_new": "Nic nowego"
+        "routine_nothing_new": "Nic nowego",
+        "react_to_message": "Zareagowano na wiadomość"
     },
     "activities": {
         "shell_exec": "Wykonywanie polecenia",

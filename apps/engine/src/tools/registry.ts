@@ -41,6 +41,7 @@ import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
 import { healthDataTools, requestHealthDataTool, unsharedHealthTool } from './builtin/health-data.js'
 import { memberInstructionsTools } from './builtin/member-instructions.js'
 import { reportToMemberTool } from './builtin/checkin.js'
+import { reactTools } from './builtin/react.js'
 import { routineOutcomeTools } from './builtin/routine-outcome.js'
 import { agentFilesTools } from './builtin/agent-files.js'
 import { conversationTools } from './builtin/conversation.js'
@@ -298,6 +299,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.requestSecret) add('requestSecret', requestSecretTool(ctx))
     if (ctx.teamRequests) Object.assign(tools, requestFeatureTool(ctx))
     Object.assign(tools, routineOutcomeTools(ctx))
+    Object.assign(tools, reactTools(ctx))
     // Not to a delegate either: nobody reads its session, so its run would end on a card nobody sees.
     if (!ctx.unattended && !ctx.agent.config.ephemeral && (await noComputerLinked(cfg.remoteComputers))) Object.assign(tools, requestComputerLinkTool(ctx))
     // Only exists while there is an installation to close, so no other agent carries a tool it

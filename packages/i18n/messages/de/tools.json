@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {#{computer} angesehen} click {Auf #{computer} geklickt} double_click {Auf #{computer} geklickt} right_click {Auf #{computer} geklickt} type {Auf #{computer} getippt} key {Tasten auf #{computer} gedrückt} scroll {Auf #{computer} gescrollt} done {Bildschirm von #{computer} zurückgegeben} other {Bildschirm von #{computer} genutzt}}",
         "remote_mac_app": "{app, select, reminders {Erinnerungen} notes {Notizen} messages {Nachrichten} mail {Mail} contacts {Kontakte} calendar {Kalender} other {eine App}} auf #{computer} verwendet",
         "request_feature": "Hat eine Anfrage für das {brand}-Team verfasst",
-        "routine_nothing_new": "Nichts Neues"
+        "routine_nothing_new": "Nichts Neues",
+        "react_to_message": "Auf Nachricht reagiert"
     },
     "activities": {
         "shell_exec": "Führt einen Befehl aus",

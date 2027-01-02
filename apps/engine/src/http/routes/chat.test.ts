@@ -8,14 +8,14 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-chat-'))
 process.env.RERUN_API_KEY = ''
 
 const state = vi.hoisted(() => ({
-    calls: [] as { agent: { id: string; brief?: unknown }; sessionId: string; message: string; override: unknown; runId: string; trigger?: { userLanguage?: string; callableAgentIds?: string[] } }[],
+    calls: [] as { agent: { id: string; brief?: unknown }; sessionId: string; message: string; override: unknown; runId: string; trigger?: { userLanguage?: string; callableAgentIds?: string[]; inApp?: true } }[],
     runAgentError: null as Error | null,
     startRunError: null as Error | null,
 }))
 
 vi.mock('../../runtime/loop.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../runtime/loop.js')>()),
-    runAgent: async (agent: { id: string; brief?: unknown }, sessionId: string, message: string, override: unknown, _writer: unknown, runId: string, trigger?: { userLanguage?: string; callableAgentIds?: string[] }) => {
+    runAgent: async (agent: { id: string; brief?: unknown }, sessionId: string, message: string, override: unknown, _writer: unknown, runId: string, trigger?: { userLanguage?: string; callableAgentIds?: string[]; inApp?: true }) => {
         state.calls.push({ agent, sessionId, message, override, runId, trigger })
         if (state.runAgentError) throw state.runAgentError
         const { releaseSession } = await import('../../runtime/run-control.js')
@@ -129,6 +129,11 @@ describe('POST /agents/:id/chat', () => {
         const res = await chat(id, { message: 'from the api', source: 'api' })
         await res.text()
         expect((await getSession(id, res.headers.get('x-session-id')!))?.source).toBe('api')
+    })
+
+    it('says which messages a person wrote in Rerun, in the chat of a coworker on the web included', async () => {
+        for (const source of [undefined, 'dashboard', 'builder', 'api']) await (await chat(id, { message: 'hi', ...(source && { source }) })).text()
+        expect(state.calls.map(call => call.trigger?.inApp)).toEqual([true, true, true, undefined])
     })
 
     it('continues an existing session and forwards the model override', async () => {

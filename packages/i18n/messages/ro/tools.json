@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {S-a uitat la #{computer}} click {A făcut clic pe #{computer}} double_click {A făcut clic pe #{computer}} right_click {A făcut clic pe #{computer}} type {A scris pe #{computer}} key {A apăsat taste pe #{computer}} scroll {A derulat pe #{computer}} done {A returnat ecranul de pe #{computer}} other {A folosit ecranul de pe #{computer}}}",
         "remote_mac_app": "A folosit {app, select, reminders {Mementouri} notes {Notițe} messages {Mesaje} mail {Mail} contacts {Contacte} calendar {Calendar} other {o aplicație}} pe #{computer}",
         "request_feature": "A redactat o cerere pentru echipa {brand}",
-        "routine_nothing_new": "Nimic nou"
+        "routine_nothing_new": "Nimic nou",
+        "react_to_message": "A reacționat la un mesaj"
     },
     "activities": {
         "shell_exec": "Rulează o comandă",

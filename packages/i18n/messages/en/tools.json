@@ -244,7 +244,8 @@
         "remote_screen": "{action, select, look {Looked at #{computer}} click {Clicked on #{computer}} double_click {Clicked on #{computer}} right_click {Clicked on #{computer}} type {Typed on #{computer}} key {Pressed keys on #{computer}} scroll {Scrolled on #{computer}} done {Gave back the screen of #{computer}} other {Used the screen of #{computer}}}",
         "remote_mac_app": "Used {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {an app}} on #{computer}",
         "request_feature": "Drafted a request for the {brand} team",
-        "routine_nothing_new": "Nothing new"
+        "routine_nothing_new": "Nothing new",
+        "react_to_message": "Reacted to a message"
     },
     "activities": {
         "shell_exec": "Running a command",

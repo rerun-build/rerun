@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Podíval se na #{computer}} click {Klikl na #{computer}} double_click {Klikl na #{computer}} right_click {Klikl na #{computer}} type {Psal na #{computer}} key {Stiskl klávesy na #{computer}} scroll {Posouval na #{computer}} done {Vrátil obrazovku #{computer}} other {Použil obrazovku #{computer}}}",
         "remote_mac_app": "Použil {app, select, reminders {Připomínky} notes {Poznámky} messages {Zprávy} mail {Mail} contacts {Kontakty} calendar {Kalendář} other {aplikaci}} na #{computer}",
         "request_feature": "Připravil požadavek pro tým {brand}",
-        "routine_nothing_new": "Nic nového"
+        "routine_nothing_new": "Nic nového",
+        "react_to_message": "Zareagoval na zprávu"
     },
     "activities": {
         "shell_exec": "Spouští příkaz",

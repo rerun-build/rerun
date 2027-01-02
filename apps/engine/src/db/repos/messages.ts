@@ -133,6 +133,18 @@ export async function sessionHoldsMessage(agentId: string, sessionId: string, me
     return (await positionOf(agentId, sessionId, messageId)) !== null
 }
 
+// The id of a message someone sent in this conversation: the one asked for, or the latest.
+export async function sentMessageId(agentId: string, sessionId: string, messageId?: string): Promise<string | null> {
+    const { db } = await getSystemDb(agentId)
+    const [row] = await db
+        .select({ id: messages.id })
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), eq(messages.role, 'user'), messageId ? eq(messages.id, messageId) : undefined))
+        .orderBy(desc(messages.createdAt), desc(sql`rowid`))
+        .limit(1)
+    return row?.id ?? null
+}
+
 // The messages a person sees in the conversation: each message of the user, and each answer, an answer
 // being every assistant row that follows a user message (one per step of a run) taken together.
 export async function countSessionMessages(agentId: string, sessionId: string): Promise<number> {

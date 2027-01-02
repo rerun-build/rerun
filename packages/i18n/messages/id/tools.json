@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Melihat #{computer}} click {Mengklik di #{computer}} double_click {Mengklik di #{computer}} right_click {Mengklik di #{computer}} type {Mengetik di #{computer}} key {Menekan tombol di #{computer}} scroll {Menggulir di #{computer}} done {Mengembalikan layar #{computer}} other {Memakai layar #{computer}}}",
         "remote_mac_app": "Memakai {app, select, reminders {Pengingat} notes {Catatan} messages {Pesan} mail {Mail} contacts {Kontak} calendar {Kalender} other {aplikasi}} di #{computer}",
         "request_feature": "Menyusun permintaan untuk tim {brand}",
-        "routine_nothing_new": "Tidak ada yang baru"
+        "routine_nothing_new": "Tidak ada yang baru",
+        "react_to_message": "Bereaksi pada pesan"
     },
     "activities": {
         "shell_exec": "Menjalankan perintah",
