@@ -34,7 +34,7 @@ function callMain(computerId: string, method: string, params: Record<string, unk
 port.on('message', ({ data }) => {
     if (data.type === 'init') {
         worker?.shutdown()
-        worker = new ComputerWorker({ dataDir: data.dataDir, appVersion: data.appVersion, settings: data.settings, send: message => port.postMessage(message), callMain })
+        worker = new ComputerWorker({ dataDir: data.dataDir, appVersion: data.appVersion, ptyFolder: data.ptyFolder, settings: data.settings, send: message => port.postMessage(message), callMain })
         worker.setLinks(data.links)
         return
     }

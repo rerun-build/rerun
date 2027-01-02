@@ -1,10 +1,11 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { createWriteStream, type WriteStream } from 'node:fs'
 import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { StringDecoder } from 'node:string_decoder'
 import { REMOTE_MAX_JOBS, type RemoteJob } from '@rerun/contracts'
 import { RemoteFailure } from './failure'
-import { killTree, processStartedAt } from './process-tree'
+import { killPid, killTree, processStartedAt } from './process-tree'
 import type { ShellSpec } from './shell'
 import { spawnInShell } from './sudo-preauth'
 
@@ -18,8 +19,15 @@ type JobMeta = RemoteJob & { computerId: string; pid: number | null; acked: bool
 // after the first once the job ends: a render that prints for hours never fills the disk.
 const LOG_LIMIT_BYTES = 8 * 1024 * 1024
 const LOG_KEEP_CHARS = 1024 * 1024
+// What someone who starts watching a job reads first.
+const REPLAY_CHARS = 200_000
 // Ended jobs stay listed this long, then their folder goes.
 const KEEP_ENDED_MS = 7 * 24 * 60 * 60 * 1000
+
+// Someone watching a job as it prints.
+type JobFollower = { output: (text: string) => void; ended: (exitCode: number | null) => void }
+
+type RunningJob = { child: ChildProcess; log: WriteStream; written: number; stopping: boolean; finishing: boolean; tail: string; recent: string; followers: Set<JobFollower> }
 
 export type JobsDeps = {
     dir: string
@@ -39,7 +47,7 @@ export type JobsDeps = {
 const SAME_PROCESS_MS = 10_000
 
 export class Jobs {
-    private readonly running = new Map<string, { child: ChildProcess; log: WriteStream; written: number; stopping: boolean; finishing: boolean; tail: string }>()
+    private readonly running = new Map<string, RunningJob>()
     private readonly metas = new Map<string, JobMeta>()
     private loaded: Promise<void> | null = null
 
@@ -78,7 +86,7 @@ export class Jobs {
                     continue
                 }
                 if (meta.state === 'running') {
-                    if (meta.pid && (await this.stillRuns(meta.pid, meta.startedAt))) killGroup(meta.pid, this.deps.platform)
+                    if (meta.pid && (await this.stillRuns(meta.pid, meta.startedAt))) killPid(meta.pid, this.deps.platform)
                     await this.save({ ...meta, state: 'lost', endedAt: new Date().toISOString(), acked: false })
                     continue
                 }
@@ -126,15 +134,21 @@ export class Jobs {
         const log = createWriteStream(join(folder, 'output.log'), { flags: 'a' })
         const child = spawnInShell(shell, params.command, { cwd: params.cwd, env: await this.deps.env(), detached: this.deps.platform !== 'win32', sudoPassword: this.deps.sudoPassword?.(params.command, computerId), sudoProgram: this.deps.sudoProgram })
         const meta: JobMeta = { id, command: params.command, label: params.label, cwd: params.cwd, state: 'running', exitCode: null, startedAt: new Date().toISOString(), endedAt: null, author: params.author, computerId, pid: child.pid ?? null, acked: false, context: params.context }
-        const entry = { child, log, written: 0, stopping: false, finishing: false, tail: '' }
+        const entry: RunningJob = { child, log, written: 0, stopping: false, finishing: false, tail: '', recent: '', followers: new Set() }
         this.running.set(id, entry)
-        const write = (chunk: Buffer) => {
+        const printed = (chunk: Buffer, decoder: StringDecoder) => {
             entry.written += chunk.length
             if (entry.written <= LOG_LIMIT_BYTES) log.write(chunk)
             else entry.tail = (entry.tail + chunk.toString('utf8')).slice(-LOG_KEEP_CHARS)
+            const text = decoder.write(chunk)
+            entry.recent += text
+            if (entry.recent.length > 2 * REPLAY_CHARS) entry.recent = entry.recent.slice(-REPLAY_CHARS)
+            for (const follower of entry.followers) follower.output(text)
         }
-        child.stdout?.on('data', write)
-        child.stderr?.on('data', write)
+        for (const stream of [child.stdout, child.stderr]) {
+            const decoder = new StringDecoder('utf8')
+            stream?.on('data', (chunk: Buffer) => printed(chunk, decoder))
+        }
         const ended = new Promise<void>(resolve => {
             child.once('error', err => {
                 log.write(`\n[could not start: ${err.message}]\n`)
@@ -163,6 +177,21 @@ export class Jobs {
         this.running.delete(id)
         this.deps.onCountChange(this.running.size)
         this.deps.onFinished(done)
+        for (const follower of entry.followers) follower.ended(exitCode)
+    }
+
+    // What the job printed last, then each thing it prints, until it ends or the answer is called.
+    async follow(computerId: string, jobId: string, follower: JobFollower): Promise<() => void> {
+        const meta = this.get(computerId, jobId)
+        const entry = this.running.get(jobId)
+        if (!entry) {
+            follower.output((await this.logs(computerId, jobId, REPLAY_CHARS)).output)
+            follower.ended(meta.exitCode)
+            return () => {}
+        }
+        follower.output(entry.recent.slice(-REPLAY_CHARS))
+        entry.followers.add(follower)
+        return () => void entry.followers.delete(follower)
     }
 
     async logs(computerId: string, jobId: string, tailBytes: number): Promise<{ job: RemoteJob; output: string; truncated: boolean }> {
@@ -202,22 +231,6 @@ export class Jobs {
 
 function publicJob(meta: JobMeta): RemoteJob {
     return { id: meta.id, command: meta.command, label: meta.label, cwd: meta.cwd, state: meta.state, exitCode: meta.exitCode, startedAt: meta.startedAt, endedAt: meta.endedAt, author: meta.author, context: meta.context }
-}
-
-function killGroup(pid: number, platform: NodeJS.Platform): void {
-    if (platform === 'win32') {
-        spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => {})
-        return
-    }
-    try {
-        process.kill(-pid, 'SIGKILL')
-    } catch {
-        try {
-            process.kill(pid, 'SIGKILL')
-        } catch {
-            // Already gone.
-        }
-    }
 }
 
 async function readTail(path: string, bytes: number): Promise<string> {

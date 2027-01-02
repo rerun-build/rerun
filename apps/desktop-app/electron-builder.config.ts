@@ -37,6 +37,9 @@ const azureSigning = process.env.RERUN_AZURE_SIGNING_ENDPOINT
       }
     : undefined
 
+// The terminals of a linked computer: node-pty and its binary, out of the asar so the system can load them.
+const ptyResource = (platform: 'darwin' | 'win32' | 'linux') => ({ from: `native/pty/build/${platform}-\${arch}`, to: 'node-pty', filter: ['**/*', '!.version'] })
+
 const config: Configuration = {
     appId: identity.appId,
     productName: identity.productName,
@@ -82,6 +85,7 @@ const config: Configuration = {
         extraResources: [
             { from: 'native/mac/build/rerun-screen-helper', to: 'rerun-screen-helper' },
             { from: 'native/mac/build/rerun-apps-helper', to: 'rerun-apps-helper' },
+            ptyResource('darwin'),
         ],
         extendInfo: {
             NSMicrophoneUsageDescription: 'Rerun uses the microphone for voice notes and push to talk.',
@@ -117,10 +121,10 @@ const config: Configuration = {
         // The helper of screen control, one per chip, out of the asar. Copied from its folder: electron-builder
         // only signs an extra resource it copies out of a directory, a `from` naming the file alone ships it
         // unsigned (0.10.0, 04/12/2026: the signature check of the release refused it).
-        extraResources: [{ from: 'native/win/build/${arch}', to: '.', filter: ['rerun-screen-helper.exe'] }],
-        // The Microsoft Store takes an app only when every PE file it installs is signed, Electron's
-        // DLLs included: electron-builder signs the .exe files alone unless told otherwise.
-        ...(azureSigning ? { azureSignOptions: azureSigning, signExts: ['.dll'] } : {}),
+        extraResources: [{ from: 'native/win/build/${arch}', to: '.', filter: ['rerun-screen-helper.exe'] }, ptyResource('win32')],
+        // The Microsoft Store takes an app only when every PE file it installs is signed, Electron's DLLs and
+        // node-pty's binary included: electron-builder signs the .exe files alone unless told otherwise.
+        ...(azureSigning ? { azureSignOptions: azureSigning, signExts: ['.dll', '.node'] } : {}),
     },
     nsis: {
         oneClick: true,
@@ -135,7 +139,7 @@ const config: Configuration = {
         category: 'Office',
         executableName: identity.executableName,
         // The helper of screen control, out of the asar: a program the app starts.
-        extraResources: [{ from: 'native/linux/build', to: '.', filter: ['rerun-screen-helper'] }],
+        extraResources: [{ from: 'native/linux/build', to: '.', filter: ['rerun-screen-helper'] }, ptyResource('linux')],
         artifactName: `${identity.executableName}-\${version}-linux-\${arch}.\${ext}`,
         desktop: { entry: { StartupWMClass: identity.productName } },
     },

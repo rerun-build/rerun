@@ -271,6 +271,9 @@ export type DesktopRemoteComputerState = {
     // The apps of this Mac a coworker may use, in the order they show, each switched on only here.
     // Null away from a Mac, or where the app ships no helper for them.
     macApps?: DesktopMacAppState[] | null
+    // Whether the person may open a terminal here from the chat, switched on only here. Null where the
+    // app ships no terminal.
+    terminal?: { enabled: boolean } | null
 }
 
 // `remoteAllowed`: its owner may turn it on from their other devices. Absent from a shell that cannot.
@@ -529,6 +532,7 @@ export type DesktopShellApi = {
         // Mac apps, from here to the end. Switching one on asks macOS for what it needs the first time.
         setMacApp?(app: MacApp, enabled: boolean): Promise<DesktopRemoteComputerState>
         openMacAppPermission?(permission: MacPermission): Promise<void>
+        setTerminal?(enabled: boolean): Promise<DesktopRemoteComputerState>
     }
 }
 

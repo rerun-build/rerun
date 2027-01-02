@@ -4,15 +4,18 @@ import { spawnInShell } from './sudo-preauth'
 
 export type ShellSpec = { program: string; args: (command: string) => string[]; name: string }
 
+// `interactive`: how it starts in a terminal a person types in.
+export type LoginShell = ShellSpec & { interactive: string[] }
+
 // PowerShell on Windows, with its output forced to UTF-8 so "Vidéos été 2026" comes back as written.
 // Elsewhere the person's own shell, so the aliases and the syntax they know are the ones a command uses.
-export function shellFor(platform: NodeJS.Platform, env: NodeJS.ProcessEnv): ShellSpec {
+export function shellFor(platform: NodeJS.Platform, env: NodeJS.ProcessEnv): LoginShell {
     if (platform === 'win32') {
         const utf8 = '[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;$OutputEncoding=[System.Text.Encoding]::UTF8;$ProgressPreference="SilentlyContinue";'
-        return { program: 'powershell.exe', args: command => ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', `${utf8}${command}`], name: 'powershell' }
+        return { program: 'powershell.exe', args: command => ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', `${utf8}${command}`], interactive: ['-NoLogo'], name: 'powershell' }
     }
     const program = env.SHELL && /^\/[\w./-]+$/.test(env.SHELL) ? env.SHELL : platform === 'darwin' ? '/bin/zsh' : '/bin/sh'
-    return { program, args: command => ['-c', command], name: program.split('/').pop() ?? 'sh' }
+    return { program, args: command => ['-c', command], interactive: ['-l'], name: program.split('/').pop() ?? 'sh' }
 }
 
 export type RunResult = { exitCode: number | null; stdout: string; stderr: string; truncated: boolean; timedOut: boolean; durationMs: number }

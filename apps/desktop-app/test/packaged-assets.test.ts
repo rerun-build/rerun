@@ -35,3 +35,10 @@ describe('the files the main process loads at run time', () => {
         expect(packed.some((pattern) => matchesGlob(asset, pattern))).toBe(true)
     })
 })
+
+describe('the terminals of a linked computer', () => {
+    it.each(['mac', 'win', 'linux'] as const)('ship on %s with the binary of the chip, out of the asar', (platform) => {
+        const resources = config[platform]?.extraResources as { from: string; to: string }[]
+        expect(resources.find(({ to }) => to === 'node-pty')?.from).toMatch(/^native\/pty\/build\/(darwin|win32|linux)-\$\{arch\}$/)
+    })
+})

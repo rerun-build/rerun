@@ -1,8 +1,8 @@
 import { z } from 'zod'
 
 import { macAppCallSchema, macAppSchema, macMessagesChatSchema, messageWatchSchema, MAC_APPS, receivedMessageSchema } from './mac-apps.js'
-import { REMOTE_PROTOCOL_ADMIN_SYNC } from './remote-admin.js'
 import { mcpLaunchSchema } from './remote-mcp-launch.js'
+import { REMOTE_PROTOCOL_TERMINAL, REMOTE_TERMINAL_METHODS, remoteTerminalExitedSchema, remoteTerminalOutputSchema } from './remote-terminal.js'
 import { slugify } from './slug.js'
 
 // A computer a person linked to a workspace from the desktop app: the hands of the workspace's
@@ -19,7 +19,8 @@ export const REMOTE_PROTOCOL_MIN = 1
 // 4: the `apps` capability (the Mac apps switched on, `apps.call`), the same way.
 // 5: the messages the Mac receives (`apps.chats`, `apps.watch`, `message.received`).
 // 6: `admin.sync`, its owner changed Admin commands from another device.
-export const REMOTE_PROTOCOL_MAX = REMOTE_PROTOCOL_ADMIN_SYNC
+// 7: the `terminal` capability (`terminal.*`), a terminal a person opens from the chat.
+export const REMOTE_PROTOCOL_MAX = REMOTE_PROTOCOL_TERMINAL
 export const REMOTE_PROTOCOL_MESSAGES = 5
 
 export const REMOTE_TICKET_TTL_MS = 60_000
@@ -64,14 +65,16 @@ export type RemoteOs = z.infer<typeof remoteOsSchema>
 // another device (remote-admin.ts), with a sudo password in its keychain, so a command that runs sudo
 // may go to the card (or run, in full access). `apps`: the owner switched on Mac apps (Reminders,
 // Notes…) on the computer itself, listed in the `status` event.
-export const REMOTE_CAPABILITIES = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps'] as const
+// `terminal`: the owner switched on terminals on the computer itself. It is for people only: no tool of
+// a coworker calls it.
+export const REMOTE_CAPABILITIES = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps', 'terminal'] as const
 export const remoteCapabilitySchema = z.enum(REMOTE_CAPABILITIES)
 export type RemoteCapability = z.infer<typeof remoteCapabilitySchema>
 
 // The protocol version that brought each capability. An engine reads capabilities as a closed list
 // and refuses a hello naming one it does not know, so the hello only names the first version's, and
 // the rest come in a `status` event once the welcome said the engine speaks their version.
-const REMOTE_CAPABILITY_SINCE: Record<RemoteCapability, number> = { shell: 1, files: 1, jobs: 1, screen: 1, mcp: 2, admin: 3, apps: 4 }
+const REMOTE_CAPABILITY_SINCE: Record<RemoteCapability, number> = { shell: 1, files: 1, jobs: 1, screen: 1, mcp: 2, admin: 3, apps: 4, terminal: REMOTE_PROTOCOL_TERMINAL }
 
 export function remoteCapabilitiesFor(capabilities: readonly RemoteCapability[], protocol: number): RemoteCapability[] {
     return capabilities.filter(capability => REMOTE_CAPABILITY_SINCE[capability] <= protocol)
@@ -315,6 +318,7 @@ export const REMOTE_METHODS = {
     // The owner changed Admin commands from another device: the computer reads the change on the hub,
     // which is the only one it takes it from, then says whether they are on for this engine.
     'admin.sync': { params: z.object({}), result: z.object({ on: z.boolean() }) },
+    ...REMOTE_TERMINAL_METHODS,
 } as const
 
 export type RemoteMethod = keyof typeof REMOTE_METHODS
@@ -349,6 +353,11 @@ export const REMOTE_METHOD_CAPABILITY: Record<RemoteMethod, RemoteCapability | n
     'apps.chats': 'apps',
     'apps.watch': 'apps',
     'admin.sync': null,
+    'terminal.open': 'terminal',
+    'terminal.input': 'terminal',
+    'terminal.resize': 'terminal',
+    'terminal.ack': 'terminal',
+    'terminal.close': 'terminal',
 }
 
 export const remoteRequestFrameSchema = z.object({ type: z.literal('req'), id: z.string().max(64), method: z.string().max(64), params: z.unknown() })
@@ -362,7 +371,8 @@ export const remoteResponseFrameSchema = z.discriminatedUnion('ok', [
 // What the computer tells on its own: a job ended (sent again until the engine acknowledges it), the
 // person paused or resumed the computer, a screen session ended on the computer's side. An engine
 // only gets `screen.ended` for a session it began, so an older one never reads it; the same goes for
-// `mcp.output` and `mcp.exited`, sent only for an MCP server it started, and for `message.received`,
+// `mcp.output` and `mcp.exited`, sent only for an MCP server it started, for `terminal.output` and
+// `terminal.exited`, sent only for a terminal it opened, and for `message.received`,
 // sent (again until acknowledged) only to an engine that watches the messages.
 export const remoteEventFrameSchema = z.discriminatedUnion('event', [
     z.object({ type: z.literal('event'), event: z.literal('job.finished'), job: remoteJobSchema }),
@@ -370,6 +380,8 @@ export const remoteEventFrameSchema = z.discriminatedUnion('event', [
     z.object({ type: z.literal('event'), event: z.literal('mcp.output'), procId: z.string().max(64), seq: z.number().int().nonnegative(), data: z.string() }),
     z.object({ type: z.literal('event'), event: z.literal('mcp.exited'), procId: z.string().max(64), code: z.number().int().nullable(), signal: z.string().max(32).nullable(), stderr: z.string().max(4000) }),
     z.object({ type: z.literal('event'), event: z.literal('message.received'), message: receivedMessageSchema }),
+    remoteTerminalOutputSchema,
+    remoteTerminalExitedSchema,
     z.object({
         type: z.literal('event'),
         event: z.literal('status'),

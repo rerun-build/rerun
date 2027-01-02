@@ -35,7 +35,7 @@ jobs:
           node-version: 22
       - run: rustup component add clippy
       - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb openbox xcompmgr xterm zenity x11-utils x11-xkb-utils fonts-dejavu-core
-      - run: node scripts/build-native.mjs
+      - run: node scripts/build-native.mjs --helpers-only
         env:
           CI: 'true'
       - name: The helper is static, so it starts on older distributions

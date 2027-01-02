@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { asksForSudo, isLive, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type ReceivedMessage, type RemoteAckFrame, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
+import { asksForSudo, isLive, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type ReceivedMessage, type RemoteAckFrame, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason, type TerminalSize } from '@rerun/contracts'
 import type { ActivityEntry, AdminCheck, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
@@ -12,15 +12,18 @@ import { randomBytes } from 'node:crypto'
 import { LinkConnection } from './link-connection'
 import { resolveLoginEnv } from './login-env'
 import { McpProcs } from './mcp-procs'
-import { runCommand, shellFor, type ShellSpec } from './shell'
+import { runCommand, shellFor, type LoginShell } from './shell'
+import { loadPty, Terminals } from './terminals'
 
 // What this build of the worker can do. A capability the person switched off in the app is left out
 // of what the computer offers, and refused if the engine asks anyway.
-const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps']
+const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps', 'terminal']
 
 export type ComputerWorkerOptions = {
     dataDir: string
     appVersion: string
+    // Where node-pty is, null where the app ships none.
+    ptyFolder?: string | null
     settings: WorkerLocalSettings
     send: (message: WorkerToMain) => void
     platform?: NodeJS.Platform
@@ -46,12 +49,13 @@ export class ComputerWorker {
     private readonly activity: ActivityLog
     private readonly platform: NodeJS.Platform
     private readonly env: Promise<NodeJS.ProcessEnv>
-    private readonly shell: Promise<ShellSpec>
+    private readonly shell: Promise<LoginShell>
     private settings: WorkerLocalSettings
     private facts: Promise<RemoteFacts> | null = null
     private readonly files: ComputerFiles
     private readonly jobs: Jobs
     private readonly mcp: McpProcs
+    private readonly terminals: Terminals
     private readonly resendTimers = new Map<string, NodeJS.Timeout>()
 
     constructor(private readonly options: ComputerWorkerOptions) {
@@ -73,6 +77,7 @@ export class ComputerWorker {
         })
         void this.jobs.load().then(() => this.jobCountChanged(this.jobs.count()))
         this.mcp = new McpProcs({ env: () => this.env, platform: this.platform, tell: (computerId, frame) => this.links.get(computerId)?.send(frame) })
+        this.terminals = new Terminals({ pty: loadPty(options.ptyFolder ?? null), env: () => this.env, shell: () => this.shell, jobs: this.jobs, platform: this.platform, tell: (computerId, frame) => this.links.get(computerId)?.send(frame) })
     }
 
     private jobCountChanged(running: number): void {
@@ -139,7 +144,10 @@ export class ComputerWorker {
 
     // What this computer offers one workspace.
     capabilities(computerId: string): RemoteCapability[] {
-        return WORKER_CAPABILITIES.filter(capability => (capability === 'admin' ? this.lendsAdmin(computerId) : this.settings.capabilities.includes(capability)))
+        return WORKER_CAPABILITIES.filter(capability => {
+            if (capability === 'admin') return this.lendsAdmin(computerId)
+            return this.settings.capabilities.includes(capability) && (capability !== 'terminal' || this.terminals.available)
+        })
     }
 
     private macApps(): MacApp[] {
@@ -158,6 +166,7 @@ export class ComputerWorker {
             connection.stop()
             this.links.delete(id)
             this.mcp.stopLink(id)
+            this.terminals.stopLink(id)
         }
         for (const link of links) {
             if (this.links.has(link.computerId)) continue
@@ -191,12 +200,15 @@ export class ComputerWorker {
             void this.jobs.stopAll()
         }
         if (settings.paused || !settings.capabilities.includes('mcp')) this.mcp.stopAll()
+        if (settings.paused) this.terminals.stopAll('paused')
+        else if (!settings.capabilities.includes('terminal')) this.terminals.stopAll('switched_off')
     }
 
     shutdown(): void {
         for (const controller of this.running.values()) controller.abort()
         void this.jobs.stopAll()
         this.mcp.stopAll()
+        this.terminals.stopAll('disconnected')
         for (const timer of this.resendTimers.values()) clearTimeout(timer)
         for (const connection of this.links.values()) connection.stop()
         this.links.clear()
@@ -208,7 +220,10 @@ export class ComputerWorker {
 
     private linkChanged(state: WorkerLinkState): void {
         if (state.status === 'revoked') this.options.send({ type: 'revoked', computerId: state.computerId })
-        if (state.status !== 'online') this.mcp.stopLink(state.computerId)
+        if (state.status !== 'online') {
+            this.mcp.stopLink(state.computerId)
+            this.terminals.stopLink(state.computerId)
+        }
         this.publishState()
     }
 
@@ -270,6 +285,11 @@ export class ComputerWorker {
         if (method === 'apps.chats' || method === 'apps.watch') return this.toMain(link.computerId, method, params)
         if (method === 'mcp.send') return this.mcp.send(link.computerId, params.procId as string, params.data as string)
         if (method === 'mcp.stop') return this.mcp.stop(link.computerId, params.procId as string)
+        if (method === 'terminal.open') return this.openTerminal(params as TerminalSize & { termId: string; jobId?: string; author?: string }, link)
+        if (method === 'terminal.input') return this.terminals.input(link.computerId, params.termId as string, params.data as string)
+        if (method === 'terminal.resize') return this.terminals.resize(link.computerId, params.termId as string, params as TerminalSize)
+        if (method === 'terminal.ack') return this.terminals.ack(link.computerId, params.termId as string, params.chars as number)
+        if (method === 'terminal.close') return this.terminals.close(link.computerId, params.termId as string)
         if (method === 'mcp.start') return this.startMcp(params as { procId: string; command: string; args: string[]; env: Record<string, string>; cwd?: string; author?: string }, link)
         throw new RemoteFailure('unsupported', `This computer does not run ${method} yet. Update Rerun on it.`)
     }
@@ -378,6 +398,21 @@ export class ComputerWorker {
         try {
             const cwd = await this.resolveCwd(params.cwd)
             const result = await this.mcp.start(link.computerId, { procId: params.procId, command: params.command, args: params.args, env: params.env, cwd })
+            this.record({ ...base, outcome: 'ok' })
+            return result
+        } catch (err) {
+            this.record({ ...base, outcome: 'failed' })
+            throw err
+        }
+    }
+
+    // Only that a shell was opened, and by whom: what the person types in it is theirs.
+    private async openTerminal(params: TerminalSize & { termId: string; jobId?: string; author?: string }, link: WorkerLink) {
+        await this.jobs.load()
+        if (params.jobId) return this.terminals.start(link.computerId, { ...params, cwd: this.settings.workDir })
+        const base = { computerId: link.computerId, author: params.author ?? null, kind: 'terminal' as const, summary: 'Opened a terminal' }
+        try {
+            const result = await this.terminals.start(link.computerId, { ...params, cwd: await this.resolveCwd(undefined) })
             this.record({ ...base, outcome: 'ok' })
             return result
         } catch (err) {
