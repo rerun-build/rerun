@@ -1,4 +1,4 @@
-import { mobileApi, type AgentConversationsOverview, type BoardAgent, type Box, type CoworkerAddressAvailability, type CreateCoworkerInput, type CreatedCoworker, type LibraryTemplateSummary, type TemplateInstallOutcome } from '@rerun/contracts'
+import { mobileApi, type AgentConversationsOverview, type BoardAgent, type Box, type CoworkerAddressAvailability, type CreateCoworkerInput, type CreatedCoworker, type LibraryTemplateSummary, type TeamActivities, type TemplateInstallOutcome } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -8,6 +8,11 @@ export async function fetchBoardAgents(caller: Caller): Promise<BoardAgent[]> {
 
 async function fetchConversationsOverview(caller: Caller): Promise<AgentConversationsOverview> {
     return hub(mobileApi.getConversationsOverview, caller)
+}
+
+// What each coworker at work is doing right now, General and threads alike.
+export async function fetchTeamActivities(caller: Caller): Promise<TeamActivities> {
+    return hub(mobileApi.listTeamActivities, caller)
 }
 
 export async function fetchBoxes(caller: Caller): Promise<Box[]> {

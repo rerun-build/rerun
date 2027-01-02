@@ -9,6 +9,7 @@ import { useCan } from '@/auth/AuthProvider'
 import { generalHref } from '@/components/chat/conversation-pages'
 import { detailOf, minutesSince, moodStatus, coworkerStateOf, type HomeCoworker } from '@/components/home/board'
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
+import { useCoworkerActivities } from '@/components/home/useCoworkerActivities'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { AppText } from '@/components/ui/AppText'
@@ -37,6 +38,7 @@ export default function BoxScreen() {
     const t = useTranslations('mobileHome.boxes')
     const tShare = useTranslations('mobileHome.boxes.share')
     const section = board.state === 'ready' ? sectionsByBox(board.coworkers, board.boxes, tHome('untitledBox'), { keepEmpty: true }).find(entry => entry.key === id) : undefined
+    const activities = useCoworkerActivities(section?.members ?? [])
 
     const open = (coworker: HomeCoworker) => router.push(generalHref(coworker.id, coworker.generalSessionId))
     const addCoworker = () => router.push({ pathname: '/new-coworker', params: { box: id } })
@@ -80,7 +82,7 @@ export default function BoxScreen() {
                                 {t('empty')}
                             </AppText>
                         ) : (
-                            section.members.map(coworker => <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} state={coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={detailOf(coworker, tHome, unseen.get(coworker.id))} minutesAgo={minutesSince(coworker.latest?.updatedAt)} onPress={() => open(coworker)} />)
+                            section.members.map(coworker => <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} state={coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={detailOf(coworker, tHome, unseen.get(coworker.id))} activity={activities.get(coworker.id)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} onPress={() => open(coworker)} />)
                         )}
                     </View>
 

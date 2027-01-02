@@ -42,4 +42,23 @@ describe('CoworkerRow', () => {
         expect(screen.queryByText('Your turn')).toBeNull()
         expect(screen.getByRole('button').props.accessibilityValue?.text).toBeUndefined()
     })
+
+    it('says what the coworker does right now in place of the line, and comes back to it once nobody knows', async () => {
+        const working = (activity?: Parameters<typeof CoworkerRow>[0]['activity']) => <CoworkerRow coworker={{ id: 'scout', kind: 'coworker', name: 'Scout', status: 'working' }} state="working" count={0} line="Find 50 leads" activity={activity} minutesAgo={5} onPress={() => {}} />
+        const { rerender } = await render(working({ act: 'searching', label: 'Searching the web' }))
+        expect(screen.getByText('Working')).toBeTruthy()
+        expect(screen.getAllByText('Searching the web', { includeHiddenElements: true }).length).toBeGreaterThan(0)
+        expect(screen.queryByText('Find 50 leads')).toBeNull()
+        expect(screen.getByRole('button').props.accessibilityLabel).toBe('Scout, Searching the web')
+
+        await rerender(working())
+        expect(screen.getByText('Find 50 leads')).toBeTruthy()
+        expect(screen.getByRole('button').props.accessibilityLabel).toBe('Scout, Find 50 leads')
+    })
+
+    it('leaves an activity read before the coworker stopped out of the row', async () => {
+        await render(<CoworkerRow coworker={{ id: 'scout', kind: 'coworker', name: 'Scout', status: 'idle' }} state="done" count={1} line="Sent 3 leads" activity={{ act: 'writing', label: 'Writing' }} minutesAgo={5} onPress={() => {}} />)
+        expect(screen.getByText('Sent 3 leads')).toBeTruthy()
+        expect(screen.queryByText('Writing', { includeHiddenElements: true })).toBeNull()
+    })
 })
