@@ -9,6 +9,7 @@ import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Skeleton } from '@/components/ui/skeleton'
 import { changePlanCurrencyAction } from '@/ee/actions/billing.actions'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
+import type { BillingInterval } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2Icon, ServerIcon, TriangleAlertIcon } from '@/lib/icons'
@@ -40,8 +41,8 @@ type Header = TilesHeader
 const PARENT: Partial<Record<View, View>> = { usage: 'credits', card: 'payment', business: 'payment', cancelFlow: 'cancel' }
 
 type CancelOrigin = 'home' | 'plan'
-// A card added from the Machine page goes back to it, the size picked still there.
-type CardOrigin = 'payment' | 'machine'
+// A card changed from the Plan or the Machine page goes back to it, what was picked there still set.
+type CardOrigin = 'payment' | 'machine' | 'plan'
 
 function depthOf(view: View, cancelDepth: number, cancelFrom: CancelOrigin): number {
     const cancelPageDepth = cancelFrom === 'plan' ? 2 : 1
@@ -94,6 +95,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     const [cancelHeader, setCancelHeader] = useState<CancelFlowHeader | null>(null)
     const [cancelFrom, setCancelFrom] = useState<CancelOrigin>('home')
     const [cardFrom, setCardFrom] = useState<CardOrigin>('payment')
+    const [planDraft, setPlanDraft] = useState<BillingInterval | null>(null)
     const [machineDraft, setMachineDraft] = useState<MachineDraft | null>(null)
     const [reloads, setReloads] = useState(0)
     const [openedAt] = useState(() => Date.now())
@@ -116,7 +118,8 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     const go = (next: View) => {
         if (next === 'cancelFlow') setCancelHeader(null)
         if (next === 'cancel' && view !== 'cancelFlow') setCancelFrom(view === 'plan' ? 'plan' : 'home')
-        if (next === 'card') setCardFrom(view === 'machine' ? 'machine' : 'payment')
+        if (next === 'card') setCardFrom(view === 'machine' || view === 'plan' ? view : 'payment')
+        if (next === 'plan' && view !== 'card') setPlanDraft(null)
         if (next === 'machine' && view !== 'card') setMachineDraft(null)
         setView(next)
     }
@@ -130,9 +133,9 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
         await reload()
         setSuccess(next)
     }
-    const cardSavedForMachine = async () => {
+    const cardSavedForOrigin = async () => {
         await reload()
-        setView('machine')
+        setView(cardFrom)
     }
     const refresh = () => {
         void refreshWorkspace()
@@ -144,8 +147,8 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     const viewHeader = usePageHeader(view === 'home' ? 'plan' : view === 'cancelFlow' ? 'cancel' : view, state)
     const planHeader = usePageHeader('plan', state)
     const machineHeader = usePageHeader('machine', state)
-    const pageHeader =
-        view === 'cancel' && cancelFrom === 'plan' ? { ...viewHeader, backLabel: planHeader.title } : view === 'card' && cardFrom === 'machine' ? { ...viewHeader, backLabel: machineHeader.title } : viewHeader
+    const origin = view === 'cancel' ? cancelFrom : view === 'card' ? cardFrom : null
+    const pageHeader = origin === 'plan' ? { ...viewHeader, backLabel: planHeader.title } : origin === 'machine' ? { ...viewHeader, backLabel: machineHeader.title } : viewHeader
     const stepKey = success ? 'success' : view
     const depth = success ? depthOf(view, 0, cancelFrom) + 1 : depthOf(view, cancelHeader?.depth ?? 0, cancelFrom)
     // A page two pages down names the way to it in the header of Settings, each page of it a way back.
@@ -180,7 +183,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
             }}
         />
     ) : view === 'plan' ? (
-        <PlanPanel {...props} />
+        <PlanPanel {...props} draft={planDraft} onDraft={setPlanDraft} />
     ) : view === 'credits' ? (
         <CreditsPanel {...props} />
     ) : view === 'usage' ? (
@@ -192,7 +195,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     ) : view === 'payment' ? (
         <PaymentPanel {...props} currency={invoiceCurrency} />
     ) : view === 'card' ? (
-        <CardPanel {...props} onDone={cardFrom === 'machine' ? cardSavedForMachine : done} />
+        <CardPanel {...props} onDone={cardFrom === 'payment' ? done : cardSavedForOrigin} />
     ) : view === 'business' ? (
         <BusinessPanel {...props} />
     ) : view === 'invoices' ? (
