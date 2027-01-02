@@ -2,7 +2,7 @@
 
 import { StatusDot } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 
 import { ADDON_SLUGS, type AddonSlug } from '@/components/addons/addon'
 import { AddonIcon } from '@/components/addons/AddonIcon'
@@ -27,17 +27,22 @@ function useLogos(workspaceId: number): { logos: { slug: AddonSlug; on: boolean 
     }
 }
 
+// While the row is lit the logos fan out toward its start, each by 2px per logo after it. They only slide over
+// the 16px kept before them (`gap-2.5` and `ps-1.5`), room for 9 logos: the label and the chevron never move.
+const FAN = 'transition-[translate] ease-standard duration-(--motion-slow) group-focus/addons:translate-x-[calc(var(--shift)*-2px)] rtl:group-focus/addons:translate-x-[calc(var(--shift)*2px)]'
+
+const shiftBy = (logosAfter: number) => ({ '--shift': logosAfter }) as CSSProperties
+
 function AddonLogos({ workspaceId }: { workspaceId: number }) {
     const t = useTranslations('addons.connection')
     const { logos, signedOut } = useLogos(workspaceId)
     return (
-        <span className="ms-auto flex items-center gap-2">
-            {signedOut && <StatusDot tone="destructive" label={t('signedOut')} />}
+        <span className="ms-auto flex shrink-0 items-center gap-1 ps-1.5">
+            {signedOut && <StatusDot tone="destructive" label={t('signedOut')} className={FAN} style={shiftBy(logos.length - 1)} />}
             <span aria-hidden className="flex">
-                {/* Stacked, they fan out a little while the row is lit. */}
                 {logos.map(({ slug, on }, index) => (
-                    <span key={slug} className={cn('flex transition-[margin] ease-standard duration-(--motion-fast)', index > 0 && '-ms-1 group-focus/addons:ms-0')}>
-                        <AddonIcon slug={slug} on={on} size="xs" className="size-4.5 rounded-[5px] ring-2 ring-popover-raised [&_svg]:size-2.5!" />
+                    <span key={slug} className={cn('isolate flex rounded-[5px] bg-popover-raised', FAN, index > 0 && '-ms-1')} style={shiftBy(logos.length - 1 - index)}>
+                        <AddonIcon slug={slug} on={on} size="xs" className="size-4.5 rounded-[5px] ring-1 ring-popover-raised [&_svg]:size-2.5!" />
                     </span>
                 ))}
             </span>
@@ -55,7 +60,7 @@ export function WorkspaceMenuAddons({ workspaceId, needsPlan, needsPlanReason }:
                 <DropdownMenuIcon pose="tilt" className={MENU_ICON}>
                     <PuzzleIcon />
                 </DropdownMenuIcon>
-                {t('title')}
+                <span className="min-w-0 truncate">{t('title')}</span>
                 <AddonLogos workspaceId={workspaceId} />
                 <ChevronRightIcon className="size-3.5! text-muted-foreground rtl:rotate-180" />
             </DropdownMenuItem>
