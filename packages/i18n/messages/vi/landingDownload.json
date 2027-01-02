@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 trở lên, x64 và Arm.",
-            "warning": "Ứng dụng Windows chưa được ký số. Nếu Windows hiện \"Windows đã bảo vệ PC của bạn\", hãy bấm Thông tin khác, rồi Vẫn chạy.",
+            "warning": "Được ký bởi REUNIT S.A.",
+            "blocked": "Bị phần mềm diệt virus chặn?",
             "x64": "x64",
             "arm64": "Arm"
         },

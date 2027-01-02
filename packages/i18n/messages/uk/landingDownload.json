@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 або новіша, x64 та Arm.",
-            "warning": "Застосунок для Windows ще не підписано. Якщо Windows покаже «Windows захистила ваш ПК», натисніть «Докладніше», а потім «Усе одно запустити».",
+            "warning": "Підписано REUNIT S.A.",
+            "blocked": "Ваш антивірус блокує інсталятор?",
             "x64": "x64",
             "arm64": "Arm"
         },

@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 atau lebih baharu, x64 dan Arm.",
-            "warning": "Aplikasi Windows belum ditandatangani. Jika Windows memaparkan \"Windows melindungi PC anda\", klik Maklumat lanjut, kemudian Jalankan juga.",
+            "warning": "Ditandatangani oleh REUNIT S.A.",
+            "blocked": "Disekat oleh antivirus?",
             "x64": "x64",
             "arm64": "Arm"
         },

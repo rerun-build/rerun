@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 sau mai nou, x64 și Arm.",
-            "warning": "Aplicația Windows nu e încă semnată. Dacă Windows afișează „Windows a protejat PC-ul”, faceți clic pe Mai multe informații, apoi pe Executare oricum.",
+            "warning": "Semnat de REUNIT S.A.",
+            "blocked": "Blocat de antivirusul dumneavoastră?",
             "x64": "x64",
             "arm64": "Arm"
         },

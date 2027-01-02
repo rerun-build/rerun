@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 以上，支援 x64 與 Arm。",
-            "warning": "Windows 版尚未簽署。若顯示「Windows 已保護您的電腦」，請按「其他資訊」，再按「仍要執行」。",
+            "warning": "由 REUNIT S.A. 簽署",
+            "blocked": "被防毒軟體封鎖？",
             "x64": "x64",
             "arm64": "Arm"
         },
