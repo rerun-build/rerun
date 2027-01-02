@@ -173,6 +173,22 @@ describe('the whole catalog', () => {
         expect(body).toMatch(/Carousel .*CREATE_CAROUSEL_CONTAINER.* Never pass `share_to_feed`: it is for Reels only\./)
     })
 
+    // Threads signs in to Rerun's own Meta app, whose consent screen says Rerun: never offered in white label.
+    // Two of the toolkit's permissions, locations and sharing to Instagram, are not asked for (RER-1714).
+    it('connects Threads through Composio in the classic cloud alone, with a skill that stays within what it may do', () => {
+        const threads = catalog.find(manifest => manifest.slug === 'threads')
+        expect(threads?.authMethods).toMatchObject([{ kind: 'composio', composio: { toolkit: 'threads' }, mcpServers: [{ url: '${RERUN_HUB_BASE_URL}/api/mcp/composio/threads' }] }])
+        expect(threads?.authMethods[0].composio?.whiteLabelAuthConfigId).toBeUndefined()
+        const allowedTools = threads?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toEqual(expect.arrayContaining(['THREADS_CREATE_POST', 'THREADS_CREATE_REPLY', 'THREADS_LIST_MY_POSTS', 'THREADS_GET_POST_INSIGHTS']))
+        expect(allowedTools.filter(tool => tool.includes('LOCATION') || tool === 'THREADS_CREATE_AND_SHARE_POST')).toEqual([])
+        const body = threads?.skills[0]?.body ?? ''
+        expect(body).toContain('rerun_hub_publish_file')
+        const namedTools = body.match(/(?<=threads_)THREADS_[A-Z_]+/g) ?? []
+        expect(namedTools).toContain('THREADS_CREATE_POST')
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     // A Google Ads connection reads the account whose ID was typed when connecting, and its sub-accounts
     // when it is a manager: an agency that typed a client's ID was told to add a login on each client (RER-1165).
     it('has a coworker find the account its Google Ads connection reaches before reading another one', () => {
