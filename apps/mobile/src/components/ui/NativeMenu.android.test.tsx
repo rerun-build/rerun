@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { performAndroidHapticsAsync } from 'expo-haptics'
 import { BackHandler, Keyboard, Platform, Text, View } from 'react-native'
 
 import { LongPressMenu, MenuItem, MenuSection, MenuToggle, NativeMenu, SubMenu } from '@/components/ui/NativeMenu'
@@ -243,6 +244,7 @@ describeOnAndroid('LongPressMenu on Android', () => {
     it('opens on a tap, shows its menu on a long press', async () => {
         const onOpen = jest.fn()
         const onUnpin = jest.fn()
+        jest.mocked(performAndroidHapticsAsync).mockClear()
         await render(
             <LongPressMenu label="Scout" onPress={onOpen} items={<MenuItem label="Unpin" icon="pin-off" onPress={onUnpin} />}>
                 <Text>Scout</Text>
@@ -252,7 +254,9 @@ describeOnAndroid('LongPressMenu on Android', () => {
         await fireEvent.press(cell)
         expect(onOpen).toHaveBeenCalledTimes(1)
         expect(screen.queryByText('Unpin')).toBeNull()
+        expect(performAndroidHapticsAsync).not.toHaveBeenCalled()
         await fireEvent(cell, 'longPress')
+        expect(performAndroidHapticsAsync).toHaveBeenCalledTimes(1)
         await fireEvent.press(screen.getByText('Unpin'))
         expect(onUnpin).toHaveBeenCalledTimes(1)
     })

@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'use-intl'
 import { setPaidDataAlwaysAllow } from '@/api/paid-data'
 import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
-import * as Haptics from '@/lib/haptics'
+import { decisionHaptic } from '@/lib/decision-haptics'
 import { openInPhoneBrowser } from '@/lib/url'
 import { usePurchaseSheet, useStoreBilling } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
@@ -45,7 +45,7 @@ export function SpendWidget({ pending, agentId, onAnswer, webUrl }: HitlWidgetPr
     }
 
     const decide = async (decision: SpendDecision['decision'], always = false) => {
-        Haptics.selectionAsync()
+        decisionHaptic(decision === 'approved')
         if (!always || !caller) return answer({ purpose: request.purpose, decision })
         setBusy(true)
         try {

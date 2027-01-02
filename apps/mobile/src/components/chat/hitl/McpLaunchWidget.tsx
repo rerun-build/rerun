@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl'
 import { allowOnComputer } from '@/api/computers'
 import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
-import * as Haptics from '@/lib/haptics'
+import { decisionHaptic } from '@/lib/decision-haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
@@ -37,12 +37,12 @@ export function McpLaunchWidget({ pending, onAnswer, server, launch }: HitlWidge
     }
 
     const allow = async () => {
-        Haptics.selectionAsync()
         if (!computerId || !caller || !launch) return
         setBusy(true)
         setFailed(false)
         try {
             await allowOnComputer(caller, computerId, { kind: 'mcp', ...launch })
+            decisionHaptic(true)
             answer('approved')
         } catch {
             setFailed(true)
@@ -113,7 +113,7 @@ export function McpLaunchWidget({ pending, onAnswer, server, launch }: HitlWidge
                     tone="destructive"
                     disabled={busy}
                     onPress={() => {
-                        Haptics.selectionAsync()
+                        decisionHaptic(false)
                         answer('declined')
                     }}
                 />

@@ -12,6 +12,7 @@ import type { ConversationRowItem } from '@/components/inbox/inbox'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { GlassStatus } from '@/components/ui/GlassStatus'
+import { decisionHaptic } from '@/lib/decision-haptics'
 import * as Haptics from '@/lib/haptics'
 import { FADE_IN } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
@@ -72,11 +73,15 @@ export function InboxRowDecision({ item, onHold, onSettled }: { item: Conversati
 
     const send = (reply: ConversationReply, receipt: string) => {
         if (!caller) return
-        Haptics.selectionAsync()
+        if (reply.action === 'reply') Haptics.selectionAsync()
+        if (reply.action === 'deny') decisionHaptic(false)
         hold.current(item, true)
         setPhase({ step: 'sending' })
         replyToConversation(caller, item.sessionId, reply)
-            .then(() => setPhase({ step: 'sent', receipt }))
+            .then(() => {
+                if (reply.action === 'approve') decisionHaptic(true)
+                setPhase({ step: 'sent', receipt })
+            })
             .catch(error => {
                 // Answered meanwhile from the conversation, another device or a teammate: the row has nothing left to ask.
                 if (error instanceof ApiError && error.status === 409) settled.current(item)

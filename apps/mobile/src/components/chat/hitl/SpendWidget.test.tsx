@@ -4,7 +4,6 @@ import { setPaidDataAlwaysAllow } from '@/api/paid-data'
 
 import { SpendWidget } from './SpendWidget'
 
-jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
 jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))

@@ -9,6 +9,7 @@ import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import type { LongPressMenuProps, MenuBadge, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps, SubMenuProps, ValueMenuProps } from '@/components/ui/menu-types'
 import { opaqueSurface } from '@/components/ui/surface'
+import * as Haptics from '@/lib/haptics'
 import { useSystemBack } from '@/lib/system-back'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
@@ -281,9 +282,13 @@ export function SubMenu({ label, icon, children }: SubMenuProps) {
 export function LongPressMenu({ onPress, label, items, children }: LongPressMenuProps) {
     const theme = useTheme()
     const menu = useMenuState()
+    const open = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+        menu.show()
+    }
     return (
         <AnchoredMenu menu={menu} items={items}>
-            <Pressable onPress={onPress} onLongPress={menu.show} accessibilityRole="button" accessibilityLabel={label} android_ripple={{ color: withAlpha(theme.foreground, 0.08), borderless: false }}>
+            <Pressable onPress={onPress} onLongPress={open} accessibilityRole="button" accessibilityLabel={label} android_ripple={{ color: withAlpha(theme.foreground, 0.08), borderless: false }}>
                 {children}
             </Pressable>
         </AnchoredMenu>
