@@ -4,7 +4,8 @@
         "allPlatforms": "Link under the download button, scrolls to the list of every system.",
         "beta": "Badge next to the name of an operating system whose app is still in beta.",
         "webApp": "<link> wraps the words that open the web app.",
-        "platforms.windows.warning": "\"Windows protected your PC\", \"More info\" and \"Run anyway\" are the labels Windows shows: use the ones Windows shows in this language.",
+        "platforms.windows.warning": "REUNIT S.A. is the legal name of the company that signs the Windows installer, keep it as is.",
+        "platforms.windows.blocked": "Link under the Windows download, to the help page for an installer that Windows or an antivirus blocks.",
         "platforms.linux.appImage": "AppImage is a Linux file format, keep the name.",
         "platforms.linux.deb": ".deb is a Linux package format, keep the extension.",
         "platforms.linux.rpm": ".rpm is a Linux package format, keep the extension.",
@@ -51,7 +52,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 or later, x64 and Arm.",
-            "warning": "The Windows app is not signed yet. If Windows shows \"Windows protected your PC\", click More info, then Run anyway.",
+            "warning": "Signed by REUNIT S.A.",
+            "blocked": "Blocked by your antivirus?",
             "x64": "x64",
             "arm64": "Arm"
         },

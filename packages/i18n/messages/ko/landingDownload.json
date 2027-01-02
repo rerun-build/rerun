@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 이상, x64 및 Arm.",
-            "warning": "Windows 앱은 아직 서명되지 않았어요. \"Windows의 PC 보호\"가 뜨면 추가 정보를 누른 다음 실행을 누르세요.",
+            "warning": "REUNIT S.A. 서명",
+            "blocked": "백신이 설치를 막았나요?",
             "x64": "x64",
             "arm64": "Arm"
         },

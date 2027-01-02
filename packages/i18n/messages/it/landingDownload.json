@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 o successivo, x64 e Arm.",
-            "warning": "L'app per Windows non è ancora firmata. Se Windows mostra «Windows ha protetto il PC», clicca Ulteriori informazioni, poi Esegui comunque.",
+            "warning": "Firmato da REUNIT S.A.",
+            "blocked": "Bloccato dal tuo antivirus?",
             "x64": "x64",
             "arm64": "Arm"
         },

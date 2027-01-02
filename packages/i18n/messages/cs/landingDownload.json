@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 nebo novější, x64 a Arm.",
-            "warning": "Aplikace pro Windows zatím není podepsaná. Když se ukáže „Systém Windows ochránil váš počítač“, klikni na Další informace a pak Přesto spustit.",
+            "warning": "Podepsáno společností REUNIT S.A.",
+            "blocked": "Blokuje ho tvůj antivir?",
             "x64": "x64",
             "arm64": "Arm"
         },

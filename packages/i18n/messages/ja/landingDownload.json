@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10以降、x64とArmに対応。",
-            "warning": "Windowsアプリはまだ未署名です。「WindowsによってPCが保護されました」と出たら、「詳細情報」から「実行」をクリックしてください。",
+            "warning": "REUNIT S.A.による署名",
+            "blocked": "ウイルス対策でブロックされた場合",
             "x64": "x64",
             "arm64": "Arm"
         },

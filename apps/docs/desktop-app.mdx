@@ -12,8 +12,19 @@ The desktop app is Rerun in a window of its own. Everything you see is the same 
 Download Rerun from [rerun.build/download](https://rerun.build/download). The app updates itself: when a new version is ready, a message offers to restart.
 
 - **macOS** 13 or later: take the `.dmg` for your Mac's chip (Apple Silicon or Intel, shown in **Apple menu > About This Mac**), open it and drag **Rerun** to your **Applications** folder.
-- **Windows** 10 or later, in beta: run the installer for your PC (x64, or Arm on a Windows on Arm PC). The Windows app is not signed yet, so Windows may show **Windows protected your PC**: click **More info**, then **Run anyway**.
+- **Windows** 10 or later, in beta: run the installer for your PC (x64, or Arm on a Windows on Arm PC). It is signed by **REUNIT S.A.**, the company behind Rerun. If Windows or your antivirus stops it, see [If Windows or an antivirus blocks the installer](#if-windows-or-an-antivirus-blocks-the-installer).
 - **Linux** x64: the AppImage runs on most distributions and updates itself (make it executable, then open it). A `.deb` and a `.rpm` are there too. In a Wayland session the app runs through XWayland, so it can place its windows and keep them on top; start it with `--ozone-platform=wayland` to run it on Wayland instead, without screen control's notch and outline in place.
+
+### If Windows or an antivirus blocks the installer
+
+Each new version of the Windows installer is a new file, so some antivirus software stops it until it has seen it often enough, even though it is signed. You do not need to turn your antivirus off.
+
+1. **Check the signature.** Right-click `Rerun Setup.exe`, then **Properties** > **Digital Signatures**: the signer is **REUNIT S.A.** In PowerShell, `Get-AuthenticodeSignature "Rerun Setup.exe" | Format-List Status, SignerCertificate` shows `Valid` and `CN=REUNIT S.A.`. A file without that signature does not come from Rerun: delete it and download it again from [rerun.build/download](https://rerun.build/download).
+2. **Windows protected your PC**: click **More info**, then **Run anyway**.
+3. **Microsoft Defender** removed it: open **Windows Security** > **Virus & threat protection** > **Protection history**, pick the entry for `Rerun Setup.exe`, then **Actions** > **Allow on device** or **Restore**.
+4. **McAfee or another antivirus** put it in quarantine: open the antivirus, find `Rerun Setup.exe` among the quarantined items, restore it and allow it. Your protection stays on for everything else.
+
+Still blocked? Write to [help@rerun.build](mailto:help@rerun.build) with the name of your antivirus and the name of the detection it shows.
 
 ## Sign in
 

@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 oder neuer, x64 und Arm.",
-            "warning": "Die Windows-App ist noch unsigniert. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf Weitere Informationen, dann Trotzdem ausführen.",
+            "warning": "Signiert von REUNIT S.A.",
+            "blocked": "Von deinem Virenschutz blockiert?",
             "x64": "x64",
             "arm64": "Arm"
         },

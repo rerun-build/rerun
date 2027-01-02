@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 lub nowszy, x64 i Arm.",
-            "warning": "Aplikacja na Windows nie jest jeszcze podpisana. Przy „System Windows ochronił ten komputer” kliknij Więcej informacji, potem Uruchom mimo to.",
+            "warning": "Podpisano przez REUNIT S.A.",
+            "blocked": "Blokuje go twój antywirus?",
             "x64": "x64",
             "arm64": "Arm"
         },

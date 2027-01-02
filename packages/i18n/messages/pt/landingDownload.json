@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 ou mais recente, x64 e Arm.",
-            "warning": "O app para Windows ainda não é assinado. Se o Windows exibir “O Windows protegeu o computador”, clique em Mais informações e em Executar assim mesmo.",
+            "warning": "Assinado por REUNIT S.A.",
+            "blocked": "Seu antivírus bloqueou?",
             "x64": "x64",
             "arm64": "Arm"
         },

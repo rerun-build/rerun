@@ -27,7 +27,8 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10+，支持 x64 和 Arm。",
-            "warning": "Windows 应用尚未签名。若 Windows 显示“Windows 已保护你的电脑”，点“更多信息”“仍要运行”。",
+            "warning": "由 REUNIT S.A. 签名",
+            "blocked": "被杀毒软件拦截？",
             "x64": "x64",
             "arm64": "Arm"
         },
