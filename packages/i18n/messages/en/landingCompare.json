@@ -137,7 +137,7 @@
                         "8": {
                             "label": "Meetings",
                             "them": "Meet, Zoom, Teams on Super, Ultra, team plans",
-                            "rerun": "Google Meet, on a Medium machine"
+                            "rerun": "Google Meet, Teams and Zoom, on a Medium machine"
                         },
                         "9": {
                             "label": "Self-hosting",
@@ -188,7 +188,7 @@
                         "label": "Choose Grok Bot if",
                         "lines": {
                             "1": "You already pay for a plan that includes Grok Bot, like SuperGrok.",
-                            "2": "Your calls run on Zoom or Teams, or your team lives in Microsoft Teams.",
+                            "2": "Your team lives in Microsoft Teams and wants its Bot there.",
                             "3": "You want your Bot on your Apple Watch or in X."
                         }
                     },
@@ -1110,7 +1110,7 @@
                         "9": {
                             "label": "Meetings",
                             "them": "Joins Zoom, Google Meet and Teams calls",
-                            "rerun": "Joins Google Meet calls, on a Medium machine"
+                            "rerun": "Joins Google Meet, Teams and Zoom calls, on a Medium machine"
                         },
                         "10": {
                             "label": "Talk to it from",
@@ -1164,7 +1164,7 @@
                         "lines": {
                             "1": "You want the lightest self-hosted install, or the desktop app alone.",
                             "2": "You talk to your bots in WhatsApp, Telegram or iMessage, on your own server.",
-                            "3": "Your bots must join Zoom or Teams calls, not only Google Meet."
+                            "3": "Your team talks to its bots in Microsoft Teams."
                         }
                     },
                     "rerun": {

@@ -1,15 +1,15 @@
 ---
 title: "Meetings"
-description: "Send a coworker into a Google Meet call: it sits in as a participant, answers in the call chat, then writes the summary."
+description: "Send a coworker into a Google Meet, Microsoft Teams or Zoom call: it sits in as a participant, answers in the call chat, then writes the summary."
 ---
 
-A coworker, or the [Chief of Staff](/chief-of-staff), can join a Google Meet call as a participant, under its own name. It listens in any language, knows who is speaking, answers in the call chat when it can help, and once the call is over it writes the summary and does the follow-up you asked for.
+A coworker, or the [Chief of Staff](/chief-of-staff), can join a Google Meet, Microsoft Teams or Zoom call as a participant, under its own name. It listens in any language, knows who is speaking, answers in the call chat when it can help, and once the call is over it writes the summary and does the follow-up you asked for.
 
 Calls need a **Medium** machine or larger. They cost nothing on top of it, apart from the transcription of what is said, taken from your Rerun credit (a few cents per hour of call).
 
 ## Send it into a call
 
-Give it the link of the call in the chat: "Join https://meet.google.com/abc-defg-hij and take notes". It joins at once.
+Give it the link of the call in the chat: "Join https://meet.google.com/abc-defg-hij and take notes". It joins at once. A Teams link (`teams.microsoft.com`, `teams.live.com`) or a Zoom link (`zoom.us/j/…`, with its passcode in the link) works the same way. A Zoom personal room link (`zoom.us/my/…`) does not: give the link of the meeting, with its number.
 
 For a call later on, give it the time, or invite its [email address](/agents/email) to the event: it reads the invitation and joins at the start of the call on its own. **Settings > Add-ons > Meetings** says which coworkers may: untick **Meeting invitation** for one that should stay out of calls. A coworker that reads your calendar through Google Calendar or Outlook can do the same from an event there.
 
@@ -19,7 +19,7 @@ On a Small machine, the coworker answers with a card instead: **Available from M
 
 ## In the call
 
-The coworker enters as a guest, so the host of the call usually lets it in from the waiting room. While it waits, it tells you once. Getting in can take a minute or two: Google turns some guests away at first, and the coworker knocks again.
+The coworker enters as a guest, so the host of the call usually lets it in from the waiting room. While it waits, it tells you once. Getting in can take a minute or two: Google turns some guests away at first, and the coworker knocks again. On Zoom, a call its host has not started yet has no waiting room: the coworker waits up to 10 minutes for the host to start it, then gives up.
 
 Once in, it writes in the call chat that it is an AI assistant taking notes. Its microphone and camera stay off: it never speaks out loud.
 
@@ -35,10 +35,10 @@ When the call ends, the coworker writes a short summary and the actions agreed, 
 
 The card says why, and the coworker tells you in the chat:
 
-- **This link doesn't open a call**: the link is not a Google Meet call.
-- **The host didn't let it in**: the host refused it, or left it in the waiting room for 15 minutes.
+- **This link doesn't open a call**: the link is not a Google Meet, Microsoft Teams or Zoom call.
+- **The host didn't let it in**: the host refused it, left it in the waiting room for 15 minutes, or, on Zoom, did not start the call within 10 minutes. Zoom also keeps bots out of some meetings.
 - **Removed from the call**: someone took it out of the call.
-- **Couldn't reach the call**: Google kept turning the guest away, or the machine could not start the call.
+- **Couldn't reach the call**: Google kept turning the guest away, the Teams call accepts only people of its organization, the Zoom call asks people to sign in or cannot be joined from the browser, or the machine could not start the call.
 - **Calls need a bigger machine**: a call planned for later, on a machine made smaller since.
 - **Already in another call**: a call planned for later, while the coworker was still in another one.
 
@@ -46,8 +46,9 @@ The card says why, and the coworker tells you in the chat:
 
 ## Limits
 
-- Google Meet only for now. Microsoft Teams comes next; Zoom lets a bot in only through its own SDK.
-- A meeting that admits only people signed in to its organization ("Trusted" or "Restricted" access) does not let the coworker in.
+- Google Meet, Microsoft Teams and Zoom only. For a call on another platform, give the coworker the recording or the notes afterwards.
+- A Google Meet call that admits only people signed in to its organization ("Trusted" or "Restricted" access) does not let the coworker in, nor does a Teams call of an organization that keeps guests out.
+- On Zoom, the coworker joins from the browser: the host must allow it (on by default).
 - One call at a time per coworker. A Medium machine sits in one call at a time, a Large machine in three, all its coworkers together.
 - It leaves a call after 2 hours, and 5 minutes after the last sound in it.
-- Self-hosted, there is no limit on calls: give the machine about 1.5 GB of RAM per call on top of the coworkers, and set `OPENROUTER_API_KEY` for the transcription (see [Configuration](/self-host/configuration)).
+- Self-hosted, there is no limit on calls: give the machine about 1.5 GB of RAM per Google Meet call and 2 GB per Teams or Zoom call on top of the coworkers, and set `OPENROUTER_API_KEY` for the transcription (see [Configuration](/self-host/configuration)).

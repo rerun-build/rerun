@@ -44,7 +44,7 @@ let onTheHub: AddonView[] = [
 ]
 
 let onTheMachine: AddonView[] = [
-    { slug: 'meetings', connected: true, base: 'Google Meet', accounts: [], everyCoworker: true, coworkers: TEAM.map((member, index) => ({ ...member, events: index < 3 ? ['meetingInvite'] : [] })), team: [], rules: {}, cost: { kind: 'included' } },
+    { slug: 'meetings', connected: true, base: 'Google Meet, Microsoft Teams, Zoom', accounts: [], everyCoworker: true, coworkers: TEAM.map((member, index) => ({ ...member, events: index < 3 ? ['meetingInvite'] : [] })), team: [], rules: {}, cost: { kind: 'included' } },
 ]
 
 // Kept until the page is left, since the add-ons are read again after a change.
