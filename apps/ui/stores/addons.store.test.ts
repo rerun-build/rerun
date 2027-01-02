@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
-import { withEvent, type AddonView } from '@/components/addons/addon'
+import { withEvent, withMailLevelForAll, type AddonView } from '@/components/addons/addon'
 
 vi.mock('@/app/api/_actions/addons.actions', () => ({ readAddonsAction: vi.fn(), readMachineAddonsAction: vi.fn(), readSlackChannelsAction: vi.fn(), readTeamsChannelsAction: vi.fn(), saveAddonAction: vi.fn() }))
 vi.mock('@/app/api/_actions/coworker-email.actions', () => ({ saveWorkspaceInboundMailAction: vi.fn() }))
@@ -108,6 +108,18 @@ describe('changing an add-on', () => {
         await store.getState().load(WORKSPACE)
         await expect(store.getState().change(withEvent(LINKEDIN, ROW, 'message', true))).resolves.toMatchObject({ error: 'no' })
         await vi.waitFor(() => expect(eventsOf(store.getState().addons)).toEqual([]))
+    })
+
+    it('shows what was kept when one coworker of several was refused', async () => {
+        const email = view({ slug: 'email', coworkers: [{ id: 'ada', name: 'Ada', events: ['mail'], mail: 'open' }, { id: 'bob', name: 'Bob', events: [], mail: 'open' }] })
+        const partly = { ...email, coworkers: [{ ...email.coworkers[0], mail: 'strict' as const }, email.coworkers[1]] }
+        vi.mocked(readAddonsAction).mockResolvedValueOnce(ok([email])).mockResolvedValue(ok([partly]))
+        vi.mocked(saveAddonAction).mockResolvedValue({ ok: false, error: 'no' } as never)
+        const store = await freshStore()
+        await store.getState().load(WORKSPACE)
+        await expect(store.getState().change(withMailLevelForAll(email, 'strict'))).resolves.toMatchObject({ error: 'no' })
+        expect(saveAddonAction).toHaveBeenCalledTimes(1)
+        await vi.waitFor(() => expect(store.getState().addons?.find(addon => addon.slug === 'email')?.coworkers).toEqual(partly.coworkers))
     })
 
     it('reads again what a change made while the page was reading hid', async () => {

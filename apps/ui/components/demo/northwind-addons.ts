@@ -2,7 +2,7 @@
 import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
-import { withCoworker, withMember, type AddonView } from '@/components/addons/addon'
+import { withCoworker, withMailLevel, withMember, type AddonView } from '@/components/addons/addon'
 import type { BootParts } from '@/app/api/bootstrap/parts'
 import type { AddonSave } from '@/lib/addons/saves'
 import { isAppSlug, isCoworkerAppSlug } from '@/lib/apps/types'
@@ -52,9 +52,10 @@ function withSave(addon: AddonView, save: AddonSave): AddonView {
     if (save.kind === 'calls') return addon.slug === 'meetings' ? withCoworker(addon, { id: save.coworkerId }, { events: save.on ? ['meetingInvite'] : [] }) : addon
     if (save.kind === 'mail') {
         if (addon.slug !== 'email') return addon
-        const mail = save.level === 'open' || save.level === 'strict' ? { mail: save.level } : {}
-        return withCoworker(addon, { id: save.coworkerId }, { events: save.level === 'off' ? [] : ['mail'], ...mail })
+        const row = { id: save.coworkerId }
+        return save.level === 'on' ? withCoworker(addon, row, { events: ['mail'] }) : withMailLevel(addon, row, save.level)
     }
+    if (save.kind === 'mailLevels') return addon.slug === 'email' ? save.levels.reduce((next, { coworkerId, level }) => withMailLevel(next, { id: coworkerId }, level), addon) : addon
     if (save.kind === 'places') return isAppSlug(addon.slug) && isCoworkerAppSlug(addon.slug) ? withCoworker(addon, { id: save.coworkerId, accountId: save.accountId }, { places: save.places }) : addon
     if (addon.slug !== save.addon) return addon
     if (save.kind === 'askBeforePosting') return { ...addon, rules: { ...addon.rules, askBeforePosting: save.on } }
