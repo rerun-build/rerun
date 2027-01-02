@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "工作区的机器没有响应，请稍后重试。",
     "computersOff": "此工作区暂不支持电脑功能。",
     "computersAdminOnly": "只有管理员可以更改或取消关联他人关联的电脑。",
+    "computerAdminOwnerOnly": "只有关联这台电脑的人可以更改它的管理员命令设置。",
+    "computerAdminNotReady": "这台电脑暂时无法接受此更改。请在该电脑的“我的账号”、“这台电脑”、“管理员命令”中保存其密码，并开启“从我的其他设备开启”。",
     "inviteSomeoneFirst": "请至少填写一个要邀请的邮箱或 @域名。",
     "passwordRequiredForLink": "请为受密码保护的链接设置密码。",
     "publishedLinkGone": "此链接已不存在",

@@ -19,7 +19,7 @@ import { getMachineDiskAlertAction, getMachineSaturationRecapAction, getWorkspac
 import { loadMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
 import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
 import { listPublishedAction } from '@/app/api/_actions/publish.actions'
-import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
+import { computerAdminAction, listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listLinkedMacsAction, listMacChatsAction } from '@/app/api/_actions/messages-trigger.actions'
 import { conversationsDeletableAction, fetchSessionActiveRun, fetchSessionRunState, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import { listTaughtTasksAction, readTeachingAction } from '@/app/api/_actions/taught-tasks.actions'
@@ -44,6 +44,7 @@ const BOOT_PARTS = {
     agentIdeas: () => loadAgentIdeasAction(),
     aiConnections: () => listAiConnectionsAction(),
     mentionComputers: () => listMentionComputersAction(),
+    computerAdmin: (handle: string) => computerAdminAction(handle),
     linkedMacs: () => listLinkedMacsAction(),
     macChats: (computerId: string) => listMacChatsAction(computerId),
     // With the id of the conversation on screen, kept in the list however far back it is.

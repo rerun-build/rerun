@@ -35,6 +35,11 @@ export async function deleteRemoteComputer(conn: EngineConnection, id: string): 
     await request(conn, computerPath(id), { method: 'DELETE' }, () => undefined)
 }
 
+// Tells the computer to read on the hub what its owner changed. A short budget: a click waits for it.
+export async function syncRemoteAdmin(conn: EngineConnection, id: string): Promise<void> {
+    await request(conn, `${computerPath(id)}/admin/sync`, { method: 'POST', signal: AbortSignal.timeout(5_000) }, () => undefined)
+}
+
 // The conversations of Messages on a linked Mac, read on the Mac itself; `state` says why there are none.
 export async function listMessagesChats(conn: EngineConnection, id: string): Promise<MessagesChats> {
     return request(conn, `${computerPath(id)}/messages/chats`, { method: 'GET', signal: AbortSignal.timeout(14_000) }, d => messagesChatsSchema.parse(d))

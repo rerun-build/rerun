@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Die Maschine des Workspace antwortet nicht. Versuch es gleich noch einmal.",
     "computersOff": "Computer sind in diesem Workspace noch nicht verfügbar.",
     "computersAdminOnly": "Nur ein Admin kann einen Computer ändern oder trennen, den jemand anderes verknüpft hat.",
+    "computerAdminOwnerOnly": "Nur die Person, die diesen Computer verknüpft hat, kann seine Admin-Befehle ändern.",
+    "computerAdminNotReady": "Dieser Computer akzeptiert es noch nicht. Speichere dort sein Passwort unter „Mein Konto“, „Dieser Computer“, „Admin-Befehle“ und erlaube deine anderen Geräte.",
     "inviteSomeoneFirst": "Gib mindestens eine E-Mail oder @Domain zum Einladen an.",
     "passwordRequiredForLink": "Gib ein Passwort für einen passwortgeschützten Link an.",
     "publishedLinkGone": "Dieser Link existiert nicht mehr",

@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Mașina spațiului de lucru nu răspunde. Încercați din nou în câteva momente.",
     "computersOff": "Computerele nu sunt încă disponibile în acest spațiu de lucru.",
     "computersAdminOnly": "Doar un administrator poate modifica sau disocia un computer asociat de altcineva.",
+    "computerAdminOwnerOnly": "Doar persoana care a conectat acest computer îi poate modifica Comenzile de administrator.",
+    "computerAdminNotReady": "Acest computer nu acceptă încă. Pe el, salvați parola în „Contul meu”, „Acest computer”, „Comenzi de administrator” și permiteți celelalte dispozitive.",
     "inviteSomeoneFirst": "Indicați cel puțin un e-mail sau un @domeniu de invitat.",
     "passwordRequiredForLink": "Setați o parolă pentru un link protejat prin parolă.",
     "publishedLinkGone": "Acest link nu mai există",

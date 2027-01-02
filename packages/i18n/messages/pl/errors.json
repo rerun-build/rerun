@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Maszyna workspace nie odpowiada. Spróbuj za chwilę.",
     "computersOff": "Komputery nie są jeszcze dostępne w tym workspace.",
     "computersAdminOnly": "Tylko admin może zmienić lub odłączyć komputer połączony przez kogoś innego.",
+    "computerAdminOwnerOnly": "Polecenia administratora na tym komputerze może zmienić tylko osoba, która go połączyła.",
+    "computerAdminNotReady": "Ten komputer jeszcze tego nie akceptuje. Zapisz na nim jego hasło w „Moje konto”, „Ten komputer”, „Polecenia administratora” i zezwól swoim innym urządzeniom.",
     "inviteSomeoneFirst": "Podaj co najmniej jeden e-mail lub @domain do zaproszenia.",
     "passwordRequiredForLink": "Podaj hasło dla linku chronionego hasłem.",
     "publishedLinkGone": "Ten link już nie istnieje",

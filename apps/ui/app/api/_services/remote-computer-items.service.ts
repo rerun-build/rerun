@@ -1,11 +1,12 @@
 import 'server-only'
-import { remoteOsSchema, type ComputerApprovals } from '@rerun/contracts'
+import { remoteOsSchema, type ComputerAdmin, type ComputerApprovals, type RemoteAdminChange } from '@rerun/contracts'
 
 import { can, MissingPermissionError, type Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertRoleHolds, contextCan } from '@/app/api/_auth/permissions'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
-import { hasLinkedComputers, listWorkspaceComputers, liveRow, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { computerAdminOf, setComputerAdmin } from '@/app/api/_services/remote-computer-admin.service'
+import { hasLinkedComputers, listWorkspaceComputers, liveRow, liveRowByHandle, type RemoteComputerRow, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { ComputerItem, ComputersList, ComputerStatus } from '@/lib/computers/types'
 import { AppError } from '@/lib/i18n/action-error'
 
@@ -30,13 +31,23 @@ function statusOf(computer: WorkspaceComputer): ComputerStatus {
     return view.runningJobs > 0 ? 'busy' : 'online'
 }
 
-async function toItems(ctx: WorkspaceContext, computers: WorkspaceComputer[]): Promise<ComputerItem[]> {
+type Linker = { id: string; name: string }
+
+async function linkersOf(ctx: WorkspaceContext, computers: Pick<WorkspaceComputer, 'linked_by'>[]): Promise<(userId: string | null) => Linker | null> {
     const people = await resolveWorkspaceIdentities(ctx.supabase, ctx.workspace.id, [...new Set(computers.flatMap(computer => (computer.linked_by ? [computer.linked_by] : [])))])
-    const linkerOf = (userId: string | null) => {
+    return userId => {
         if (!userId) return null
         const person = people.get(userId)
         return { id: person?.id ?? userId, name: person?.name ?? person?.email ?? '' }
     }
+}
+
+async function adminFor(ctx: WorkspaceContext, row: RemoteComputerRow): Promise<ComputerAdmin | undefined> {
+    return computerAdminOf(row, ctx.userId, (await linkersOf(ctx, [row]))(row.linked_by)?.name ?? '')
+}
+
+async function toItems(ctx: WorkspaceContext, computers: WorkspaceComputer[]): Promise<ComputerItem[]> {
+    const linkerOf = await linkersOf(ctx, computers)
     return computers.map(computer => ({
         id: computer.id,
         name: computer.name,
@@ -53,6 +64,7 @@ async function toItems(ctx: WorkspaceContext, computers: WorkspaceComputer[]): P
         facts: computer.view?.facts ?? null,
         settings: computer.view?.settings ?? null,
         runningJobs: computer.view?.runningJobs ?? 0,
+        admin: computerAdminOf(computer, ctx.userId, linkerOf(computer.linked_by)?.name ?? ''),
         canManage: canManageComputer(ctx, computer),
     }))
 }
@@ -86,7 +98,19 @@ export async function assertActorManagesComputer(actor: Actor, computerId: strin
     if (!can(actor, 'computers.manage') && computer.linked_by !== person?.userId) throw new AppError('computersAdminOnly')
 }
 
-export function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceComputer): ComputerApprovals {
+// Admin commands of the computer a card names, for that card. Null when they cannot be steered from here.
+export async function computerAdminByHandle(ctx: WorkspaceContext, handle: string): Promise<{ computerId: string; admin: ComputerAdmin | null }> {
+    const row = await liveRowByHandle(ctx.workspace.id, handle)
+    return { computerId: row.id, admin: (await adminFor(ctx, row)) ?? null }
+}
+
+export async function changeComputerAdmin(ctx: WorkspaceContext, computerId: string, change: RemoteAdminChange): Promise<ComputerAdmin> {
+    const admin = await adminFor(ctx, await setComputerAdmin(ctx, computerId, change))
+    if (!admin) throw new AppError('computerAdminNotReady')
+    return admin
+}
+
+export async function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceComputer): Promise<ComputerApprovals> {
     const settings = computer.view?.settings
     return {
         id: computer.id,
@@ -94,5 +118,6 @@ export function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceCo
         handle: computer.handle,
         canManage: canManageComputer(ctx, computer),
         settings: settings ? { mode: settings.mode, coworkers: settings.coworkers, askAlways: settings.askAlways } : null,
+        admin: await adminFor(ctx, computer),
     }
 }

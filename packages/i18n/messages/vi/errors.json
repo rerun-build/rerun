@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Máy của workspace không phản hồi. Hãy thử lại sau giây lát.",
     "computersOff": "Máy tính chưa khả dụng trên workspace này.",
     "computersAdminOnly": "Chỉ quản trị viên mới có thể thay đổi hoặc hủy liên kết máy tính do người khác liên kết.",
+    "computerAdminOwnerOnly": "Chỉ người đã liên kết máy tính này mới có thể thay đổi Lệnh quản trị của máy.",
+    "computerAdminNotReady": "Máy tính này chưa nhận thay đổi đó. Trên máy đó, hãy lưu mật khẩu trong “Tài khoản của tôi”, “Máy tính này”, “Lệnh quản trị” và bật “Bật từ các thiết bị khác của tôi”.",
     "inviteSomeoneFirst": "Hãy nhập ít nhất một email hoặc @domain để mời.",
     "passwordRequiredForLink": "Hãy đặt mật khẩu cho liên kết được bảo vệ bằng mật khẩu.",
     "publishedLinkGone": "Liên kết này không còn tồn tại",

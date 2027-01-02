@@ -4,6 +4,9 @@ import { DAY_MS } from './durations.js'
 export const APPROVAL_DURATIONS = ['none', 'hour', 'tonight', 'week'] as const
 export type ApprovalDuration = (typeof APPROVAL_DURATIONS)[number]
 
+// The same for Admin commands, from the shortest loan to the one that lasts until it is taken back.
+export const ADMIN_DURATIONS: readonly ApprovalDuration[] = ['hour', 'tonight', 'week', 'none']
+
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
 // "Until tonight" ends at 23:59 in the time zone of whoever picks it.

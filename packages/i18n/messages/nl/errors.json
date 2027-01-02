@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "De machine van de workspace antwoordt niet. Probeer het zo opnieuw.",
     "computersOff": "Computers zijn nog niet beschikbaar in deze workspace.",
     "computersAdminOnly": "Alleen een admin kan een computer wijzigen of ontkoppelen die iemand anders heeft gekoppeld.",
+    "computerAdminOwnerOnly": "Alleen degene die deze computer koppelde kan de Beheerdersopdrachten ervan wijzigen.",
+    "computerAdminNotReady": "Deze computer accepteert het nog niet. Sla daarop het wachtwoord op in ‘Mijn account’, ‘Deze computer’, ‘Beheerdersopdrachten’ en sta je andere apparaten toe.",
     "inviteSomeoneFirst": "Noem minstens één e-mailadres of @domein om uit te nodigen.",
     "passwordRequiredForLink": "Geef een wachtwoord op voor een link met wachtwoord.",
     "publishedLinkGone": "Deze link bestaat niet meer",

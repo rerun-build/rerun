@@ -1,13 +1,13 @@
 'use server'
 
-import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSchema, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteOs } from '@rerun/contracts'
+import { remoteAdminChangeSchema, remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSchema, type ComputerAdmin, type RemoteAdminChange, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteOs } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, removeMcpLaunch, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
-import { assertComputersFor, managedComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
+import { assertComputersFor, changeComputerAdmin, computerAdminByHandle, managedComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
 import { EngineRequestError } from '@/lib/engine/client'
 import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 
@@ -71,6 +71,26 @@ export async function updateComputerSettingsAction(computerId: string, patch: Re
         const { ctx } = await managedComputerOfCaller(computerId)
         await updateComputerSettings(ctx.workspace.id, computerId, settings.data)
         return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+// Admin commands, for the person who linked the computer and no one else.
+export async function setComputerAdminAction(computerId: string, change: RemoteAdminChange): Promise<{ ok: true; admin: ComputerAdmin } | ActionFailure> {
+    try {
+        const parsed = remoteAdminChangeSchema.safeParse(change)
+        if (!parsed.success) return failure('generic')
+        return { ok: true, admin: await changeComputerAdmin(await computersContext(), computerId, parsed.data) }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+// What the card of a command that needs sudo shows, read again while it is open.
+export async function computerAdminAction(handle: string): Promise<{ ok: true; computerId: string; admin: ComputerAdmin | null } | ActionFailure> {
+    try {
+        return { ok: true, ...(await computerAdminByHandle(await computersContext(), handle)) }
     } catch (err) {
         return failureOf(err)
     }

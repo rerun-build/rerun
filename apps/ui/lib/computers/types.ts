@@ -1,4 +1,4 @@
-import type { RemoteCapability, RemoteComputerSettings, RemoteFacts, RemoteOs } from '@rerun/contracts'
+import type { ComputerAdmin, RemoteCapability, RemoteComputerSettings, RemoteFacts, RemoteOs } from '@rerun/contracts'
 
 export type ComputerStatus = 'online' | 'busy' | 'paused' | 'offline'
 
@@ -19,6 +19,8 @@ export type ComputerItem = {
     facts: RemoteFacts | null
     settings: RemoteComputerSettings | null
     runningJobs: number
+    // Left out by a computer that cannot be steered from elsewhere (an older app, Windows).
+    admin?: ComputerAdmin
     // An admin, or the person who linked it.
     canManage: boolean
 }

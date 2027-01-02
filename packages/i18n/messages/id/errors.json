@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Mesin workspace tidak merespons. Coba lagi sebentar lagi.",
     "computersOff": "Komputer belum tersedia di workspace ini.",
     "computersAdminOnly": "Hanya admin yang bisa mengubah atau melepas komputer yang ditautkan orang lain.",
+    "computerAdminOwnerOnly": "Hanya orang yang menautkan komputer ini yang bisa mengubah Perintah admin-nya.",
+    "computerAdminNotReady": "Komputer ini belum menerimanya. Di komputer itu, simpan kata sandinya di Akun saya, Komputer ini, Perintah admin, dan izinkan perangkat Anda yang lain.",
     "inviteSomeoneFirst": "Sebutkan setidaknya satu email atau @domain untuk diundang.",
     "passwordRequiredForLink": "Beri kata sandi untuk link berkata sandi.",
     "publishedLinkGone": "Link ini sudah tidak ada",

@@ -25,7 +25,7 @@ import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-h
 type ComputerInsert = Database['public']['Tables']['remote_computers']['Insert']
 type ComputerUpdate = Database['public']['Tables']['remote_computers']['Update']
 
-const REMOTE_COMPUTER_COLUMNS = ['id', 'workspace_id', 'name', 'handle', 'os', 'arch', 'hostname', 'app_version', 'linked_by', 'last_seen_at', 'revoked_at', 'created_at'] as const
+const REMOTE_COMPUTER_COLUMNS = ['id', 'workspace_id', 'name', 'handle', 'os', 'arch', 'hostname', 'app_version', 'linked_by', 'last_seen_at', 'revoked_at', 'created_at', 'admin_ready', 'admin_on', 'admin_until', 'admin_change', 'admin_applied', 'admin_changed_at'] as const
 
 export type RemoteComputerRow = Pick<Database['public']['Tables']['remote_computers']['Row'], (typeof REMOTE_COMPUTER_COLUMNS)[number]>
 
@@ -38,7 +38,7 @@ const identityOf = (row: Pick<RemoteComputerRow, 'id' | 'handle' | 'name'>): Rem
 
 type WorkspaceSocketEngine = { conn: EngineConnection; hostId: string | null; boxIndex: number | null }
 
-async function workspaceEngine(workspaceId: number): Promise<WorkspaceSocketEngine | null> {
+export async function workspaceEngine(workspaceId: number): Promise<WorkspaceSocketEngine | null> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'engine_pool', ['engine_host', 'engine_api_key', 'host_id', 'box_index'] as const, { claimed_by_workspace_id: workspaceId })
     if (!data?.engine_host) return null
     return { conn: { baseUrl: buildBaseUrl(data.engine_host), apiKey: data.engine_api_key }, hostId: data.host_id, boxIndex: data.box_index }
@@ -110,20 +110,27 @@ export class ComputerConnectError extends Error {
 
 export type ComputerConnection = { socketUrl: string; computer: RemoteComputerIdentity; workspaceId: number }
 
-// The app asks before each connection: a box restored elsewhere changes address, and only the hub
-// knows where it went. A computer whose person left the workspace is unlinked here, for good.
-export async function connectComputer(token: string, appVersion: string | null): Promise<ComputerConnection> {
+// The computer a link's token names. One whose person left the workspace is unlinked here, for good.
+export async function computerOfToken(token: string): Promise<RemoteComputerRow> {
     if (!token.startsWith(REMOTE_COMPUTER_TOKEN_PREFIX)) throw new ComputerConnectError('invalid', 401)
     const supabase = createServiceRoleClient()
-    const { data: row } = await selectMaybeSingle(supabase, 'remote_computers', REMOTE_COMPUTER_COLUMNS, { token_hash: hashToken(token) })
+    const { data: row, error } = await selectMaybeSingle(supabase, 'remote_computers', REMOTE_COMPUTER_COLUMNS, { token_hash: hashToken(token) })
+    if (error) throw new Error(error.message)
     if (!row) throw new ComputerConnectError('invalid', 401)
     if (row.revoked_at) throw new ComputerConnectError('revoked', 401)
-    const member = row.linked_by ? (await selectMaybeSingle(supabase, 'workspace_members', ['user_id'] as const, { workspace_id: row.workspace_id, user_id: row.linked_by })).data : null
-    if (!member) {
+    const member = row.linked_by ? await selectMaybeSingle(supabase, 'workspace_members', ['user_id'] as const, { workspace_id: row.workspace_id, user_id: row.linked_by }) : null
+    if (member?.error) throw new Error(member.error.message)
+    if (!member?.data) {
         await revokeComputer(row.workspace_id, row.id)
         throw new ComputerConnectError('revoked', 401)
     }
+    return row
+}
 
+// The app asks before each connection: a box restored elsewhere changes address, and only the hub
+// knows where it went.
+export async function connectComputer(token: string, appVersion: string | null): Promise<ComputerConnection> {
+    const row = await computerOfToken(token)
     const engine = await workspaceEngine(row.workspace_id)
     if (!engine) throw new ComputerConnectError('no-engine', 503)
     if (!(await supportsRemoteComputers(engine.conn))) throw new ComputerConnectError('engine-update', 503)
@@ -131,7 +138,7 @@ export async function connectComputer(token: string, appVersion: string | null):
     if (!base) throw new ComputerConnectError('unreachable', 503)
 
     const seen: ComputerUpdate = { last_seen_at: new Date().toISOString(), ...(appVersion ? { app_version: appVersion.slice(0, 64) } : {}) }
-    await supabase.from('remote_computers').update<ComputerUpdate>(seen).eq('id', row.id)
+    await createServiceRoleClient().from('remote_computers').update<ComputerUpdate>(seen).eq('id', row.id)
     const computer = identityOf(row)
     return { socketUrl: `${base}?ticket=${encodeURIComponent(mintRemoteTicket(engine.conn.apiKey ?? '', computer))}`, computer, workspaceId: row.workspace_id }
 }
@@ -268,7 +275,7 @@ export async function hasLinkedComputers(workspaceId: number): Promise<boolean> 
 }
 
 // A computer of the workspace named by its #handle, as the chat names it.
-async function liveRowByHandle(workspaceId: number, handle: string): Promise<RemoteComputerRow> {
+export async function liveRowByHandle(workspaceId: number, handle: string): Promise<RemoteComputerRow> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'remote_computers', REMOTE_COMPUTER_COLUMNS, { workspace_id: workspaceId, handle: computerHandleOf(handle), revoked_at: { isNull: true } })
     if (!data) throw new AppError('computerNotFound')
     return data
