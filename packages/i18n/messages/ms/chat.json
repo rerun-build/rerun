@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Membaca kuat",
         "stop": "Hentikan"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Arahan pentadbir diperlukan pada <computer></computer>} other {{coworker} memerlukan Arahan pentadbir pada <computer></computer>}}",
+        "note": "Kata laluan kekal pada komputer itu. Matikan bila-bila masa di Komputer.",
+        "notNow": "Bukan sekarang",
+        "tonight": "Benarkan sehingga malam ini",
+        "more": "Benarkan untuk tempoh lain",
+        "ownerOnly": "{owner, select, none {Menunggu orang yang memautkan komputer ini} other {Menunggu {owner}, yang memautkan komputer ini}}",
+        "needsPassword": "Sekali sahaja, pada komputer itu, dalam “Akaun saya”, “Komputer ini”, “Arahan pentadbir”: simpan kata laluannya dan hidupkan “Hidupkan daripada peranti saya yang lain”",
+        "refused": "Komputer itu tidak menerimanya. Jika coworker sedang menggunakan skrinnya, cuba lagi selepas selesai.",
+        "noAnswer": "Komputer itu belum menjawab. Arahan pentadbir akan dihidupkan apabila ia kembali dalam talian.",
+        "allowed": "{coworker, select, none {Arahan pentadbir dihidupkan} other {Arahan pentadbir dihidupkan. {coworker} meneruskan kerja.}}",
+        "declined": "Arahan pentadbir kekal dimatikan"
     }
 }

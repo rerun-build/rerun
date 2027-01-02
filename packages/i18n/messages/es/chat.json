@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Leyendo en voz alta",
         "stop": "Detener"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Se necesitan comandos de administrador en <computer></computer>} other {{coworker} necesita comandos de administrador en <computer></computer>}}",
+        "note": "La contraseña se queda en la computadora. Desactívalo cuando quieras en Computadoras.",
+        "notNow": "Ahora no",
+        "tonight": "Permitir hasta esta noche",
+        "more": "Permitir por otro tiempo",
+        "ownerOnly": "{owner, select, none {Esperando a la persona que vinculó esta computadora} other {Esperando a {owner}, que vinculó esta computadora}}",
+        "needsPassword": "Una sola vez, en esa computadora, en «Mi cuenta», «Esta computadora», «Comandos de administrador»: guarda su contraseña y activa «Activar desde mis otros dispositivos»",
+        "refused": "La computadora no lo aplicó. Si un coworker está usando su pantalla, inténtalo de nuevo cuando termine.",
+        "noAnswer": "La computadora aún no ha respondido. Los comandos de administrador se activarán cuando vuelva a estar en línea.",
+        "allowed": "{coworker, select, none {Los comandos de administrador están activados} other {Los comandos de administrador están activados. {coworker} continúa.}}",
+        "declined": "Siguen desactivados"
     }
 }

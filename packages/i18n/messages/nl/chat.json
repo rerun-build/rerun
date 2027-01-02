@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Wordt voorgelezen",
         "stop": "Stoppen"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Beheerdersopdrachten nodig op <computer></computer>} other {{coworker} heeft Beheerdersopdrachten nodig op <computer></computer>}}",
+        "note": "Het wachtwoord blijft op de computer. Zet het altijd uit in Computers.",
+        "notNow": "Niet nu",
+        "tonight": "Toestaan tot vanavond",
+        "more": "Toestaan voor een andere duur",
+        "ownerOnly": "{owner, select, none {Wachten op degene die deze computer koppelde} other {Wachten op {owner}, die deze computer koppelde}}",
+        "needsPassword": "Eenmalig, op die computer, in ‘Mijn account’, ‘Deze computer’, ‘Beheerdersopdrachten’: sla het wachtwoord op en zet ‘Aanzetten vanaf mijn andere apparaten’ aan",
+        "refused": "De computer heeft het niet aangenomen. Gebruikt een coworker het scherm, probeer het dan opnieuw als die klaar is.",
+        "noAnswer": "De computer heeft nog niet geantwoord. Beheerdersopdrachten gaan aan zodra hij weer online is.",
+        "allowed": "{coworker, select, none {Beheerdersopdrachten staan aan} other {Beheerdersopdrachten staan aan. {coworker} gaat verder.}}",
+        "declined": "Beheerdersopdrachten blijven uit"
     }
 }

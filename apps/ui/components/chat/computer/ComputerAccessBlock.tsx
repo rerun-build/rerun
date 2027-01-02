@@ -9,6 +9,7 @@ import { McpLaunchCard, type McpLaunchDecision } from '@/components/computers/Mc
 import { computerCardFacts, pendingComputerAccess, serializeComputerAccessDecision, type ComputerAccessDecision } from '@/lib/chat-hitl'
 
 import { ComputerAccessCard } from './ComputerAccessCard'
+import { ComputerAdminBlock } from './ComputerAdminBlock'
 
 type ComputerAccessBlockProps = { input: Record<string, unknown>; output: unknown; coworkerName?: string; onReply: (text: string) => void }
 
@@ -22,7 +23,7 @@ export function ComputerAccessBlock({ input, output, coworkerName, onReply }: Co
     const t = useTranslations('chat.computerAccess')
     const tLaunch = useTranslations('computers.mcpLaunch')
     const request = pendingComputerAccess(input)
-    const { computerId, always, window, lasting, mcpLaunch } = computerCardFacts(output)
+    const { computerId, always, window, lasting, mcpLaunch, admin } = computerCardFacts(output)
 
     // Never the card of the commands: a yes there would keep nothing, and the server would stay refused.
     if (request.mcp) {
@@ -60,5 +61,11 @@ export function ComputerAccessBlock({ input, output, coworkerName, onReply }: Co
         onReply(serializeComputerAccessDecision(granted))
     }
 
-    return <ComputerAccessCard request={request} window={window} coworkerName={coworkerName} screenDurations={!!lasting && !!computerId} routinesOff={lasting ? !lasting.routines : false} always={always && computerId ? { rule: always.value, label: always.rule === 'folder' ? t('alwaysAllowFolder') : t('alwaysAllow', { program: always.value }), warning: always.interpreter ? t('interpreterWarning', { program: always.value }) : always.rule === 'folder' ? t('folderNote', { folder: always.value }) : undefined } : null} onSubmit={decision => void submit(decision)} />
+    const card = <ComputerAccessCard request={request} window={window} coworkerName={coworkerName} screenDurations={!!lasting && !!computerId} routinesOff={lasting ? !lasting.routines : false} always={always && computerId ? { rule: always.value, label: always.rule === 'folder' ? t('alwaysAllowFolder') : t('alwaysAllow', { program: always.value }), warning: always.interpreter ? t('interpreterWarning', { program: always.value }) : always.rule === 'folder' ? t('folderNote', { folder: always.value }) : undefined } : null} onSubmit={decision => void submit(decision)} />
+    if (!admin) return card
+    return (
+        <ComputerAdminBlock request={request} coworkerName={coworkerName} onAnswer={decision => void submit({ decision })}>
+            {card}
+        </ComputerAdminBlock>
+    )
 }

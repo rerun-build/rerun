@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Membacakan",
         "stop": "Hentikan"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Perlu Perintah admin di <computer></computer>} other {{coworker} perlu Perintah admin di <computer></computer>}}",
+        "note": "Kata sandi tetap di komputer. Matikan kapan saja di Komputer.",
+        "notNow": "Nanti saja",
+        "tonight": "Izinkan sampai malam ini",
+        "more": "Izinkan untuk waktu lain",
+        "ownerOnly": "{owner, select, none {Menunggu orang yang menautkan komputer ini} other {Menunggu {owner}, yang menautkan komputer ini}}",
+        "needsPassword": "Cukup sekali, di komputer itu, di Akun saya, Komputer ini, Perintah admin: simpan kata sandinya dan nyalakan “Aktifkan dari perangkat saya yang lain”",
+        "refused": "Komputer tidak menerimanya. Jika ada coworker yang memakai layarnya, coba lagi setelah selesai.",
+        "noAnswer": "Komputer belum menjawab. Perintah admin aktif setelah komputer online lagi.",
+        "allowed": "{coworker, select, none {Perintah admin aktif} other {Perintah admin aktif. {coworker} melanjutkan.}}",
+        "declined": "Perintah admin tetap nonaktif"
     }
 }

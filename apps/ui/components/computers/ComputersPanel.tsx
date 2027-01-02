@@ -30,6 +30,7 @@ import { ComputerJobs } from './ComputerJobs'
 import { CoworkerApprovals } from './CoworkerApprovals'
 import { useThisComputer } from './link-this-computer'
 import { McpLaunches } from './McpLaunches'
+import { RemoteAdminSetting } from './RemoteAdmin'
 import { ScreenGrants } from './ScreenGrants'
 import { ThisComputerLinkRow } from './ThisComputer'
 
@@ -340,6 +341,7 @@ function ComputerDetail({ computer, machine, onOpenSettings, onBack, onChanged }
                                     disabled={locked}
                                     disabledReason={reason}
                                 />
+                                {computer.admin && <RemoteAdminSetting computer={computer} admin={computer.admin} fullAccess={mode === 'full'} onChanged={onChanged} />}
                             </PanelList>
                             <div>
                                 <CoworkerApprovals

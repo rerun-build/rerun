@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Se citește cu voce tare",
         "stop": "Oprește"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Sunt necesare Comenzi de administrator pe <computer></computer>} other {{coworker} are nevoie de Comenzi de administrator pe <computer></computer>}}",
+        "note": "Parola rămâne pe computer. Dezactivați oricând din Computere.",
+        "notNow": "Nu acum",
+        "tonight": "Permiteți până diseară",
+        "more": "Permiteți pentru altă durată",
+        "ownerOnly": "{owner, select, none {Se așteaptă persoana care a conectat acest computer} other {Se așteaptă {owner}, care a conectat acest computer}}",
+        "needsPassword": "O singură dată, pe acel computer, în „Contul meu”, „Acest computer”, „Comenzi de administrator”: salvați parola lui și porniți „Activați de pe alte dispozitive ale mele”",
+        "refused": "Computerul nu a preluat modificarea. Dacă un coworker îi folosește ecranul, încercați din nou după ce termină.",
+        "noAnswer": "Computerul nu a răspuns încă. Comenzile de administrator se activează când revine online.",
+        "allowed": "{coworker, select, none {Comenzile de administrator sunt activate} other {Comenzile de administrator sunt activate. {coworker} își reia lucrul.}}",
+        "declined": "Fără Comenzi de administrator"
     }
 }

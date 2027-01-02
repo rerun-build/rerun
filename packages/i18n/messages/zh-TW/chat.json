@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "朗讀中",
         "stop": "停止"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {需要在 <computer></computer> 上使用管理員指令} other {{coworker} 需要在 <computer></computer> 上使用管理員指令}}",
+        "note": "密碼只留在這台電腦上。您可以隨時在「電腦」中關閉。",
+        "notNow": "暫時不要",
+        "tonight": "允許到今晚",
+        "more": "允許其他時間長度",
+        "ownerOnly": "{owner, select, none {正在等待連結這台電腦的人} other {正在等待連結這台電腦的 {owner}}}",
+        "needsPassword": "只需一次：在那台電腦上前往「我的帳號」、「這台電腦」、「管理員指令」，儲存其密碼並開啟「從我的其他裝置開啟」",
+        "refused": "電腦未接受這項變更。如果有同事正在使用它的螢幕，請等對方完成後再試一次。",
+        "noAnswer": "電腦尚未回應。它重新上線後，管理員指令就會開啟。",
+        "allowed": "{coworker, select, none {管理員指令已開啟} other {管理員指令已開啟。{coworker} 接手繼續。}}",
+        "declined": "管理員指令維持關閉"
     }
 }

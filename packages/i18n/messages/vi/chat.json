@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Đang đọc to",
         "stop": "Dừng"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Cần lệnh quản trị trên <computer></computer>} other {{coworker} cần lệnh quản trị trên <computer></computer>}}",
+        "note": "Mật khẩu vẫn nằm trên máy tính. Bạn có thể tắt bất cứ lúc nào trong Máy tính.",
+        "notNow": "Để sau",
+        "tonight": "Cho phép đến tối nay",
+        "more": "Cho phép trong thời gian khác",
+        "ownerOnly": "{owner, select, none {Đang chờ người đã liên kết máy tính này} other {Đang chờ {owner}, người đã liên kết máy tính này}}",
+        "needsPassword": "Làm một lần trên máy tính đó, trong “Tài khoản của tôi”, “Máy tính này”, “Lệnh quản trị”: lưu mật khẩu của máy và bật “Bật từ các thiết bị khác của tôi”",
+        "refused": "Máy tính chưa nhận thay đổi này. Nếu có coworker đang dùng màn hình, hãy thử lại khi họ xong.",
+        "noAnswer": "Máy tính chưa phản hồi. Lệnh quản trị sẽ bật khi máy trực tuyến trở lại.",
+        "allowed": "{coworker, select, none {Lệnh quản trị đang bật} other {Lệnh quản trị đang bật. {coworker} làm tiếp.}}",
+        "declined": "Lệnh quản trị vẫn tắt"
     }
 }

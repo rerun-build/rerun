@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Lendo em voz alta",
         "stop": "Parar"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Comandos de administrador necessários em <computer></computer>} other {{coworker} precisa de Comandos de administrador em <computer></computer>}}",
+        "note": "A senha fica no computador. Desative quando quiser em Computadores.",
+        "notNow": "Agora não",
+        "tonight": "Permitir até hoje à noite",
+        "more": "Permitir por outro período",
+        "ownerOnly": "{owner, select, none {Aguardando a pessoa que vinculou este computador} other {Aguardando {owner}, que vinculou este computador}}",
+        "needsPassword": "Uma única vez, nesse computador, em “Minha conta”, “Este computador”, “Comandos de administrador”: salve a senha dele e ative “Ativar pelos meus outros dispositivos”",
+        "refused": "O computador não aceitou. Se um coworker estiver usando a tela dele, tente de novo quando terminar.",
+        "noAnswer": "O computador ainda não respondeu. Os Comandos de administrador serão ativados quando ele voltar a ficar online.",
+        "allowed": "{coworker, select, none {Os Comandos de administrador estão ativados} other {Os Comandos de administrador estão ativados. {coworker} vai continuar.}}",
+        "declined": "Sem Comandos de administrador"
     }
 }

@@ -4,8 +4,9 @@ import { SCREEN_GRANT_LASTING, type ScreenGrantDuration } from '@rerun/contracts
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { ChevronDownIcon } from '@/lib/icons'
+import { DropdownMenuItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu'
+
+import { AllowSplitButton } from './AllowSplitButton'
 
 type ScreenAccessActionsProps = {
     // The app as people name it: a longer yes keeps every window of it (RER-1540).
@@ -27,26 +28,14 @@ export function ScreenAccessActions({ app, disabled, routinesOff, onDeny, onAllo
                 <Button size="sm" variant="destructive" disabled={disabled} onClick={onDeny} data-hitl="decline">
                     {t('deny')}
                 </Button>
-                <div className="flex items-stretch">
-                    <Button size="sm" disabled={disabled} className="rounded-e-none" onClick={() => onAllow('once')} data-hitl="approve">
-                        {t('screenGrant.allowOnce')}
-                    </Button>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button size="sm" disabled={disabled} className="rounded-s-none border-s border-primary-foreground/20 px-1.5" aria-label={t('screenGrant.moreDurations')}>
-                                <ChevronDownIcon className="size-3.5" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-max min-w-40">
-                            <DropdownMenuLabel>{t('screenGrant.allWindows', { app })}</DropdownMenuLabel>
-                            {SCREEN_GRANT_LASTING.map(duration => (
-                                <DropdownMenuItem key={duration} onSelect={() => onAllow(duration)} className="whitespace-nowrap">
-                                    {t(`screenGrant.menu.${duration}`)}
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
+                <AllowSplitButton label={t('screenGrant.allowOnce')} menuLabel={t('screenGrant.moreDurations')} disabled={disabled} onAllow={() => onAllow('once')}>
+                    <DropdownMenuLabel>{t('screenGrant.allWindows', { app })}</DropdownMenuLabel>
+                    {SCREEN_GRANT_LASTING.map(duration => (
+                        <DropdownMenuItem key={duration} onSelect={() => onAllow(duration)} className="whitespace-nowrap">
+                            {t(`screenGrant.menu.${duration}`)}
+                        </DropdownMenuItem>
+                    ))}
+                </AllowSplitButton>
             </div>
         </div>
     )

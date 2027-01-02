@@ -51,7 +51,7 @@ Each computer has an approval mode, set in **Computers**, and a coworker may hav
 
 Whatever the mode, a coworker never runs a command that can wipe a disk or stop the computer, nor one that asks for administrator rights another way than `sudo` (`su`, `doas`, `pkexec`, `runas`, Windows' User Account Control).
 
-`sudo` is refused too, unless you switch on **Admin commands** on the computer itself (see [Run commands as an administrator](#run-commands-as-an-administrator)).
+`sudo` waits for the person who linked the computer to turn on **Admin commands** (see [Run commands as an administrator](#run-commands-as-an-administrator)).
 
 ### A mode for one coworker
 
@@ -62,20 +62,33 @@ While a coworker has a mode of its own, **Always asks** lists what still waits f
 - Once a program is listed, a command that hides what it runs (`bash -c "…"`, a script run by a shell such as `bash run.sh`, `xargs`, `env`, a substitution, a heredoc) asks too, since it could start that program.
 - A folder covers the files the coworker reads and writes there, and the commands it runs in that folder. A path written inside a command run elsewhere (`cat /Volumes/Clients/brief.txt`) is not checked against it.
 
-In the mobile app, the same list is in **Settings**, **Computers**, with **Link a computer**: it shares the download page of the desktop app, to open on the computer you link.
+In the mobile app, the same list is in **Settings**, **Computers**, with **Admin commands** above it, and with **Link a computer**: it shares the download page of the desktop app, to open on the computer you link.
 
 The mode of a coworker covers its commands and files in a chat, its routines and the scripts it sets up. An MCP server that runs on the computer follows the computer's mode, since every coworker shares it.
 
 ## Run commands as an administrator
 
-On a Mac or a Linux computer, a coworker can run `sudo` commands once you allow it, on that computer:
+On a Mac or a Linux computer, a coworker can run `sudo` commands once the person who linked it allows it. The first time, on that computer:
 
 1. In **My account** > **This computer**, switch **Admin commands** on.
 2. Type the password `sudo` asks you for, and click **Save**. The app checks it with `sudo` first, then keeps it in your system's keychain. It never leaves the computer: it is not sent to Rerun nor shown in a chat. A wrong password is not kept.
 
 A `sudo` command then follows the approval mode of the coworker that runs it (its own, or the computer's), like any command that hides what it runs: a card every time in **Ask, then remember** and **Ask every time**, no card in **Full access**, where a schedule can run it too. Like any card, anyone in the workspace who can see the conversation can approve it, and a workspace admin can give the computer, or one coworker on it, **Full access**: with **Admin commands** on, they can all run commands as an administrator there. Switch it on only on a computer where that is fine with you.
 
-**Change** types a new password, **Remove** forgets it. Switching **Admin commands** off refuses `sudo` again at once and forgets the password, and so does unlinking the last workspace from the computer.
+**Change** types a new password, **Remove** forgets it. Switching **Admin commands** off on the computer refuses `sudo` again at once, in every workspace, and forgets the password unless your other devices may turn it back on. Unlinking the last workspace from the computer always forgets it.
+
+### Turn it on from another device
+
+Away from the computer, you can still say yes to `sudo`. Once, on the computer, switch on **Turn on from my other devices** under the saved password. It is off until you do. From then on, as the person who linked the computer, you can turn **Admin commands** on and off:
+
+- in **Computers**, on the web or in the mobile app (**Settings**, **Computers**): pick how long it lasts, **For 1 hour**, **Until tonight**, **For 7 days** or **No end date**;
+- on the card a coworker shows in the chat when a command needs `sudo`: **Allow until tonight**, or another time behind the arrow, turns it on and runs that command.
+
+What you turn on from another device counts for the workspace you are in, not for the others the computer is linked to. Nobody else can turn it on, an admin of the workspace included: they see that the card waits for you. Turning it on needs the computer to be online: otherwise it starts once the computer is back.
+
+The password does not move: it stays in the keychain of the computer. Before each `sudo` command, the computer checks with Rerun that you still allow it, and refuses the command when it cannot check. At the end you picked, it stops on its own, even offline; a command already running finishes. Used on the computer itself, the switch replaces what you chose from elsewhere, in every workspace. **Remove**, or switching **Turn on from my other devices** off, ends what was turned on from elsewhere. With **Admin commands** off on the computer, switching it off forgets the password too.
+
+While a coworker is using the screen of that computer, a yes from another device is refused, since it could be the coworker's own click: give it again once the session is over. This does not cover a browser signed in to your Rerun account on another computer that a coworker drives: do not lend such a window to a coworker while your other devices may turn on **Admin commands**.
 
 Right before the command, the app hands the password to `sudo` itself, through a channel the command cannot read: the command never sees it, and it is never written to disk. `sudo` then runs without asking for the rest of that command, `sudo -n` included. Write `sudo` in the command itself: a script the command starts that calls `sudo` inside gets no password, so run the script with `sudo` (`sudo ./install.sh`) instead.
 
@@ -220,7 +233,7 @@ In the desktop app, under **My account** > **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The menu of the Rerun icon (right-click it, in the menu bar on a Mac) pauses and resumes too.
 - **Screen control** (Mac, Windows and Linux) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
-- **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
+- **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain, and lets you turn it on from your other devices if you say so here. See [Run commands as an administrator](#run-commands-as-an-administrator).
 - **Mac apps** (Mac) lets coworkers use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one turned on here. See [Use the apps of your Mac](#use-the-apps-of-your-mac).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Linked to** lists the workspaces the computer is linked to: **Unlink** removes it from that one, and the others keep it.
