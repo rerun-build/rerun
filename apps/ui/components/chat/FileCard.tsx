@@ -1,14 +1,15 @@
 'use client'
 
 import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
-import { AttachmentLightbox, type ReadChatFile } from '@/components/chat/AttachmentLightbox'
+import { AttachmentLightbox, chatFileReader, type ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import { AttachmentTile } from '@/components/chat/AttachmentTile'
 import { ChatAudioFiles } from '@/components/chat/ChatAudioPlayer'
 import { MediaAlbum, isMediaAlbum, type MediaAlbumItem } from '@/components/chat/MediaAlbum'
+import { useOpenFileWindow } from '@/components/files/file-window/FileWindowContext'
 import { filePreviewKind } from '@/lib/files/preview'
 import { rawUrlResolver, sharedFileRawUrl, type RawUrlFor } from '@/lib/files/raw-url'
 import type { FileCard as FileCardData, FileCardEntry } from '@rerun/contracts'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 type FileCardProps = {
     /** Absent on read-only transcripts rendered outside a Box: the tiles stay inert. */
@@ -31,6 +32,8 @@ export type FileAccess = { rawUrlFor?: RawUrlFor; readFile?: ReadChatFile }
  */
 export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: FileCardProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(null)
+    const openWindow = useOpenFileWindow()
+    const root = useRef<HTMLDivElement>(null)
     const audio = card.files.filter(file => filePreviewKind(file.name) === 'audio')
     const files = card.files.filter(file => filePreviewKind(file.name) !== 'audio')
     const accessOf = (file: FileCardEntry): FileAccess =>
@@ -42,6 +45,13 @@ export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: Fi
               return rawUrl ? [{ path: file.path, name: file.name, src: rawUrl(file.path) }] : []
           })
         : []
+    const openFile = (index: number) => {
+        if (!openWindow) return setOpenIndex(index)
+        const file = files[index]
+        const access = accessOf(file)
+        const rawUrl = rawUrlResolver(agentId, access.rawUrlFor)?.(file.path)
+        if (rawUrl) openWindow({ file: { path: file.path, name: file.name, rawUrl, read: chatFileReader(agentId, access.readFile) }, from: root.current })
+    }
     const opened = openIndex === null ? null : files[openIndex]
     const tracks = audio.map(file => {
         const rawUrl = rawUrlResolver(agentId, accessOf(file).rawUrlFor)
@@ -49,10 +59,10 @@ export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: Fi
     })
 
     return (
-        <div className="flex min-w-0 flex-col gap-1.5">
+        <div ref={root} className="flex min-w-0 flex-col gap-1.5">
             <ChatAudioFiles tracks={tracks} />
             {files.length === 0 ? null : albumItems.length === files.length ? (
-                <MediaAlbum items={albumItems} captions onOpen={setOpenIndex} />
+                <MediaAlbum items={albumItems} captions onOpen={openFile} />
             ) : (
                 <div className="flex flex-wrap gap-1.5">
                     {files.map((file, index) => (
@@ -62,7 +72,7 @@ export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: Fi
                             path={file.path}
                             label={file.name}
                             rawUrlFor={accessOf(file).rawUrlFor}
-                            onOpen={() => setOpenIndex(index)}
+                            onOpen={() => openFile(index)}
                             standalone={files.length === 1}
                         />
                     ))}

@@ -1,6 +1,5 @@
 'use client'
 
-import { readFileAction } from '@/app/api/_actions/file.actions'
 import { FilePreview } from '@/components/files/FilePreview'
 import { useFileContent } from '@/components/files/useFileContent'
 import { Button } from '@/components/ui/button'
@@ -8,8 +7,9 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { attachmentDisplayName } from '@/lib/chat/attachments-marker'
 import { rawUrlResolver, type RawUrlFor } from '@/lib/files/raw-url'
 import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon } from '@/lib/icons'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { useTranslations } from 'next-intl'
-import { useCallback } from 'react'
+import { useMemo } from 'react'
 
 export type ReadChatFile = (path: string) => Promise<{ content: string; truncated: boolean }>
 
@@ -26,6 +26,11 @@ type AttachmentLightboxProps = {
     onClose: () => void
 }
 
+/** How the text of a chat's file is read: from the caller's own place, from its coworker's machine, or not at all. */
+export function chatFileReader(agentId: string | undefined, readFile: ReadChatFile | undefined): ReadChatFile {
+    return path => (readFile ? readFile(path) : agentId ? readFromHub('agentFile', agentId, path) : Promise.resolve({ content: '', truncated: false }))
+}
+
 /** Full-screen view of one attachment, with arrows across the message's other files. */
 export function AttachmentLightbox({ agentId, paths, names, index, rawUrlFor, readFile, onIndexChange, onClose }: AttachmentLightboxProps) {
     const t = useTranslations('chat.attachments')
@@ -33,10 +38,7 @@ export function AttachmentLightbox({ agentId, paths, names, index, rawUrlFor, re
     const name = names?.[index] ?? attachmentDisplayName(path)
     const rawUrl = rawUrlResolver(agentId, rawUrlFor)?.(path) ?? ''
 
-    const read = useCallback<ReadChatFile>(
-        filePath => (readFile ? readFile(filePath) : agentId ? readFileAction(agentId, filePath) : Promise.resolve({ content: '', truncated: false })),
-        [readFile, agentId]
-    )
+    const read = useMemo(() => chatFileReader(agentId, readFile), [agentId, readFile])
     const { content, truncated, loading, error } = useFileContent({ path, name, read })
 
     return (

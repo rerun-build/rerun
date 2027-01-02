@@ -79,7 +79,6 @@ export const FROZEN = {
         'apps/ui/components/brain/useBrainWorkspace.ts',
         'apps/ui/components/brand/WorkspaceBrandProvider.tsx',
         'apps/ui/components/builder/BuilderView.tsx',
-        'apps/ui/components/chat/AttachmentLightbox.tsx',
         'apps/ui/components/chat/HitlReceipt.tsx',
         'apps/ui/components/chat/RoutineOfferDock.tsx',
         'apps/ui/components/chat/SecretRequestBlock.tsx',

@@ -4,7 +4,7 @@ import { useBrowserWindowsStore } from './browser-windows.store'
 
 const store = useBrowserWindowsStore.getState
 
-beforeEach(() => useBrowserWindowsStore.setState({ windows: [], topZ: 0 }))
+beforeEach(() => useBrowserWindowsStore.setState({ windows: [], fileWindow: null, topZ: 0 }))
 
 describe('browser windows', () => {
     it('opens one window per link, a step further each, the newest in front', () => {
@@ -33,6 +33,20 @@ describe('browser windows', () => {
         store().close(first.id)
         store().openLink('https://example.com/c')
         expect(store().windows.map(entry => entry.slot).sort()).toEqual([0, 1])
+    })
+
+    it('piles the window of the files with the links, each in front in its turn', () => {
+        store().openLink('https://example.com/a')
+        store().raiseFileWindow()
+        expect(store().fileWindow).toEqual({ z: store().topZ, slot: 1 })
+        store().openLink('https://example.com/b')
+        expect(store().windows[1].slot).toBe(2)
+        expect(store().windows[1].z).toBeGreaterThan(store().fileWindow!.z)
+        store().raiseFileWindow()
+        expect(store().fileWindow).toEqual({ z: store().topZ, slot: 1 })
+        store().dropFileWindow()
+        store().openLink('https://example.com/c')
+        expect(store().windows[2].slot).toBe(1)
     })
 
     it('closes the window left behind longest past the limit', () => {
