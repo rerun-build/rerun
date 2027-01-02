@@ -1266,6 +1266,7 @@
         "saveFailed": "Échec de l'enregistrement",
         "name": "Nom",
         "inactive": "Ce coworker est inactif : sa configuration ne peut être ni chargée ni modifiée.",
+        "instructionsRequired": "Instructions obligatoires",
         "active": {
             "noFreeSlot": "Aucune place de coworker libre sur votre plan : éteignez un autre coworker ou passez à un plan supérieur.",
             "switchedOn": "{name} est allumé",

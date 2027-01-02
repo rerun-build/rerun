@@ -1266,6 +1266,7 @@
         "saveFailed": "저장하지 못했어요",
         "name": "이름",
         "inactive": "이 동료는 비활성 상태라 구성을 불러오거나 바꿀 수 없어요.",
+        "instructionsRequired": "지침은 비워 둘 수 없습니다",
         "active": {
             "noFreeSlot": "플랜에 남은 동료 자리가 없습니다: 다른 동료를 끄거나 업그레이드하세요.",
             "switchedOn": "{name}이(가) 켜졌습니다",

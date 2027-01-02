@@ -112,7 +112,8 @@ export function useInstructionsEditor(instructions: InstructionsSetting | undefi
                 description={own ? t('memberInstructions.helper', { max: MEMBER_INSTRUCTIONS_MAX }) : undefined}
                 mode={instructions.readOnlyReason ? 'read' : 'source'}
                 maxLength={own ? MEMBER_INSTRUCTIONS_MAX : undefined}
-                onClose={instructions.onChange}
+                onSave={instructions.readOnlyReason ? undefined : instructions.onSave}
+                emptyReason={own ? undefined : t('agentPanelSettings.instructionsRequired')}
             />
         ),
     }

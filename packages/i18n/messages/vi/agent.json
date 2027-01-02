@@ -1266,6 +1266,7 @@
         "saveFailed": "Lưu không thành công",
         "name": "Tên",
         "inactive": "Coworker này đang tắt nên không thể tải hay thay đổi cấu hình.",
+        "instructionsRequired": "Hướng dẫn không được để trống",
         "active": {
             "noFreeSlot": "Gói của bạn không còn chỗ trống cho coworker: hãy tắt một coworker khác hoặc nâng cấp.",
             "switchedOn": "Đã bật {name}",

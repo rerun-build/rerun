@@ -1,9 +1,10 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { useUnloadWarning } from '@/hooks/useUnloadWarning'
 import type { SaveFileResult } from '@/app/api/_services/file.service'
 import { applyEol, hashText, splitEol, type Eol } from '@/lib/files/editable'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 type UseFileDraftProps = {
     initialContent: string
@@ -33,13 +34,7 @@ export function useFileDraft({ initialContent, onSave, onSaved }: UseFileDraftPr
 
     const dirty = draft !== opened.text
 
-    // The browser only asks about a tab being closed; leaving the panel is guarded by the caller.
-    useEffect(() => {
-        if (!dirty) return
-        const warn = (event: BeforeUnloadEvent) => event.preventDefault()
-        window.addEventListener('beforeunload', warn)
-        return () => window.removeEventListener('beforeunload', warn)
-    }, [dirty])
+    useUnloadWarning(dirty)
 
     const run = useCallback(
         async (eol: Eol, baseHash: string | null) => {

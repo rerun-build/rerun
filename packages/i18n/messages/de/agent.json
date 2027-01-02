@@ -1266,6 +1266,7 @@
         "saveFailed": "Speichern fehlgeschlagen",
         "name": "Name",
         "inactive": "Dieser Coworker ist inaktiv, daher kann seine Konfiguration weder geladen noch geändert werden.",
+        "instructionsRequired": "Anweisungen dürfen nicht leer sein",
         "active": {
             "noFreeSlot": "Kein freier Coworker-Platz in deinem Plan: Schalte einen anderen Coworker aus oder upgrade.",
             "switchedOn": "{name} ist eingeschaltet",
