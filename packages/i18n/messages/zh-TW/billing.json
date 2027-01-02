@@ -1129,7 +1129,6 @@
             "loading": "正在檢查使用中的帳號…",
             "disconnectFirst": "請先中斷一個 {app} 帳號的連結。",
             "trialOneSlot": "試用期間只有一個名額。開始 Pro 即可新增更多。",
-            "trialKeepsSlot": "試用名額會保留到 Pro 開始。",
             "connectHint": "請在應用程式中連結帳號：每個帳號佔一個名額。",
             "cantRemoveUsed": "已連結帳號的名額無法移除：請先中斷該帳號的連結。",
             "addedLine": "{app}，+{count, plural, other {# 個名額}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "名額已更新",
                 "addedBody": "在應用程式中連結新帳號，讓名額開始工作。",
-                "removedBody": "此名額將於 {date} 從您的方案中移除。"
+                "removedBody": "此名額將於 {date} 從您的方案中移除。",
+                "removedBodyTrial": "Pro 開始時不含此名額。"
             },
             "creditSold": {
                 "paidWith": "使用 {brand} 點數付費",

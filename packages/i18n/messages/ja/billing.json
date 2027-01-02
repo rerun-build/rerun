@@ -1129,7 +1129,6 @@
             "loading": "使用中のアカウントを確認しています…",
             "disconnectFirst": "先に{app}のアカウントを切断してください。",
             "trialOneSlot": "トライアルでは1枠のみ使えます。追加するにはProを開始してください。",
-            "trialKeepsSlot": "トライアルの枠はProの開始まで残ります。",
             "connectHint": "アカウントはアプリ自体から接続します。1アカウントで1枠を使います。",
             "cantRemoveUsed": "アカウントが接続された枠は削除できません。先にアカウントを切断してください。",
             "addedLine": "{app}、+{count, plural, other {#枠}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "枠を更新しました",
                 "addedBody": "アプリから新しいアカウントを接続すると、枠を使えるようになります。",
-                "removedBody": "この枠は{date}にプランから外れます。"
+                "removedBody": "この枠は{date}にプランから外れます。",
+                "removedBodyTrial": "Proはこの枠なしで始まります。"
             },
             "creditSold": {
                 "paidWith": "{brand} クレジットで支払い",

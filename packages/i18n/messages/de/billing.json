@@ -1129,7 +1129,6 @@
             "loading": "Genutzte Konten werden geprüft…",
             "disconnectFirst": "Trenne zuerst ein {app}-Konto.",
             "trialOneSlot": "Die Testphase umfasst einen Slot. Starte Pro für mehr.",
-            "trialKeepsSlot": "Der Slot der Testphase bleibt, bis Pro startet.",
             "connectHint": "Verbinde Konten direkt in der App: Jedes belegt einen Slot.",
             "cantRemoveUsed": "Ein Slot mit einem Konto kann nicht entfernt werden: Trenne zuerst das Konto.",
             "addedLine": "{app}, +{count, plural, one {# Slot} other {# Slots}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Slots aktualisiert",
                 "addedBody": "Verbinde das neue Konto in der App, damit der Slot genutzt wird.",
-                "removedBody": "Der Slot entfällt am {date} aus deinem Tarif."
+                "removedBody": "Der Slot entfällt am {date} aus deinem Tarif.",
+                "removedBodyTrial": "Pro startet ohne ihn."
             },
             "creditSold": {
                 "paidWith": "Mit {brand}-Credits bezahlt",

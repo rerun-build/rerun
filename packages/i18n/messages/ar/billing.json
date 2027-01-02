@@ -1129,7 +1129,6 @@
             "loading": "جارٍ التحقق من الحسابات المستخدمة…",
             "disconnectFirst": "افصل حساب {app} أولًا.",
             "trialOneSlot": "تتيح التجربة خانة واحدة. ابدأ Pro للمزيد.",
-            "trialKeepsSlot": "تبقى خانة التجربة حتى يبدأ Pro.",
             "connectHint": "اربط الحسابات من التطبيق نفسه: كل حساب يشغل خانة.",
             "cantRemoveUsed": "لا يمكن إزالة خانة فيها حساب: افصل الحساب أولًا.",
             "addedLine": "{app}، +{count, plural, zero {0 خانة} one {خانة واحدة} two {خانتان} few {# خانات} many {# خانة} other {# خانة}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "تم تحديث الخانات",
                 "addedBody": "اربط الحساب الجديد من التطبيق لتشغيل الخانة.",
-                "removedBody": "تخرج الخانة من خطتك في {date}."
+                "removedBody": "تخرج الخانة من خطتك في {date}.",
+                "removedBodyTrial": "يبدأ Pro بدونها."
             },
             "creditSold": {
                 "paidWith": "يُدفع من رصيد {brand}",

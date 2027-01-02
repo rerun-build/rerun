@@ -157,6 +157,7 @@
         "routingTooltip": "Kdo odpovídá",
         "disconnectTitle": "Odpojit {name}?",
         "disconnectDescription": "Jeho kolegové hned přijdou o nástroje {provider}. Slot zůstává v tarifu, dokud ho neodebereš ve Fakturaci.",
+        "disconnectDescriptionTrial": "Jeho kolegové hned přijdou o nástroje {provider}. Zkušební slot z tarifu zmizí také.",
         "disconnectDescriptionLifetime": "Jeho kolegové hned přijdou o nástroje {provider}. Slot ti zůstane, dokud ho tady nevrátíš.",
         "disconnect": "Odpojit",
         "disconnectTooltip": "Odpojit tento účet",

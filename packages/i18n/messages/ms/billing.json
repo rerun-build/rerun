@@ -1129,7 +1129,6 @@
             "loading": "Menyemak akaun yang digunakan…",
             "disconnectFirst": "Putuskan sambungan akaun {app} dahulu.",
             "trialOneSlot": "Percubaan ada satu slot. Mulakan Pro untuk lagi.",
-            "trialKeepsSlot": "Slot percubaan kekal sehingga Pro bermula.",
             "connectHint": "Sambungkan akaun dari aplikasi: setiap satu mengisi satu slot.",
             "cantRemoveUsed": "Slot berisi akaun tidak boleh dibuang: putuskan sambungan akaun dahulu.",
             "addedLine": "{app}, +{count, plural, other {# slot}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Slot dikemas kini",
                 "addedBody": "Sambungkan akaun baharu dari aplikasi untuk menggunakan slot.",
-                "removedBody": "Slot itu keluar daripada pelan anda pada {date}."
+                "removedBody": "Slot itu keluar daripada pelan anda pada {date}.",
+                "removedBodyTrial": "Pro bermula tanpanya."
             },
             "creditSold": {
                 "paidWith": "Dibayar dengan kredit {brand}",

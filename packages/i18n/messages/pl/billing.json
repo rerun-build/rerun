@@ -1129,7 +1129,6 @@
             "loading": "Sprawdzanie używanych kont…",
             "disconnectFirst": "Najpierw odłącz konto {app}.",
             "trialOneSlot": "Próba ma jedno miejsce. Więcej daje Pro.",
-            "trialKeepsSlot": "Miejsce z okresu próbnego zostaje do startu Pro.",
             "connectHint": "Konta połączysz w samej aplikacji: każde zajmuje jedno miejsce.",
             "cantRemoveUsed": "Nie można usunąć miejsca z kontem: najpierw odłącz konto.",
             "addedLine": "{app}, +{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Zaktualizowano miejsca",
                 "addedBody": "Połącz nowe konto w aplikacji, aby miejsce zaczęło działać.",
-                "removedBody": "Miejsce zniknie z planu z dniem {date}."
+                "removedBody": "Miejsce zniknie z planu z dniem {date}.",
+                "removedBodyTrial": "Pro zacznie się bez niego."
             },
             "creditSold": {
                 "paidWith": "Opłacane kredytami {brand}",

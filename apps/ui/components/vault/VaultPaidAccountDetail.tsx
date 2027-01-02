@@ -15,6 +15,7 @@ import { RowChevron } from '@/components/addons/AddonConnection'
 import { AddonIcon } from '@/components/addons/AddonIcon'
 import { openAddon } from '@/components/addons/open-addon'
 import { openPaidApp } from '@/components/apps/open-paid-app'
+import { leavesTrialSlot } from '@/components/apps/paid-app-copy'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -23,6 +24,7 @@ import { appInfo } from '@/lib/apps/catalog'
 import { isCoworkerAppSlug } from '@/lib/apps/types'
 import { LogOutIcon } from '@/lib/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { VaultApprovalGroup } from './VaultApprovalGroup'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 
@@ -102,6 +104,7 @@ function DisconnectAccount({ account, adminOnly, onBack }: { account: VaultPaidA
     const tApps = useTranslations('apps')
     const errorText = useErrorText()
     const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
+    const { workspace } = useSession()
     const [open, setOpen] = useState(false)
     const [pending, setPending] = useState(false)
     const { providerLabel } = appInfo(account.slug)
@@ -131,7 +134,7 @@ function DisconnectAccount({ account, adminOnly, onBack }: { account: VaultPaidA
                 open={open}
                 onOpenChange={next => !pending && setOpen(next)}
                 title={tApps('accounts.disconnectTitle', { name })}
-                description={t('paid.disconnectDescription', { provider: providerLabel })}
+                description={leavesTrialSlot(account.slug, workspace) ? tApps('accounts.disconnectDescriptionTrial', { provider: providerLabel }) : t('paid.disconnectDescription', { provider: providerLabel })}
                 confirmLabel={tApps('accounts.disconnect')}
                 confirmVariant="destructive"
                 pending={pending}

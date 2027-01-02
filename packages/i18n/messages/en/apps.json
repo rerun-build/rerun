@@ -187,6 +187,7 @@
         "routingTooltip": "Who answers",
         "disconnectTitle": "Disconnect {name}?",
         "disconnectDescription": "Its coworkers lose their {provider} tools right away. The slot stays on your plan until you remove it from Billing.",
+        "disconnectDescriptionTrial": "Its coworkers lose their {provider} tools right away. Its trial slot leaves your plan.",
         "disconnectDescriptionLifetime": "Its coworkers lose their {provider} tools right away. The slot stays yours until you give it back here.",
         "disconnect": "Disconnect",
         "disconnectTooltip": "Disconnect this account",

@@ -157,6 +157,7 @@
         "routingTooltip": "応答する担当",
         "disconnectTitle": "{name}を切断しますか？",
         "disconnectDescription": "このアカウントを使うコワーカーは、すぐに{provider}のツールを使えなくなります。枠は「請求」から削除するまでプランに残ります。",
+        "disconnectDescriptionTrial": "このアカウントを使うコワーカーは、すぐに{provider}のツールを使えなくなります。トライアルの枠もプランから外れます。",
         "disconnectDescriptionLifetime": "このアカウントを使うコワーカーは、すぐに{provider}のツールを使えなくなります。枠はここで返却するまで保持されます。",
         "disconnect": "切断",
         "disconnectTooltip": "このアカウントを切断",

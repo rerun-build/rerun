@@ -157,6 +157,7 @@
         "routingTooltip": "谁来回复",
         "disconnectTitle": "断开 {name}？",
         "disconnectDescription": "使用它的同事将立即失去其 {provider} 工具。在您从账单中移除之前，该名额仍保留在您的套餐中。",
+        "disconnectDescriptionTrial": "使用它的同事将立即失去其 {provider} 工具。试用席位也会从您的套餐中移除。",
         "disconnectDescriptionLifetime": "使用它的同事将立即失去其 {provider} 工具。在您于此处退还之前，该名额仍归您所有。",
         "disconnect": "断开",
         "disconnectTooltip": "断开此账号",

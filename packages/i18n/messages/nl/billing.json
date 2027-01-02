@@ -1129,7 +1129,6 @@
             "loading": "Accounts in gebruik controleren…",
             "disconnectFirst": "Ontkoppel eerst een {app}-account.",
             "trialOneSlot": "De proefperiode heeft één plek. Start Pro voor meer.",
-            "trialKeepsSlot": "Je proefplek blijft tot Pro start.",
             "connectHint": "Koppel accounts vanuit de app zelf: elk account vult een plek.",
             "cantRemoveUsed": "Een plek met een account erin kan niet weg: ontkoppel eerst het account.",
             "addedLine": "{app}, +{count, plural, one {# plek} other {# plekken}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Plekken bijgewerkt",
                 "addedBody": "Koppel het nieuwe account vanuit de app om de plek te gebruiken.",
-                "removedBody": "De plek verdwijnt op {date} uit je abonnement."
+                "removedBody": "De plek verdwijnt op {date} uit je abonnement.",
+                "removedBodyTrial": "Pro start zonder die plek."
             },
             "creditSold": {
                 "paidWith": "Betaald met {brand}-credits",

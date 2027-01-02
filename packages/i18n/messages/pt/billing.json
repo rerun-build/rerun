@@ -1129,7 +1129,6 @@
             "loading": "Verificando as contas em uso…",
             "disconnectFirst": "Desconecte uma conta de {app} primeiro.",
             "trialOneSlot": "O teste inclui uma vaga. Comece o Pro para ter mais.",
-            "trialKeepsSlot": "A vaga do teste fica até o Pro começar.",
             "connectHint": "Conecte as contas pelo próprio app: cada uma ocupa uma vaga.",
             "cantRemoveUsed": "Não dá para remover uma vaga com uma conta: desconecte a conta primeiro.",
             "addedLine": "{app}, +{count, plural, one {# vaga} other {# vagas}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Vagas atualizadas",
                 "addedBody": "Conecte a nova conta pelo app para começar a usar a vaga.",
-                "removedBody": "A vaga sai do seu plano em {date}."
+                "removedBody": "A vaga sai do seu plano em {date}.",
+                "removedBodyTrial": "O Pro começa sem ela."
             },
             "creditSold": {
                 "paidWith": "Pago com créditos {brand}",

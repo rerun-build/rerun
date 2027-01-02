@@ -157,6 +157,7 @@
         "routingTooltip": "由誰回覆",
         "disconnectTitle": "要中斷連結 {name} 嗎？",
         "disconnectDescription": "使用此帳號的同事會立即失去 {provider} 工具。在您從「帳單」中移除之前，名額會保留在您的方案中。",
+        "disconnectDescriptionTrial": "使用此帳號的同事會立即失去 {provider} 工具。試用名額也會從您的方案中移除。",
         "disconnectDescriptionLifetime": "使用此帳號的同事會立即失去 {provider} 工具。在您於此處歸還之前，名額仍屬於您。",
         "disconnect": "中斷連結",
         "disconnectTooltip": "中斷連結此帳號",

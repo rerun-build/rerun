@@ -157,6 +157,7 @@
         "routingTooltip": "Siapa menjawab",
         "disconnectTitle": "Putuskan sambungan {name}?",
         "disconnectDescription": "Coworkernya terus kehilangan alat {provider}. Slot kekal dalam pelan anda sehingga anda alih keluar dari Pengebilan.",
+        "disconnectDescriptionTrial": "Coworkernya terus kehilangan alat {provider}. Slot percubaannya juga keluar daripada pelan anda.",
         "disconnectDescriptionLifetime": "Coworkernya terus kehilangan alat {provider}. Slot kekal milik anda sehingga anda pulangkannya di sini.",
         "disconnect": "Putuskan sambungan",
         "disconnectTooltip": "Putuskan sambungan akaun ini",

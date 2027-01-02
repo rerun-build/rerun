@@ -1129,7 +1129,6 @@
             "loading": "Controllo degli account in uso…",
             "disconnectFirst": "Scollega prima un account {app}.",
             "trialOneSlot": "La prova include uno slot. Inizia Pro per averne di più.",
-            "trialKeepsSlot": "Il tuo slot di prova resta finché non inizia Pro.",
             "connectHint": "Collega gli account dall'app stessa: ognuno occupa uno slot.",
             "cantRemoveUsed": "Uno slot con un account dentro non può essere rimosso: scollega prima l'account.",
             "addedLine": "{app}, +{count, plural, one {# slot} other {# slot}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Slot aggiornati",
                 "addedBody": "Collega il nuovo account dall'app per mettere lo slot al lavoro.",
-                "removedBody": "Lo slot lascia il tuo piano il {date}."
+                "removedBody": "Lo slot lascia il tuo piano il {date}.",
+                "removedBodyTrial": "Pro inizia senza."
             },
             "creditSold": {
                 "paidWith": "Pagato con crediti {brand}",

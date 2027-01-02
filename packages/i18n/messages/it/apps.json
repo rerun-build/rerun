@@ -157,6 +157,7 @@
         "routingTooltip": "Chi risponde",
         "disconnectTitle": "Disconnettere {name}?",
         "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Lo slot resta nel tuo piano finché non lo rimuovi da Fatturazione.",
+        "disconnectDescriptionTrial": "I suoi coworker perdono subito i loro strumenti {provider}. Anche il suo slot di prova lascia il tuo piano.",
         "disconnectDescriptionLifetime": "I suoi coworker perdono subito i loro strumenti {provider}. Lo slot resta tuo finché non lo restituisci qui.",
         "disconnect": "Disconnetti",
         "disconnectTooltip": "Disconnetti questo account",

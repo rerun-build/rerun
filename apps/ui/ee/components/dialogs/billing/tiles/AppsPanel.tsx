@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { useCan } from '@/hooks/useCan'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
-import { addAppSlotAction } from '@/app/api/_actions/apps.actions'
+import { addAppSlotAction, removeAppSlotAction } from '@/app/api/_actions/apps.actions'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { PanelList } from '@/components/ui/panel-list'
@@ -33,8 +33,8 @@ import { planBillCents } from './account'
 import { billingDate, Explain, Note, Panel, Stepper } from './bits'
 import type { PanelProps, TilesData } from './views'
 
-// A trial runs one slot at most, free until the trial ends. It is added on its own path: a plan change
-// during the trial ends the trial and bills Pro today.
+// A trial runs one slot at most, free until the trial ends. It is added and given back on its own path: a
+// plan change during the trial ends the trial and bills Pro today.
 const TRIAL_MAX_SLOTS = 1
 
 export type SlotLimits = { min: number; max: number; lessReason?: string; moreReason?: string }
@@ -114,7 +114,8 @@ export function AppSlotRows({
 }
 
 // One slot per account the coworkers use. Adding one is charged today for what is left of the period,
-// removing one takes effect at the renewal, and a slot an account fills cannot be removed.
+// removing one takes effect at the renewal, or at once on the trial, and a slot an account fills cannot be
+// removed.
 export function AppsPanel({ state, data, onDone }: PanelProps) {
     const { currency } = useCurrency()
     const t = useTranslations('billing.tiles.apps')
@@ -127,7 +128,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const [error, setError] = useState<string | null>(null)
 
     const trial = state.status === 'trialing'
-    // During a trial a slot is added on its own, which is `apps.paid`'s; after it, the plan changes.
+    // During a trial a slot is added or given back on its own, which is `apps.paid`'s; after it, the plan changes.
     const paysApps = useCan('apps.paid')
     const tPaid = useTranslations('apps.blocked')
     const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : trial && !paysApps ? tPaid('adminOnly') : undefined
@@ -142,9 +143,9 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const dueTodayCents = trial ? 0 : quote && quote !== 'loading' ? quote.dueTodayCents : null
 
     const limitsOf = (slug: SlotAppSlug, inUse: number | null): SlotLimits => ({
-        min: lockedReason ? slots[slug] : trial ? current[slug] : (inUse ?? current[slug]),
+        min: lockedReason ? slots[slug] : (inUse ?? current[slug]),
         max: lockedReason ? slots[slug] : trial ? TRIAL_MAX_SLOTS : Number.MAX_SAFE_INTEGER,
-        lessReason: lockedReason ?? (trial && slots[slug] > 0 ? t('trialKeepsSlot') : inUse === null ? t('loading') : slots[slug] > 0 ? t('disconnectFirst', { app: appInfo(slug).name }) : undefined),
+        lessReason: lockedReason ?? (inUse === null ? t('loading') : slots[slug] > 0 ? t('disconnectFirst', { app: appInfo(slug).name }) : undefined),
         moreReason: lockedReason ?? (trial ? t('trialOneSlot') : undefined),
     })
 
@@ -153,14 +154,14 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
         setError(null)
         if (trial) {
             for (const slug of changed) {
-                const result = await addAppSlotAction(slug, randomUuid(), currency)
+                const result = slots[slug] > current[slug] ? await addAppSlotAction(slug, randomUuid(), currency) : await removeAppSlotAction(slug)
                 if (!result.ok) {
                     setSubmitting(false)
                     return setError(errorText(result))
                 }
             }
             setSubmitting(false)
-            return onDone({ title: t('success.title'), body: t('success.addedBody') })
+            return onDone({ title: t('success.title'), body: added ? t('success.addedBody') : t('success.removedBodyTrial') })
         }
         const result = await runPlanChange(selection)
         setSubmitting(false)
@@ -201,7 +202,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
                                 : []),
                         ]}
                     />
-                    {removed > 0 && <Note>{t('removedNote', { date: renewal })}</Note>}
+                    {removed > 0 && !trial && <Note>{t('removedNote', { date: renewal })}</Note>}
                     <PayFooter
                         cta={added ? t.rich('addAndPay', { count: added, amount: () => (dueTodayCents === null ? <Skeleton className="inline-block h-4 w-10 align-middle" /> : <UsdFlow cents={dueTodayCents} />) }) : t('save')}
                         onClick={() => void apply()}
@@ -214,7 +215,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
                     </PayFooter>
                 </>
             ) : (
-                <Note>{lockedReason ?? (trial && data.apps.some(slug => current[slug] > 0) ? t('trialKeepsSlot') : t('cantRemoveUsed'))}</Note>
+                <Note>{lockedReason ?? t('cantRemoveUsed')}</Note>
             )}
         </Panel>
     )

@@ -1129,7 +1129,6 @@
             "loading": "正在检查使用中的账号…",
             "disconnectFirst": "请先断开一个 {app} 账号。",
             "trialOneSlot": "试用期间只有一个席位。开始 Pro 即可添加更多。",
-            "trialKeepsSlot": "试用席位会保留到 Pro 开始。",
             "connectHint": "请在应用内连接账号：每个账号占一个席位。",
             "cantRemoveUsed": "已连接账号的席位无法移除：请先断开该账号。",
             "addedLine": "{app}，+{count, plural, other {# 个席位}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "席位已更新",
                 "addedBody": "在应用中连接新账号，让该席位开始工作。",
-                "removedBody": "该席位将于 {date} 从您的套餐中移除。"
+                "removedBody": "该席位将于 {date} 从您的套餐中移除。",
+                "removedBodyTrial": "Pro 开始时不含该席位。"
             },
             "creditSold": {
                 "paidWith": "使用 {brand} 积分付费",

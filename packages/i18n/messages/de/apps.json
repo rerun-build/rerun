@@ -157,6 +157,7 @@
         "routingTooltip": "Wer antwortet",
         "disconnectTitle": "{name} trennen?",
         "disconnectDescription": "Seine Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt in deinem Plan, bis du ihn unter Abrechnung entfernst.",
+        "disconnectDescriptionTrial": "Seine Coworker verlieren sofort ihre {provider}-Tools. Auch der Platz der Testphase verschwindet aus deinem Plan.",
         "disconnectDescriptionLifetime": "Seine Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt dir, bis du ihn hier zurückgibst.",
         "disconnect": "Trennen",
         "disconnectTooltip": "Dieses Konto trennen",

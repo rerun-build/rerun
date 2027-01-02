@@ -157,6 +157,7 @@
         "routingTooltip": "Kto odpowiada",
         "disconnectTitle": "Odłączyć {name}?",
         "disconnectDescription": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce zostaje w twoim planie, dopóki nie usuniesz go w sekcji Płatności.",
+        "disconnectDescriptionTrial": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce z okresu próbnego też znika z twojego planu.",
         "disconnectDescriptionLifetime": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce pozostaje twoje, dopóki go tu nie oddasz.",
         "disconnect": "Odłącz",
         "disconnectTooltip": "Odłącz to konto",

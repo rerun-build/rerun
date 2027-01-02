@@ -157,6 +157,7 @@
         "routingTooltip": "Qui répond",
         "disconnectTitle": "Déconnecter {name} ?",
         "disconnectDescription": "Ses coworkers perdent leurs outils {provider} immédiatement. L’emplacement reste sur votre plan jusqu’à ce que vous le retiriez dans Facturation.",
+        "disconnectDescriptionTrial": "Ses coworkers perdent leurs outils {provider} immédiatement. Son emplacement d’essai quitte aussi votre plan.",
         "disconnectDescriptionLifetime": "Ses coworkers perdent aussitôt leurs outils {provider}. L’emplacement reste à vous jusqu’à ce que vous le rendiez ici.",
         "disconnect": "Déconnecter",
         "disconnectTooltip": "Déconnecter ce compte",

@@ -1129,7 +1129,6 @@
             "loading": "Memeriksa akun yang dipakai…",
             "disconnectFirst": "Putuskan dulu satu akun {app}.",
             "trialOneSlot": "Uji coba hanya satu slot. Mulai Pro untuk menambah.",
-            "trialKeepsSlot": "Slot uji coba tetap ada sampai Pro dimulai.",
             "connectHint": "Hubungkan akun dari aplikasinya: tiap akun mengisi satu slot.",
             "cantRemoveUsed": "Slot yang berisi akun tidak bisa dihapus: putuskan akunnya dulu.",
             "addedLine": "{app}, +{count, plural, other {# slot}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Slot diperbarui",
                 "addedBody": "Hubungkan akun baru dari aplikasi agar slot mulai dipakai.",
-                "removedBody": "Slot keluar dari paket pada {date}."
+                "removedBody": "Slot keluar dari paket pada {date}.",
+                "removedBodyTrial": "Pro dimulai tanpa slot ini."
             },
             "creditSold": {
                 "paidWith": "Dibayar dengan kredit {brand}",

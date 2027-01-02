@@ -157,6 +157,7 @@
         "routingTooltip": "מי עונה",
         "disconnectTitle": "לנתק את {name}?",
         "disconnectDescription": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת בתוכנית שלך עד שמסירים אותה בחיוב.",
+        "disconnectDescriptionTrial": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. גם משבצת הניסיון שלו יוצאת מהתוכנית שלך.",
         "disconnectDescriptionLifetime": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת שלך עד שמחזירים אותה כאן.",
         "disconnect": "לנתק",
         "disconnectTooltip": "לנתק את החשבון הזה",

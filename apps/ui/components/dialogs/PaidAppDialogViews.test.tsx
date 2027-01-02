@@ -339,6 +339,13 @@ describe('A paid app during the workspace trial', () => {
         expect(text()).toContain('$0 during your trial, then $9/mo + Pro plan ($29/mo)')
     })
 
+    it('says the slot leaves with the account it is disconnected from', () => {
+        showLinkedin({ kind: 'accounts' }, { ...trial('linkedin'), stripeSlots: 1, allowance: 'buy_slot', connections: [connection], accountCount: 1 })
+        act(() => document.querySelector<HTMLElement>('[aria-label="Disconnect Léa"]')!.click())
+        expect(text()).toContain('Its trial slot leaves your plan.')
+        expect(text()).not.toContain('until you remove it from Billing')
+    })
+
     it('names the plan under the accounts, over a yearly plan too', () => {
         showLinkedin({ kind: 'accounts' }, { ...trial('linkedin'), interval: 'yearly', slotPriceCents: 10800, planPriceCents: 27600, stripeSlots: 1, allowance: 'buy_slot', connections: [connection], accountCount: 1 })
         expect(text()).toContain('$0 during your trial, then $108/yr each on top of your Pro plan ($276/yr)')

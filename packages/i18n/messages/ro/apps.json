@@ -157,6 +157,7 @@
         "routingTooltip": "Cine răspunde",
         "disconnectTitle": "Deconectați {name}?",
         "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dvs. până îl eliminați din Facturare.",
+        "disconnectDescriptionTrial": "Coworkerii săi pierd imediat instrumentele {provider}. Și locul de probă iese din planul dvs.",
         "disconnectDescriptionLifetime": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne al dvs. până îl returnați de aici.",
         "disconnect": "Deconectați",
         "disconnectTooltip": "Deconectați acest cont",
