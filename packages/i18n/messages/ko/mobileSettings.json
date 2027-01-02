@@ -429,6 +429,13 @@
                 "userRead": "프로필 읽기"
             }
         },
+        "mail": {
+            "title": "메시지를 보낼 수 있는 사람",
+            "all": "모든 동료",
+            "mixed": "혼합",
+            "setAllTitle": "{count, plural, other {동료 #명: {level}(으)로 설정할까요?}}",
+            "setAll": "적용"
+        },
         "mailOff": "이 워크스페이스는 이메일을 받지 않아요.",
         "unreached": "이메일 주소 꺼짐",
         "machineOff": "머신이 응답하지 않아요",

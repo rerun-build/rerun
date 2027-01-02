@@ -1573,6 +1573,15 @@
                                                                 "locked": {
                                                                     "type": "boolean"
                                                                 },
+                                                                "mailLevel": {
+                                                                    "enum": [
+                                                                        "open",
+                                                                        "strict",
+                                                                        "off"
+                                                                    ],
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                },
                                                                 "name": {
                                                                     "type": "string"
                                                                 },
@@ -1681,6 +1690,107 @@
                     }
                 },
                 "x-mobile-api": "getAddons"
+            }
+        },
+        "/api/v1/addons/email/levels": {
+            "put": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "levels": {
+                                        "items": {
+                                            "properties": {
+                                                "coworkerId": {
+                                                    "maxLength": 64,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "level": {
+                                                    "enum": [
+                                                        "open",
+                                                        "strict",
+                                                        "off"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "coworkerId",
+                                                "level"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 500,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "levels"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setAddonMailLevels"
             }
         },
         "/api/v1/addons/{addon}/coworkers/{id}": {

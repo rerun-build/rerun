@@ -429,6 +429,13 @@
                 "userRead": "قراءة ملف شخصي"
             }
         },
+        "mail": {
+            "title": "من يمكنه المراسلة",
+            "all": "كل الزملاء",
+            "mixed": "متنوع",
+            "setAllTitle": "{count, plural, zero {# زميل: {level}؟} one {زميل واحد: {level}؟} two {زميلان: {level}؟} few {# زملاء: {level}؟} many {# زميلًا: {level}؟} other {# زميل: {level}؟}}",
+            "setAll": "تطبيق"
+        },
         "mailOff": "مساحة العمل هذه لا تستقبل أي بريد.",
         "unreached": "عنوان بريده متوقف",
         "machineOff": "الجهاز لا يستجيب",

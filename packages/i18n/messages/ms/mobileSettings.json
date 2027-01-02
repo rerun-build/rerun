@@ -429,6 +429,13 @@
                 "userRead": "Baca profil"
             }
         },
+        "mail": {
+            "title": "Siapa boleh menulis",
+            "all": "Semua coworker",
+            "mixed": "Bercampur",
+            "setAllTitle": "{count, plural, other {Tukar # coworker kepada {level}?}}",
+            "setAll": "Guna"
+        },
         "mailOff": "Ruang kerja ini tidak menerima e-mel.",
         "unreached": "Alamat e-melnya dimatikan",
         "machineOff": "Mesin tidak menjawab",

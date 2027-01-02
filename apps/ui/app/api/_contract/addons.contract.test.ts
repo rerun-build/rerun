@@ -67,8 +67,8 @@ describe('the add-ons on the phone', { timeout: 30_000 }, () => {
 
     it('reads who uses each, what wakes them and how each is paid, without the rules nor the monthly amount', async () => {
         expect(await read('hub')).toEqual([
-            { slug: 'linkedin', connected: true, machine: null, accounts: linkedin.accounts, everyCoworker: false, receivesMail: null, cost: { kind: 'monthly', rates: [] }, team: [{ id: 'foreman', name: 'Chief of Staff', locked: true }, { id: NORA, name: 'Nora', locked: false }], coworkers: [{ id: NORA, name: 'Nora', locked: false, accountId: ACCOUNT, detail: null, events: ['message'], unreached: false }] },
-            { slug: 'email', connected: true, machine: null, accounts: [], everyCoworker: true, receivesMail: false, cost: { kind: 'included', rates: [] }, team: [], coworkers: [{ id: NORA, name: 'Nora', locked: false, accountId: null, detail: 'nora@rerun.email', events: [], unreached: false }] },
+            { slug: 'linkedin', connected: true, machine: null, accounts: linkedin.accounts, everyCoworker: false, receivesMail: null, cost: { kind: 'monthly', rates: [] }, team: [{ id: 'foreman', name: 'Chief of Staff', locked: true }, { id: NORA, name: 'Nora', locked: false }], coworkers: [{ id: NORA, name: 'Nora', locked: false, accountId: ACCOUNT, detail: null, events: ['message'], unreached: false, mailLevel: null }] },
+            { slug: 'email', connected: true, machine: null, accounts: [], everyCoworker: true, receivesMail: false, cost: { kind: 'included', rates: [] }, team: [], coworkers: [{ id: NORA, name: 'Nora', locked: false, accountId: null, detail: 'nora@rerun.email', events: [], unreached: false, mailLevel: 'off' }] },
         ])
     })
 
@@ -114,6 +114,14 @@ describe('the add-ons on the phone', { timeout: 30_000 }, () => {
         expect(saveAddon).toHaveBeenLastCalledWith({ kind: 'mail', coworkerId: NORA, level: 'on' })
         await setEvents('meetings', NORA, { accountId: null, events: [] })
         expect(saveAddon).toHaveBeenLastCalledWith({ kind: 'calls', coworkerId: NORA, on: false })
+    })
+
+    it('sets the mail level of several coworkers at once, the Chief of Staff included', async () => {
+        const { PUT } = await import('@/app/api/v1/addons/email/levels/route')
+        const levels = [{ coworkerId: 'foreman', level: 'strict' as const }, { coworkerId: NORA, level: 'strict' as const }]
+        await expectContract(mobileApi.setAddonMailLevels, await callRoute(PUT, mobileApi.setAddonMailLevels, { body: { levels } }))
+        expect(saveAddon).toHaveBeenLastCalledWith({ kind: 'mailLevels', levels })
+        expect(await read('hub')).toMatchObject([{}, { coworkers: [{ mailLevel: 'off' }] }])
     })
 
     it('answers an add-on that wakes nobody, or an unknown one, as missing', async () => {

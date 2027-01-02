@@ -17,6 +17,7 @@ import { radius, spacing } from '@/theme/tokens'
 import { rowKeyOf, signedOutCount, withMember, type AddOnCoworker } from './add-ons'
 import { AddOnCoworkerRow, FACE_INSET } from './AddOnCoworkerRow'
 import { CatalogAddOns } from './CatalogAddOns'
+import { MailLevels } from './MailLevels'
 import { TeamsSetup } from './TeamsSetup'
 import { openAddOnAccount, setWake, useAddOns, type AddOnChange } from './useAddOns'
 
@@ -173,7 +174,7 @@ export function AddOnScreen({ slug }: { slug: AddonSlug }) {
                         <>
                             <Connection addOn={addOn} />
                             <Coworkers addOn={addOn} change={change} />
-                            <Wakes addOn={addOn} change={change} />
+                            {addOn.coworkers.some(coworker => coworker.mailLevel) ? <MailLevels addOn={addOn} change={change} /> : <Wakes addOn={addOn} change={change} />}
                         </>
                     )}
                     <Cost cost={addOn.cost} />

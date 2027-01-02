@@ -429,6 +429,13 @@
                 "userRead": "プロフィールを読む"
             }
         },
+        "mail": {
+            "title": "メッセージを送れる人",
+            "all": "すべてのコワーカー",
+            "mixed": "混在",
+            "setAllTitle": "{count, plural, other {#人のコワーカーを{level}にしますか？}}",
+            "setAll": "適用"
+        },
         "mailOff": "このワークスペースはメールを受信しません。",
         "unreached": "メールアドレスがオフ",
         "machineOff": "マシンが応答していません",

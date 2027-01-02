@@ -429,6 +429,13 @@
                 "userRead": "Profiel lezen"
             }
         },
+        "mail": {
+            "title": "Wie kan schrijven",
+            "all": "Alle coworkers",
+            "mixed": "Gemengd",
+            "setAllTitle": "{count, plural, one {# coworker op {level} zetten?} other {# coworkers op {level} zetten?}}",
+            "setAll": "Toepassen"
+        },
         "mailOff": "Deze workspace ontvangt geen e-mail.",
         "unreached": "Zijn e-mailadres staat uit",
         "machineOff": "De machine reageert niet",

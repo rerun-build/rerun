@@ -429,6 +429,13 @@
                 "userRead": "Profil okuma"
             }
         },
+        "mail": {
+            "title": "Kimler yazabilir",
+            "all": "Tüm coworker'lar",
+            "mixed": "Karışık",
+            "setAllTitle": "{count, plural, one {# coworker: {level}?} other {# coworker: {level}?}}",
+            "setAll": "Uygula"
+        },
         "mailOff": "Bu çalışma alanı e-posta almıyor.",
         "unreached": "E-posta adresi kapalı",
         "machineOff": "Makine yanıt vermiyor",

@@ -149,6 +149,9 @@
         }
     },
     "_context": {
+        "addOns.mail.mixed": "Shown as the value of the row 'All coworkers' when the coworkers are not all on the same email level (Open, Strict or Off).",
+        "addOns.mail.setAllTitle": "Title of a confirmation. {level} is the email level picked for all of them: Open, Strict or Off, as in mobileCoworker email.level.",
+        "addOns.mail.setAll": "Button that confirms addOns.mail.setAllTitle.",
         "voice.styles.warmFriendly": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
         "voice.styles.warmSoft": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
         "voice.styles.warmDeep": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
@@ -488,6 +491,13 @@
                 "postRead": "Read a post",
                 "userRead": "Read a profile"
             }
+        },
+        "mail": {
+            "title": "Who can write",
+            "all": "All coworkers",
+            "mixed": "Mixed",
+            "setAllTitle": "{count, plural, one {Set # coworker to {level}?} other {Set # coworkers to {level}?}}",
+            "setAll": "Set"
         },
         "mailOff": "This workspace receives no email.",
         "unreached": "Its email address is off",

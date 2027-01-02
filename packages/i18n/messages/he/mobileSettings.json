@@ -429,6 +429,13 @@
                 "userRead": "קריאת פרופיל"
             }
         },
+        "mail": {
+            "title": "מי יכול לכתוב",
+            "all": "כל העמיתים",
+            "mixed": "מעורב",
+            "setAllTitle": "{count, plural, one {עמית אחד: {level}?} two {שני עמיתים: {level}?} other {# עמיתים: {level}?}}",
+            "setAll": "החלה"
+        },
         "mailOff": "סביבת העבודה הזו לא מקבלת אימיילים.",
         "unreached": "כתובת האימייל שלו כבויה",
         "machineOff": "המכונה לא מגיבה",

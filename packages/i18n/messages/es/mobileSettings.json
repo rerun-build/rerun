@@ -429,6 +429,13 @@
                 "userRead": "Leer un perfil"
             }
         },
+        "mail": {
+            "title": "Quién puede escribir",
+            "all": "Todos los coworkers",
+            "mixed": "Variado",
+            "setAllTitle": "{count, plural, one {¿Pasar # coworker a {level}?} many {¿Pasar # coworkers a {level}?} other {¿Pasar # coworkers a {level}?}}",
+            "setAll": "Aplicar"
+        },
         "mailOff": "Este workspace no recibe correos.",
         "unreached": "Su dirección está desactivada",
         "machineOff": "La máquina no responde",
