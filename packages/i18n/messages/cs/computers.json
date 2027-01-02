@@ -42,7 +42,10 @@
             "cancel": "Zrušit",
             "saved": "V klíčence",
             "change": "Změnit",
-            "forget": "Odebrat"
+            "forget": "Odebrat",
+            "remote": "Zapnout z mých dalších zařízení",
+            "remoteHint": "Jen ty, na webu nebo v telefonu",
+            "offRemote": "Vypnuto. Zapnout to můžeš ze svých dalších zařízení"
         },
         "macApps": {
             "heading": "Aplikace pro Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Servery MCP",
             "remove": "Zrušit povolení: {server}"
+        },
+        "admin": {
+            "title": "Příkazy správce",
+            "hint": "sudo. Heslo zůstává na zařízení {name}",
+            "ownerOnly": "{owner, select, none {Změnit to může jen osoba, která ho připojila} other {Změnit to může jen uživatel {owner}, který ho připojil}}",
+            "needsPassword": "Jednou na zařízení {name} v části „Můj účet“, „Tento počítač“, „Příkazy správce“: ulož jeho heslo a zapni „Zapnout z mých dalších zařízení“",
+            "refused": "Zařízení {name} to nepřijalo. Pokud jeho obrazovku používá kolega, zkus to znovu, až skončí.",
+            "waiting": "Začne, až bude zařízení {name} znovu online",
+            "confirmTitle": "Zapnout příkazy správce na zařízení {name}?",
+            "confirmBody": "Kolegové tam pak budou moct spouštět příkazy jako správce",
+            "confirm": "Zapnout",
+            "fullAccess": "Plný přístup: sudo běží bez dotazu",
+            "howLong": "Jak dlouho zůstanou příkazy správce zapnuté",
+            "followsMode": "Každý příkaz se dál řídí režimem schvalování tohoto počítače.",
+            "untilTurnedOff": "Dokud to nevypneš",
+            "cancel": "Zrušit"
         }
     },
     "linkDialog": {

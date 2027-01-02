@@ -42,7 +42,10 @@
             "cancel": "取消",
             "saved": "已存入钥匙串",
             "change": "更改",
-            "forget": "移除"
+            "forget": "移除",
+            "remote": "从我的其他设备开启",
+            "remoteHint": "仅限您本人，通过网页或手机",
+            "offRemote": "已关闭。您可以从其他设备开启"
         },
         "macApps": {
             "heading": "Mac 应用",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP 服务器",
             "remove": "停止允许 {server}"
+        },
+        "admin": {
+            "title": "管理员命令",
+            "hint": "sudo。密码保留在 {name} 上",
+            "ownerOnly": "{owner, select, none {只有关联它的人可以更改此设置} other {只有关联它的 {owner} 可以更改此设置}}",
+            "needsPassword": "只需一次：在 {name} 上进入“我的账号”、“这台电脑”、“管理员命令”，保存其密码并开启“从我的其他设备开启”",
+            "refused": "{name} 未接受此更改。如果有同事正在使用它的屏幕，请等其完成后重试。",
+            "waiting": "{name} 重新上线后开始",
+            "confirmTitle": "要在 {name} 上开启管理员命令吗？",
+            "confirmBody": "之后同事可以在该电脑上以管理员身份运行命令",
+            "confirm": "开启",
+            "fullAccess": "完全访问：sudo 无需询问即可运行",
+            "howLong": "管理员命令保持开启的时长",
+            "followsMode": "每条命令仍遵循这台电脑的审批模式。",
+            "untilTurnedOff": "直到您关闭",
+            "cancel": "取消"
         }
     },
     "linkDialog": {

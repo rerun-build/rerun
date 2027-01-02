@@ -42,7 +42,10 @@
             "cancel": "Annuler",
             "saved": "Dans le trousseau",
             "change": "Changer",
-            "forget": "Retirer"
+            "forget": "Retirer",
+            "remote": "Activer depuis mes autres appareils",
+            "remoteHint": "Vous uniquement, sur le web ou votre téléphone",
+            "offRemote": "Désactivé. Vous pouvez l’activer depuis vos autres appareils"
         },
         "macApps": {
             "heading": "Apps du Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Serveurs MCP",
             "remove": "Ne plus autoriser {server}"
+        },
+        "admin": {
+            "title": "Commandes admin",
+            "hint": "sudo. Le mot de passe reste sur {name}",
+            "ownerOnly": "{owner, select, none {Seule la personne qui l’a relié peut modifier ce réglage} other {Réglage réservé à {owner}, qui l’a relié}}",
+            "needsPassword": "Une seule fois, sur {name}, dans « Mon compte », « Cet ordinateur », « Commandes admin » : enregistrez son mot de passe et activez « Activer depuis mes autres appareils »",
+            "refused": "{name} ne l’a pas pris en compte. Si un coworker utilise son écran, réessayez quand il aura terminé.",
+            "waiting": "Démarre quand {name} sera de nouveau en ligne",
+            "confirmTitle": "Activer les commandes admin sur {name} ?",
+            "confirmBody": "Les coworkers pourront alors y exécuter des commandes en tant qu’administrateur",
+            "confirm": "Activer",
+            "fullAccess": "Accès complet : sudo s’exécute sans demander",
+            "howLong": "Durée d’activation des commandes admin",
+            "followsMode": "Chaque commande suit toujours le mode d’approbation de cet ordinateur.",
+            "untilTurnedOff": "Jusqu’à désactivation",
+            "cancel": "Annuler"
         }
     },
     "linkDialog": {

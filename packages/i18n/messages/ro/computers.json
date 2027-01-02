@@ -42,7 +42,10 @@
             "cancel": "Anulează",
             "saved": "În keychain",
             "change": "Schimbă",
-            "forget": "Elimină"
+            "forget": "Elimină",
+            "remote": "Activați de pe alte dispozitive ale mele",
+            "remoteHint": "Doar dumneavoastră, pe web sau pe telefon",
+            "offRemote": "Dezactivat. Îl puteți activa de pe celelalte dispozitive"
         },
         "macApps": {
             "heading": "Aplicații Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Servere MCP",
             "remove": "Nu mai permiteți {server}"
+        },
+        "admin": {
+            "title": "Comenzi de administrator",
+            "hint": "sudo. Parola rămâne pe {name}",
+            "ownerOnly": "{owner, select, none {Doar persoana care l-a conectat poate schimba asta} other {Doar {owner}, care l-a conectat, poate schimba asta}}",
+            "needsPassword": "O singură dată, pe {name}, în „Contul meu”, „Acest computer”, „Comenzi de administrator”: salvați parola și porniți „Activați de pe alte dispozitive ale mele”",
+            "refused": "{name} nu a preluat modificarea. Dacă un coworker îi folosește ecranul, încercați din nou după ce termină.",
+            "waiting": "Începe când {name} este din nou online",
+            "confirmTitle": "Activați Comenzile de administrator pe {name}?",
+            "confirmBody": "Coworkerii pot apoi rula acolo comenzi ca administrator",
+            "confirm": "Activați",
+            "fullAccess": "Acces complet: sudo rulează fără să întrebe",
+            "howLong": "Durata Comenzilor de administrator",
+            "followsMode": "Fiecare comandă respectă în continuare modul de aprobare al acestui computer.",
+            "untilTurnedOff": "Până când dezactivați",
+            "cancel": "Anulați"
         }
     },
     "linkDialog": {

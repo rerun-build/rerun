@@ -42,7 +42,10 @@
             "cancel": "Hủy",
             "saved": "Trong keychain",
             "change": "Đổi",
-            "forget": "Gỡ bỏ"
+            "forget": "Gỡ bỏ",
+            "remote": "Bật từ các thiết bị khác của tôi",
+            "remoteHint": "Chỉ bạn, trên web hoặc điện thoại",
+            "offRemote": "Đang tắt. Bạn có thể bật từ các thiết bị khác"
         },
         "macApps": {
             "heading": "Ứng dụng Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Máy chủ MCP",
             "remove": "Ngừng cho phép {server}"
+        },
+        "admin": {
+            "title": "Lệnh quản trị",
+            "hint": "sudo. Mật khẩu vẫn nằm trên {name}",
+            "ownerOnly": "{owner, select, none {Chỉ người đã liên kết máy mới có thể thay đổi} other {Chỉ {owner}, người đã liên kết máy, mới có thể thay đổi}}",
+            "needsPassword": "Làm một lần trên {name}, trong “Tài khoản của tôi”, “Máy tính này”, “Lệnh quản trị”: lưu mật khẩu của máy và bật “Bật từ các thiết bị khác của tôi”",
+            "refused": "{name} chưa nhận thay đổi này. Nếu có coworker đang dùng màn hình, hãy thử lại khi họ xong.",
+            "waiting": "Bắt đầu khi {name} trực tuyến trở lại",
+            "confirmTitle": "Bật lệnh quản trị trên {name}?",
+            "confirmBody": "Khi đó coworker có thể chạy lệnh với quyền quản trị viên trên máy này",
+            "confirm": "Bật",
+            "fullAccess": "Toàn quyền truy cập: sudo chạy mà không hỏi",
+            "howLong": "Lệnh quản trị bật trong bao lâu",
+            "followsMode": "Mỗi lệnh vẫn tuân theo chế độ phê duyệt của máy tính này.",
+            "untilTurnedOff": "Đến khi bạn tắt",
+            "cancel": "Hủy"
         }
     },
     "linkDialog": {

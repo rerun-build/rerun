@@ -85,7 +85,7 @@ function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerSt
 // Admin commands, where the app can keep a sudo password: macOS and Linux with a keychain, in a
 // desktop app recent enough to offer them.
 function AdminCommandsHere({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
-    const { setAdmin, saveAdminPassword, forgetAdminPassword } = shell
+    const { setAdmin, saveAdminPassword, forgetAdminPassword, setAdminRemote } = shell
     if (!state.admin || !setAdmin || !saveAdminPassword || !forgetAdminPassword) return null
     return (
         <AdminCommandsSetting
@@ -94,6 +94,7 @@ function AdminCommandsHere({ state, shell }: { state: DesktopRemoteComputerState
             passwordSaved={state.admin.passwordSaved}
             onSavePassword={async password => (await saveAdminPassword(password)).ok}
             onForgetPassword={() => void forgetAdminPassword()}
+            remote={setAdminRemote && { allowed: state.admin.remoteAllowed === true, onAllowedChange: allowed => void setAdminRemote(allowed) }}
         />
     )
 }

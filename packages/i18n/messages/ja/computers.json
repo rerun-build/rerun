@@ -42,7 +42,10 @@
             "cancel": "キャンセル",
             "saved": "キーチェーンに保存済み",
             "change": "変更",
-            "forget": "削除"
+            "forget": "削除",
+            "remote": "ほかのデバイスからオンにする",
+            "remoteHint": "あなただけが、ウェブかスマートフォンから操作できます",
+            "offRemote": "オフ。ほかのデバイスからオンにできます"
         },
         "macApps": {
             "heading": "Mac のアプリ",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCPサーバー",
             "remove": "許可を解除: {server}"
+        },
+        "admin": {
+            "title": "管理者コマンド",
+            "hint": "sudo。パスワードは{name}に保存されたままです",
+            "ownerOnly": "{owner, select, none {これを変更できるのは接続した人だけです} other {これを変更できるのは接続した{owner}だけです}}",
+            "needsPassword": "{name}で一度だけ、「マイアカウント」の「このコンピューター」の「管理者コマンド」でパスワードを保存し、「ほかのデバイスからオンにする」をオンにしてください",
+            "refused": "{name}が受け付けませんでした。コワーカーが画面を使っている場合は、終わってからもう一度お試しください。",
+            "waiting": "{name}がオンラインに戻ると開始します",
+            "confirmTitle": "{name}で管理者コマンドをオンにしますか？",
+            "confirmBody": "コワーカーがそのコンピューターで管理者としてコマンドを実行できるようになります",
+            "confirm": "オンにする",
+            "fullAccess": "フルアクセス：sudoは確認なしで実行されます",
+            "howLong": "管理者コマンドをオンにする期間",
+            "followsMode": "各コマンドには引き続きこのコンピューターの承認モードが適用されます。",
+            "untilTurnedOff": "オフにするまで",
+            "cancel": "キャンセル"
         }
     },
     "linkDialog": {

@@ -43,6 +43,7 @@ export const IPC = {
     remoteComputerOpenScreenPermission: 'rerun-shell:remote-computer:open-screen-permission',
     remoteComputerSetAdmin: 'rerun-shell:remote-computer:set-admin',
     remoteComputerSaveAdminPassword: 'rerun-shell:remote-computer:save-admin-password',
+    remoteComputerSetAdminRemote: 'rerun-shell:remote-computer:set-admin-remote',
     remoteComputerForgetAdminPassword: 'rerun-shell:remote-computer:forget-admin-password',
     remoteComputerSetMacApp: 'rerun-shell:remote-computer:set-mac-app',
     remoteComputerOpenMacAppPermission: 'rerun-shell:remote-computer:open-mac-app-permission',

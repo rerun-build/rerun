@@ -6,11 +6,20 @@ import type { MacApp, ReceivedMessage, RemoteCapability, RemoteErrorCode, Remote
 
 export type WorkerLink = { computerId: string; hubOrigin: string; token: string }
 
+// The linked computers whose workspace may run sudo here, and until when (null: until turned off).
+export type LentAdmin = Record<string, { until: string | null }>
+
+// Whether a workspace may run sudo right now. `unchecked`: it was lent from another device, and the hub
+// could not say it still is.
+export type AdminCheck = { on: boolean; unchecked?: true }
+
 // What the person set in the app. The worker applies it whatever the engine asks: a hub or an engine
-// that went wrong cannot switch back on what was switched off here. `sudoPassword`: the one Admin
-// commands lend, null when they are off; handed only to a command that runs sudo. `macApps`: the apps
+// that went wrong cannot switch back on what was switched off here. `admin`: the workspaces Admin commands
+// are lent to, each offered the `admin` capability; the others never are. `sudoPassword`: the one they
+// lend, null when none is; handed only to a command that runs sudo. `adminSupported`: they can be switched
+// on here at all, told to the engines with the facts. `macApps`: the apps
 // of this Mac switched on, told to the engines with the `apps` capability.
-export type WorkerLocalSettings = { paused: boolean; workDir: string; capabilities: RemoteCapability[]; sudoPassword?: string | null; macApps?: MacApp[] }
+export type WorkerLocalSettings = { paused: boolean; workDir: string; capabilities: RemoteCapability[]; adminSupported?: boolean; admin?: LentAdmin; sudoPassword?: string | null; macApps?: MacApp[] }
 
 // The screen and the Mac apps are driven by the main process, which holds the windows and the
 // system's permissions: the worker hands it each `screen.*` and `apps.*` request of an engine

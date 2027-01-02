@@ -42,7 +42,10 @@
             "cancel": "Annuleren",
             "saved": "In de sleutelhanger",
             "change": "Wijzigen",
-            "forget": "Verwijderen"
+            "forget": "Verwijderen",
+            "remote": "Aanzetten vanaf mijn andere apparaten",
+            "remoteHint": "Alleen jij, op het web of je telefoon",
+            "offRemote": "Uit. Je kunt het aanzetten vanaf je andere apparaten"
         },
         "macApps": {
             "heading": "Mac-apps",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP-servers",
             "remove": "{server} niet meer toestaan"
+        },
+        "admin": {
+            "title": "Beheerdersopdrachten",
+            "hint": "sudo. Het wachtwoord blijft op {name}",
+            "ownerOnly": "{owner, select, none {Alleen degene die hem koppelde kan dit wijzigen} other {Alleen {owner}, die hem koppelde, kan dit wijzigen}}",
+            "needsPassword": "Eenmalig, op {name}, in ‘Mijn account’, ‘Deze computer’, ‘Beheerdersopdrachten’: sla het wachtwoord op en zet ‘Aanzetten vanaf mijn andere apparaten’ aan",
+            "refused": "{name} heeft het niet aangenomen. Gebruikt een coworker het scherm, probeer het dan opnieuw als die klaar is.",
+            "waiting": "Start zodra {name} weer online is",
+            "confirmTitle": "Beheerdersopdrachten aanzetten op {name}?",
+            "confirmBody": "Coworkers kunnen daar dan opdrachten als beheerder uitvoeren",
+            "confirm": "Aanzetten",
+            "fullAccess": "Volledige toegang: sudo draait zonder te vragen",
+            "howLong": "Hoelang Beheerdersopdrachten aan blijven",
+            "followsMode": "Elke opdracht volgt nog steeds de goedkeuringsmodus van deze computer.",
+            "untilTurnedOff": "Tot je het uitzet",
+            "cancel": "Annuleren"
         }
     },
     "linkDialog": {

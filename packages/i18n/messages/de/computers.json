@@ -42,7 +42,10 @@
             "cancel": "Abbrechen",
             "saved": "Im Schlüsselbund",
             "change": "Ändern",
-            "forget": "Entfernen"
+            "forget": "Entfernen",
+            "remote": "Von anderen Geräten aktivieren",
+            "remoteHint": "Nur du, im Web oder auf deinem Handy",
+            "offRemote": "Aus. Du kannst es von deinen anderen Geräten aus einschalten"
         },
         "macApps": {
             "heading": "Mac-Apps",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP-Server",
             "remove": "{server} nicht mehr erlauben"
+        },
+        "admin": {
+            "title": "Admin-Befehle",
+            "hint": "sudo. Das Passwort bleibt auf {name}",
+            "ownerOnly": "{owner, select, none {Nur die Person, die ihn verknüpft hat, kann das ändern} other {Nur {owner} kann das ändern, da die Verknüpfung von dort stammt}}",
+            "needsPassword": "Einmalig auf {name} unter „Mein Konto“, „Dieser Computer“, „Admin-Befehle“: Speichere sein Passwort und aktiviere „Von anderen Geräten aktivieren“",
+            "refused": "{name} hat es nicht übernommen. Falls ein Coworker den Bildschirm nutzt, versuche es erneut, sobald er fertig ist.",
+            "waiting": "Startet, sobald {name} wieder online ist",
+            "confirmTitle": "Admin-Befehle auf {name} einschalten?",
+            "confirmBody": "Coworker können dort dann Befehle als Administrator ausführen",
+            "confirm": "Einschalten",
+            "fullAccess": "Voller Zugriff: sudo läuft ohne Rückfrage",
+            "howLong": "Dauer der Admin-Befehle",
+            "followsMode": "Jeder Befehl folgt weiterhin dem Genehmigungsmodus dieses Computers.",
+            "untilTurnedOff": "Bis du es ausschaltest",
+            "cancel": "Abbrechen"
         }
     },
     "linkDialog": {

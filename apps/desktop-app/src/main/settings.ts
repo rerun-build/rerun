@@ -2,6 +2,7 @@ import { app } from 'electron'
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { MacApp } from '@rerun/contracts'
+import type { RemoteAdminSettings } from './remote-computer/remote-admin'
 
 export type WindowBounds = { x?: number; y?: number; width: number; height: number; maximized: boolean }
 
@@ -26,11 +27,12 @@ export type ShellSettings = {
     explainedTray?: boolean
     // This computer, as the coworkers of the linked workspaces use it.
     // `screen`: coworkers may ask for a window of this screen (macOS), switched on here only.
-    // `admin`: Admin commands, sudo with the password kept by remote-computer/admin.ts, switched on here only.
+    // `admin`: Admin commands, sudo with the password kept by remote-computer/admin.ts, switched on here for every
+    // workspace; `adminRemote`: what its owner turned on or off from their other devices (remote-admin.ts).
     // `macApps`: the apps of this Mac coworkers may use, switched on here only; `macAutomation`: the last
     // Automation answer macOS gave for each, which it only gives about a running app. `messageCursors`: the
     // last message of the Mac told to each link's engine, while it watches them.
-    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; macApps?: MacApp[]; macAutomation?: Partial<Record<'notes' | 'mail' | 'messages', boolean>>; messageCursors?: Record<string, number> }
+    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; adminRemote?: RemoteAdminSettings; macApps?: MacApp[]; macAutomation?: Partial<Record<'notes' | 'mail' | 'messages', boolean>>; messageCursors?: Record<string, number> }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
     // The island hung from the notch (macOS), and its sounds: both on unless turned off.
