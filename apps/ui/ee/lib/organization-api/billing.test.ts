@@ -66,6 +66,13 @@ describe('the billing of an organization over its API', () => {
         expect(mocks.save).toHaveBeenCalledExactlyOnceWith(expect.anything(), ORGANIZATION, { enabled: true, threshold: 2, batch: 5, max: 40 })
     })
 
+    it('shows the ceiling of a prorated organization, which has no auto top-up to set', async () => {
+        mocks.load.mockResolvedValue({ ...BILLING, prorated: true, seats: 300, billedSeats: 12, monthlyCents: 22_560, scheduledSeats: null, autoTopUp: null })
+        await expect(run('getBilling')).resolves.toMatchObject({ paidWorkspaces: 300, activeWorkspaces: 8, monthlyCents: 22_560, scheduled: null, autoTopUp: null })
+        await expect(run('setAutoTopUp', { body: { enabled: true } })).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        expect(mocks.save).not.toHaveBeenCalled()
+    })
+
     it('is for the keys of an owner, and changes nothing with a read key', async () => {
         for (const name of ['getBilling', 'quotePaidWorkspaces', 'setPaidWorkspaces', 'setAutoTopUp'] as const) await expect(run(name, {}, callAs('admin'))).rejects.toMatchObject({ status: 403, code: 'forbidden' })
         await expect(run('setPaidWorkspaces', { body: { workspaces: 12 } }, callAs('owner', 'read'))).rejects.toMatchObject({ code: 'read_only_key' })

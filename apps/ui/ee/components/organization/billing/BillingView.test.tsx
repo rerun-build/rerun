@@ -25,13 +25,16 @@ const stripe = (overrides: Partial<StripeBilling> = {}): StripeBilling => ({
     mode: 'stripe',
     status: 'active',
     currency: 'usd',
+    prorated: false,
     seats: 10,
+    billedSeats: overrides.seats ?? 10,
     activeWorkspaces: 7,
     workspaceCents: 1500,
     priceTiers: [{ up_to: 'inf', unit_amount: 1500 }],
     proAppsCents: 0,
     machinesCents: 0,
     monthlyCents: 15_000,
+    pendingCents: 0,
     periodEnd: '2027-01-01T00:00:00.000Z',
     trialEndsAt: null,
     cancelAt: null,
@@ -286,4 +289,49 @@ it('says an organization billed by hand is, and reads no payment', async () => {
     expect(document.querySelector('a[href="mailto:help@rerun.build"]')).toBeTruthy()
     expect(loadPayments).not.toHaveBeenCalled()
     expect(track).toHaveBeenCalledWith('org_billing_viewed', { state: 'manual' })
+})
+
+describe('a plan billed on the workspaces that run', () => {
+    const PRORATED = { prorated: true, seats: 300, billedSeats: 12, activeWorkspaces: 12, monthlyCents: 18_000, pendingCents: 3_550, currencyLock: 'prorated', autoTopUp: null } as const
+
+    it('shows the price of what runs, and what the month changed on the next invoice', async () => {
+        await show(stripe(PRORATED))
+        expect(text()).toContain('$180 per month')
+        expect(text()).toContain('12 client workspaces')
+        expect(text()).toContain('Change to your plan')
+        expect(text()).toContain('Adjusted for the rest of the month')
+        expect(text()).toContain('$35.50')
+        expect(text()).toContain('Next payment$215.50')
+        expect(text()).toContain('12 of 300')
+    })
+
+    it('has no place to buy, give up or top up', async () => {
+        await show(stripe(PRORATED))
+        expect(button('Change')).toBeFalsy()
+        expect(text()).not.toContain('Auto top-up')
+    })
+
+    it('keeps the dialog of a page opened before, to say the refusal', async () => {
+        const given = { ...props(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { seats: 11, direction: 'up' as const, endsTrial: false, currency: 'usd' as const, dueNowCents: 700, nextMonthlyCents: 16_500, periodEnd: null } })) }
+        const onChangeSeats = vi.fn(async () => {
+            await render(<BillingView billing={stripe(PRORATED)} {...given} onChangeSeats={onChangeSeats} />)
+            return { ok: false as const, error: 'Your plan is billed by our team.' }
+        })
+        await show(stripe(), { ...given, onChangeSeats })
+        await click('Change')
+        await click('One workspace more')
+        await quoted()
+        await act(async () => document.querySelector('form')!.requestSubmit())
+        expect(onChangeSeats).toHaveBeenCalledWith(11)
+        expect(document.querySelector('form [role="alert"]')?.textContent).toContain('billed by our team')
+        await click('Cancel')
+        expect(document.querySelector('form')).toBeNull()
+        expect(button('Change')).toBeFalsy()
+    })
+
+    it('says no next amount when Stripe did not tell what waits', async () => {
+        await show(stripe({ ...PRORATED, pendingCents: null }))
+        expect(text()).toContain('12 client workspaces')
+        expect(text()).not.toContain('Next payment$')
+    })
 })

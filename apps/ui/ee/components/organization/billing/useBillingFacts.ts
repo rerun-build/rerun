@@ -4,6 +4,7 @@ import { useClientValue } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { cardBrandName, LINK_NAME } from '@/ee/lib/billing/card-brand'
+import { clampWorkspaces } from '@/ee/lib/organizations/agency-offer'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
 
 import { useMoney } from '../useMoney'
@@ -12,15 +13,16 @@ export type StripeBilling = Extract<OrganizationBilling, { mode: 'stripe' }>
 
 // The invoice to come, on the count it will be charged for. Null when Stripe did not tell the price: no
 // amount beats a wrong one.
-type NextInvoice = { seats: number; eachCents: number; workspacesCents: number; totalCents: number }
+// `changesCents`: what the month changed, settled with it.
+type NextInvoice = { seats: number; eachCents: number; workspacesCents: number; changesCents: number; totalCents: number }
 
-function nextInvoiceOf({ priceTiers, workspaceCents, monthlyCents, seats, scheduledSeats, proAppsCents, machinesCents }: StripeBilling): NextInvoice | null {
-    if (monthlyCents === null || workspaceCents === null) return null
-    if (!scheduledSeats) return { seats, eachCents: workspaceCents, workspacesCents: monthlyCents - proAppsCents - machinesCents, totalCents: monthlyCents }
+function nextInvoiceOf({ priceTiers, workspaceCents, monthlyCents, pendingCents, billedSeats, scheduledSeats, proAppsCents, machinesCents }: StripeBilling): NextInvoice | null {
+    if (monthlyCents === null || workspaceCents === null || pendingCents === null) return null
+    if (!scheduledSeats) return { seats: billedSeats, eachCents: workspaceCents, workspacesCents: monthlyCents - proAppsCents - machinesCents, changesCents: pendingCents, totalCents: Math.max(monthlyCents + pendingCents, 0) }
     if (!priceTiers) return null
     const eachCents = tieredWorkspaceCents(priceTiers, scheduledSeats.seats)
     const workspacesCents = Math.max(scheduledSeats.seats, WHITE_LABEL_MIN_WORKSPACES) * eachCents
-    return { seats: scheduledSeats.seats, eachCents, workspacesCents, totalCents: workspacesCents + proAppsCents + machinesCents }
+    return { seats: scheduledSeats.seats, eachCents, workspacesCents, changesCents: 0, totalCents: workspacesCents + proAppsCents + machinesCents }
 }
 
 // Nights left, as a person counts them: a trial that ends tomorrow morning has one day left.
@@ -35,9 +37,9 @@ export function useBillingFacts(billing: StripeBilling) {
     const locale = useLocale()
     const money = useMoney()
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
-    const { status, seats, activeWorkspaces, proAppsCents, machinesCents, monthlyCents, workspaceCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card } = billing
+    const { status, prorated, seats, activeWorkspaces, proAppsCents, machinesCents, monthlyCents, workspaceCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card } = billing
     const daysLeft = useClientValue(() => (trialEndsAt ? daysUntil(new Date(trialEndsAt)) : null), null)
-    const renewSeats = Math.max(seats, activeWorkspaces, WHITE_LABEL_MIN_WORKSPACES)
+    const renewSeats = prorated ? clampWorkspaces(activeWorkspaces) : Math.max(seats, activeWorkspaces, WHITE_LABEL_MIN_WORKSPACES)
     const renewAmount = money(whiteLabelMonthlyCents(renewSeats, billing.currency) + proAppsCents + machinesCents)
 
     const monthlyDetail = () => {
