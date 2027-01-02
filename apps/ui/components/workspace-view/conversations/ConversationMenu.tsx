@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { CONTEXT_KIT, DROPDOWN_KIT, type MenuKit } from '@/components/agent/CoworkerMenuItems'
+import { DeleteConversationItem } from '@/components/agent/sheet/DeleteConversationItem'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -15,13 +16,16 @@ export type ConversationActions = {
     onTogglePin: () => void
     // Undefined on one already unread.
     onMarkUnread?: () => void
-    // Undefined on General, which is never archived.
+    // Undefined on General, which is never archived nor deleted.
     onArchive?: () => void
+    onDelete?: () => void
+    deleteLockedReason?: string
     // Archiving one that still works stops it first.
     working: boolean
 }
 
-function ConversationMenuItems({ actions, kit: { Item, Separator } }: { actions: ConversationActions; kit: MenuKit }) {
+function ConversationMenuItems({ actions, kit }: { actions: ConversationActions; kit: MenuKit }) {
+    const { Item, Separator } = kit
     const t = useTranslations('workspaceView.tile')
     const tList = useTranslations('agent.agentChatsList')
     const tSession = useTranslations('agent.sessionRename')
@@ -44,6 +48,7 @@ function ConversationMenuItems({ actions, kit: { Item, Separator } }: { actions:
                     </Item>
                 </>
             )}
+            {actions.onDelete && <DeleteConversationItem kit={kit} onDelete={actions.onDelete} lockedReason={actions.deleteLockedReason} className="gap-2 whitespace-nowrap" />}
         </>
     )
 }

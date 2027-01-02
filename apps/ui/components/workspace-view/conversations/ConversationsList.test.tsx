@@ -11,7 +11,7 @@ import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useWorkspaceConversationsStore } from '@/stores/workspace-conversations.store'
 
 const unseen = vi.hoisted(() => ({ runs: [] as { session_id: string }[] }))
-const actions = vi.hoisted(() => ({ setConversationPinAction: vi.fn(), archiveConversationAction: vi.fn(), restoreConversationAction: vi.fn(), renameSessionAction: vi.fn() }))
+const actions = vi.hoisted(() => ({ setConversationPinAction: vi.fn(), archiveConversationAction: vi.fn(), restoreConversationAction: vi.fn(), deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true), renameSessionAction: vi.fn() }))
 const machine = vi.hoisted(() => ({ away: null as string | null }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
@@ -173,10 +173,12 @@ describe('ConversationsList', () => {
         expect(faces()).toEqual(['Scout'])
     })
 
-    it('never offers to archive a General, and stops a conversation at work first', async () => {
+    it('never offers to archive nor delete a General, and stops a conversation at work first', async () => {
         useWorkspaceConversationsStore.setState({ rows: new Map([row('Scout general', 'scout', today(2), { kind: 'general', last_message: 'All sent' })]) })
         await render()
-        expect((await menuOf('All sent')).map(item => item.textContent)).not.toContain('Archive')
+        const offered = (await menuOf('All sent')).map(item => item.textContent)
+        expect(offered).not.toContain('Archive')
+        expect(offered).not.toContain('Delete')
         await act(async () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
         await act(async () => useWorkspaceConversationsStore.setState({ rows: new Map([row('New leads', 'scout', today(1), { status: 'working' })]) }))
         expect((await menuOf('New leads')).map(item => item.textContent)).toContain('Stop and archive')
@@ -192,6 +194,25 @@ describe('ConversationsList', () => {
         await act(async () => answer({ ok: false, error: 'no', code: 'generic' }))
         expect(rows()).toEqual([expect.stringContaining('New leads')])
         expect(toast.error).toHaveBeenCalledTimes(1)
+    })
+
+    it('deletes a conversation once confirmed, and brings it back when the hub refuses', async () => {
+        const confirm = () => act(async () => [...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].find(button => button.textContent === 'Delete')!.click())
+        let answer!: (result: unknown) => void
+        actions.deleteConversationAction.mockReturnValueOnce(new Promise(resolve => (answer = resolve)))
+        useWorkspaceConversationsStore.setState({ rows: new Map([row('New leads', 'scout', today(1))]) })
+        await render()
+        await choose('New leads', 'Delete')
+        expect(actions.deleteConversationAction).not.toHaveBeenCalled()
+        await confirm()
+        expect(actions.deleteConversationAction).toHaveBeenCalledExactlyOnceWith('New leads')
+        expect(rows()).toEqual([])
+        await act(async () => answer({ ok: false, error: 'no', code: 'generic' }))
+        expect(rows()).toEqual([expect.stringContaining('New leads')])
+        actions.deleteConversationAction.mockResolvedValueOnce({ ok: true })
+        await choose('New leads', 'Delete')
+        await confirm()
+        expect(rows()).toEqual([])
     })
 
     it('scrolls to the conversation a tab opened, and stays put while it moves in the list', async () => {
