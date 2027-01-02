@@ -13,6 +13,8 @@ import { browserFreshProfileDir, browserProfileDir, workspaceDir } from '../../c
 import { memoryIsFull } from '../../runtime/resources/monitor.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
+import { redact } from '../../lib/redact.js'
+import { loginSecrets } from '../../vault/logins.js'
 import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
 import { EngineAddressError, WORKSPACE_PREVIEW_ORIGIN, assertOpenableUrl, isEngineAddress, isLoopbackSpelling, isWorkspacePreview } from '../url.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -375,6 +377,8 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
     // Judged on the page the tab landed on: a redirect is not seen by the browser's route.
     const allowedSites = ctx.agent.config.browserAllowedSites ?? []
     const landedOutside = () => outsideAllowedSites(allowedSites, page.url())
+    // A tab of the screen may still hold a password browser_fill typed there.
+    const masked = (text: string) => redact(text, loginSecrets(ctx.agent))
     try {
         // A tab a redirect took outside the list is opened again on its refusal, which interrupts this goto.
         const response = reload
@@ -395,10 +399,10 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         const status = documentStatus ?? response?.status() ?? (reload ? 0 : undefined)
         const body = wall
             ? `Blocked by ${wall.provider} bot protection, so this page cannot be read from here. ${offersTakeover(ctx.agent.config) ? 'If the user can get past it by hand, call request_takeover with this URL; otherwise use another source.' : 'Use another source.'}`
-            : (await page.innerText('body')).replace(/(?<!\s)\s+\n/g, '\n').trim()
-        const linkList = links && !wall ? await readLinks(page) : ''
+            : masked((await page.innerText('body')).replace(/(?<!\s)\s+\n/g, '\n').trim())
+        const linkList = links && !wall ? masked(await readLinks(page)) : ''
         const html = wall ? null : await page.content().catch(() => null)
-        const saved = html === null ? null : await savePage(ctx.agent.id, { url, view: 'browser', body: html, ext: 'html', status, finalUrl: page.url() })
+        const saved = html === null ? null : await savePage(ctx.agent.id, { url, view: 'browser', body: masked(html), ext: 'html', status, finalUrl: masked(page.url()) })
         let note = ''
         if (screenshotPath) {
             const target = await resolveInWorkspace(ctx.agent.id, screenshotPath)

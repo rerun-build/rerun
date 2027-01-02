@@ -8,8 +8,10 @@ import { readFields, runPageSteps, shownPage, type PageStep } from '../../deskto
 import { replayTask } from '../../desktop/replay.js'
 import type { RunContext } from '../../runtime/context.js'
 import { readTaughtTask } from '../../taught-tasks/store.js'
+import { redact } from '../../lib/redact.js'
+import { loginNamed, loginSecrets } from '../../vault/logins.js'
 import { publicHttpUrl } from '../url.js'
-import { textToType } from './computer.js'
+import { textToType, variableName } from './computer.js'
 
 const FIND_PATIENCE_MS = 3_000
 const MAX_STEPS = 40
@@ -30,11 +32,21 @@ const FILL_DESCRIPTION =
 const RUN_DESCRIPTION =
     'Run a task the user showed you once in your browser: every step they did, the final click included, with the values you give for the fields that change. It sends for real, so run it when the user asked for what it does, once per request. It answers what became of each step and stops at the first one the page does not allow, saying where: go on from there with browser_fill when the user wants it finished, after checking what is already filled in, and never run it again to find out whether it worked.'
 
+// The password of a login is typed on its own site alone.
+function secretStep(agent: RunContext['agent'], secret: string): { kind: 'secret'; value: string; onlyAt?: string } {
+    const key = variableName(secret)
+    const login = loginNamed(agent, key)
+    if (!login) return { kind: 'secret', value: textToType(agent, { action: 'type', secret }) }
+    const value = login.env[key]
+    if (!value) throw new ControlRefusal(`${key} holds no password any more: an admin sets it again in the Vault.`)
+    return { kind: 'secret', value, onlyAt: login.config.login.site }
+}
+
 function pageStepOf(agent: RunContext['agent'], { action, name: target, selector, value, secret }: FillStep): PageStep {
     const at = { target, ...(selector ? { selector } : {}) }
     if (action === 'click') return { ...at, kind: 'click' }
     if (action === 'check' || action === 'uncheck') return { ...at, kind: 'check', checked: action === 'check' }
-    if (action === 'fill' && secret && !value) return { ...at, kind: 'secret', value: textToType(agent, { action: 'type', secret }) }
+    if (action === 'fill' && secret && !value) return { ...at, ...secretStep(agent, secret) }
     if (value === undefined) throw new ControlRefusal(`${action} "${target}" needs a value.`)
     return { ...at, kind: action, value: action === 'fill' ? textToType(agent, { action: 'type', text: value, secret }) : value }
 }
@@ -43,13 +55,15 @@ function pageStepOf(agent: RunContext['agent'], { action, name: target, selector
 export function pageFieldTools(ctx: RunContext, tasks: TaughtTask[] = []): { tools: ToolSet; release: () => void } {
     const allowedSites = ctx.agent.config.browserAllowedSites ?? []
     const screen = pageScreen(ctx.agent.id, allowedSites, ctx)
+    // A page may show a password back: a field switched to plain text, a welcome message, an address.
+    const answer = (result: unknown): string => redact(JSON.stringify(result), loginSecrets(ctx.agent))
 
     return {
         tools: {
             browser_read_fields: tool({
                 description: READ_DESCRIPTION,
                 inputSchema: z.object({ url: publicHttpUrl.optional().describe('The page to open first. Left out, the page on your screen.') }),
-                execute: async ({ url }, { abortSignal }) => JSON.stringify(await screen.use({ signal: ctx.abortSignal ?? abortSignal, url }, async context => readFields(await shownPage(context)))),
+                execute: async ({ url }, { abortSignal }) => answer(await screen.use({ signal: ctx.abortSignal ?? abortSignal, url }, async context => readFields(await shownPage(context)))),
             }),
             browser_fill: tool({
                 description: FILL_DESCRIPTION,
@@ -62,16 +76,16 @@ export function pageFieldTools(ctx: RunContext, tasks: TaughtTask[] = []): { too
                             steps.map(step => pageStepOf(ctx.agent, step)),
                             { stopBefore: screen.stopBefore(signal), patienceMs: FIND_PATIENCE_MS, holdSubmit: true },
                         )
-                    return JSON.stringify(await screen.use({ signal }, fill))
+                    return answer(await screen.use({ signal }, fill))
                 },
             }),
-            ...(tasks.some(task => task.saved) ? taskRunTool(ctx, screen) : {}),
+            ...(tasks.some(task => task.saved) ? taskRunTool(ctx, screen, answer) : {}),
         },
         release: screen.release,
     }
 }
 
-function taskRunTool(ctx: RunContext, screen: PageScreen): ToolSet {
+function taskRunTool(ctx: RunContext, screen: PageScreen, answer: (result: unknown) => string): ToolSet {
     return {
         [TASK_RUN_TOOL]: tool({
             description: RUN_DESCRIPTION,
@@ -79,7 +93,7 @@ function taskRunTool(ctx: RunContext, screen: PageScreen): ToolSet {
             execute: async ({ slug, values }, { abortSignal }) => {
                 const task = await readTaughtTask(ctx.agent.id, slug)
                 if (!task?.saved) return JSON.stringify(refused(`No task is saved as "${slug}".`))
-                return JSON.stringify(await replayTask(screen, { version: task.saved, values: valuesByField(values), allowedSites: ctx.agent.config.browserAllowedSites ?? [], signal: ctx.abortSignal ?? abortSignal }))
+                return answer(await replayTask(screen, { version: task.saved, values: valuesByField(values), allowedSites: ctx.agent.config.browserAllowedSites ?? [], signal: ctx.abortSignal ?? abortSignal }))
             },
         }),
     }

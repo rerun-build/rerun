@@ -9,10 +9,12 @@ const namedIn = (text: string, name: string): boolean => new RegExp(`(?<![A-Za-z
 // them to the request it sends that server's host, and nothing of the coworker ever reads them. One a
 // command, a file or a skill of the item also reads stays a variable of the shell. An app of the
 // catalog keeps its keys in the shell: its skills may call its API with them. The credentials of an API
-// go only to that API, added by `api_request`. In an entry without a command, a variable nothing names
-// any more is the key of a line just edited, kept until the new one passed its test: it stays out too.
+// go only to that API, added by `api_request`, and the password of a login only to its site, typed by
+// `browser_fill`. In an entry without a command, a variable nothing names any more is the key of a line
+// just edited, kept until the new one passed its test: it stays out too.
 export function transportOnlyVariables(item: Pick<LoadedVaultItem, 'config' | 'env'>): Set<string> {
     if (item.config.api) return new Set(vaultApiVariables(item.config.api.auth))
+    if (item.config.login) return new Set([item.config.login.passwordVar])
     if (item.config.kind !== 'mcp') return new Set()
     const { mcpServers } = item.config
     const remoteOnly = mcpServers.length > 0 && mcpServers.every(server => !server.command)

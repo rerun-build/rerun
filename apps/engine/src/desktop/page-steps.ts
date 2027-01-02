@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { BrowserContext, ElementHandle, Frame, Page } from 'patchright'
-import { errorMessage, type PageStepOutcome, type PageStepProblem, type PageStepsResult, type PageStopCause } from '@rerun/contracts'
+import { errorMessage, siteAllows, type PageStepOutcome, type PageStepProblem, type PageStepsResult, type PageStopCause } from '@rerun/contracts'
 import { calendarIsOpen, pickDay } from './calendar.js'
 import { isoDay, readDay, sameDay } from './dates.js'
 import { flat, holdsValue } from './held-value.js'
@@ -19,8 +19,8 @@ const KEY_DELAY_MS = 15
 const MAX_NAMES = 15
 const MAX_BUTTONS = 60
 
-// `secret` holds what to type: its outcome never does. `enter`: the key pressed once the field is filled.
-export type PageStep = { target: string; selector?: string } & ({ kind: 'open'; url: string } | { kind: 'click' } | { kind: 'fill'; value: string; enter?: boolean } | { kind: 'choose'; value: string } | { kind: 'check'; checked: boolean } | { kind: 'secret'; value: string })
+// `secret` holds what to type: its outcome never does. `onlyAt`: the one site it may be typed on. `enter`: the key pressed once the field is filled.
+export type PageStep = { target: string; selector?: string } & ({ kind: 'open'; url: string } | { kind: 'click' } | { kind: 'fill'; value: string; enter?: boolean } | { kind: 'choose'; value: string } | { kind: 'check'; checked: boolean } | { kind: 'secret'; value: string; onlyAt?: string })
 
 // Something the page does not let the step do: said to whoever asked, never retried another way.
 export class StepRefusal extends Error {
@@ -144,7 +144,18 @@ async function typeOver({ page, handle }: Place, value: string): Promise<void> {
     await page.keyboard.type(value, { delay: KEY_DELAY_MS })
 }
 
-async function typeInto(place: Place, value: string, unseen = false): Promise<string> {
+// Read where the field itself is, a frame included, right before the password goes in.
+async function keepToSite({ frame, handle, target }: Place, site: string, password: string): Promise<void> {
+    const url = frame.url()
+    const { protocol, hostname } = URL.canParse(url) ? new URL(url) : { protocol: '', hostname: '' }
+    if (protocol !== 'https:' || !siteAllows([site], hostname)) throw new StepRefusal(`"${target}" is not on https://${site}, the only site this password is typed on.`)
+    const { hides, maxLength } = await onElement(handle, (_kit, el) => ({ hides: el.matches('input[type=password]'), maxLength: (el as HTMLInputElement).maxLength ?? -1 }), null)
+    if (!hides) throw new StepRefusal(`"${target}" is not a password field that hides what is typed: this password does not go there.`)
+    if (maxLength > 0 && password.length > maxLength) throw new StepRefusal(`"${target}" takes ${maxLength} characters at most, and this password has ${password.length}.`)
+}
+
+// `inPlace`: set on the field itself, never through the keyboard, whose focus the page may have moved.
+async function typeInto(place: Place, value: string, { unseen = false, inPlace = false } = {}): Promise<string> {
     const { handle, target } = place
     const holds = async () => {
         const { kind, value: held } = await look(handle)
@@ -152,7 +163,7 @@ async function typeInto(place: Place, value: string, unseen = false): Promise<st
     }
     await handle.fill(value, { timeout: ACTION_TIMEOUT_MS })
     let now = await holds()
-    if (!now.right) {
+    if (!now.right && !inPlace) {
         await typeOver(place, value)
         now = await holds()
     }
@@ -245,7 +256,10 @@ async function setField(place: Place, step: Extract<PageStep, { value: string }>
     const { frame, handle, target } = place
     const field = await look(handle)
     if (field.disabled) throw new StepRefusal(`"${target}" is disabled on the page.`)
-    if (step.kind === 'secret') return typeInto(place, step.value, true)
+    if (step.kind === 'secret') {
+        if (step.onlyAt) await keepToSite(place, step.onlyAt, step.value)
+        return typeInto(place, step.value, { unseen: true, inPlace: !!step.onlyAt })
+    }
     if (field.kind === 'secret') throw new StepRefusal(`"${target}" is a password or a code: it is only filled from a variable, with secret.`)
     if (field.kind === 'file') throw new StepRefusal(`"${target}" takes a file, which is not done here.`)
     if (field.kind === 'checkbox' || field.kind === 'radio') throw new StepRefusal(`"${target}" is checked or not: use check.`)

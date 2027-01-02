@@ -24,6 +24,7 @@ export function createComputerState() {
         browserGate: null as Promise<void> | null,
         captureGate: null as Promise<void> | null,
         vaultEnv: {} as Record<string, string>,
+        vaultItems: [] as Array<{ id: string; config: Record<string, unknown>; env: Record<string, string> }>,
     }
 }
 
@@ -48,11 +49,15 @@ export function resetComputerState(state: ComputerState): void {
     state.browserGate = null
     state.captureGate = null
     state.vaultEnv = {}
+    state.vaultItems = []
 }
 
 export const vaultRuntimeMock = (state: ComputerState) => ({
     vaultEnvFor: () => state.vaultEnv,
+    attachedVaultItems: () => state.vaultItems,
 })
+
+export const portalLogin = (password: string) => ({ id: 'portal', config: { name: 'Portal', label: 'scout@acme.test', login: { site: 'portal.test', passwordVar: 'LOGIN_PORTAL_TEST_PASSWORD' } }, env: { LOGIN_PORTAL_TEST_PASSWORD: password } })
 
 export const timersMock = (state: ComputerState) => ({
     setTimeout: async (ms: number, _value: unknown, options?: { signal?: AbortSignal }) => {
