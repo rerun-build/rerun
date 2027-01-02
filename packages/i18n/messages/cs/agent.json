@@ -415,6 +415,11 @@
                 "blurb": "Vytváří je v Box",
                 "help": "Kolega smí vytvářet nové kolegy v kterémkoli Box pracovního prostoru, s názvem, rolí a instrukcemi. Dostanou stejné schopnosti jako on, kromě této. Pokud to není na tvou žádost, nejdřív si vyžádá schválení. Ve výchozím stavu vypnuto."
             },
+            "logins": {
+                "label": "Účty na webech",
+                "blurb": "Registruje se a znovu přihlašuje",
+                "help": "Kolega smí vytvářet účty na webech a uchovávat přihlašovací údaje ve Vault. Heslo zůstává mimo konverzaci a zadává se jen na daném webu."
+            },
             "aiProviders": {
                 "label": "Využití AI",
                 "blurb": "Vidí svůj model a limity",
@@ -560,6 +565,7 @@
             "remoteComputers": "Může pracovat na počítačích tvého týmu",
             "trigger": "Spustí ho kdokoli s odkazem",
             "createAgent": "Může přidávat kolegy do tvého pracovního prostoru",
+            "logins": "Může zakládat účty tvým jménem",
             "self": "Může přepsat vlastní instrukce"
         }
     },

@@ -415,6 +415,11 @@
                 "blurb": "Ze maken in een Box",
                 "help": "Laat de coworker nieuwe coworkers maken in elke Box van de workspace, met een naam, een rol en instructies. Ze krijgen de mogelijkheden van deze coworker, behalve deze. Tenzij jij erom vroeg, vraagt hij eerst je goedkeuring. Standaard uit."
             },
+            "logins": {
+                "label": "Accounts op sites",
+                "blurb": "Registreren en weer inloggen",
+                "help": "Laat de coworker accounts maken op sites en de inloggegevens in de Vault bewaren. Het wachtwoord blijft buiten het gesprek en wordt alleen op die site ingevuld."
+            },
             "aiProviders": {
                 "label": "AI-gebruik",
                 "blurb": "Zijn model en limieten zien",
@@ -560,6 +565,7 @@
             "remoteComputers": "Kan handelen op de computers van je team",
             "trigger": "Iedereen met de link kan hem starten",
             "createAgent": "Kan coworkers toevoegen aan je workspace",
+            "logins": "Kan accounts openen op jouw naam",
             "self": "Kan zijn eigen instructies herschrijven"
         }
     },

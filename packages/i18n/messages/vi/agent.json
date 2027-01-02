@@ -415,6 +415,11 @@
                 "blurb": "Tạo trong một Box",
                 "help": "Cho phép coworker tạo coworker mới trong bất kỳ Box nào của workspace, với tên, vai trò và hướng dẫn. Các coworker mới nhận các khả năng của coworker này, trừ khả năng này. Nếu bạn không tự yêu cầu, nó sẽ xin bạn phê duyệt trước. Mặc định tắt."
             },
+            "logins": {
+                "label": "Tài khoản trên trang web",
+                "blurb": "Đăng ký và đăng nhập lại",
+                "help": "Cho phép coworker tạo tài khoản trên các trang web và giữ thông tin đăng nhập trong Vault. Mật khẩu không xuất hiện trong cuộc trò chuyện và chỉ được nhập trên trang đó."
+            },
             "aiProviders": {
                 "label": "Mức dùng AI",
                 "blurb": "Xem model và giới hạn của nó",
@@ -560,6 +565,7 @@
             "remoteComputers": "Có thể thao tác trên máy tính của nhóm bạn",
             "trigger": "Ai có liên kết đều có thể khởi chạy",
             "createAgent": "Có thể thêm coworker vào workspace của bạn",
+            "logins": "Có thể mở tài khoản dưới tên bạn",
             "self": "Có thể viết lại hướng dẫn của chính nó"
         }
     },

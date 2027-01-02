@@ -415,6 +415,11 @@
                 "blurb": "Bir Box'ta oluşturur",
                 "help": "Coworker'ın workspace'in herhangi bir Box'ında ad, rol ve talimatlarla yeni coworker'lar oluşturmasını sağlar. Bunlar bu coworker'ın yetkilerini alır, bu yetki hariç. Siz istemediyseniz önce onayınızı ister. Varsayılan olarak kapalıdır."
             },
+            "logins": {
+                "label": "Site hesapları",
+                "blurb": "Kaydolur, yeniden oturum açar",
+                "help": "Coworker'ın sitelerde hesap oluşturmasını ve giriş bilgilerini Vault'ta saklamasını sağlar. Parola konuşmada görünmez ve yalnızca o sitede yazılır."
+            },
             "aiProviders": {
                 "label": "AI kullanımı",
                 "blurb": "Modelini ve limitlerini görür",
@@ -560,6 +565,7 @@
             "remoteComputers": "Ekibinizin bilgisayarlarında işlem yapabilir",
             "trigger": "Bağlantıya sahip herkes başlatabilir",
             "createAgent": "Çalışma alanınıza coworker ekleyebilir",
+            "logins": "Sizin adınıza hesap açabilir",
             "self": "Kendi talimatlarını yeniden yazabilir"
         }
     },

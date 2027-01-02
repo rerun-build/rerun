@@ -70,6 +70,7 @@
         "notSetUp": "{name} още не е настроено.",
         "reconnect": "Свързване отново",
         "changeCredentials": "Промяна на данните за вход",
+        "site": "Сайт",
         "replaceValue": "Замяна на стойността",
         "replace": "Замяна",
         "valueReplaced": "Стойността е заменена",
@@ -106,7 +107,8 @@
         "title": "Добавяне във Vault",
         "mcp": "MCP сървър",
         "secret": "Тайна",
-        "api": "API"
+        "api": "API",
+        "login": "Данни за вход"
     },
     "errors": {
         "changeFailed": "Промяната не можа да се запази"

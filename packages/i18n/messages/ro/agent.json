@@ -415,6 +415,11 @@
                 "blurb": "Îi creează într-un Box",
                 "help": "Permite coworkerului să creeze coworkeri noi în orice Box al workspace-ului, cu un nume, un rol și instrucțiuni. Aceștia primesc capabilitățile acestui coworker, cu excepția acesteia. Dacă nu ați cerut-o dumneavoastră, vă cere mai întâi aprobarea. Dezactivat implicit."
             },
+            "logins": {
+                "label": "Conturi pe site-uri",
+                "blurb": "Se înscrie, se reconectează",
+                "help": "Permite coworkerului să creeze conturi pe site-uri și să păstreze datele lor de conectare în Vault. Parola rămâne în afara conversației și este introdusă doar pe acel site."
+            },
             "aiProviders": {
                 "label": "Utilizare AI",
                 "blurb": "Își vede modelul și limitele",
@@ -560,6 +565,7 @@
             "remoteComputers": "Poate acționa pe computerele echipei",
             "trigger": "Oricine are linkul îl poate porni",
             "createAgent": "Poate adăuga coworkeri în spațiul de lucru",
+            "logins": "Poate deschide conturi în numele dvs.",
             "self": "Își poate rescrie propriile instrucțiuni"
         }
     },

@@ -16,8 +16,10 @@ export function customEntryIcon(entry: Pick<VaultItemSummary, 'kind' | 'api'>) {
     return entry.kind === 'secret' ? KeyIcon : ServerIcon
 }
 
-// The line under an entry that is not an app of the catalog: an API's host, never its variables.
-export function customEntryDetail(entry: Pick<VaultItemSummary, 'api' | 'envKeys'>): string {
+// The line under an entry that is not an app of the catalog: an API's host or the account a login opens,
+// never their variables.
+export function customEntryDetail(entry: Pick<VaultItemSummary, 'api' | 'login' | 'label' | 'envKeys'>): string {
+    if (entry.login) return [entry.label, entry.login.site].filter(Boolean).join(' · ')
     return entry.api ? new URL(entry.api.baseUrl).host : entry.envKeys.join(', ')
 }
 
@@ -51,8 +53,8 @@ export function coworkerFaces(entry: Pick<VaultEntryView, 'sharedWithAll' | 'cow
     return { everyone: false, ids, more: entry.coworkers.length - ids.length + entry.hiddenCoworkers }
 }
 
-export function matchesVaultQuery(entry: Pick<VaultEntryView, 'name' | 'label' | 'customLabel' | 'slug' | 'envKeys' | 'coworkers' | 'api'>, query: string): boolean {
+export function matchesVaultQuery(entry: Pick<VaultEntryView, 'name' | 'label' | 'customLabel' | 'slug' | 'envKeys' | 'coworkers' | 'api' | 'login'>, query: string): boolean {
     const q = query.trim().toLowerCase()
     if (!q) return true
-    return [entry.name, entry.label ?? '', entry.customLabel ?? '', entry.slug ?? '', entry.api?.baseUrl ?? '', ...entry.envKeys, ...entry.coworkers.map(c => c.name)].some(text => text.toLowerCase().includes(q))
+    return [entry.name, entry.label ?? '', entry.customLabel ?? '', entry.slug ?? '', entry.api?.baseUrl ?? '', entry.login?.site ?? '', ...entry.envKeys, ...entry.coworkers.map(c => c.name)].some(text => text.toLowerCase().includes(q))
 }

@@ -70,6 +70,7 @@
         "notSetUp": "{name} belum disiapkan.",
         "reconnect": "Hubungkan ulang",
         "changeCredentials": "Ubah kredensial",
+        "site": "Situs",
         "replaceValue": "Ganti nilai",
         "replace": "Ganti",
         "valueReplaced": "Nilai diganti",
@@ -106,7 +107,8 @@
         "title": "Tambah ke Vault",
         "mcp": "Server MCP",
         "secret": "Rahasia",
-        "api": "API"
+        "api": "API",
+        "login": "Info masuk"
     },
     "errors": {
         "changeFailed": "Gagal menyimpan perubahan"

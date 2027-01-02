@@ -70,6 +70,7 @@
         "notSetUp": "{name} ещё не настроен.",
         "reconnect": "Подключить заново",
         "changeCredentials": "Изменить учётные данные",
+        "site": "Сайт",
         "replaceValue": "Заменить значение",
         "replace": "Заменить",
         "valueReplaced": "Значение заменено",
@@ -106,7 +107,8 @@
         "title": "Добавить в Vault",
         "mcp": "MCP-сервер",
         "secret": "Секрет",
-        "api": "API"
+        "api": "API",
+        "login": "Данные для входа"
     },
     "errors": {
         "changeFailed": "Не удалось сохранить изменение"

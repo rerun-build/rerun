@@ -70,6 +70,7 @@
         "notSetUp": "{name}: zatím nenastaveno.",
         "reconnect": "Znovu připojit",
         "changeCredentials": "Změnit údaje",
+        "site": "Web",
         "replaceValue": "Nahradit hodnotu",
         "replace": "Nahradit",
         "valueReplaced": "Hodnota nahrazena",
@@ -106,7 +107,8 @@
         "title": "Přidat do Vault",
         "mcp": "Server MCP",
         "secret": "Tajný údaj",
-        "api": "API"
+        "api": "API",
+        "login": "Přihlášení"
     },
     "errors": {
         "changeFailed": "Změnu se nepodařilo uložit"

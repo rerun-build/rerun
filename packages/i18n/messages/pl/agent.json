@@ -415,6 +415,11 @@
                 "blurb": "Tworzy ich w Box",
                 "help": "Pozwala coworkerowi tworzyć nowych coworkerów w dowolnym Box w workspace, z imieniem, rolą i instrukcjami. Dostają możliwości tego coworkera poza tą jedną. Jeśli to nie twoja prośba, najpierw pyta o zgodę. Domyślnie wyłączone."
             },
+            "logins": {
+                "label": "Konta w serwisach",
+                "blurb": "Rejestruje się i loguje ponownie",
+                "help": "Pozwala coworkerowi zakładać konta w serwisach i przechowywać dane logowania w Vault. Hasło nie pojawia się w rozmowie i jest wpisywane tylko w tym serwisie."
+            },
             "aiProviders": {
                 "label": "Użycie AI",
                 "blurb": "Widzi swój model i limity",
@@ -560,6 +565,7 @@
             "remoteComputers": "Może działać na komputerach twojego zespołu",
             "trigger": "Uruchomi go każdy, kto ma link",
             "createAgent": "Może dodawać coworkerów do twojego workspace",
+            "logins": "Może zakładać konta w twoim imieniu",
             "self": "Może przepisać własne instrukcje"
         }
     },

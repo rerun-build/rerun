@@ -70,6 +70,7 @@
         "notSetUp": "{name}はまだ設定されていません。",
         "reconnect": "再接続",
         "changeCredentials": "認証情報を変更",
+        "site": "サイト",
         "replaceValue": "値を置き換え",
         "replace": "置き換え",
         "valueReplaced": "値を置き換えました",
@@ -106,7 +107,8 @@
         "title": "Vaultに追加",
         "mcp": "MCPサーバー",
         "secret": "シークレット",
-        "api": "API"
+        "api": "API",
+        "login": "ログイン情報"
     },
     "errors": {
         "changeFailed": "変更を保存できませんでした"

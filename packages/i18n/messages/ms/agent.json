@@ -415,6 +415,11 @@
                 "blurb": "Cipta dalam Box",
                 "help": "Membolehkan coworker mencipta coworker baharu dalam mana-mana Box di ruang kerja, dengan nama, peranan dan arahan. Mereka mendapat keupayaan yang dimiliki coworker ini, kecuali yang ini. Melainkan anda yang memintanya, ia meminta kelulusan anda dahulu. Dimatikan secara lalai."
             },
+            "logins": {
+                "label": "Akaun di tapak",
+                "blurb": "Mendaftar dan log masuk semula",
+                "help": "Membolehkan coworker mencipta akaun di tapak web dan menyimpan maklumat log masuk dalam Vault. Kata laluan tidak muncul dalam perbualan dan hanya ditaip di tapak itu."
+            },
             "aiProviders": {
                 "label": "Penggunaan AI",
                 "blurb": "Lihat model dan hadnya",
@@ -560,6 +565,7 @@
             "remoteComputers": "Boleh bertindak pada komputer pasukan anda",
             "trigger": "Sesiapa yang ada pautan boleh memulakannya",
             "createAgent": "Boleh menambah coworker ke ruang kerja anda",
+            "logins": "Boleh membuka akaun atas nama anda",
             "self": "Boleh menulis semula arahannya sendiri"
         }
     },

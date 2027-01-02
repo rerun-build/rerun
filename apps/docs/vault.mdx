@@ -24,6 +24,7 @@ The Vault lives on your workspace's machine. On Rerun Cloud, the entry stays dis
 | **MCP server** | A server of your own, by address or by command |
 | **Secret** | A key or a token your coworkers read as a variable |
 | **API** | An HTTPS API your coworkers call without a shell, with credentials they never see |
+| **Login** | The account a coworker [created on a site](#a-login-a-coworker-creates): its site, its email and a password no screen shows |
 
 The Vault opens on a column on the left, like the settings:
 
@@ -145,6 +146,22 @@ Click **Add API**. The entry opens: switch it on for the coworkers that should c
 A coworker holding the API calls it with its **API Request** tool: a method, a path under the address, and a body for `POST`, `PUT` and `PATCH`. Your machine adds the `Authorization` header to each request itself. The username, the password and the token are never a variable of the coworker, never in its prompt, and never in the chat: the step shows `Authorization: Basic ••••••`, and a value an API sends back is masked the same way. A request to another address or with a method you did not allow is refused before anything is sent. A redirect the API answers is shown, never followed, so the credentials never leave its address. A coworker on the [Read only](/agents/configure#presets) preset only gets `GET`. The address and its methods are shown in the entry; to change them, delete the entry and add it again. Your workspace's machine needs its latest update to keep an API.
 
 In the [mobile app](/iphone-app#what-you-can-do), **Add your own server or key** adds an API the same way.
+
+### A login a coworker creates
+
+A coworker that creates an account on a site, like a supplier's portal, can keep the login in the Vault and sign in again on its own in a later conversation or a routine. **Site accounts**, in its [capabilities](/agents/configure#capabilities), is on by default, for the Chief of Staff too: switch it off for a coworker that has no account to create.
+
+1. Ask the coworker to create the account, with the email to use.
+2. Its machine makes a random password, of 20 characters unless the site is stricter, saves it in a new **Login** entry used by this coworker alone, and types it in the form.
+3. Later, it finds the login by itself and signs in the same way. It keeps one login per site and email, and removes the one of a sign-up that failed, within a day.
+
+The password is never written in the conversation, in a step or in the instructions of the coworker, and is not a variable of its commands. Its machine types it only in a password field, on that site and its subdomains, over `https`. The entry shows the site and the email. No one can read the password there, an admin included: to sign in yourself, use the site's own password reset, then give the coworker the new one with [**Replace value**](#replace-a-secrets-value).
+
+Each login saved or removed is in the [audit log](/audit-log). Switch the entry on for another coworker to let it sign in too: it also needs **Site accounts**. With **Site accounts** off, a coworker neither creates a login nor uses one it already has. The person it works for needs the right to connect apps.
+
+<Warning>
+  A site that emails the password, or shows it on the page, puts it out of the Vault's reach. A coworker that drives its screen is told never to click **Show password**, but its machine cannot prevent it.
+</Warning>
 
 ### Add an MCP server
 

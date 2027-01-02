@@ -70,6 +70,7 @@
         "notSetUp": "{name} chưa được thiết lập.",
         "reconnect": "Kết nối lại",
         "changeCredentials": "Đổi thông tin đăng nhập",
+        "site": "Trang web",
         "replaceValue": "Thay giá trị",
         "replace": "Thay thế",
         "valueReplaced": "Đã thay giá trị",
@@ -106,7 +107,8 @@
         "title": "Thêm vào Vault",
         "mcp": "Máy chủ MCP",
         "secret": "Secret",
-        "api": "API"
+        "api": "API",
+        "login": "Đăng nhập"
     },
     "errors": {
         "changeFailed": "Không lưu được thay đổi"

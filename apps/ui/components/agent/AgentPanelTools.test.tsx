@@ -14,6 +14,8 @@ import { AgentPanelTools } from './AgentPanelTools'
 const mocks = vi.hoisted(() => ({
     read: vi.fn(),
     credits: true,
+    vault: true,
+    connectApps: true,
     can: true,
     toast: vi.fn(),
     updateAgentConfigAction: vi.fn(),
@@ -31,7 +33,7 @@ vi.mock('@/app/api/_actions/browser-sites.actions', () => ({ updateBrowserAllowe
 vi.mock('@/app/api/_actions/approver.actions', () => ({ setAgentApproverAction: mocks.setAgentApproverAction }))
 vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => mocks.can }))
 vi.mock('@/hooks/useBoxManageReason', () => ({ useAgentPermissionReason: () => 'not allowed' }))
-vi.mock('@/components/workspace/workspace-features', () => ({ useWorkspaceFeature: () => mocks.credits }))
+vi.mock('@/components/workspace/workspace-features', () => ({ useWorkspaceFeature: (feature: 'credits' | 'vault' | 'connectApps') => mocks[feature] }))
 vi.mock('sonner', () => ({ toast: { error: mocks.toast } }))
 vi.mock('next-intl', () => {
     const translators = new Map<string, unknown>()
@@ -80,6 +82,8 @@ beforeEach(() => {
     vi.useFakeTimers()
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
     mocks.credits = true
+    mocks.vault = true
+    mocks.connectApps = true
     mocks.can = true
     mocks.read.mockReset().mockResolvedValue(capabilities())
     mocks.toast.mockReset()
@@ -170,11 +174,28 @@ describe('the capabilities panel', () => {
         expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('freya', { tools: { shell: true }, readOnly: false })
     })
 
+    it('offers the accounts on sites on, and not at all to a client who may neither connect apps nor open the Vault', async () => {
+        mocks.read.mockResolvedValue(capabilities())
+        await open()
+        expect(switchOf('capabilities.logins.label')?.getAttribute('aria-checked')).toBe('true')
+        await click(switchOf('capabilities.logins.label'))
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('freya', { tools: { logins: false } })
+
+        mocks.vault = false
+        await open('odin')
+        expect(switchOf('capabilities.logins.label')).not.toBeNull()
+
+        mocks.connectApps = false
+        await open('thor')
+        expect(switchOf('capabilities.logins.label')).toBeNull()
+    })
+
     it('says nothing of the credits to a workspace without them', async () => {
         mocks.credits = false
         mocks.read.mockResolvedValue(capabilities({ paidDataAlwaysAllow: true }))
         await open()
         expect(switchOf('capabilities.paidData.label')).toBeNull()
+        expect(switchOf('capabilities.logins.label')).not.toBeNull()
         expect(host.textContent).toContain('capabilities.aiProvidersNoCredits.blurb')
         expect(preset()).toBe('full')
     })

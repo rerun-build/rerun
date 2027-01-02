@@ -70,6 +70,7 @@
         "notSetUp": "{name} ist noch nicht eingerichtet.",
         "reconnect": "Neu verbinden",
         "changeCredentials": "Zugangsdaten ändern",
+        "site": "Website",
         "replaceValue": "Wert ersetzen",
         "replace": "Ersetzen",
         "valueReplaced": "Wert ersetzt",
@@ -106,7 +107,8 @@
         "title": "Zum Vault hinzufügen",
         "mcp": "MCP-Server",
         "secret": "Secret",
-        "api": "API"
+        "api": "API",
+        "login": "Zugangsdaten"
     },
     "errors": {
         "changeFailed": "Die Änderung konnte nicht gespeichert werden"

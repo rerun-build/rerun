@@ -119,7 +119,9 @@
         "agentPanelSettings.rows.active": "Label of an on/off switch: the coworker is active.",
         "agentPanelSettings.rows.emptyInstructions": "Shown under the row « Instructions » when none are written yet: click to write them.",
         "agentPanelSettings.rows.noBackups": "Shown under « Backup models » when there is no backup model.",
-        "agentPanelSettings.rows.people": "Row that says who in the workspace can use the coworker."
+        "agentPanelSettings.rows.people": "Row that says who in the workspace can use the coworker.",
+        "agentPanelTools.capabilities.logins": "A capability of an AI coworker: it signs up on websites (supplier portals, online tools) and signs in again later. A \"login\" is the email and password of one account.",
+        "agentPanelTools.consequences.logins": "Warning under that capability while it is on: accounts on websites, not bank accounts."
     },
     "agentCard": {
         "destinations": {
@@ -536,6 +538,11 @@
                 "blurb": "Create them in a Box",
                 "help": "Lets the coworker create new coworkers in any Box of the workspace, with a name, a role and instructions. They get the capabilities this coworker has, except this one. Unless you asked for it, it asks for your approval first. Off by default."
             },
+            "logins": {
+                "label": "Site accounts",
+                "blurb": "Sign up and sign in again",
+                "help": "Lets the coworker create accounts on sites and keep their login in the Vault. The password stays out of the conversation and is typed only on that site."
+            },
             "aiProviders": {
                 "label": "AI usage",
                 "blurb": "See its model and limits",
@@ -681,6 +688,7 @@
             "remoteComputers": "Can act on your team's computers",
             "trigger": "Anyone with the link can start it",
             "createAgent": "Can add coworkers to your workspace",
+            "logins": "Can open accounts in your name",
             "self": "Can rewrite its own instructions"
         }
     },

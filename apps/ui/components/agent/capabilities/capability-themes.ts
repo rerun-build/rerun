@@ -4,7 +4,7 @@ type CapabilityThemeId = 'files' | 'web' | 'computer' | 'automation' | 'team' | 
 
 const THEMES: readonly { id: CapabilityThemeId; families: readonly string[] }[] = [
     { id: 'files', families: ['filesystem', 'shared', 'db', 'sharedDb'] },
-    { id: 'web', families: ['web', 'browser', 'hub', 'paidData'] },
+    { id: 'web', families: ['web', 'browser', 'logins', 'hub', 'paidData'] },
     { id: 'computer', families: ['shell', 'computer', 'remoteComputers'] },
     { id: 'automation', families: ['schedule', 'trigger'] },
     { id: 'team', families: ['callAgent', 'team', 'delegate', 'createAgent'] },
@@ -21,6 +21,7 @@ export const CAPABILITY_WEIGHTS = {
     remoteComputers: 'risky',
     trigger: 'risky',
     createAgent: 'risky',
+    logins: 'risky',
     self: 'risky',
 } as const satisfies Record<string, 'paid' | 'risky'>
 

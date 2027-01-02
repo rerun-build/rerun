@@ -415,6 +415,11 @@
                 "blurb": "Buat di dalam Box",
                 "help": "Coworker bisa membuat coworker baru di Box mana pun di workspace, dengan nama, peran, dan instruksi. Mereka mendapat kemampuan milik coworker ini, kecuali yang satu ini. Kecuali Anda memintanya, ia meminta persetujuan dulu. Nonaktif secara default."
             },
+            "logins": {
+                "label": "Akun di situs",
+                "blurb": "Mendaftar dan masuk lagi",
+                "help": "Coworker bisa membuat akun di situs dan menyimpan info masuknya di Vault. Kata sandi tidak muncul di percakapan dan hanya diketik di situs itu."
+            },
             "aiProviders": {
                 "label": "Pemakaian AI",
                 "blurb": "Lihat model dan batasnya",
@@ -560,6 +565,7 @@
             "remoteComputers": "Bisa bertindak di komputer tim Anda",
             "trigger": "Siapa pun yang punya link bisa memulainya",
             "createAgent": "Bisa menambah coworker ke workspace Anda",
+            "logins": "Bisa membuka akun atas nama Anda",
             "self": "Bisa menulis ulang instruksinya sendiri"
         }
     },

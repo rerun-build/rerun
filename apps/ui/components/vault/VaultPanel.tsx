@@ -412,7 +412,7 @@ function useVaultListItems({ listing, paid, iconOf, onOpen, onOpenPaid, running 
             appKey: entry.slug ?? entry.id,
             app: entry.name,
             account: entry.kind === 'service' ? vaultAccountLabel(entry) : undefined,
-            kindLabel: entry.kind === 'mcp' ? t('addPage.mcp') : entry.api ? t('addPage.api') : t('addPage.secret'),
+            kindLabel: entry.kind === 'mcp' ? t('addPage.mcp') : entry.api ? t('addPage.api') : entry.login ? (entry.label ?? t('addPage.login')) : t('addPage.secret'),
             icon: (size: 'xs' | 'sm' | 'md') => iconOf(entry, size),
             status: <VaultStatusBadge entry={entry} running={!!running[entry.id]} />,
             attention: entry.status !== 'active' || !!entry.health?.lostAt,

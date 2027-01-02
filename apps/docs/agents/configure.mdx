@@ -314,6 +314,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | Files & data | **Shared database** | `sharedDb` | The database shared by every coworker of the workspace |
 | Web & apps | **Web search** | `web` | Search the web, fetch pages, download files |
 | Web & apps | **Browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, fill in their forms, run the [tasks you showed it](#show-it-a-task), take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
+| Web & apps | **Site accounts** | `logins` | Create accounts on sites and sign in to them again, in any conversation: it keeps each login in the [Vault](/vault#a-login-a-coworker-creates) and types the password only on that site. It needs **Browser** and its screen |
 | Web & apps | **Apps & publishing** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
 | Web & apps | **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
 | Computers | **Commands** | `shell` | Run bash commands in its folder, behind a denylist of destructive commands |
@@ -360,7 +361,7 @@ Ask the coworker what it may do and it reads back its capabilities as they stand
 
 **Read only** is held by the coworker's machine, not by its instructions:
 
-- **Commands**, **Its computer**, **Linked computers**, **Shared database**, **Schedules**, **Webhooks**, **Teamwork**, **New coworkers**, **Helpers**, **Leads, data & media**, **Apps & publishing**, **Sound** and **Self-improvement** are off, and stay off even if a switch says otherwise.
+- **Commands**, **Its computer**, **Linked computers**, **Shared database**, **Schedules**, **Webhooks**, **Teamwork**, **New coworkers**, **Site accounts**, **Helpers**, **Leads, data & media**, **Apps & publishing**, **Sound** and **Self-improvement** are off, and stay off even if a switch says otherwise.
 - **Files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
 - Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
 - Turning on one of the capabilities it turns off leaves **Read only**: the others stay off until you switch them on.

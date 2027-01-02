@@ -70,6 +70,7 @@
         "notSetUp": "{name}: brak konfiguracji.",
         "reconnect": "Połącz ponownie",
         "changeCredentials": "Zmień dane logowania",
+        "site": "Strona",
         "replaceValue": "Zastąp wartość",
         "replace": "Zastąp",
         "valueReplaced": "Zastąpiono wartość",
@@ -106,7 +107,8 @@
         "title": "Dodaj do Vault",
         "mcp": "Serwer MCP",
         "secret": "Sekret",
-        "api": "API"
+        "api": "API",
+        "login": "Dane logowania"
     },
     "errors": {
         "changeFailed": "Nie udało się zapisać zmiany"

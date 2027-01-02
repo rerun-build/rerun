@@ -26,12 +26,16 @@ const SELF_IMPROVEMENT_SETTINGS = ENGINE_SELF_IMPROVEMENT_KEYS.filter(key => key
 export function useCapabilityList(agentId: string, data: AgentCapabilities, { pending, save }: Pick<CapabilitiesState, 'pending' | 'save'>): CapabilitiesProps {
     const t = useTranslations('agent.agentPanelTools')
     const credits = useWorkspaceFeature('credits')
+    const vault = useWorkspaceFeature('vault')
+    const connectApps = useWorkspaceFeature('connectApps')
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     const refusal = useAgentPermissionReason('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : refusal
     const lockedBy = capabilityLockedBy(agentId)
     const { config, supports, approverChoices } = data
-    const families = data.families.filter(({ family }) => credits || family !== 'paidData')
+    // The engine keeps the logins for whoever may connect apps, which either of these features opens.
+    const closed = [...(credits ? [] : ['paidData']), ...(vault || connectApps ? [] : ['logins'])]
+    const families = data.families.filter(({ family }) => !closed.includes(family))
 
     const textOf = ({ family, description }: EngineToolFamily): Pick<Capability, 'icon' | 'label' | 'blurb' | 'help'> => {
         if (!isCapabilityFamily(family)) return { icon: WrenchIcon, label: capitalize(family), blurb: description, help: description }

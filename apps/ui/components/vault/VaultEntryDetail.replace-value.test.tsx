@@ -109,6 +109,14 @@ describe('Replace value of a secret (RER-1640)', () => {
         expect(onChanged).not.toHaveBeenCalled()
     })
 
+    it('shows where a login made by a coworker works and its email, and takes a new password', async () => {
+        await render({ ...SECRET, name: 'Portal', label: 'ops@acme.test', login: { site: 'portal.test', passwordVar: 'LOGIN_PORTAL_TEST_PASSWORD' }, envKeys: ['LOGIN_PORTAL_TEST_PASSWORD'] } as VaultEntryView)
+        expect(container.textContent).toContain('portal.test')
+        expect(container.textContent).toContain('ops@acme.test')
+        await act(async () => button('Replace value')!.click())
+        expect(field('LOGIN_PORTAL_TEST_PASSWORD')!.type).toBe('password')
+    })
+
     it('names no field of a secret that holds a single variable: its chip already does', async () => {
         await render({ ...SECRET, envKeys: ['WP_PASSWORD'] })
         await act(async () => button('Replace value')!.click())
