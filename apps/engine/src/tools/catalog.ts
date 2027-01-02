@@ -19,6 +19,7 @@ import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
 import { pageFieldTools } from './builtin/page-fields.js'
+import { loginTools } from './builtin/logins.js'
 import { visionTools } from './builtin/vision.js'
 import { computerTools } from './builtin/computer.js'
 import { notifyTools } from './builtin/notify.js'
@@ -70,6 +71,7 @@ const FAMILIES: FamilyDef[] = [
     { family: 'createAgent', description: 'Create new coworkers in a Box of the workspace, with the capabilities it has itself, after asking a person when nobody asked for them.', build: createAgentTools, enabled: c => c.tools.createAgent, onDemand: true },
     { family: 'aiProviders', description: 'See which AI provider and model it runs on, the other providers connected to the workspace and what is left on each, and switch its own model when the user asks in the chat.', build: aiStatusTools, enabled: c => c.tools.aiProviders, onDemand: true },
     { family: 'browser', description: 'Navigate JavaScript-heavy or bot-protected pages with a real Chromium browser, capture screenshots, read the fields of a form and fill it in by their names, and hand the browser to the user for a sign-in or a captcha.', build: ctx => ({ ...browserTools(ctx), ...(desktopEnabled() ? { ...requestTakeoverTool(ctx), ...pageFieldTools(ctx).tools } : {}) }), enabled: c => c.tools.browser, onDemand: true },
+    { family: 'logins', description: 'Create accounts on sites and sign in to them again: the login is saved in the workspace Vault, its password made by the engine and never shown.', build: loginTools, enabled: c => c.tools.logins, hidden: () => !desktopEnabled(), onDemand: true },
     { family: 'vision', description: 'Analyze workspace images with the coworker multimodal model.', build: visionTools, enabled: c => c.tools.vision, onDemand: true },
     { family: 'computer', description: 'See and drive its own computer screen: take screenshots, click, type and scroll in the browser, the file manager and the terminal, while the user watches.', build: ctx => computerTools(ctx).tools, enabled: c => c.tools.computer, hidden: () => !desktopEnabled() },
     { family: 'remoteComputers', description: 'Run commands on the computers people linked to the workspace from the desktop app, each one with their approval.', build: remoteComputerTools, enabled: c => c.tools.remoteComputers, hidden: () => !remoteComputersEnabled() },

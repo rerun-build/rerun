@@ -94,7 +94,9 @@ describe('buildTools', () => {
         // A family this build does not ship (paid data, in the open source one) has nothing to drop.
         for (const key of TOOL_KEYS.filter(key => familyTools[key])) {
             const names = await namesOf(ctxWith({ tools: { ...allOn, [key]: false } }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
-            expect(all.filter(name => !names.includes(name)).sort(), key).toEqual([...familyTools[key]].sort())
+            // A login is typed in the coworker's own browser: it goes with it.
+            const gone = key === 'browser' ? [...familyTools.browser!, ...familyTools.logins!] : familyTools[key]!
+            expect(all.filter(name => !names.includes(name)).sort(), key).toEqual([...gone].sort())
         }
     })
 
@@ -103,6 +105,17 @@ describe('buildTools', () => {
         const foreman = await namesOf(ctxWith({ kind: 'foreman', tools: { createAgent: true } }))
         expect(foreman).not.toContain('create_agent')
         expect(foreman).not.toContain('list_spaces')
+    })
+
+    it('lets a coworker keep logins, one switched off, a role without the Vault and a machine without a screen aside', async () => {
+        const logins = (names: string[]) => names.filter(name => name.startsWith('login_'))
+        expect(logins(await namesOf(ctxWith()))).toEqual(['login_create', 'login_discard'])
+        expect(logins(await namesOf(ctxWith({ kind: 'foreman' })))).toEqual(['login_create', 'login_discard'])
+        expect(logins(await namesOf(ctxWith({ tools: { logins: false } })))).toEqual([])
+        expect(logins(await namesOf(ctxWith({ readOnly: true })))).toEqual([])
+        expect(logins(await namesOf(ctxWith({}, { permissions: new Set(['coworkers.use']) })))).toEqual([])
+        state.desktop = false
+        expect(logins(await namesOf(ctxWith()))).toEqual([])
     })
 
     it('gives a read-only coworker its reading tools and nothing that writes or acts, whatever its switches say', async () => {

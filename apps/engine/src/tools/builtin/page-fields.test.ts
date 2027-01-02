@@ -143,9 +143,15 @@ describe('browser_fill', () => {
         expect(browser.steps).toHaveLength(1)
     })
 
-    it('types the password of a login on its own site only', async () => {
+    it('types the password of a login on its own site only, while the coworker may use its logins', async () => {
         state.vaultItems = [portalLogin('s3cret-of-portal')]
         const step = { action: 'fill', name: 'Password', secret: '${LOGIN_PORTAL_TEST_PASSWORD}' }
+        built.release()
+        use({ tools: { ...defaultTools(), logins: false } })
+        expect(await fill(step)).toMatchObject({ status: 'refused', reason: expect.stringContaining('capability is off') })
+        expect(browser.steps).toEqual([])
+        built.release()
+        use({ tools: defaultTools() })
         await fill(step)
         expect(browser.steps).toEqual([{ kind: 'secret', target: 'Password', value: 's3cret-of-portal', onlyAt: 'portal.test' }])
         state.vaultItems = [portalLogin('')]

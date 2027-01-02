@@ -88,6 +88,7 @@ export function delegateTools(ctx: RunContext, routes: readonly ModelRoute[] = [
                     config.tools.schedule = false
                     config.tools.callAgent = false
                     config.tools.createAgent = false
+                    config.tools.logins = false
                     config.tools.notify = false
                     if (!config.paidDataAlwaysAllow) config.tools.paidData = false
                     config.selfImprovement.enabled = false

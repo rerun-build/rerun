@@ -29,6 +29,8 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     browser_navigate: 'globe',
     browser_read_fields: 'list',
     browser_fill: 'pencil',
+    login_create: 'lock',
+    login_discard: 'trash',
     task_run: 'pencil',
     task_shown: 'eye',
     computer: 'monitor',

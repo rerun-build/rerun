@@ -34,7 +34,7 @@ import { mcpSignInTool } from './hitl.js'
 import { findComputer, unknownComputer } from './remote-common.js'
 import { askForMcpLaunch, mcpServerWaitsForYes, reachesLinkedComputers } from '../../remote/mcp-launch.js'
 import { listComputerViews } from '../../remote/registry.js'
-import { recordAuditEvent } from '../../db/repos/audit.js'
+import { auditByCoworker } from '../coworker-audit.js'
 
 const run = promisify(execFile)
 
@@ -61,10 +61,7 @@ export function selfTools(ctx: RunContext): ToolSet {
             execute: async ({ soul, reason }) => {
                 await writeFile(soulPath(id), `${soul.trim()}\n`, 'utf8')
                 await reloadAgent(id)
-                const name = ctx.agent.config.displayName?.trim() || ctx.agent.config.name
-                await recordAuditEvent({ action: 'soulChanged', actor: { kind: 'coworker', id, name }, target: name, source: 'run' }).catch(err =>
-                    ctx.logger.warn({ err }, 'soul change not written to the audit log')
-                )
+                await auditByCoworker(ctx, 'soulChanged')
                 return `Soul updated (${reason}). It takes effect from your next message onward.`
             },
         })

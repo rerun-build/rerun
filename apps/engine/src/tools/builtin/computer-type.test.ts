@@ -58,7 +58,7 @@ describe('computer', () => {
 
     it('never types the password of a login, whatever the text beside it, and points to browser_fill', async () => {
         state.vaultItems = [portalLogin('s3cret-of-portal')]
-        const built = build(ctxWith('a1'))
+        const built = build(ctxWith('a1', { logins: true }))
         expect(await settled(act(built, { action: 'type', secret: 'LOGIN_PORTAL_TEST_PASSWORD' }))).toEqual({ status: 'refused', reason: expect.stringMatching(/portal\.test.*browser_fill/) })
         expect(await settled(act(built, { action: 'type', text: 'hello', secret: '${LOGIN_PORTAL_TEST_PASSWORD}' }))).toMatchObject({ status: 'refused', reason: expect.stringContaining('text or secret, not both') })
         expect(state.calls).toEqual([])

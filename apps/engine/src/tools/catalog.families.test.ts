@@ -46,7 +46,7 @@ describe('toolCatalog', () => {
     // Measured on a month of tool calls (RER-616): fewer than one run in ten uses one of these.
     it('marks on demand the families few runs use, and no other', () => {
         const onDemand = [...TOOL_KEYS, 'self' as const].filter(family => onDemandFamilyNote(family) !== null)
-        expect(onDemand.sort()).toEqual(['aiProviders', 'browser', 'createAgent', 'delegate', 'hub', 'meetings', 'notify', 'paidData', 'schedule', 'self', 'trigger', 'vision'])
+        expect(onDemand.sort()).toEqual(['aiProviders', 'browser', 'createAgent', 'delegate', 'hub', 'logins', 'meetings', 'notify', 'paidData', 'schedule', 'self', 'trigger', 'vision'])
         expect(onDemandFamilyNote('schedule')).toBe(toolCatalog().find(f => f.family === 'schedule')?.description)
     })
 
@@ -88,6 +88,7 @@ describe('toolCatalog', () => {
         expect(toolCatalog().find(f => f.family === 'browser')?.tools.map(t => t.name)).toContain('request_takeover')
         state.desktop = false
         expect(toolCatalog().map(f => f.family)).not.toContain('computer')
+        expect(toolCatalog().map(f => f.family)).not.toContain('logins')
         expect(toolCatalog().find(f => f.family === 'browser')?.tools.map(t => t.name)).not.toContain('request_takeover')
         expect(agentToolCatalog(agentConfigSchema.parse({ name: 'x' })).map(f => f.family)).not.toContain('computer')
     })
@@ -105,7 +106,7 @@ describe('agentToolCatalog', () => {
     it('shows a read-only agent as its runs hold it: the families it turns off off, its file tools reading only', () => {
         const catalog = agentToolCatalog(agentConfigSchema.parse({ name: 'x', readOnly: true }))
         const family = (name: string) => catalog.find(f => f.family === name)
-        for (const name of ['shell', 'schedule', 'trigger', 'delegate', 'callAgent', 'createAgent', 'self']) expect(family(name)?.enabled, name).toBe(false)
+        for (const name of ['shell', 'schedule', 'trigger', 'delegate', 'callAgent', 'createAgent', 'logins', 'self']) expect(family(name)?.enabled, name).toBe(false)
         expect(family('filesystem')?.enabled).toBe(true)
         expect(family('filesystem')?.tools.map(t => t.name)).toEqual(['fs_read', 'fs_list', 'fs_search'])
         expect(family('web')?.tools.map(t => t.name)).toEqual(['web_fetch', 'web_search'])

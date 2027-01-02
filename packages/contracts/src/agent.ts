@@ -52,6 +52,7 @@ export const toolsSchema = z.object({
     team: z.boolean().default(true),
     // Off until a person switches it on: a coworker that creates coworkers adds to the team and the plan.
     createAgent: z.boolean().default(false),
+    logins: z.boolean().default(true),
     aiProviders: z.boolean().default(true),
     browser: z.boolean().default(true),
     vision: z.boolean().default(true),
@@ -94,7 +95,7 @@ export const SELF_IMPROVEMENT_KEYS = Object.keys(selfImprovementSchema.shape) as
 
 // The capabilities an agent in `readOnly` never has, whatever its switches say: what runs commands,
 // acts outside or writes beyond its own notes. `self` is `selfImprovement.enabled`.
-export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'delegate', 'paidData', 'hub', 'meetings', 'sound', 'self']
+export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'logins', 'delegate', 'paidData', 'hub', 'meetings', 'sound', 'self']
 
 export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter', 'opencode', 'custom', 'grok', 'antigravity', 'kimi', 'azure', 'microsoft'])
 export type Provider = z.infer<typeof providerSchema>

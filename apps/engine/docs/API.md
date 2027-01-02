@@ -2791,6 +2791,12 @@ A `secret` may carry `api` (only when `GET /health` lists `vault.api`): `{ "base
 `{ "scheme": "bearer", "tokenVar": "…" }` or `{ "scheme": "none" }`. The variables `auth` names never
 reach a coworker's shell, its prompt nor an archive: the coworkers the item is attached to call the API
 with `api_request`, which adds the `Authorization` header itself. An older engine drops `api`.
+
+A `secret` the agent made with `login_create` carries `login`: `{ "site": "portal.com", "passwordVar":
+"LOGIN_PORTAL_COM_PASSWORD" }`, with the email in `label`. The engine writes it, `PATCH` never changes it. Its
+password is no variable of the shell: `browser_fill` types it, on that site and its subdomains over https.
+A new password goes through `PATCH /vault/:id/env` like the value of any secret.
+
 Statuses: `active`, `needs_auth`, `needs_config`.
 
 `label` tells an account from the other ones of its app: the ordinal given to an extra account
