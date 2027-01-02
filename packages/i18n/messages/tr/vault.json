@@ -70,6 +70,7 @@
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
         "changeCredentials": "Kimlik bilgilerini değiştir",
+        "site": "Site",
         "replaceValue": "Değeri değiştir",
         "replace": "Değiştir",
         "valueReplaced": "Değer değiştirildi",
@@ -106,7 +107,8 @@
         "title": "Vault'a ekle",
         "mcp": "MCP sunucusu",
         "secret": "Gizli anahtar",
-        "api": "API"
+        "api": "API",
+        "login": "Giriş bilgisi"
     },
     "errors": {
         "changeFailed": "Değişiklik kaydedilemedi"

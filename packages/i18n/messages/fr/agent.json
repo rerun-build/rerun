@@ -415,6 +415,11 @@
                 "blurb": "Les créer dans une Box",
                 "help": "Permet au coworker de créer de nouveaux coworkers dans n'importe quelle Box du workspace, avec un nom, un rôle et des instructions. Ils reçoivent les capacités de ce coworker, sauf celle-ci. Sauf si vous l'avez demandé, il demande d'abord votre validation. Désactivé par défaut."
             },
+            "logins": {
+                "label": "Comptes sur des sites",
+                "blurb": "S'inscrire et se reconnecter",
+                "help": "Permet au coworker de créer des comptes sur des sites et de garder leurs identifiants dans le Vault. Le mot de passe reste hors de la conversation et n'est saisi que sur ce site."
+            },
             "aiProviders": {
                 "label": "Utilisation de l'IA",
                 "blurb": "Voir son modèle et ses limites",
@@ -560,6 +565,7 @@
             "remoteComputers": "Peut agir sur les ordinateurs de l'équipe",
             "trigger": "Toute personne ayant le lien peut le lancer",
             "createAgent": "Peut ajouter des coworkers à votre workspace",
+            "logins": "Peut ouvrir des comptes en votre nom",
             "self": "Peut réécrire ses propres instructions"
         }
     },

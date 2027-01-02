@@ -1,4 +1,4 @@
-import { ActivityIcon, AudioWaveformIcon, BellIcon, BlocksIcon, BrainIcon, CalendarClockIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, EyeIcon, FolderIcon, GaugeIcon, GlobeIcon, ImageIcon, LayersIcon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WorkflowIcon } from '@/lib/icons'
+import { ActivityIcon, AudioWaveformIcon, BellIcon, BlocksIcon, BrainIcon, CalendarClockIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, EyeIcon, FolderIcon, GaugeIcon, GlobeIcon, ImageIcon, KeyIcon, LayersIcon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WorkflowIcon } from '@/lib/icons'
 
 // The families the app has a name, a text and an icon for. One a newer engine adds shows its own words.
 export const CAPABILITY_ICONS = {
@@ -8,6 +8,7 @@ export const CAPABILITY_ICONS = {
     sharedDb: DatabaseIcon,
     web: GlobeIcon,
     browser: CompassIcon,
+    logins: KeyIcon,
     hub: BlocksIcon,
     paidData: CoinsIcon,
     shell: TerminalIcon,

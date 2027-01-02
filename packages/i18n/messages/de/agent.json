@@ -415,6 +415,11 @@
                 "blurb": "In einer Box erstellen",
                 "help": "Erlaubt dem Coworker, neue Coworker in jeder Box des Workspace zu erstellen, mit Namen, Rolle und Anweisungen. Sie erhalten die Fähigkeiten dieses Coworkers, außer dieser. Wenn du es nicht selbst verlangt hast, fragt er zuerst nach deiner Freigabe. Standardmäßig aus."
             },
+            "logins": {
+                "label": "Konten auf Websites",
+                "blurb": "Registrieren, wieder anmelden",
+                "help": "Erlaubt dem Coworker, Konten auf Websites zu erstellen und die Zugangsdaten im Vault aufzubewahren. Das Passwort bleibt aus der Unterhaltung heraus und wird nur auf dieser Website eingegeben."
+            },
             "aiProviders": {
                 "label": "KI-Nutzung",
                 "blurb": "Eigenes Modell und Limits sehen",
@@ -560,6 +565,7 @@
             "remoteComputers": "Kann auf den Computern deines Teams handeln",
             "trigger": "Jeder mit dem Link kann ihn starten",
             "createAgent": "Kann Coworker zu deinem Workspace hinzufügen",
+            "logins": "Kann Konten in deinem Namen eröffnen",
             "self": "Kann seine eigenen Anweisungen umschreiben"
         }
     },

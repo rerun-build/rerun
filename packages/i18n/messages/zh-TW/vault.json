@@ -70,6 +70,7 @@
         "notSetUp": "{name} 尚未設定。",
         "reconnect": "重新連線",
         "changeCredentials": "變更憑證",
+        "site": "網站",
         "replaceValue": "取代值",
         "replace": "取代",
         "valueReplaced": "值已取代",
@@ -106,7 +107,8 @@
         "title": "新增到 Vault",
         "mcp": "MCP 伺服器",
         "secret": "密鑰",
-        "api": "API"
+        "api": "API",
+        "login": "登入資訊"
     },
     "errors": {
         "changeFailed": "無法儲存變更"

@@ -70,6 +70,7 @@
         "notSetUp": "{name} nu este încă configurat.",
         "reconnect": "Reconectați",
         "changeCredentials": "Schimbați datele de autentificare",
+        "site": "Site",
         "replaceValue": "Înlocuiți valoarea",
         "replace": "Înlocuiți",
         "valueReplaced": "Valoare înlocuită",
@@ -106,7 +107,8 @@
         "title": "Adăugați în Vault",
         "mcp": "Server MCP",
         "secret": "Secret",
-        "api": "API"
+        "api": "API",
+        "login": "Date de conectare"
     },
     "errors": {
         "changeFailed": "Modificarea nu a putut fi salvată"

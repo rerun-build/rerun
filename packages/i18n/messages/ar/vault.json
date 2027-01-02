@@ -70,6 +70,7 @@
         "notSetUp": "{name} غير مُعَد بعد.",
         "reconnect": "إعادة الربط",
         "changeCredentials": "تغيير بيانات الاعتماد",
+        "site": "الموقع",
         "replaceValue": "استبدال القيمة",
         "replace": "استبدال",
         "valueReplaced": "تم استبدال القيمة",
@@ -106,7 +107,8 @@
         "title": "الإضافة إلى Vault",
         "mcp": "خادم MCP",
         "secret": "سر",
-        "api": "API"
+        "api": "API",
+        "login": "بيانات دخول"
     },
     "errors": {
         "changeFailed": "تعذر حفظ التغيير"

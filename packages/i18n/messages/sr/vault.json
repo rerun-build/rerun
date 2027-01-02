@@ -70,6 +70,7 @@
         "notSetUp": "{name} још није подешено.",
         "reconnect": "Повежи поново",
         "changeCredentials": "Промени приступне податке",
+        "site": "Сајт",
         "replaceValue": "Замени вредност",
         "replace": "Замени",
         "valueReplaced": "Вредност је замењена",
@@ -106,7 +107,8 @@
         "title": "Додај у Vault",
         "mcp": "MCP сервер",
         "secret": "Тајни податак",
-        "api": "API"
+        "api": "API",
+        "login": "Подаци за пријаву"
     },
     "errors": {
         "changeFailed": "Чување измене није успело"

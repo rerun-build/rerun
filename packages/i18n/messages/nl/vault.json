@@ -70,6 +70,7 @@
         "notSetUp": "{name} is nog niet ingesteld.",
         "reconnect": "Opnieuw verbinden",
         "changeCredentials": "Inloggegevens wijzigen",
+        "site": "Site",
         "replaceValue": "Waarde vervangen",
         "replace": "Vervangen",
         "valueReplaced": "Waarde vervangen",
@@ -106,7 +107,8 @@
         "title": "Toevoegen aan de Vault",
         "mcp": "MCP-server",
         "secret": "Secret",
-        "api": "API"
+        "api": "API",
+        "login": "Inloggegevens"
     },
     "errors": {
         "changeFailed": "Kan de wijziging niet opslaan"

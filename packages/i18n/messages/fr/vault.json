@@ -70,6 +70,7 @@
         "notSetUp": "{name} n'est pas encore configurée.",
         "reconnect": "Reconnecter",
         "changeCredentials": "Modifier les identifiants",
+        "site": "Site",
         "replaceValue": "Remplacer la valeur",
         "replace": "Remplacer",
         "valueReplaced": "Valeur remplacée",
@@ -106,7 +107,8 @@
         "title": "Ajouter au Vault",
         "mcp": "Serveur MCP",
         "secret": "Secret",
-        "api": "API"
+        "api": "API",
+        "login": "Identifiant"
     },
     "errors": {
         "changeFailed": "La modification n'a pas pu être enregistrée"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { coworkerFaces, matchesVaultQuery, usedBySummary, vaultGroupOf, type UsedByText } from './vault-text'
+import { coworkerFaces, customEntryDetail, matchesVaultQuery, usedBySummary, vaultGroupOf, type UsedByText } from './vault-text'
 
 const text: UsedByText = {
     everyone: 'Every coworker',
@@ -47,12 +47,23 @@ describe('vaultGroupOf', () => {
     })
 })
 
+describe('customEntryDetail', () => {
+    it('says which account a login opens, and where, rather than its variable', () => {
+        expect(customEntryDetail({ label: 'ops@acme.test', login: { site: 'portal.test', passwordVar: 'LOGIN_PORTAL_TEST_PASSWORD' }, envKeys: ['LOGIN_PORTAL_TEST_PASSWORD'] })).toBe('ops@acme.test · portal.test')
+        expect(customEntryDetail({ envKeys: ['A', 'B'] })).toBe('A, B')
+    })
+})
+
 describe('matchesVaultQuery', () => {
     const entry = { name: 'Gmail', label: 'support@acme.test', slug: 'gmail', envKeys: ['GMAIL_TOKEN'], coworkers: [coworker('Alice')] }
 
     it('finds an entry by its name, account, app, variable or coworker, whatever the case', () => {
         for (const query of ['gmail', 'SUPPORT@', 'gmail_token', 'alice', '  ']) expect(matchesVaultQuery(entry, query)).toBe(true)
         expect(matchesVaultQuery(entry, 'notion')).toBe(false)
+    })
+
+    it('finds a login by its site', () => {
+        expect(matchesVaultQuery({ ...entry, login: { site: 'portal.test', passwordVar: 'LOGIN_PORTAL_TEST_PASSWORD' } }, 'portal.t')).toBe(true)
     })
 
     it('finds an account by the name it was given', () => {

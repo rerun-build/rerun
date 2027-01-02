@@ -70,6 +70,7 @@
         "notSetUp": "{name} עדיין לא הוגדר.",
         "reconnect": "להתחבר מחדש",
         "changeCredentials": "שינוי פרטי ההתחברות",
+        "site": "אתר",
         "replaceValue": "להחליף ערך",
         "replace": "להחליף",
         "valueReplaced": "הערך הוחלף",
@@ -106,7 +107,8 @@
         "title": "להוסיף ל-Vault",
         "mcp": "שרת MCP",
         "secret": "סוד",
-        "api": "API"
+        "api": "API",
+        "login": "פרטי התחברות"
     },
     "errors": {
         "changeFailed": "לא ניתן היה לשמור את השינוי"

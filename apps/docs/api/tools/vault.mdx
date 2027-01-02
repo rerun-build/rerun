@@ -28,9 +28,9 @@ Each entry carries:
 | --- | --- |
 | `id` | The entry's id |
 | `name` | The app, server or secret name |
-| `kind` | `service` for an app of the library, `mcp` for an MCP server, `secret` for a secret |
+| `kind` | `service` for an app of the library, `mcp` for an MCP server, `secret` for a secret, an API or a [login a coworker created](/vault#a-login-a-coworker-creates) |
 | `slug` | The library slug, for an app |
-| `account` | Which account it is: the name a member gave it in the Vault, else what its sign-in reported (an email, a workspace name) or `Gmail 2` for a second account |
+| `account` | Which account it is: the name a member gave it in the Vault, else what its sign-in reported (an email, a workspace name) or `Gmail 2` for a second account. On a login, its email |
 | `status` | `active`, `needs_auth` (waiting for a sign-in) or `needs_config` (waiting for a credential) |
 | `askBeforeWriting` | On an app or an MCP server: whether its coworkers ask before what they write through it ([Ask before posting](/vault#ask-before-posting)). Absent on a secret |
 | `sharedWithAll` | `true` when every coworker gets it, including the ones added later |

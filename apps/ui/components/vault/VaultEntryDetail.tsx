@@ -42,6 +42,7 @@ import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } fro
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
 import { VaultApiGroup } from './VaultApiGroup'
+import { VaultLoginGroup } from './VaultLoginGroup'
 import { customEntryDetail } from './vault-text'
 import { VaultApprovalGroup } from './VaultApprovalGroup'
 import { VaultEntryDriveAccess } from './VaultDriveAccess'
@@ -117,6 +118,7 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             <VaultEntryDriveAccess entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
             {entry.api && <VaultApiGroup api={entry.api} />}
+            {entry.login && <VaultLoginGroup login={entry.login} />}
             {entry.envKeys.length > 0 && !entry.api && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
         </VaultAppDetail>
     )
