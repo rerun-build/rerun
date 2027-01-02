@@ -14,7 +14,7 @@ import { deleteAgentIndex, insertAgentIndex } from '../db/repos/agents.js'
 import { indexMemory } from '../db/repos/memories.js'
 import { embedText } from '../memory/embed.js'
 import { listMemoryFiles } from '../memory/files.js'
-import { clearScheduleModel, listSchedules, markFired, switchOffSchedulesIn } from '../schedules/loader.js'
+import { clearScheduleModel, listSchedules, skipOccurrence, switchOffSchedulesIn } from '../schedules/loader.js'
 import { clearTriggerModel, deleteTrigger, listTriggers, rotateTriggerToken, setTriggerEnabled } from '../triggers/loader.js'
 import { agentConfigSchema, type AgentConfig, type AgentKeepOff } from './types.js'
 import { activateAutomations } from './automations.js'
@@ -231,11 +231,11 @@ export async function reindexMemories(id: string): Promise<number> {
     return indexed
 }
 
-// A copied schedule brings its `lastRunAt` with it, which the scheduler reads as its cron
-// baseline: left alone, every schedule the source ever ran is already overdue the moment the copy
-// lands and fires within a tick. Marking them as just fired keeps them enabled as captured and
-// moves the first run to the next time they are genuinely due. A one-shot whose moment has passed
-// is retired the same way, rather than firing once on arrival.
+// A copied schedule brings its `lastRunAt` with it, which the scheduler counts its cron from: left
+// alone, every schedule the source ever ran is already overdue the moment the copy lands and fires
+// within a tick. Counting them from now keeps them enabled as captured and moves the first run to the
+// next time they are genuinely due. A one-shot whose moment has passed is retired the same way, rather
+// than firing once on arrival.
 //
 // `clearModel` is what separates an import from a duplication. A schedule names a connection and a
 // model of its own; an archive's belong to the box its author ran on, so they go, for every
@@ -249,7 +249,7 @@ export async function rebaselineSchedules(id: string, clearModel: boolean): Prom
         // copy carrying one starts nothing on its own account.
         if (!schedule.cron && !schedule.runAt) continue
         slugs.push(schedule.slug)
-        await markFired(id, schedule.slug, nowIso()).catch(err => logger.warn({ agentId: id, schedule: schedule.slug, err }, 'schedule rebaseline failed'))
+        await skipOccurrence(id, schedule.slug, nowIso(), { forgetLastRun: true }).catch(err => logger.warn({ agentId: id, schedule: schedule.slug, err }, 'schedule rebaseline failed'))
     }
     return slugs
 }

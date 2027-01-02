@@ -29,6 +29,7 @@ vi.mock('../checkins/run.js', () => ({
     PROMISE_DAILY_CAP: 3,
     promisesInLastDay: async () => 0,
     checkinInFlight: () => false,
+    checkinsOn: async () => true,
     refuseLatchedCheckin: async () => {},
     startCheckin: async (reason: string, schedule?: { slug: string }) => {
         state.checkins.push({ reason, slug: schedule?.slug })
@@ -53,7 +54,8 @@ vi.mock('../schedules/loader.js', () => ({
     markFired: state.markFired,
     deleteFiredOneOff: async () => true,
 }))
-vi.mock('../schedules/cron.js', () => ({
+vi.mock('../schedules/cron.js', async importOriginal => ({
+    countedSince: (await importOriginal<typeof import('../schedules/cron.js')>()).countedSince,
     isDue: (schedule: { slug: string; lastRunAt: string | null }) => state.due.has(schedule.slug) && schedule.lastRunAt === null,
 }))
 vi.mock('../schedules/script-run.js', async () => {
@@ -106,7 +108,7 @@ const { logger } = await import('../lib/logger.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function schedule(slug: string, extra: Partial<Schedule> = {}): Schedule {
-    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
+    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, countsFrom: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
 }
 
 const flush = async () => {

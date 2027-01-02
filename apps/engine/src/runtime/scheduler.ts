@@ -3,11 +3,11 @@ import { automationModel } from '../agents/availability.js'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
 import { boxBrand, boxHasChiefOfStaff, boxHasRoutines, refreshBrand } from '../brand/brand.js'
-import { deleteFiredOneOff, listSchedules, markFired, readSchedule, setScheduleEnabled, type Schedule } from '../schedules/loader.js'
+import { deleteFiredOneOff, listSchedules, markFired, readSchedule, setScheduleEnabled, skipOccurrence, type Schedule } from '../schedules/loader.js'
 import { buildScheduledRunMessage } from '../schedules/message.js'
 import { fireScript, routinesAllowed, runsWithoutLimit } from '../schedules/script-run.js'
 import { SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
-import { dueAt, isDue } from '../schedules/cron.js'
+import { countedSince, dueAt, isDue } from '../schedules/cron.js'
 import { sweepHealthDataIfDue } from '../health-data/store.js'
 import { sweepMemoriesIfDue } from '../memory/maintenance.js'
 import { maintainBrainIfDue } from '../brain/maintenance.js'
@@ -27,10 +27,10 @@ import type { ModelOverride } from '../agents/providers.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { newId, nowIso } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
-import { PROMISE_DAILY_CAP, checkinInFlight, promisesInLastDay, refuseLatchedCheckin, startCheckin } from '../checkins/run.js'
+import { PROMISE_DAILY_CAP, checkinInFlight, checkinsOn, promisesInLastDay, refuseLatchedCheckin, startCheckin } from '../checkins/run.js'
 import { announcePendingCheckins } from '../checkins/settle.js'
 import { runPulseIfDue } from '../checkins/pulse.js'
-import { agentDisabled, checkinBusy, conversationInUse, coworkerBusy, HttpError, promiseCapReached, screenBusy } from '../lib/errors.js'
+import { agentDisabled, checkinBusy, checkinsDisabled, conversationInUse, coworkerBusy, HttpError, promiseCapReached, screenBusy } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 
 const TICK_MS = 30_000
@@ -152,11 +152,22 @@ async function startScheduledRun(agent: LoadedAgent, schedule: Schedule, overrid
 // place without ever reading what was promised, or for the credit or the subscription to come back.
 async function firePromise(schedule: Schedule, opts?: FireOptions): Promise<StartedRun> {
     if (checkinInFlight()) throw checkinBusy()
-    const capped = !opts?.manual && !schedule.runAt && (await promisesInLastDay()) >= PROMISE_DAILY_CAP
-    if (!opts?.manual && !capped) await refuseLatchedCheckin(schedule)
+    if (!opts?.manual) {
+        const refusal = await spentPromise(schedule)
+        if (refusal) {
+            await skipOccurrence(FOREMAN_AGENT_ID, schedule.slug, nowIso())
+            throw refusal
+        }
+        await refuseLatchedCheckin(schedule)
+    }
     if (opts?.markFired !== false) await markFired(FOREMAN_AGENT_ID, schedule.slug, nowIso())
-    if (capped) throw promiseCapReached()
     return startCheckin('promise', schedule, { manual: opts?.manual })
+}
+
+async function spentPromise(schedule: Schedule): Promise<HttpError | null> {
+    if (!(await checkinsOn())) return checkinsDisabled()
+    const capped = !schedule.runAt && (await promisesInLastDay()) >= PROMISE_DAILY_CAP
+    return capped ? promiseCapReached() : null
 }
 
 const SKIP_REASONS: Record<string, string> = {
@@ -176,7 +187,7 @@ const toldSkips = new Map<string, string>()
 
 function tellSkip(agentId: string, schedule: Schedule, code: string): void {
     if (!SKIPS_TOLD.has(code)) return
-    const occurrence = schedule.runAt ?? schedule.lastRunAt ?? schedule.createdAt ?? ''
+    const occurrence = schedule.runAt ?? countedSince(schedule)
     const key = `${agentId}:${schedule.slug}`
     if (toldSkips.get(key) === occurrence) return
     toldSkips.set(key, occurrence)

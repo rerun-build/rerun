@@ -23,11 +23,13 @@ const state = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
     runs: [] as Array<{ agentId: string; sessionId: string; message: string; override: unknown; trigger: unknown; runId: string; finish: (o: Outcome) => void }>,
     markFired: vi.fn(async (_agentId: string, _slug: string, _at: string) => {}),
+    skipOccurrence: vi.fn(async (_agentId: string, _slug: string, _at: string) => {}),
     deleteFiredOneOff: vi.fn(async (_agentId: string, _fired: { slug: string }, _at: string): Promise<boolean> => true),
     sweep: vi.fn(async (_ids: string[]) => {}),
     sessions: 0,
     promisesToday: 0,
     checkinRunning: false,
+    checkinsOff: false,
     promiseLatch: null as Error | null,
     checkins: [] as Array<{ reason: string; slug?: string }>,
     announce: vi.fn(async () => {}),
@@ -40,6 +42,7 @@ vi.mock('../checkins/run.js', () => ({
     PROMISE_DAILY_CAP: 3,
     promisesInLastDay: async () => state.promisesToday,
     checkinInFlight: () => state.checkinRunning,
+    checkinsOn: async () => !state.checkinsOff,
     refuseLatchedCheckin: async () => {
         if (state.promiseLatch) throw state.promiseLatch
     },
@@ -83,9 +86,11 @@ vi.mock('../schedules/loader.js', () => ({
         return found
     },
     markFired: state.markFired,
+    skipOccurrence: state.skipOccurrence,
     deleteFiredOneOff: state.deleteFiredOneOff,
 }))
-vi.mock('../schedules/cron.js', () => ({
+vi.mock('../schedules/cron.js', async importOriginal => ({
+    countedSince: (await importOriginal<typeof import('../schedules/cron.js')>()).countedSince,
     isDue: (schedule: { slug: string }) => state.due.has(schedule.slug),
 }))
 vi.mock('../memory/maintenance.js', () => ({ sweepMemoriesIfDue: state.sweep }))
@@ -132,7 +137,7 @@ const { logger } = await import('../lib/logger.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function schedule(slug: string, extra: Partial<Schedule> = {}): Schedule {
-    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
+    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, countsFrom: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
 }
 
 const flush = async () => {
@@ -151,6 +156,7 @@ beforeEach(() => {
     state.launchError = null
     state.promisesToday = 0
     state.checkinRunning = false
+    state.checkinsOff = false
     state.promiseLatch = null
     state.checkins = []
 })
@@ -161,6 +167,7 @@ afterEach(async () => {
     state.runs = []
     state.sent = []
     state.markFired.mockClear()
+    state.skipOccurrence.mockClear()
     state.deleteFiredOneOff.mockReset()
     state.deleteFiredOneOff.mockImplementation(async () => true)
     state.sweep.mockClear()
@@ -401,8 +408,25 @@ describe('fireSchedule on a promise of the Chief of Staff', () => {
     it('spends the occurrence of a recurring promise without waking it once the promises of the day are used up', async () => {
         state.promisesToday = 3
         await expect(fireSchedule('foreman', schedule('come-back', { checkIn: true }))).rejects.toMatchObject({ code: 'promise_cap' })
-        expect(state.markFired).toHaveBeenCalledTimes(1)
+        expect(state.skipOccurrence).toHaveBeenCalledExactlyOnceWith('foreman', 'come-back', expect.any(String))
+        expect(state.markFired).not.toHaveBeenCalled()
         expect(state.checkins).toEqual([])
+    })
+
+    it('spends the occurrence without a run while the check-ins are switched off, the credit out included', async () => {
+        state.checkinsOff = true
+        state.promiseLatch = Object.assign(new Error('Rerun credits used up'), { code: 'budget_latched' })
+        await expect(fireSchedule('foreman', schedule('come-back', { checkIn: true }))).rejects.toMatchObject({ code: 'checkins_disabled' })
+        expect(state.skipOccurrence).toHaveBeenCalledExactlyOnceWith('foreman', 'come-back', expect.any(String))
+        expect(state.markFired).not.toHaveBeenCalled()
+        expect(state.checkins).toEqual([])
+    })
+
+    it('leaves its file alone on a Run now while the check-ins are switched off', async () => {
+        state.checkinsOff = true
+        await fireSchedule('foreman', schedule('come-back', { checkIn: true }), { markFired: false, manual: true })
+        expect(state.skipOccurrence).not.toHaveBeenCalled()
+        expect(state.markFired).not.toHaveBeenCalled()
     })
 
     it('still wakes it past the cap when someone pressed Run now', async () => {
@@ -521,6 +545,28 @@ describe('startScheduler', () => {
         await vi.advanceTimersByTimeAsync(30_000)
         stop()
         expect(errors).toHaveBeenCalledWith({ agent: 'on', schedule: 'skipped', err: expect.objectContaining({ message: 'read-only fs' }) }, 'scheduled run failed')
+    })
+
+    it('tells a skip once per occurrence, and again once the routine is given a new time', async () => {
+        vi.useFakeTimers()
+        vi.spyOn(logger, 'debug').mockImplementation(() => undefined as never)
+        const told = () => state.sent.filter(({ event }) => event === 'agent.schedule.skipped').map(({ metadata }) => (metadata as { occurrence: string }).occurrence)
+        const lastRunAt = '2026-09-30T09:00:00.000Z'
+        const countsFrom = '2026-10-01T10:00:00.000Z'
+        state.agentIds = ['on']
+        state.schedules = { on: [schedule('moved', { lastRunAt })] }
+        state.due = new Set(['moved'])
+        armBudgetLatch()
+
+        const stop = startScheduler()
+        await vi.advanceTimersByTimeAsync(30_000)
+        expect(told()).toEqual([lastRunAt])
+
+        state.schedules = { on: [schedule('moved', { lastRunAt, countsFrom })] }
+        await vi.advanceTimersByTimeAsync(30_000)
+        stop()
+        clearBudgetLatch()
+        expect(told()).toEqual([lastRunAt, countsFrom])
     })
 
     it('treats a busy coworker and a spent subscription as routine skips', async () => {

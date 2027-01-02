@@ -78,7 +78,7 @@ describe('rerun restore-finalize', () => {
         await restoreFinalizeCommand()
 
         const daily = await readSchedule('agent1', 'daily')
-        expect(daily.lastRunAt).toBe(NOW)
+        expect(daily.lastRunAt).toBe('2026-09-01T09:00:00.000Z')
         expect(daily.enabled).toBe(true)
         expect(isDue(daily, new Date(NOW))).toBe(false)
         expect(JSON.parse(out).rebaselined).toEqual({ agent1: ['daily'] })

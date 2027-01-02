@@ -504,7 +504,8 @@ runAt: null                # e.g. '2026-06-03T15:00:00Z'
 timezone: Europe/Paris
 everyWeeks: 2              # optional, with a cron: one week out of N (left out: every week)
 weeksFrom: '2026-12-14'    # with everyWeeks: a day of the first week it runs, quoted
-lastRunAt: null            # written back by the scheduler after each fire, set to now when the timing changes or the task is switched back on
+lastRunAt: null            # when it last fired on its own, written back by the scheduler
+countsFrom: '2026-06-02T...'  # optional, with a cron: what its next run is counted from instead of lastRunAt, set when the timing changes or the task is switched back on, gone at the next fire
 createdAt: '2026-06-02T...'
 ---
 Summarize yesterday's notes and email me a digest.
@@ -519,7 +520,7 @@ How it works (`src/runtime/scheduler.ts`):
 - For each due task it starts a **fresh session** (`schedule: <slug>`) and calls the same `runAgent` used by the HTTP routes, so the run is recorded in the `runs` table. Continuity across fires comes from the agent's memory, not the session.
 - Before the run starts it writes `lastRunAt` back into the file and disables one-shots: a fire is at most once, so a run that fails is not retried on the next tick. An in-memory claim, taken before the start and given back when the run ends, keeps the same task from overlapping itself: a start that outlasts a tick, a manual run, a paused run that carries on and a script still out on a linked computer after a restart all hold it. An occurrence due meanwhile stays due and runs once, on the first tick after that run.
 - A one-shot whose run ends `done` deletes its file, unless the file was edited during the run. One that failed, was cancelled or ended on a human-in-the-loop card stays, disabled, with its outcome. A manual `POST /agents/:id/schedules/:slug/run` never deletes anything.
-- `rerun restore-finalize` marks the tasks an archived data-dir slept through as just fired, so a restore does not fire them all at once.
+- `rerun restore-finalize` lets go of what an archived data-dir slept through, so a restore does not fire it all at once: a recurring task keeps its `lastRunAt` and counts from now, a one-shot whose moment passed is switched off.
 
 Manage tasks over the API (`GET/POST /agents/:id/schedules`, `GET/PATCH/DELETE /agents/:id/schedules/:slug`, `POST /agents/:id/schedules/:slug/run`), with `rerun schedule list <agentId>`, or let the agent manage its own with the `schedule_*` tools (gated by `config.tools.schedule`).
 

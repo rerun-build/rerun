@@ -62,9 +62,17 @@ export async function refuseLatchedCheckin(schedule: Promised): Promise<void> {
     await refuseLatchedAutomation(await modelOf(foreman, schedule), foreman.config.backups)
 }
 
+function canCheckIn(foreman: LoadedAgent): boolean {
+    return checkinsEnabled() && foreman.config.proactive.enabled && foreman.config.enabled
+}
+
+export async function checkinsOn(): Promise<boolean> {
+    return canCheckIn(await getAgent(FOREMAN_AGENT_ID))
+}
+
 async function launch(reason: CheckinReason, schedule: Promised | undefined, manual: boolean): Promise<StartedCheckin> {
     const foreman = await getAgent(FOREMAN_AGENT_ID)
-    if (!checkinsEnabled() || !foreman.config.proactive.enabled || !foreman.config.enabled) throw checkinsDisabled()
+    if (!canCheckIn(foreman)) throw checkinsDisabled()
     const slug = schedule?.slug ?? CHECKIN_SLUG
     const name = schedule?.name ?? CHECKIN_NAME
     const override = await modelOf(foreman, schedule)

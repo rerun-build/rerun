@@ -27,6 +27,7 @@ vi.mock('../checkins/run.js', () => ({
     PROMISE_DAILY_CAP: 3,
     promisesInLastDay: async () => 0,
     checkinInFlight: () => false,
+    checkinsOn: async () => true,
     refuseLatchedCheckin: async () => {},
     startCheckin: async (reason: string, schedule?: { slug: string }) => {
         state.checkins.push({ reason, slug: schedule?.slug })
@@ -70,7 +71,7 @@ const { claimSession, releaseSession, sessionClaim, unregisterRunAbort } = await
 type Schedule = import('../schedules/loader.js').Schedule
 
 function followUp(extra: Partial<Schedule> = {}): Schedule {
-    return { slug: 'retest', name: 'Retest', description: '', enabled: true, cron: null, runAt: '2026-12-15T10:10:00.000Z', timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: 'chat-1', body: 'Remind them to run the test again.', createdAt: '2026-12-15T10:00:00.000Z', ...extra }
+    return { slug: 'retest', name: 'Retest', description: '', enabled: true, cron: null, runAt: '2026-12-15T10:10:00.000Z', timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, countsFrom: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: 'chat-1', body: 'Remind them to run the test again.', createdAt: '2026-12-15T10:00:00.000Z', ...extra }
 }
 
 const flush = async () => {
