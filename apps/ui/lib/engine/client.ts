@@ -39,6 +39,7 @@ export {
     supportsForemanCoworker,
     supportsForemanFiles,
     supportsForemanToolRules,
+    supportsThreadNote,
     supportsForemanVault,
     supportsGrok,
     supportsAntigravity,

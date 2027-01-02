@@ -2592,6 +2592,29 @@
             "serial": false
         },
         {
+            "name": "post_in_conversation",
+            "description": "Write a note in another conversation of the user with you, only when they ask you to in this turn: a correction, a withdrawal, news for an older conversation. It shows there as your own message, and a run of yours starts from it there, which you do not wait for. A card still waiting there is closed by the note, and never counts as approved. Write it on its own, without mentioning this conversation. Never in the conversation you are in, nor in an archived one. A coworker's conversation takes send_message with its sessionId instead.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "sessionId": {
+                        "type": "string",
+                        "description": "The sessionId list_conversations gives with agentId \"foreman\", or \"general\" for General, only when the user names it."
+                    },
+                    "message": {
+                        "type": "string",
+                        "description": "The note, as it will show in that conversation."
+                    }
+                },
+                "required": [
+                    "sessionId",
+                    "message"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "list_email_settings",
             "description": "The email settings of every coworker you can reach, the Chief of Staff first, in one read: its `address` (null while it has none yet), `senderName` (null when it signs with its own name), `allowedSenders` (the \"Also allowed\" list: outside addresses, or whole domains written @company.com), `unknownSenders` (the \"Anyone else\" setting: `ask` keeps a stranger's mail waiting for a person, `ignore` never reads it) and `level`: `open` (members and allowedSenders are read, unknownSenders decides for the rest), `strict` (only allowedSenders are read) or `off` (no mail at all). unknownSenders counts only at `open`. `workspaceReceives` false means the workspace switched mail off for everyone, whatever each coworker says; `disabled` marks a deactivated coworker, which receives nothing. Read only: these settings are changed in the Rerun app, by clicking the coworker's address on its card.",
             "inputSchema": {
@@ -2842,11 +2865,12 @@
         },
         {
             "name": "conversations",
-            "description": "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), or tidy them (archive, restore or delete several at once).",
+            "description": "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), write a note in another one of the user's with you when they ask, or tidy them (archive, restore or delete several at once).",
             "tools": [
                 "list_conversations",
                 "show_conversations",
                 "read_conversation",
+                "post_in_conversation",
                 "archive_conversations",
                 "restore_conversations",
                 "delete_conversations"

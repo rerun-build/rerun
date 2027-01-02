@@ -20,6 +20,10 @@ export const FOREMAN_HUB_TOKEN_HEADER = 'x-rerun-foreman-token'
 // A board gesture the foreman asks the browser to make (open a panel, focus an agent). Sent as a
 // transient data part so it fires once, live, and never replays when the conversation reloads.
 export const FOREMAN_INTENT_PART = 'data-foreman-intent'
+
+// The hub tool that posts a note in another conversation of the person with the Chief of Staff. The engine
+// names it: it says which conversation asks, and keeps it from the run a note started.
+export const FOREMAN_POST_NOTE_TOOL = 'post_in_conversation'
 export type ForemanIntent = { tool: string; input: unknown }
 
 // `hub` tools run on the hub through POST /api/hub, `intent` tools only emit a board gesture.

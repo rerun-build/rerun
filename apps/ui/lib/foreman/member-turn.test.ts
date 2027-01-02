@@ -115,4 +115,18 @@ describe('sendForemanTurnAsMember', () => {
         await sendForemanTurnAsMember(ADA, 'Plan my week')
         expect(mocks.sendTurn.mock.calls[1][0]).toMatchObject({ preview: 'Plan my week', queued: true })
     })
+
+    it('posts a note as its own message, in the conversation of the app, without a preview', async () => {
+        const { parseThreadNote } = await import('@rerun/contracts')
+        mocks.engineSessionOf.mockResolvedValue({ engineSessionId: 'engine-1' })
+        await sendForemanTurnAsMember(ADA, 'Ignore the plan above.', 'conv-1', { noteFrom: 'engine-now' })
+        const sent = mocks.sendTurn.mock.calls[0][0]
+        expect(sent).toMatchObject({ threadNote: true, preview: null, queued: true })
+        expect(parseThreadNote(sent.text)).toEqual({ fromSessionId: 'engine-now', text: 'Ignore the plan above.' })
+        await sent.engine()
+        expect(mocks.foremanTurnParams).toHaveBeenCalledWith(CTX, { phase: 'companion' }, TARGET, { source: 'dashboard', typed: false })
+
+        mocks.sendTurn.mockResolvedValue(Response.json({ error: 'run_in_flight', runId: 'run-0' }, { status: 409 }))
+        await expect(sendForemanTurnAsMember(ADA, 'Ignore it.', 'conv-1', { noteFrom: 'engine-now' })).rejects.toThrow('still working, so nothing was posted')
+    })
 })

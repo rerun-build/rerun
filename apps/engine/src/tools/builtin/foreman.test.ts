@@ -66,6 +66,14 @@ describe('foremanTools', () => {
         expect(foremanTools(ctxWith(undefined).ctx)).toEqual({})
     })
 
+    it('says which conversation a note comes from, and posts none from the run a note opened', async () => {
+        const { ctx } = ctxWith([{ name: 'post_in_conversation' }, { name: 'list_agents' }])
+        await run(foremanTools(ctx).post_in_conversation, { label: 'note' })
+        await run(foremanTools(ctx).list_agents, { label: 'list' })
+        expect(hub.calls.map(call => call.args)).toEqual([{ label: 'note', currentSessionId: 's' }, { label: 'list' }])
+        expect(Object.keys(foremanTools({ ...ctx, openedByNote: true }))).toEqual(['list_agents'])
+    })
+
     it('never shadows a human-in-the-loop builtin', () => {
         const tools = foremanTools(ctxWith([{ name: 'ask_user' }, { name: 'request_approval' }, { name: 'suggest_service' }, { name: 'request_secret' }, { name: 'list_agents' }]).ctx)
         expect(Object.keys(tools)).toEqual(['list_agents'])

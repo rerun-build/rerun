@@ -357,6 +357,9 @@ export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 // it. An older box refuses the first and has not the second: the sign-in is finished in the Vault.
 export const ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT = 'hitl.mcp.vault'
 
+// A coworker may post a note in another of its conversations: the run it starts there is told who wrote it.
+export const ENGINE_CAPABILITY_THREAD_NOTE = 'chat.thread-note'
+
 // The Chief of Staff's prompt and tools carry the rules the hub's instructions used to say for them.
 export const ENGINE_CAPABILITY_FOREMAN_TOOL_RULES = 'foreman.tool-rules'
 

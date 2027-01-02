@@ -36,7 +36,7 @@ describe('foremanEngineBrief', () => {
     describe('the tools on demand', () => {
         const withVault = foremanEngineBrief(state, { vault: true })
         const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
-        const everything = foremanEngineBrief(state, { vault: true, brainSkills: true, variableMove: true })
+        const everything = foremanEngineBrief(state, { vault: true, brainSkills: true, variableMove: true, threadNote: true })
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
             expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'conversations', 'emails', 'inbox', 'members', 'vault'])
@@ -97,6 +97,14 @@ describe('foremanEngineBrief', () => {
         expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(conversationTools))
         expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toEqual(conversationTools)
         expect(conversationTools.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
+    })
+
+    it('hands the note it posts in another conversation only to a box that knows one, never to a check-in', () => {
+        expect(foremanEngineBrief(state, { vault: true }).tools.map(tool => tool.name)).not.toContain('post_in_conversation')
+        const updated = foremanEngineBrief(state, { vault: true, threadNote: true })
+        expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toContain('post_in_conversation')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('post_in_conversation')).toBe(true)
+        expect(FOREMAN_READ_TOOL_NAMES.has('post_in_conversation')).toBe(false)
     })
 
     it('hands the email tools, which only read, to a box past the 64 tools, on demand together', () => {
