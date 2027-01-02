@@ -316,7 +316,7 @@
         "hub.own.examples.invoices.when": "The schedule of the Coworker it builds: every Friday at 9:00.",
         "hub.own.examples.invoices.plan": "The AI the Coworker runs on: the customer's own Claude subscription. Claude is a brand name.",
         "hub.own.examples.hiring.plan": "The AI the Coworker runs on: the customer's own ChatGPT subscription. ChatGPT is a brand name.",
-        "hub.own.examples.meetings.when": "This Coworker has no schedule: it joins each Google Meet call whose link you send it.",
+        "hub.own.examples.meetings.when": "This Coworker has no schedule: it joins each Google Meet, Teams or Zoom call whose link you send it.",
         "hub.own.apps.stripe": "Brand name: keep as written.",
         "hub.own.apps.gmail": "Brand name: keep as written.",
         "hub.own.apps.notion": "Brand name: keep as written.",
