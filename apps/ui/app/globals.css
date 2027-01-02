@@ -532,12 +532,47 @@ pre {
   border-inline-start-color: color-mix(in oklab, var(--foreground) 20%, transparent);
 }
 
-[data-bubble-frame="bubble"] [data-streamdown="blockquote"]:first-child {
+:is([data-bubble-frame="bubble"], [data-answer-layout="page"]) [data-streamdown="blockquote"]:first-child {
   margin-top: 0;
 }
 
-[data-bubble-frame="bubble"] [data-streamdown="blockquote"]:last-child {
+:is([data-bubble-frame="bubble"], [data-answer-layout="page"]) [data-streamdown="blockquote"]:last-child {
   margin-bottom: 0;
+}
+
+/* An answer written whole on the page, its bubbles switched off in Display: no surface, the sections breathe instead, and a
+   table or a code block keeps one hairline frame. */
+[data-answer-layout="page"] [data-streamdown^="heading-"]:is(h1, h2, h3):not(:first-child, [data-streamdown^="heading-"] + *) {
+  margin-top: 1.75rem;
+}
+
+[data-answer-layout="page"] [data-streamdown="code-block"],
+[data-answer-layout="page"] [data-streamdown="mermaid-block"],
+[data-answer-layout="page"] [data-streamdown="table-wrapper"] {
+  margin-block: 0.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+}
+
+[data-answer-layout="page"] [data-streamdown="table-wrapper"] {
+  gap: 0.25rem;
+}
+
+[data-answer-layout="page"] [data-streamdown="code-block-body"],
+[data-answer-layout="page"] [data-streamdown="table-wrapper"] > div:has(> [data-streamdown="table"]) {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+[data-answer-layout="page"] [data-streamdown="mermaid-block"] > div:last-child {
+  border: none;
+  border-radius: 12px;
+}
+
+[data-answer-layout="page"] [data-streamdown="image"] {
+  border-radius: 12px;
 }
 
 /* The passage a reply quotes, marked in its source without touching the message's DOM (CSS Custom

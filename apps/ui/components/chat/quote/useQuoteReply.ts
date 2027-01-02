@@ -90,7 +90,9 @@ export function useQuoteReply({ rootRef, authorOf, focusComposer, stopFollowing,
             const source = findQuoteSource(rootRef.current, quote)
             if (!source) return
             stopFollowing()
-            source.bubble.scrollIntoView({ block: 'center', behavior: 'smooth' })
+            // The start of the passage, not its bubble: a whole answer can be taller than the chat.
+            const passageStart = source.range?.startContainer.parentElement ?? source.bubble
+            passageStart.scrollIntoView({ block: 'center', behavior: 'smooth' })
             paintQuoteMark('flash', source.range ?? rangeOver(source.bubble), isInkSource(source.bubble))
             if (flashTimer.current) clearTimeout(flashTimer.current)
             flashTimer.current = setTimeout(() => paintQuoteMark('flash', null), SOURCE_FLASH_MS)

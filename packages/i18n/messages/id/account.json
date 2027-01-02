@@ -26,6 +26,8 @@
         "sidebarCoworkers": "Coworker",
         "sidebarConversations": "Percakapan",
         "chatWidth": "Lebar chat",
+        "answerBubbles": "Balon chat",
+        "answerBubblesHint": "Di sekitar jawaban coworker Anda.",
         "wide": "Lebar",
         "full": "Penuh",
         "enterKey": "Tombol Enter",

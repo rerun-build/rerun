@@ -7,14 +7,14 @@ import { messageTime } from '@/lib/time'
 // Moving down the thread crosses one bubble after another: the time only comes up on a pause.
 const HOVER_DELAY_MS = 400
 
-export function MessageTimeTooltip({ createdAt, side, children }: { createdAt?: string; side: 'left' | 'right'; children: ReactElement }) {
+export function MessageTimeTooltip({ createdAt, side, children }: { createdAt?: string; side: 'left' | 'right' | 'top'; children: ReactElement }) {
     const locale = useLocale()
     if (!createdAt) return children
     return (
         <TooltipProvider delayDuration={HOVER_DELAY_MS} skipDelayDuration={0}>
             <Tooltip>
                 <TooltipTrigger asChild>{children}</TooltipTrigger>
-                <TooltipContent side={side}>
+                <TooltipContent side={side} align={side === 'top' ? 'start' : 'center'}>
                     <time dateTime={createdAt}>{messageTime(createdAt, locale)}</time>
                 </TooltipContent>
             </Tooltip>
