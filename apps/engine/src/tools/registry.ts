@@ -168,9 +168,9 @@ const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skil
 // A coworker's other conversations, apart from the hub's catalog and docs: a person who pastes a session
 // id ("go on from session X") is understood only if the group says it reads them (RER-1638, a real model
 // searched the current conversation for the id instead).
-const THREAD_TOOLS = new Set(['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread'])
+const THREAD_TOOLS = new Set(['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_write_thread', 'rerun_hub_archive_thread'])
 const THREADS_GROUP = 'threads'
-const THREADS_DESCRIPTION = 'Your other conversations: find one and show it as a card that reopens it, read one word for word by the session id a person pastes ("go on from session X"), archive a finished one.'
+const THREADS_DESCRIPTION = 'Your other conversations: find one and show it as a card that reopens it, read one word for word by the session id a person pastes ("go on from session X"), write a note in one when the person asks ("post this in our old thread", "tell General"), archive a finished one.'
 
 // 3.5K characters on every step, for a view the Chief of Staff saves in 1 % of its runs (980 runs of 30
 // boxes, 12/12/2026). `card_table` stays in the list, and names the tool that saves the view it shows.
@@ -276,7 +276,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         const hub = onDemand.get('hub')
         if (hub) {
             onDemand.set('hub', { ...hub, names: hub.names.filter(name => !THREAD_TOOLS.has(name)) })
-            onDemand.set(THREADS_GROUP, { description: THREADS_DESCRIPTION, names: [...THREAD_TOOLS] })
+            onDemand.set(THREADS_GROUP, { description: THREADS_DESCRIPTION, names: hub.names.filter(name => THREAD_TOOLS.has(name)) })
         }
     }
     if (paidData) add('paidData', paidDataTools(ctx))

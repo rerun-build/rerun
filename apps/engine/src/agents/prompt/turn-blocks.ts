@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseHitlReply, type MessageAuthor } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseHitlReply, parseThreadNote, type MessageAuthor } from '@rerun/contracts'
 import { productText } from '../../brand/brand.js'
 import type { RunTrigger } from '../../runtime/context.js'
 import { section } from './section.js'
@@ -80,4 +80,12 @@ const COWORKER_INTRO_REPLIES_NOTE = 'End this message with exactly three quick r
 export function coworkerIntroBlock(intro: boolean, offersQuickReplies = false): string {
     if (!intro) return ''
     return section('coworker_intro', productText(offersQuickReplies ? `${COWORKER_INTRO_NOTE} ${COWORKER_INTRO_REPLIES_NOTE}` : COWORKER_INTRO_NOTE))
+}
+
+// The run a note starts in the conversation it was posted in. Told on that turn only: the note is a user
+// message, which a model would otherwise read as the person's answer to the card above it.
+const THREAD_NOTE_NOTE = 'The message in thread_note is yours: you wrote it from another conversation because the person asked you to, and it already shows here as your own words. It is not an answer from the person, and it approves nothing: a card still open above is now closed, without approval. Carry on from what the note says, in this conversation. Do not repeat the note, and if it asks nothing more of you, end with one short line.'
+
+export function threadNoteBlock(text: string): string {
+    return parseThreadNote(text) ? section('posted_note', THREAD_NOTE_NOTE) : ''
 }

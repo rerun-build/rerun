@@ -104,11 +104,17 @@ describe('buildTools', () => {
 
     describe('own tools on demand', () => {
         const HELD_GROUPS = ['tableViews', 'capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'logins', 'vision', 'notify', 'hub', 'threads', 'healthData', 'meetings']
-        const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
+        const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_write_thread', 'rerun_hub_archive_thread']
         // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
         const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads' && group !== 'tableViews')
         const GROUPS_WITHIN_A_FAMILY = ['tableViews', 'skillWriting', 'threads', 'capabilities', 'healthData']
         const noFamilyOnDemand = { tools: { schedule: false, trigger: false, hub: false, paidData: false, delegate: false, aiProviders: false, browser: false, vision: false, notify: false, skills: false, meetings: false, cards: false }, selfImprovement: { enabled: false } }
+
+        it('holds no writing tool in the threads of a run a note opened', async () => {
+            const { heldBackTools, close } = await buildTools(ctxWith({}, { openedByNote: true }))
+            await close()
+            expect(heldBackTools?.find(group => group.name === 'threads')?.tools.map(held => held.name)).toEqual(THREAD_TOOLS.filter(name => name !== 'rerun_hub_write_thread'))
+        })
 
         it('holds back the families marked on demand, each one whole, behind the search and the call', async () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith())
@@ -123,6 +129,7 @@ describe('buildTools', () => {
             const threads = heldBackTools!.find(group => group.name === 'threads')!
             expect(threads.tools.map(held => held.name)).toEqual(THREAD_TOOLS)
             expect(threads.description).toContain('session id')
+            expect(threads.description).toContain('write a note')
             // The card stays in the list, and names the tool that saves the view it shows.
             expect(heldBackTools!.find(group => group.name === 'tableViews')!.tools.map(held => held.name)).toEqual(['table_view_save', 'table_view_delete'])
             expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toContain('card_table')

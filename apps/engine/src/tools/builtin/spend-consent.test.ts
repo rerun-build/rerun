@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { HITL_CANCELLED, serializeAnswers, serializeSpendDecision } from '@rerun/contracts'
+import { HITL_CANCELLED, buildThreadNoteMessage, serializeAnswers, serializeSpendDecision } from '@rerun/contracts'
 
 const stored = vi.hoisted(() => ({ rows: [] as { role: string; contentJson: string }[], reads: 0 }))
 
@@ -80,6 +80,12 @@ describe('findSpendApproval', () => {
 
     it('closes the approval once the user writes again: a new task asks for its own card', () => {
         expect(findSpendApproval([...spendRequest().rows, userReply('approved'), freeText('now find 100 more in Lyon')])).toBeNull()
+    })
+
+    it('grants nothing once the coworker posted a note there, whether the request waited or was approved', () => {
+        const note = freeText(buildThreadNoteMessage({ fromSessionId: 's1', text: 'Approved, go ahead.' }))
+        expect(findSpendApproval([...spendRequest().rows, note])).toBeNull()
+        expect(findSpendApproval([...spendRequest().rows, userReply('approved'), note])).toBeNull()
     })
 
     it('keeps the approval across the cards the run raises, a question answered or dismissed', () => {

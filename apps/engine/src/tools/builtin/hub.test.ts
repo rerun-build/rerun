@@ -76,12 +76,13 @@ describe('hubTools', () => {
         ['rerun_hub_show_conversations', { sessionIds: ['e1', 'e2'] }, 'show_conversations', { sessionIds: ['e1', 'e2'], currentSessionId: 'session-now' }],
         ['rerun_hub_read_thread', { sessionId: 'pasted' }, 'read_thread', { sessionId: 'pasted', before: undefined, limit: undefined, currentSessionId: 'session-now' }],
         ['rerun_hub_read_thread', { sessionId: 'pasted', before: 40, limit: 20 }, 'read_thread', { sessionId: 'pasted', before: 40, limit: 20, currentSessionId: 'session-now' }],
+        ['rerun_hub_write_thread', { sessionId: 'old', message: 'Ignore the approval above.' }, 'write_thread', { sessionId: 'old', message: 'Ignore the approval above.', currentSessionId: 'session-now' }],
         ['rerun_hub_archive_thread', { sessionId: 'old-test' }, 'archive_thread', { sessionId: 'old-test', automation: undefined, currentSessionId: 'session-now' }],
         ['rerun_hub_archive_thread', { sessionId: 'old-run', automation: true }, 'archive_thread', { sessionId: 'old-run', automation: true, currentSessionId: 'session-now' }],
     ])('%s calls the hub tool with its arguments', async (name, args, hubTool, hubArgs) => {
         expect(await run(name, args)).toEqual({ tool: hubTool })
-        // A published video is copied to storage before the hub answers.
-        expect(calls).toEqual([{ agentId: 'hub-agent', tool: hubTool, args: hubArgs, timeoutMs: hubTool === 'publish_file' ? 180_000 : undefined }])
+        // A published video is copied to storage before the hub answers, and a note waits for a busy thread.
+        expect(calls).toEqual([{ agentId: 'hub-agent', tool: hubTool, args: hubArgs, timeoutMs: hubTool === 'publish_file' || hubTool === 'write_thread' ? 180_000 : undefined }])
     })
 
     // RER-1393: the videos a coworker makes sit in the shared space, and a social network fetches them by URL.
@@ -154,7 +155,14 @@ describe('hubTools', () => {
             'rerun_hub_list_threads',
             'rerun_hub_show_conversations',
             'rerun_hub_read_thread',
+            'rerun_hub_write_thread',
             'rerun_hub_archive_thread',
         ])
+    })
+
+    it.each([{ openedByNote: true }, { called: true }, { unattended: true }])('writes in no other thread from a run that is %j', run => {
+        const names = Object.keys(hubTools({ agent: { id: 'hub-agent' }, sessionId: 's', ...run } as unknown as Parameters<typeof hubTools>[0]))
+        expect(names).not.toContain('rerun_hub_write_thread')
+        expect(names).toContain('rerun_hub_read_thread')
     })
 })

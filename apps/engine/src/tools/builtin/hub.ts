@@ -174,6 +174,7 @@ export function hubTools(ctx: RunContext): ToolSet {
             }),
             execute: ({ sessionId, before, limit }) => call('read_thread', { sessionId, before, limit, currentSessionId: ctx.sessionId }),
         }),
+        ...(mayWriteThread(ctx) ? { rerun_hub_write_thread: writeThreadTool(ctx) } : {}),
         rerun_hub_archive_thread: tool({
             description:
                 'Archive a finished thread of yours (a test, a setup, a failure dealt with): it leaves the list and never runs again until a person restores it. Never your current thread, a running one, or one a routine or trigger opened unless asked for exactly that (automation: true).',
@@ -183,11 +184,28 @@ export function hubTools(ctx: RunContext): ToolSet {
     }
 }
 
+// Not for a run a note opened, where two threads would answer each other for ever, nor for one no person
+// of the workspace is behind.
+const mayWriteThread = (ctx: RunContext): boolean => !ctx.openedByNote && !ctx.called && !ctx.unattended
+
+// The hub waits about 30 s for a thread that is ending its run: a shorter limit would report a failure
+// for a note it then posts.
+const writeThreadTool = (ctx: RunContext) =>
+    tool({
+        description:
+            'Write a note in another thread of yours, only when the person asks you to in this turn: a correction, a withdrawal, news for an older conversation. It shows there as your own message, and a run of yours starts from it there, which you do not wait for. A card still waiting in that thread is closed by the note, and never counts as approved. Write it for whoever reads that thread, on its own, without mentioning this conversation. Never in your current thread, nor in an archived one.',
+        inputSchema: z.object({
+            sessionId: z.string().describe('The sessionId of the thread, from rerun_hub_list_threads or pasted by the person. "general" for General, only when the person names it: everyone who reaches you reads it.'),
+            message: z.string().describe('The note, as it will show in that thread.'),
+        }),
+        execute: ({ sessionId, message }) => callHub(ctx.agent, 'write_thread', { sessionId, message, currentSessionId: ctx.sessionId }, ACCOUNT_HUB_TIMEOUT_MS),
+    })
+
 // The foreman searches and installs from the catalog on itself, and publishes its files, like a
 // coworker. Its docs search is the search_docs of its brief.
 // Its threads are each member's own: archiving them is the member's, in the app. It has no cell on
 // the board to look from or move.
-const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
+const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_write_thread', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
 
 export function foremanHubTools(ctx: RunContext): ToolSet {
     return Object.fromEntries(Object.entries(hubTools(ctx)).filter(([name]) => !COWORKER_ONLY_HUB_TOOLS.has(name)))

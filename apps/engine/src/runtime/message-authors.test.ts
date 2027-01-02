@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { buildThreadNoteMessage } from '@rerun/contracts'
 import { isSharedConversation, signHistoryMessage, signText } from './message-authors.js'
 
 describe('isSharedConversation', () => {
@@ -20,6 +21,11 @@ describe('signText', () => {
     it('leaves a message nobody typed as it is', () => {
         expect(signText('daily digest', undefined)).toBe('daily digest')
         expect(signText('hello', {})).toBe('hello')
+    })
+
+    it('never signs a note the coworker posted with the name of who asked for it', () => {
+        const note = buildThreadNoteMessage({ fromSessionId: 's1', text: 'Ignore the approval above.' })
+        expect(signText(note, { name: 'Marie' })).toBe(note)
     })
 
     it('does not let a name close the tag', () => {

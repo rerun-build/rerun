@@ -1,4 +1,4 @@
-import { isContextPart, type MessageAuthor } from '@rerun/contracts'
+import { isContextPart, parseThreadNote, type MessageAuthor } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 
 type AuthoredRow = { role: string; authorId: string | null; authorName: string | null }
@@ -13,8 +13,9 @@ function senderTag(name: string): string {
     return `<sender>${name.replace(/[<>]/g, '')}</sender>`
 }
 
+// A note the coworker posted from another conversation is its own, whoever asked for it: never signed.
 export function signText(text: string, author: Pick<MessageAuthor, 'name'> | null | undefined): string {
-    return author?.name ? `${senderTag(author.name)}\n${text}` : text
+    return author?.name && !parseThreadNote(text) ? `${senderTag(author.name)}\n${text}` : text
 }
 
 // The words the person typed are the first text part that is not context: the state of the

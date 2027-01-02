@@ -137,6 +137,8 @@ export type RunContext = {
     inConversation?: boolean
     // Called by another coworker through call_agent, nobody of the workspace behind it.
     called?: boolean
+    // Started by a note the coworker posted from another of its conversations: it posts none itself.
+    openedByNote?: boolean
     calledBy?: CalledBy
     // See `runsWithoutBackups`: its delegates start without backups too.
     withoutBackups?: boolean

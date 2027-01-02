@@ -136,6 +136,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     rerun_hub_show_published: 'globe',
     rerun_hub_list_threads: 'history',
     rerun_hub_show_conversations: 'history',
+    rerun_hub_write_thread: 'send',
 
     task_complete: 'send',
 
@@ -172,6 +173,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     cancel_run: 'stop',
     list_conversations: 'list',
     show_conversations: 'history',
+    post_in_conversation: 'send',
     archive_conversations: 'folder',
     restore_conversations: 'refresh',
     delete_conversations: 'trash',

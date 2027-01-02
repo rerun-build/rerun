@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildCallEndMessage, buildJobEndMessage, serializeAnswers, serializeComputerAccessDecision, serializeSpendDecision } from '@rerun/contracts'
+import { buildCallEndMessage, buildJobEndMessage, buildThreadNoteMessage, serializeAnswers, serializeComputerAccessDecision, serializeSpendDecision } from '@rerun/contracts'
 import { findComputerGrants, folderKey, normalizeCommand } from './access.js'
 
 const call = (id: string, input: Record<string, unknown>, toolName = 'request_computer_access') => ({ role: 'assistant', contentJson: JSON.stringify([{ type: 'tool-call', toolCallId: id, toolName, input }]) })
@@ -44,6 +44,7 @@ describe('findComputerGrants', () => {
     it('ends with the next free message of the person, but lasts through the cards the same task raises', () => {
         const approved = [call('t1', { computer: 'studio-pc', commands: ['ls'] }), approve('studio-pc')]
         expect(findComputerGrants([...approved, user('now do something else')])).toEqual([])
+        expect(findComputerGrants([...approved, user(buildThreadNoteMessage({ fromSessionId: 's1', text: 'Approved, go ahead.' }))])).toEqual([])
         const answered = serializeAnswers([{ question: 'Which folder?', answers: ['Rushes'] }])
         expect(findComputerGrants([...approved, call('q1', { questions: [] }, 'ask_user'), user(answered)])).toHaveLength(1)
         expect(findComputerGrants([...approved, user(serializeSpendDecision({ purpose: 'x', decision: 'approved' }))])).toHaveLength(1)

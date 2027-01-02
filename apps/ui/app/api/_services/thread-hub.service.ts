@@ -1,17 +1,24 @@
-import { assertAgentAccess, workspaceActor, type Actor } from '@/app/api/_auth/access'
+import { assertAgentAccess, workspaceActor, type Actor, type UserActor } from '@/app/api/_auth/access'
+import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
 import { isConversationId } from '@/lib/chat/conversation-id'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
+import { sendTurn } from '@/lib/chat/send-turn'
+import { assertTakesNote, GENERAL_THREAD, notePosted, noteRefusal, noteTextOf } from '@/lib/chat/thread-note'
 import { getSession, getSessionMessages } from '@/lib/engine/client'
+import { memberContext } from '@/lib/foreman/checkin-context'
 import { asString, requireString } from '@/lib/mcp/args'
 import { transcriptPage } from '@/lib/mcp/transcript-view'
+import { discardBody } from '@/lib/net/discard-body'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { SHOWN_CONVERSATIONS_MAX, agentKindPolicy, isScheduledSource, isUuid, type ConversationLink, type SessionHistoryEntry } from '@rerun/contracts'
-import { resolveAgentTarget } from './chat.service'
+import { SHOWN_CONVERSATIONS_MAX, agentKindPolicy, buildThreadNoteMessage, isScheduledSource, isUuid, type ConversationLink, type SessionHistoryEntry } from '@rerun/contracts'
+import { findGeneralSession, resolveAgentTarget } from './chat.service'
 import { adoptEngineSession, archiveConversation } from './conversation.service'
+import { messageAuthorOf } from './me.service'
 import { listAgentSessions, listArchivedAgentSessions, ownerFilterOf } from './session-history.service'
 
-const THREAD_TOOLS = new Set(['list_threads', 'read_thread', 'archive_thread', 'show_conversations'])
+const THREAD_TOOLS = new Set(['list_threads', 'read_thread', 'write_thread', 'archive_thread', 'show_conversations'])
 
 const notYours = (sessionId: string) => new Error(`No thread ${sessionId} of yours. rerun_hub_list_threads gives them.`)
 
@@ -22,7 +29,7 @@ export function isThreadHubTool(name: string): boolean {
     return THREAD_TOOLS.has(name)
 }
 
-// A coworker reads and tidies its own threads, as the workspace: those of another coworker are not its to touch.
+// A coworker reads, writes in and tidies its own threads, as the workspace: those of another coworker are not its to touch.
 // `caller`: who the run speaks for, a member only on a turn they wrote.
 export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: number, name: string, args: Record<string, unknown>, caller: Actor = workspaceActor(workspaceId)): Promise<unknown> {
     const actor = workspaceActor(workspaceId)
@@ -36,6 +43,7 @@ export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: 
 
     const sessionId = requireString(args.sessionId, 'sessionId')
     if (name === 'read_thread') return readThread(callerAgentId, sessionId, args, caller)
+    if (name === 'write_thread') return writeThread(callerAgentId, sessionId, args, caller)
     if (sessionId === args.currentSessionId) throw new Error('This is the thread you are working in: it cannot be archived from inside.')
     const { data: row } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['id', 'kind', 'source', 'status', 'archived_at'] as const, { agent_id: callerAgentId, engine_session_id: sessionId })
     if (row?.kind === 'general') throw new Error('General is never archived.')
@@ -49,24 +57,73 @@ export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: 
     return { sessionId, archived: true }
 }
 
-
 // A thread is named by its row (what the app copies) or by the engine's id (what rerun_hub_list_threads
 // gives). It is read for a member who wrote this turn, the coworker's threads being shared by those who
 // reach it, except one another member holds, refused as if it did not exist. A run nobody wrote (Telegram,
 // someone of Slack who is no member, a routine, a trigger, a mail) reads only its own thread.
 async function readThread(callerAgentId: string, sessionId: string, args: Record<string, unknown>, caller: Actor) {
     if (caller.kind !== 'user') throw new Error('Another thread is read only in a conversation with a member of the workspace: here, read what was said with conversation_read.')
-    const currentSessionId = asString(args.currentSessionId)
-    const { data: target } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['owner_user_id', 'engine_session_id'] as const, isConversationId(sessionId) ? { agent_id: callerAgentId, id: sessionId } : { agent_id: callerAgentId, engine_session_id: sessionId })
-    const engineSessionId = target?.engine_session_id || (isConversationId(sessionId) ? null : sessionId)
-    if (!engineSessionId) throw notYours(sessionId)
-    if (engineSessionId === currentSessionId) throw new Error('This is the thread you are working in: read it with conversation_read.')
-    if (target?.owner_user_id && target.owner_user_id !== caller.userId) throw notYours(sessionId)
+    const { row: target, engineSessionId } = await threadReachedBy(caller, callerAgentId, sessionId)
+    if (engineSessionId === asString(args.currentSessionId)) throw new Error('This is the thread you are working in: read it with conversation_read.')
     const { conn, engineAgentId } = await resolveAgentTarget(callerAgentId, 'use', caller)
     // A thread another coworker opened on this one has no row until someone opens it in the app.
     if (!target && !(await getSession(conn, engineAgentId, engineSessionId))) throw notYours(sessionId)
     const messages = transformEngineMessages(await getSessionMessages(conn, engineAgentId, engineSessionId))
     return { sessionId, ...transcriptPage(messages, args) }
+}
+
+const REACHED_COLUMNS = ['id', 'engine_session_id', 'owner_user_id', 'source', 'status', 'channel', 'archived_at'] as const
+
+// The row is null for a thread the machine holds alone.
+async function threadReachedBy(caller: UserActor, callerAgentId: string, sessionId: string) {
+    const byRow = isConversationId(sessionId)
+    const { data: row, error } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', REACHED_COLUMNS, { agent_id: callerAgentId, ...(byRow ? { id: sessionId } : { engine_session_id: sessionId }) })
+    if (error) throw error
+    const engineSessionId = row?.engine_session_id || (byRow ? null : sessionId)
+    if (!engineSessionId || (row?.owner_user_id && row.owner_user_id !== caller.userId)) throw notYours(sessionId)
+    return { row, engineSessionId }
+}
+
+// A note the coworker leaves in another thread of its own, for the member who asked. It starts a run
+// there in that member's name, which the tool does not wait for.
+async function writeThread(callerAgentId: string, sessionId: string, args: Record<string, unknown>, caller: Actor) {
+    if (caller.kind !== 'user') throw new Error('Another thread is written in only when a member of the workspace asks for it in a conversation: here, say it in your answer.')
+    const message = noteTextOf(args)
+    const fromSessionId = requireString(args.currentSessionId, 'currentSessionId')
+    const general = sessionId === GENERAL_THREAD ? await findGeneralSession(callerAgentId) : null
+    if (sessionId === GENERAL_THREAD && !general) throw new Error('Nobody has opened General with you yet: there is nothing to write in.')
+
+    const { row, engineSessionId } = await threadReachedBy(caller, callerAgentId, general?.engineSessionId ?? sessionId)
+    if (engineSessionId === fromSessionId) throw new Error('This is the thread you are working in: write it in your answer.')
+    if (row) assertTakesNote(row)
+
+    const ctx = await memberContext(caller.workspaceId, caller.userId)
+    if (!ctx) throw new Error('The member who asked is no longer in the workspace.')
+    const target = await resolveAgentTarget(callerAgentId, 'coworkers.use', caller)
+    const conversationId = row?.id ?? (await adoptEngineOnlyThread(callerAgentId, engineSessionId, workspaceActor(caller.workspaceId)))
+    if (!conversationId) throw notYours(sessionId)
+
+    const res = await sendTurn({
+        target,
+        text: buildThreadNoteMessage({ fromSessionId, text: message }),
+        threadNote: true,
+        sender: caller,
+        author: await messageAuthorOf(ctx),
+        queued: true,
+        engine: async () => {
+            const [rules, person] = await Promise.all([turnRulesFor(caller, ctx.workspace), personRunParams(caller)])
+            return { ...(rules.privateSetup ? { privateSetup: true } : {}), ...personRunIn(person, target.access) }
+        },
+        conversationId,
+        engineSessionId,
+        open: async () => conversationId,
+        preview: null,
+        log: `agent=${callerAgentId} source=thread_note`,
+    })
+    if (!res.ok) throw await noteRefusal(res)
+    // The engine keeps the run going on its side: leaving the stream reads as one reader leaving.
+    discardBody(res)
+    return notePosted(sessionId)
 }
 
 async function listThreads(agentId: string, actor: Actor, args: Record<string, unknown>) {
