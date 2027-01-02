@@ -5,7 +5,8 @@ import { assertSessionInWorkspace, visibleSpaceIds, type Actor } from '@/app/api
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getSessionEngineContext, lastRunError, listSessionRuns, readSessionUsage, readUsageSeed, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
-import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
+import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals, requireEngineCapabilities, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
+import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -13,8 +14,10 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, resetGeneral, searchWorkspaceConversations } from './conversation.service'
+import { cancelSessionRuns, conversationsDeletable, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, resetGeneral, searchWorkspaceConversations } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
+
+vi.mock('@/app/api/_services/workspace-engine.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/workspace-engine.service')>()), findWorkspaceEngine: vi.fn() }))
 
 const ctx = { userId: 'admin', role: 'admin', boxScope: 'all', supabase: {}, workspace: { id: 7 } } as unknown as WorkspaceContext
 const memberCtx = { ...ctx, userId: 'member', role: 'member' } as WorkspaceContext
@@ -255,6 +258,41 @@ describe('resetGeneral', () => {
 
         expect(await deleteConversation('general-1', adminActor)).toBe(false)
 
+        expect(db.writes('sessions')).toEqual([])
+    })
+})
+
+describe('deleting on a machine that does not answer', () => {
+    const conn = { baseUrl: 'http://engine', apiKey: 'key' }
+
+    beforeEach(() => {
+        vi.mocked(findWorkspaceEngine).mockResolvedValue({ conn } as never)
+        vi.mocked(requireEngineCapabilities).mockReset().mockResolvedValue(new Set())
+        // What the check answers of a machine that is silent as of one that predates deleting.
+        vi.mocked(supportsSessionArchive).mockReset().mockResolvedValue(false)
+        vi.mocked(deleteSession).mockClear()
+    })
+
+    it('keeps Delete on while the machine is silent, and off only once it says it predates it', async () => {
+        vi.mocked(requireEngineCapabilities).mockRejectedValueOnce(new Error('no answer'))
+        expect(await conversationsDeletable(7)).toBe(true)
+        expect(await conversationsDeletable(7)).toBe(false)
+        vi.mocked(supportsSessionArchive).mockResolvedValue(true)
+        expect(await conversationsDeletable(7)).toBe(true)
+    })
+
+    it('refuses to delete because the machine is silent, not outdated, and keeps the conversation', async () => {
+        vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'thread-1' } as never)
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { kind: 'thread' }, error: null } as never)
+        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'agent-1', conn, engineAgentId: 'engine-agent', engineSessionId: 'engine-thread' } as never)
+        const db = fakeSupabase(() => undefined)
+        withServiceRole(db)
+
+        vi.mocked(requireEngineCapabilities).mockRejectedValueOnce(new Error('no answer'))
+        await expect(deleteConversation('thread-1', adminActor)).rejects.toMatchObject({ status: 502, code: 'workspaceMachineNotAnswering' })
+        await expect(deleteConversation('thread-1', adminActor)).rejects.toMatchObject({ status: 409, code: 'conversationDeleteEngineOutdated' })
+        expect(deleteSession).not.toHaveBeenCalled()
         expect(db.writes('sessions')).toEqual([])
     })
 })

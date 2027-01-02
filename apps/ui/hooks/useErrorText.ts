@@ -8,6 +8,9 @@ import { useCallback } from 'react'
 // server deployed ahead of the page, falls back to the server's English.
 export type Refusal = { error?: string | null; code?: string; params?: ErrorParams }
 
+// What a server action that never answers (offline, a server being replaced) is read as.
+export const UNANSWERED = { ok: false, code: 'generic' } as const
+
 // Thrown where a refusal cannot be returned (a store method, a fetch helper), so the screen that
 // catches it still translates its code.
 export class RefusalError extends Error {

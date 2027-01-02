@@ -40,7 +40,7 @@ function mountRow() {
     return { host, show }
 }
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void; look?: 'chip' | 'browser' } = {}) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; deleteOf?: (tab: SessionTab) => (() => void) | undefined; deleteLockedReason?: string; rename?: SessionRename; onResetGeneral?: () => void; look?: 'chip' | 'browser' } = {}) {
     const { host, show } = mountRow()
     show({ tabs, activeIndex: tabs.length - 1, unseenIds, ...handlers })
     return host
@@ -92,6 +92,34 @@ describe('OpenChatsTabs', () => {
         unmount()
 
         expect(menuOf(renderRow([general, threads[0]], undefined, { onCloseOthers, rename }), 'Thread 1').hasAttribute('data-disabled')).toBe(true)
+    })
+
+    it('deletes a thread from its menu, greyed with the reason on a machine that cannot, and never General nor a draft', () => {
+        const rename: SessionRename = { rename: null, start: vi.fn(), cancel: vi.fn(), submit: vi.fn() }
+        const remove = vi.fn()
+        const deleteOf = ({ id }: SessionTab) => (id ? () => remove(id) : undefined)
+        const entryOf = (host: HTMLElement, title: string) => {
+            const chip = [...host.querySelectorAll<HTMLElement>('[data-active]')].find(node => node.textContent === title)!
+            act(() => void chip.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })))
+            const items = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+            expect(items.length).toBeGreaterThan(0)
+            return items.find(item => item.textContent === 'Delete')
+        }
+        const tabs = [{ ...general, id: 'general-row' }, threads[0], draft]
+
+        const entry = entryOf(renderRow(tabs, undefined, { deleteOf, rename }), 'Thread 1')!
+        act(() => entry.click())
+        expect(remove).toHaveBeenCalledExactlyOnceWith('s1')
+        unmount()
+
+        expect(entryOf(renderRow(tabs, undefined, { deleteOf, rename }), 'General')).toBeUndefined()
+        unmount()
+        expect(entryOf(renderRow(tabs, undefined, { deleteOf, rename }), draft.title)).toBeUndefined()
+        unmount()
+
+        const locked = entryOf(renderRow(tabs, undefined, { deleteOf, deleteLockedReason: 'Update the machine', rename }), 'Thread 1')!
+        expect(locked.hasAttribute('data-disabled')).toBe(true)
+        expect(locked.closest('[data-slot="disabled-reason"]')).not.toBeNull()
     })
 
     // RER-1638: the id a coworker reads the conversation by, pasted in another one.

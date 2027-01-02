@@ -10,8 +10,8 @@ import type { SessionTab } from '@/hooks/useSessionTabs'
 // The Chief of Staff's "+" used to swap the thread on screen for the new one: its bar only ever held
 // General and the conversation on screen, where a coworker's keeps every thread opened.
 
-type TabsProps = { rename: SessionRename; tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void; onArchive: (index: number) => void }
-const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null, archive: vi.fn() }))
+type TabsProps = { rename: SessionRename; tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void; onArchive: (index: number) => void; deleteOf: (tab: SessionTab) => (() => void) | undefined }
+const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null, archive: vi.fn(), askDelete: vi.fn(), drag: vi.fn() }))
 
 vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
     OpenChatsTabs: (props: TabsProps) => {
@@ -20,6 +20,10 @@ vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
     },
 }))
 vi.mock('@/hooks/useArchiveConversation', () => ({ useArchiveConversation: () => bar.archive }))
+vi.mock('@/hooks/useDeleteConversation', async () => {
+    const { createElement: draw } = await import('react')
+    return { useDeleteConversation: () => ({ ask: bar.askDelete, dialog: draw('p', { 'data-testid': 'delete-dialog' }) }) }
+})
 vi.mock('@/app/api/_actions/session.actions', () => ({ renameSessionAction: vi.fn(async () => true), listArchivedAgentSessionsAction: vi.fn() }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ selectAgent: vi.fn(), selectSpace: vi.fn() }) } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
@@ -41,7 +45,7 @@ function Harness() {
     const blankDraft = draftId === sessionId && !written.has(sessionId)
     const store = useForemanStore.getState()
     const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, empty: !written.has(sessionId), threadOpenRequest: 0, threads: [], threadListRead: true, untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread, onDraftAgain: store.draftAgain })
-    return createElement(ForemanTopBar, { conversations, generalId: bar.generalId, onNewTask: () => !blankDraft && store.newChat() })
+    return createElement(ForemanTopBar, { conversations, generalId: bar.generalId, onNewTask: () => !blankDraft && store.newChat(), onDragPointerDown: bar.drag })
 }
 
 let container: HTMLDivElement
@@ -140,6 +144,22 @@ describe('the Chief of Staff tabs', () => {
         press(props => props.onArchive(2))
         expect(bar.archive).toHaveBeenCalledTimes(1)
         expect(bar.props!.tabs.map(tab => tab.id)).toEqual([null, 'thread-1'])
+    })
+
+    it('asks to delete a thread from its tab, and never a "New conversation" the hub never heard of', () => {
+        act(() => useForemanStore.getState().openThread('thread-1'))
+        press(props => props.deleteOf(props.tabs[1])!())
+        expect(bar.askDelete).toHaveBeenCalledExactlyOnceWith('thread-1')
+        press(props => props.onCreate())
+        expect(bar.props!.deleteOf(bar.props!.tabs[2])).toBeUndefined()
+    })
+
+    it('drags by its bar, never by the confirmation it opens', () => {
+        const hold = (selector: string) => act(() => void container.querySelector(selector)!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
+        hold('[data-testid="delete-dialog"]')
+        expect(bar.drag).not.toHaveBeenCalled()
+        hold('[data-slot="tabs"]')
+        expect(bar.drag).toHaveBeenCalledTimes(1)
     })
 
     it('writes a title renamed from its tab into the list at once', async () => {

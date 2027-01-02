@@ -21,6 +21,7 @@ import { ArchiveIcon, CircleIcon, CopyIcon, MessagesSquare, PencilIcon, PlusIcon
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
+import { DeleteConversationItem } from './DeleteConversationItem'
 import { TabRenameField, useCopySessionId, useMarkUnread, type SessionRename, type SessionRenameState } from './SessionRename'
 
 export type TabState = 'live' | 'needs' | 'quiet'
@@ -52,6 +53,10 @@ type OpenChatsTabsProps = {
     onCloseOthers?: (index: number) => void
     // Sets the conversation aside, where closing its tab only hides it.
     onArchive?: (index: number) => void
+    // Erases the conversation for good, once confirmed. Undefined on a tab that holds none yet.
+    deleteOf?: (tab: SessionTab) => (() => void) | undefined
+    // Delete shows disabled, with why.
+    deleteLockedReason?: string
     onCreate: () => void
     // Without it the threads keep their places: none is dragged.
     onMove?: (from: number, to: number) => void
@@ -76,7 +81,7 @@ type OpenChatsTabsProps = {
  * into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onArchive, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, titlesRead, look = 'chip' }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onArchive, deleteOf, deleteLockedReason, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, titlesRead, look = 'chip' }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -152,6 +157,8 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                                         onClose={() => onClose(index)}
                                                         onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
                                                         onArchive={onArchive && sessionId ? () => onArchive(index) : undefined}
+                                                        onDelete={deleteOf?.(tab)}
+                                                        deleteLockedReason={deleteLockedReason}
                                                         onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
                                                         onMarkUnread={markUnreadOf(tab)}
                                                         rename={rename}
@@ -259,6 +266,8 @@ type ThreadTabProps = {
     // Undefined when no other thread is open.
     onCloseOthers?: () => void
     onArchive?: () => void
+    onDelete?: () => void
+    deleteLockedReason?: string
     // Undefined on a tab nobody has spoken in yet: there is no conversation to point at, nor to rename.
     onCopyId?: () => void
     onMarkUnread?: () => void
@@ -268,7 +277,7 @@ type ThreadTabProps = {
     titlesRead?: string | number
 }
 
-function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOthers, onArchive, onCopyId, onMarkUnread, rename, renaming, titlesRead }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOthers, onArchive, onDelete, deleteLockedReason, onCopyId, onMarkUnread, rename, renaming, titlesRead }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const tList = useTranslations('agent.agentChatsList')
@@ -336,6 +345,7 @@ function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOther
                     <XIcon className="size-4" />
                     {t('closeOtherTabs')}
                 </ContextMenuItem>
+                {onDelete && <DeleteConversationItem kit={{ Item: ContextMenuItem, Separator: ContextMenuSeparator }} onDelete={onDelete} lockedReason={deleteLockedReason} />}
             </ContextMenuContent>
         </ContextMenu>
     )

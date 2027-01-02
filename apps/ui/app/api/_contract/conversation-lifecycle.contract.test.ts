@@ -1,7 +1,7 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { AGENT, BAKERIES, CHIEF_GRACE, DIGEST, ELSEWHERE, PRICING, type Row, agentInBox, engine, notifications, resetConversationsContract, sessions, state, tables, transcript } from './conversations-contract.harness'
 import { CONVERSATION_TITLE_MAX, mobileApi } from '@rerun/contracts'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { EngineRequestError } from '@/lib/engine/client'
 import type { EngineRun } from '@/lib/engine/types'
@@ -85,6 +85,7 @@ describe('a conversation in the mobile app', () => {
             })
             state.db = db
             state.ctx = contractContext(db)
+            engine.requireEngineCapabilities.mockResolvedValue(new Set())
             engine.supportsSessionArchive.mockResolvedValue(true)
             engine.setSessionArchived.mockResolvedValue()
             engine.deleteSession.mockResolvedValue()
@@ -177,6 +178,14 @@ describe('a conversation in the mobile app', () => {
         it('keeps the thread on a machine that predates deleting', async () => {
             engine.supportsSessionArchive.mockResolvedValue(false)
             expect(await expectContract(mobileApi.deleteConversation, await remove(PRICING), 409)).toMatchObject({ code: 'conversationDeleteEngineOutdated' })
+            expect(state.db!.writes('sessions')).toEqual([])
+        })
+
+        it('keeps the thread on a machine that does not answer, and says so', async () => {
+            vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+            engine.requireEngineCapabilities.mockRejectedValueOnce(new Error('no answer'))
+            expect(await expectContract(mobileApi.deleteConversation, await remove(PRICING), 502)).toMatchObject({ code: 'workspaceMachineNotAnswering' })
+            expect(engine.deleteSession).not.toHaveBeenCalled()
             expect(state.db!.writes('sessions')).toEqual([])
         })
 

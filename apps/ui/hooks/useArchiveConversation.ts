@@ -5,14 +5,12 @@ import { useCallback } from 'react'
 import { toast } from 'sonner'
 
 import { archiveConversationAction, restoreConversationAction } from '@/app/api/_actions/session.actions'
-import { useErrorText, type Refusal } from '@/hooks/useErrorText'
+import { UNANSWERED, useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { announceConversationGone } from '@/lib/chat/conversation-gone'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useWorkspaceConversationsStore } from '@/stores/workspace-conversations.store'
 
 const UNDO_MS = 6000
-
-const UNANSWERED = { ok: false, code: 'generic' } as const
 
 /**
  * Archives a conversation from the list or from its tab, a run under way stopped first. It leaves the list at once
