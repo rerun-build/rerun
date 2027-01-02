@@ -22,6 +22,7 @@ import { arePaidAppsOffered, isStoragePackOffered } from '@/ee/lib/billing/plans
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { addonPriceCents, currencyOf, DAY_MS, formatAmount, isWhiteLabel, STORAGE_PACK_GIB, yearlySavingPercent, type AddonKey, type Brand } from '@rerun/contracts'
 import { DEFAULT_LOCALE } from '@rerun/i18n'
+import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { PAID_APP_PARAM } from '@/lib/apps/types'
 import { templatePitchIn } from '@/lib/templates/pitch-language'
@@ -182,6 +183,7 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
 
         case 'trustpilot_invite': {
             if (isWhiteLabel(brand)) return { skip: 'a review of Rerun has no place under another brand' }
+            if (!FOUNDER_SENDER) return { skip: 'no founder writes here' }
             const [routines, failures] = await Promise.all([
                 countRuns(supabase, snapshot.workspaceId, { since: new Date(now.getTime() - TRUSTPILOT_ACTIVE_WINDOW_DAYS * DAY_MS), event: ROUTINE_EVENTS, kind: 'done' }),
                 countRuns(supabase, snapshot.workspaceId, { since: new Date(now.getTime() - TRUSTPILOT_QUIET_MS), event: RUN_COMPLETION_EVENTS, kind: 'error' }),

@@ -86,7 +86,6 @@
         "usageDrop": "Ce au făcut luna aceasta coworkerii dumneavoastră din {brand}",
         "agencyWhiteLabelIntro": "Descoperiți {brand} White Label: vindeți agenți AI clienților dumneavoastră",
         "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
-        "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
         "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
         "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă",
         "organizationTeamInvite": "{inviter} v-a invitat în echipa {organization}",
@@ -579,12 +578,10 @@
         "footnote": "Preferați să discutăm mai întâi? <call>Programați un apel</call>, este opțional."
     },
     "trustpilotInvite": {
-        "preview": "Două minute pe Trustpilot, indiferent ce părere aveți",
-        "heading": "Cum vă merge cu {brand}?",
-        "headingNamed": "{firstName}, cum vă merge cu {brand}?",
-        "body": "Indiferent ce părere aveți, o recenzie pe Trustpilot le spune următoarelor echipe la ce să se aștepte, iar nouă ne spune ce să reparăm. Durează două minute.",
-        "button": "Scrieți o recenzie",
-        "footnote": "Durează două minute și citim fiecare recenzie."
+        "subject": "O mică favoare",
+        "intro": "Sunt Théo, cofondator {brand}. Am văzut că folosești mult {brand} în ultima vreme, îți mulțumesc pentru asta.",
+        "ask": "Ai avea două minute să ne lași o recenzie sinceră pe Trustpilot, bună sau rea? Suntem o echipă mică și ne-ar ajuta enorm: {url}",
+        "reply": "Poți și să răspunzi pur și simplu la acest e-mail, citesc tot."
     },
     "moreTimeLight": {
         "preview": "Încă {count} zile de probă gratuită pentru dumneavoastră",

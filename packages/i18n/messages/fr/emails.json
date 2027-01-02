@@ -86,7 +86,6 @@
         "usageDrop": "Ce que vos coworkers {brand} ont fait ce mois-ci",
         "agencyWhiteLabelIntro": "Découvrez {brand} White Label : vendez des agents IA à vos clients",
         "agencyWhiteLabelCancelled": "Avant de partir : {brand} White Label pourrait vous convenir ?",
-        "trustpilotInvite": "Votre avis sur {brand} nous aiderait énormément",
         "connectToolAny": "Connectez LinkedIn et WhatsApp à {brand} pour que vos coworkers y travaillent",
         "moreTimeLight": "Besoin de plus de temps ? Prenez {count} jours d'essai de plus",
         "organizationTeamInvite": "{inviter} vous invite dans l’équipe {organization}",
@@ -579,12 +578,10 @@
         "footnote": "Envie d'en parler d'abord ? <call>Réservez un appel</call>, c'est facultatif."
     },
     "trustpilotInvite": {
-        "preview": "Deux minutes sur Trustpilot, quel que soit votre avis",
-        "heading": "Que pensez-vous de {brand} ?",
-        "headingNamed": "{firstName}, que pensez-vous de {brand} ?",
-        "body": "Quel que soit votre avis, un avis sur Trustpilot dit aux prochaines équipes à quoi s'attendre, et à nous ce qu'il faut corriger. Cela prend deux minutes.",
-        "button": "Écrire un avis",
-        "footnote": "Cela prend deux minutes, et nous lisons chaque avis."
+        "subject": "Un petit service",
+        "intro": "C'est Théo, cofondateur de {brand}. J'ai vu que tu utilisais beaucoup {brand} ces derniers temps, merci pour ça.",
+        "ask": "Tu aurais deux minutes pour nous laisser un avis honnête sur Trustpilot, bon ou mauvais ? On est une petite équipe, et ça nous aiderait énormément : {url}",
+        "reply": "Tu peux aussi simplement répondre à cet email, je lis tout."
     },
     "moreTimeLight": {
         "preview": "{count} jours d'essai gratuits en plus pour vous",

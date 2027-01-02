@@ -86,7 +86,6 @@
         "usageDrop": "מה העמיתים שלך ב-{brand} עשו החודש",
         "agencyWhiteLabelIntro": "הכר את {brand} White Label: מכור סוכני AI ללקוחות שלך",
         "agencyWhiteLabelCancelled": "לפני שאתה הולך: האם {brand} White Label מתאים לך?",
-        "trustpilotInvite": "המשוב שלך על {brand} יעזור לנו מאוד",
         "connectToolAny": "חבר את LinkedIn ואת WhatsApp ל-{brand} כדי שהעמיתים שלך יעבדו בתוכם",
         "moreTimeLight": "צריך עוד זמן? קח עוד {count} ימי ניסיון",
         "organizationTeamInvite": "{inviter} הזמין אותך לצוות {organization}",
@@ -579,12 +578,10 @@
         "footnote": "רוצה לדבר על זה קודם? <call>קבע שיחה</call>, זה לא חובה."
     },
     "trustpilotInvite": {
-        "preview": "שתי דקות ב-Trustpilot, לא משנה מה דעתך",
-        "heading": "איך {brand} עובד בשבילך?",
-        "headingNamed": "{firstName}, איך {brand} עובד בשבילך?",
-        "body": "לא משנה מה דעתך, ביקורת ב-Trustpilot אומרת לצוותים הבאים למה לצפות, ואומרת לנו מה לתקן. זה לוקח שתי דקות.",
-        "button": "כתיבת ביקורת",
-        "footnote": "זה לוקח שתי דקות, ואנחנו קוראים כל ביקורת."
+        "subject": "טובה קטנה",
+        "intro": "כאן Théo, שותף מייסד של {brand}. ראיתי שהשתמשת הרבה ב-{brand} לאחרונה, תודה על זה.",
+        "ask": "אפשר לבקש ממך שתי דקות כדי להשאיר לנו ביקורת כנה ב-Trustpilot, טובה או רעה? אנחנו צוות קטן, וזה יעזור לנו מאוד: {url}",
+        "reply": "אפשר גם פשוט להשיב למייל הזה, אני קורא הכול."
     },
     "moreTimeLight": {
         "preview": "עוד {count} ימי ניסיון חינם בשבילך",

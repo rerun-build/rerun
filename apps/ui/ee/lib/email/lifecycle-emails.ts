@@ -26,12 +26,12 @@ import {
     TrialEnding,
     TrialFinalNotice,
     TrialStarted,
-    TrustpilotInvite,
     UsageDrop,
     UsageReview,
     WorkspacePaused,
     founderNote,
     renderEmail,
+    trustpilotInvite,
     type AgencyWhiteLabelVariant,
     type OnboardingResumeStep,
     type RecommendedTemplate,
@@ -100,24 +100,31 @@ async function deliver(recipient: Recipient, key: LifecycleSequenceKey, subject:
     return { ok: true, id: data?.id ?? null }
 }
 
-// The founder's note: plain text from a person, the answer going to the help inbox. Not sent where no
-// founder writes (a self-hosted install) nor under an organization's brand.
-export async function sendFounderNoteEmail(recipient: Recipient, input: { firstName: string | null; videoUrl: string }): Promise<SendEmailResult> {
+// What a co-founder writes himself: plain text from a person, the answer going to the help inbox. Not
+// sent where no founder writes (a self-hosted install) nor under an organization's brand.
+async function deliverFromFounder(
+    recipient: Recipient,
+    key: LifecycleSequenceKey,
+    write: (frame: { unsubscribeUrl: string; locale?: Locale; brand: Brand }) => { subject: string; text: string },
+): Promise<SendEmailResult> {
     const resend = getResendClient()
     if (!resend) return { ok: true, id: null, skipped: true }
     if (!FOUNDER_SENDER || !recipient.unsubscribeUrl) return { ok: false, error: 'no founder sender' }
-    const brand = recipient.brand ?? RERUN_BRAND
-    const { subject, text } = founderNote({ ...input, unsubscribeUrl: recipient.unsubscribeUrl, locale: recipient.locale, brand })
+    const { subject, text } = write({ unsubscribeUrl: recipient.unsubscribeUrl, locale: recipient.locale, brand: recipient.brand ?? RERUN_BRAND })
     const name = FOUNDER_SENDER.names[recipient.locale ?? 'en'] ?? FOUNDER_SENDER.names.en
     const delivery = redirectDelivery(recipient.to, subject)
     const { data, error } = await sendThrottled(() =>
         resend.emails.send({ from: `${name} <${FOUNDER_SENDER!.address}>`, replyTo: REPLY_TO, to: delivery.to, subject: delivery.subject, text, headers: listUnsubscribeHeaders(recipient.unsubscribeUrl!) }),
     )
     if (error) {
-        console.error('[email] failed to send founder_note email', error)
+        console.error(`[email] failed to send ${key} email`, error)
         return { ok: false, error: failureMarker(error) }
     }
     return { ok: true, id: data?.id ?? null }
+}
+
+export function sendFounderNoteEmail(recipient: Recipient, input: { firstName: string | null; videoUrl: string }): Promise<SendEmailResult> {
+    return deliverFromFounder(recipient, 'founder_note', frame => founderNote({ ...input, ...frame }))
 }
 
 export function sendOnboardingResumeEmail(recipient: Recipient, input: { firstName: string | null; step?: OnboardingResumeStep; resumeUrl: string; videoUrl?: string }): Promise<SendEmailResult> {
@@ -284,5 +291,5 @@ export function sendAgencyWhiteLabelEmail(
 }
 
 export function sendTrustpilotInviteEmail(recipient: Recipient, input: { firstName: string | null; reviewUrl: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'trustpilot_invite', translatorFor(recipient)('subjects.trustpilotInvite'), React.createElement(TrustpilotInvite, { ...input, ...frameOf(recipient) }))
+    return deliverFromFounder(recipient, 'trustpilot_invite', frame => trustpilotInvite({ ...input, ...frame }))
 }

@@ -86,7 +86,6 @@
         "usageDrop": "{brand} coworker'larınız bu ay neler yaptı",
         "agencyWhiteLabelIntro": "{brand} White Label ile tanışın: müşterilerinize yapay zeka ajanı satın",
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
-        "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
         "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
         "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın",
         "organizationTeamInvite": "{inviter} sizi {organization} ekibine davet etti",
@@ -579,12 +578,10 @@
         "footnote": "Önce konuşmak ister misiniz? <call>Görüşme ayarlayın</call>, isteğe bağlıdır."
     },
     "trustpilotInvite": {
-        "preview": "Ne düşünürseniz düşünün, Trustpilot'ta iki dakika",
-        "heading": "{brand} sizin için nasıl gidiyor?",
-        "headingNamed": "{firstName}, {brand} sizin için nasıl gidiyor?",
-        "body": "Ne düşünürseniz düşünün, Trustpilot'taki bir yorum sonraki ekiplere ne bekleyeceklerini, bize de neyi düzeltmemiz gerektiğini söyler. İki dakika sürer.",
-        "button": "Yorum yaz",
-        "footnote": "İki dakika sürer ve her yorumu okuyoruz."
+        "subject": "Küçük bir rica",
+        "intro": "Ben Théo, {brand} kurucu ortağı. Son zamanlarda {brand} uygulamasını çok kullandığını gördüm, bunun için teşekkürler.",
+        "ask": "Trustpilot'ta bize iyi ya da kötü, dürüst bir yorum bırakmak için iki dakikanı ayırabilir misin? Küçük bir ekibiz ve bu bize çok yardımcı olur: {url}",
+        "reply": "Bu e-postayı yanıtlaman da yeterli, hepsini okuyorum."
     },
     "moreTimeLight": {
         "preview": "Size {count} gün daha ücretsiz deneme",

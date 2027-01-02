@@ -86,7 +86,6 @@
         "usageDrop": "本月您的 {brand} 同事做了什么",
         "agencyWhiteLabelIntro": "认识 {brand} White Label：向您的客户出售 AI 智能体",
         "agencyWhiteLabelCancelled": "离开之前：{brand} White Label 适合您吗？",
-        "trustpilotInvite": "您对 {brand} 的反馈对我们帮助很大",
         "connectToolAny": "把 LinkedIn 和 WhatsApp 连接到 {brand}，让您的同事在其中工作",
         "moreTimeLight": "需要更多时间？再领取 {count} 天试用",
         "organizationTeamInvite": "{inviter} 邀请您加入 {organization} 团队",
@@ -579,12 +578,10 @@
         "footnote": "想先聊聊？<call>预约通话</call>，完全自愿。"
     },
     "trustpilotInvite": {
-        "preview": "无论您怎么想，在 Trustpilot 上花两分钟",
-        "heading": "{brand} 用得怎么样？",
-        "headingNamed": "{firstName}，{brand} 用得怎么样？",
-        "body": "无论您怎么想，在 Trustpilot 上的一条评价都能告诉后来的团队会遇到什么，也告诉我们该改进什么。只需两分钟。",
-        "button": "撰写评价",
-        "footnote": "只需两分钟，我们会阅读每一条评价。"
+        "subject": "想请你帮个小忙",
+        "intro": "我是 Théo，{brand} 的联合创始人。我看到你最近经常使用 {brand}，谢谢你。",
+        "ask": "能不能花两分钟，在 Trustpilot 上给我们留一条真实的评价，好评差评都可以？我们是个小团队，这会帮我们很大的忙：{url}",
+        "reply": "你也可以直接回复这封邮件，我每封都会看。"
     },
     "moreTimeLight": {
         "preview": "再送您 {count} 天免费试用",
