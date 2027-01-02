@@ -1,10 +1,13 @@
 'use client'
 
+import { useHoldMessageMenu } from '@/components/chat/message-actions/message-menu-hold'
+import { CopyImageButton } from '@/components/files/CopyImageButton'
 import { FilePreview } from '@/components/files/FilePreview'
 import { useFileContent } from '@/components/files/useFileContent'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { attachmentDisplayName } from '@/lib/chat/attachments-marker'
+import { filePreviewKind } from '@/lib/files/preview'
 import { rawUrlResolver, type RawUrlFor } from '@/lib/files/raw-url'
 import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon } from '@/lib/icons'
 import { readFromHub } from '@/lib/reads/read-from-hub'
@@ -34,6 +37,7 @@ export function chatFileReader(agentId: string | undefined, readFile: ReadChatFi
 /** Full-screen view of one attachment, with arrows across the message's other files. */
 export function AttachmentLightbox({ agentId, paths, names, index, rawUrlFor, readFile, onIndexChange, onClose }: AttachmentLightboxProps) {
     const t = useTranslations('chat.attachments')
+    useHoldMessageMenu()
     const path = paths[index]
     const name = names?.[index] ?? attachmentDisplayName(path)
     const rawUrl = rawUrlResolver(agentId, rawUrlFor)?.(path) ?? ''
@@ -59,6 +63,7 @@ export function AttachmentLightbox({ agentId, paths, names, index, rawUrlFor, re
                             </Button>
                         </>
                     )}
+                    {filePreviewKind(name) === 'image' && <CopyImageButton key={rawUrl} src={rawUrl} title={t('copyImage')} />}
                     <Button size="icon-sm" variant="ghost" asChild title={t('download')} aria-label={t('download')}>
                         <a href={rawUrl} download={name}>
                             <DownloadIcon className="size-4" />

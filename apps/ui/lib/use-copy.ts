@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { pictureAsPng } from '@/lib/files/picture-png'
+
 const CONFIRMATION_MS = 1200
 
 // A text still on its way (a link published first) is handed to the clipboard as a promise, in the
@@ -14,10 +16,17 @@ export function writeClipboard(value: string | Promise<string>): Promise<void> {
     return Promise.all([navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]), blob]).then(() => {})
 }
 
+// The picture at `src`, handed over as a promise for the same reason. Without a clipboard (plain http) or
+// ClipboardItem (an older Firefox) the write throws at once, which reads as a refusal.
+export async function writeImage(src: string): Promise<void> {
+    const png = pictureAsPng(src)
+    await Promise.all([navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]), png])
+}
+
 // Copy to the clipboard with the short "copied" confirmation the copy buttons share, and say whether
 // it went through. The timer is cleared on unmount: a dialog closed right after a copy would otherwise
 // set state on a dead node.
-export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; copy: (value: string | Promise<string>) => Promise<boolean> } {
+export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; copy: (value: string | Promise<string>) => Promise<boolean>; copyImage: (src: string) => Promise<boolean> } {
     const [copied, setCopied] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -25,9 +34,9 @@ export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; co
         if (timer.current) clearTimeout(timer.current)
     }, [])
 
-    const copy = useCallback(
-        (value: string | Promise<string>) =>
-            writeClipboard(value).then(
+    const confirm = useCallback(
+        (write: Promise<void>) =>
+            write.then(
                 () => {
                     setCopied(true)
                     if (timer.current) clearTimeout(timer.current)
@@ -38,6 +47,8 @@ export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; co
             ),
         [confirmationMs]
     )
+    const copy = useCallback((value: string | Promise<string>) => confirm(writeClipboard(value)), [confirm])
+    const copyImage = useCallback((src: string) => confirm(writeImage(src)), [confirm])
 
-    return { copied, copy }
+    return { copied, copy, copyImage }
 }

@@ -7,6 +7,7 @@ import { FLOATING_LAYER_ID } from '@/components/browser/floating-layer'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useBrowserWindowsStore } from '@/stores/browser-windows.store'
 import { useForemanStore } from '@/stores/foreman.store'
+import { stubPictureClipboard } from '@/test/picture-clipboard'
 
 import { useOpenFileWindow } from './FileWindowContext'
 import { FileWindowHost } from './FileWindowHost'
@@ -41,6 +42,7 @@ const App = () => (
             <Tile name="plan.md" />
             <Tile name="orders.csv" />
             <Tile name="invoice.pdf" />
+            <Tile name="pump.png" />
         </FileWindowHost>
         <div id={FLOATING_LAYER_ID} />
     </TooltipProvider>
@@ -68,6 +70,7 @@ beforeEach(async () => {
 
 afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     act(() => root.unmount())
     document.body.innerHTML = ''
 })
@@ -107,6 +110,26 @@ describe('the window of the files', () => {
         vi.spyOn(Date, 'now').mockReturnValue(3_000)
         await openFile('invoice.pdf')
         expect(document.querySelector('[data-preview]')?.getAttribute('data-url')).toBe('/raw?path=invoice.pdf&opened=3000')
+    })
+
+    it('copies the picture it shows, and offers it on a picture only', async () => {
+        const clipboard = stubPictureClipboard()
+        await openFile('invoice.pdf')
+        expect(document.querySelector('button[aria-label="Copy image"]')).toBeNull()
+        await openFile('pump.png')
+        const shown = document.querySelector('[data-preview]')?.getAttribute('data-url')
+        await press('Copy image')
+        expect(await clipboard.pictures()).toEqual([{ type: 'image/png', src: shown }])
+        expect(document.querySelector('button[aria-label="Image copied"]')).not.toBeNull()
+    })
+
+    it('puts away the tooltip of the copy button once pressed from the keyboard', async () => {
+        stubPictureClipboard()
+        await openFile('pump.png')
+        await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Copy image"]')!.focus())
+        expect(document.querySelector('[role="tooltip"]')).not.toBeNull()
+        await press('Copy image')
+        expect(document.querySelector('[role="tooltip"]')).toBeNull()
     })
 
     it('moves without drawing its file again', async () => {

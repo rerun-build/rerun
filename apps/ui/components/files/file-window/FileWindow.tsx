@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { memo, useEffect, useRef } from 'react'
 
 import { FloatingWindow } from '@/components/browser/FloatingWindow'
+import { CopyImageButton } from '@/components/files/CopyImageButton'
 import { FilePreview } from '@/components/files/FilePreview'
 import { useFileContent } from '@/components/files/useFileContent'
 import { Button } from '@/components/ui/button'
@@ -48,6 +49,7 @@ export function FileWindow({ files, activeUrl, onActiveChange, onCloseFile, plac
             bar={
                 <>
                     <FileTabs files={files} activeUrl={file.rawUrl} onSelect={onActiveChange} onClose={onCloseFile} />
+                    {filePreviewKind(file.name) === 'image' && <CopyImage key={file.rawUrl} file={file} />}
                     <Download file={file} />
                 </>
             }
@@ -63,16 +65,28 @@ export function FileWindow({ files, activeUrl, onActiveChange, onCloseFile, plac
     )
 }
 
+// From a URL the browser has not cached: a file opened again shows as it is by then.
+const shownUrl = (file: OpenedFile) => `${file.rawUrl}&opened=${file.openedAt}`
+
 // Kept out of the renders of a window that moves: a long table or document is too heavy to draw on every frame.
 const FileContent = memo(function FileContent({ file }: { file: OpenedFile }) {
     const { content, truncated, loading, error } = useFileContent(file)
     if (error) return <p className="p-3 text-xs text-destructive">{error}</p>
-    // Opened again, a text is read again in place; any other kind is drawn anew, from a URL the browser has not cached.
-    return <FilePreview key={filePreviewKind(file.name) === 'text' ? 'text' : file.openedAt} fileName={file.name} content={content} rawUrl={`${file.rawUrl}&opened=${file.openedAt}`} loading={loading} truncated={truncated} />
+    // Opened again, a text is read again in place; any other kind is drawn anew.
+    return <FilePreview key={filePreviewKind(file.name) === 'text' ? 'text' : file.openedAt} fileName={file.name} content={content} rawUrl={shownUrl(file)} loading={loading} truncated={truncated} />
 })
 
 function FileGlyph({ icon: Glyph }: { icon: LucideIcon }) {
     return <Glyph className="size-3.5 shrink-0 text-muted-foreground" />
+}
+
+function CopyImage({ file }: { file: OpenedFile }) {
+    const t = useTranslations('chat.attachments')
+    return (
+        <TooltipLabeled label={t('copyImage')}>
+            <CopyImageButton src={shownUrl(file)} className="shrink-0" />
+        </TooltipLabeled>
+    )
 }
 
 function Download({ file }: { file: OpenedFile }) {

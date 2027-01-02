@@ -23,6 +23,7 @@ export function ToolImageThumb({ agentId, path, rawUrlFor, fallback }: ToolImage
                 onClick={() => setOpen(true)}
                 title={name}
                 aria-label={t('open', { name })}
+                data-picture-src={rawUrl(path)}
                 className="pointer-events-auto relative h-5 w-8 shrink-0 overflow-hidden rounded-[5px] border border-border bg-muted transition-opacity hover:opacity-85"
             >
                 <img src={rawUrl(path)} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className="size-full object-cover object-top" />

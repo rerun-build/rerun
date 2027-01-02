@@ -31,7 +31,7 @@ export function AttachmentTile({ agentId, path, label, rawUrlFor, onOpen, standa
     const name = label ?? path.split('/').pop() ?? path
     const src = rawUrlResolver(agentId, rawUrlFor)?.(path) ?? null
     const kind = filePreviewKind(name)
-    const button = { type: 'button', onClick: onOpen, disabled: !src, title: name, 'aria-label': t('open', { name }) } as const
+    const button = { type: 'button', onClick: onOpen, disabled: !src, title: name, 'aria-label': t('open', { name }), 'data-picture-src': (kind === 'image' && src) || undefined } as const
 
     if (standalone && src && kind === 'image') {
         return (

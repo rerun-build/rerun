@@ -2,16 +2,20 @@
 
 import { useTranslations } from 'next-intl'
 import type { ReactionChip } from '@rerun/contracts'
-import { useRef, type MouseEvent, type ReactNode } from 'react'
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { toast } from 'sonner'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { MESSAGE_ACTION_KEYS, selectedTextIn, type MessageAction } from '@/lib/chat/message-actions'
+import { ImageIcon } from '@/lib/icons'
+import { writeImage } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 
 import { MessageReactionChips } from '@/components/chat/reactions/MessageReactions'
 
 import { MessageSelectionBar } from './MessageSelectionBar'
 import type { MessageActionItem } from './message-action-items'
+import { MessageMenuHoldProvider } from './message-menu-hold'
 
 const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', readAloud: 'readAloud', copy: 'copy', link: 'copyLink', appLink: 'copyAppLink', fork: 'fork', delete: 'delete' } as const
 
@@ -22,6 +26,9 @@ function isSelectionClick(event: MouseEvent<HTMLElement>): boolean {
     const target = event.target as HTMLElement
     return !target.closest('a, button, input, textarea, select, summary, label, [role="button"], [role="link"], [role="menuitem"], [data-message-actions]')
 }
+
+// The address of the picture under the pointer, which its thumbnail carries.
+const pictureUnder = (target: EventTarget): string | null => (target instanceof Element ? (target.closest<HTMLElement>('[data-picture-src]')?.dataset.pictureSrc ?? null) : null)
 
 type SelectableMessageProps = {
     messageId: string
@@ -44,14 +51,22 @@ type SelectableMessageProps = {
 // and the menu of a right click (a long press on a touch screen) run the same actions.
 export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, reactions, reading, children }: SelectableMessageProps) {
     const t = useTranslations('chat.messageActions')
+    const tAttachments = useTranslations('chat.attachments')
+    const [picture, setPicture] = useState<string | null>(null)
+    const [menuHeld, setMenuHeld] = useState(false)
     // Kept when the menu opens, since a click in the menu may clear the highlight before Copy runs.
     // Only a highlight already there at the press counts: Safari selects the word under the right
     // click before the menu opens, which would turn Copy into a copy of that one word.
     const pressSelection = useRef<string | null>(null)
     const menuSelection = useRef<string | null>(null)
+    const copyPicture = (src: string) =>
+        writeImage(src).then(
+            () => toast.success(tAttachments('imageCopied')),
+            () => toast.error(tAttachments('imageCopyFailed'))
+        )
     return (
         <ContextMenu>
-            <ContextMenuTrigger asChild>
+            <ContextMenuTrigger asChild disabled={menuHeld}>
                 <div
                     data-message-id={messageId}
                     data-selected={selected || undefined}
@@ -59,10 +74,13 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                     onPointerDown={event => {
                         pressSelection.current = selectedTextIn(event.currentTarget, window.getSelection())
                         menuSelection.current = null
+                        // A long press opens the menu from here, without a `contextmenu` of its own.
+                        setPicture(pictureUnder(event.target))
                     }}
                     onContextMenu={event => {
                         const opened = selectedTextIn(event.currentTarget, window.getSelection())
                         menuSelection.current = opened !== null && opened === pressSelection.current ? opened : null
+                        setPicture(pictureUnder(event.target))
                     }}
                     onClick={event => {
                         if (isSelectionClick(event)) onSelect()
@@ -74,7 +92,7 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                         !selected && !leaving && 'cursor-default hover:bg-muted/30'
                     )}
                 >
-                    {children}
+                    <MessageMenuHoldProvider value={setMenuHeld}>{children}</MessageMenuHoldProvider>
                     {/* Below the row of actions a reply shows on hover, which takes no room of its own. */}
                     {reading && <div className="mt-4 self-start">{reading}</div>}
                     {reactions && <MessageReactionChips chips={reactions.chips} isUser={isUser} onToggle={reactions.onReact} />}
@@ -82,6 +100,15 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                 </div>
             </ContextMenuTrigger>
             <ContextMenuContent className="min-w-48">
+                {picture && (
+                    <>
+                        <ContextMenuItem onSelect={() => void copyPicture(picture)}>
+                            <ImageIcon className="size-4" />
+                            {tAttachments('copyImage')}
+                        </ContextMenuItem>
+                        <ContextMenuSeparator />
+                    </>
+                )}
                 {items.map(({ action, icon: Icon, disabledReason, label }) => (
                     <MenuRow key={action} action={action} separated={action === 'delete'} disabled={!!disabledReason} onAction={action => onAction(action, menuSelection.current ?? undefined)}>
                         <Icon className="size-4" />
