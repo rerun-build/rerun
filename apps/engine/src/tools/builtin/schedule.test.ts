@@ -11,6 +11,12 @@ vi.mock('../../remote/registry.js', async importOriginal => ({
     listComputerViews: async () => computers.views,
 }))
 
+const desktop = vi.hoisted(() => ({ available: false }))
+vi.mock('../../desktop/session.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../desktop/session.js')>()),
+    computerAvailable: () => desktop.available,
+}))
+
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-schedules-'))
 process.env.RERUN_DATA_DIR = dataDir
 
@@ -511,5 +517,47 @@ describe('the reasoning effort of a routine (RER-2143)', () => {
         await run('schedule_create', { ...quota, body: 'python3 quota.py', script: {} })
         expect(await runAsModel('schedule_update', { slug: 'quota-check', effort: 'low' })).toContain('A script runs no model')
         expect(await runAsModel('schedule_create', { ...quota, body: '', effort: 'low', task: { slug: 'create' } }, scheduleTools(ctx, { runsTasks: true }))).toContain('A shown task runs with no model')
+    })
+})
+
+describe('a due routine read from the run that holds it back (RER-2143)', () => {
+    const withScreen = (sessionId = 'no-session') => scheduleTools({ ...ctx, sessionId, agent: { ...ctx.agent, config: { ...ctx.agent.config, tools: { ...ctx.agent.config.tools, computer: true } } } })
+    const WAITS = 'Next run: due since 2026-01-05T10:00:00.000Z, waiting for your current run to end'
+    const read = async (input: Record<string, unknown>, from = withScreen()) => {
+        await deleteSchedule(id, 'single-test')
+        await writeSchedule(id, { name: 'Single test', body: 'Test.', runAt: '2026-01-05T10:00:00.000Z', ...input })
+        return run('schedule_get', { slug: 'single-test' }, from)
+    }
+
+    beforeEach(() => {
+        desktop.available = true
+        return () => {
+            desktop.available = false
+        }
+    })
+
+    it('says it waits for the run to end, on a coworker with a screen', async () => {
+        expect(await read({})).toContain(WAITS)
+        expect(await read({ runAt: '2099-01-05T10:00:00.000Z' })).toContain('Next run: 2099-01-05T10:00:00.000Z')
+    })
+
+    it('says so without a screen only for the conversation it carries on', async () => {
+        desktop.available = false
+        expect(await read({})).toContain('Next run: 2026-01-05T10:00:00.000Z')
+        expect(await read({ conversationId: 'this-chat' }, withScreen('this-chat'))).toContain(WAITS)
+        expect(await read({ conversationId: 'another-chat' }, withScreen('this-chat'))).toContain('Next run: 2026-01-05T10:00:00.000Z')
+    })
+
+    it('says it in the list too', async () => {
+        await read({})
+        const line = async () => (await run('schedule_list', {}, withScreen())).split('\n').find(entry => entry.includes('(single-test)'))
+        expect(await line()).toBe('- Single test (single-test): once 2026-01-05T10:00:00.000Z, due, starts once your current run ends')
+        desktop.available = false
+        expect(await line()).toBe('- Single test (single-test): once 2026-01-05T10:00:00.000Z, next 2026-01-05T10:00:00.000Z')
+    })
+
+    it('says nothing of the sort for a check-in or a command, which start beside a run', async () => {
+        expect(await read({ checkIn: true })).not.toContain('waiting')
+        expect(await read({ kind: 'script', body: 'python3 quota.py' })).not.toContain('waiting')
     })
 })

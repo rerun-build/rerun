@@ -2,7 +2,7 @@ import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { engineSlug, agentScriptInputSchema, agentTaskInputSchema, providerSchema, scriptOfInput, scriptOfTaskInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type AgentTaskInput, type ScheduleScript, SCRIPT_NO_LIMIT_SEC } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, routineKindText, scheduleExists, updateScheduleAt, writeSchedule, type Schedule } from '../../schedules/loader.js'
-import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
+import { dueAt, isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder, scriptLimitRefusal } from '../../schedules/script-run.js'
 import { computerSettingsRefusal, coworkerView } from '../../remote/policy.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
@@ -15,6 +15,7 @@ import { assertCommandAllowed } from '../sandbox.js'
 import type { RunContext } from '../../runtime/context.js'
 import { getSession } from '../../db/repos/sessions.js'
 import { AUTOMATION_EFFORT_INPUT, PROVIDER_WITHOUT_MODEL, automationEffortRefusal, pinnedModel, savedEffortText } from './automation-model.js'
+import { offersComputer } from './computer.js'
 import { unknownComputer } from './remote-common.js'
 
 const SCHEDULE_CREATE_DESCRIPTION =
@@ -128,6 +129,16 @@ async function computerLabel(runsOn: string): Promise<string> {
     return view ? `#${view.handle}` : runsOn
 }
 
+// Since when a routine is due and held back by the run that reads it, as `startRoutine` decides: one
+// screen per coworker, and one run at a time in a conversation. A command or a check-in starts beside it.
+function heldByThisRun(ctx: RunContext, schedule: Schedule, now: Date): Date | null {
+    const due = dueAt(schedule, now)
+    if (!due || due > now) return null
+    if (schedule.script) return schedule.script.task ? due : null
+    if (schedule.checkIn && !schedule.conversationId) return null
+    return schedule.conversationId === ctx.sessionId || offersComputer(ctx.agent.config) ? due : null
+}
+
 // `checkInsOnly`: the organization switched routines off, and the Chief of Staff still keeps its
 // promises to come back to something. It reads its routines and creates nothing else. `runsTasks`: the user
 // showed it a task a routine can run.
@@ -199,7 +210,8 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                 return schedules
                     .map(s => {
                         const trigger = scheduleTimingText(s)
-                        const state = s.enabled ? `next ${nextRunAt(s, now) ?? 'never'}` : 'disabled'
+                        const next = heldByThisRun(ctx, s, now) ? 'due, starts once your current run ends' : `next ${nextRunAt(s, now) ?? 'never'}`
+                        const state = s.enabled ? next : 'disabled'
                         return `- ${s.name} (${s.slug}): ${routineKindText(s)}${trigger}, ${state}`
                     })
                     .join('\n')
@@ -211,6 +223,11 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
             execute: async ({ slug }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 const schedule = await readSchedule(id, slug)
+                const now = new Date()
+                const heldSince = heldByThisRun(ctx, schedule, now)
+                const nextRun = heldSince
+                    ? `due since ${heldSince.toISOString()}, waiting for your current run to end: it starts within 30 seconds after that, so waiting for it or reading it again in this run is no use.`
+                    : (nextRunAt(schedule, now) ?? 'never')
                 const lines = [
                     `${schedule.name} (${schedule.slug})`,
                     schedule.description ? `Description: ${schedule.description}` : '',
@@ -218,7 +235,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                     schedule.cron ? `Timezone: ${scheduleZoneText(schedule)}` : schedule.timezone ? `Timezone: ${schedule.timezone}` : '',
                     schedule.everyWeeks ? `Runs ${scheduleWeeksText(schedule)}` : '',
                     `Enabled: ${schedule.enabled}`,
-                    schedule.enabled ? `Next run: ${nextRunAt(schedule, new Date()) ?? 'never'}` : '',
+                    schedule.enabled ? `Next run: ${nextRun}` : '',
                     schedule.lastRunAt ? `Last run: ${schedule.lastRunAt}` : '',
                     schedule.model ? `Model: ${schedule.model}${schedule.provider ? ` (${schedule.provider})` : ''}` : '',
                     schedule.effort ? `Effort: ${schedule.effort}` : '',
