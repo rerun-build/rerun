@@ -41,11 +41,14 @@ const MAX_BROWSER_WINDOWS = 5
 
 type OpenPublished = { slug: string; url: string; title: string; access?: PublishedAccess; updatedAt?: string }
 
+type PlacedSlot = { z: number; slot: number }
+type HostedWindow = 'files' | 'terminals'
+
 type BrowserWindowsState = {
     windows: BrowserWindowEntry[]
-    // Where the one window of the chat's files sits among them, null while it is closed. What it shows
-    // stays with its host (FileWindowHost).
-    fileWindow: { z: number; slot: number } | null
+    // Where the one window of the chat's files and the one of the terminals sit among them, null while
+    // closed. What they show stays with their hosts (FileWindowHost, TerminalWindowHost).
+    hosted: Record<HostedWindow, PlacedSlot | null>
     topZ: number
     openPublished: (page: OpenPublished) => void
     openLink: (url: string, title?: string) => void
@@ -56,8 +59,8 @@ type BrowserWindowsState = {
     setMinimized: (id: string, minimized: boolean) => void
     reload: (id: string) => void
     markUpdated: (slug: string, updatedAt: string) => void
-    raiseFileWindow: () => void
-    dropFileWindow: () => void
+    raiseHosted: (window: HostedWindow) => void
+    dropHosted: (window: HostedWindow) => void
 }
 
 export const SHELL_WINDOW_ID = 'shell'
@@ -71,8 +74,8 @@ function linkWindowId(url: string): string {
 }
 
 // The lowest free place in the pile, so a window closed in the middle leaves its step to the next one.
-function freeSlot(windows: BrowserWindowEntry[], fileWindow: BrowserWindowsState['fileWindow']): number {
-    const taken = new Set([...windows, ...(fileWindow ? [fileWindow] : [])].map(entry => entry.slot))
+function freeSlot(windows: BrowserWindowEntry[], hosted: BrowserWindowsState['hosted']): number {
+    const taken = new Set([...windows, ...Object.values(hosted)].map(entry => entry?.slot))
     let slot = 0
     while (taken.has(slot)) slot += 1
     return slot
@@ -89,19 +92,19 @@ function withRoomForOne(windows: BrowserWindowEntry[]): BrowserWindowEntry[] {
 export const useBrowserWindowsStore = create<BrowserWindowsState>()((set, get) => {
     // Opening again what is already open brings it to the front, unfolded.
     const open = (entry: Omit<BrowserWindowEntry, 'z' | 'slot' | 'reloadKey' | 'minimized'>) => {
-        const { windows, topZ, fileWindow } = get()
+        const { windows, topZ, hosted } = get()
         const z = topZ + 1
         if (windows.some(existing => existing.id === entry.id)) {
             set({ topZ: z, windows: windows.map(existing => (existing.id === entry.id ? { ...existing, ...entry, url: entry.kind === 'link' ? existing.url : entry.url, src: entry.src ?? existing.src, minimized: false, z } : existing)) })
             return
         }
         const kept = withRoomForOne(windows)
-        set({ topZ: z, windows: [...kept, { ...entry, reloadKey: 0, minimized: false, z, slot: freeSlot(kept, fileWindow) }] })
+        set({ topZ: z, windows: [...kept, { ...entry, reloadKey: 0, minimized: false, z, slot: freeSlot(kept, hosted) }] })
     }
 
     return {
         windows: [],
-        fileWindow: null,
+        hosted: { files: null, terminals: null },
         topZ: 0,
         openPublished: page => open({ id: publishedWindowId(page.slug), kind: 'published', url: page.url, title: page.title, slug: page.slug, access: page.access, updatedAt: page.updatedAt, src: null }),
         openLink: (url, title) => open({ id: linkWindowId(url), kind: 'link', url, href: url, title: title || (siteOf(url) ?? url), src: null }),
@@ -117,13 +120,14 @@ export const useBrowserWindowsStore = create<BrowserWindowsState>()((set, get) =
         patch: (id, change) => set(state => ({ windows: state.windows.map(entry => (entry.id === id ? { ...entry, ...change } : entry)) })),
         setMinimized: (id, minimized) => set(state => ({ windows: state.windows.map(entry => (entry.id === id ? { ...entry, minimized } : entry)) })),
         reload: id => set(state => ({ windows: state.windows.map(entry => (entry.id === id ? { ...entry, reloadKey: entry.reloadKey + 1 } : entry)) })),
-        raiseFileWindow: () =>
+        raiseHosted: window =>
             set(state => {
-                if (state.fileWindow && state.fileWindow.z === state.topZ) return state
+                const placed = state.hosted[window]
+                if (placed && placed.z === state.topZ) return state
                 const z = state.topZ + 1
-                return { topZ: z, fileWindow: { z, slot: state.fileWindow?.slot ?? freeSlot(state.windows, null) } }
+                return { topZ: z, hosted: { ...state.hosted, [window]: { z, slot: placed?.slot ?? freeSlot(state.windows, state.hosted) } } }
             }),
-        dropFileWindow: () => set({ fileWindow: null }),
+        dropHosted: window => set(state => ({ hosted: { ...state.hosted, [window]: null } })),
         markUpdated: (slug, updatedAt) =>
             set(state => {
                 const id = publishedWindowId(slug)

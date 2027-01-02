@@ -85,6 +85,10 @@
                 "automation": "자동화",
                 "fullDiskAccess": "전체 디스크 접근 권한"
             }
+        },
+        "terminal": {
+            "label": "터미널",
+            "hint": "채팅에서 여기에 터미널을 열어요"
         }
     },
     "linked": "연결됨",
@@ -165,6 +169,7 @@
         "screen": "화면",
         "screenOn": "켜짐. 동료가 창 하나를 사용할 수 있고, 허용이 필요해요.",
         "screenOff": "꺼짐. 이 컴퓨터의 {brand} 앱에서만 켤 수 있어요.",
+        "terminalOff": "꺼짐. 이 컴퓨터의 {brand} 앱에서 켜세요.",
         "machine": "머신",
         "system": "시스템",
         "processor": "프로세서",
@@ -231,5 +236,29 @@
         "allowed": "허용됨",
         "denied": "거부됨",
         "failed": "컴퓨터에 저장되지 않았어요. 다시 시도하세요."
+    },
+    "terminal": {
+        "open": "터미널",
+        "newShell": "새 터미널",
+        "command": "명령어",
+        "reconnect": "다시 연결",
+        "dropped": "연결 끊김",
+        "over": {
+            "ended": "터미널이 종료됨",
+            "switched_off": "이 컴퓨터에서 터미널이 꺼져 있어요",
+            "paused": "이 컴퓨터에서 일시중지됨",
+            "disconnected": "컴퓨터가 오프라인이에요",
+            "forbidden": "더 이상 이 터미널을 열 수 없어요",
+            "failed": "터미널을 열지 못했어요"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "위",
+            "down": "아래",
+            "left": "왼쪽",
+            "right": "오른쪽"
+        }
     }
 }

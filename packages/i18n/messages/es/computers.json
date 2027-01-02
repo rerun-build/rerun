@@ -85,6 +85,10 @@
                 "automation": "Automatización",
                 "fullDiskAccess": "Acceso total al disco"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Abre una aquí desde el chat"
         }
     },
     "linked": "Vinculadas",
@@ -165,6 +169,7 @@
         "screen": "Pantalla",
         "screenOn": "Activado. Un coworker puede usar una ventana de esta computadora, con tu aprobación.",
         "screenOff": "Desactivada. Solo se activa desde la app de {brand} de esta computadora.",
+        "terminalOff": "Desactivada. Actívala en la app de {brand} de esta computadora.",
         "machine": "Máquina",
         "system": "Sistema",
         "processor": "Procesador",
@@ -231,5 +236,29 @@
         "allowed": "Permitido",
         "denied": "Denegado",
         "failed": "No se guardó en la computadora. Inténtalo de nuevo."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Nueva terminal",
+        "command": "Comando",
+        "reconnect": "Reconectar",
+        "dropped": "Conexión perdida",
+        "over": {
+            "ended": "Terminal cerrada",
+            "switched_off": "Terminal desactivada en esta computadora",
+            "paused": "En pausa en esta computadora",
+            "disconnected": "La computadora está sin conexión",
+            "forbidden": "Ya no puedes abrir esta terminal",
+            "failed": "No se pudo abrir la terminal"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Arriba",
+            "down": "Abajo",
+            "left": "Izquierda",
+            "right": "Derecha"
+        }
     }
 }

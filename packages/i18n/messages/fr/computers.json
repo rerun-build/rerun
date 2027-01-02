@@ -85,6 +85,10 @@
                 "automation": "Automatisation",
                 "fullDiskAccess": "Accès complet au disque"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "En ouvrir un ici depuis le chat"
         }
     },
     "linked": "Liés",
@@ -165,6 +169,7 @@
         "screen": "Écran",
         "screenOn": "Activé. Un coworker peut utiliser une fenêtre de cet ordinateur, avec votre accord.",
         "screenOff": "Désactivé. Il ne s'active que depuis l'app {brand} de cet ordinateur.",
+        "terminalOff": "Désactivé. Activez-le dans l'app {brand} de cet ordinateur.",
         "machine": "Machine",
         "system": "Système",
         "processor": "Processeur",
@@ -231,5 +236,29 @@
         "allowed": "Autorisé",
         "denied": "Refusé",
         "failed": "Non enregistré sur l'ordinateur. Réessayez."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Nouveau terminal",
+        "command": "Commande",
+        "reconnect": "Reconnecter",
+        "dropped": "Connexion perdue",
+        "over": {
+            "ended": "Terminal fermé",
+            "switched_off": "Le terminal est désactivé sur cet ordinateur",
+            "paused": "En pause sur cet ordinateur",
+            "disconnected": "L'ordinateur est hors ligne",
+            "forbidden": "Vous ne pouvez plus ouvrir ce terminal",
+            "failed": "Le terminal n'a pas pu s'ouvrir"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Haut",
+            "down": "Bas",
+            "left": "Gauche",
+            "right": "Droite"
+        }
     }
 }

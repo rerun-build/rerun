@@ -85,6 +85,10 @@
                 "automation": "Tự động hóa",
                 "fullDiskAccess": "Truy cập toàn bộ ổ đĩa"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Mở terminal tại đây từ khung chat"
         }
     },
     "linked": "Đã liên kết",
@@ -165,6 +169,7 @@
         "screen": "Màn hình",
         "screenOn": "Đang bật. Coworker có thể dùng một cửa sổ, khi bạn đồng ý.",
         "screenOff": "Đang tắt. Chỉ có thể bật từ ứng dụng {brand} trên máy tính này.",
+        "terminalOff": "Đang tắt. Hãy bật trong ứng dụng {brand} trên máy tính này.",
         "machine": "Máy",
         "system": "Hệ thống",
         "processor": "Bộ xử lý",
@@ -231,5 +236,29 @@
         "allowed": "Đã cho phép",
         "denied": "Đã từ chối",
         "failed": "Chưa lưu vào máy tính. Thử lại."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Terminal mới",
+        "command": "Lệnh",
+        "reconnect": "Kết nối lại",
+        "dropped": "Mất kết nối",
+        "over": {
+            "ended": "Terminal đã kết thúc",
+            "switched_off": "Terminal đang tắt trên máy tính này",
+            "paused": "Đã tạm dừng trên máy tính này",
+            "disconnected": "Máy tính đang ngoại tuyến",
+            "forbidden": "Bạn không còn mở được terminal này",
+            "failed": "Không mở được terminal"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Lên",
+            "down": "Xuống",
+            "left": "Trái",
+            "right": "Phải"
+        }
     }
 }

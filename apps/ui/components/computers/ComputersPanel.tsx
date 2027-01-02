@@ -1,6 +1,6 @@
 'use client'
 
-import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type DesktopRemoteComputerState, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
+import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type DesktopRemoteComputerState, type RemoteAccessMode, type RemoteComputerSettingsPatch, type TerminalTarget } from '@rerun/contracts'
 import { formatBytes, shortRelativeTime } from '@rerun/i18n/format'
 import { PanelList, PanelRow, PanelSection, PanelToggle, Skeleton, SkeletonPanelRows } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCoworkerOptions } from '@/hooks/useCoworkerOptions'
 import { useErrorText } from '@/hooks/useErrorText'
+import { canOpenTerminal } from '@/lib/computers/terminal'
 import { linkedAnywhere, linkHere } from '@/lib/computers/this-computer'
 import type { ComputerItem, ComputersList } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
@@ -40,11 +41,15 @@ type PanelProps = {
     onChanged: () => Promise<void> | void
     // Opens the This computer page of My account, where the computer the app runs on is set.
     onOpenSettings: () => void
+    // Absent where no window can open.
+    onOpenTerminal?: OpenTerminal
 }
+
+type OpenTerminal = (target: TerminalTarget, title: string) => void
 
 // The dialog of the workspace menu, next to the Vault and the AI providers: the computers linked to
 // the workspace, then one computer's settings in a drill-in.
-export function ComputersPanel({ list, error, onChanged, onOpenSettings }: PanelProps) {
+export function ComputersPanel({ list, error, onChanged, onOpenSettings, onOpenTerminal }: PanelProps) {
     const t = useTranslations('computers')
     const tDetail = useTranslations('computers.detail')
     const [openId, setOpenId] = useState<string | null>(null)
@@ -76,11 +81,11 @@ export function ComputersPanel({ list, error, onChanged, onOpenSettings }: Panel
             <div className="flex min-h-0 flex-1 flex-col">
                 <PanelSteps stepKey={selected?.id ?? 'list'} depth={selected ? 1 : 0}>
                     {selected ? (
-                        <ComputerDetail computer={selected} machine={here?.computerId === selected.id ? machine : null} onOpenSettings={onOpenSettings} onBack={() => setOpenId(null)} onChanged={onChanged} />
+                        <ComputerDetail computer={selected} machine={here?.computerId === selected.id ? machine : null} onOpenSettings={onOpenSettings} onOpenTerminal={onOpenTerminal} onBack={() => setOpenId(null)} onChanged={onChanged} />
                     ) : list === null || askingTheApp ? (
                         error ? <p className="p-4 text-sm text-destructive">{error}</p> : <ComputersSkeleton />
                     ) : (
-                        <ComputerList list={list} machine={machine} hereId={here?.computerId ?? null} onOpen={setOpenId} onOpenSettings={onOpenSettings} onChanged={onChanged} />
+                        <ComputerList list={list} machine={machine} hereId={here?.computerId ?? null} onOpen={setOpenId} onOpenSettings={onOpenSettings} onOpenTerminal={onOpenTerminal} onChanged={onChanged} />
                     )}
                 </PanelSteps>
             </div>
@@ -94,19 +99,23 @@ type ListProps = {
     hereId: string | null
     onOpen: (id: string) => void
     onOpenSettings: () => void
+    onOpenTerminal?: OpenTerminal
     onChanged: () => Promise<void> | void
 }
 
-function ComputerList({ list, machine, hereId, onOpen, onOpenSettings, onChanged }: ListProps) {
+function ComputerList({ list, machine, hereId, onOpen, onOpenSettings, onOpenTerminal, onChanged }: ListProps) {
     const t = useTranslations('computers')
     const inDesktopApp = !!desktopShell('remoteComputer')
     const thisOne = list.computers.find(computer => computer.id === hereId)
     const others = list.computers.filter(computer => computer !== thisOne)
     const offered = machine && !hereId ? machine : null
 
+    const machineRow = list.machineTerminal && onOpenTerminal && <MachineRow onOpenTerminal={onOpenTerminal} />
+
     if (list.computers.length === 0 && !inDesktopApp) {
         return (
-            <PanelScroller className="p-4">
+            <PanelScroller className="space-y-6 p-4">
+                {machineRow}
                 <EmptyComputers />
             </PanelScroller>
         )
@@ -116,6 +125,7 @@ function ComputerList({ list, machine, hereId, onOpen, onOpenSettings, onChanged
         <PanelScroller className="space-y-6 p-4">
             {list.engine === 'needs-update' && <ComputerNote>{t('engineNeedsUpdate')}</ComputerNote>}
             {list.engine === 'unreachable' && <ComputerNote tone="neutral">{t('engineUnreachable')}</ComputerNote>}
+            {machineRow}
             {(offered || thisOne) && (
                 <PanelSection label={t('thisComputer.heading')}>
                     {offered && <ThisComputerLinkRow state={offered} onOpen={linkedAnywhere(offered) ? onOpenSettings : undefined} onLinked={onChanged} />}
@@ -176,6 +186,27 @@ function RowStatus({ computer }: { computer: ComputerItem }) {
     )
 }
 
+// The machine the coworkers live on: nothing to set here, only its terminal.
+function MachineRow({ onOpenTerminal }: { onOpenTerminal: OpenTerminal }) {
+    const t = useTranslations('computers')
+    const title = t('computerSelect.workspaceMachine')
+    return (
+        <PanelList>
+            <PanelRow leading={<OsTile os="linux" />} title={title} actions={<TerminalButton onClick={() => onOpenTerminal({ kind: 'machine' }, title)} />} />
+        </PanelList>
+    )
+}
+
+function TerminalButton({ onClick }: { onClick: () => void }) {
+    const t = useTranslations('computers.terminal')
+    return (
+        <Button size="sm" variant="outline" onClick={onClick}>
+            <TerminalIcon className="size-3.5" />
+            {t('open')}
+        </Button>
+    )
+}
+
 function EmptyComputers() {
     const t = useTranslations('computers.empty')
     return (
@@ -211,11 +242,12 @@ type DetailProps = {
     // Set when it is the computer the app runs on.
     machine: DesktopRemoteComputerState | null
     onOpenSettings: () => void
+    onOpenTerminal?: OpenTerminal
     onBack: () => void
     onChanged: () => Promise<void> | void
 }
 
-function ComputerDetail({ computer, machine, onOpenSettings, onBack, onChanged }: DetailProps) {
+function ComputerDetail({ computer, machine, onOpenSettings, onOpenTerminal, onBack, onChanged }: DetailProps) {
     const t = useTranslations('computers')
     const tDetail = useTranslations('computers.detail')
     const locale = useLocale()
@@ -287,6 +319,23 @@ function ComputerDetail({ computer, machine, onOpenSettings, onBack, onChanged }
             <PanelScroller className="space-y-6 p-4">
                 {computer.status === 'offline' && <ComputerNote tone="neutral">{computer.lastSeenAt ? tDetail('offlineSince', { when: shortRelativeTime(computer.lastSeenAt, locale) }) : tDetail('neverConnected')}</ComputerNote>}
                 {computer.status === 'paused' && <ComputerNote>{tDetail('paused')}</ComputerNote>}
+
+                {onOpenTerminal && computer.canManage && computer.status !== 'offline' && computer.status !== 'paused' && (
+                    <PanelList>
+                        <PanelRow
+                            icon={TerminalIcon}
+                            title={t('terminal.open')}
+                            description={computer.capabilities.includes('terminal') ? undefined : tDetail('terminalOff')}
+                            actions={
+                                canOpenTerminal(computer) && (
+                                    <Button size="sm" variant="outline" onClick={() => onOpenTerminal({ kind: 'computer', computerId: computer.id }, computer.name)}>
+                                        {tDetail('open')}
+                                    </Button>
+                                )
+                            }
+                        />
+                    </PanelList>
+                )}
 
                 {machine && (
                     <PanelRow

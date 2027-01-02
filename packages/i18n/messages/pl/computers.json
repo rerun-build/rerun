@@ -85,6 +85,10 @@
                 "automation": "Automatyzacja",
                 "fullDiskAccess": "Pełny dostęp do dysku"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Otwórz go tutaj z czatu"
         }
     },
     "linked": "Połączone",
@@ -165,6 +169,7 @@
         "screen": "Ekran",
         "screenOn": "Wł. Coworker może używać jednego okna, za twoją zgodą.",
         "screenOff": "Wył. Można włączyć tylko w aplikacji {brand} na tym komputerze.",
+        "terminalOff": "Wył. Włącz w aplikacji {brand} na tym komputerze.",
         "machine": "Maszyna",
         "system": "System",
         "processor": "Procesor",
@@ -231,5 +236,29 @@
         "allowed": "Zezwolono",
         "denied": "Odrzucono",
         "failed": "Nie zapisano na komputerze. Spróbuj ponownie."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Nowy terminal",
+        "command": "Polecenie",
+        "reconnect": "Połącz ponownie",
+        "dropped": "Utracono połączenie",
+        "over": {
+            "ended": "Terminal zakończony",
+            "switched_off": "Terminal jest wyłączony na tym komputerze",
+            "paused": "Wstrzymano na tym komputerze",
+            "disconnected": "Komputer jest offline",
+            "forbidden": "Nie możesz już otworzyć tego terminala",
+            "failed": "Nie udało się otworzyć terminala"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "W górę",
+            "down": "W dół",
+            "left": "W lewo",
+            "right": "W prawo"
+        }
     }
 }

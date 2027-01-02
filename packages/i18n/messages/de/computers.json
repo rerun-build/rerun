@@ -85,6 +85,10 @@
                 "automation": "Automation",
                 "fullDiskAccess": "Festplattenvollzugriff"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Hier eines aus dem Chat öffnen"
         }
     },
     "linked": "Verknüpft",
@@ -165,6 +169,7 @@
         "screen": "Bildschirm",
         "screenOn": "An. Ein Coworker darf ein Fenster dieses Computers nutzen, mit deiner Freigabe.",
         "screenOff": "Aus. Er lässt sich nur in der {brand}-App dieses Computers einschalten.",
+        "terminalOff": "Aus. Schalte es in der {brand}-App auf diesem Computer ein.",
         "machine": "Gerät",
         "system": "System",
         "processor": "Prozessor",
@@ -231,5 +236,29 @@
         "allowed": "Erlaubt",
         "denied": "Abgelehnt",
         "failed": "Nicht gespeichert. Versuche es erneut."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Neues Terminal",
+        "command": "Befehl",
+        "reconnect": "Neu verbinden",
+        "dropped": "Verbindung verloren",
+        "over": {
+            "ended": "Terminal beendet",
+            "switched_off": "Das Terminal ist auf diesem Computer aus",
+            "paused": "Auf diesem Computer pausiert",
+            "disconnected": "Der Computer ist offline",
+            "forbidden": "Du kannst dieses Terminal nicht mehr öffnen",
+            "failed": "Das Terminal ließ sich nicht öffnen"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Strg",
+            "up": "Hoch",
+            "down": "Runter",
+            "left": "Links",
+            "right": "Rechts"
+        }
     }
 }

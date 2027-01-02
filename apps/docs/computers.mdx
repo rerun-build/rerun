@@ -15,7 +15,7 @@ The coworker stays where it is. The computer only runs what it is asked, and onl
 2. In the app, click your name at the foot of the list on the left (on the board or a phone: the workspace pill, then your name at the foot of its menu), then **This computer**. The page is only there in the desktop app.
 3. Click **Link**, give the computer a name and click **Link**.
 
-The same **Link** waits at the top of **Computers**, in the workspace menu. A computer can be linked to several workspaces: open each one in the app and link it there. **This computer** lists them under **Linked to**. **Pause**, **Screen control**, **Admin commands**, the **Working folder** and **Mac apps** are set there once, for every workspace the computer is linked to.
+The same **Link** waits at the top of **Computers**, in the workspace menu. A computer can be linked to several workspaces: open each one in the app and link it there. **This computer** lists them under **Linked to**. **Pause**, **Screen control**, **Admin commands**, **Terminal**, the **Working folder** and **Mac apps** are set there once, for every workspace the computer is linked to.
 
 A coworker that needs your computer while none is linked asks for it in the chat: in the desktop app, the card holds the same form, with the computer's name filled in, and **Link this computer** links it in one click; the coworker then picks up its task. On the web, the card offers to get the desktop app, and waits in the conversation until you open it there. **Not now** leaves the computer unlinked, and the coworker goes on without it. The workspaces of a white label organization do not show this card.
 
@@ -98,7 +98,7 @@ Admin commands need a keychain: they are not offered on a Linux desktop without 
 
 ## Long jobs
 
-A render, a training or a big download runs as a job: the coworker starts it, tells you it is running, and is free for other work. A card in the chat shows how the job is doing, the last lines it printed, and a **Stop** button. When the job ends, the coworker wakes up in the same conversation with its result and tells you what came out of it. With **Without anyone in the chat** turned off, it still tells you, and runs nothing more on the computer until you are back.
+A render, a training or a big download runs as a job: the coworker starts it, tells you it is running, and is free for other work. A card in the chat shows how the job is doing, the last lines it printed, and a **Stop** button. **Terminal**, next to it, follows all it prints, live (see [Open a terminal](#open-a-terminal)). When the job ends, the coworker wakes up in the same conversation with its result and tells you what came out of it. With **Without anyone in the chat** turned off, it still tells you, and runs nothing more on the computer until you are back.
 
 - A computer runs four jobs at once at most.
 - While a job runs, the computer does not go to sleep on its own. A closed laptop lid still puts it to sleep: the job goes on when it wakes.
@@ -108,6 +108,25 @@ A render, a training or a big download runs as a job: the coworker starts it, te
 ### Scripts on a schedule
 
 A [scheduled task that runs a script](/agents/automations#run-a-script-without-a-model) can run on a linked computer, with no model: pick the computer in **Runs on**. It starts as a job, so it may last up to its **Stop after** limit (one hour at most), and its run keeps its exit code and the end of what it printed. It needs **Without anyone in the chat** on, and a program the approval mode of the routine's coworker lets through without a card: always allow it, or give the computer or that coworker **Full access**. When the computer is offline, paused, or would ask first, nothing runs and the run fails with the reason. A computer that goes offline while the script runs fails the run a minute after its **Stop after** limit, and the script is stopped when the computer comes back. A restart of the workspace machine does not stop the script: it runs on, with the same limit.
+
+## Open a terminal
+
+Type commands on a linked computer, or on your workspace's machine, without leaving the chat. The terminal opens in a window next to the conversation, in the web app and the desktop app, and full screen in the mobile app.
+
+**On a linked computer**, switch **Terminal** on first, on the computer itself: **My account** > **This computer**. It is off until you do, and can only be turned on there. Then:
+
+- **Terminal** on the card of a [long job](#long-jobs) shows what the job prints, live. You only watch it: closing the window leaves the job running. In the web app and the desktop app, **+** opens a shell on the same computer, in another tab.
+- **Terminal** in the settings of the computer, in **Computers**, opens a shell there.
+
+Only the person who linked the computer and the people who manage the computers can open one.
+
+**On your workspace's machine**, the one your coworkers live on, open **Computers**: **Workspace machine** comes first, with its **Terminal** button. It shows to the people whose role may manage the machine.
+
+- What you type runs at once, as the account the app or the machine runs under, with no card: [approvals](#approvals) are for the coworkers.
+- A shell ends when you close its tab, and when the connection drops: **Reconnect** opens a new one. A job you were watching comes back with what it printed.
+- Turning **Terminal** off, pausing, unlinking the computer or quitting the app ends the terminals open on it. So does losing the right to open one, within a minute.
+- Up to eight terminals stay open at once on a computer, and as many on the machine.
+- The [audit log](/audit-log) keeps who opened a shell, where and when, never what was typed.
 
 ## An MCP server on the computer
 
@@ -234,6 +253,7 @@ In the desktop app, under **My account** > **This computer**:
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The menu of the Rerun icon (right-click it, in the menu bar on a Mac) pauses and resumes too.
 - **Screen control** (Mac, Windows and Linux) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain, and lets you turn it on from your other devices if you say so here. See [Run commands as an administrator](#run-commands-as-an-administrator).
+- **Terminal** lets you open one on this computer from the chat. See [Open a terminal](#open-a-terminal).
 - **Mac apps** (Mac) lets coworkers use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one turned on here. See [Use the apps of your Mac](#use-the-apps-of-your-mac).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Linked to** lists the workspaces the computer is linked to: **Unlink** removes it from that one, and the others keep it.

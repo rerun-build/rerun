@@ -85,6 +85,10 @@
                 "automation": "Otomasyon",
                 "fullDiskAccess": "Tam Disk Erişimi"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Sohbetten burada bir tane açın"
         }
     },
     "linked": "Bağlı",
@@ -165,6 +169,7 @@
         "screen": "Ekran",
         "screenOn": "Açık. Bir coworker, sizin onayınızla, bilgisayarın tek bir penceresini kullanabilir.",
         "screenOff": "Kapalı. Yalnızca bu bilgisayardaki {brand} uygulamasından açılabilir.",
+        "terminalOff": "Kapalı. Bu bilgisayardaki {brand} uygulamasından açın.",
         "machine": "Makine",
         "system": "Sistem",
         "processor": "İşlemci",
@@ -231,5 +236,29 @@
         "allowed": "İzin verildi",
         "denied": "Reddedildi",
         "failed": "Bilgisayara kaydedilmedi. Yeniden deneyin."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Yeni terminal",
+        "command": "Komut",
+        "reconnect": "Yeniden bağlan",
+        "dropped": "Bağlantı koptu",
+        "over": {
+            "ended": "Terminal kapandı",
+            "switched_off": "Terminal bu bilgisayarda kapalı",
+            "paused": "Bu bilgisayarda duraklatıldı",
+            "disconnected": "Bilgisayar çevrimdışı",
+            "forbidden": "Bu terminali artık açamazsınız",
+            "failed": "Terminal açılamadı"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Yukarı",
+            "down": "Aşağı",
+            "left": "Sol",
+            "right": "Sağ"
+        }
     }
 }

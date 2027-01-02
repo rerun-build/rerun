@@ -85,6 +85,10 @@
                 "automation": "Automatisering",
                 "fullDiskAccess": "Volledige schijftoegang"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Open er hier een vanuit de chat"
         }
     },
     "linked": "Gekoppeld",
@@ -165,6 +169,7 @@
         "screen": "Scherm",
         "screenOn": "Aan. Een coworker mag één venster ervan gebruiken, met jouw ja.",
         "screenOff": "Uit. Kan alleen worden aangezet vanuit de {brand}-app op deze computer.",
+        "terminalOff": "Uit. Zet het aan in de {brand}-app op deze computer.",
         "machine": "Machine",
         "system": "Systeem",
         "processor": "Processor",
@@ -231,5 +236,29 @@
         "allowed": "Toegestaan",
         "denied": "Geweigerd",
         "failed": "Niet opgeslagen op de computer. Probeer opnieuw."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Nieuwe terminal",
+        "command": "Opdracht",
+        "reconnect": "Opnieuw verbinden",
+        "dropped": "Verbinding verbroken",
+        "over": {
+            "ended": "Terminal beëindigd",
+            "switched_off": "Terminal staat uit op deze computer",
+            "paused": "Gepauzeerd op deze computer",
+            "disconnected": "De computer is offline",
+            "forbidden": "Je kunt deze terminal niet meer openen",
+            "failed": "De terminal kon niet worden geopend"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Omhoog",
+            "down": "Omlaag",
+            "left": "Links",
+            "right": "Rechts"
+        }
     }
 }

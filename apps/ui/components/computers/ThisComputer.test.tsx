@@ -298,3 +298,36 @@ describe('Mac apps in This computer', () => {
         expect(container.textContent).not.toContain('Mac apps')
     })
 })
+
+describe('the terminal of This computer', () => {
+    const setTerminal = vi.fn()
+
+    function runWithTerminal(terminal: DesktopRemoteComputerState['terminal']) {
+        const state = { ...stateWith(null), terminal }
+        setTerminal.mockReset().mockResolvedValue(state)
+        window.rerunShell = {
+            apiVersion: DESKTOP_SHELL_API_VERSION,
+            version: '0.12.0',
+            platform: 'linux',
+            channel: 'stable',
+            capabilities: ['remoteComputer'],
+            remoteComputer: { getState: async () => state, onState: () => () => {}, setPaused: async () => state, chooseWorkDir: async () => state, setTerminal },
+        } as never
+    }
+    const terminalSwitch = () => container.querySelector<HTMLElement>('[data-testid="computer-terminal"]')
+
+    it('is switched on here, and only where this computer can open one', async () => {
+        runWithTerminal({ enabled: false })
+        await render()
+        const control = terminalSwitch()!.closest('[role="switch"]') ?? terminalSwitch()!.querySelector('[role="switch"]') ?? terminalSwitch()!
+        await act(async () => (control as HTMLElement).click())
+        expect(setTerminal).toHaveBeenCalledWith(true)
+    })
+
+    it('is not offered by a desktop app that has none', async () => {
+        runWithTerminal(undefined)
+        await render()
+        expect(container.textContent).toContain('Working folder')
+        expect(terminalSwitch()).toBeNull()
+    })
+})

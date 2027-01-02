@@ -17,8 +17,11 @@ type JobAnswer = Awaited<ReturnType<typeof import('@/app/api/_actions/remote-com
 const actions = vi.hoisted(() => ({ computerJobAction: vi.fn<() => Promise<unknown>>(), stopComputerJobAction: vi.fn() }))
 vi.mock('@/app/api/_actions/remote-computers.actions', () => actions)
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
+const readBootPart = vi.hoisted(() => vi.fn<() => Promise<unknown>>())
+vi.mock('@/lib/boot/read-boot-part', () => ({ readBootPart }))
 
 const { ComputerJobCard } = await import('./ComputerJobCard')
+const { TerminalWindowContext } = await import('@/components/computers/terminal/TerminalWindowContext')
 
 const SECOND = 1000
 
@@ -111,5 +114,44 @@ describe('ComputerJobCard', () => {
         const hidden = reads()
         await wait(5 * 60 * SECOND)
         expect(reads()).toBe(hidden)
+    })
+})
+
+describe('the terminal of a job', () => {
+    const studio = { id: 'studio-id', handle: 'studio', status: 'busy', canManage: true, capabilities: ['shell', 'jobs', 'terminal'] }
+    const open = vi.fn()
+    let root: Root
+    let container: HTMLDivElement
+
+    async function renderCard(computer: Record<string, unknown>) {
+        readBootPart.mockResolvedValue({ ok: true, computers: [computer], engine: 'ok' })
+        actions.computerJobAction.mockReset().mockResolvedValue(running)
+        const card = createElement(ComputerJobCard, { computer: 'studio', jobId: 'job-1', command: 'render.sh', label: 'Render' })
+        await act(async () => root.render(createElement(TerminalWindowContext, { value: open }, card)))
+    }
+    const button = () => [...container.querySelectorAll('button')].find(element => element.textContent === 'Terminal')
+
+    beforeEach(() => {
+        attention.value = 'focused'
+        open.mockReset()
+        container = document.createElement('div')
+        root = createRoot(container)
+    })
+    afterEach(() => act(async () => root.unmount()))
+
+    it('opens on that very job', async () => {
+        await renderCard(studio)
+        await act(async () => button()!.click())
+        expect(open).toHaveBeenCalledWith({ target: { kind: 'computer', computerId: 'studio-id', jobId: 'job-1' }, title: 'Render', from: button() })
+    })
+
+    it.each([
+        ['who does not manage the computer', { canManage: false }],
+        ['a computer whose switch is off', { capabilities: ['shell', 'jobs'] }],
+        ['a computer that is offline', { status: 'offline' }],
+    ])('is not offered to %s', async (_who, change) => {
+        await renderCard({ ...studio, ...change })
+        expect(container.textContent).toContain('Render')
+        expect(button()).toBeUndefined()
     })
 })

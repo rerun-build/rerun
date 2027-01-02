@@ -26,6 +26,7 @@ import { AdminCommandsSetting } from './AdminCommands'
 import { MacApps } from './MacApps'
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile } from './ComputerBits'
 import { desktopRefusal, remoteComputerShell, useLinkThisComputer, useThisComputer, type RemoteComputerShell } from './link-this-computer'
+import { TerminalSetting } from './terminal/TerminalSetting'
 
 const BRAND_STRIPES = 'color-mix(in oklab, var(--color-brand) 6%, transparent)'
 
@@ -80,6 +81,13 @@ function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerSt
             )}
         </PanelToggle>
     )
+}
+
+// Off until it is switched on here, in a desktop app recent enough to open one on this system.
+function TerminalHere({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+    const { setTerminal } = shell
+    if (!state.terminal || !setTerminal) return null
+    return <TerminalSetting enabled={state.terminal.enabled} onEnabledChange={enabled => void setTerminal(enabled)} />
 }
 
 // Admin commands, where the app can keep a sudo password: macOS and Linux with a keychain, in a
@@ -167,6 +175,7 @@ function ThisComputerSettings({ state, shell }: { state: DesktopRemoteComputerSt
                 <PanelList>
                     <PanelToggle icon={PauseIcon} title={t('pause')} description={t('pauseHint')} checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} data-testid="computer-pause" />
                     <ScreenControlSetting state={state} shell={shell} />
+                    <TerminalHere state={state} shell={shell} />
                     <AdminCommandsHere state={state} shell={shell} />
                     <PanelRow
                         icon={FolderIcon}

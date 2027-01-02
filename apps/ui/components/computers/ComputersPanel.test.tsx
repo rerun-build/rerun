@@ -340,3 +340,40 @@ describe('the Admin commands of a computer', () => {
         expect(adminSwitch()).toBeNull()
     })
 })
+
+describe('the terminals of the workspace', () => {
+    const openTerminal = vi.fn()
+    beforeEach(() => openTerminal.mockReset())
+
+    const renderWith = (computers: ComputerItem[], machineTerminal: boolean) =>
+        act(async () => root.render(createElement(ComputersPanel, { list: { computers, engine: 'ok', machineTerminal }, error: null, onChanged: () => {}, onOpenSettings: openSettings, onOpenTerminal: openTerminal })))
+
+    it('offers the one of the workspace machine first, even without a linked computer', async () => {
+        await renderWith([], true)
+        expect(container.textContent).toMatch(/Workspace machine.*No computer linked/)
+        await act(async () => buttonNamed('Terminal')!.click())
+        expect(openTerminal).toHaveBeenCalledWith({ kind: 'machine' }, 'Workspace machine')
+    })
+
+    it('says nothing of the machine to who may not open it', async () => {
+        await renderWith([LINUX], false)
+        expect(container.textContent).not.toContain('Workspace machine')
+    })
+
+    it('opens the one of a computer from its page, once its switch is on', async () => {
+        const openPage = async (item: ComputerItem) => {
+            await renderWith([item], false)
+            const row = [...container.querySelectorAll('button, [role="button"]')].find(element => element.textContent?.includes(item.name)) as HTMLElement
+            await act(async () => row.click())
+        }
+        await openPage(LINUX)
+        expect(container.textContent).toContain('Off. Turn it on in the Rerun app on this computer.')
+        expect(buttonNamed('Open')).toBeUndefined()
+        await renderWith([{ ...LINUX, capabilities: [...LINUX.capabilities, 'terminal'] }], false)
+        await act(async () => buttonNamed('Open')!.click())
+        expect(openTerminal).toHaveBeenCalledWith({ kind: 'computer', computerId: LINUX.id }, LINUX.name)
+        await renderWith([{ ...LINUX, status: 'paused', capabilities: [...LINUX.capabilities, 'terminal'] }], false)
+        expect(container.textContent).toContain('Paused')
+        expect(container.textContent).not.toContain('Terminal')
+    })
+})
