@@ -68,7 +68,7 @@ export const toolsSchema = z.object({
     // The computers people linked to the workspace: run commands, jobs and files there.
     remoteComputers: z.boolean().default(true),
     paidData: z.boolean().default(true),
-    // Video calls it joins as a participant: Google Meet, later Teams.
+    // Video calls it joins as a participant: Google Meet, Microsoft Teams and Zoom.
     meetings: z.boolean().default(true),
     // OpenAI's Sound app (sound effects, ambiences, instrumental music, voices), only reached through a ChatGPT subscription.
     sound: z.boolean().default(true),

@@ -4,8 +4,7 @@ import type { RunContext } from '../../runtime/context.js'
 import { joinMeeting, leaveMeeting, postInMeeting, recordRecap, type MeetingOutcome, type MeetingRefusal } from '../../meetings/service.js'
 
 const REFUSAL_WORDS: Record<MeetingRefusal, string> = {
-    invalidLink: 'This link does not open a Google Meet call. Ask the person for the link of the call itself (meet.google.com/…).',
-    unsupported: 'You can join Google Meet calls only for now, not Zoom nor Teams. Tell the person, and offer to work from the recording or the notes after the call instead.',
+    invalidLink: 'This link does not open a Google Meet, Microsoft Teams or Zoom call. Ask the person for the link of the call itself (meet.google.com/…, teams.microsoft.com/…, teams.live.com/… or zoom.us/j/…). A Zoom personal room link (zoom.us/my/…) is not enough: ask for the link of the meeting, with its number. A call on another platform (Webex, Whereby, Jitsi…) cannot be joined: say so, and offer to work from the recording or the notes after the call.',
     unavailable: 'Joining the call failed on this machine right now. Tell the person in one line and offer to try again in a moment.',
     machineBusy: 'This machine is already in as many calls as its size allows. Tell the person the call could not be joined now, and that a larger machine runs more calls at once.',
     notFound: 'No such meeting: use the meetingId join_meeting returned.',
@@ -24,9 +23,9 @@ export function meetingTools(ctx: RunContext): ToolSet {
     return {
         join_meeting: tool({
             description:
-                'Join a Google Meet call as a participant, under your own name, when the person gives you the link of a call or a calendar event that has one (sent by email, read in their calendar). You stay silent with your microphone off; what is said is transcribed in every language with who said it, and you are woken here when someone writes in the call chat or says your name, to answer there with meeting_chat_send. At the end of the call you are woken again to write the summary (meeting_recap) and do the follow-up. For a call that starts later, pass its start time as `joinAt`: you join then on your own, no schedule needed. The host may have to let you in from the waiting room. One call at a time.',
+                'Join a Google Meet, Microsoft Teams or Zoom call as a participant, under your own name, when the person gives you the link of a call or a calendar event that has one (sent by email, read in their calendar). You stay silent with your microphone off; what is said is transcribed in every language with who said it, and you are woken here when someone writes in the call chat or says your name, to answer there with meeting_chat_send. At the end of the call you are woken again to write the summary (meeting_recap) and do the follow-up. For a call that starts later, pass its start time as `joinAt`: you join then on your own, no schedule needed. The host may have to let you in from the waiting room. A Teams call of an organization that keeps guests out, or a Zoom call whose host turned off joining from the browser, cannot be joined: say so and offer to work from the recording or the notes instead. One call at a time.',
             inputSchema: z.object({
-                url: z.string().describe('The link of the call: meet.google.com/…'),
+                url: z.string().describe('The link of the call: meet.google.com/…, teams.microsoft.com/…, teams.live.com/… or zoom.us/j/…'),
                 title: z.string().max(120).optional().describe('The name of the meeting, as the invitation gives it. Short.'),
                 joinAt: z.string().datetime({ offset: true }).optional().describe('ISO 8601 start time, for a call that has not started yet. Omit to join now.'),
                 intro: z

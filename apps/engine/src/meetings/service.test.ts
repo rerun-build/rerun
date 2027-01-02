@@ -184,6 +184,19 @@ describe('a coworker in a call on a Medium machine', () => {
         expect(bot.left).toBe(1)
     })
 
+    it('still asks for the summary of a call it was removed from', async () => {
+        const meeting = await joinNow()
+        lastBot().onEvent({ type: 'state', at: at(), status: 'active' })
+        await settle()
+        lastBot().onEvent({ type: 'state', at: at(), status: 'completed', reason: 'evicted' })
+        await settle()
+        await settle()
+        expect(await getMeeting('ava', meeting.id)).toMatchObject({ state: 'failed', failure: 'removed' })
+        expect(wakes.at(-1)?.message).toContain('Someone removed you from it')
+        expect(wakes.at(-1)?.message).toContain('meeting_recap')
+        await endCall(meeting.id)
+    })
+
     it('tells a bot that stopped before getting in as a failure, and tries again from the card', async () => {
         const meeting = await joinNow()
         lastBot().onExit('Chromium crashed')
@@ -282,9 +295,24 @@ describe('a call planned for later', () => {
 })
 
 describe('the links a coworker is given', () => {
-    it('joins only Google Meet for now', async () => {
+    it.each([
+        ['Zoom', 'https://us02web.zoom.us/j/831?pwd=abc', 'zoom', 'Zoom call'],
+        ['Teams', 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0', 'teams', 'Teams call'],
+        ['Teams for personal use', 'https://teams.live.com/meet/9321485538774?p=abc', 'teams', 'Teams call'],
+    ])('joins a %s call through the same bot', async (_name, url, provider, title) => {
         const session = await createSession('ava', 'Links')
-        expect(await joinMeeting(AVA, session.id, { url: 'https://us02web.zoom.us/j/831', intro: INTRO })).toEqual({ ok: false, refusal: 'unsupported' })
+        const joined = await joinMeeting(AVA, session.id, { url, intro: INTRO })
+        if (!joined.ok) throw new Error(JSON.stringify(joined))
+        expect(joined.value).toMatchObject({ provider, title, url, state: 'joining' })
+        expect(lastBot()).toMatchObject({ meetingId: joined.value.id, url, name: 'Ava Martin' })
+        lastBot().onEvent({ type: 'state', at: at(), status: 'active' })
+        await settle()
+        expect((await getMeeting('ava', joined.value.id))?.state).toBe('live')
+        await endCall(joined.value.id)
+    })
+
+    it('refuses a link that opens no call', async () => {
+        const session = await createSession('ava', 'Links')
         expect(await joinMeeting(AVA, session.id, { url: 'https://example.com/call', intro: INTRO })).toEqual({ ok: false, refusal: 'invalidLink' })
     })
 })

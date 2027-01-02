@@ -20,6 +20,11 @@ describe('what the bot of a call says, as the meeting keeps it', () => {
         expect(read({ type: 'state', at: AT, status: 'failed', reason: 'stopped' })).toEqual({ kind: 'state', at: AT, state: 'ended' })
     })
 
+    it('never blames the host when Google turned the guest away', () => {
+        const detail = 'google_meet_join_refused: Google Meet refused the join on 10 of 10 knocks'
+        expect(read({ type: 'state', at: AT, status: 'failed', reason: 'awaiting_admission_rejected', detail })).toMatchObject({ state: 'failed', failure: 'unavailable' })
+    })
+
     it('keeps the finished sentences and the chat, never a draft', () => {
         expect(read({ type: 'transcript', at: AT, speaker: 'Sam', text: ' Bonjour ', completed: true })).toEqual({ kind: 'transcript', at: AT, speaker: 'Sam', text: 'Bonjour' })
         expect(read({ type: 'transcript', at: AT, speaker: 'Sam', text: 'Bonj', completed: false })).toBeNull()
