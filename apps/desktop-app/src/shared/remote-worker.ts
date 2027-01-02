@@ -27,7 +27,7 @@ export type WorkerLocalSettings = { paused: boolean; workDir: string; capabiliti
 type MainCallError = { code: RemoteErrorCode; message: string }
 
 export type MainToWorker =
-    | { type: 'init'; dataDir: string; appVersion: string; settings: WorkerLocalSettings; links: WorkerLink[] }
+    | { type: 'init'; dataDir: string; appVersion: string; ptyFolder: string | null; settings: WorkerLocalSettings; links: WorkerLink[] }
     | { type: 'links'; links: WorkerLink[] }
     | { type: 'settings'; settings: WorkerLocalSettings }
     | { type: 'main.answer'; id: string; result?: unknown; error?: MainCallError }
@@ -39,7 +39,7 @@ type WorkerLinkStatus = 'connecting' | 'online' | 'offline' | 'revoked'
 
 export type WorkerLinkState = { computerId: string; status: WorkerLinkStatus; since: string; error?: string; retryAt?: string }
 
-export type ActivityEntry = { at: string; computerId: string; author: string | null; kind: 'command' | 'job' | 'file' | 'screen' | 'mcp' | 'app'; summary: string; outcome: 'ok' | 'failed' | 'refused' }
+export type ActivityEntry = { at: string; computerId: string; author: string | null; kind: 'command' | 'job' | 'file' | 'screen' | 'mcp' | 'app' | 'terminal'; summary: string; outcome: 'ok' | 'failed' | 'refused' }
 
 export type WorkerToMain =
     | { type: 'ready' }

@@ -5,3 +5,4 @@ native/win/build/
 native/win/target/
 native/linux/build/
 native/linux/target/
+native/pty/build/

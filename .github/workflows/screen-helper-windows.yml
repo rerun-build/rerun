@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
       - run: rustup component add clippy
-      - run: node scripts/build-native.mjs
+      - run: node scripts/build-native.mjs --helpers-only
         env:
           CI: 'true'
       - run: cargo clippy --release --locked --target x86_64-pc-windows-msvc -- -D warnings

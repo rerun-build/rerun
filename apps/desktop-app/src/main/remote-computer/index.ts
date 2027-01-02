@@ -35,6 +35,10 @@ const appsHelperPath = (): string => (app.isPackaged ? join(process.resourcesPat
 const macAppsSupported = (): boolean => process.platform === 'darwin' && existsSync(appsHelperPath())
 const enabledMacApps = (): MacApp[] => (macAppsSupported() ? (readSettings().remoteComputer?.macApps ?? []).filter(item => MAC_APPS.includes(item)) : [])
 
+const ptyFolder = (): string => (app.isPackaged ? join(process.resourcesPath, 'node-pty') : join(app.getAppPath(), 'native', 'pty', 'build', `${process.platform}-${process.arch}`))
+const terminalSupported = (): boolean => existsSync(ptyFolder())
+const terminalEnabled = (): boolean => terminalSupported() && readSettings().remoteComputer?.terminal === true
+
 let linkStates = new Map<string, WorkerLinkState>()
 let runningJobs = 0
 let keepAwake: number | null = null
@@ -57,12 +61,12 @@ function localSettings(): WorkerLocalSettings {
     const saved = readSettings().remoteComputer
     const macApps = enabledMacApps()
     const lent = remoteAdmin.lent()
-    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(macApps.length > 0 ? (['apps'] as const) : [])]
+    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(macApps.length > 0 ? (['apps'] as const) : []), ...(terminalEnabled() ? (['terminal'] as const) : [])]
     return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, adminSupported: adminSupported(), admin: lent, sudoPassword: Object.keys(lent).length > 0 ? sudoPassword() : null, macApps }
 }
 
 const host = new WorkerHost(
-    () => ({ type: 'init', dataDir: join(app.getPath('userData'), 'computer'), appVersion: app.getVersion(), settings: localSettings(), links: workerLinks() }),
+    () => ({ type: 'init', dataDir: join(app.getPath('userData'), 'computer'), appVersion: app.getVersion(), ptyFolder: terminalSupported() ? ptyFolder() : null, settings: localSettings(), links: workerLinks() }),
     message => receive(message),
     // Read when used: this module loads before index.ts points userData at the channel's own folder.
     () => join(app.getPath('userData'), 'computer', 'worker.log'),
@@ -188,6 +192,7 @@ function remoteComputerState(): DesktopRemoteComputerState {
         // The keychain is asked about only once a link is there, as above.
         admin: links.length > 0 && adminSupported() ? { enabled: remoteAdmin.shownOn(), passwordSaved: sudoPassword() !== null, remoteAllowed: remoteAdmin.remoteAllowed } : null,
         macApps: links.length > 0 && macAppsSupported() ? macApps().state() : null,
+        terminal: terminalSupported() ? { enabled: terminalEnabled() } : null,
     }
 }
 
@@ -211,7 +216,7 @@ function syncWorker(): void {
     else host.post({ type: 'links', links: workerLinks() })
 }
 
-// The sudo password goes with the last link: a later link, to any workspace, starts without it.
+// The sudo password and the terminals go with the last link: a later one, to any workspace, starts without them.
 function forget(computerId: string): void {
     removeLink(computerId)
     messages.forget(computerId)
@@ -219,7 +224,7 @@ function forget(computerId: string): void {
     remoteAdmin.forgetLink(computerId)
     if (readLinks().length === 0) {
         forgetSudoPassword()
-        updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: false, adminRemote: undefined } })
+        updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: false, adminRemote: undefined, terminal: false } })
     }
     syncWorker()
 }
@@ -268,7 +273,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
     return remoteComputerState()
 }
 
-function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
+function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; terminal?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
     if (patch.paused || !enabledMacApps().includes('messages')) messages.forgetAll()
@@ -333,6 +338,11 @@ async function setMacApp(item: MacApp, enabled: boolean): Promise<DesktopRemoteC
     return remoteComputerState()
 }
 
+// Switched on here only, on the computer itself, like the screen.
+function setTerminal(enabled: boolean): DesktopRemoteComputerState {
+    return terminalSupported() ? setLocal({ terminal: enabled }) : remoteComputerState()
+}
+
 async function chooseWorkDir(window: BrowserWindow | null): Promise<DesktopRemoteComputerState> {
     const options = { title: t('computer.chooseFolder'), defaultPath: localSettings().workDir, properties: ['openDirectory', 'createDirectory'] as ('openDirectory' | 'createDirectory')[] }
     const picked = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)
@@ -354,6 +364,7 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerSetAdminRemote, ['app'], (_event, allowed: boolean) => setAdminRemote(allowed === true))
     handle(IPC.remoteComputerSetMacApp, ['app'], (_event, item: MacApp, enabled: boolean) => setMacApp(item, enabled === true))
     handle(IPC.remoteComputerOpenMacAppPermission, ['app'], (_event, permission: MacPermission) => (macAppsSupported() && MAC_PERMISSIONS.includes(permission) ? macApps().openPermission(permission) : undefined))
+    handle(IPC.remoteComputerSetTerminal, ['app'], (_event, enabled: boolean) => setTerminal(enabled === true))
     handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
     handle(IPC.localScreenOverlay, ['local'], event => overlayMessageFor(event.sender))
 }

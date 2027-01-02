@@ -213,7 +213,7 @@ jobs:
           for dmg in "${dmgs[@]}"; do xcrun stapler validate "$dmg" || echo "::warning::$dmg has no stapled ticket; the app inside is notarized"; done
 
       # The installer and the app inside it carry a valid signature whose subject is the publisher the
-      # updater will expect: a mismatch here would brick every later update. The DLLs are checked too:
+      # updater will expect: a mismatch here would brick every later update. The DLLs and node-pty are checked too:
       # the Microsoft Store refuses an app with one PE file unsigned.
       - name: Check the signature
         if: runner.os == 'Windows' && !inputs.windows_unsigned && steps.published.outputs.published != 'true'
@@ -222,7 +222,7 @@ jobs:
         env:
           PUBLISHER: ${{ vars.RERUN_AZURE_SIGNING_PUBLISHER }}
         run: |
-          $files = @(Get-ChildItem -Filter *.exe) + @(Get-ChildItem -Recurse -Include *.exe, *.dll -Path win-unpacked, win-arm64-unpacked -ErrorAction SilentlyContinue)
+          $files = @(Get-ChildItem -Filter *.exe) + @(Get-ChildItem -Recurse -Include *.exe, *.dll, *.node -Path win-unpacked, win-arm64-unpacked -ErrorAction SilentlyContinue)
           foreach ($file in $files) {
             $signature = Get-AuthenticodeSignature $file.FullName
             Write-Host "$($file.Name): $($signature.Status) $($signature.SignerCertificate.Subject)"

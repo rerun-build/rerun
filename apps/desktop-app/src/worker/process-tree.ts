@@ -25,6 +25,23 @@ export function killTree(child: ChildProcess, platform: NodeJS.Platform = proces
     child.once('exit', () => clearTimeout(hard))
 }
 
+// The same for a process known by its pid alone, at once.
+export function killPid(pid: number, platform: NodeJS.Platform): void {
+    if (platform === 'win32') {
+        spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => {})
+        return
+    }
+    try {
+        process.kill(-pid, 'SIGKILL')
+    } catch {
+        try {
+            process.kill(pid, 'SIGKILL')
+        } catch {
+            // Already gone.
+        }
+    }
+}
+
 // When the process holding a pid started, null when it is gone or the system would not say.
 export function processStartedAt(pid: number, platform: NodeJS.Platform = process.platform): Promise<number | null> {
     const [program, args] =

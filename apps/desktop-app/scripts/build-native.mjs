@@ -5,8 +5,13 @@
 //            one per installer
 //   Linux    the Rust crate `native/linux` into `native/linux/build/rerun-screen-helper`, for the chip it
 //            builds on (the release builds x64 only)
+//   All      node-pty, the terminals of a linked computer, into `native/pty/build/<platform>-<arch>`: its
+//            published binary for each installer, without the debug symbols. `--helpers-only` leaves it out, for
+//            a checkout without its dependencies
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -97,6 +102,51 @@ function buildLinux() {
     console.log(`[build-native] ${output}`)
 }
 
+// The installers of a release carry both chips; pnpm only installs the binary of the one it runs on.
+const PTY_RELEASE_ARCHES = { darwin: ['arm64', 'x64'], win32: ['x64', 'arm64'] }
+// The debug symbols, and a console of its own that Windows already has.
+const PTY_LEFT_OUT = /\.pdb$|[\\/]prebuilds[\\/][^\\/]+[\\/]conpty$/
+
+const lockedIntegrity = (name, version) => {
+    // Git checks the file out with CRLF on Windows.
+    const lockfile = readFileSync(join(root, '../../pnpm-lock.yaml'), 'utf8').replaceAll('\r\n', '\n')
+    const entry = lockfile.split(`\n  /${name}@${version}:\n`)[1]
+    const integrity = entry?.match(/^ {4}resolution: \{integrity: sha512-([^}]+)\}/)?.[1]
+    if (!integrity) throw new Error(`[build-native] ${name}@${version} is not in pnpm-lock.yaml`)
+    return integrity
+}
+
+async function downloadPackage(name, version, folder) {
+    const response = await fetch(`https://registry.npmjs.org/${name}/-/${name.split('/')[1]}-${version}.tgz`, { signal: AbortSignal.timeout(60_000) })
+    if (!response.ok) throw new Error(`[build-native] ${name}@${version}: the registry answered ${response.status}`)
+    const tarball = Buffer.from(await response.arrayBuffer())
+    if (createHash('sha512').update(tarball).digest('base64') !== lockedIntegrity(name, version)) throw new Error(`[build-native] ${name}@${version} is not the one of pnpm-lock.yaml`)
+    mkdirSync(folder, { recursive: true })
+    execFileSync('tar', ['-xzf', '-', '-C', folder], { input: tarball })
+    return join(folder, 'package')
+}
+
+async function buildPty() {
+    const installed = realpathSync(join(root, 'node_modules/@lydell/node-pty'))
+    const { version } = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
+    const arches = (process.env.CI && PTY_RELEASE_ARCHES[process.platform]) || [process.arch]
+    for (const arch of arches) {
+        const target = `${process.platform}-${arch}`
+        const name = `@lydell/node-pty-${target}`
+        const output = join(root, 'native/pty/build', target)
+        const stamp = join(output, '.version')
+        if (existsSync(stamp) && readFileSync(stamp, 'utf8') === version) continue
+        rmSync(output, { recursive: true, force: true })
+        const download = join(root, 'native/pty/build', `${target}-download`)
+        const source = arch === process.arch ? dirname(dirname(createRequire(join(installed, 'index.js')).resolve(name))) : await downloadPackage(name, version, download)
+        cpSync(source, output, { recursive: true, dereference: true, filter: path => !PTY_LEFT_OUT.test(path) })
+        rmSync(download, { recursive: true, force: true })
+        writeFileSync(stamp, version)
+        console.log(`[build-native] ${output}`)
+    }
+}
+
+if (!process.argv.includes('--helpers-only')) await buildPty()
 if (process.platform === 'darwin') buildMac()
 else if (process.platform === 'win32') buildWindows()
 else if (process.platform === 'linux') buildLinux()

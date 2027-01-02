@@ -32,7 +32,7 @@ export type ShellSettings = {
     // `macApps`: the apps of this Mac coworkers may use, switched on here only; `macAutomation`: the last
     // Automation answer macOS gave for each, which it only gives about a running app. `messageCursors`: the
     // last message of the Mac told to each link's engine, while it watches them.
-    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; adminRemote?: RemoteAdminSettings; macApps?: MacApp[]; macAutomation?: Partial<Record<'notes' | 'mail' | 'messages', boolean>>; messageCursors?: Record<string, number> }
+    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; adminRemote?: RemoteAdminSettings; terminal?: boolean; macApps?: MacApp[]; macAutomation?: Partial<Record<'notes' | 'mail' | 'messages', boolean>>; messageCursors?: Record<string, number> }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
     // The island hung from the notch (macOS), and its sounds: both on unless turned off.
