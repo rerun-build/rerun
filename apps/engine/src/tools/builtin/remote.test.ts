@@ -111,7 +111,7 @@ describe('remote_exec', () => {
     })
 
     it('never sends what raises privileges or wipes a disk, approved or not', async () => {
-        const computer = await connect()
+        const computer = await connect({ protocol: { min: 1, max: 5 } })
         granted.commands.add('studio-pc:sudo rm -rf /tmp/x')
         granted.commands.add('studio-pc:doas ls')
         expect(await run('remote_exec', { computer: '#studio-pc', command: 'sudo rm -rf /tmp/x' })).toMatch(/^Not run: it runs sudo, which this computer allows only once its owner switches on Admin commands in This computer/)
@@ -187,7 +187,7 @@ describe('the rules of the computer', () => {
 
     it('asks for every command on "ask every time", and for none on "full access"', async () => {
         await upsertComputer(studio, { mode: 'ask', allowedPrograms: ['ffmpeg'] })
-        const computer = await connect({ handlers })
+        const computer = await connect({ handlers, protocol: { min: 1, max: 5 } })
         expect(await run('remote_exec', { computer: '#studio-pc', command: 'ffmpeg -version' })).toMatchObject({ status: 'needs_approval' })
         await upsertComputer(studio, { mode: 'full' })
         expect(await run('remote_exec', { computer: '#studio-pc', command: 'bash -c "make"' })).toMatch(/^#studio-pc · exit 0/)
@@ -204,6 +204,50 @@ describe('the rules of the computer', () => {
         granted.commands.add('studio-pc:sudo apt update')
         expect(await run('remote_exec', { computer: '#studio-pc', command: 'sudo apt update' })).toBe('#studio-pc · exit 0 · 1.2 s\nran sudo apt update\n')
         expect(computer.requests.map(request => request.params.command)).toEqual(['sudo apt update'])
+    })
+
+    // RER-2121: the person who linked the computer may turn Admin commands on from elsewhere.
+    describe('on a computer whose owner can turn Admin commands on from elsewhere', () => {
+        const SUDO = 'sudo xcodebuild -license accept'
+        const exec = () => run('remote_exec', { computer: '#studio-pc', command: SUDO })
+        const ask = (commands = [SUDO]) => run('request_computer_access', { computer: '#studio-pc', reason: 'Accept the license', commands })
+
+        it.each(['ask', 'remember', 'full'] as const)('sends a sudo command to a card that asks for them, in mode %s', async mode => {
+            await upsertComputer(studio, { mode })
+            const computer = await connect({ handlers })
+            expect(await exec()).toMatchObject({ status: 'needs_approval', instruction: expect.stringContaining('has not turned on Admin commands') })
+            expect(await ask()).toMatchObject({ card: { computerId: 'c1', always: null, admin: true } })
+            expect(computer.requests).toEqual([])
+        })
+
+        it('runs it after the yes, once the computer itself says they are on', async () => {
+            granted.commands.add(`studio-pc:${SUDO}`)
+            const computer = await connect({ handlers: { ...handlers, 'admin.sync': () => ({ on: true }) } })
+            expect(await exec()).toContain(`ran ${SUDO}`)
+            expect(computer.requests.map(request => request.method)).toEqual(['admin.sync', 'exec.run'])
+        })
+
+        it('runs nothing after a yes that turned nothing on, and asks no second time', async () => {
+            granted.commands.add(`studio-pc:${SUDO}`)
+            const computer = await connect({ handlers: { ...handlers, 'admin.sync': () => ({ on: false }) } })
+            expect(await exec()).toMatch(/^Not run: Admin commands are still off on #studio-pc/)
+            await expect(ask()).rejects.toThrow(/^Not asked: this command already has a yes/)
+            expect(computer.requests.map(request => request.method)).toEqual(['admin.sync'])
+        })
+
+        it('refuses outright, without a card, where the computer cannot lend sudo', async () => {
+            const computer = await connect({ handlers, facts: { adminSupported: false } })
+            expect(await exec()).toMatch(/^Not run: it runs sudo, which this computer cannot lend/)
+            expect(((await ask()) as { card: Record<string, unknown> }).card).not.toHaveProperty('admin')
+            expect(computer.requests).toEqual([])
+        })
+
+        it('still refuses outright what no yes can lift, and leaves an ordinary command its own card', async () => {
+            await connect({ handlers })
+            expect(await run('remote_exec', { computer: '#studio-pc', command: 'sudo reboot' })).toMatch(/^Not run: .*wipe a disk/)
+            const card = (await ask(['make'])) as { card: Record<string, unknown> }
+            expect(card.card).not.toHaveProperty('admin')
+        })
     })
 
     it('runs a sudo command without a card on "full access" where the owner switched on Admin commands', async () => {

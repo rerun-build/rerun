@@ -1,4 +1,5 @@
 import { mkdtempSync } from 'node:fs'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -12,6 +13,10 @@ const { mkdir, readFile, rm, stat, writeFile } = await import('node:fs/promises'
 const { createServer } = await import('../server.js')
 const { remoteComputersPath, remoteDir } = await import('../../config/paths.js')
 const { readComputers } = await import('../../remote/store.js')
+const { WebSocketServer } = await import('ws')
+const { acceptComputer } = await import('../../remote/socket.js')
+const { forgetComputer, liveConnection } = await import('../../remote/registry.js')
+const { connectFakeComputer } = await import('../../remote/__fixtures__/fake-computer.js')
 
 const app = createServer()
 
@@ -147,6 +152,30 @@ describe('/remote/computers', () => {
         await mkdir(remoteComputersPath(), { recursive: true })
         expect((await send('GET', '/remote/computers')).status).toBe(500)
         expect(await readFile(remoteComputersPath()).catch(err => err.code)).toBe('EISDIR')
+    })
+})
+
+// RER-2121: the hub says an order waits; the computer reads it there, and nothing of it comes this way.
+describe('/remote/computers/:id/admin/sync', () => {
+    it('passes on that there is something to read, and says what the computer did', async () => {
+        const studio = { id: 'c1', handle: 'studio-pc', name: 'Studio PC' }
+        await send('PUT', '/remote/computers/c1', { handle: studio.handle, name: studio.name })
+        expect((await send('POST', '/remote/computers/c1/admin/sync')).ok).toBe(false)
+        const wss = new WebSocketServer({ port: 0 })
+        wss.on('connection', ws => acceptComputer(ws, studio))
+        await new Promise(done => wss.once('listening', done))
+        const computer = await connectFakeComputer(`ws://127.0.0.1:${(wss.address() as AddressInfo).port}`, { handlers: { 'admin.sync': () => ({ on: true }) } })
+        try {
+            await computer.welcome
+            await vi.waitFor(() => expect(liveConnection('c1')).not.toBeNull())
+            const res = await send('POST', '/remote/computers/c1/admin/sync', { on: true, until: null })
+            expect([res.status, await res.json()]).toEqual([200, { on: true }])
+            expect(computer.requests).toEqual([{ method: 'admin.sync', params: {} }])
+        } finally {
+            await computer.close()
+            await forgetComputer('c1')
+            await new Promise(done => wss.close(done))
+        }
     })
 })
 

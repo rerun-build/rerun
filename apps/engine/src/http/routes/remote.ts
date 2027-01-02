@@ -90,6 +90,13 @@ remoteRoutes.post('/computers/:computerId/jobs/:jobId/stop', async c => {
     return c.json({ job: shown(job) })
 })
 
+// Its owner changed Admin commands from another device: the computer goes and reads it on the hub. An
+// older app answers that it does not know the call, and reads nothing.
+remoteRoutes.post('/computers/:computerId/admin/sync', async c => {
+    const connection = connectionOf(c.req.param('computerId'))
+    return c.json(await relay(() => connection.call('admin.sync', {}, { timeoutMs: 15_000 })))
+})
+
 remoteRoutes.get('/computers/:computerId/messages/chats', async c => c.json(await relay(() => messagesChats(c.req.param('computerId')))))
 
 const conversationSchema = z.object({ agentId: z.string().min(1).max(100), sessionId: z.string().min(1).max(200) })

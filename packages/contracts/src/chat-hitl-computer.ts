@@ -11,8 +11,9 @@ export type ComputerAlways = { rule: 'program' | 'folder'; value: string; interp
 // yes to that window for longer: for which coworker, and whether its routines may use it there.
 export type ComputerCardLasting = { agentId: string; agentName: string; routines: boolean }
 // `mcpLaunch`: the exact launch of an MCP server the card asks to start, as the engine built it, never
-// as the coworker wrote it.
-export type ComputerCardFacts = { computerId: string | null; always: ComputerAlways | null; window: { id: string | null; app: string; title: string } | null; lasting: ComputerCardLasting | null; mcpLaunch: McpLaunch | null }
+// as the coworker wrote it. `admin`: a command runs sudo, which waits for the person who linked the
+// computer to turn on Admin commands there.
+export type ComputerCardFacts = { computerId: string | null; always: ComputerAlways | null; window: { id: string | null; app: string; title: string } | null; lasting: ComputerCardLasting | null; mcpLaunch: McpLaunch | null; admin: boolean }
 
 function cardLasting(value: { agentId?: unknown; agentName?: unknown; routines?: unknown } | null | undefined): ComputerCardLasting | null {
     if (typeof value?.agentId !== 'string' || !value.agentId) return null
@@ -21,13 +22,13 @@ function cardLasting(value: { agentId?: unknown; agentName?: unknown; routines?:
 
 // Live from the stream, or reloaded from the history behind its `{ type: 'json', value }` envelope.
 export function computerCardFacts(output: unknown): ComputerCardFacts {
-    const card = (unwrapToolOutputEnvelope(output) as { card?: { computerId?: unknown; always?: { rule?: unknown; value?: unknown; program?: unknown; interpreter?: unknown } | null; window?: { id?: unknown; app?: unknown; title?: unknown } | null; lasting?: { agentId?: unknown; agentName?: unknown; routines?: unknown } | null; mcpLaunch?: unknown } } | null)?.card
+    const card = (unwrapToolOutputEnvelope(output) as { card?: { computerId?: unknown; always?: { rule?: unknown; value?: unknown; program?: unknown; interpreter?: unknown } | null; window?: { id?: unknown; app?: unknown; title?: unknown } | null; lasting?: { agentId?: unknown; agentName?: unknown; routines?: unknown } | null; mcpLaunch?: unknown; admin?: unknown } } | null)?.card
     const always = card?.always
     const rule = always?.rule === 'folder' ? 'folder' : 'program'
     const value = typeof always?.value === 'string' && always.value ? always.value : null
     const window = typeof card?.window?.app === 'string' && card.window.app ? { id: typeof card.window.id === 'string' && card.window.id ? card.window.id : null, app: card.window.app, title: typeof card.window.title === 'string' ? card.window.title : '' } : null
     const mcpLaunch = mcpLaunchSchema.safeParse(card?.mcpLaunch)
-    return { computerId: typeof card?.computerId === 'string' ? card.computerId : null, always: value ? { rule, value, interpreter: always?.interpreter === true } : null, window, lasting: window ? cardLasting(card?.lasting) : null, mcpLaunch: mcpLaunch.success ? mcpLaunch.data : null }
+    return { computerId: typeof card?.computerId === 'string' ? card.computerId : null, always: value ? { rule, value, interpreter: always?.interpreter === true } : null, window, lasting: window ? cardLasting(card?.lasting) : null, mcpLaunch: mcpLaunch.success ? mcpLaunch.data : null, admin: card?.admin === true }
 }
 
 // The coworker asking to do something on a computer linked to the workspace (`#studio-pc`): run

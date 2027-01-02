@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { macAppCallSchema, macAppSchema, macMessagesChatSchema, messageWatchSchema, MAC_APPS, receivedMessageSchema } from './mac-apps.js'
+import { REMOTE_PROTOCOL_ADMIN_SYNC } from './remote-admin.js'
 import { mcpLaunchSchema } from './remote-mcp-launch.js'
 import { slugify } from './slug.js'
 
@@ -17,7 +18,8 @@ export const REMOTE_PROTOCOL_MIN = 1
 // 3: the `admin` capability, the same way.
 // 4: the `apps` capability (the Mac apps switched on, `apps.call`), the same way.
 // 5: the messages the Mac receives (`apps.chats`, `apps.watch`, `message.received`).
-export const REMOTE_PROTOCOL_MAX = 5
+// 6: `admin.sync`, its owner changed Admin commands from another device.
+export const REMOTE_PROTOCOL_MAX = REMOTE_PROTOCOL_ADMIN_SYNC
 export const REMOTE_PROTOCOL_MESSAGES = 5
 
 export const REMOTE_TICKET_TTL_MS = 60_000
@@ -58,9 +60,10 @@ export const REMOTE_MCP_OUTPUT_CHUNK_CHARS = 512 * 1024
 export const remoteOsSchema = z.enum(['mac', 'win', 'linux'])
 export type RemoteOs = z.infer<typeof remoteOsSchema>
 
-// `admin`: the owner switched on Admin commands on the computer itself, with a sudo password in its
-// keychain, so a command that runs sudo may go to the card (or run, in full access). `apps`: the
-// owner switched on Mac apps (Reminders, Notes…) on the computer itself, listed in the `status` event.
+// `admin`: the owner switched on Admin commands, on the computer itself or for this workspace from
+// another device (remote-admin.ts), with a sudo password in its keychain, so a command that runs sudo
+// may go to the card (or run, in full access). `apps`: the owner switched on Mac apps (Reminders,
+// Notes…) on the computer itself, listed in the `status` event.
 export const REMOTE_CAPABILITIES = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps'] as const
 export const remoteCapabilitySchema = z.enum(REMOTE_CAPABILITIES)
 export type RemoteCapability = z.infer<typeof remoteCapabilitySchema>
@@ -100,6 +103,9 @@ export const remoteFactsSchema = z.object({
     // Programs found on the PATH among the ones a coworker most often reaches for (ffmpeg, python…).
     software: z.array(z.string().max(64)).max(64).optional(),
     screen: z.object({ width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
+    // Admin commands can be switched on there: it has sudo, and a keychain for its password. Left out by
+    // the apps before `admin.sync`.
+    adminSupported: z.boolean().optional(),
 })
 export type RemoteFacts = z.infer<typeof remoteFactsSchema>
 
@@ -306,6 +312,9 @@ export const REMOTE_METHODS = {
     // The messages this engine wants to hear of from now on, in place of what it asked before. The
     // computer forgets it when it stops, so the engine says it again at each connection.
     'apps.watch': { params: messageWatchSchema, result: z.object({ watching: z.boolean() }) },
+    // The owner changed Admin commands from another device: the computer reads the change on the hub,
+    // which is the only one it takes it from, then says whether they are on for this engine.
+    'admin.sync': { params: z.object({}), result: z.object({ on: z.boolean() }) },
 } as const
 
 export type RemoteMethod = keyof typeof REMOTE_METHODS
@@ -339,6 +348,7 @@ export const REMOTE_METHOD_CAPABILITY: Record<RemoteMethod, RemoteCapability | n
     'apps.call': 'apps',
     'apps.chats': 'apps',
     'apps.watch': 'apps',
+    'admin.sync': null,
 }
 
 export const remoteRequestFrameSchema = z.object({ type: z.literal('req'), id: z.string().max(64), method: z.string().max(64), params: z.unknown() })

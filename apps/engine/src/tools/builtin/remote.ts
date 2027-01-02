@@ -4,7 +4,7 @@ import { alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, 
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
-import { refusedCommand } from '../../remote/command-policy.js'
+import { refusedCommand, waitsForAdmin } from '../../remote/command-policy.js'
 import { fileDecision, inAskAlwaysFolder } from '../../remote/file-access.js'
 import { askAlwaysHolding, askAlwaysReason, commandVerdict, coworkerView } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
@@ -105,6 +105,21 @@ function letsThrough(view: RemoteComputerView, commands: string[], paths: string
     return commands.every(command => !refusedCommand(command, view) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
 }
 
+// The yes on the card is not enough: the computer says itself whether its owner lent sudo, after it has
+// read their answer on the hub. Only the person who linked it can give it, whoever answered the card.
+async function adminLent(connection: RemoteConnection): Promise<boolean> {
+    if (connection.offers('admin')) return true
+    try {
+        return (await connection.call('admin.sync', {}, { timeoutMs: 15_000 })).on
+    } catch (err) {
+        if (err instanceof RemoteCallError) return false
+        throw err
+    }
+}
+
+const adminStillOff = (view: RemoteComputerView) =>
+    `Admin commands are still off on #${view.handle}: a yes from anyone but the person who linked it does not turn them on. They do it on the card, or in Computers, from any device. Do not ask again nor try a variant: tell the user and end your turn.`
+
 // The card that asks to start one MCP server of the coworker on its computer, or why none would help.
 // It shows the launch the engine built from the server as declared: never what the coworker wrote,
 // never a secret resolved.
@@ -143,6 +158,13 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         } catch (err) {
             return callFailure(view, err)
         }
+    }
+
+    // One card per command and per task: a yes that left Admin commands off is not asked for again.
+    async function cardAsksForAdmin(view: RemoteComputerView, commands: string[], cwd: string | undefined): Promise<boolean> {
+        const waiting = commands.filter(command => waitsForAdmin(command, view))
+        for (const command of waiting) if (await commandGranted(ctx, view.handle, command, cwd, view.facts)) throw new Error(`Not asked: this command already has a yes. ${adminStillOff(view)}`)
+        return waiting.length > 0
     }
 
     // A window the coworker names for the screen, checked before the card: the person is asked about
@@ -237,11 +259,22 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 const { view: found, known } = await findComputer(computer)
                 if (!found) return unknownComputer(computer, known)
                 const view = coworkerView(found, ctx.agent.id)
-                const refused = refusedCommand(command, view)
+                const needsAdmin = waitsForAdmin(command, view)
+                const refused = needsAdmin ? null : refusedCommand(command, view)
                 if (refused) return `Not run: ${refused}. Tell the user to run it themselves on #${view.handle} if they want it.`
                 const busy = unavailable(view)
                 if (busy) return busy
                 if (ctx.unattended && !view.settings.unattended) return `Not run: #${view.handle} only takes work while someone is in the chat (its owner switched off work without anyone there). Tell the user in your report.`
+                if (needsAdmin) {
+                    if (!(await commandGranted(ctx, view.handle, command, cwd, view.facts)))
+                        return {
+                            status: 'needs_approval',
+                            instruction: `Not run: this command runs sudo, and the person who linked #${view.handle} has not turned on Admin commands. They can from wherever they are. Call request_computer_access with computer "#${view.handle}", commands [this exact command]${cwd ? `, cwd "${cwd}"` : ''} and a short reason that says why it needs an administrator, then end your turn. Once approved, run the same command again${cwd ? ' in the same cwd' : ''}.`,
+                        }
+                    const live = liveConnection(view.id)
+                    if (!live) return unavailable({ ...view, online: false }) as string
+                    if (!(await adminLent(live))) return `Not run: ${adminStillOff(view)}`
+                }
                 const verdict = commandVerdict(view, command)
                 if ((!verdict.allowed || heldCwd(view, cwd)) && !(await commandGranted(ctx, view.handle, command, cwd, view.facts))) {
                     const askAlways = askAlwaysReason(view, verdict)
@@ -327,8 +360,9 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     const why = view.settings.mode === 'full' ? 'has full access' : 'already lets these through: always allowed by its owner'
                     throw new Error(`Not asked: #${view.handle} ${why}, so they need no yes. Run them now with remote_exec or the remote_file tools, without a card.`)
                 }
+                const admin = view !== null && (await cardAsksForAdmin(view, commands, cwd))
                 const leftAside = screen ? { note: 'The window was left aside: ask for the screen on a card of its own, once this one is answered, if you need it.' } : {}
-                return { ...hitlAck(ctx.turnOrder), ...leftAside, card: { computerId: view?.id ?? null, always: view ? alwaysOffer(view, commands, paths) : null } }
+                return { ...hitlAck(ctx.turnOrder), ...leftAside, card: { computerId: view?.id ?? null, always: view && !admin ? alwaysOffer(view, commands, paths) : null, ...(admin ? { admin } : {}) } }
             },
         }),
     }
