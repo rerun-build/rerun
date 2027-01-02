@@ -265,14 +265,16 @@ export type DesktopRemoteComputerState = {
     // here, on the computer itself. Null where the app cannot drive the screen (Linux, or no helper).
     screen?: DesktopRemoteScreenState | null
     // Admin commands: whether a coworker's command may run sudo here, with the password kept in this
-    // computer's keychain, switched on only here. Null where it cannot be (Windows, or no keychain).
+    // computer's keychain. Switched on here, or from another device of its owner where they allowed it
+    // here. Null where it cannot be (Windows, or no keychain).
     admin?: DesktopRemoteAdminState | null
     // The apps of this Mac a coworker may use, in the order they show, each switched on only here.
     // Null away from a Mac, or where the app ships no helper for them.
     macApps?: DesktopMacAppState[] | null
 }
 
-export type DesktopRemoteAdminState = { enabled: boolean; passwordSaved: boolean }
+// `remoteAllowed`: its owner may turn it on from their other devices. Absent from a shell that cannot.
+export type DesktopRemoteAdminState = { enabled: boolean; passwordSaved: boolean; remoteAllowed?: boolean }
 
 // `wrong`: sudo refused the password, which was not kept.
 export type DesktopAdminPasswordResult = { ok: true; state: DesktopRemoteComputerState } | { ok: false; reason: 'wrong' }
@@ -522,6 +524,8 @@ export type DesktopShellApi = {
         setAdmin?(enabled: boolean): Promise<DesktopRemoteComputerState>
         saveAdminPassword?(password: string): Promise<DesktopAdminPasswordResult>
         forgetAdminPassword?(): Promise<DesktopRemoteComputerState>
+        // Lets its owner turn Admin commands on from their other devices. Absent from a shell that cannot.
+        setAdminRemote?(allowed: boolean): Promise<DesktopRemoteComputerState>
         // Mac apps, from here to the end. Switching one on asks macOS for what it needs the first time.
         setMacApp?(app: MacApp, enabled: boolean): Promise<DesktopRemoteComputerState>
         openMacAppPermission?(permission: MacPermission): Promise<void>

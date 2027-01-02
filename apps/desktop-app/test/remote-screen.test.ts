@@ -405,7 +405,7 @@ describe('the computer worker and the screen', () => {
             })
         const link = { computerId: 'c1', hubOrigin: 'http://hub', token: 't' }
         const on = make(['screen'])
-        expect(on.capabilities()).toEqual(['screen'])
+        expect(on.capabilities(link.computerId)).toEqual(['screen'])
         expect(await on.handle({ type: 'req', id: '1', method: 'screen.windows', params: {} }, link)).toEqual({ windows: [] })
         expect(calls).toEqual(['screen.windows'])
         const off = make(['shell'])

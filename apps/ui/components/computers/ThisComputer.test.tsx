@@ -20,6 +20,7 @@ const { ThisComputerSection } = await import('./ThisComputer')
 const setAdmin = vi.fn<(enabled: boolean) => Promise<DesktopRemoteComputerState>>()
 const saveAdminPassword = vi.fn<(password: string) => Promise<DesktopAdminPasswordResult>>()
 const forgetAdminPassword = vi.fn<() => Promise<DesktopRemoteComputerState>>()
+const setAdminRemote = vi.fn<(allowed: boolean) => Promise<DesktopRemoteComputerState>>()
 
 function stateWith(admin: DesktopRemoteAdminState | null | undefined): DesktopRemoteComputerState {
     return {
@@ -34,10 +35,11 @@ function stateWith(admin: DesktopRemoteAdminState | null | undefined): DesktopRe
     }
 }
 
-function runInDesktopApp(admin: DesktopRemoteAdminState | null | undefined, withAdminApi = true) {
+function runInDesktopApp(admin: DesktopRemoteAdminState | null | undefined, withAdminApi = true, withRemoteApi = true) {
     const state = stateWith(admin)
     setAdmin.mockResolvedValue(state)
     forgetAdminPassword.mockResolvedValue(state)
+    setAdminRemote.mockResolvedValue(state)
     window.rerunShell = {
         apiVersion: DESKTOP_SHELL_API_VERSION,
         version: '0.11.0',
@@ -50,6 +52,7 @@ function runInDesktopApp(admin: DesktopRemoteAdminState | null | undefined, with
             setPaused: async () => state,
             chooseWorkDir: async () => state,
             ...(withAdminApi ? { setAdmin, saveAdminPassword, forgetAdminPassword } : {}),
+            ...(withAdminApi && withRemoteApi ? { setAdminRemote } : {}),
         },
     } as never
 }
@@ -62,7 +65,7 @@ beforeEach(() => {
     container = document.createElement('div')
     document.body.append(container)
     root = createRoot(container)
-    for (const mock of [setAdmin, saveAdminPassword, forgetAdminPassword]) mock.mockReset()
+    for (const mock of [setAdmin, saveAdminPassword, forgetAdminPassword, setAdminRemote]) mock.mockReset()
 })
 
 afterEach(() => {
@@ -182,6 +185,33 @@ describe('Admin commands in This computer', () => {
         expect(container.textContent).toContain('In the keychain')
         await act(async () => button('Remove')?.click())
         expect(forgetAdminPassword).toHaveBeenCalled()
+    })
+
+    it('keep the password within reach once off, so it can still be removed', async () => {
+        runInDesktopApp({ enabled: false, passwordSaved: true, remoteAllowed: true })
+        await render()
+        expect(container.textContent).toContain('Off. You can turn it on from your other devices')
+        await act(async () => button('Remove')?.click())
+        expect(forgetAdminPassword).toHaveBeenCalled()
+    })
+
+    it('are opened to the other devices only on purpose, once a password is kept', async () => {
+        const otherDevices = () => container.querySelector<HTMLElement>('[data-testid="computer-admin-other-devices"]')
+        runInDesktopApp({ enabled: true, passwordSaved: false })
+        await render()
+        expect(otherDevices()).toBeNull()
+        act(() => root.unmount())
+        root = createRoot(container)
+        runInDesktopApp({ enabled: true, passwordSaved: true })
+        await render()
+        expect(otherDevices()?.getAttribute('aria-checked')).toBe('false')
+        await act(async () => otherDevices()?.click())
+        expect(setAdminRemote).toHaveBeenCalledWith(true)
+        act(() => root.unmount())
+        root = createRoot(container)
+        runInDesktopApp({ enabled: true, passwordSaved: true }, true, false)
+        await render()
+        expect(otherDevices()).toBeNull()
     })
 
     it('stay out of sight where the app cannot keep a password, or is too old to', async () => {

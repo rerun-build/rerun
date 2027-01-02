@@ -42,7 +42,10 @@
             "cancel": "İptal",
             "saved": "Anahtar zincirinde",
             "change": "Değiştir",
-            "forget": "Kaldır"
+            "forget": "Kaldır",
+            "remote": "Diğer cihazlarımdan açma",
+            "remoteHint": "Yalnızca siz, web’de veya telefonunuzda",
+            "offRemote": "Kapalı. Diğer cihazlarınızdan açabilirsiniz"
         },
         "macApps": {
             "heading": "Mac uygulamaları",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP sunucuları",
             "remove": "{server} için izni kaldır"
+        },
+        "admin": {
+            "title": "Yönetici komutları",
+            "hint": "sudo. Parola {name} üzerinde kalır",
+            "ownerOnly": "{owner, select, none {Bunu yalnızca bilgisayarı bağlayan kişi değiştirebilir} other {Bunu yalnızca bilgisayarı bağlayan {owner} değiştirebilir}}",
+            "needsPassword": "Bir kez, {name} üzerinde, “Hesabım”, “Bu bilgisayar”, “Yönetici komutları” bölümünde: parolasını kaydedin ve “Diğer cihazlarımdan açma” seçeneğini etkinleştirin",
+            "refused": "{name} bunu kabul etmedi. Bir coworker ekranını kullanıyorsa işi bitince tekrar deneyin.",
+            "waiting": "{name} yeniden çevrimiçi olunca başlar",
+            "confirmTitle": "{name} üzerinde Yönetici komutları açılsın mı?",
+            "confirmBody": "Coworker’lar orada yönetici olarak komut çalıştırabilir",
+            "confirm": "Aç",
+            "fullAccess": "Tam erişim: sudo sormadan çalışır",
+            "howLong": "Yönetici komutlarının açık kalacağı süre",
+            "followsMode": "Her komut yine bu bilgisayarın onay moduna uyar.",
+            "untilTurnedOff": "Siz kapatana kadar",
+            "cancel": "İptal"
         }
     },
     "linkDialog": {

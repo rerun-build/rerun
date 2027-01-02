@@ -42,7 +42,10 @@
             "cancel": "Annulla",
             "saved": "Nel portachiavi",
             "change": "Cambia",
-            "forget": "Rimuovi"
+            "forget": "Rimuovi",
+            "remote": "Attiva dagli altri miei dispositivi",
+            "remoteHint": "Solo tu, dal web o dal telefono",
+            "offRemote": "Disattivati. Puoi attivarli dagli altri tuoi dispositivi"
         },
         "macApps": {
             "heading": "App del Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Server MCP",
             "remove": "Non consentire più {server}"
+        },
+        "admin": {
+            "title": "Comandi admin",
+            "hint": "sudo. La password resta su {name}",
+            "ownerOnly": "{owner, select, none {Solo chi l’ha collegato può modificarlo} other {Solo {owner}, che l’ha collegato, può modificarlo}}",
+            "needsPassword": "Una sola volta, su {name}, in Il mio account, Questo computer, Comandi admin: salva la sua password e attiva «Attiva dagli altri miei dispositivi»",
+            "refused": "{name} non l’ha accettato. Se un coworker sta usando il suo schermo, riprova quando ha finito.",
+            "waiting": "Parte quando {name} torna online",
+            "confirmTitle": "Attivare i Comandi admin su {name}?",
+            "confirmBody": "I coworker potranno quindi eseguire lì comandi come amministratore",
+            "confirm": "Attiva",
+            "fullAccess": "Accesso completo: sudo non chiede conferma",
+            "howLong": "Per quanto restano attivi i Comandi admin",
+            "followsMode": "Ogni comando segue comunque la modalità di approvazione di questo computer.",
+            "untilTurnedOff": "Finché non li disattivi",
+            "cancel": "Annulla"
         }
     },
     "linkDialog": {

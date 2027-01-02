@@ -42,7 +42,10 @@
             "cancel": "Anuluj",
             "saved": "W pęku kluczy",
             "change": "Zmień",
-            "forget": "Usuń"
+            "forget": "Usuń",
+            "remote": "Włączaj z innych moich urządzeń",
+            "remoteHint": "Tylko Ty, w przeglądarce lub na telefonie",
+            "offRemote": "Wyłączone. Możesz je włączyć z innych swoich urządzeń"
         },
         "macApps": {
             "heading": "Aplikacje na Maca",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Serwery MCP",
             "remove": "Przestań zezwalać: {server}"
+        },
+        "admin": {
+            "title": "Polecenia administratora",
+            "hint": "sudo. Hasło zostaje na {name}",
+            "ownerOnly": "{owner, select, none {Zmienić to może tylko osoba, która połączyła komputer} other {Zmienić to może tylko {owner} (osoba, która połączyła komputer)}}",
+            "needsPassword": "Jednorazowo, na {name}, w „Moje konto”, „Ten komputer”, „Polecenia administratora”: zapisz hasło i włącz „Włączaj z innych moich urządzeń”",
+            "refused": "{name} tego nie przyjął. Jeśli coworker używa jego ekranu, spróbuj ponownie, gdy skończy.",
+            "waiting": "Ruszy, gdy {name} wróci online",
+            "confirmTitle": "Włączyć Polecenia administratora na {name}?",
+            "confirmBody": "Coworkerzy będą tam mogli uruchamiać polecenia jako administrator",
+            "confirm": "Włącz",
+            "fullAccess": "Pełny dostęp: sudo działa bez pytania",
+            "howLong": "Na jak długo włączyć",
+            "followsMode": "Każde polecenie nadal podlega trybowi zatwierdzania tego komputera.",
+            "untilTurnedOff": "Do czasu wyłączenia",
+            "cancel": "Anuluj"
         }
     },
     "linkDialog": {

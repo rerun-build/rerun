@@ -42,7 +42,10 @@
             "cancel": "取消",
             "saved": "已存入鑰匙圈",
             "change": "變更",
-            "forget": "移除"
+            "forget": "移除",
+            "remote": "從我的其他裝置開啟",
+            "remoteHint": "僅限您本人，透過網頁或手機",
+            "offRemote": "已關閉。您可以從其他裝置開啟"
         },
         "macApps": {
             "heading": "Mac App",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP 伺服器",
             "remove": "停止允許 {server}"
+        },
+        "admin": {
+            "title": "管理員指令",
+            "hint": "sudo。密碼只留在 {name} 上",
+            "ownerOnly": "{owner, select, none {只有連結它的人可以變更此設定} other {只有連結它的 {owner} 可以變更此設定}}",
+            "needsPassword": "只需一次：在 {name} 上前往「我的帳號」、「這台電腦」、「管理員指令」，儲存其密碼並開啟「從我的其他裝置開啟」",
+            "refused": "{name} 未接受這項變更。如果有同事正在使用它的螢幕，請等對方完成後再試一次。",
+            "waiting": "{name} 重新上線後開始",
+            "confirmTitle": "要在 {name} 上開啟管理員指令嗎？",
+            "confirmBody": "之後同事就能在該電腦上以管理員身分執行指令",
+            "confirm": "開啟",
+            "fullAccess": "完整存取：sudo 不經詢問即可執行",
+            "howLong": "管理員指令維持開啟的時間",
+            "followsMode": "每個指令仍依照這台電腦的核准模式。",
+            "untilTurnedOff": "直到您關閉",
+            "cancel": "取消"
         }
     },
     "linkDialog": {

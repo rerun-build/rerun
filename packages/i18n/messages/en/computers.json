@@ -6,7 +6,9 @@
         "thisComputer.linkedTo": "Title of the list of workspaces this computer is linked to.",
         "detail.openSettingsHint": "Where these settings are: the page \"This computer\" of \"My account\". Use the same words as those two titles.",
         "linkDialog.handle": "{handle} is rendered as #handle, the word typed in the chat to name this computer (e.g. #studio-pc). Keep the tag around it.",
-        "mcpLaunch.title": "Card asking to start one MCP server (a local tool server) on a linked computer. {server} is the server's name, <computer> wraps the computer's handle (#studio-pc)."
+        "mcpLaunch.title": "Card asking to start one MCP server (a local tool server) on a linked computer. {server} is the server's name, <computer> wraps the computer's handle (#studio-pc).",
+        "detail.admin.title": "\"Admin commands\" is the name of a setting of a person's linked computer: whether AI coworkers may run sudo (administrator) commands on it. Use the same words everywhere.",
+        "detail.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
     },
     "title": "Computers",
     "description": "Your own computers, where coworkers run commands and long jobs",
@@ -51,7 +53,10 @@
             "cancel": "Cancel",
             "saved": "In the keychain",
             "change": "Change",
-            "forget": "Remove"
+            "forget": "Remove",
+            "remote": "Turn on from my other devices",
+            "remoteHint": "Only you, on the web or your phone",
+            "offRemote": "Off. You can turn it on from your other devices"
         },
         "macApps": {
             "heading": "Mac apps",
@@ -191,6 +196,22 @@
         "mcpLaunches": {
             "title": "MCP servers",
             "remove": "Stop allowing {server}"
+        },
+        "admin": {
+            "title": "Admin commands",
+            "hint": "sudo. The password stays on {name}",
+            "ownerOnly": "{owner, select, none {Only the person who linked it can change this} other {Only {owner}, who linked it, can change this}}",
+            "needsPassword": "Once, on {name}, in My account, This computer, Admin commands: save its password and switch on Turn on from my other devices",
+            "refused": "{name} did not take it. If a coworker is using its screen, try again once it is done.",
+            "waiting": "Starts when {name} is back online",
+            "confirmTitle": "Turn on Admin commands on {name}?",
+            "confirmBody": "Coworkers can then run commands as an administrator there",
+            "confirm": "Turn on",
+            "fullAccess": "Full access: sudo runs without asking",
+            "howLong": "How long Admin commands stay on",
+            "followsMode": "Each command still follows the approval mode of this computer.",
+            "untilTurnedOff": "Until you turn it off",
+            "cancel": "Cancel"
         }
     },
     "linkDialog": {

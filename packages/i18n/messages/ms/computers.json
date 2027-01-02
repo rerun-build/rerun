@@ -42,7 +42,10 @@
             "cancel": "Batal",
             "saved": "Dalam keychain",
             "change": "Tukar",
-            "forget": "Alih keluar"
+            "forget": "Alih keluar",
+            "remote": "Hidupkan daripada peranti saya yang lain",
+            "remoteHint": "Hanya anda, di web atau telefon anda",
+            "offRemote": "Dimatikan. Anda boleh menghidupkannya daripada peranti lain"
         },
         "macApps": {
             "heading": "Aplikasi Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Pelayan MCP",
             "remove": "Berhenti membenarkan {server}"
+        },
+        "admin": {
+            "title": "Arahan pentadbir",
+            "hint": "sudo. Kata laluan kekal pada {name}",
+            "ownerOnly": "{owner, select, none {Hanya orang yang memautkannya boleh menukar ini} other {Hanya {owner}, yang memautkannya, boleh menukar ini}}",
+            "needsPassword": "Sekali sahaja, pada {name}, dalam “Akaun saya”, “Komputer ini”, “Arahan pentadbir”: simpan kata laluannya dan hidupkan “Hidupkan daripada peranti saya yang lain”",
+            "refused": "{name} tidak menerimanya. Jika coworker sedang menggunakan skrinnya, cuba lagi selepas selesai.",
+            "waiting": "Bermula apabila {name} kembali dalam talian",
+            "confirmTitle": "Hidupkan Arahan pentadbir pada {name}?",
+            "confirmBody": "Coworker kemudian boleh menjalankan arahan sebagai pentadbir di situ",
+            "confirm": "Hidupkan",
+            "fullAccess": "Akses penuh: sudo berjalan tanpa bertanya",
+            "howLong": "Berapa lama Arahan pentadbir kekal hidup",
+            "followsMode": "Setiap arahan masih mengikut mod kelulusan komputer ini.",
+            "untilTurnedOff": "Sehingga anda mematikannya",
+            "cancel": "Batal"
         }
     },
     "linkDialog": {

@@ -2,7 +2,7 @@ import { app, BrowserWindow, dialog, net, powerSaveBlocker, shell, type MenuItem
 import { existsSync } from 'node:fs'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { errorMessage, MAC_APPS, MAC_PERMISSIONS, messageWatchSchema, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type MacApp, type MacPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
+import { bestEffort, errorMessage, MAC_APPS, MAC_PERMISSIONS, messageWatchSchema, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type MacApp, type MacPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -15,6 +15,7 @@ import { MacApps, MacAppsFailure } from './apps'
 import { MessageWatcher } from './message-watch'
 import { readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
 import { keychainAvailable } from './secrets'
+import { RemoteAdmin } from './remote-admin'
 import { NativeHelper } from '../native-helper'
 import { WorkerHost } from './worker-host'
 import { ScreenFailure } from './screen/controller'
@@ -39,14 +40,25 @@ let runningJobs = 0
 let keepAwake: number | null = null
 const listeners = new Set<() => void>()
 
-// Admin commands are offered only switched on and with a password sudo took: the worker hands that
-// password to the commands that run sudo, and to no other.
+const remoteAdmin = new RemoteAdmin({
+    links: () => (adminSupported() ? workerLinks() : []),
+    switchedOn: () => readSettings().remoteComputer?.admin === true,
+    hasPassword: () => sudoPassword() !== null,
+    forgetPassword: forgetSudoPassword,
+    read: () => readSettings().remoteComputer?.adminRemote,
+    save: adminRemote => void updateSettings({ remoteComputer: { ...readSettings().remoteComputer, adminRemote } }),
+    onChange: () => void setLocal({}),
+    fetch: (input, init) => net.fetch(input as string, init),
+})
+
+// Admin commands are offered only to the workspaces they are lent to, with a password sudo took: the
+// worker hands that password to the commands that run sudo, and to no other.
 function localSettings(): WorkerLocalSettings {
     const saved = readSettings().remoteComputer
-    const password = saved?.admin === true ? sudoPassword() : null
     const macApps = enabledMacApps()
-    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(password ? (['admin'] as const) : []), ...(macApps.length > 0 ? (['apps'] as const) : [])]
-    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, sudoPassword: password, macApps }
+    const lent = remoteAdmin.lent()
+    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(macApps.length > 0 ? (['apps'] as const) : [])]
+    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, adminSupported: adminSupported(), admin: lent, sudoPassword: Object.keys(lent).length > 0 ? sudoPassword() : null, macApps }
 }
 
 const host = new WorkerHost(
@@ -59,7 +71,10 @@ const host = new WorkerHost(
 const screen = () =>
     screenController({
         onEnded: (computerId, session, reason) => host.post({ type: 'screen.ended', computerId, session, reason }),
-        onChange: () => changed(),
+        onChange: () => {
+            remoteAdmin.screenDriven(screen().current !== null)
+            changed()
+        },
     })
 
 let macAppsInstance: MacApps | null = null
@@ -98,9 +113,13 @@ async function answerApps(computerId: string, method: string, params: Record<str
     return method === 'apps.chats' ? messages.chats() : messages.watch(computerId, messageWatchSchema.parse(params))
 }
 
+function answerOf(computerId: string, method: string, params: Record<string, unknown>): Promise<unknown> {
+    if (method === 'admin.sync') return remoteAdmin.sync(computerId)
+    return method.startsWith('apps.') ? answerApps(computerId, method, params) : screen().handle(computerId, method, params)
+}
+
 function answerMain(id: string, computerId: string, method: string, params: Record<string, unknown>): void {
-    const answer = method.startsWith('apps.') ? answerApps(computerId, method, params) : screen().handle(computerId, method, params)
-    void answer
+    void answerOf(computerId, method, params)
         .then(result => host.post({ type: 'main.answer', id, result }))
         .catch((err: unknown) => {
             const code: RemoteErrorCode = err instanceof ScreenFailure || err instanceof MacAppsFailure ? err.code : 'internal'
@@ -111,7 +130,9 @@ function answerMain(id: string, computerId: string, method: string, params: Reco
 function receive(message: WorkerToMain): void {
     if (message.type === 'main.call') return answerMain(message.id, message.computerId, message.method, message.params)
     if (message.type === 'state') {
+        const before = linkStates
         linkStates = new Map(message.links.map(state => [state.computerId, state]))
+        for (const { computerId, status } of message.links) if (status === 'online' && before.get(computerId)?.status !== 'online') bestEffort(remoteAdmin.sync(computerId), 'remote-computer: reading Admin commands on the hub')
         if (screenSupported()) for (const state of message.links) if (state.status !== 'online') screen().linkGone(state.computerId)
     }
     if (message.type === 'message.acknowledged') return messages.acknowledged(message.computerId, message.messageId)
@@ -165,7 +186,7 @@ function remoteComputerState(): DesktopRemoteComputerState {
         machine: { hostname: hostname(), os: shellPlatform(), arch: arch(), suggestedName: suggestedName() },
         screen: screenSupported() ? { enabled: screenEnabled(), permissions: screenPermissions(), session: screen().current } : null,
         // The keychain is asked about only once a link is there, as above.
-        admin: links.length > 0 && adminSupported() ? { enabled: readSettings().remoteComputer?.admin === true, passwordSaved: sudoPassword() !== null } : null,
+        admin: links.length > 0 && adminSupported() ? { enabled: remoteAdmin.shownOn(), passwordSaved: sudoPassword() !== null, remoteAllowed: remoteAdmin.remoteAllowed } : null,
         macApps: links.length > 0 && macAppsSupported() ? macApps().state() : null,
     }
 }
@@ -195,9 +216,10 @@ function forget(computerId: string): void {
     removeLink(computerId)
     messages.forget(computerId)
     linkStates.delete(computerId)
-    if (readLinks().length === 0 && readSettings().remoteComputer?.admin) {
+    remoteAdmin.forgetLink(computerId)
+    if (readLinks().length === 0) {
         forgetSudoPassword()
-        updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: false } })
+        updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: false, adminRemote: undefined } })
     }
     syncWorker()
 }
@@ -246,7 +268,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
     return remoteComputerState()
 }
 
-function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
+function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
     if (patch.paused || !enabledMacApps().includes('messages')) messages.forgetAll()
@@ -270,21 +292,38 @@ function setScreen(enabled: boolean): DesktopRemoteComputerState {
 
 const SCREEN_PERMISSIONS: DesktopScreenPermission[] = ['screenRecording', 'accessibility']
 
-// Switched on here only, on the computer itself, like the screen. Off forgets the password too.
+// The switch of this computer, for every workspace. Off forgets the password too, unless the person lets
+// their other devices turn it back on.
 function setAdmin(enabled: boolean): DesktopRemoteComputerState {
     if (!adminSupported()) return remoteComputerState()
-    if (!enabled) forgetSudoPassword()
-    return setLocal({ admin: enabled })
+    if (!enabled && !remoteAdmin.remoteAllowed) forgetSudoPassword()
+    updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: enabled } })
+    remoteAdmin.switched()
+    return toldTheHub()
+}
+
+// Allowed here only, on the computer itself.
+function setAdminRemote(allowed: boolean): DesktopRemoteComputerState {
+    if (!adminSupported()) return remoteComputerState()
+    remoteAdmin.allowRemote(allowed)
+    return toldTheHub()
+}
+
+function toldTheHub(): DesktopRemoteComputerState {
+    remoteAdmin.syncAll()
+    return remoteComputerState()
 }
 
 async function saveAdminPassword(password: string): Promise<DesktopAdminPasswordResult> {
     if (!(await saveSudoPassword(password))) return { ok: false, reason: 'wrong' }
-    return { ok: true, state: setLocal({}) }
+    setLocal({})
+    return { ok: true, state: toldTheHub() }
 }
 
+// What the other devices turned on goes with it: a password saved later starts from this computer again.
 function forgetAdminPassword(): DesktopRemoteComputerState {
     forgetSudoPassword()
-    return setLocal({})
+    return setAdminRemote(false)
 }
 
 // Switched on here only, on the computer itself, like the screen.
@@ -312,6 +351,7 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerSetAdmin, ['app'], (_event, enabled: boolean) => setAdmin(enabled === true))
     handle(IPC.remoteComputerSaveAdminPassword, ['app'], (_event, password: string) => saveAdminPassword(String(password)))
     handle(IPC.remoteComputerForgetAdminPassword, ['app'], () => forgetAdminPassword())
+    handle(IPC.remoteComputerSetAdminRemote, ['app'], (_event, allowed: boolean) => setAdminRemote(allowed === true))
     handle(IPC.remoteComputerSetMacApp, ['app'], (_event, item: MacApp, enabled: boolean) => setMacApp(item, enabled === true))
     handle(IPC.remoteComputerOpenMacAppPermission, ['app'], (_event, permission: MacPermission) => (macAppsSupported() && MAC_PERMISSIONS.includes(permission) ? macApps().openPermission(permission) : undefined))
     handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
@@ -342,6 +382,7 @@ export function confirmQuitWithJobs(): boolean {
 
 export function stopRemoteComputer(): void {
     host.stop()
+    remoteAdmin.stop()
     messages.stop()
     setRunningJobs(0)
 }

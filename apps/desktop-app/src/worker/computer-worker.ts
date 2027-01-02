@@ -1,8 +1,8 @@
 import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type ReceivedMessage, type RemoteAckFrame, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
-import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
+import { asksForSudo, isLive, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type ReceivedMessage, type RemoteAckFrame, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
+import type { ActivityEntry, AdminCheck, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
 import { osOf, readFacts } from './facts'
@@ -27,14 +27,18 @@ export type ComputerWorkerOptions = {
     env?: Promise<NodeJS.ProcessEnv>
     fetch?: typeof fetch
     pingIntervalMs?: number
-    // The main process, which drives the screen and the Mac apps: it answers a `screen.*` or `apps.*`
-    // request or throws a RemoteFailure.
+    // The main process, which drives the screen and the Mac apps, and reads on the hub what the owner lent
+    // from elsewhere: it answers a `screen.*`, `apps.*` or `admin.*` request or throws a RemoteFailure.
     callMain?: (computerId: string, method: RemoteMethod, params: Record<string, unknown>) => Promise<unknown>
     // Set by the tests only.
     sudoProgram?: string
 }
 
 const summarize = (command: string) => (command.length > 300 ? `${command.slice(0, 300)}…` : command)
+
+const refusedOutcome = (err: unknown): ActivityEntry['outcome'] => (err instanceof RemoteFailure && err.code === 'capability_off' ? 'refused' : 'failed')
+
+const sameLent = (a: WorkerLocalSettings, b: WorkerLocalSettings): boolean => JSON.stringify(a.admin ?? {}) === JSON.stringify(b.admin ?? {}) && !a.sudoPassword === !b.sudoPassword
 
 export class ComputerWorker {
     private readonly links = new Map<string, LinkConnection>()
@@ -61,7 +65,7 @@ export class ComputerWorker {
             dir: join(options.dataDir, 'jobs'),
             shell: () => this.shell,
             env: () => this.env,
-            sudoPassword: command => this.sudoPasswordFor(command),
+            sudoPassword: (command, computerId) => this.sudoPasswordFor(command, computerId),
             sudoProgram: options.sudoProgram,
             platform: this.platform,
             onFinished: job => this.tellJobFinished(job.computerId, job.id),
@@ -73,7 +77,7 @@ export class ComputerWorker {
 
     private jobCountChanged(running: number): void {
         this.options.send({ type: 'busy', runningJobs: running })
-        for (const connection of this.links.values()) connection.send({ ...this.status(), runningJobs: running })
+        for (const [computerId, connection] of this.links) connection.send({ ...this.status(computerId), runningJobs: running })
     }
 
     // The end of a job goes to the engine of the link that started it, and again until it says it
@@ -106,22 +110,44 @@ export class ComputerWorker {
         void this.jobs.acknowledge(jobId)
     }
 
-    // The sudo password, for a command that runs sudo where the person switched Admin commands on only.
-    private sudoPasswordFor(command: string): string | null {
-        const password = this.settings.sudoPassword
-        return password && this.capabilities().includes('admin') && asksForSudo(command) ? password : null
+    private lendsAdmin(computerId: string): boolean {
+        const lent = this.settings.admin?.[computerId]
+        return !!lent && !!this.settings.sudoPassword && isLive(lent.until)
     }
 
-    capabilities(): RemoteCapability[] {
-        return WORKER_CAPABILITIES.filter(capability => this.settings.capabilities.includes(capability))
+    // The sudo password, for a command that runs sudo and a workspace Admin commands are lent to only.
+    private sudoPasswordFor(command: string, computerId: string): string | null {
+        return this.lendsAdmin(computerId) && asksForSudo(command) ? (this.settings.sudoPassword ?? null) : null
+    }
+
+    // Before each command that runs sudo, whatever the engine believes: the owner may have taken it back
+    // from another device, and only the hub knows.
+    private async checkSudo(command: string, computerId: string): Promise<void> {
+        if (!asksForSudo(command)) return
+        const { on, unchecked } = (await this.toMain(computerId, 'admin.sync', {})) as AdminCheck
+        if (unchecked) throw new RemoteFailure('capability_off', 'This computer could not reach Rerun to check that its owner still lends Admin commands. The command did not run: try again in a moment.')
+        if (!on) throw new RemoteFailure('capability_off', 'Admin commands are off on this computer for this workspace. The command did not run.')
+    }
+
+    // The folder the command runs in, once sudo is checked: the person may have paused Rerun meanwhile.
+    private async readyToRun(command: string, cwd: string | undefined, link: WorkerLink): Promise<string> {
+        const folder = await this.resolveCwd(cwd)
+        await this.checkSudo(command, link.computerId)
+        if (this.settings.paused) throw new RemoteFailure('paused', 'The person paused Rerun on this computer.')
+        return folder
+    }
+
+    // What this computer offers one workspace.
+    capabilities(computerId: string): RemoteCapability[] {
+        return WORKER_CAPABILITIES.filter(capability => (capability === 'admin' ? this.lendsAdmin(computerId) : this.settings.capabilities.includes(capability)))
     }
 
     private macApps(): MacApp[] {
-        return this.capabilities().includes('apps') ? (this.settings.macApps ?? []) : []
+        return this.settings.capabilities.includes('apps') ? (this.settings.macApps ?? []) : []
     }
 
-    private status() {
-        return { type: 'event' as const, event: 'status' as const, paused: this.settings.paused, capabilities: this.capabilities(), apps: this.macApps() }
+    private status(computerId: string) {
+        return { type: 'event' as const, event: 'status' as const, paused: this.settings.paused, capabilities: this.capabilities(computerId), apps: this.macApps() }
     }
 
     setLinks(links: WorkerLink[]): void {
@@ -136,7 +162,7 @@ export class ComputerWorker {
         for (const link of links) {
             if (this.links.has(link.computerId)) continue
             const connection = new LinkConnection(link, {
-                hello: () => this.hello(),
+                hello: () => this.hello(link.computerId),
                 handle: (request, from) => this.handle(request, from),
                 onState: state => this.linkChanged(state),
                 onWelcome: () => this.resendJobs(link.computerId),
@@ -158,8 +184,8 @@ export class ComputerWorker {
             for (const connection of this.links.values()) connection.reconnectNow()
             return
         }
-        if (before.paused === settings.paused && before.capabilities.join() === settings.capabilities.join() && (before.macApps ?? []).join() === (settings.macApps ?? []).join()) return
-        for (const connection of this.links.values()) connection.send(this.status())
+        if (before.paused === settings.paused && before.capabilities.join() === settings.capabilities.join() && (before.macApps ?? []).join() === (settings.macApps ?? []).join() && sameLent(before, settings)) return
+        for (const [computerId, connection] of this.links) connection.send(this.status(computerId))
         if (settings.paused) {
             for (const controller of this.running.values()) controller.abort()
             void this.jobs.stopAll()
@@ -195,11 +221,11 @@ export class ComputerWorker {
             const env = await this.env
             return readFacts({ env, workDir: this.settings.workDir, shell: (await this.shell).name, platform: this.platform })
         })()
-        return this.facts
+        return { ...(await this.facts), adminSupported: this.settings.adminSupported === true }
     }
 
-    private async hello() {
-        return { appVersion: this.options.appVersion, capabilities: this.capabilities(), facts: await this.readFactsOnce(), paused: this.settings.paused, runningJobs: this.jobs.count(), apps: this.macApps() }
+    private async hello(computerId: string) {
+        return { appVersion: this.options.appVersion, capabilities: this.capabilities(computerId), facts: await this.readFactsOnce(), paused: this.settings.paused, runningJobs: this.jobs.count(), apps: this.macApps() }
     }
 
     private record(entry: Omit<ActivityEntry, 'at'>): void {
@@ -223,8 +249,8 @@ export class ComputerWorker {
         if (!Object.hasOwn(REMOTE_METHODS, request.method)) throw new RemoteFailure('unsupported', `This computer does not know ${request.method}. Update Rerun on it.`)
         const method = request.method as RemoteMethod
         const capability = REMOTE_METHOD_CAPABILITY[method]
-        if (capability && !this.capabilities().includes(capability)) throw new RemoteFailure('capability_off', `The person switched ${capability} off on this computer.`)
-        if (this.settings.paused && method !== 'info') throw new RemoteFailure('paused', 'The person paused Rerun on this computer.')
+        if (capability && !this.capabilities(link.computerId).includes(capability)) throw new RemoteFailure('capability_off', `The person switched ${capability} off on this computer.`)
+        if (this.settings.paused && method !== 'info' && method !== 'admin.sync') throw new RemoteFailure('paused', 'The person paused Rerun on this computer.')
         const parsed = REMOTE_METHODS[method].params.safeParse(request.params)
         if (!parsed.success) throw new RemoteFailure('invalid', `Invalid ${method} request.`)
         const params = parsed.data as Record<string, unknown>
@@ -240,6 +266,7 @@ export class ComputerWorker {
         if (method.startsWith('job.')) return this.job(method, params, link)
         if (method.startsWith('screen.')) return this.screen(method, params, link)
         if (method === 'apps.call') return this.app(params as { call: { action: string }; author?: string }, link)
+        if (method === 'admin.sync') return { on: ((await this.toMain(link.computerId, method, {})) as AdminCheck).on }
         if (method === 'apps.chats' || method === 'apps.watch') return this.toMain(link.computerId, method, params)
         if (method === 'mcp.send') return this.mcp.send(link.computerId, params.procId as string, params.data as string)
         if (method === 'mcp.stop') return this.mcp.stop(link.computerId, params.procId as string)
@@ -295,7 +322,7 @@ export class ComputerWorker {
 
     private toMain(computerId: string, method: RemoteMethod, params: Record<string, unknown>): Promise<unknown> {
         const call = this.options.callMain
-        if (!call) throw new RemoteFailure('unsupported', 'This computer cannot use its apps for a coworker.')
+        if (!call) throw new RemoteFailure('unsupported', method === 'admin.sync' ? 'This computer does not lend Admin commands.' : 'This computer cannot use its apps for a coworker.')
         return call(computerId, method, params)
     }
 
@@ -306,7 +333,7 @@ export class ComputerWorker {
             this.record({ ...base, outcome: 'ok' })
             return result
         } catch (err) {
-            this.record({ ...base, outcome: err instanceof RemoteFailure && err.code === 'capability_off' ? 'refused' : 'failed' })
+            this.record({ ...base, outcome: refusedOutcome(err) })
             throw err
         }
     }
@@ -335,12 +362,12 @@ export class ComputerWorker {
         const command = params.command as string
         const base = { computerId: link.computerId, author: (params.author as string | undefined) ?? null, kind: 'job' as const, summary: summarize(command) }
         try {
-            const cwd = await this.resolveCwd(params.cwd as string | undefined)
+            const cwd = await this.readyToRun(command, params.cwd as string | undefined, link)
             const job = await this.jobs.start({ command, cwd, label: params.label as string | undefined, author: params.author as string | undefined, context: params.context as string | undefined }, link.computerId, randomBytes(8).toString('hex'))
             this.record({ ...base, outcome: 'ok' })
             return { job }
         } catch (err) {
-            this.record({ ...base, outcome: 'failed' })
+            this.record({ ...base, outcome: refusedOutcome(err) })
             throw err
         }
     }
@@ -361,14 +388,15 @@ export class ComputerWorker {
 
     private async exec(params: { execId: string; command: string; cwd?: string; timeoutMs: number; author?: string }, link: WorkerLink) {
         const base = { computerId: link.computerId, author: params.author ?? null, kind: 'command' as const, summary: summarize(params.command) }
-        const cwd = await this.resolveCwd(params.cwd).catch(err => {
-            this.record({ ...base, outcome: 'failed' })
-            throw err
-        })
         const controller = new AbortController()
         this.running.set(params.execId, controller)
         try {
-            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform, sudoPassword: this.sudoPasswordFor(params.command), sudoProgram: this.options.sudoProgram })
+            const cwd = await this.readyToRun(params.command, params.cwd, link).catch(err => {
+                this.record({ ...base, outcome: refusedOutcome(err) })
+                throw err
+            })
+            if (controller.signal.aborted) throw new RemoteFailure('cancelled', 'The command was stopped.')
+            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform, sudoPassword: this.sudoPasswordFor(params.command, link.computerId), sudoProgram: this.options.sudoProgram })
             this.record({ ...base, outcome: result.exitCode === 0 ? 'ok' : 'failed' })
             if (controller.signal.aborted) throw new RemoteFailure(this.settings.paused ? 'paused' : 'cancelled', this.settings.paused ? 'The person paused Rerun on this computer: the command was stopped.' : 'The command was stopped.')
             return result

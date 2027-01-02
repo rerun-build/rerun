@@ -42,7 +42,10 @@
             "cancel": "Cancelar",
             "saved": "En el llavero",
             "change": "Cambiar",
-            "forget": "Quitar"
+            "forget": "Quitar",
+            "remote": "Activar desde mis otros dispositivos",
+            "remoteHint": "Solo tú, en la web o en tu teléfono",
+            "offRemote": "Desactivado. Puedes activarlo desde tus otros dispositivos"
         },
         "macApps": {
             "heading": "Apps del Mac",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "Servidores MCP",
             "remove": "Dejar de permitir {server}"
+        },
+        "admin": {
+            "title": "Comandos de administrador",
+            "hint": "sudo. La contraseña se queda en {name}",
+            "ownerOnly": "{owner, select, none {Solo la persona que la vinculó puede cambiar esto} other {Solo {owner}, que la vinculó, puede cambiar esto}}",
+            "needsPassword": "Una sola vez, en {name}, en «Mi cuenta», «Esta computadora», «Comandos de administrador»: guarda su contraseña y activa «Activar desde mis otros dispositivos»",
+            "refused": "{name} no lo aplicó. Si un coworker está usando su pantalla, inténtalo de nuevo cuando termine.",
+            "waiting": "Comienza cuando {name} vuelva a estar en línea",
+            "confirmTitle": "¿Activar comandos de administrador en {name}?",
+            "confirmBody": "Los coworkers podrán entonces ejecutar comandos como administrador allí",
+            "confirm": "Activar",
+            "fullAccess": "Acceso completo: sudo se ejecuta sin preguntar",
+            "howLong": "Duración de los comandos",
+            "followsMode": "Cada comando sigue respetando el modo de aprobación de esta computadora.",
+            "untilTurnedOff": "Hasta que lo desactives",
+            "cancel": "Cancelar"
         }
     },
     "linkDialog": {

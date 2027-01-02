@@ -136,7 +136,7 @@ describe('the computer worker and the Mac apps', () => {
                 },
             })
         const on = make(['apps'], ['reminders'])
-        expect(on.capabilities()).toEqual(['apps'])
+        expect(on.capabilities(link.computerId)).toEqual(['apps'])
         expect(await on.handle({ type: 'req', id: '1', method: 'apps.call', params: { call: { action: 'reminders.lists' }, author: 'Julia' } }, link)).toEqual({ data: { items: [] } })
         expect(calls).toEqual([{ method: 'apps.call', params: { call: { action: 'reminders.lists' }, author: 'Julia' } }])
         const off = make(['shell'], [])

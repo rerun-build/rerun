@@ -16,6 +16,7 @@ let worker: ComputerWorker | null = null
 // A request waits for the main process at most this long: a capture and an action take a second, a
 // script driving Mail or Notes a few.
 const MAIN_CALL_TIMEOUT_MS = 45_000
+const LATE_ANSWER: Record<string, string> = { apps: 'The app did not answer in time.', screen: 'The screen did not answer in time.' }
 const mainCalls = new Map<string, { resolve: (value: unknown) => void; reject: (err: Error) => void; timer: NodeJS.Timeout }>()
 
 function callMain(computerId: string, method: string, params: Record<string, unknown>): Promise<unknown> {
@@ -23,7 +24,7 @@ function callMain(computerId: string, method: string, params: Record<string, unk
     return new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
             mainCalls.delete(id)
-            reject(new RemoteFailure('timeout', method.startsWith('apps.') ? 'The app did not answer in time.' : 'The screen did not answer in time.'))
+            reject(new RemoteFailure('timeout', LATE_ANSWER[method.split('.')[0]!] ?? 'This computer did not answer in time.'))
         }, MAIN_CALL_TIMEOUT_MS)
         mainCalls.set(id, { resolve, reject, timer })
         port!.postMessage({ type: 'main.call', id, computerId, method, params })

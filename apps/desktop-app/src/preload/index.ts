@@ -183,6 +183,7 @@ if (bootstrap?.audience === 'app') {
             openScreenPermission: (permission) => ipcRenderer.invoke(IPC.remoteComputerOpenScreenPermission, permission === 'accessibility' ? 'accessibility' : 'screenRecording') as Promise<void>,
             setAdmin: (enabled) => ipcRenderer.invoke(IPC.remoteComputerSetAdmin, enabled === true) as Promise<DesktopRemoteComputerState>,
             saveAdminPassword: (password) => ipcRenderer.invoke(IPC.remoteComputerSaveAdminPassword, String(password)) as Promise<DesktopAdminPasswordResult>,
+            setAdminRemote: (allowed) => ipcRenderer.invoke(IPC.remoteComputerSetAdminRemote, allowed === true) as Promise<DesktopRemoteComputerState>,
             forgetAdminPassword: () => ipcRenderer.invoke(IPC.remoteComputerForgetAdminPassword) as Promise<DesktopRemoteComputerState>,
             setMacApp: (item, enabled) => ipcRenderer.invoke(IPC.remoteComputerSetMacApp, String(item), enabled === true) as Promise<DesktopRemoteComputerState>,
             openMacAppPermission: (permission) => ipcRenderer.invoke(IPC.remoteComputerOpenMacAppPermission, String(permission)) as Promise<void>,

@@ -42,7 +42,10 @@
             "cancel": "취소",
             "saved": "키체인에 저장됨",
             "change": "변경",
-            "forget": "삭제"
+            "forget": "삭제",
+            "remote": "내 다른 기기에서 켜기",
+            "remoteHint": "웹이나 휴대폰에서 본인만 가능",
+            "offRemote": "꺼짐. 다른 기기에서 켤 수 있어요"
         },
         "macApps": {
             "heading": "Mac 앱",
@@ -182,6 +185,22 @@
         "mcpLaunches": {
             "title": "MCP 서버",
             "remove": "허용 해제: {server}"
+        },
+        "admin": {
+            "title": "관리자 명령",
+            "hint": "sudo. 비밀번호는 {name}에만 남아요",
+            "ownerOnly": "{owner, select, none {연결한 사람만 변경할 수 있어요} other {연결한 {owner}님만 변경할 수 있어요}}",
+            "needsPassword": "{name}에서 한 번만, ‘내 계정’ > ‘이 컴퓨터’ > ‘관리자 명령’에서 비밀번호를 저장하고 ‘내 다른 기기에서 켜기’를 켜세요",
+            "refused": "{name}에서 받아들이지 않았어요. 동료가 화면을 사용 중이라면 끝난 뒤 다시 시도하세요.",
+            "waiting": "{name}의 연결이 다시 온라인이 되면 시작돼요",
+            "confirmTitle": "{name}에서 관리자 명령을 켤까요?",
+            "confirmBody": "그러면 동료가 그 컴퓨터에서 관리자 권한으로 명령을 실행할 수 있어요",
+            "confirm": "켜기",
+            "fullAccess": "전체 권한: sudo가 묻지 않고 실행돼요",
+            "howLong": "관리자 명령을 켜 둘 기간",
+            "followsMode": "각 명령은 여전히 이 컴퓨터의 승인 모드를 따라요.",
+            "untilTurnedOff": "직접 끌 때까지",
+            "cancel": "취소"
         }
     },
     "linkDialog": {
