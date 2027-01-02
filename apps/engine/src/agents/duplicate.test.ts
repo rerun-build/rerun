@@ -150,8 +150,8 @@ describe('duplicateAgent', () => {
         expect(trigger).toContain('token: ')
     })
 
-    // `lastRunAt` is the scheduler's cron baseline: copied as it stands, the schedule is already
-    // overdue on arrival and fires within a tick.
+    // The scheduler counts a cron from its `lastRunAt`: copied as it stands, the schedule is already
+    // overdue on arrival and fires within a tick, and shows a run the copy never had.
     it('rebaselines the schedules it copies', async () => {
         const result = await duplicateAgent(SOURCE_ID, { name: 'source_cron' })
         const schedule = await readFile(resolve(agentDir(result.id), 'schedules/daily.md'), 'utf8')
@@ -160,7 +160,8 @@ describe('duplicateAgent', () => {
         // not fire on its own.
         expect(result.schedules).toEqual(['daily'])
         expect(await readFile(resolve(agentDir(result.id), 'schedules/onboard.md'), 'utf8')).toContain('Walk them through it.')
-        expect(schedule).not.toContain('2026-01-01T00:00:00.000Z')
+        expect(schedule).toContain('lastRunAt: null')
+        expect(schedule).toMatch(/countsFrom: '?20\d\d-/)
     })
 
     // History is the source's, not the copy's, and the memory index lives inside it: the copy gets

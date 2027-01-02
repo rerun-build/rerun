@@ -23,6 +23,7 @@ vi.mock('../checkins/run.js', () => ({
     PROMISE_DAILY_CAP: 3,
     promisesInLastDay: async () => 0,
     checkinInFlight: () => false,
+    checkinsOn: async () => true,
     refuseLatchedCheckin: async () => {},
     startCheckin: async (_reason: string, schedule?: { slug: string }) => {
         state.checkins.push(schedule?.slug ?? '')
@@ -49,7 +50,7 @@ const { claimRoutine, registerRunAbort } = await import('./run-control.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function schedule(slug: string, extra: Partial<Schedule> = {}): Schedule {
-    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
+    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, countsFrom: null, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, kind: 'instruction', script: null, conversationId: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
 }
 
 afterEach(() => vi.useRealTimers())
@@ -86,7 +87,7 @@ describe('the scheduler with routines off', () => {
         expect(state.setScheduleEnabled).toHaveBeenCalledTimes(5)
         // Turned back on, the weekly routine waits for its next Monday rather than running at once.
         const { isDue } = await vi.importActual<typeof import('../schedules/cron.js')>('../schedules/cron.js')
-        expect(isDue(schedule('weekly', { cron: '0 9 * * 1', lastRunAt: now }), new Date('2026-12-22T16:00:00.000Z'))).toBe(false)
+        expect(isDue(schedule('weekly', { cron: '0 9 * * 1', countsFrom: now }), new Date('2026-12-22T16:00:00.000Z'))).toBe(false)
     })
 
     it('stops a script with no limit that was running, and lets one with a limit end', async () => {

@@ -14,6 +14,7 @@ function make(overrides: Partial<Schedule>): Schedule {
         everyWeeks: null,
         weeksFrom: null,
         lastRunAt: null,
+        countsFrom: null,
         connectionId: null,
         provider: null,
         model: null,
@@ -64,6 +65,11 @@ describe('isDue cron', () => {
     it('is not due when already run for the current slot', () => {
         const s = make({ cron: '0 8 * * *', timezone: 'UTC', lastRunAt: '2026-06-02T08:00:10.000Z' })
         expect(isDue(s, new Date('2026-06-02T08:05:00.000Z'))).toBe(false)
+    })
+    it('counts from when it was given a new time rather than from its last run', () => {
+        const s = make({ cron: '0 8 * * *', timezone: 'UTC', lastRunAt: '2026-06-01T07:00:00.000Z', countsFrom: '2026-06-02T08:02:00.000Z' })
+        expect(isDue(s, new Date('2026-06-02T08:05:00.000Z'))).toBe(false)
+        expect(isDue(s, new Date('2026-06-03T08:00:30.000Z'))).toBe(true)
     })
     it('fires on first ever evaluation after a scheduled time', () => {
         const s = make({ cron: '0 8 * * *', timezone: 'UTC' })

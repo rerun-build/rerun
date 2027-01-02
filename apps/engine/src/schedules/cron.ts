@@ -55,12 +55,17 @@ export function firstWeekOf(schedule: CronTiming, now: Date): string | null {
     }
 }
 
-// The occurrence the routine is waiting to run: its date, or the cron's first run since it last ran.
+// What the next run of a cron is counted from.
+export function countedSince(schedule: Pick<Schedule, 'countsFrom' | 'lastRunAt' | 'createdAt'>): string {
+    return schedule.countsFrom ?? schedule.lastRunAt ?? schedule.createdAt
+}
+
+// The occurrence the routine is waiting to run: its date, or the cron's first run since `countedSince`.
 export function dueAt(schedule: Schedule, now: Date): Date | null {
     if (!schedule.enabled) return null
     if (schedule.runAt) return schedule.lastRunAt ? null : new Date(schedule.runAt)
     if (!schedule.cron) return null
-    const baseline = schedule.lastRunAt ?? schedule.createdAt
+    const baseline = countedSince(schedule)
     return nextCronRun(schedule, baseline ? new Date(baseline) : now)
 }
 

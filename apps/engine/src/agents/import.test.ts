@@ -307,7 +307,8 @@ describe('importAgent', () => {
         const daily = await readFile(resolve(agentDir(result.id), 'schedules/daily.md'), 'utf8')
 
         expect(daily).toContain('enabled: true')
-        expect(daily).toMatch(/lastRunAt: '?20\d\d-/)
+        expect(daily).toMatch(/countsFrom: '?20\d\d-/)
+        expect(daily).toContain('lastRunAt: null')
     })
 
     // Templates are routinely captured with their crons switched off, because their author

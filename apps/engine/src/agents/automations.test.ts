@@ -11,6 +11,7 @@ const { agentConfigSchema } = await import('./types.js')
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { agentDir, scheduleFile, schedulesDir, triggerFile, triggersDir } = await import('../config/paths.js')
 const { readSchedule } = await import('../schedules/loader.js')
+const { isDue } = await import('../schedules/cron.js')
 const { readTrigger } = await import('../triggers/loader.js')
 
 const AGENT_ID = 'automationsagent'
@@ -44,7 +45,8 @@ describe('activateAutomations', () => {
 
         expect(activated.schedules).toEqual(['daily'])
         expect(schedule.enabled).toBe(true)
-        expect(new Date(schedule.lastRunAt as string).getTime()).toBeGreaterThan(Date.parse('2026-01-02T00:00:00.000Z'))
+        expect(schedule.lastRunAt).toBe('2026-01-01T09:00:00.000Z')
+        expect(isDue(schedule, new Date())).toBe(false)
     })
 
     it('leaves a running schedule strictly alone', async () => {

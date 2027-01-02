@@ -19,7 +19,7 @@ vi.mock('../runtime/notify.js', async importOriginal => ({
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { mkdir, readdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { agentDir, scheduleFile, schedulesDir } = await import('../config/paths.js')
-const { clearScheduleModel, deleteFiredOneOff, deleteSchedule, listSchedules, markFired, readSchedule, scheduleExists, setScheduleEnabled, updateScheduleAt, writeSchedule } = await import('./loader.js')
+const { clearScheduleModel, deleteFiredOneOff, deleteSchedule, listSchedules, markFired, readSchedule, scheduleExists, setScheduleEnabled, skipOccurrence, updateScheduleAt, writeSchedule } = await import('./loader.js')
 const { isDue, nextRunAt } = await import('./cron.js')
 
 const id = 'scheduler'
@@ -48,6 +48,7 @@ describe('reading a schedule file', () => {
             everyWeeks: null,
             weeksFrom: null,
             lastRunAt: null,
+            countsFrom: null,
             connectionId: null,
             provider: null,
             model: null,
@@ -206,7 +207,7 @@ describe('updating a schedule in place', () => {
         expect(await readSchedule(id, 'daily')).toMatchObject({ enabled: false, lastRunAt: '2026-09-01T09:00:00.000Z' })
 
         await setScheduleEnabled(id, 'daily', true, '2026-09-30T12:00:00.000Z')
-        expect(await readSchedule(id, 'daily')).toMatchObject({ enabled: true, lastRunAt: '2026-09-30T12:00:00.000Z' })
+        expect(await readSchedule(id, 'daily')).toMatchObject({ enabled: true, lastRunAt: '2026-09-01T09:00:00.000Z', countsFrom: '2026-09-30T12:00:00.000Z' })
     })
 
     // Kept off at install (RER-1713) and switched on weeks later from the panel: no run of a slot long past.
@@ -217,9 +218,8 @@ describe('updating a schedule in place', () => {
         await markFired(id, 'running', '2026-09-01T09:00:00.000Z')
         await setScheduleEnabled(id, 'daily', false)
 
-        const before = Date.now()
         const switchedOn = await updateScheduleAt(id, 'daily', { enabled: true })
-        expect(new Date(switchedOn.lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        expect(switchedOn.lastRunAt).toBe('2026-09-01T09:00:00.000Z')
         expect(isDue(switchedOn, new Date())).toBe(false)
 
         expect(await updateScheduleAt(id, 'running', { enabled: true })).toMatchObject({ lastRunAt: '2026-09-01T09:00:00.000Z' })
@@ -495,11 +495,11 @@ describe('changing when a routine runs', () => {
         expect(recurring).toMatchObject({ cron: '17 10 * * 3', runAt: null })
         expect(nextRunAt(recurring, now)).toBe('2026-12-30T09:17:00.000Z')
         // Counted from the one-off's run, the slot of 09:17 this morning would fire at once.
-        expect(recurring.lastRunAt).not.toBe(firedAt)
+        expect(recurring.lastRunAt).toBe(firedAt)
         expect(isDue(recurring, new Date())).toBe(false)
 
         const once = await updateScheduleAt(id, slug, sent({ runAt: '2026-12-23T09:30:00.000Z', cron: undefined, enabled: true }))
-        expect(once).toMatchObject({ cron: null, runAt: '2026-12-23T09:30:00.000Z', lastRunAt: null, everyWeeks: null })
+        expect(once).toMatchObject({ cron: null, runAt: '2026-12-23T09:30:00.000Z', lastRunAt: null, countsFrom: null, everyWeeks: null })
         expect(isDue(once, new Date('2026-12-23T09:30:01.000Z'))).toBe(true)
     })
 
@@ -533,10 +533,9 @@ describe('a recurring routine given a new time (RER-1819)', () => {
         ['Weekly Programme Evidence Review', '0 9 * * 3', '2026-12-23T01:00:58.000Z', '0 11 * * 3'],
     ])('waits for the next time of %s instead of the slot already passed', async (name, oldCron, lastRunAt, newCron) => {
         const slug = await ranAt(name, oldCron, lastRunAt, 'Asia/Singapore')
-        const before = Date.now()
         const retimed = await updateScheduleAt(id, slug, { cron: newCron })
         const now = new Date()
-        expect(new Date(retimed.lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        expect(retimed.lastRunAt).toBe(lastRunAt)
         expect(isDue(retimed, now)).toBe(false)
         expect(new Date(nextRunAt(retimed, now)!).getTime()).toBeGreaterThan(now.getTime())
     })
@@ -557,10 +556,11 @@ describe('a recurring routine given a new time (RER-1819)', () => {
         const lastRunAt = '2026-12-21T09:00:00.000Z'
         const zoned = await ranAt('Zoned', '0 9 * * 1', lastRunAt)
         const weekly = await ranAt('Fortnightly', '0 9 * * 1', lastRunAt)
-        const before = Date.now()
 
-        expect(new Date((await updateScheduleAt(id, zoned, { timezone: 'Asia/Singapore' })).lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
-        expect(new Date((await updateScheduleAt(id, weekly, { everyWeeks: 2 })).lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        for (const retimed of [await updateScheduleAt(id, zoned, { timezone: 'Asia/Singapore' }), await updateScheduleAt(id, weekly, { everyWeeks: 2 })]) {
+            expect(retimed.lastRunAt).toBe(lastRunAt)
+            expect(isDue(retimed, new Date())).toBe(false)
+        }
     })
 
     it('keeps the last run when the time it is sent is the one it had', async () => {
@@ -574,9 +574,8 @@ describe('a recurring routine given a new time (RER-1819)', () => {
 
     it('counts a routine written again under its name with a new time from now', async () => {
         await ranAt('Rewritten', '0 9 * * 1', '2026-12-21T09:00:00.000Z')
-        const before = Date.now()
         const rewritten = await writeSchedule(id, { name: 'Rewritten', body: 'x', cron: '0 11 * * 1' })
-        expect(new Date(rewritten.lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        expect(rewritten.lastRunAt).toBe('2026-12-21T09:00:00.000Z')
         expect(isDue(rewritten, new Date())).toBe(false)
     })
 
@@ -586,8 +585,47 @@ describe('a recurring routine given a new time (RER-1819)', () => {
         await setScheduleEnabled(id, slug, false)
 
         expect(await updateScheduleAt(id, slug, { cron: '0 11 * * 1' })).toMatchObject({ enabled: false, lastRunAt })
-        const before = Date.now()
         const switchedOn = await updateScheduleAt(id, slug, { enabled: true })
-        expect(new Date(switchedOn.lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        expect(switchedOn.lastRunAt).toBe(lastRunAt)
+        expect(isDue(switchedOn, new Date())).toBe(false)
+    })
+})
+
+// RER-2191: the save itself was shown as the last run, by the app and to the coworker.
+describe('the last run of a routine (RER-2191)', () => {
+    it('stays empty until the routine runs, whatever its timing goes through', async () => {
+        const { slug } = await writeSchedule(id, { name: 'Never', body: 'x', cron: '0 9 * * 1', timezone: 'UTC' })
+        for (const patch of [{ cron: '0 11 * * 1' }, { timezone: 'Asia/Singapore' }, { everyWeeks: 2 }, { enabled: false }, { enabled: true }]) {
+            expect(await updateScheduleAt(id, slug, patch)).toMatchObject({ lastRunAt: null })
+        }
+        expect(await writeSchedule(id, { name: 'Never', body: 'x', cron: '0 12 * * 1' })).toMatchObject({ lastRunAt: null })
+
+        const once = await writeSchedule(id, { name: 'Once', body: 'x', runAt: '2099-01-01T00:00:00.000Z' })
+        expect(await updateScheduleAt(id, once.slug, { cron: '0 9 * * 1' })).toMatchObject({ runAt: null, lastRunAt: null })
+    })
+
+    it('moves with the next run, which the following one is counted from', async () => {
+        const { slug } = await writeSchedule(id, { name: 'Moved', body: 'x', cron: '0 9 * * *', timezone: 'UTC' })
+        await updateScheduleAt(id, slug, { cron: '0 11 * * *' })
+        await markFired(id, slug, '2099-01-05T11:00:05.000Z')
+
+        const ran = await readSchedule(id, slug)
+        expect(ran).toMatchObject({ lastRunAt: '2099-01-05T11:00:05.000Z', countsFrom: null })
+        expect(isDue(ran, new Date('2099-01-06T10:59:00.000Z'))).toBe(false)
+        expect(isDue(ran, new Date('2099-01-06T11:00:30.000Z'))).toBe(true)
+    })
+
+    it('stays what it was when an occurrence is skipped, while a one-off skipped is done', async () => {
+        const daily = await writeSchedule(id, { name: 'Daily', body: 'x', cron: '0 9 * * *', timezone: 'UTC' })
+        const once = await writeSchedule(id, { name: 'Once', body: 'x', runAt: '2026-10-01T10:00:00.000Z' })
+        await markFired(id, daily.slug, '2026-09-01T09:00:00.000Z')
+        const at = '2026-10-02T12:00:00.000Z'
+        await skipOccurrence(id, daily.slug, at)
+        await skipOccurrence(id, once.slug, at)
+
+        const skipped = await readSchedule(id, daily.slug)
+        expect(skipped).toMatchObject({ enabled: true, lastRunAt: '2026-09-01T09:00:00.000Z', countsFrom: at })
+        expect(isDue(skipped, new Date(at))).toBe(false)
+        expect(await readSchedule(id, once.slug)).toMatchObject({ enabled: false, lastRunAt: at })
     })
 })

@@ -26,6 +26,9 @@ export type Schedule = {
     everyWeeks: number | null
     weeksFrom: string | null
     lastRunAt: string | null
+    // Where the next run of a cron is counted from when that is not its last run: when it was given a new
+    // time, switched back on or let go of an occurrence. Cleared by the next run.
+    countsFrom: string | null
     connectionId: string | null
     provider: Provider | null
     model: string | null
@@ -97,16 +100,16 @@ function toScript(data: Record<string, unknown>): ScheduleScript {
 // A script runs no model and is never a check-in: whatever an older file or a caller says about those
 // is dropped, and an instruction keeps no script settings.
 function normalized(schedule: Schedule): Schedule {
-    const timed = withWeeks(schedule)
+    const timed = withCronFields(schedule)
     if (timed.kind !== 'script') return { ...timed, script: null }
     const script = timed.script ?? scheduleScriptSchema.parse({})
     return { ...timed, script, body: script.task ? TASK_ROUTINE_COMMAND : timed.body, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, conversationId: null }
 }
 
-// A cadence belongs to a cron: a one-off, or an interval of one week, keeps neither field.
-function withWeeks(schedule: Schedule): Schedule {
+// What belongs to a cron: a one-off keeps none of it, and an interval of one week is no cadence.
+function withCronFields(schedule: Schedule): Schedule {
     const everyWeeks = schedule.cron ? everyWeeksOf(schedule.everyWeeks) : null
-    return { ...schedule, everyWeeks, weeksFrom: everyWeeks ? schedule.weeksFrom : null }
+    return { ...schedule, everyWeeks, weeksFrom: everyWeeks ? schedule.weeksFrom : null, countsFrom: schedule.cron ? schedule.countsFrom : null }
 }
 
 // A routine is either recurring or a one-off: the mode the caller gives clears the other. A one-off given
@@ -120,7 +123,7 @@ function retimed(schedule: Schedule, timing: { cron?: string | null; runAt?: str
         if (oneOffRanAt && new Date(oneOffRanAt).getTime() >= new Date(timing.runAt).getTime()) return schedule
         return { ...schedule, cron: null, lastRunAt: null, enabled: oneOffRanAt ? (timing.enabled ?? true) : schedule.enabled }
     }
-    if (timing.cron) return { ...schedule, runAt: null, lastRunAt: schedule.runAt ? nowIso() : schedule.lastRunAt }
+    if (timing.cron) return { ...schedule, runAt: null, countsFrom: schedule.runAt ? nowIso() : schedule.countsFrom }
     return schedule
 }
 
@@ -141,7 +144,7 @@ const TIMING = ['cron', 'timezone', 'everyWeeks', 'weeksFrom'] as const
 function countedFromNow(previous: Schedule | null, next: Schedule): Schedule {
     if (!previous || !next.enabled || !next.cron || next.runAt) return next
     const timingChanged = TIMING.some(key => previous[key] !== next[key])
-    return !previous.enabled || timingChanged ? { ...next, lastRunAt: nowIso() } : next
+    return !previous.enabled || timingChanged ? { ...next, countsFrom: nowIso() } : next
 }
 
 function toSchedule(slug: string, raw: string): Schedule {
@@ -160,6 +163,7 @@ function toSchedule(slug: string, raw: string): Schedule {
         everyWeeks: weeksFrom ? everyWeeksOf(data.everyWeeks) : null,
         weeksFrom,
         lastRunAt: str(data.lastRunAt),
+        countsFrom: str(data.countsFrom),
         connectionId: str(data.connection),
         provider: toProvider(data.provider),
         model: str(data.model),
@@ -185,6 +189,7 @@ function serialize(schedule: Schedule): string {
         // Written only when set, so a routine of every week keeps the file it had.
         ...(schedule.everyWeeks ? { everyWeeks: schedule.everyWeeks, weeksFrom: schedule.weeksFrom } : {}),
         lastRunAt: schedule.lastRunAt,
+        ...(schedule.countsFrom ? { countsFrom: schedule.countsFrom } : {}),
         connection: schedule.connectionId,
         provider: schedule.provider,
         model: schedule.model,
@@ -290,6 +295,7 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
             // `anchored` sets it below, from the caller, the routine or the next run.
             weeksFrom: null,
             lastRunAt: existing?.lastRunAt ?? null,
+            countsFrom: existing?.countsFrom ?? null,
             // `!== undefined` rather than `??`: null is a value here, the one that says "follow the
             // agent", and coalescing would silently keep the pair the caller just cleared.
             connectionId: input.connectionId !== undefined ? input.connectionId : (existing?.connectionId ?? null),
@@ -360,8 +366,22 @@ export async function markFired(agentId: string, slug: string, firedAt: string):
     await withScheduleLock(agentId, slug, async () => {
         const schedule = await readScheduleForUpdate(agentId, slug)
         schedule.lastRunAt = firedAt
+        schedule.countsFrom = null
         if (schedule.runAt) schedule.enabled = false
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(schedule))
+    })
+}
+
+// Lets go of what a routine was due for without running it: a cron waits for its next time after `at`, its
+// last run untouched, and a one-off is done, which `lastRunAt` is what says. A copy never ran:
+// `forgetLastRun` drops the run its source had.
+export async function skipOccurrence(agentId: string, slug: string, at: string, opts?: { forgetLastRun?: boolean }): Promise<void> {
+    if (!scheduleExists(agentId, slug)) return
+    await withScheduleLock(agentId, slug, async () => {
+        const schedule = await readScheduleForUpdate(agentId, slug)
+        const lastRunAt = opts?.forgetLastRun ? null : schedule.lastRunAt
+        const skipped: Schedule = schedule.runAt ? { ...schedule, enabled: false, lastRunAt: at } : { ...schedule, lastRunAt, countsFrom: at }
+        await writeFileAtomic(scheduleFile(agentId, slug), serialize(skipped))
     })
 }
 
@@ -400,7 +420,7 @@ export async function setScheduleEnabled(agentId: string, slug: string, enabled:
     if (!scheduleExists(agentId, slug)) return
     const { previous, next } = await withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
-        const changed: Schedule = { ...current, enabled, lastRunAt: baselineAt ?? current.lastRunAt }
+        const changed: Schedule = { ...current, enabled, countsFrom: baselineAt ?? current.countsFrom }
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(changed))
         return { previous: current, next: changed }
     })

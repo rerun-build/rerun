@@ -30,6 +30,7 @@ const { readCheckinLog, writeCheckinLog } = await import('./log.js')
 const { CHECKIN_FALLBACK_INSTRUCTIONS } = await import('./brief.js')
 const { workspaceDir } = await import('../config/paths.js')
 const { touchMember } = await import('../db/repos/members.js')
+const { checkinsOn } = await import('./run.js')
 const { announcePendingCheckins, settleCheckin } = await import('./settle.js')
 const { startScriptedModel } = await import('../remote/__fixtures__/scripted-model.mjs')
 
@@ -167,7 +168,9 @@ describe('a check-in of the Chief of Staff', () => {
     it('refuses to start once an admin switched them off', async () => {
         expect((await send('PATCH', `/agents/${FOREMAN_AGENT_ID}`, { proactive: { enabled: false } })).status).toBe(200)
         expect((await send('POST', `/agents/${FOREMAN_AGENT_ID}/checkins/run`)).status).toBe(403)
+        expect(await checkinsOn()).toBe(false)
         expect((await send('PATCH', `/agents/${FOREMAN_AGENT_ID}`, { proactive: { enabled: true } })).status).toBe(200)
+        expect(await checkinsOn()).toBe(true)
     })
 
     it('keeps its switch across a reboot, which rewrites the rest of the foreman from code', async () => {

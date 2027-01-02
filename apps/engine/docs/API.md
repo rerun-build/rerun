@@ -2249,12 +2249,12 @@ table. Each source stops at 20 hits, and the whole search at about 1.5 s, with `
 
 Scheduled tasks are markdown files (`agents/<id>/schedules/<slug>.md`) scanned from disk by the in-process scheduler every 30 seconds. A task is either **recurring** (`cron`) or **one-shot** (`runAt`). When due, the engine starts a fresh session and runs the task `body` as the agent's instruction, no user message needed. A **script** (`kind: "script"`) runs its `body` as a shell command instead, with no model and no session (see [Script tasks](#script-tasks)). Each fire is recorded in the `runs` table like any other run, and its completion is pushed to the app (see [Notifications](#notifications)).
 
-On a machine whose organization switched routines off for the workspace (`routines: false` from `/api/engines/brand`), the scheduler runs no routine: one due meanwhile is let go, a recurring one with its `lastRunAt` moved to that tick, a one-off switched off (`enabled: false`). Check-ins of the Chief of Staff still run, those outside the conversation they were promised in.
+On a machine whose organization switched routines off for the workspace (`routines: false` from `/api/engines/brand`), the scheduler runs no routine: one due meanwhile is let go, a recurring one with its `countsFrom` set to that tick, a one-off switched off (`enabled: false`). Check-ins of the Chief of Staff still run, those outside the conversation they were promised in.
 
 ### `GET /agents/:id/schedules`
 
 ```json
-{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "everyWeeks": null, "weeksFrom": null, "lastRunAt": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "effort": null, "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
+{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "everyWeeks": null, "weeksFrom": null, "lastRunAt": null, "countsFrom": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "effort": null, "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
 ```
 
 ### `POST /agents/:id/schedules`
@@ -2319,7 +2319,7 @@ Return one schedule. `404` if unknown.
 
 Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "everyWeeks"?, "weeksFrom"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
 
-A recurring schedule that is on counts from the call when it is switched back on, or given a `cron`, `timezone`, `everyWeeks` or `weeksFrom` other than the one it has: `lastRunAt` is set to now, so it waits for its next time instead of firing a slot of the new timing already passed, and a run it was still waiting to catch up on is dropped. Sending the values it already has changes nothing.
+A recurring schedule that is on counts from the call when it is switched back on, or given a `cron`, `timezone`, `everyWeeks` or `weeksFrom` other than the one it has: `countsFrom` is set to now, so it waits for its next time instead of firing a slot of the new timing already passed, and a run it was still waiting to catch up on is dropped. Its `lastRunAt` stays the last time it really fired, and the next fire sets `countsFrom` back to null. Sending the values it already has changes nothing.
 
 `model: null` means "whatever the agent runs", which is itself the engine default when the agent picked nothing: the routine follows instead of freezing today's pair. It is what a schedule created without a model gets.
 
@@ -2342,9 +2342,10 @@ Agents can also manage their own schedules at runtime with the `schedule_*` tool
 A schedule of the foreman can carry `checkIn: true` in its front matter, which its own `schedule_create`
 sets when it promises to come back to something. Such a schedule fires as a check-in for that
 promise (`reason: "promise"`, see [Check-ins](#check-ins)) rather than as a scheduled run. One set
-for a given time (`runAt`) always fires. A recurring one (`cron`) fires at most three times a day
-across all of them, the ones set for a given time included (an occurrence over the cap is spent
-without a run). One due while another check-in runs, or while the credit or the subscription it runs
+for a given time (`runAt`) is never capped. A recurring one (`cron`) fires at most three times a day
+across all of them, the ones set for a given time included. An occurrence over the cap, or due while
+the check-ins are switched off, is spent without a run: a recurring one keeps its `lastRunAt`, one set
+for a given time is switched off. One due while another check-in runs, or while the credit or the subscription it runs
 on is out, stays due; `run` fires it whatever the cap says. On any other agent the field means nothing.
 
 ---
