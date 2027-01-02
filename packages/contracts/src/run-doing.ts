@@ -22,13 +22,19 @@ export type LiveRun = z.infer<typeof liveRunsSchema>['runs'][number]
 export const threadActivitiesSchema = z.object({ activities: z.array(z.object({ threadId: z.string(), doing: runDoingSchema })) })
 export type ThreadActivities = z.infer<typeof threadActivitiesSchema>
 
-export type HeldActivity = ThreadActivities['activities'][number] & { missed?: true }
+// The same for a whole list of coworkers: what each one is doing in its most recent conversation at work.
+export const teamActivitiesSchema = z.object({ activities: z.array(z.object({ agentId: z.string(), doing: runDoingSchema })) })
+export type TeamActivities = z.infer<typeof teamActivitiesSchema>
+
+// One line of a list (a thread, a coworker) and what is being done there.
+export type KnownDoing = { id: string; doing: RunDoing }
+export type HeldActivity = KnownDoing & { missed?: true }
 
 // What a screen keeps showing after an answer (null: the read failed). A run leaves the answer a moment before
-// its thread says it is over, and a read can fail once: what was known holds for one more answer, then goes.
-export function holdActivities(held: readonly HeldActivity[], answer: ThreadActivities | null): readonly HeldActivity[] {
-    const told: HeldActivity[] = answer?.activities ?? []
-    const missed = held.filter(item => !item.missed && !told.some(({ threadId }) => threadId === item.threadId))
+// its line says it is over, and a read can fail once: what was known holds for one more answer, then goes.
+export function holdActivities(held: readonly HeldActivity[], answer: readonly KnownDoing[] | null): readonly HeldActivity[] {
+    const told: readonly HeldActivity[] = answer ?? []
+    const missed = held.filter(item => !item.missed && !told.some(({ id }) => id === item.id))
     const next = [...told, ...missed.map((item): HeldActivity => ({ ...item, missed: true }))]
     return JSON.stringify(held) === JSON.stringify(next) ? held : next
 }

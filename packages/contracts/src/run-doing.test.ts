@@ -46,23 +46,23 @@ describe('activityOfDoing', () => {
 })
 
 describe('holdActivities', () => {
-    const one = { threadId: 't1', doing: { phase: 'writing' as const } }
-    const two = { threadId: 't2', doing: { phase: 'thinking' as const } }
+    const one = { id: 't1', doing: { phase: 'writing' as const } }
+    const two = { id: 't2', doing: { phase: 'thinking' as const } }
 
     it('keeps a thread that left the answer for one more answer', () => {
-        const once = holdActivities([one, two], { activities: [two] })
+        const once = holdActivities([one, two], [two])
         expect(once).toEqual([two, { ...one, missed: true }])
-        expect(holdActivities(once, { activities: [two] })).toEqual([two])
+        expect(holdActivities(once, [two])).toEqual([two])
     })
 
     it('takes the new answer of a thread that came back', () => {
         const once = holdActivities([one], null)
-        expect(holdActivities(once, { activities: [one] })).toEqual([one])
+        expect(holdActivities(once, [one])).toEqual([one])
     })
 
     it('answers the same list when nothing changed', () => {
         const held = [one]
-        expect(holdActivities(held, { activities: [{ ...one }] })).toBe(held)
+        expect(holdActivities(held, [{ ...one }])).toBe(held)
     })
 })
 

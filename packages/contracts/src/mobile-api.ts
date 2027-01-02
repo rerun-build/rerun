@@ -5,10 +5,9 @@ import { featureRequestSendSchema } from './chat-hitl-feature.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
 import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'
-import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
+import { agentKeysListSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passwordResetRequestSchema, passwordResetSchema, passwordSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
-import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailLevelPatchSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
-import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
+import { agentViewSchema, coworkerEmailLevelPatchSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineRestartRequestSchema, machineSaturationViewSchema } from './health.js'
 import { healthDataViewSchema, sendHealthDaysSchema, setHealthSharingSchema } from './health-data.js'
@@ -47,7 +46,7 @@ import {
     kimiSignInPollSchema,
     kimiSignInStartSchema,
 } from './connection-sign-in.js'
-import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, conversationDecisionSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema, workspaceConversationsQuerySchema, workspaceConversationsSchema } from './conversation.js'
+import { activeRunSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, conversationDecisionSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema, workspaceConversationsQuerySchema, workspaceConversationsSchema } from './conversation.js'
 import { conversationPinInputSchema, conversationPinsSchema } from './conversation-pins.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
@@ -69,6 +68,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
+import { coworkerListEndpoints } from './mobile-api-coworkers.js'
 import { threadSheetEndpoints } from './mobile-api-threads.js'
 import { workspaceVaultEndpoints } from './mobile-api-vault.js'
 import { meetingActionSchema, meetingSchema } from './meeting.js'
@@ -80,7 +80,6 @@ import { messageReactionsSchema, setMessageReactionSchema } from './message-reac
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
 import { invitationAcceptedSchema, memberInviteInputSchema, memberInviteSchema, onboardingAppsInputSchema, onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
-import { newBoxSchema } from './organization-api-schemas.js'
 import {
     paidAppCheckpointRequestSchema,
     paidAppConnectOutcomeSchema,
@@ -316,14 +315,7 @@ export const mobileApi = {
     // each address. 404 where no workspace has a domain of its own: an organization's, a self-hosted install.
     getCoworkerDomain: hubEndpoint({ method: 'GET', path: '/api/v1/coworker-domain', response: coworkerDomainViewSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
 
-    listAgents: hubEndpoint({ method: 'GET', path: '/api/v1/agents', response: z.array(boardAgentSchema) }),
-    createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),
-    // Whether a new coworker's address is still free while it is typed, and else which are.
-    checkCoworkerAddress: hubEndpoint({ method: 'GET', path: '/api/v1/coworker-email/availability', query: coworkerAddressQuerySchema, response: coworkerAddressAvailabilitySchema }),
-    getConversationsOverview: hubEndpoint({ method: 'GET', path: '/api/v1/agents/conversations', response: agentConversationsOverviewSchema }),
-    listBoxes: hubEndpoint({ method: 'GET', path: '/api/v1/boxes', response: z.array(boxSchema) }),
-    // An empty Box placed on the board as the web places it, its creator able to manage it: 422 when the workspace has no machine to run it.
-    createBox: hubEndpoint({ method: 'POST', path: '/api/v1/boxes', body: newBoxSchema, response: boxSchema, errors: { 422: hubErrorSchema } }),
+    ...coworkerListEndpoints,
     // The icon a coworker's sticker names, in the pack of the install: 404 for a name it does not know.
     getStickerIcon: hubEndpoint({ method: 'GET', path: '/api/v1/sticker-icons/{name}', response: stickerIconSchema, errors: { 404: hubErrorSchema } }),
     // The icons a sticker is picked from, a page at a time, the popular ones first or the ones `q` finds.

@@ -27,7 +27,7 @@ import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAcco
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
 import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
-import { readThreadActivities } from '@/app/api/_services/thread-activity.service'
+import { readTeamActivities, readThreadActivities } from '@/app/api/_services/thread-activity.service'
 import { BOOT_PART_ID } from '@/lib/boot/protocol'
 
 // What the board, the Vault, the Brain and a coworker's settings read as they open, or on an interval,
@@ -55,6 +55,7 @@ const BOOT_PARTS = {
     conversationsDeletable: () => conversationsDeletableAction(),
     agentThreads: (agentId: string) => listAgentThreadsAction(agentId),
     agentActivity: (agentId: string) => readThreadActivities(agentId),
+    teamActivity: () => readTeamActivities(),
     agentArchived: (agentId: string) => listArchivedAgentSessionsAction(agentId),
     agentSkills: (agentId: string) => listSkillSummariesAction(agentId),
     taughtTasks: (agentId: string) => listTaughtTasksAction(agentId),

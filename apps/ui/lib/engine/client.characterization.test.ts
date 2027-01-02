@@ -130,6 +130,7 @@ describe('engine client routes', () => {
         ['requestEngineUpdate', () => engine.requestEngineUpdate(conn, true), 'POST', '/update', { force: true }],
         ['listRuns', () => engine.listRuns(conn, 'a1', { limit: 5, sessionId: 's1', status: 'running' as never, triggerSlug: 'h' }), 'GET', '/agents/a1/runs?limit=5&session=s1&status=running&triggerSlug=h'],
         ['listLiveRuns', () => engine.listLiveRuns(conn, 'a1'), 'GET', '/agents/a1/runs/live'],
+        ['listLiveRuns of the whole machine', () => engine.listLiveRuns(conn), 'GET', '/runs/live'],
         ['listRuns bare', () => engine.listRuns(conn, 'a1'), 'GET', '/agents/a1/runs'],
         ['getRun', () => engine.getRun(conn, 'a1', 'r1'), 'GET', '/agents/a1/runs/r1'],
         ['getRunSteps', () => engine.getRunSteps(conn, 'a1', 'r1'), 'GET', '/agents/a1/runs/r1/steps'],
