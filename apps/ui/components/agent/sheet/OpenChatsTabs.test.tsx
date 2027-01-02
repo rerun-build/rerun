@@ -181,6 +181,52 @@ describe('OpenChatsTabs', () => {
         expect(onMove).not.toHaveBeenCalled()
     })
 
+    // RER-2155: `alongTheRow` holds a drag inside the parent of the node dnd-kit moves, so a wrapper around each tab pins it in place.
+    describe('a thread dragged along the row', () => {
+        const TAB = 100
+        const realRect = HTMLElement.prototype.getBoundingClientRect
+        afterEach(() => {
+            HTMLElement.prototype.getBoundingClientRect = realRect
+        })
+
+        // happy-dom lays nothing out: the row spans its tabs, and whatever holds or sits in one tab has that tab's place.
+        function layTabsOut(host: HTMLElement) {
+            const tabs = [...host.querySelectorAll<HTMLElement>('[data-active]:not([data-general-tab])')]
+            HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+                const held = tabs.filter(tab => this.contains(tab) || tab.contains(this))
+                return held.length === 1 ? new DOMRect(tabs.indexOf(held[0]) * TAB, 0, TAB, 36) : new DOMRect(0, 0, tabs.length * TAB, 36)
+            }
+            return tabs
+        }
+
+        const mouse = (target: EventTarget, type: string, clientX: number) =>
+            act(async () => {
+                target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, clientX, clientY: 18 }))
+                await new Promise(resolve => setTimeout(resolve, 0))
+            })
+
+        it('follows the mouse whole, and takes the place right after General where it is dropped', async () => {
+            const onSelect = vi.fn()
+            const onMove = vi.fn()
+            const host = renderRow([general, ...threads.slice(0, 3)], undefined, { onSelect, onMove, look: 'browser' })
+            const title = layTabsOut(host)[2].querySelector('button')!
+
+            await mouse(title, 'mousedown', 250)
+            await mouse(document, 'mousemove', 240)
+            await mouse(document, 'mousemove', 50)
+
+            const moved = title.closest<HTMLElement>('[style*="translate3d"]')!
+            expect(moved.style.transform).toBe('translate3d(-200px, 0px, 0)')
+            expect(moved.parentElement!.closest('[class*="clip-path"]')).toBeNull()
+            expect(moved.classList).toContain('before:bg-background')
+
+            await mouse(document, 'mouseup', 50)
+            act(() => title.click())
+            expect(onMove).toHaveBeenCalledExactlyOnceWith(3, 1)
+            expect(onSelect).not.toHaveBeenCalled()
+        })
+    })
+
     // RER-1906: a title that changes turns into the new one letter by letter, whatever changed it.
     describe('a title that changes', () => {
         const quarterly: SessionTab = { uid: 'q', id: 's1', title: 'Quarterly review' }
