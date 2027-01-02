@@ -12,6 +12,9 @@ const { withDangerousMod, withXcodeProject } = require('expo/config-plugins')
 
 const TARGET = 'NotificationService'
 const SOURCE = 'NotificationService.swift'
+// Its own name: an `Info.plist` would share one file reference with expo-widgets', and Xcode 27.2 refuses
+// to open a project where a file sits in two groups.
+const INFO_PLIST_FILE = `${TARGET}-Info.plist`
 const EMBED_PHASE = 'Embed Foundation Extensions'
 const COMMUNICATION = 'com.apple.developer.usernotifications.communication'
 const MESSAGE_INTENT = 'INSendMessageIntent'
@@ -55,7 +58,7 @@ function buildSettings({ bundleIdentifier, deploymentTarget, marketingVersion, b
     return {
         PRODUCT_NAME: quoted('$(TARGET_NAME)'),
         PRODUCT_BUNDLE_IDENTIFIER: quoted(bundleIdentifier),
-        INFOPLIST_FILE: `${TARGET}/Info.plist`,
+        INFOPLIST_FILE: `${TARGET}/${INFO_PLIST_FILE}`,
         IPHONEOS_DEPLOYMENT_TARGET: quoted(deploymentTarget),
         MARKETING_VERSION: quoted(marketingVersion),
         CURRENT_PROJECT_VERSION: quoted(buildNumber),
@@ -132,7 +135,7 @@ function embed(project, appUuid, product) {
 }
 
 function addGroup(project) {
-    const { uuid } = project.addPbxGroup([SOURCE, 'Info.plist'], TARGET, TARGET)
+    const { uuid } = project.addPbxGroup([SOURCE, INFO_PLIST_FILE], TARGET, TARGET)
     project.addToPbxGroup(uuid, project.getFirstProject().firstProject.mainGroup)
 }
 
@@ -176,7 +179,7 @@ function withNotificationService(config) {
             fs.rmSync(directory, { recursive: true, force: true })
             fs.mkdirSync(directory, { recursive: true })
             fs.copyFileSync(require.resolve('./notification-service/NotificationService.swift'), path.join(directory, SOURCE))
-            fs.writeFileSync(path.join(directory, 'Info.plist'), INFO_PLIST)
+            fs.writeFileSync(path.join(directory, INFO_PLIST_FILE), INFO_PLIST)
             return config
         },
     ])

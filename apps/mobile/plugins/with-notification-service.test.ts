@@ -77,13 +77,29 @@ describe('with-notification-service', () => {
         expect(embed.files.map((file: { comment: string }) => file.comment)).toEqual(['NotificationService.appex in Embed Foundation Extensions'])
     })
 
+    it('shares no file with the group of another extension, whichever comes first', () => {
+        const addWidgets = () => project.addPbxGroup(['Widgets.swift', 'Info.plist'], 'ExpoWidgetsTarget', 'ExpoWidgetsTarget')
+        const sharedFiles = () => {
+            const children = entries('PBXGroup').flatMap(([, group]) => group.children.map((child: { value: string }) => child.value))
+            return children.filter((child, index) => children.indexOf(child) !== index)
+        }
+        addWidgets()
+        withNotificationService.addNotificationService(project, OPTIONS)
+        expect(sharedFiles()).toEqual([])
+
+        project = IOSConfig.XcodeUtils.getPbxproj(root)
+        withNotificationService.addNotificationService(project, OPTIONS)
+        addWidgets()
+        expect(sharedFiles()).toEqual([])
+    })
+
     it('compiles its Swift file, with the version and the minimum iOS of the app', () => {
         withNotificationService.addNotificationService(project, OPTIONS)
 
         const [, extension] = targetNamed('NotificationService')!
         const sources = extension.buildPhases.map((phase: { value: string }) => objects().PBXSourcesBuildPhase[phase.value]).filter(Boolean)
         expect(sources[0].files.map((file: { comment: string }) => file.comment)).toEqual(['NotificationService.swift in Sources'])
-        const configurations = entries('XCBuildConfiguration').filter(([, configuration]) => configuration.buildSettings.INFOPLIST_FILE === 'NotificationService/Info.plist')
+        const configurations = entries('XCBuildConfiguration').filter(([, configuration]) => configuration.buildSettings.INFOPLIST_FILE === 'NotificationService/NotificationService-Info.plist')
         expect(configurations.map(([, configuration]) => configuration.name)).toEqual(['Debug', 'Release'])
         for (const [, { buildSettings }] of configurations) {
             expect(buildSettings).toMatchObject({ PRODUCT_BUNDLE_IDENTIFIER: '"build.rerun.app.NotificationService"', IPHONEOS_DEPLOYMENT_TARGET: '"26.0"', MARKETING_VERSION: '"1.0.3"', CURRENT_PROJECT_VERSION: '"7"', SWIFT_VERSION: '5.0' })
