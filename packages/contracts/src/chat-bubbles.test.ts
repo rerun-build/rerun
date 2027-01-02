@@ -23,6 +23,14 @@ describe('bubblesOfBlocks', () => {
         expect(framesOf(['Intro', '![chart] x'])).toEqual(['bubble'])
         expect(bubblesOfBlocks(['Intro', '![chart] x'])[0].markdown).toContain('![chart] x')
     })
+
+    it.each(['More.', '## Next', '| a | b |\n| --- | --- |\n| 1 | 2 |'])('marks the section a horizontal rule stands before, and only that one: %j', section => {
+        expect(bubblesOfBlocks(['Intro', '---', section, '```sh\npnpm build\n```']).map(bubble => bubble.afterRule)).toEqual([undefined, true, undefined])
+    })
+
+    it('marks the first section of an answer that opens on a rule', () => {
+        expect(bubblesOfBlocks(['---', 'Intro', 'More.'])).toEqual([{ markdown: 'Intro\n\nMore.', frame: 'bubble', afterRule: true }])
+    })
 })
 
 // The blocks are a model's answer, streamed: each is read in one pass, whatever it holds.

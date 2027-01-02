@@ -94,7 +94,7 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
             </Section>
 
             <Section title={t('text')}>
-                <Rows>{[<SettingsRow key="size" label={t('textSize')} menu={{ options: TEXT_SIZES.map(size => ({ value: size, label: t(size === 'small' ? 'textSmall' : size === 'large' ? 'textLarge' : 'textDefault') })), selected: look.textSize, onPick: value => setLook({ textSize: value as (typeof TEXT_SIZES)[number] }) }} />, <SwitchRow key="context" testID="row-context-gauge" label={t('contextGauge')} value={look.contextGauge} onValueChange={contextGauge => setLook({ contextGauge })} />]}</Rows>
+                <Rows>{[<SettingsRow key="size" label={t('textSize')} menu={{ options: TEXT_SIZES.map(size => ({ value: size, label: t(size === 'small' ? 'textSmall' : size === 'large' ? 'textLarge' : 'textDefault') })), selected: look.textSize, onPick: value => setLook({ textSize: value as (typeof TEXT_SIZES)[number] }) }} />, <SwitchRow key="bubbles" testID="row-answer-bubbles" label={t('answerBubbles')} value={look.answerBubbles} onValueChange={answerBubbles => setLook({ answerBubbles })} />, <SwitchRow key="context" testID="row-context-gauge" label={t('contextGauge')} value={look.contextGauge} onValueChange={contextGauge => setLook({ contextGauge })} />]}</Rows>
             </Section>
 
             <Section title={t('mode')}>

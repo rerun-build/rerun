@@ -1,4 +1,5 @@
 import { View } from 'react-native'
+import Animated from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 import { ChatWallpaper } from '@/components/chat/ChatWallpaper'
@@ -6,7 +7,8 @@ import { AssistantMessage, UserBubble } from '@/components/chat/Messages'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { GlassSurface } from '@/components/ui/GlassSurface'
-import { bubbleFillOf, ChatLookPreview, ChatSubject, useCoworkerColor, useHeaderFace, type ChatLook } from '@/lib/chat-look'
+import { bubbleFillOf, ChatLookPreview, ChatSubject, useChatLook, useCoworkerColor, useHeaderFace, type ChatLook } from '@/lib/chat-look'
+import { FADE_IN } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing, withAlpha } from '@/theme/tokens'
 import type { Coworker } from '@/types/coworker'
@@ -40,11 +42,14 @@ function PreviewFace({ coworker }: { coworker: PreviewSubject }) {
 }
 
 function PreviewMessages() {
+    const { answerBubbles } = useChatLook().look
     const t = useTranslations('mobileSettings.appearance')
     return (
         <View style={{ gap: spacing.md }}>
             <UserBubble text={t('previewMine1')} />
-            <AssistantMessage text={t('previewTheirs1')} showActions={false} />
+            <Animated.View key={answerBubbles ? 'bubbles' : 'page'} entering={FADE_IN}>
+                <AssistantMessage text={t('previewTheirs1')} showActions={false} />
+            </Animated.View>
             <UserBubble text={t('previewMine2')} />
         </View>
     )

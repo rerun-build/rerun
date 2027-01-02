@@ -11,6 +11,8 @@ import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing, withAlpha } from '@/theme/tokens'
 
+import { useBlockFrame } from './block-frame'
+
 const COPIED_FOR_MS = 2000
 
 function CopyButton({ text, disabled }: { text: string; disabled?: boolean }) {
@@ -44,11 +46,11 @@ function CopyButton({ text, disabled }: { text: string; disabled?: boolean }) {
 }
 
 // The web's code block in a chat answer (Streamdown, framed by globals.css): a header naming the
-// language over a body on the page colour, both inside the muted frame of the answer's bubbles.
+// language over a body on the page colour, both inside the frame of the answer (`useBlockFrame`).
 export function Frame({ label, copyText, incomplete, actions, children }: { label: string; copyText: string; incomplete?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
-    const theme = useTheme()
+    const { outer, inner } = useBlockFrame()
     return (
-        <View style={{ alignSelf: 'stretch', borderRadius: 20, borderCurve: 'continuous', backgroundColor: theme.muted, padding: 6, gap: 2 }}>
+        <View style={[outer, { gap: 2 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: spacing.sm }}>
                 <AppText variant="caption" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
                     {label}
@@ -58,7 +60,7 @@ export function Frame({ label, copyText, incomplete, actions, children }: { labe
                     <CopyButton text={copyText} disabled={incomplete} />
                 </View>
             </View>
-            <View style={{ borderRadius: 14, borderCurve: 'continuous', backgroundColor: theme.background, overflow: 'hidden' }}>{children}</View>
+            <View style={inner}>{children}</View>
         </View>
     )
 }

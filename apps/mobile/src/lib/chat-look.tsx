@@ -11,17 +11,18 @@ import { moduleStore } from '@/lib/module-store'
 import { brand } from '@/theme/tokens'
 
 // How a conversation looks, chosen on the Appearance page: the colour of my bubbles, the coworker's face
-// in the header, the size of the messages' text, a photo behind them and whether the message box shows how
-// full the context is (off unless switched on). Kept on the phone, like the mode.
+// in the header, the size of the messages' text, a photo behind them, whether the coworker's answers are
+// drawn in bubbles (on unless switched off) and whether the message box shows how full the context is (off
+// unless switched on). Kept on the phone, like the mode.
 
 export type BubbleTheme = 'coworker' | 'brand' | 'ink' | (typeof COWORKER_QUICK_COLORS)[number]
 export type AvatarSize = 'small' | 'medium' | 'large'
 export type AvatarBackdrop = 'system' | 'none'
 export type ChatTextSize = 'small' | 'default' | 'large'
 
-export type ChatLook = { bubble: BubbleTheme; wallpaper: string | null; avatarSize: AvatarSize; avatarBackdrop: AvatarBackdrop; textSize: ChatTextSize; contextGauge: boolean }
+export type ChatLook = { bubble: BubbleTheme; wallpaper: string | null; avatarSize: AvatarSize; avatarBackdrop: AvatarBackdrop; textSize: ChatTextSize; answerBubbles: boolean; contextGauge: boolean }
 
-export const DEFAULT_CHAT_LOOK: ChatLook = { bubble: 'brand', wallpaper: null, avatarSize: 'medium', avatarBackdrop: 'system', textSize: 'default', contextGauge: false }
+export const DEFAULT_CHAT_LOOK: ChatLook = { bubble: 'brand', wallpaper: null, avatarSize: 'medium', avatarBackdrop: 'system', textSize: 'default', answerBubbles: true, contextGauge: false }
 
 export const BUBBLE_THEMES: readonly BubbleTheme[] = ['coworker', 'brand', 'ink', ...COWORKER_QUICK_COLORS.filter(color => color !== '#7a2cf5')]
 
@@ -42,8 +43,11 @@ const BUBBLE_TEXT: Record<ChatTextSize, TextStyle | undefined> = {
     large: { fontSize: 18, lineHeight: 26, letterSpacing: -0.2 },
 }
 
-// Behind the messages, a veil of the background keeps the time labels readable on the photo.
-export const WALLPAPER_VEIL = 0.3
+// Behind the messages, a veil of the background keeps the time labels readable on the photo, and the whole
+// answer once it is written on it without bubbles.
+const WALLPAPER_VEIL = { bubbles: 0.3, page: 0.8 } as const
+
+export const wallpaperVeilOf = (look: ChatLook) => (look.answerBubbles ? WALLPAPER_VEIL.bubbles : WALLPAPER_VEIL.page)
 
 const CHAT_LOOK_KEY = 'rerun.chat-look'
 
@@ -89,6 +93,7 @@ export function parseChatLook(stored: string | null): ChatLook {
             avatarSize: AVATAR_SIZES.includes(raw.avatarSize as AvatarSize) ? (raw.avatarSize as AvatarSize) : DEFAULT_CHAT_LOOK.avatarSize,
             avatarBackdrop: raw.avatarBackdrop === 'none' ? 'none' : 'system',
             textSize: TEXT_SIZES.includes(raw.textSize as ChatTextSize) ? (raw.textSize as ChatTextSize) : DEFAULT_CHAT_LOOK.textSize,
+            answerBubbles: raw.answerBubbles !== false,
             contextGauge: raw.contextGauge === true,
         }
     } catch {
