@@ -25,7 +25,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, shownTaskOf, type ConversationRoutine, type ThreadActivity, type ThreadRow } from '@rerun/contracts'
+import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, shownTaskOf, withCoworkerReactions, type ConversationRoutine, type ThreadActivity, type ThreadRow } from '@rerun/contracts'
 import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
@@ -144,7 +144,7 @@ function withoutUnwritten(messages: UIMessage[]): UIMessage[] {
 }
 
 export function ChatTranscript({ messages, streaming, ...props }: TranscriptProps) {
-    const drawn = useMemo(() => withoutUnwritten(messages), [messages])
+    const drawn = useMemo(() => withCoworkerReactions(withoutUnwritten(messages)), [messages])
     const shown = useSteadyMessages(drawn, streaming)
     return <TranscriptRows messages={shown} streaming={streaming} {...props} />
 }

@@ -34,7 +34,7 @@ import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { hitlCallBefore, isLatestUserMessage } from '@/lib/chat/hitl-receipts'
-import { FOREMAN_AGENT_ID, generalWindowOf, placeRoutineRuns, runUsesScreen, screenSite, type ConversationRoutine, type MessageFeedbackRating, type TableTarget, type ThreadRow } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, generalWindowOf, placeRoutineRuns, runUsesScreen, screenSite, withCoworkerReactions, type ConversationRoutine, type MessageFeedbackRating, type TableTarget, type ThreadRow } from '@rerun/contracts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
@@ -199,7 +199,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     // message, and only what has nothing left to display is dropped.
     const visible = useMemo(
         () =>
-            messages.flatMap(message => {
+            withCoworkerReactions(messages).flatMap(message => {
                 if (!message.parts.some(part => part.type === 'text' && isKickoffText((part as { text: string }).text))) return [message]
                 const parts = message.parts.map(part => (part.type === 'text' ? { ...part, text: stripKickoff((part as { text: string }).text) } : part))
                 const emptied = parts.every(part => part.type !== 'text' || !(part as { text: string }).text)

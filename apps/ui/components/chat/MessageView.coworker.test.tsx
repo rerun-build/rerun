@@ -62,6 +62,14 @@ describe('the coworker in its thread', () => {
         expect(drawn(done, { running: false, restAct: 'waiting' })).toEqual({ inSteps: ['waiting'], coworkerBelow: false })
     })
 
+    it('draws nothing of the thoughts that only led to an emoji, and keeps them beside an answer', () => {
+        const thought = { type: 'reasoning', text: 'They only say thanks.', state: 'done' } as Part
+        const reaction = { ...tool('react_to_message', 'output-available'), input: { emoji: '👍' } } as Part
+        expect(drawn(answer(thought, reaction), { running: false }).inSteps).toEqual([])
+        expect(container.textContent).toBe('')
+        expect(drawn(answer(thought, reaction, text('done')), { running: false }).inSteps).toEqual(['rest'])
+    })
+
     it('is seen finishing by whoever watched it work', () => {
         drawn(answer(tool('web_search', 'output-available'), text('streaming')), { running: true })
         expect(drawn(answer(tool('web_search', 'output-available'), text('done')), { running: false, restAct: 'done' }).inSteps).toEqual(['done'])

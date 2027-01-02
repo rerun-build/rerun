@@ -151,6 +151,20 @@ describe('ChatTranscript', () => {
         expect([...drawsOf.keys()]).toEqual([LAST_ID])
     })
 
+    it('shows the emoji the coworker just set under the message, without drawing it again at each chunk', () => {
+        const wrap = (message: UIMessage, view: ReactElement) => createElement('div', { 'data-reactions': JSON.stringify((message.metadata as { reactions?: unknown } | undefined)?.reactions ?? []), 'data-of': message.id }, view)
+        const reaction = { type: 'dynamic-tool' as const, toolName: 'react_to_message', toolCallId: 'r1', state: 'output-available' as const, input: { emoji: '👍' }, output: 'Reaction set.' }
+        const asked = textMessage('ask', 'user', 'Thanks!')
+        const answered = (text: string): UIMessage => ({ id: 'reply', role: 'assistant', parts: [reaction, { type: 'text', text }] })
+        const draw = (text: string) => act(() => root.render(createElement(ChatTranscript, { ...stableProps, wrap, messages: [asked, answered(text)], streaming: false })))
+
+        draw('You')
+        expect(container.querySelector('[data-of="ask"]')?.getAttribute('data-reactions')).toBe(JSON.stringify([{ emoji: '👍', memberIds: ['coworker'] }]))
+        drawsOf.clear()
+        draw('You are welcome')
+        expect([...drawsOf.keys()]).toEqual(['reply'])
+    })
+
     it('follows every chunk when the answer draws fast enough', () => {
         drawCost = 20
         const store = conversationStore(history())
