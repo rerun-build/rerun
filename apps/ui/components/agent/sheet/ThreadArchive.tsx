@@ -9,7 +9,6 @@ import { toast as notify } from 'sonner'
 import {
     archiveConversationAction,
     archiveConversationsAction,
-    conversationsDeletableAction,
     deleteConversationAction,
     deleteConversationsAction,
     restoreConversationAction,
@@ -17,13 +16,15 @@ import {
     type BulkThreadOutcome,
     type ThreadActionResult,
 } from '@/app/api/_actions/session.actions'
-import { bestEffort, CONVERSATION_BULK_MAX, type ConversationTarget, type SessionHistoryEntry } from '@rerun/contracts'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import { CONVERSATION_BULK_MAX, type ConversationTarget, type SessionHistoryEntry } from '@rerun/contracts'
+import { DeleteConversationDialog } from '@/components/dialogs/DeleteConversationDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { ArchiveIcon, ChevronDownIcon, ChevronRightIcon, EllipsisIcon, Trash2Icon, XIcon } from '@/lib/icons'
+import { useConversationsDeletable } from '@/hooks/useConversationsDeletable'
+import { ArchiveIcon, ChevronDownIcon, ChevronRightIcon, EllipsisIcon, XIcon } from '@/lib/icons'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
+
+import { DeleteConversationItem } from './DeleteConversationItem'
 
 const TOAST_MS = 6000
 
@@ -80,33 +81,6 @@ type ThreadArchiveOptions = {
     onGone?: (sessionId: string) => void
     // Once several threads moved at once, undo included: the counts and the archived list are read again.
     onSettled?: () => void
-}
-
-// The lists that open together (the Chief of Staff's and its General) share one read. Nothing is kept
-// past it: the answer follows the workspace and the version of its engine.
-let readingDeletable: Promise<boolean> | null = null
-
-function readConversationsDeletable(): Promise<boolean> {
-    readingDeletable ??= conversationsDeletableAction().finally(() => {
-        readingDeletable = null
-    })
-    return readingDeletable
-}
-
-// Whether the machine of the workspace can delete a conversation: an older engine cannot.
-function useConversationsDeletable(): boolean {
-    const [deletable, setDeletable] = useState(true)
-    useEffect(() => {
-        let alive = true
-        bestEffort(
-            readConversationsDeletable().then(can => alive && setDeletable(can)),
-            'threads: read whether the machine deletes conversations'
-        )
-        return () => {
-            alive = false
-        }
-    }, [])
-    return deletable
 }
 
 /**
@@ -300,14 +274,7 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
     const dialogs = (
         <>
             <ThreadActionToast toast={toast} onDismiss={() => setToast(null)} undoLabel={t('toast.undo')} dismissLabel={t('toast.dismiss')} />
-            <ConfirmDialog
-                open={deleting !== null}
-                onOpenChange={open => !open && setDeleting(null)}
-                title={t('deleteConfirm.title')}
-                description={t('deleteConfirm.description')}
-                confirmLabel={t('deleteConfirm.confirm')}
-                onConfirm={() => void confirmDelete()}
-            />
+            <DeleteConversationDialog open={deleting !== null} onCancel={() => setDeleting(null)} onConfirm={() => void confirmDelete()} />
         </>
     )
 
@@ -342,13 +309,7 @@ export function InboxThreadMenu({ item, onOpenChange }: { item: { id: string; ti
                     <ArchiveIcon />
                     {t('archive')}
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <TooltipDisabledReason reason={actions.deleteLockedReason} side="left" className="flex w-full">
-                    <DropdownMenuItem variant="destructive" disabled={!!actions.deleteLockedReason} onSelect={actions.onDelete} className="w-full">
-                        <Trash2Icon />
-                        {t('delete')}
-                    </DropdownMenuItem>
-                </TooltipDisabledReason>
+                <DeleteConversationItem kit={{ Item: DropdownMenuItem, Separator: DropdownMenuSeparator }} onDelete={actions.onDelete} lockedReason={actions.deleteLockedReason} side="left" />
             </DropdownMenuContent>
         </DropdownMenu>
     )

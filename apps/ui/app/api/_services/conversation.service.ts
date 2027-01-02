@@ -14,7 +14,7 @@ import { chatErrorCopyForCaller } from '@/lib/i18n/chat-error-copy.server'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
+import { deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, requireEngineCapabilities, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
 import { cancelRuns } from '@/lib/engine/cancel-runs'
@@ -398,7 +398,11 @@ export async function generalMessageCount(sessionId: string, actor?: Actor): Pro
 async function removeConversation(sessionId: string, actor?: Actor): Promise<void> {
     const ctx = await getSessionEngineContext(sessionId, actor)
     if (ctx?.engineSessionId) {
-        if (!(await supportsSessionArchive(ctx.conn))) throw new ApiError(409, refusal('conversationDeleteEngineOutdated'))
+        const deletes = await deletesConversations(ctx.conn).catch((err: unknown) => {
+            console.error('[conversation] the machine did not say whether it deletes conversations', err)
+            throw new ApiError(502, refusal('workspaceMachineNotAnswering'))
+        })
+        if (!deletes) throw new ApiError(409, refusal('conversationDeleteEngineOutdated'))
         try {
             await deleteEngineSession(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)
         } catch (err) {
@@ -411,12 +415,18 @@ async function removeConversation(sessionId: string, actor?: Actor): Promise<voi
     await supabase.from('foreman_conversations').delete().eq('id', sessionId)
 }
 
+// Throws when the machine does not answer: its silence does not mean that it predates deleting.
+async function deletesConversations(conn: EngineConnection): Promise<boolean> {
+    await requireEngineCapabilities(conn)
+    return supportsSessionArchive(conn)
+}
+
 // False only when the machine of the workspace answers that it predates deleting a conversation: the
 // list then shows Delete disabled, with why. No machine yet, or one that does not answer, keeps it on.
 export async function conversationsDeletable(workspaceId: number): Promise<boolean> {
     const engine = await findWorkspaceEngine(workspaceId).catch(() => null)
     if (!engine) return true
-    return supportsSessionArchive(engine.conn).catch(() => true)
+    return deletesConversations(engine.conn).catch(() => true)
 }
 
 async function archiveOnEngine(sessionId: string, archived: boolean, actor?: Actor): Promise<void> {

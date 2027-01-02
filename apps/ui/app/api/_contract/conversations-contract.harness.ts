@@ -32,6 +32,7 @@ const engine = vi.hoisted(() => ({
     chat: vi.fn<typeof import('@/lib/engine/client').chat>(),
     deleteSessionMessage: vi.fn<typeof import('@/lib/engine/client').deleteSessionMessage>(),
     supportsMessageEdit: vi.fn<typeof import('@/lib/engine/client').supportsMessageEdit>(),
+    requireEngineCapabilities: vi.fn<typeof import('@/lib/engine/client').requireEngineCapabilities>(),
     supportsSessionArchive: vi.fn<typeof import('@/lib/engine/client').supportsSessionArchive>(),
     setSessionArchived: vi.fn<typeof import('@/lib/engine/client').setSessionArchived>(),
     deleteSession: vi.fn<typeof import('@/lib/engine/client').deleteSession>(),

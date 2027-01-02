@@ -6,7 +6,7 @@ export function announceConversationGone(sessionId: string): void {
     for (const listener of [...listeners]) listener(sessionId)
 }
 
-/** A conversation archived anywhere on the page, from the list or from a tab: the chat that holds it closes its tab. */
+/** A conversation archived or deleted anywhere on the page, from the list or from a tab: the chat that holds it closes its tab. */
 export function useConversationGone(onGone: (sessionId: string) => void): void {
     const heard = useEffectEvent(onGone)
     useEffect(() => {

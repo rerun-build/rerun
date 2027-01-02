@@ -4,6 +4,7 @@ import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import { useConversationGone } from '@/lib/chat/conversation-gone'
 import { fetchGeneralSession } from '@/lib/chat/session-snapshot'
 import { useArchiveConversation } from '@/hooks/useArchiveConversation'
+import { useDeleteConversation } from '@/hooks/useDeleteConversation'
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { useAgentSetup } from '@/hooks/useAgentSetup'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
@@ -262,6 +263,8 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         const sessionId = tabs[index]?.id
         if (sessionId) void archiveConversation(sessionId)
     }
+    const deletion = useDeleteConversation()
+    const deleteOf = ({ id }: SessionTab) => (id ? () => deletion.ask(id) : undefined)
     const closeTabOf = (sessionId: string) => {
         const index = tabs.findIndex(tab => tab.id === sessionId)
         if (index >= 0) closeTab(index)
@@ -340,7 +343,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const onFrame = surfaceClassName !== undefined
-    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onArchive={archiveTab} onCreate={createNew} onMove={moveTab} rename={tabRename} titlesRead={sessionTabs.hubRevision} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
+    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onArchive={archiveTab} deleteOf={deleteOf} deleteLockedReason={deletion.lockedReason} onCreate={createNew} onMove={moveTab} rename={tabRename} titlesRead={sessionTabs.hubRevision} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)
@@ -466,6 +469,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                 </div>
             </div>
             {generalReset.dialog}
+            {deletion.dialog}
             <CloseRunningTabDialog
                 open={pendingCloseIndex !== null}
                 onOpenChange={open => {

@@ -190,6 +190,7 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     aiConnections: () => AI_CONNECTIONS,
     mentionComputers: () => ({ ok: true, computers: [], engine: 'none' }),
     foremanConversations: () => FOREMAN_SESSIONS.map(({ row }) => conversationRowOf(row)),
+    conversationsDeletable: () => true,
     foremanFiles: () => false,
     foremanCoworker: () => ({ card: false, agent: false }),
     agentThreads: id => threadsOf(id ?? ''),

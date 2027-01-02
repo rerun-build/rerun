@@ -16,9 +16,10 @@ const archiveConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true
 const conversationsDeletableAction = vi.hoisted(() => vi.fn(async () => true))
 vi.mock('@/app/api/_actions/session.actions', () => ({ archiveConversationAction, restoreConversationAction: vi.fn(async () => ({ ok: true })), deleteConversationAction: vi.fn(), conversationsDeletableAction }))
 vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ markSeen: vi.fn() }) }))
+vi.mock('motion/react', async original => (await import('@/test/motion-mock')).motionMock({ original: await original<object>() }))
 vi.mock('@/components/dialogs/ConfirmDialog', () => ({ ConfirmDialog: () => null }))
 
-const { useThreadArchive } = await import('./ThreadArchive')
+const { InboxThreadActions, InboxThreadMenu, useThreadArchive } = await import('./ThreadArchive')
 
 const entry = (id: string, archivedAt: string | null = null): SessionHistoryEntry => ({
     id,
@@ -98,5 +99,28 @@ describe('useThreadArchive', () => {
     it('leaves Delete on otherwise', async () => {
         await draw([entry('t1')], [])
         expect(hook.actionsFor(entry('t1')).deleteLockedReason).toBeUndefined()
+    })
+})
+
+describe('the menu of a thread that waits on the person', () => {
+    const actions = { onArchive: vi.fn(), onRestore: vi.fn(), onDelete: vi.fn() }
+    const open = async (deleteLockedReason?: string) => {
+        document.body.append(container)
+        await act(async () => root.render(createElement(InboxThreadActions, { value: () => ({ ...actions, deleteLockedReason }) }, createElement(InboxThreadMenu, { item: { id: 't1', title: 'Quote' }, onOpenChange: () => {} }))))
+        await act(async () => void container.querySelector('button')!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })))
+        return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Delete')!
+    }
+    afterEach(() => container.remove())
+
+    it('deletes from its last line', async () => {
+        const entry = await open()
+        await act(async () => entry.click())
+        expect(actions.onDelete).toHaveBeenCalledOnce()
+    })
+
+    it('greys Delete out with why on a machine that cannot', async () => {
+        const entry = await open('Update the machine')
+        expect(entry.hasAttribute('data-disabled')).toBe(true)
+        expect(entry.closest('[data-slot="disabled-reason"]')).not.toBeNull()
     })
 })
