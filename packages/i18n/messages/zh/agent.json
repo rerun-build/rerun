@@ -1266,6 +1266,7 @@
         "saveFailed": "保存失败",
         "name": "名称",
         "inactive": "此同事未激活，因此无法加载或更改其配置。",
+        "instructionsRequired": "指示不能为空",
         "active": {
             "noFreeSlot": "你的套餐没有空余的同事名额：请关闭另一位同事或升级套餐。",
             "switchedOn": "{name} 已开启",

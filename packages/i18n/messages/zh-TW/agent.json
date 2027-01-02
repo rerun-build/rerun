@@ -1266,6 +1266,7 @@
         "saveFailed": "無法儲存",
         "name": "名稱",
         "inactive": "這位同事未啟用，因此無法載入或變更其設定。",
+        "instructionsRequired": "指示不能為空",
         "active": {
             "noFreeSlot": "你的方案沒有空餘的同事名額：請關閉另一位同事或升級方案。",
             "switchedOn": "{name} 已開啟",

@@ -117,6 +117,7 @@
         "agentPanelSettings.groups.identity": "Title of a group of settings of an AI coworker: its name, whether it is active, its instructions.",
         "agentPanelSettings.groups.answers": "Title of a group of settings about the replies the coworker writes: their length, the models that write them.",
         "agentPanelSettings.rows.active": "Label of an on/off switch: the coworker is active.",
+        "agentPanelSettings.instructionsRequired": "Tooltip of the disabled « Save changes » button, when the instructions of an AI coworker were emptied in their editor.",
         "agentPanelSettings.rows.emptyInstructions": "Shown under the row « Instructions » when none are written yet: click to write them.",
         "agentPanelSettings.rows.noBackups": "Shown under « Backup models » when there is no backup model.",
         "agentPanelSettings.rows.people": "Row that says who in the workspace can use the coworker.",
@@ -1389,6 +1390,7 @@
         "saveFailed": "Failed to save",
         "name": "Name",
         "inactive": "This coworker is inactive, so its configuration cannot be loaded or changed.",
+        "instructionsRequired": "Instructions cannot be empty",
         "active": {
             "noFreeSlot": "No free coworker slot on your plan: switch another coworker off or upgrade.",
             "switchedOn": "{name} is switched on",

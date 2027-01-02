@@ -9,7 +9,8 @@ export type InstructionsSetting = {
     // `soul`: what the coworker is, `own`: what one member asks of the Chief of Staff.
     kind: 'soul' | 'own'
     value: string
-    onChange: (value: string) => void
+    // Writes the text at once and answers the error to show, null once it is saved.
+    onSave: (value: string) => Promise<string | null>
     readOnlyReason?: string
 }
 

@@ -1266,6 +1266,7 @@
         "saveFailed": "Nie udało się zapisać",
         "name": "Imię",
         "inactive": "Ten coworker jest nieaktywny, więc nie można wczytać ani zmienić jego konfiguracji.",
+        "instructionsRequired": "Instrukcje nie mogą być puste",
         "active": {
             "noFreeSlot": "Brak wolnego miejsca w planie: wyłącz innego coworkera lub zmień plan.",
             "switchedOn": "Włączono: {name}",

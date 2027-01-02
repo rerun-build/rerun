@@ -1266,6 +1266,7 @@
         "saveFailed": "Kaydedilemedi",
         "name": "Ad",
         "inactive": "Bu coworker etkin değil, bu yüzden yapılandırması yüklenemez veya değiştirilemez.",
+        "instructionsRequired": "Talimatlar boş olamaz",
         "active": {
             "noFreeSlot": "Planınızda boş coworker yeri yok: başka bir coworker'ı kapatın veya planınızı yükseltin.",
             "switchedOn": "{name} açıldı",

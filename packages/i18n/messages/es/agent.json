@@ -1266,6 +1266,7 @@
         "saveFailed": "No se pudo guardar",
         "name": "Nombre",
         "inactive": "Este coworker está inactivo, así que su configuración no se puede cargar ni cambiar.",
+        "instructionsRequired": "Las instrucciones no pueden estar vacías",
         "active": {
             "noFreeSlot": "No queda ningún hueco de coworker en tu plan: apaga otro coworker o mejora tu plan.",
             "switchedOn": "{name} está encendido",

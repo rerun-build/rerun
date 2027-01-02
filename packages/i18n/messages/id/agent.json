@@ -1266,6 +1266,7 @@
         "saveFailed": "Gagal menyimpan",
         "name": "Nama",
         "inactive": "Coworker ini tidak aktif, jadi konfigurasinya tidak bisa dimuat atau diubah.",
+        "instructionsRequired": "Instruksi tidak boleh kosong",
         "active": {
             "noFreeSlot": "Tidak ada slot coworker kosong di paket Anda: nonaktifkan coworker lain atau upgrade.",
             "switchedOn": "{name} diaktifkan",

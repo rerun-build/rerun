@@ -1266,6 +1266,7 @@
         "saveFailed": "Uložení selhalo",
         "name": "Jméno",
         "inactive": "Kolega je neaktivní, takže jeho nastavení nejde načíst ani měnit.",
+        "instructionsRequired": "Instrukce nemohou být prázdné",
         "active": {
             "noFreeSlot": "Tarif nemá volné místo pro kolegu: vypni jiného nebo přejdi na vyšší tarif.",
             "switchedOn": "{name}: zapnuto",

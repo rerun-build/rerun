@@ -1266,6 +1266,7 @@
         "saveFailed": "Opslaan mislukt",
         "name": "Naam",
         "inactive": "Deze coworker is inactief, dus zijn configuratie kan niet worden geladen of gewijzigd.",
+        "instructionsRequired": "Instructies mogen niet leeg zijn",
         "active": {
             "noFreeSlot": "Geen vrije coworker-plek in je abonnement: zet een andere coworker uit of upgrade.",
             "switchedOn": "{name} staat aan",

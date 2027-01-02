@@ -17,7 +17,7 @@ import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { useActionRead } from '@/hooks/useActionRead'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
-import { useErrorText, type Refusal } from '@/hooks/useErrorText'
+import { RefusalError, useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { configSaved, trackConfigSave } from '@/lib/agents/pending-config-saves'
 import type { IsoAgent } from '@/lib/board/types'
@@ -33,7 +33,7 @@ import { useState } from 'react'
 import { useController, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
-type ConfigValues = { soul: string; verbosity: EngineVerbosity; instructions: string }
+type ConfigValues = { verbosity: EngineVerbosity }
 
 type LoadedConfig = {
     detail: EngineAgentDetail | null
@@ -104,37 +104,22 @@ function LoadedSettings({ agent, loaded: { detail, member }, readError, onRetry,
     const links = useRevocableLinks(agent.id, linksRead)
     const { access, dialog: accessDialog } = useCoworkerAccess(agent)
 
+    const [soul, setSoul] = useState(detail?.soul ?? '')
+    const [ownInstructions, setOwnInstructions] = useState(member?.instructions ?? '')
     const [saveError, setSaveError] = useState<string | null>(null)
     const form = useForm<ConfigValues>({
-        defaultValues: { soul: detail?.soul ?? '', verbosity: detail?.config.verbosity ?? 'normal', instructions: member?.instructions ?? '' },
+        defaultValues: { verbosity: detail?.config.verbosity ?? 'normal' },
     })
     const { control, formState } = form
-    const { field: soul } = useController({ control, name: 'soul' })
     const { field: verbosity } = useController({ control, name: 'verbosity' })
-    const { field: ownInstructions } = useController({ control, name: 'instructions' })
-    const instructionsEdited = Boolean(member && formState.dirtyFields.instructions)
-    // A member who cannot manage it saves their own instructions and nothing else.
-    const canSave = canManage || instructionsEdited
 
+    // Only what this form edits: the model belongs to the chat's ModelSelector, the instructions to their editor.
     const saveConfig = async (values: ConfigValues) => {
         setSaveError(null)
-        // Only when edited: what the chat saved since the panel opened is not written over.
-        if (instructionsEdited) {
-            const result = await saveMemberInstructionsAction(values.instructions)
-            if (!result.ok) {
-                setSaveError(errorText(result, t('saveFailed')))
-                return
-            }
-            form.resetField('instructions', { defaultValue: result.instructions ?? '' })
-        }
-        if (canManage) {
-            // Note: provider/model are intentionally omitted here — they are owned by the
-            // in-chat ModelSelector. Including them would overwrite the user's selection.
-            const result = await updateAgentConfigAction(agent.id, policy.soulEditable ? { soul: values.soul, verbosity: values.verbosity } : { verbosity: values.verbosity })
-            if (!result.success) {
-                setSaveError(errorText(result, t('saveFailed')))
-                return
-            }
+        const result = await updateAgentConfigAction(agent.id, { verbosity: values.verbosity })
+        if (!result.success) {
+            setSaveError(errorText(result, t('saveFailed')))
+            return
         }
         form.reset(form.getValues())
     }
@@ -164,9 +149,26 @@ function LoadedSettings({ agent, loaded: { detail, member }, readError, onRetry,
         )
     }
 
+    const writeSoul = async (text: string) => {
+        const result = await updateAgentConfigAction(agent.id, { soul: text })
+        if (!result.success) throw new RefusalError(result)
+        setSoul(text)
+    }
+    const writeOwnInstructions = async (text: string) => {
+        const result = await saveMemberInstructionsAction(text)
+        if (!result.ok) throw new RefusalError(result)
+        setOwnInstructions(result.instructions ?? '')
+    }
+    // What the editor is given to save with: it stays open on the error answered.
+    const saving = (write: (text: string) => Promise<void>) => (text: string) =>
+        trackConfigSave(agent.id, write(text)).then(
+            () => null,
+            (err: unknown) => errorText(err instanceof RefusalError ? err.refusal : {}, t('saveFailed'))
+        )
+
     const instructions = (): InstructionsSetting | undefined => {
-        if (detail && policy.soulEditable) return { kind: 'soul', value: soul.value, onChange: soul.onChange, readOnlyReason: manageReason }
-        if (member) return { kind: 'own', value: ownInstructions.value, onChange: ownInstructions.onChange }
+        if (detail && policy.soulEditable) return { kind: 'soul', value: soul, onSave: saving(writeSoul), readOnlyReason: manageReason }
+        if (member) return { kind: 'own', value: ownInstructions, onSave: saving(writeOwnInstructions) }
         return undefined
     }
 
@@ -202,7 +204,7 @@ function LoadedSettings({ agent, loaded: { detail, member }, readError, onRetry,
                           }
                         : undefined
                 }
-                bar={<UnsavedChangesBar className="-mx-3" dirty={formState.isDirty} saving={formState.isSubmitting} error={saveError} disabledReason={canSave ? undefined : manageReason} onSave={() => void save()} onDiscard={discard} />}
+                bar={<UnsavedChangesBar className="-mx-3" dirty={formState.isDirty} saving={formState.isSubmitting} error={saveError} disabledReason={manageReason} onSave={() => void save()} onDiscard={discard} />}
             />
             {routesDialog}
             {accessDialog}

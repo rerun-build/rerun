@@ -33,7 +33,7 @@ const mocks = vi.hoisted(() => ({
     foremanName: null as string | null,
     can: true,
     rows: null as AgentSettingsProps | null,
-    bar: null as { dirty: boolean; disabledReason?: string; onSave: () => void } | null,
+    bar: null as { dirty: boolean; onSave: () => void } | null,
 }))
 
 vi.unmock('@/lib/boot/read-boot-part')
@@ -123,6 +123,11 @@ const show = async (agent: IsoAgent) => {
     await settle()
 }
 const close = () => act(async () => root.render(null))
+const saveInstructions = async (text: string) => {
+    let refused: string | null | undefined
+    await act(async () => void (refused = await mocks.rows?.instructions?.onSave(text)))
+    return refused
+}
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -200,17 +205,38 @@ describe('AgentPanelSettings', () => {
         }
     })
 
-    it('saves the soul and the reply length, never the model', async () => {
+    it('saves the reply length alone with the bar, never the instructions nor the model', async () => {
         await show(coworker('ada'))
         expect(mocks.bar?.dirty).toBe(false)
 
-        await act(async () => mocks.rows?.instructions?.onChange('new soul'))
         await act(async () => mocks.rows?.verbosity?.onChange('concise'))
         expect(mocks.bar?.dirty).toBe(true)
         await act(async () => mocks.bar?.onSave())
 
-        expect(mocks.updateAgentConfigAction).toHaveBeenCalledExactlyOnceWith('ada', { soul: 'new soul', verbosity: 'concise' })
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledExactlyOnceWith('ada', { verbosity: 'concise' })
         expect(mocks.bar?.dirty).toBe(false)
+    })
+
+    it('saves the instructions as the editor does, without the reply length still being chosen', async () => {
+        await show(coworker('ada'))
+        await act(async () => mocks.rows?.verbosity?.onChange('concise'))
+
+        expect(await saveInstructions('new soul')).toBeNull()
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledExactlyOnceWith('ada', { soul: 'new soul' })
+        expect(mocks.rows?.instructions?.value).toBe('new soul')
+        expect(mocks.rows?.verbosity?.value).toBe('concise')
+        expect(mocks.bar?.dirty).toBe(true)
+    })
+
+    it.each([
+        ['are refused', async () => ({ success: false })],
+        ['never reach the hub', async () => Promise.reject(new Error('offline'))],
+    ])('answers an error and keeps the saved instructions when the new ones %s', async (_, answer) => {
+        mocks.updateAgentConfigAction.mockImplementationOnce(answer)
+        await show(coworker('ada'))
+
+        expect(await saveInstructions('new soul')).toBe('error')
+        expect(mocks.rows?.instructions?.value).toBe('soul of ada')
     })
 
     it('lets a member who cannot manage the Chief of Staff save their own instructions, and nothing else', async () => {
@@ -222,12 +248,11 @@ describe('AgentPanelSettings', () => {
         expect(mocks.rows?.remove).toBeUndefined()
         expect(mocks.rows?.active).toBeUndefined()
 
-        await act(async () => mocks.rows?.instructions?.onChange('long answers'))
-        expect(mocks.bar?.disabledReason).toBeUndefined()
-        await act(async () => mocks.bar?.onSave())
+        expect(await saveInstructions('long answers')).toBeNull()
 
         expect(mocks.saveMemberInstructionsAction).toHaveBeenCalledExactlyOnceWith('long answers')
         expect(mocks.updateAgentConfigAction).not.toHaveBeenCalled()
+        expect(mocks.rows?.instructions?.value).toBe('long answers')
         expect(mocks.bar?.dirty).toBe(false)
     })
 
@@ -321,17 +346,16 @@ describe('AgentPanelSettings', () => {
         expect(asked.flat()).toContain('agentDetail:first')
     })
 
-    it('reads a coworker opened again only once the form it saved has landed', async () => {
+    it('reads a coworker opened again only once the instructions it saved have landed', async () => {
         const written = deferred<{ success: boolean }>()
         mocks.updateAgentConfigAction.mockReturnValueOnce(written.promise)
         await show(coworker('first'))
-        await act(async () => mocks.rows?.instructions?.onChange('a new soul'))
-        await act(async () => mocks.bar?.onSave())
+        await act(async () => void mocks.rows?.instructions?.onSave('a new soul'))
         await close()
 
         asked.length = 0
         await show(coworker('first'))
-        expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('first', { soul: 'a new soul', verbosity: 'normal' })
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('first', { soul: 'a new soul' })
         expect(asked.flat()).not.toContain('agentDetail:first')
 
         await act(async () => written.resolve({ success: true }))
@@ -357,7 +381,7 @@ describe('AgentPanelSettings', () => {
         expect(asked.flat()).toContain('agentDetail:first')
     })
 
-    it('reads the Chief of Staff opened again only once the instructions, then the form, have landed', async () => {
+    it('reads the Chief of Staff opened again only once its instructions and its reply length have landed', async () => {
         const instructions = deferred<{ ok: boolean; instructions: string }>()
         const config = deferred<{ success: boolean }>()
         mocks.saveMemberInstructionsAction.mockReturnValueOnce(instructions.promise)
@@ -365,7 +389,8 @@ describe('AgentPanelSettings', () => {
         mocks.readInstructions.mockResolvedValueOnce({ instructions: 'Be brief' })
         const foreman = coworker('foreman', { kind: 'foreman' })
         await show(foreman)
-        await act(async () => mocks.rows?.instructions?.onChange('Be thorough'))
+        await act(async () => void mocks.rows?.instructions?.onSave('Be thorough'))
+        await act(async () => mocks.rows?.verbosity?.onChange('concise'))
         await act(async () => mocks.bar?.onSave())
         await close()
 

@@ -1266,6 +1266,7 @@
         "saveFailed": "Salvataggio non riuscito",
         "name": "Nome",
         "inactive": "Questo coworker è inattivo, quindi la sua configurazione non si può caricare né modificare.",
+        "instructionsRequired": "Le istruzioni non possono essere vuote",
         "active": {
             "noFreeSlot": "Nessuno slot coworker libero nel tuo piano: spegni un altro coworker o passa a un piano superiore.",
             "switchedOn": "{name} è acceso",

@@ -1266,6 +1266,7 @@
         "saveFailed": "Salvarea a eșuat",
         "name": "Nume",
         "inactive": "Acest coworker este inactiv, deci configurația sa nu poate fi încărcată sau modificată.",
+        "instructionsRequired": "Instrucțiunile nu pot fi goale",
         "active": {
             "noFreeSlot": "Nu mai există niciun loc liber de coworker în planul tău: oprește alt coworker sau fă upgrade.",
             "switchedOn": "{name} este pornit",
