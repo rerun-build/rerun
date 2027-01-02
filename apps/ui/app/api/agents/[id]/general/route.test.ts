@@ -23,12 +23,14 @@ describe('GET /api/agents/:id/general', () => {
         expect(mocks.assertAgentAccess).toHaveBeenCalledWith('agent-1', 'use')
     })
 
-    it('answers null until someone has spoken in it, and when it cannot be read', async () => {
+    it('answers null until someone has spoken in it', async () => {
         mocks.findGeneralSession.mockResolvedValue(null)
         expect(await (await read()).json()).toEqual({ general: null })
+    })
 
+    it('says it could not be read, never that there is none', async () => {
         mocks.findGeneralSession.mockRejectedValue(new Error('database away'))
-        expect(await (await read()).json()).toEqual({ general: null })
+        expect((await read()).status).toBe(503)
     })
 
     it("answers null for the Chief of Staff, whose General is each member's own", async () => {

@@ -2,13 +2,14 @@
 
 import { bestEffort, sleep } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 
 import { useRoutineRuns } from '@/components/chat/routine-runs/useRoutineRuns'
 import type { useEngineConversation } from '@/hooks/useEngineConversation'
 import { useSessionRows } from '@/hooks/useSessionRows'
 import type { useSkillProposals } from '@/hooks/useSkillProposals'
 import { readBootPartFor } from '@/lib/boot/read-boot-part'
+import { dropKeptConversation, isReadBack, keepConversation, keptConversation, withSent } from '@/lib/chat/kept-conversations'
 import { fetchSessionSnapshot } from '@/lib/chat/session-snapshot'
 import { readUntilAnswered } from '@/lib/reads/read-until-answered'
 
@@ -35,15 +36,17 @@ type CoworkerHistoryOptions = {
 /**
  * What a coworker's conversation reads when it opens: its snapshot (the last turns, the usage of its
  * last run, its skill proposals, the failure of a run nobody watched), or the run it is opened on, and
- * any run already in flight, attached to so its stream is replayed.
+ * any run already in flight, attached to so its stream is replayed. One shown before opens on what it last
+ * held (`shown`), until it is read again.
  */
 export function useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals, showReplayedRunError }: CoworkerHistoryOptions) {
-    const { messages, setMessages, status, messagesRef, mountedRef, readHistoryOrNothing, applyHistory, attachToRun, setSeededUsage, conversationWindow } = conversation
+    const { messages, setMessages, status, messagesRef, mountedRef, readHistoryOrNothing, applyHistory, attachToRun, setSeededUsage, conversationWindow, sendingRef } = conversation
     const { openOn } = conversationWindow
 
     const [historyLoading, setHistoryLoading] = useState(false)
     const historyLoadedRef = useRef<string | null>(null)
     const [historyReadFor, setHistoryReadFor] = useState<string | null>(null)
+    const [answeredFor, setAnsweredFor] = useState<string | null>(null)
     // The session whose snapshot is on its way: it answers the active-run question too, so the
     // separate lookup below waits for it instead of racing it.
     const [snapshotPendingFor, setSnapshotPendingFor] = useState<string | null>(null)
@@ -75,8 +78,12 @@ export function useCoworkerHistory({ active, agentId, sessionId, sessionPending,
                 // A run attached while this fetch was in flight: the transcript is the stream's
                 // now, and writing the persisted history back would wipe what it has emitted.
                 if (snapshot.messages.length > 0 && !attachedRunRef.current) {
-                    setMessages(snapshot.messages as UIMessage[])
+                    setMessages(held => withSent(snapshot.messages as UIMessage[], held))
                     openOn(snapshot)
+                }
+                if (!snapshot.unread) {
+                    if (snapshot.messages.length === 0) dropKeptConversation(sessionId)
+                    setAnsweredFor(sessionId)
                 }
                 if (snapshot.usage) setSeededUsage(snapshot.usage)
                 seedProposalsRef.current(sessionId, snapshot.proposals)
@@ -86,7 +93,7 @@ export function useCoworkerHistory({ active, agentId, sessionId, sessionPending,
                 // The engine never writes a failure into the transcript, so without this a run that
                 // died before answering leaves the conversation looking like nothing ever happened.
                 if (snapshot.lastError) showReplayedRunError(snapshot.lastError)
-                if (snapshot.activeRunId && sessionWorkingRef.current && !activeRunIdRef.current) setAttachRunId(snapshot.activeRunId)
+                if (snapshot.activeRunId && sessionWorkingRef.current && !activeRunIdRef.current && !sendingRef.current) setAttachRunId(snapshot.activeRunId)
             })
             .catch(() => {})
             .finally(() => {
@@ -94,10 +101,19 @@ export function useCoworkerHistory({ active, agentId, sessionId, sessionPending,
                 setHistoryReadFor(sessionId)
                 setSnapshotPendingFor(null)
             })
-    }, [active, sessionId, messages.length, setMessages, initialRunId, showReplayedRunError, openOn, setSeededUsage, sessionIdRef, activeRunIdRef])
+    }, [active, sessionId, messages.length, setMessages, initialRunId, showReplayedRunError, openOn, setSeededUsage, sessionIdRef, activeRunIdRef, sendingRef])
     // From the first frame a conversation is on screen, not once the effect above has asked for its
     // history: the empty state would flash in between, as if the conversation had nothing in it.
-    const historyAwaited = historyLoading || (messages.length === 0 && (sessionPending || (active && !!sessionId && !initialRunId && historyReadFor !== sessionId)))
+    const historyAwaited = !isReadBack(messages) && (historyLoading || (messages.length === 0 && (sessionPending || (active && !!sessionId && !initialRunId && historyReadFor !== sessionId))))
+
+    useEffect(() => {
+        if (sessionId) keepConversation(sessionId, messages)
+    }, [sessionId, messages])
+    // Drawn and nothing else: an alert read, a voice message found sent or a card to answer waits for the
+    // conversation as it stands, which `messages` holds.
+    const kept = useMemo(() => (sessionId && !initialRunId ? keptConversation(sessionId) : null), [sessionId, initialRunId])
+    const lastKnown = answeredFor === sessionId || isReadBack(messages) ? null : kept
+    const shown = useMemo(() => (lastKnown ? [...lastKnown, ...messages] : messages), [lastKnown, messages])
 
     // Run already in flight when the conversation opens: the kickoff started server-side right
     // after agent creation (see startKickoffAction), or a run a schedule / a trigger / another
@@ -176,7 +192,7 @@ export function useCoworkerHistory({ active, agentId, sessionId, sessionPending,
     }, [attachRunId, initialRunId, active, sessionId, agentId, attachToRun, readHistoryOrNothing, applyHistory, showReplayedRunError, messagesRef, mountedRef, sessionIdRef, activeRunIdRef])
 
     // A routine's check that found nothing new streamed its turn here, then the engine dropped it (RER-1295).
-    const routineRuns = useRoutineRuns(sessionId, status === 'submitted' || status === 'streaming' || sessionWorking, { readHistory: readHistoryOrNothing, applyHistory, sendingRef: conversation.sendingRef })
+    const routineRuns = useRoutineRuns(sessionId, status === 'submitted' || status === 'streaming' || sessionWorking, { readHistory: readHistoryOrNothing, applyHistory, sendingRef })
 
-    return { historyAwaited, attachRunId, snapshotRun, routineRuns }
+    return { historyAwaited, lastKnown, shown, attachRunId, snapshotRun, routineRuns }
 }

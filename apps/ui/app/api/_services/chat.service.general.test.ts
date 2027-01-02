@@ -72,4 +72,9 @@ describe('findGeneralSession', () => {
         mocks.selectMaybeSingle.mockReset().mockResolvedValue({ data: { id: 'row-g', engine_session_id: 'engine-g' }, error: null })
         await expect(findGeneralSession('a1')).resolves.toEqual({ id: 'row-g', engineSessionId: 'engine-g' })
     })
+
+    it('throws when it could not be read, never answers that there is none', async () => {
+        mocks.selectMaybeSingle.mockReset().mockResolvedValue({ data: null, error: { message: 'timeout' } })
+        await expect(findGeneralSession('a1')).rejects.toThrow('timeout')
+    })
 })

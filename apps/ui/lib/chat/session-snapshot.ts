@@ -22,18 +22,20 @@ export type SessionSnapshot = TranscriptPage & {
     lastError: string | null
     activeRunId: string | null
     proposals: EngineSkillProposal[]
+    // The conversation could not be read: no message here says nothing about what it holds.
+    unread?: true
 }
 
 export const EMPTY_SESSION_SNAPSHOT: SessionSnapshot = { messages: [], olderCursor: null, usage: null, lastError: null, activeRunId: null, proposals: [] }
+export const UNREAD_SESSION_SNAPSHOT: SessionSnapshot = { ...EMPTY_SESSION_SNAPSHOT, unread: true }
 
 // Both reads below go to a route rather than a server action. Actions from one page run one after
 // the other, so the transcript used to wait behind everything the panel mounts with it; a fetch
 // leaves at once, alongside them.
 
-// A conversation that cannot be read opens empty, as it did when the read could fail.
 export async function fetchSessionSnapshot(sessionId: string): Promise<SessionSnapshot> {
     const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/snapshot`, { cache: 'no-store' })
-    return res.ok ? ((await res.json()) as SessionSnapshot) : EMPTY_SESSION_SNAPSHOT
+    return res.ok ? ((await res.json()) as SessionSnapshot) : UNREAD_SESSION_SNAPSHOT
 }
 
 // The query of a tail read: `from` always (empty when the chat holds no message of the engine), `turns`
@@ -57,8 +59,10 @@ export async function fetchSessionPage(sessionId: string, before: string): Promi
     return (await res.json()) as TranscriptPage
 }
 
-// The coworker's General, null until someone has spoken in it.
+// The coworker's General, null until someone has spoken in it or once it is out of reach. Throws when the read failed.
 export async function fetchGeneralSession(agentId: string): Promise<GeneralSession | null> {
     const res = await fetch(`/api/agents/${encodeURIComponent(agentId)}/general`, { cache: 'no-store' })
-    return res.ok ? ((await res.json()) as { general: GeneralSession | null }).general : null
+    if (res.status === 401 || res.status === 404) return null
+    if (!res.ok) throw new Error(`general: ${res.status}`)
+    return ((await res.json()) as { general: GeneralSession | null }).general
 }

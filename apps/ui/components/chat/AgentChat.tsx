@@ -299,7 +299,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
 
     const { budgetNotice, creditHasRoom, replayedRunErrorRef, showReplayedRunError } = useReplayedRunError({ status, setRunError })
 
-    const { historyAwaited, attachRunId, snapshotRun, routineRuns } = useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals: skillProposals, showReplayedRunError })
+    const { historyAwaited, lastKnown, shown, attachRunId, snapshotRun, routineRuns } = useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals: skillProposals, showReplayedRunError })
 
     // Whether the conversation is busy at all, this tab's own stream included. It decides the
     // loader, whether a message goes out or waits in the queue, and what the send button offers.
@@ -402,7 +402,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
         if (restored.ok) retryLastTurn()
     }, [sessionId, retryLastTurn])
 
-    const authorIds = useMemo(() => [...new Set(authorTurnsOf(messages).flatMap(turn => (turn.authorId ? [turn.authorId] : [])))], [messages])
+    const authorIds = useMemo(() => [...new Set(authorTurnsOf(shown).flatMap(turn => (turn.authorId ? [turn.authorId] : [])))], [shown])
     const profileOf = useMemberProfiles(workspace?.id, authorIds)
     // A passage of the person is theirs; one of another member of a shared conversation is named.
     const quotedAuthorOf = useCallback(
@@ -445,8 +445,8 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     const takeoverAsk = pendingHitl?.kind === 'takeover' ? { callId: pendingHitl.toolCallId, request: pendingTakeover(pendingHitl.input) } : null
     const screen = useChatScreenSlot(messages, showLoader, !!takeoverAsk)
     const featureRequestConversation = useMemo(() => ({ sessionId: sessionId ?? null, scope: 'agent' as const }), [sessionId])
-    const coworkerBelow = showLoader && !stepGroupShowsActivity(messages.at(-1)) && !screen.onThread
-    const activityLoader = coworkerBelow ? <ChatActivityLoader agentId={agentId} message={messages.at(-1)} /> : null
+    const coworkerBelow = showLoader && !stepGroupShowsActivity(shown.at(-1)) && !screen.onThread
+    const activityLoader = coworkerBelow ? <ChatActivityLoader agentId={agentId} message={shown.at(-1)} /> : null
     const modelSlot = <ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} {...models.selectorReports} />
     const switchModelAndContinue = features.modelPicker ? models.switchModelAndContinue : undefined
     const dockedMeeting = latestStartedMeeting(messages)
@@ -461,25 +461,25 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                     <Conversation className="flex-1" contextRef={conversationRef} initial="instant">
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
                             <ConversationContent className={cn(CHAT_THREAD_COLUMN, 'pt-[var(--chat-top,1rem)]')}>
-                                {historyAwaited && <SkeletonChat className="py-2" />}
+                                {historyAwaited && !lastKnown && <SkeletonChat className="py-2" />}
                                 <OlderMessagesEdge rootRef={scrollRef} {...generalWindow.edge} />
                                 {!historyAwaited && !conversation.conversationWindow.olderLeft && opening}
                                 <ChatTranscript
-                                    messages={messages}
+                                    messages={shown}
                                     agentId={agentId}
                                     agentName={agentName}
                                     sessionId={sessionId}
                                     streaming={status === 'streaming' || status === 'submitted'}
                                     showLoader={showLoader}
                                     coworkerBelow={coworkerBelow}
-                                    historyAwaited={historyAwaited}
+                                    historyAwaited={historyAwaited && !lastKnown}
                                     windowStart={generalWindow.windowStart}
                                     olderLeft={conversation.conversationWindow.olderLeft}
                                     hitlPending={!!pendingHitl}
-                                    pendingHitlToolCallId={pendingHitl?.toolCallId}
+                                    pendingHitlToolCallId={lastKnown ? findPendingHitl(lastKnown)?.toolCallId : pendingHitl?.toolCallId}
                                     pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}
                                     pendingAlertToolCallId={alert.pendingAlert?.toolCallId ?? undefined}
-                                    quickRepliesOpen={!showLoader && !pendingHitl && !alert.pendingAlert && displayedError === null}
+                                    quickRepliesOpen={!lastKnown && !showLoader && !pendingHitl && !alert.pendingAlert && displayedError === null}
                                     activeRunId={activeRunIdRef.current}
                                     installing={setup?.pending === true}
                                     wrap={messageActions.wrap}
@@ -500,7 +500,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                     profileOf={profileOf}
                                     routineRuns={routineRuns}
                                 />
-                                {messages.length === 0 && voice.drafts.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !liveTaskRun && !historyAwaited && !showInstallGate && (
+                                {shown.length === 0 && voice.drafts.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !liveTaskRun && !historyAwaited && !showInstallGate && (
                                     <CoworkerEmptyState agentId={agentId} onSuggestion={text => sendMessage({ text })} />
                                 )}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && <AgentChatPendingHitl key={pendingHitl.toolCallId} pending={pendingHitl} agentId={agentId} agentName={agentName} sessionId={sessionId} blockRef={pendingHitlRef} questionFormRef={questionFormRef} textareaRef={inputRef} textareaProps={mentionTextareaProps} send={sendMessage} submitSpend={submitSpend} dismiss={dismissHitl} />}
