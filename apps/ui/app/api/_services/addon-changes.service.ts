@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { READ_ONLY_OFF_TOOLS, storedAddonEvent } from '@rerun/contracts'
+import { mapWithConcurrency, READ_ONLY_OFF_TOOLS, reportBestEffortFailure, storedAddonEvent, type CoworkerMailLevel, type SetAddonMailLevelsInput } from '@rerun/contracts'
 
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
@@ -43,6 +43,28 @@ async function setJoinsCalls(agentId: string, on: boolean): Promise<void> {
     void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['tools'] })
 }
 
+async function saveMailLevel(coworkerId: string, level: CoworkerMailLevel | 'on'): Promise<void> {
+    const { agent } = await assertPermissionOnAgent(coworkerId, 'coworkers.edit')
+    await setMailLevel(createServiceRoleClient(), agent, level)
+}
+
+// Each may start or pause a trigger on the workspace's one machine.
+const MAIL_LEVELS_AT_ONCE = 4
+
+// One refused, the others are still set: the first refusal is answered once all were tried, and a breakdown
+// behind it is reported, since nobody is told of it.
+async function saveMailLevels(levels: SetAddonMailLevelsInput['levels']): Promise<void> {
+    const failures = await mapWithConcurrency(levels, MAIL_LEVELS_AT_ONCE, ({ coworkerId, level }) =>
+        saveMailLevel(coworkerId, level).then(
+            () => null,
+            (error: unknown) => ({ coworkerId, error })
+        )
+    )
+    const [first, ...others] = failures.filter(failure => failure !== null)
+    for (const { coworkerId, error } of others) if (!(error instanceof AuthorizationError)) reportBestEffortFailure(error, 'addon mail levels', { coworkerId })
+    if (first) throw first.error
+}
+
 // The X accounts are entries of the Vault: any other entry is changed from the Vault itself.
 async function assertXEntry(itemId: string): Promise<void> {
     await requireFeatureContext('vault')
@@ -63,10 +85,10 @@ export async function saveAddon(save: AddonSave): Promise<void> {
             return setAgentWakeEvents(save.addon, save.coworkerId, save.accountId, save.events.map(event => storedAddonEvent(save.addon, event)))
         case 'places':
             return setPlaces(save.coworkerId, save.accountId, save.places)
-        case 'mail': {
-            const { agent } = await assertPermissionOnAgent(save.coworkerId, 'coworkers.edit')
-            return setMailLevel(createServiceRoleClient(), agent, save.level)
-        }
+        case 'mail':
+            return saveMailLevel(save.coworkerId, save.level)
+        case 'mailLevels':
+            return saveMailLevels(save.levels)
         case 'askBeforePosting':
             if (save.addon === 'x') {
                 await assertXEntry(save.accountId)

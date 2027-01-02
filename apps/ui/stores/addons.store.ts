@@ -130,7 +130,7 @@ export const useAddonsStore = create<AddonsState>((set, get) => {
             if (refusal && waiting === 0) replace(before)
             const members = changes.saves.some(change => change.kind === 'member')
             if (members) usePaidAppsStore.getState().bumpRevision()
-            if (refusal || members || changes.saves.some(change => change.kind === 'mail')) outdated = true
+            if (refusal || members || changes.saves.some(change => change.kind === 'mail' || change.kind === 'mailLevels')) outdated = true
             if (waiting === 0 && outdated && workspaceId !== null) {
                 outdated = false
                 void get().load(workspaceId)

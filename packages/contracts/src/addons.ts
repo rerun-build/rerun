@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { coworkerMailLevelSchema } from './board.js'
+
 // The advanced connectors of a workspace: an account, a number, an address or a bot of its own, with its
 // own settings, and most of the time events that wake a coworker. The web app, the mobile app and the
 // hub read this one description.
@@ -96,3 +98,7 @@ export type SetAddonCoworkerInput = z.infer<typeof setAddonCoworkerSchema>
 // Every event that wakes the coworker from now on. `accountId` for an add-on that has accounts.
 export const setAddonEventsSchema = z.object({ accountId: z.string().min(1).max(128).nullable(), events: z.array(addonEventKeySchema).max(10) })
 export type SetAddonEventsInput = z.infer<typeof setAddonEventsSchema>
+
+// The mail level of several coworkers, the Chief of Staff's under `foreman`, each one named.
+export const setAddonMailLevelsSchema = z.object({ levels: z.array(z.object({ coworkerId: z.string().min(1).max(64), level: coworkerMailLevelSchema })).min(1).max(500) })
+export type SetAddonMailLevelsInput = z.infer<typeof setAddonMailLevelsSchema>

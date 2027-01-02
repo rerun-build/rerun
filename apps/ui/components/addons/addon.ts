@@ -1,6 +1,6 @@
 import { AtSign, CalendarIcon, MailIcon, MessageCircle, MessageSquareIcon, ReplyIcon, TerminalIcon, UserCheck, UserPlus } from '@/lib/icons'
 import { COWORKER_APP_SLUGS } from '@/lib/apps/types'
-import { ADDON_EVENTS as EVENTS, ADDON_SLUGS, FOREMAN_AGENT_ID, type AddonEventKey, type AddonRateKey, type AddonSlug, type MachineSize } from '@rerun/contracts'
+import { ADDON_EVENTS as EVENTS, ADDON_SLUGS, FOREMAN_AGENT_ID, type AddonEventKey, type AddonRateKey, type AddonSlug, type CoworkerMailLevel, type MachineSize } from '@rerun/contracts'
 import type { ComponentType } from 'react'
 
 export { ADDON_SLUGS, type AddonEventKey, type AddonSlug }
@@ -87,7 +87,8 @@ export type AddonView = {
 
 export const byAddonOrder = (a: Pick<AddonView, 'slug'>, b: Pick<AddonView, 'slug'>) => ADDON_SLUGS.indexOf(a.slug) - ADDON_SLUGS.indexOf(b.slug)
 
-export type AddonChange = (next: AddonView) => void
+// Answers whether the change was kept, where the caller waits for it.
+export type AddonChange = (next: AddonView) => void | Promise<boolean>
 export type AddonBlockProps = { addon: AddonView; onChange: AddonChange }
 
 type AddonRow = Pick<AddonCoworker, 'id' | 'accountId'>
@@ -103,6 +104,36 @@ export function withEvent(addon: AddonView, row: AddonRow, event: AddonEventKey,
     if (!coworker) return addon
     const others = coworker.events.filter(key => key !== event)
     return withCoworker(addon, row, { events: on ? [...others, event] : others })
+}
+
+export const mailLevelOf = ({ events, mail }: Pick<AddonCoworker, 'events' | 'mail'>): CoworkerMailLevel => (events.includes('mail') ? (mail ?? 'open') : 'off')
+
+// Switched off, a coworker keeps the level it takes back once on again.
+const atMailLevel = (level: CoworkerMailLevel): Partial<AddonCoworker> => (level === 'off' ? { events: [] } : { events: ['mail'], mail: level })
+
+export function withMailLevel(addon: AddonView, row: AddonRow, level: CoworkerMailLevel): AddonView {
+    return withCoworker(addon, row, atMailLevel(level))
+}
+
+// The coworkers the caller may not change stay as they are.
+export function withMailLevelForAll(addon: AddonView, level: CoworkerMailLevel): AddonView {
+    return { ...addon, coworkers: addon.coworkers.map(coworker => (coworker.locked ? coworker : { ...coworker, ...atMailLevel(level) })) }
+}
+
+// Gives back the levels `before` held, on the coworkers still on the one set for all: what was changed since stays.
+export function withMailLevelsBack(addon: AddonView, before: AddonView, setForAll: CoworkerMailLevel): AddonView {
+    const was = new Map(before.coworkers.map(coworker => [rowKey(coworker), coworker]))
+    const back = (coworker: AddonCoworker) => {
+        const own = was.get(rowKey(coworker))
+        return own && !coworker.locked && mailLevelOf(coworker) === setForAll ? { ...coworker, events: own.events, mail: own.mail } : coworker
+    }
+    return { ...addon, coworkers: addon.coworkers.map(back) }
+}
+
+// The level every coworker is on, or null when they differ.
+export function sharedMailLevel({ coworkers }: AddonView): CoworkerMailLevel | null {
+    const levels = new Set(coworkers.map(mailLevelOf))
+    return levels.size === 1 ? [...levels][0] : null
 }
 
 // A coworker who joins wakes on nothing yet: each event is switched on for it.
