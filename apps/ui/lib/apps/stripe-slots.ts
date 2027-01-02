@@ -41,6 +41,16 @@ export async function addTrialSlot(subscription: Stripe.Subscription, addonKey: 
     await stripe.subscriptions.update(current.id, { items: [{ price: priceIdForAddon(addonKey, intervalOfItems(current.items.data)), quantity: 1 }], proration_behavior: 'none' }, { idempotencyKey })
 }
 
+// The trial's slot taken back off the subscription: nothing was charged for it, so it leaves at once, and
+// the trial runs on.
+export async function removeTrialSlot(subscription: Stripe.Subscription, addonKey: AddonKey): Promise<void> {
+    if (subscription.status !== 'trialing') throw new Error('The workspace is no longer on its trial.')
+    const current = await releasePendingSwitch(subscription)
+    const item = slotItem(current, addonKey)
+    if (!item) return
+    await stripe.subscriptions.update(current.id, { items: [{ id: item.id, deleted: true }], proration_behavior: 'none' })
+}
+
 // One more paid slot, billed now for what is left of the period, refused rather than left unpaid
 // when the card declines: the same terms as any add-on bought from the billing dialog.
 export async function addPaidSlot(subscription: Stripe.Subscription, addonKey: AddonKey, idempotencyKey: string): Promise<void> {
