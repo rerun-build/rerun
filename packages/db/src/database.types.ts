@@ -1862,63 +1862,6 @@ export type Database = {
           },
         ]
       }
-      foreman_conversations: {
-        Row: {
-          backend: string
-          created_at: string
-          engine_session_id: string | null
-          first_message: string | null
-          id: string
-          kind: Database["public"]["Enums"]["session_kind"]
-          status: Database["public"]["Enums"]["session_status"]
-          title: string | null
-          updated_at: string
-          user_id: string
-          workspace_id: number
-        }
-        Insert: {
-          backend?: string
-          created_at?: string
-          engine_session_id?: string | null
-          first_message?: string | null
-          id?: string
-          kind?: Database["public"]["Enums"]["session_kind"]
-          status?: Database["public"]["Enums"]["session_status"]
-          title?: string | null
-          updated_at?: string
-          user_id: string
-          workspace_id: number
-        }
-        Update: {
-          backend?: string
-          created_at?: string
-          engine_session_id?: string | null
-          first_message?: string | null
-          id?: string
-          kind?: Database["public"]["Enums"]["session_kind"]
-          status?: Database["public"]["Enums"]["session_status"]
-          title?: string | null
-          updated_at?: string
-          user_id?: string
-          workspace_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "foreman_conversations_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "foreman_conversations_workspace_id_fkey"
-            columns: ["workspace_id"]
-            isOneToOne: false
-            referencedRelation: "workspaces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       glossary_terms: {
         Row: {
           aliases: string[]
