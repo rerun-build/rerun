@@ -21,7 +21,6 @@ export type CaptureSourceAgent = {
     name: string
     handle: string
     description: string
-    status: Database['public']['Enums']['agent_status']
 }
 export type CaptureSourceSpace = { id: string; name: string | null; agents: CaptureSourceAgent[] }
 
@@ -33,7 +32,7 @@ export async function listCaptureSources(supabase: SupabaseClient<Database>, wor
     const agentScope: Filters<'agents'> = workspaceId === null ? {} : { workspace_id: workspaceId }
     const spaceScope: Filters<'spaces'> = workspaceId === null ? {} : { workspace_id: workspaceId }
 
-    const agentColumns = ['id', 'name', 'handle', 'description', 'status', 'engine_agent_id', 'space_id'] as const
+    const agentColumns = ['id', 'name', 'handle', 'description', 'engine_agent_id', 'space_id'] as const
     const { data: agents } = await selectAll(supabase, 'agents', agentColumns, agentScope, { column: 'name' })
     const { data: spaces } = await selectAll(supabase, 'spaces', ['id', 'name'] as const, spaceScope, { column: 'name' })
 
@@ -48,7 +47,6 @@ export async function listCaptureSources(supabase: SupabaseClient<Database>, wor
             // The admin console asks for every workspace on the platform, so the payload is
             // trimmed here rather than at the row that renders it.
             description: (agent.description ?? '').slice(0, SOURCE_DESCRIPTION_LIMIT),
-            status: agent.status,
         })
         bySpace.set(agent.space_id, list)
     }

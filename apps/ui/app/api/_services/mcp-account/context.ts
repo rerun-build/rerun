@@ -46,7 +46,7 @@ export async function listWorkspaceAgents(workspaceId: number, spaceId?: string)
     const { data } = await selectMany(
         supabase,
         'agents',
-        ['id', 'name', 'handle', 'description', 'status', 'space_id', 'created_at', 'look'] as const,
+        ['id', 'name', 'handle', 'description', 'space_id', 'created_at', 'look'] as const,
         spaceId ? { workspace_id: workspaceId, space_id: spaceId } : { workspace_id: workspaceId, kind: 'coworker' },
         { column: 'created_at', ascending: false },
     )
