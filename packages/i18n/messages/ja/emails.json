@@ -86,7 +86,6 @@
         "usageDrop": "今月、{brand}のコワーカーがしてくれたこと",
         "agencyWhiteLabelIntro": "{brand} White Labelのご紹介：お客様にAIエージェントを販売",
         "agencyWhiteLabelCancelled": "お帰りになる前に：{brand} White Labelは合いそうですか？",
-        "trustpilotInvite": "{brand}についてのご意見が、私たちの大きな助けになります",
         "connectToolAny": "LinkedInとWhatsAppを{brand}に接続して、コワーカーがその中で働けるようにしましょう",
         "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ",
         "organizationTeamInvite": "{inviter}さんが{organization}チームに招待しています",
@@ -579,12 +578,10 @@
         "footnote": "先に相談したいですか？ <call>通話を予約</call>できます（任意です）。"
     },
     "trustpilotInvite": {
-        "preview": "どんなご意見でも、Trustpilotで2分だけ",
-        "heading": "{brand}の使い心地はいかがですか？",
-        "headingNamed": "{firstName}さん、{brand}の使い心地はいかがですか？",
-        "body": "どんなご意見でも、Trustpilotのレビューは、次に使うチームには何を期待できるかを、私たちには何を直すべきかを教えてくれます。所要時間は2分です。",
-        "button": "レビューを書く",
-        "footnote": "所要時間は2分です。すべてのレビューに目を通します。"
+        "subject": "ちょっとしたお願い",
+        "intro": "{brand}の共同創業者のThéoです。最近{brand}をたくさん使っていただいているのを拝見しました。ありがとうございます。",
+        "ask": "2分ほどお時間をいただき、良い点も悪い点も含めて、Trustpilotに率直なレビューを書いていただけませんか？小さなチームなので、とても助かります: {url}",
+        "reply": "このメールにそのまま返信していただいてもかまいません。すべて読んでいます。"
     },
     "moreTimeLight": {
         "preview": "トライアルを無料であと{count}日分",

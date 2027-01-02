@@ -31,10 +31,8 @@ import {
     TRIAL_MARKETING_CAP,
     TRUSTPILOT_ACTIVE_DAYS,
     TRUSTPILOT_ACTIVE_WINDOW_DAYS,
-    TRUSTPILOT_AFTER_SECOND_PAYMENT_MS,
-    TRUSTPILOT_LIFETIME_AFTER_MS,
+    TRUSTPILOT_AFTER_MS,
     TRUSTPILOT_QUIET_MS,
-    TRUSTPILOT_YEARLY_AFTER_MS,
     USAGE_DROP_EVERY_MS,
     USAGE_DROP_PAYING_FOR_MS,
     USAGE_REVIEW_MONTHS,
@@ -186,16 +184,6 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     // colleagues of the workspace got.
     if (scope === 'user') return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId)
     return snapshot.sent.some(sent => sent.sequenceKey === key && (scope !== 'agent' || sent.agentId === agentId))
-}
-
-// Nothing stores how many invoices a plan paid: the second payment of a monthly plan is taken to be
-// its first renewal, a month after `first_paid_at`, which a plan still billed then has gone through.
-function trustpilotAt(snapshot: LifecycleSnapshot): Date | null {
-    const since = customerSince(snapshot)
-    if (!since) return null
-    if (snapshot.planInterval === 'monthly') return new Date(addMonths(since, 1).getTime() + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS)
-    if (snapshot.planInterval === 'yearly') return new Date(since.getTime() + TRUSTPILOT_YEARLY_AFTER_MS)
-    return new Date(since.getTime() + TRUSTPILOT_LIFETIME_AFTER_MS)
 }
 
 // Where a customer's months are counted from: the first payment of a plan, the redeem of a lifetime deal.
@@ -384,11 +372,11 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             return { agentId: null, agentName: null, at: new Date(snapshot.cancelRequestedAt.getTime() + AGENCY_CANCELLED_AFTER_MS) }
         }
         case 'trustpilot_invite': {
-            const at = trustpilotAt(snapshot)
-            // Not a filter on how they feel: a plan whose second payment has not gone through (over,
-            // declined, or paused before it) has not reached the moment yet. A decline paid since
-            // does not count: `payment_failed_at` stays after it.
-            if (!snapshot.isFounder || !at || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.trialPaymentFailed) return null
+            const since = customerSince(snapshot)
+            // A plan that is over, past due, or paused before the moment has not reached it. A decline
+            // paid since does not count: `payment_failed_at` stays after it.
+            if (!snapshot.isFounder || !since || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.trialPaymentFailed) return null
+            const at = new Date(since.getTime() + TRUSTPILOT_AFTER_MS)
             if (snapshot.pauseStartsAt && snapshot.pauseStartsAt <= at) return null
             // A power user only (send-customers.ts checks the routines and the broken coworkers).
             if (activeDaysWithin(snapshot.activeDays, now, TRUSTPILOT_ACTIVE_WINDOW_DAYS) < TRUSTPILOT_ACTIVE_DAYS) return null

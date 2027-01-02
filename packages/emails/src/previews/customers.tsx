@@ -1,7 +1,6 @@
 import AgencyWhiteLabel from "../../emails/agency-white-label";
 import ReferralInvite from "../../emails/referral-invite";
 import SwitchToYearly from "../../emails/switch-to-yearly";
-import TrustpilotInvite from "../../emails/trustpilot-invite";
 import UsageDrop from "../../emails/usage-drop";
 import UsageReview from "../../emails/usage-review";
 import { type EmailPreview, APP_URL, BILLING_URL } from "./shared";
@@ -86,10 +85,4 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
       />
     ),
   })),
-  {
-    id: "trustpilot-invite/named",
-    group: "Trustpilot",
-    label: "A power user, once",
-    element: <TrustpilotInvite firstName="Ada" reviewUrl="https://www.trustpilot.com/evaluate/rerun.build" appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
-  },
 ];

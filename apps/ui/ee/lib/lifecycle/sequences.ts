@@ -152,8 +152,8 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // person.
     agency_white_label: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     agency_cancelled: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
-    // A review on Trustpilot, asked of a power user only (TRUSTPILOT_ACTIVE_DAYS below, and nothing
-    // gone wrong for a week). Once per person, for life.
+    // A review on Trustpilot, asked by a co-founder of a power user only (TRUSTPILOT_ACTIVE_DAYS below,
+    // and nothing gone wrong for a week). Once per person, for life.
     trustpilot_invite: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 16 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that
     // arrives fifteen minutes late is a worse receipt.
@@ -218,7 +218,7 @@ export const REFERRAL_INVITE_ACTIVE_DAYS = 10
 export const USAGE_REVIEW_MONTHS = { usage_review_3m: 3, usage_review_6m: 6, usage_review_9m: 9, usage_review_12m: 12 } as const satisfies Partial<Record<LifecycleSequenceKey, number>>
 export type UsageReviewKey = keyof typeof USAGE_REVIEW_MONTHS
 
-// A lifetime deal can still be refunded on AppSumo before this: nothing is sent to it earlier.
+// A lifetime deal can still be refunded on AppSumo before this: no usage review is sent to it earlier.
 export const LIFETIME_QUIET_MS = 60 * DAY
 
 // Paying for at least this long before a drop is read: the first weeks have no habit to drop from.
@@ -228,11 +228,9 @@ export const USAGE_DROP_EVERY_MS = 30 * DAY
 export const AGENCY_WHITE_LABEL_AFTER_MS = 7 * DAY
 export const AGENCY_CANCELLED_AFTER_MS = 3 * DAY
 
-// When the review is asked for: three days after the second payment of a monthly plan, a month into
-// a yearly one, 45 days into a lifetime deal.
-export const TRUSTPILOT_AFTER_SECOND_PAYMENT_MS = 3 * DAY
-export const TRUSTPILOT_YEARLY_AFTER_MS = 30 * DAY
-export const TRUSTPILOT_LIFETIME_AFTER_MS = 45 * DAY
+// When the review is asked for, from the first payment of a plan or the redeem of a lifetime deal.
+// Sooner than LIFETIME_QUIET_MS on purpose: someone who uses it most days knows by then.
+export const TRUSTPILOT_AFTER_MS = 14 * DAY
 // Only a power user is asked for a review: back on 8 days of the last 14, nothing gone wrong for a
 // week (no declined payment, no broken coworker), and a routine that worked in those 14 days.
 export const TRUSTPILOT_ACTIVE_DAYS = 8

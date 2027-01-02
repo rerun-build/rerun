@@ -86,7 +86,6 @@
         "usageDrop": "Apa yang coworker {brand} anda lakukan bulan ini",
         "agencyWhiteLabelIntro": "Kenali {brand} White Label: jual ejen AI kepada pelanggan anda",
         "agencyWhiteLabelCancelled": "Sebelum anda pergi: mungkinkah {brand} White Label sesuai?",
-        "trustpilotInvite": "Maklum balas anda tentang {brand} sangat membantu kami",
         "connectToolAny": "Sambungkan LinkedIn dan WhatsApp ke {brand} supaya coworker anda boleh bekerja di dalamnya",
         "moreTimeLight": "Perlu masa lagi? Ambil {count} hari percubaan tambahan",
         "organizationTeamInvite": "{inviter} menjemput anda ke pasukan {organization}",
@@ -579,12 +578,10 @@
         "footnote": "Mahu bincangkannya dahulu? <call>Tempah panggilan</call>, ia pilihan sahaja."
     },
     "trustpilotInvite": {
-        "preview": "Dua minit di Trustpilot, apa pun pendapat anda",
-        "heading": "Bagaimana {brand} membantu anda?",
-        "headingNamed": "{firstName}, bagaimana {brand} membantu anda?",
-        "body": "Apa pun pendapat anda, ulasan di Trustpilot memberitahu pasukan lain apa yang boleh dijangka, dan memberitahu kami apa yang perlu dibaiki. Ambil masa dua minit.",
-        "button": "Tulis ulasan",
-        "footnote": "Ambil masa dua minit, dan kami membaca setiap ulasan."
+        "subject": "Minta tolong sekejap",
+        "intro": "Saya Théo, pengasas bersama {brand}. Saya nampak anda banyak menggunakan {brand} sejak kebelakangan ini, terima kasih untuk itu.",
+        "ask": "Bolehkah anda luangkan dua minit untuk memberi kami ulasan jujur di Trustpilot, baik atau buruk? Kami pasukan kecil, dan ia akan sangat membantu kami: {url}",
+        "reply": "Anda juga boleh terus membalas e-mel ini, saya baca semuanya."
     },
     "moreTimeLight": {
         "preview": "{count} hari percubaan percuma tambahan untuk anda",

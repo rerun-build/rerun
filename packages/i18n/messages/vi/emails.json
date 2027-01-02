@@ -86,7 +86,6 @@
         "usageDrop": "Các coworker {brand} của bạn đã làm gì trong tháng này",
         "agencyWhiteLabelIntro": "Làm quen với {brand} White Label: bán AI agent cho khách hàng của bạn",
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
-        "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
         "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
         "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử",
         "organizationTeamInvite": "{inviter} đã mời bạn vào nhóm {organization}",
@@ -579,12 +578,10 @@
         "footnote": "Muốn trao đổi trước? <call>Đặt một cuộc gọi</call>, không bắt buộc."
     },
     "trustpilotInvite": {
-        "preview": "Hai phút trên Trustpilot, dù bạn nghĩ gì",
-        "heading": "{brand} dùng có ổn với bạn không?",
-        "headingNamed": "{firstName}, {brand} dùng có ổn với bạn không?",
-        "body": "Dù bạn nghĩ gì, một đánh giá trên Trustpilot cho các nhóm sau biết điều cần mong đợi, và cho chúng tôi biết cần sửa gì. Chỉ mất hai phút.",
-        "button": "Viết đánh giá",
-        "footnote": "Chỉ mất hai phút, và chúng tôi đọc mọi đánh giá."
+        "subject": "Nhờ bạn một chút",
+        "intro": "Mình là Théo, đồng sáng lập {brand}. Mình thấy dạo này bạn dùng {brand} rất nhiều, cảm ơn bạn.",
+        "ask": "Bạn có thể dành hai phút để lại cho bọn mình một đánh giá chân thật trên Trustpilot, dù tốt hay xấu không? Bọn mình là một nhóm nhỏ, và điều đó sẽ giúp ích rất nhiều: {url}",
+        "reply": "Bạn cũng có thể trả lời thẳng email này, mình đọc hết."
     },
     "moreTimeLight": {
         "preview": "Thêm {count} ngày dùng thử miễn phí dành cho bạn",

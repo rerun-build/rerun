@@ -86,7 +86,6 @@
         "usageDrop": "Co tento měsíc zvládli tvoji kolegové v {brand}",
         "agencyWhiteLabelIntro": "Představujeme {brand} White Label: prodávej AI agenty svým klientům",
         "agencyWhiteLabelCancelled": "Než odejdeš: nehodil by se ti {brand} White Label?",
-        "trustpilotInvite": "Tvoje zpětná vazba na {brand} by nám moc pomohla",
         "connectToolAny": "Připoj LinkedIn a WhatsApp k {brand}, ať v nich můžou tvoji kolegové pracovat",
         "moreTimeLight": "Málo času? Zkoušej dál, dny navíc: {count}",
         "organizationTeamInvite": "{inviter} tě zve do týmu {organization}",
@@ -579,12 +578,10 @@
         "footnote": "Chceš to nejdřív probrat? <call>Domluv si hovor</call>, není to povinné."
     },
     "trustpilotInvite": {
-        "preview": "Dvě minuty na Trustpilot, ať si o tom myslíš cokoli",
-        "heading": "Jak ti {brand} funguje?",
-        "headingNamed": "{firstName}, jak ti {brand} funguje?",
-        "body": "Ať si o tom myslíš cokoli, recenze na Trustpilot napoví dalším týmům, co čekat, a nám, co opravit. Zabere to dvě minuty.",
-        "button": "Napsat recenzi",
-        "footnote": "Zabere to dvě minuty a čteme každou recenzi."
+        "subject": "Malá prosba",
+        "intro": "Tady Théo, spoluzakladatel {brand}. Všiml jsem si, že {brand} poslední dobou hodně používáš, díky za to.",
+        "ask": "Našly by se u tebe dvě minuty na upřímnou recenzi na Trustpilotu, ať dobrou, nebo špatnou? Jsme malý tým a moc by nám to pomohlo: {url}",
+        "reply": "Můžeš taky prostě odpovědět na tento e-mail, čtu všechno."
     },
     "moreTimeLight": {
         "preview": "Dny zdarma navíc pro tebe: {count}",

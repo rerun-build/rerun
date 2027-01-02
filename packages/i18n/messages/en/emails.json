@@ -22,6 +22,7 @@
         "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\".",
         "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'.",
         "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app.",
+        "trustpilotInvite": "A plain-text email from Théo, co-founder, to a customer who uses the product most days. Written in his own voice, like founderNote: in French it uses \"tu\" on purpose. Keep it short and personal. \"Good or bad\" stays: the review is asked for whatever the person thinks, and nothing may suggest a positive one.",
         "subjects.connectToolAny": "Subject of the \"connect a tool\" email when the person ticked no tool at sign-up: it names LinkedIn and WhatsApp.",
         "agencyWhiteLabel.button": "\"White Label\" is the product name, kept in English.",
         "moreTimeLight.body": "Sent on the last day of a trial to someone who launched a coworker but came back only once or twice. Signed by the team (\"we\"), not by a person.",
@@ -118,7 +119,6 @@
         "usageDrop": "What your {brand} coworkers did this month",
         "agencyWhiteLabelIntro": "Meet {brand} White Label: sell AI agents to your clients",
         "agencyWhiteLabelCancelled": "Before you go: could {brand} White Label be a fit?",
-        "trustpilotInvite": "Your feedback on {brand} would help us a ton",
         "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them",
         "moreTimeLight": "Need more time? Take {count} more days of trial",
         "organizationTeamInvite": "{inviter} invited you to the {organization} team",
@@ -611,12 +611,10 @@
         "footnote": "Want to talk it through first? <call>Book a call</call>, it is optional."
     },
     "trustpilotInvite": {
-        "preview": "Two minutes on Trustpilot, whatever you think of it",
-        "heading": "How is {brand} working for you?",
-        "headingNamed": "{firstName}, how is {brand} working for you?",
-        "body": "Whatever you think of it, a review on Trustpilot tells the next teams what to expect, and tells us what to fix. It takes two minutes.",
-        "button": "Write a review",
-        "footnote": "It takes two minutes, and we read every review."
+        "subject": "A quick favor",
+        "intro": "Théo here, co-founder of {brand}. I saw you've been using {brand} a lot lately, thank you for that.",
+        "ask": "Could you take two minutes to leave us an honest review on Trustpilot, good or bad? We're a small team, and it would help us a ton: {url}",
+        "reply": "You can also just reply to this email, I read everything."
     },
     "moreTimeLight": {
         "preview": "{count} more days of free trial for you",

@@ -12,7 +12,7 @@ const DAY = 24 * HOUR
 const at = (offsetMs: number) => new Date(NOW.getTime() + offsetMs).toISOString()
 
 type Row = Record<string, unknown>
-type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives' | 'user_presence' | 'user_active_days' | 'app_build_days' | 'organization_checkout_starts', Row[]>>
+type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives' | 'user_presence' | 'user_active_days' | 'app_build_days' | 'organization_checkout_starts' | 'invitation_redemptions', Row[]>>
 
 function compare(value: unknown, bound: unknown, test: (a: string | number, b: string | number) => boolean) {
     return value !== null && value !== undefined && test(value as string | number, bound as string | number)
@@ -304,6 +304,24 @@ describe('loadLifecycleContext', () => {
         expect(snapshots).toHaveLength(1)
         // Signed up in February and never seen in the app since: the payment is what makes them active.
         expect(snapshots[0]).toMatchObject({ userId: 'agency', lastActiveAt: new Date(at(-2 * HOUR)), organizationCheckout: { startedAt: new Date(at(-2 * HOUR)), name: 'Studio Nova', workspaces: 10 } })
+    })
+
+    it('finds every lifetime deal two weeks in, past two hundred of them in the week', async () => {
+        const ids = Array.from({ length: 250 }, (_, index) => index + 1)
+        const db = database({
+            workspaces: [...ids, 900, 901].map(id => workspace(id, { plan: 'lifetime', first_paid_at: null })),
+            users: [...ids, 900, 901].map(id => user(`u${id}`, id)),
+            workspace_members: [...ids, 900, 901].map(id => member(id, `u${id}`, '2026-02-01T00:00:00.000Z')),
+            invitation_redemptions: [
+                ...ids.map(id => ({ workspace_id: id, redeemed_at: at(-20 * DAY + id * 30 * 60_000) })),
+                { workspace_id: 900, redeemed_at: at(-13 * DAY) },
+                { workspace_id: 901, redeemed_at: at(-22 * DAY) },
+            ],
+        })
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(snapshots.map(snapshot => snapshot.workspaceId).sort((a, b) => a - b)).toEqual(ids)
     })
 
     it('narrows the sweep to the users asked for', async () => {

@@ -14,7 +14,18 @@ import type { LifecycleSequenceKey } from './sequences'
 import { LIFECYCLE_SEQUENCES } from './sequences'
 import { recordLifecycleEmail } from './store'
 
-const { BANNER } = vi.hoisted(() => ({ BANNER: 'https://app.rerun.build/og/board?sig=banner' }))
+const { BANNER, founder } = vi.hoisted(() => ({
+    BANNER: 'https://app.rerun.build/og/board?sig=banner',
+    founder: { sender: null as { address: string; names: { en: string } } | null },
+}))
+const FOUNDER = { address: 'theo@mail.test', names: { en: 'Théo' } }
+
+vi.mock('@rerun/cloud/senders', async importOriginal => ({
+    ...(await importOriginal<typeof import('@rerun/cloud/senders')>()),
+    get FOUNDER_SENDER() {
+        return founder.sender
+    },
+}))
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn().mockResolvedValue(undefined), deterministicUuid: (seed: string) => `uuid:${seed}` }))
@@ -155,6 +166,7 @@ describe('deliverLifecycleEmail', () => {
         vi.mocked(loadRecipient).mockResolvedValue({ email: 'ada@example.com', firstName: 'Ada' })
         vi.mocked(recordLifecycleEmail).mockResolvedValue('recorded')
         for (const send of SEND_FNS) send.mockResolvedValue({ ok: true, id: 'email_1' })
+        founder.sender = FOUNDER
     })
     afterEach(() => vi.unstubAllEnvs())
 
@@ -230,6 +242,13 @@ describe('deliverLifecycleEmail', () => {
     it('asks for the review on Trustpilot, with nothing in exchange, once a routine worked and nothing broke', async () => {
         await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: true })
         expect(emails.sendTrustpilotInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@example.com' }), { firstName: 'Ada', reviewUrl: 'https://www.trustpilot.com/evaluate/rerun.build' })
+    })
+
+    it('asks for no review where no founder writes', async () => {
+        founder.sender = null
+
+        await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'no founder writes here' })
+        expect(emails.sendTrustpilotInviteEmail).not.toHaveBeenCalled()
     })
 
     it('leaves out a workspace whose routines did not work lately, or whose coworker broke this week', async () => {

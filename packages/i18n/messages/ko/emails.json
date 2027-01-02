@@ -86,7 +86,6 @@
         "usageDrop": "이번 달 {brand} 동료가 한 일",
         "agencyWhiteLabelIntro": "{brand} White Label 소개: 고객에게 AI 에이전트를 판매하세요",
         "agencyWhiteLabelCancelled": "떠나시기 전에: {brand} White Label, 맞을까요?",
-        "trustpilotInvite": "{brand}에 대한 의견을 들려 주세요, 큰 도움이 돼요",
         "connectToolAny": "LinkedIn과 WhatsApp을 {brand}에 연결해 동료가 그 안에서 일하게 하세요",
         "moreTimeLight": "시간이 더 필요하세요? 체험 {count}일을 더 받으세요",
         "organizationTeamInvite": "{inviter} 님이 {organization} 팀에 초대했어요",
@@ -579,12 +578,10 @@
         "footnote": "먼저 이야기해 보고 싶으신가요? <call>통화 예약하기</call>, 선택 사항이에요."
     },
     "trustpilotInvite": {
-        "preview": "어떻게 생각하시든, Trustpilot에서 2분만",
-        "heading": "{brand}, 어떻게 쓰고 계세요?",
-        "headingNamed": "{firstName}님, {brand}, 어떠세요?",
-        "body": "어떻게 생각하시든, Trustpilot 후기는 다음 팀에게 무엇을 기대할지, 저희에게는 무엇을 고쳐야 할지 알려 줘요. 2분이면 돼요.",
-        "button": "후기 쓰기",
-        "footnote": "2분이면 되고, 모든 후기를 읽어요."
+        "subject": "작은 부탁이 있어요",
+        "intro": "{brand} 공동 창업자 Théo예요. 요즘 {brand}를 많이 사용해 주시는 걸 봤어요. 정말 고마워요.",
+        "ask": "2분만 내서 Trustpilot에 좋든 나쁘든 솔직한 후기를 남겨 주실 수 있을까요? 저희는 작은 팀이라 정말 큰 도움이 돼요: {url}",
+        "reply": "이 메일에 바로 답장해 주셔도 돼요. 하나도 빠짐없이 읽어요."
     },
     "moreTimeLight": {
         "preview": "체험 {count}일을 무료로 더 드려요",

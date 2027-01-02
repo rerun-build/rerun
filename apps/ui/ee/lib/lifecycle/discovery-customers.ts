@@ -18,9 +18,7 @@ import {
     LIFECYCLE_SEQUENCES,
     REFERRAL_INVITE_AFTER_MS,
     SWITCH_TO_YEARLY_AFTER_MS,
-    TRUSTPILOT_AFTER_SECOND_PAYMENT_MS,
-    TRUSTPILOT_LIFETIME_AFTER_MS,
-    TRUSTPILOT_YEARLY_AFTER_MS,
+    TRUSTPILOT_AFTER_MS,
     USAGE_DROP_PAYING_FOR_MS,
     USAGE_REVIEW_MONTHS,
 } from './sequences'
@@ -47,6 +45,22 @@ async function findFirstPaidWithin(supabase: Client, now: Date, windows: readonl
         for (const row of data) if (row.first_paid_at && Date.parse(row.first_paid_at) <= latest) found.add(row.id)
     }
     return found
+}
+
+// When the review is asked for, and the last moment it still is.
+const TRUSTPILOT_WINDOW: Window = { fromMs: TRUSTPILOT_AFTER_MS, toMs: TRUSTPILOT_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs }
+
+// Every lifetime deal redeemed inside this window, however many: a week can bring in more of them than
+// CANDIDATE_LIMIT, and read oldest first the newest would hear a day or more late.
+async function findAllRedeemedWithin(supabase: Client, now: Date, window: Window): Promise<Set<number>> {
+    const data = rowsOrThrow('invitation_redemptions', await selectAll(
+        supabase,
+        'invitation_redemptions',
+        ['workspace_id'] as const,
+        { redeemed_at: { gte: new Date(now.getTime() - window.toMs).toISOString(), lte: new Date(now.getTime() - window.fromMs).toISOString() } },
+        { column: 'redeemed_at', ascending: true },
+    ))
+    return new Set(data.map(row => row.workspace_id))
 }
 
 // The lifetime deals redeemed inside one of these windows, each `[from, to)` ago.
@@ -163,21 +177,20 @@ export function planIntervalOf(workspace: WorkspaceRow | undefined): LifecycleSn
 
 // Every customer the plan emails could reach on this sweep.
 export async function findCustomerCandidates(supabase: Client, now: Date): Promise<{ workspaceIds: Set<number>; userIds: Set<string> }> {
-    const [paying, lifetime, subscribers, signups, cancelling] = await Promise.all([
+    const [paying, lifetime, lifetimeToAsk, subscribers, signups, cancelling] = await Promise.all([
         findFirstPaidWithin(supabase, now, [
             { fromMs: SWITCH_TO_YEARLY_AFTER_MS, toMs: SWITCH_TO_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.switch_to_yearly.maxAgeMs },
             { fromMs: REFERRAL_INVITE_AFTER_MS, toMs: REFERRAL_INVITE_AFTER_MS + LIFECYCLE_SEQUENCES.referral_invite.maxAgeMs },
             ...USAGE_REVIEW_WINDOWS,
-            // The renewal a month in, of any length, and the yearly plan's month.
-            { fromMs: 28 * DAY_MS + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS, toMs: 31 * DAY_MS + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs },
-            { fromMs: TRUSTPILOT_YEARLY_AFTER_MS, toMs: TRUSTPILOT_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs },
+            TRUSTPILOT_WINDOW,
         ]),
-        findRedeemedWithin(supabase, now, [...USAGE_REVIEW_WINDOWS, { fromMs: TRUSTPILOT_LIFETIME_AFTER_MS, toMs: TRUSTPILOT_LIFETIME_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs }]),
+        findRedeemedWithin(supabase, now, USAGE_REVIEW_WINDOWS),
+        findAllRedeemedWithin(supabase, now, TRUSTPILOT_WINDOW),
         findSubscribersOfAMonth(supabase, now),
         findSignedUpWithin(supabase, now, [
             { fromMs: AGENCY_WHITE_LABEL_AFTER_MS, toMs: AGENCY_WHITE_LABEL_AFTER_MS + LIFECYCLE_SEQUENCES.agency_white_label.maxAgeMs },
         ]),
         findCancelRequested(supabase, now),
     ])
-    return { workspaceIds: new Set([...paying, ...lifetime, ...subscribers, ...cancelling]), userIds: signups }
+    return { workspaceIds: new Set([...paying, ...lifetime, ...lifetimeToAsk, ...subscribers, ...cancelling]), userIds: signups }
 }
