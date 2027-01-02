@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { deletedAccountEmailFor } from './auth/placeholder-email'
 import { openCrisp, resetCrisp, sendToCrisp, SUPPORT_REOPEN_KEY } from './crisp'
 
-function stubCrisp(extra: Record<string, unknown> = {}) {
+function stubCrisp(extra: Record<string, unknown> = {}, title = 'Dashboard') {
     const pushed: unknown[][] = []
+    vi.stubGlobal('document', { title })
     vi.stubGlobal('window', { $crisp: { push: (command: unknown[]) => pushed.push(command) }, ...extra })
     return pushed
 }
@@ -66,6 +67,19 @@ describe('crisp reset', () => {
         resetCrisp()
         expect((window as { CRISP_TOKEN_ID?: string | null }).CRISP_TOKEN_ID).toBeNull()
         expect(pushed).toEqual([['do', 'session:reset']])
+    })
+
+    it('takes the unread count of the account that leaves off the title, and nothing else (RER-2163)', () => {
+        for (const [title, left] of [
+            ['💬2 - Dashboard', 'Dashboard'],
+            ['💬2 - (3) Dashboard', '(3) Dashboard'],
+            ['(3) Dashboard', '(3) Dashboard'],
+        ]) {
+            const pushed = stubCrisp({}, title)
+            resetCrisp()
+            expect(document.title).toBe(left)
+            expect(pushed).toEqual([['do', 'session:reset']])
+        }
     })
 
     it('does nothing where the widget never loaded', () => {

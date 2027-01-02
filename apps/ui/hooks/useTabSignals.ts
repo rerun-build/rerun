@@ -5,7 +5,8 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { appIconUrl } from '@/lib/brand/icons'
 import { desktopShell } from '@/lib/desktop-shell/client'
 
-const COUNT_PREFIX = /^\(\d+\+?\)\s/
+// The support chat writes its own unread count, « 💬2 - », in front of the same title.
+const COUNT_PREFIX = /^(?:💬\d+ - |\(\d+\+?\)\s)+/
 const FAVICON_SIZE = 64
 const ORIGINAL_HREF = 'data-original-href'
 
