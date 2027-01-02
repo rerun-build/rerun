@@ -1,10 +1,10 @@
-import { asksForSudo, decodeCommandForScan, shellOfComputer, type RemoteComputerView } from '@rerun/contracts'
+import { asksForSudo, decodeCommandForScan, REMOTE_PROTOCOL_ADMIN_SYNC, shellOfComputer, type RemoteComputerView } from '@rerun/contracts'
 
 // What a coworker never runs on a person's computer, whatever the card says: raising its own
 // privileges, and the few commands that wipe a disk or stop the machine. A yes on a card cannot lift
 // these; the person runs them themselves if they mean it. The one exception is sudo on a computer whose
-// owner switched on Admin commands in the desktop app (the `admin` capability): it then goes to the
-// card like any command that hides what it runs.
+// owner switched on Admin commands (the `admin` capability): it then goes to the card like any command
+// that hides what it runs. Where they can switch it on from elsewhere, the card asks them to.
 
 const ELEVATION: RegExp[] = [/(?:^|[\s;&|(`$])doas\b/i, /(?:^|[\s;&|(`$])pkexec\b/i, /(?:^|[\s;&|(`$])su(?:\s+-|\s+root\b|\s*$)/i, /\brunas(?:\.exe)?\s/i, /-verb\s+["']?runas\b/i, /\bgsudo\b/i]
 
@@ -87,26 +87,39 @@ export const lendsAdmin = (view: Pick<RemoteComputerView, 'capabilities'>): bool
 // The capability Admin commands came with: a desktop app older than it has no such setting.
 const ADMIN_PROTOCOL = 3
 
+type PolicyView = Pick<RemoteComputerView, 'capabilities' | 'online' | 'facts' | 'protocol'>
+
+const steeredFromElsewhere = (view: PolicyView): boolean => (view.protocol ?? 0) >= REMOTE_PROTOCOL_ADMIN_SYNC && view.facts?.adminSupported === true
+
 // Why this computer takes no sudo now. An offline computer is not told what it offers until it comes
 // back, so it is left to the offline answer rather than said to lack the setting.
-function sudoRefusal(view: Pick<RemoteComputerView, 'capabilities' | 'online' | 'facts' | 'protocol'>): string | null {
+function sudoRefusal(view: PolicyView): string | null {
     if (lendsAdmin(view)) return null
     if (view.facts?.os === 'win') return 'it runs sudo, which Windows does not have'
     if (!view.online) return null
+    if (view.facts?.adminSupported === false) return 'it runs sudo, which this computer cannot lend: it has no sudo, or no keychain to keep its password in'
     const update = view.protocol !== null && view.protocol < ADMIN_PROTOCOL ? ' (update the desktop app on it first)' : ''
-    return `it runs sudo, which this computer allows only once its owner switches on Admin commands in This computer, in the desktop app${update}`
+    const elsewhere = steeredFromElsewhere(view) ? ', or in Computers from another device' : ''
+    return `it runs sudo, which this computer allows only once its owner switches on Admin commands in This computer, in the desktop app${elsewhere}${update}`
+}
+
+// The command as the shell would read it, next to its raw text: a quote, an empty quote, an ANSI-C escape or
+// a comment no longer hides a privilege grab, a wipe or a stop (RER-1785). The decoding only adds detections.
+const readingsOf = (command: string, view: PolicyView): string[] => [command, decodeCommandForScan(command, shellOfComputer(view.facts?.shell))]
+
+// A command that Admin commands alone holds back, on a computer whose owner can switch them on from
+// wherever they are: it goes to a card that asks them to, rather than being refused.
+export function waitsForAdmin(command: string, view: PolicyView): boolean {
+    if (!view.online || lendsAdmin(view) || view.facts?.os === 'win' || !steeredFromElsewhere(view)) return false
+    return readingsOf(command, view).some(asksForSudo) && refusedCommand(command, { ...view, capabilities: [...view.capabilities, 'admin'] }) === null
 }
 
 // Null when the command may go to the card; else why it never runs.
-export function refusedCommand(command: string, view: Pick<RemoteComputerView, 'capabilities' | 'online' | 'facts' | 'protocol'>): string | null {
-    // Read both the raw text and what the shell would run: a quote, an empty quote, an ANSI-C escape or
-    // a comment no longer hides a privilege grab, a wipe or a stop (RER-1785). The decoding only adds
-    // detections; the raw text still catches everything it caught before.
-    const texts = [command, decodeCommandForScan(command, shellOfComputer(view.facts?.shell))]
+export function refusedCommand(command: string, view: PolicyView): string | null {
+    const texts = readingsOf(command, view)
     const matches = (patterns: Array<{ test: (command: string) => boolean }>): boolean => patterns.some(pattern => texts.some(text => pattern.test(text)))
     if (matches(ELEVATION)) return 'it asks for administrator rights (runas, UAC, su, doas), which a coworker never takes on a computer'
-    const sudo = texts.some(asksForSudo) ? sudoRefusal(view) : null
-    if (sudo) return sudo
+    // Before sudo: no one is sent to switch on Admin commands for what they would not lift.
     if (texts.some(wipesWholeTree) || matches(DESTRUCTIVE)) return 'it can wipe a disk or stop the computer'
-    return null
+    return texts.some(asksForSudo) ? sudoRefusal(view) : null
 }

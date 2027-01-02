@@ -399,6 +399,13 @@ computer it does not know.
 
 Takes one kept MCP launch off, by its `id`, the same way.
 
+### `POST /remote/computers/:id/admin/sync`
+
+The owner of the computer turned Admin commands on or off from another device: the computer is told to read
+the change on the hub, with the token of its own link, and answers `{ "on": true }` once they are on for this
+workspace. The engine carries no order of its own. `409` for a computer that is offline or too old (protocol 5
+or less): it reads the change when it connects, and again before it runs sudo.
+
 ### `DELETE /remote/computers/:id`
 
 Unlinks the computer: its socket closes with code `4005`, which tells the app not to reconnect.
@@ -413,9 +420,11 @@ capabilities, facts), the engine answers `welcome` with the highest version both
 `req` frames the computer answers with `res`, while the computer sends `event` frames (`job.finished`,
 acknowledged with `ack`, and `status` when the person pauses it or switches a capability on or off).
 A capability newer than version 1 comes in a `status` event once the welcome names its version:
-`mcp` from version 2, `admin` from version 3, `apps` from version 4 (the Mac apps the owner switched on, listed in the `apps` field of the `status` event, reached with `apps.call`). `admin`: the owner switched on Admin commands on the computer,
-its sudo password kept in that computer's keychain, never sent to the engine). Both ends ping every 25 s; two
-missed pings close the socket. Close codes: `4001` no hello, `4002` bad hello, `4003` no common
+`mcp` from version 2, `admin` from version 3, `apps` from version 4 (the Mac apps the owner switched on, listed
+in the `apps` field of the `status` event, reached with `apps.call`). `admin`: the owner switched on Admin
+commands, on the computer itself or for this workspace from another device (`admin.sync`, version 6), its sudo
+password kept in that computer's keychain, never sent to the engine. Both ends ping every 25 s; two missed pings
+close the socket. Close codes: `4001` no hello, `4002` bad hello, `4003` no common
 protocol, `4004` replaced by a newer connection of the same computer, `4005` unlinked, `4006` unresponsive.
 
 ### The coworker's tools
@@ -435,8 +444,10 @@ only once a yes in the conversation covers it, exactly as written and in the fol
 the cards that run raises, until the person's next free message. Privilege raising (`runas`,
 UAC, `su`, `doas`, `pkexec`) and the commands that wipe a disk or stop the machine never run, approved
 or not. `sudo` runs only on a computer that offers the `admin` capability, under the same rules as any
-command that hides what it runs (a card each time, none on `full`); elsewhere it is refused with where
-to switch it on. The reply the
+command that hides what it runs (a card each time, none on `full`). On an online Mac or Linux computer that
+speaks version 6 and can lend sudo (`adminSupported` in its facts), it goes to a card marked `card.admin`, which the person who linked the computer answers by
+turning Admin commands on; the yes alone runs nothing while they stay off, and the same command is not asked
+twice. Elsewhere it is refused with where to switch it on. The reply the
 card sends is `Computer access: **APPROVED** — #studio-pc` (or `DECLINED`), read by
 `parseComputerAccessDecision` of `@rerun/contracts`. The card's own result carries
 `card: { computerId, always }`, the program "Always allow" would keep. A computer whose `unattended`

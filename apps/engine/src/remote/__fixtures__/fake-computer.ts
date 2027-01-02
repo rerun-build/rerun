@@ -38,6 +38,7 @@ export const FAKE_FACTS: RemoteFacts = {
     homeDir: '/Users/claire',
     workDir: '/Users/claire/Rerun',
     software: ['ffmpeg', 'python3'],
+    adminSupported: true,
 }
 
 export type FakeComputer = {

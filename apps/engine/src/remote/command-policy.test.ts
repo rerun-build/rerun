@@ -2,12 +2,13 @@ import type { RemoteFacts } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { samplesOf } from '../../../../packages/contracts/test/samples.js'
 import { LINEAR_BUDGET_MS, elapsedWarmMs } from '../../../../packages/contracts/test/time-budget.js'
-import { refusedCommand as refusedOn } from './command-policy.js'
+import { refusedCommand as refusedOn, waitsForAdmin } from './command-policy.js'
 
 const plain = { capabilities: ['shell' as const], online: true, facts: null, protocol: 3 }
 const lendsAdmin = { ...plain, capabilities: ['shell' as const, 'admin' as const] }
 const refusedCommand = (command: string) => refusedOn(command, plain)
 const windows = { os: 'win' } as unknown as RemoteFacts
+const mac = { os: 'mac', adminSupported: true } as unknown as RemoteFacts
 
 describe('refusedCommand', () => {
     it.each([
@@ -119,5 +120,32 @@ describe('refusedCommand on Remove-Item', () => {
         for (const command of [`${'remove-item -recurse '.repeat(5_000)}x`, `${'Remove-Item a'.repeat(8_000)}`, `${'remove-item -recurse a;'.repeat(5_000)}`]) {
             expect(elapsedWarmMs(() => refusedCommand(command), () => refusedCommand('Remove-Item -Recurse .\\cache'))).toBeLessThan(LINEAR_BUDGET_MS)
         }
+    })
+})
+
+describe('waitsForAdmin', () => {
+    const steered = { ...plain, protocol: 6, facts: mac }
+
+    it('holds for a command that only Admin commands keep back, where their owner can turn them on from elsewhere', () => {
+        expect(waitsForAdmin('sudo softwareupdate -ia', steered)).toBe(true)
+        expect(waitsForAdmin('s"udo" softwareupdate -ia', steered)).toBe(true)
+        expect(waitsForAdmin('softwareupdate -l', steered)).toBe(false)
+    })
+
+    it('leaves the rest to the refusal: an older app, Windows, offline, and what no yes can lift', () => {
+        expect(waitsForAdmin('sudo ls', { ...steered, protocol: 5 })).toBe(false)
+        expect(waitsForAdmin('sudo ls', { ...steered, facts: windows })).toBe(false)
+        expect(waitsForAdmin('sudo ls', { ...steered, online: false })).toBe(false)
+        expect(waitsForAdmin('sudo ls', { ...steered, capabilities: ['shell', 'admin'] })).toBe(false)
+        for (const command of ['sudo reboot', 'sudo su -', 'sudo mkfs.ext4 /dev/sda1']) expect(waitsForAdmin(command, steered)).toBe(false)
+    })
+
+    it('leaves to the refusal a computer that cannot lend sudo, and sends no one to a setting it lacks', () => {
+        for (const facts of [{ ...mac, adminSupported: false }, { ...mac, adminSupported: undefined }, null]) expect(waitsForAdmin('sudo ls', { ...steered, facts })).toBe(false)
+        expect(refusedOn('sudo ls', { ...steered, facts: { ...mac, adminSupported: false } })).toBe('it runs sudo, which this computer cannot lend: it has no sudo, or no keychain to keep its password in')
+    })
+
+    it('names both places where a command that never gets a card is refused', () => {
+        expect(refusedOn('sudo ls', steered)).toContain('in This computer, in the desktop app, or in Computers from another device')
     })
 })
