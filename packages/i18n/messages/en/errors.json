@@ -106,7 +106,8 @@
         "azureAdminConsent": "{url} is a Microsoft link the person sends to their IT admin. Keep it as it is.",
         "azureForbidden": "Contributor is the name of an Azure role, as Microsoft writes it.",
         "kimiNeedsUpdate": "Kimi Code is the name of Moonshot AI's paid coding plan for its Kimi models, a product name. The machine is the workspace's server.",
-        "kimiSignInOnly": "Kimi Code is the name of Moonshot AI's paid coding plan, a product name. Kimi is Moonshot AI's product name."
+        "kimiSignInOnly": "Kimi Code is the name of Moonshot AI's paid coding plan, a product name. Kimi is Moonshot AI's product name.",
+        "computerAdminNotReady": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -685,6 +686,8 @@
     "computersEngineUnreachable": "The workspace's machine is not answering. Try again in a moment.",
     "computersOff": "Computers are not available on this workspace yet.",
     "computersAdminOnly": "Only an admin can change or unlink a computer someone else linked.",
+    "computerAdminOwnerOnly": "Only the person who linked this computer can change its Admin commands.",
+    "computerAdminNotReady": "This computer does not accept it yet. On it, save its password in My account, This computer, Admin commands, and allow your other devices.",
     "inviteSomeoneFirst": "Name at least one email or @domain to invite.",
     "passwordRequiredForLink": "Give a password for a password-protected link.",
     "publishedLinkGone": "This link no longer exists",

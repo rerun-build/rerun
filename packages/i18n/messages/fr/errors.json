@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "La machine du workspace ne répond pas. Réessayez dans un moment.",
     "computersOff": "Les ordinateurs ne sont pas encore disponibles dans ce workspace.",
     "computersAdminOnly": "Seul un admin peut modifier ou délier un ordinateur lié par quelqu'un d'autre.",
+    "computerAdminOwnerOnly": "Seule la personne qui a relié cet ordinateur peut modifier ses commandes admin.",
+    "computerAdminNotReady": "Cet ordinateur ne l’accepte pas encore. Sur celui-ci, enregistrez son mot de passe dans « Mon compte », « Cet ordinateur », « Commandes admin », et autorisez vos autres appareils.",
     "inviteSomeoneFirst": "Indiquez au moins une adresse email ou un @domaine à inviter.",
     "passwordRequiredForLink": "Donnez un mot de passe pour un lien protégé par mot de passe.",
     "publishedLinkGone": "Ce lien n'existe plus",

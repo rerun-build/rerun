@@ -21705,6 +21705,40 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
+                                        "admin": {
+                                            "properties": {
+                                                "mine": {
+                                                    "type": "boolean"
+                                                },
+                                                "on": {
+                                                    "type": "boolean"
+                                                },
+                                                "ownerName": {
+                                                    "type": "string"
+                                                },
+                                                "pending": {
+                                                    "type": "boolean"
+                                                },
+                                                "ready": {
+                                                    "type": "boolean"
+                                                },
+                                                "until": {
+                                                    "format": "date-time",
+                                                    "nullable": true,
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "on",
+                                                "until",
+                                                "mine",
+                                                "ready",
+                                                "pending",
+                                                "ownerName"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "canManage": {
                                             "type": "boolean"
                                         },
@@ -21872,6 +21906,40 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
+                                        "admin": {
+                                            "properties": {
+                                                "mine": {
+                                                    "type": "boolean"
+                                                },
+                                                "on": {
+                                                    "type": "boolean"
+                                                },
+                                                "ownerName": {
+                                                    "type": "string"
+                                                },
+                                                "pending": {
+                                                    "type": "boolean"
+                                                },
+                                                "ready": {
+                                                    "type": "boolean"
+                                                },
+                                                "until": {
+                                                    "format": "date-time",
+                                                    "nullable": true,
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "on",
+                                                "until",
+                                                "mine",
+                                                "ready",
+                                                "pending",
+                                                "ownerName"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "canManage": {
                                             "type": "boolean"
                                         },
@@ -21967,6 +22035,99 @@
                     }
                 },
                 "x-mobile-api": "updateComputerApprovals"
+            }
+        },
+        "/api/v1/computers/{id}/admin": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "on": {
+                                        "type": "boolean"
+                                    },
+                                    "until": {
+                                        "format": "date-time",
+                                        "nullable": true,
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "on",
+                                    "until"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "mine": {
+                                            "type": "boolean"
+                                        },
+                                        "on": {
+                                            "type": "boolean"
+                                        },
+                                        "ownerName": {
+                                            "type": "string"
+                                        },
+                                        "pending": {
+                                            "type": "boolean"
+                                        },
+                                        "ready": {
+                                            "type": "boolean"
+                                        },
+                                        "until": {
+                                            "format": "date-time",
+                                            "nullable": true,
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "on",
+                                        "until",
+                                        "mine",
+                                        "ready",
+                                        "pending",
+                                        "ownerName"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setComputerAdmin"
             }
         },
         "/api/v1/computers/{id}/rules": {

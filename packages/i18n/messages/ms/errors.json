@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Mesin ruang kerja tidak menjawab. Cuba lagi sebentar lagi.",
     "computersOff": "Komputer belum tersedia pada ruang kerja ini.",
     "computersAdminOnly": "Hanya pentadbir boleh mengubah atau menyahpaut komputer yang dipaut orang lain.",
+    "computerAdminOwnerOnly": "Hanya orang yang memautkan komputer ini boleh menukar Arahan pentadbirnya.",
+    "computerAdminNotReady": "Komputer ini belum menerimanya. Pada komputer itu, simpan kata laluannya dalam “Akaun saya”, “Komputer ini”, “Arahan pentadbir” dan benarkan peranti lain anda.",
     "inviteSomeoneFirst": "Jemput sekurang-kurangnya satu e-mel/@domain.",
     "passwordRequiredForLink": "Beri kata laluan untuk pautan berkata laluan.",
     "publishedLinkGone": "Pautan ini tidak lagi wujud",

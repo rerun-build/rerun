@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "工作區的機器沒有回應。請稍後再試。",
     "computersOff": "此工作區尚未開放電腦功能。",
     "computersAdminOnly": "只有管理員可以變更或解除他人連結的電腦。",
+    "computerAdminOwnerOnly": "只有連結這台電腦的人可以變更它的管理員指令。",
+    "computerAdminNotReady": "這台電腦尚未接受這項變更。請在該電腦的「我的帳號」、「這台電腦」、「管理員指令」中儲存密碼，並開啟「從我的其他裝置開啟」。",
     "inviteSomeoneFirst": "請至少輸入一個要邀請的電子郵件或 @網域。",
     "passwordRequiredForLink": "受密碼保護的連結需要設定密碼。",
     "publishedLinkGone": "此連結已不存在",

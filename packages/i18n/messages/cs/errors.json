@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Stroj pracovního prostoru neodpovídá. Zkus to za chvíli znovu.",
     "computersOff": "Počítače v tomto pracovním prostoru zatím nejsou dostupné.",
     "computersAdminOnly": "Počítač propojený někým jiným může změnit nebo odpojit jen správce.",
+    "computerAdminOwnerOnly": "Příkazy správce na tomto počítači může měnit jen osoba, která ho připojila.",
+    "computerAdminNotReady": "Tento počítač to zatím nepřijímá. Ulož na něm jeho heslo v části „Můj účet“, „Tento počítač“, „Příkazy správce“ a povol svá další zařízení.",
     "inviteSomeoneFirst": "Uveď aspoň jeden e-mail nebo @doménu k pozvání.",
     "passwordRequiredForLink": "Zadej heslo pro odkaz chráněný heslem.",
     "publishedLinkGone": "Tento odkaz už neexistuje",

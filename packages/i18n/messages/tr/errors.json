@@ -576,6 +576,8 @@
     "computersEngineUnreachable": "Çalışma alanının makinesi yanıt vermiyor. Birazdan tekrar deneyin.",
     "computersOff": "Bilgisayarlar bu çalışma alanında henüz kullanılamıyor.",
     "computersAdminOnly": "Başka birinin bağladığı bir bilgisayarı yalnızca bir yönetici değiştirebilir veya bağlantısını kaldırabilir.",
+    "computerAdminOwnerOnly": "Yönetici komutlarını yalnızca bu bilgisayarı bağlayan kişi değiştirebilir.",
+    "computerAdminNotReady": "Bu bilgisayar bunu henüz kabul etmiyor. O bilgisayarda “Hesabım”, “Bu bilgisayar”, “Yönetici komutları” bölümünde parolasını kaydedin ve “Diğer cihazlarımdan açma” seçeneğini etkinleştirin.",
     "inviteSomeoneFirst": "Davet etmek için en az bir e-posta veya @alan adı girin.",
     "passwordRequiredForLink": "Şifre korumalı bir bağlantı için bir şifre girin.",
     "publishedLinkGone": "Bu bağlantı artık mevcut değil",

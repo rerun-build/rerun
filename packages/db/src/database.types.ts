@@ -3837,6 +3837,12 @@ export type Database = {
       }
       remote_computers: {
         Row: {
+          admin_applied: number
+          admin_change: number
+          admin_changed_at: string | null
+          admin_on: boolean
+          admin_ready: boolean | null
+          admin_until: string | null
           app_version: string
           arch: string
           created_at: string
@@ -3853,6 +3859,12 @@ export type Database = {
           workspace_id: number
         }
         Insert: {
+          admin_applied?: number
+          admin_change?: number
+          admin_changed_at?: string | null
+          admin_on?: boolean
+          admin_ready?: boolean | null
+          admin_until?: string | null
           app_version?: string
           arch?: string
           created_at?: string
@@ -3869,6 +3881,12 @@ export type Database = {
           workspace_id: number
         }
         Update: {
+          admin_applied?: number
+          admin_change?: number
+          admin_changed_at?: string | null
+          admin_on?: boolean
+          admin_ready?: boolean | null
+          admin_until?: string | null
           app_version?: string
           arch?: string
           created_at?: string

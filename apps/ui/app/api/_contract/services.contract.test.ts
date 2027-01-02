@@ -46,6 +46,7 @@ const remote = vi.hoisted(() => ({
     listRemoteComputers: vi.fn<typeof import('@/lib/engine/remote-client').listRemoteComputers>(),
     upsertRemoteComputer: vi.fn<typeof import('@/lib/engine/remote-client').upsertRemoteComputer>(),
     addRemoteComputerRule: vi.fn<typeof import('@/lib/engine/remote-client').addRemoteComputerRule>(),
+    syncRemoteAdmin: vi.fn<typeof import('@/lib/engine/remote-client').syncRemoteAdmin>(),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
@@ -110,8 +111,8 @@ const agents: (Partial<Row<'agents'>> & { space: Pick<Row<'spaces'>, 'visibility
 ]
 
 const remoteComputers: Rows<'remote_computers'> = [
-    { id: STUDIO_MAC, workspace_id: 7, name: 'Studio Mac', handle: 'studio-mac', os: 'mac', arch: 'arm64', hostname: 'studio.local', app_version: '1.4.0', linked_by: 'user-ada', last_seen_at: '2026-11-19T08:40:00.000Z', revoked_at: null, created_at: '2026-11-03T10:00:00.000Z' },
-    { id: OFFICE_PC, workspace_id: 7, name: 'Office PC', handle: 'office-pc', os: 'win', arch: 'x64', hostname: 'OFFICE-PC', app_version: '1.3.2', linked_by: 'user-ada', last_seen_at: '2026-11-12T17:05:00.000Z', revoked_at: null, created_at: '2026-11-05T14:30:00.000Z' },
+    { id: STUDIO_MAC, workspace_id: 7, name: 'Studio Mac', handle: 'studio-mac', os: 'mac', arch: 'arm64', hostname: 'studio.local', app_version: '1.4.0', linked_by: 'user-ada', last_seen_at: '2026-11-19T08:40:00.000Z', revoked_at: null, created_at: '2026-11-03T10:00:00.000Z', admin_ready: true, admin_on: false, admin_until: null, admin_change: 0, admin_applied: 0, admin_changed_at: null },
+    { id: OFFICE_PC, workspace_id: 7, name: 'Office PC', handle: 'office-pc', os: 'win', arch: 'x64', hostname: 'OFFICE-PC', app_version: '1.3.2', linked_by: 'user-ada', last_seen_at: '2026-11-12T17:05:00.000Z', revoked_at: null, created_at: '2026-11-05T14:30:00.000Z', admin_ready: null, admin_on: false, admin_until: null, admin_change: 0, admin_applied: 0, admin_changed_at: null },
 ]
 
 const parkedMcp: ParkedSignIn = { kind: 'mcp', serverName: 'notion', token: { accessToken: 'ntn_at_9f2c', refreshToken: 'ntn_rt_41ab', expiresAt: 1795000000000 } }
@@ -137,11 +138,13 @@ const pendingGrants = (): Rows<'oauth_pending_grants'> => [
     { jti: 'claim-roma', agent_id: '', workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedRoma, claimHash: ROMA_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
 ]
 
-// A claim spends its row with an update that reads back the rows it changed, as PostgREST answers it.
-const spendingGrants =
+// A claim spends its row, and an order of Admin commands is numbered, with an update that reads back the
+// rows it changed, as PostgREST answers it.
+const readBackUpdates = new Set(['oauth_pending_grants', 'remote_computers'])
+const readingBackUpdates =
     (resolve: SupabaseResolver): SupabaseResolver =>
     (table, calls) =>
-        table === 'oauth_pending_grants' && writeMethodOf(calls) === 'update' ? resolve(table, calls.filter(call => call.method !== 'update')) : resolve(table, calls)
+        readBackUpdates.has(table) && writeMethodOf(calls) === 'update' ? resolve(table, calls.filter(call => call.method !== 'update')) : resolve(table, calls)
 
 const tables = () => ({
     agents,
@@ -195,7 +198,7 @@ const users: Record<string, { id: string; email: string; user_metadata: Record<s
 
 beforeEach(() => {
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'contract-test-secret')
-    const db = fakeSupabase(spendingGrants(tableResolver(tables())))
+    const db = fakeSupabase(readingBackUpdates(tableResolver(tables())))
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: users[id] ?? null } }) } } })
     state.db = db
     state.ctx = contractContext(db)
@@ -212,6 +215,7 @@ beforeEach(() => {
     engine.patchMcpServers.mockResolvedValue(scout)
     engine.supportsRemoteComputers.mockResolvedValue(true)
     remote.listRemoteComputers.mockResolvedValue([studioView, officeView])
+    remote.syncRemoteAdmin.mockResolvedValue(undefined)
     remote.upsertRemoteComputer.mockImplementation(async (_conn, id) => (id === OFFICE_PC ? officeView : studioView))
     remote.addRemoteComputerRule.mockImplementation(async (_conn, _id, rule) => ({ ...studioView, settings: { ...settings, allowedPrograms: rule.kind === 'program' ? [...settings.allowedPrograms, rule.program] : settings.allowedPrograms } }))
 })
@@ -515,7 +519,30 @@ describe('the computers of the workspace', () => {
             canManage: true,
             // The engine keeps its own id of a coworker, the app reads the hub's.
             settings: { mode: 'remember', coworkers: [{ agentId: 'foreman', mode: 'full', expiresAt: '2026-11-26T10:00:00.000Z' }, { agentId: AGENT_ID, mode: 'ask', expiresAt: null }], askAlways: ['git'] },
+            admin: { on: false, until: null, mine: true, ready: true, pending: false, ownerName: 'Ada Lovelace' },
         })
+    })
+
+    it('leaves Admin commands out for a computer that cannot be steered from elsewhere', async () => {
+        const { GET } = await import('@/app/api/v1/computers/[id]/route')
+        const approvals = await expectContract(mobileApi.getComputerApprovals, await callRoute(GET, mobileApi.getComputerApprovals, { params: { id: OFFICE_PC } }))
+        expect(approvals).not.toHaveProperty('admin')
+    })
+
+    it('turns Admin commands on for the person who linked the computer', async () => {
+        const { PUT } = await import('@/app/api/v1/computers/[id]/admin/route')
+        const res = await callRoute(PUT, mobileApi.setComputerAdmin, { params: { id: STUDIO_MAC }, body: { on: true, until: null } })
+        expect(await expectContract(mobileApi.setComputerAdmin, res)).toMatchObject({ mine: true, ready: true, ownerName: 'Ada Lovelace' })
+        expect(remote.syncRemoteAdmin).toHaveBeenCalledWith(expect.objectContaining({ baseUrl: expect.any(String) }), STUDIO_MAC)
+    })
+
+    it('refuses them to an admin who did not link the computer', async () => {
+        const { PUT } = await import('@/app/api/v1/computers/[id]/admin/route')
+        state.ctx = contractContext(state.db as FakeSupabase, { userId: 'user-grace' })
+        const res = await callRoute(PUT, mobileApi.setComputerAdmin, { params: { id: STUDIO_MAC }, body: { on: true, until: null } })
+        expect(res.ok).toBe(false)
+        expect(await res.json()).toMatchObject({ code: 'computerAdminOwnerOnly' })
+        expect(remote.syncRemoteAdmin).not.toHaveBeenCalled()
     })
 
     it('changes the modes of the coworkers and answers what the computer keeps', async () => {
