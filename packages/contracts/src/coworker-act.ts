@@ -1,5 +1,5 @@
 import { hitlKindOf } from './chat-hitl.js'
-import { QUICK_REPLIES_TOOL } from './chat-quick-replies.js'
+import { isUndrawnTool } from './coworker-reactions.js'
 import { chatCardOf, connectCardOf, eventCardOf, meetingNeedsMachineOf, startedMeetingOf } from './chat-tool-cards.js'
 import { argsOf, ranToolName } from './chat-tool-display.js'
 import { isToolPart, stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
@@ -77,7 +77,7 @@ function isStepPart(part: TurnPart, drawnAsCard: (part: TurnPart) => boolean): b
     if (part.type === 'reasoning') return !!part.text?.trim() || part.state === 'streaming'
     if (!isToolPart(part)) return false
     const name = toolNameOf(part)
-    if (name === QUICK_REPLIES_TOOL || (hitlKindOf(name) && part.state !== 'output-error')) return false
+    if (isUndrawnTool(name) || (hitlKindOf(name) && part.state !== 'output-error')) return false
     return !CARDS.some(cardOf => cardOf(part)) && !drawnAsCard(part)
 }
 

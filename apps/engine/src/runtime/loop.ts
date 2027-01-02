@@ -51,6 +51,7 @@ import { settleRun, type Settlement } from './run/settlement.js'
 import type { AttemptState } from './run/state.js'
 import { liveToolCallMiddleware, recordStepTelemetry, recordToolCall, type LiveToolCall } from './run/step-telemetry.js'
 import { stepUsageOf, type TurnUsage } from './run/live-usage.js'
+import { reactionsBlock } from './run/reactions-block.js'
 import { continuationTurn, modelTurnText, turnContext, userTurn } from './run/turn-message.js'
 import { turnWrites } from './run/turn-writes.js'
 
@@ -198,6 +199,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         compactWhenIdle: undefined,
         lastContextTokens: 0,
         nothingNew: false,
+        reactedWith: undefined,
         steps: handover?.steps ?? 0,
         writeUnfinishedStep: async () => {},
         afterSignInRenewal: handover?.afterSignInRenewal ?? false,
@@ -323,7 +325,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // of the row and are put back on replay: the signature of a shared conversation
         // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         const stateUpdate = stateInSystem ? '' : workspaceStateUpdate(system.volatile, history)
-        const context = turnContext({ recall, stateUpdate, shared, author, memberInstructions: shared ? '' : await prepared.memberInstructionsP, trigger, timezone: agent.config.timezone, userText, coworker: agent.config.kind !== 'foreman', quickReplies: offersQuickReplies(agent.config), privateSetup: ctx.privateSetup })
+        const memberInstructions = shared ? '' : await prepared.memberInstructionsP
+        const reactions = continuing ? '' : await reactionsBlock(agent.id, sessionId, author, repeatId).catch(err => (logger.warn({ err, agent: agent.id, session: sessionId }, 'reading the reactions failed'), ''))
+        const context = turnContext({ recall, reactions, stateUpdate, shared, author, memberInstructions, trigger, timezone: agent.config.timezone, userText, coworker: agent.config.kind !== 'foreman', quickReplies: offersQuickReplies(agent.config), privateSetup: ctx.privateSetup })
         if (!continuing) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err, agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
             state.appendP = replaced.then(() => appendMessage(agent.id, sessionId, userTurn(userText, context), author))

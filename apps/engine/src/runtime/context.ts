@@ -25,8 +25,9 @@ type PersonRights = { callableAgentIds?: string[]; permissions?: string[]; brain
 // `checkin`: the Chief of Staff woke on its own (checkins/run.ts). Its session keeps the `schedule`
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
+// `inApp`: written in Rerun's own chat, on the web, the desktop or the phone, never through the API.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; healthCard?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true; general?: true }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; healthCard?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true; general?: true; inApp?: true }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -68,6 +69,9 @@ export const offersTeamRequests = (trigger: RunTrigger): boolean => trigger.sour
 // Someone is in the chat, on whatever app: the coworker may ask for their health data. The tool stays in
 // its list from one app to the other, so the cached prompt holds, and refuses where no card can show.
 export const mayAskForHealth = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.calledBy === undefined
+
+// Someone writes in Rerun's own chat, where an emoji shows under their message.
+export const mayReact = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.inApp === true && trigger.calledBy === undefined
 
 // A call that asked for its model only fails where it would move along the backups, the Rerun credit of
 // the box included, and so do the delegates of that run. Only this run: the coworker's chats keep its chain.
@@ -154,6 +158,10 @@ export type RunContext = {
     routine?: string
     // A routine's run in its conversation (`routineInConversation`): the run says it found nothing new.
     noteNothingNew?: () => void
+    // See `mayReact`: what the coworker set, kept for the end of the run.
+    noteReaction?: (emoji: string) => void
+    // The person speaks to the coworker and hears its answers.
+    onCall?: boolean
     // See `offersTeamRequests`.
     teamRequests?: boolean
     // The app this turn was written from can show the card that shares health data.

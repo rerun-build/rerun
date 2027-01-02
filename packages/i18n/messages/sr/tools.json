@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Преглед екрана #{computer}} click {Клик на #{computer}} double_click {Клик на #{computer}} right_click {Клик на #{computer}} type {Куцање на #{computer}} key {Притискање тастера на #{computer}} scroll {Скроловање на #{computer}} done {Враћање екрана #{computer}} other {Коришћење екрана #{computer}}}",
         "remote_mac_app": "Рад у {app, select, reminders {апликацији Reminders} notes {апликацији Notes} messages {апликацији Messages} mail {апликацији Mail} contacts {апликацији Contacts} calendar {апликацији Calendar} other {апликацији}} на #{computer}",
         "request_feature": "Нацрт захтева за {brand} тим",
-        "routine_nothing_new": "Ништа ново"
+        "routine_nothing_new": "Ништа ново",
+        "react_to_message": "Реаговање на поруку"
     },
     "activities": {
         "shell_exec": "Извршава команду",

@@ -245,6 +245,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     request_feature: 'megaphone',
     request_health_data: 'heart',
     routine_nothing_new: 'calendar-clock',
+    react_to_message: 'heart',
     remote_exec: 'terminal',
     remote_computers: 'monitor',
     remote_job: 'terminal',

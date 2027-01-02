@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Погледна во #{computer}} click {Кликна на #{computer}} double_click {Кликна на #{computer}} right_click {Кликна на #{computer}} type {Пишуваше на #{computer}} key {Притисна копчиња на #{computer}} scroll {Лизгаше на #{computer}} done {Го врати екранот на #{computer}} other {Го користеше екранот на #{computer}}}",
         "remote_mac_app": "Користеше {app, select, reminders {Потсетници} notes {Белешки} messages {Пораки} mail {Имејл} contacts {Контакти} calendar {Календар} other {апликација}} на #{computer}",
         "request_feature": "Подготви барање за тимот на {brand}",
-        "routine_nothing_new": "Ништо ново"
+        "routine_nothing_new": "Ништо ново",
+        "react_to_message": "Реагираше на порака"
     },
     "activities": {
         "shell_exec": "Извршува команда",

@@ -171,7 +171,8 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
         // A conversation someone may come back to, and that the run did not just summarise itself.
         if (state.compactWhenIdle && !pending && !readOnly && trigger.source === 'chat' && !cachesBriefly(trigger) && !state.inRunSummary && !state.agent.config.ephemeral && state.lastContextTokens >= COMPACTION_IDLE_MIN_TOKENS) armIdleCompaction(state.agent.id, sessionId, state.compactWhenIdle)
-        text = settlement.text
+        // A turn that only set an emoji says so in the notification and the list of coworkers.
+        text = settlement.text.trim() ? settlement.text : (state.reactedWith ?? settlement.text)
         outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
     } else if (settlement.kind === 'cancelled') {
         await state.writeUnfinishedStep('cancelled')

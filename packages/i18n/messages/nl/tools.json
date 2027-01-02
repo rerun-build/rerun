@@ -232,7 +232,8 @@
         "remote_screen": "{action, select, look {Keek naar #{computer}} click {Klikte op #{computer}} double_click {Klikte op #{computer}} right_click {Klikte op #{computer}} type {Typte op #{computer}} key {Drukte toetsen in op #{computer}} scroll {Scrolde op #{computer}} done {Gaf het scherm van #{computer} terug} other {Gebruikte het scherm van #{computer}}}",
         "remote_mac_app": "Gebruikte {app, select, reminders {Herinneringen} notes {Notities} messages {Berichten} mail {Mail} contacts {Contacten} calendar {Agenda} other {een app}} op #{computer}",
         "request_feature": "Schreef een verzoek voor het {brand}-team",
-        "routine_nothing_new": "Niets nieuws"
+        "routine_nothing_new": "Niets nieuws",
+        "react_to_message": "Op een bericht gereageerd"
     },
     "activities": {
         "shell_exec": "Voert een opdracht uit",

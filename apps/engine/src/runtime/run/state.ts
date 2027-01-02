@@ -32,6 +32,8 @@ export type AttemptState = {
     inRunSummary: InRunSummary | undefined
     // The routine_nothing_new tool was called in this attempt: a backup taking over starts without it.
     nothingNew: boolean
+    // The emoji the coworker last set on a message in this attempt.
+    reactedWith: string | undefined
     contextUsage: (() => ContextOccupancy | undefined) | undefined
     quickReplies: (() => QuickRepliesCapture | undefined) | undefined
     // The sign-in lease of a CLI provider, given back once its process is gone.

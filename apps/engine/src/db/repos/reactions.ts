@@ -1,4 +1,4 @@
-import type { MessageReaction } from '@rerun/contracts'
+import { COWORKER_REACTION_ID, type MessageReaction } from '@rerun/contracts'
 import { nowIso } from '../../lib/ids.js'
 import type { MessageRow } from '../schema.js'
 import { getSystemDb } from '../systemDb.js'
@@ -56,4 +56,27 @@ export async function forgetReactions(agentId: string, messageIds: string[]): Pr
     if (messageIds.length === 0) return
     const { client } = await getSystemDb(agentId)
     await client.execute({ sql: `DELETE FROM message_reactions WHERE message_id IN (${messageIds.map(() => '?').join(', ')})`, args: messageIds })
+}
+
+export type PersonReaction = { emoji: string; memberId: string; role: string; contentJson: string; authorId: string | null }
+
+const TOLD_REACTIONS_MAX = 20
+
+// The turns that carried the engine's context, where the reactions are told: a card a person opened
+// leaves a message no model answered, which told nothing.
+const TOLD_TURN = `role = 'user' AND content_json LIKE '%"rerun":{"context":true}%'`
+
+// What people set since the last turn the coworker answered, the latest ones, oldest first. `replaced`
+// is a turn about to be stored again: what it told is told once more.
+export async function untoldReactions(agentId: string, sessionId: string, replaced = ''): Promise<PersonReaction[]> {
+    const { client } = await getSystemDb(agentId)
+    const { rows } = await client.execute({
+        sql: `SELECT r.emoji, r.member_id, m.role, m.content_json, m.author_id
+              FROM message_reactions r JOIN messages m ON m.id = r.message_id
+              WHERE r.session_id = ? AND r.member_id <> ? AND r.message_id <> ?
+                AND r.created_at >= COALESCE((SELECT MAX(created_at) FROM messages WHERE session_id = ? AND id <> ? AND ${TOLD_TURN}), '')
+              ORDER BY r.created_at DESC, r.rowid DESC LIMIT ?`,
+        args: [sessionId, COWORKER_REACTION_ID, replaced, sessionId, replaced, TOLD_REACTIONS_MAX],
+    })
+    return rows.map(row => ({ emoji: String(row.emoji), memberId: String(row.member_id), role: String(row.role), contentJson: String(row.content_json), authorId: row.author_id === null ? null : String(row.author_id) })).reverse()
 }
