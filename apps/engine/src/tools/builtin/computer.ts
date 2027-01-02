@@ -22,6 +22,7 @@ import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budge
 import { createScreenshotStore } from '../../runtime/screenshots.js'
 import { EngineAddressError, isEngineAddress, publicHttpUrl } from '../url.js'
 import { agentVariables } from '../../agents/process-env.js'
+import { loginNamed } from '../../vault/logins.js'
 
 const ACTIONS = ['screenshot', 'left_click', 'right_click', 'double_click', 'mouse_move', 'left_click_drag', 'scroll', 'type', 'key', 'wait'] as const
 type Action = (typeof ACTIONS)[number]
@@ -95,11 +96,13 @@ function need<T>(value: T | undefined, field: string, action: Action): T {
 }
 
 // A model taught to write `${KEY}` elsewhere may pass the variable that way here too.
-const variableName = (name: string): string => name.replace(/^\$\{(.+)\}$/, '$1')
+export const variableName = (name: string): string => name.replace(/^\$\{(.+)\}$/, '$1')
 const TEXT_AND_SECRET = 'type takes text or secret, not both: send only text to type visible text, or only secret with an empty text to type a variable.'
 
 function secretValue(agent: RunContext['agent'], name: string): string {
     const key = variableName(name)
+    const login = loginNamed(agent, key)
+    if (login) throw new ControlRefusal(`${key} is the password of an account on ${login.config.login.site}: only browser_fill types it, in the password field of that site.`)
     const value = agentVariables(agent)[key]
     if (!value) throw new ControlRefusal(`${key} has no value. Ask the user for it with request_secret, then type it.`)
     return value
@@ -109,7 +112,8 @@ function secretValue(agent: RunContext['agent'], name: string): string {
 export function textToType(agent: RunContext['agent'], input: Pick<ScreenAction, 'action' | 'text' | 'secret'>): string {
     if (!input.secret) return need(input.text, 'text', input.action)
     if (input.text) {
-        if (Object.hasOwn(agentVariables(agent), variableName(input.secret))) throw new ControlRefusal(TEXT_AND_SECRET)
+        const key = variableName(input.secret)
+        if (Object.hasOwn(agentVariables(agent), key) || loginNamed(agent, key)) throw new ControlRefusal(TEXT_AND_SECRET)
         return input.text
     }
     if (!VAULT_ENV_KEY_RE.test(variableName(input.secret))) throw new ControlRefusal('secret takes the name of a variable. Put the text to type in text.')

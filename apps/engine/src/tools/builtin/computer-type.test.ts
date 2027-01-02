@@ -11,7 +11,7 @@ vi.mock('../../desktop/takeover.js', async () => (await import('./__fixtures__/c
 vi.mock('../../desktop/apps.js', async () => (await import('./__fixtures__/computer-fakes.js')).appsMock(state))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
-const { resetComputerState } = await import('./__fixtures__/computer-fakes.js')
+const { portalLogin, resetComputerState } = await import('./__fixtures__/computer-fakes.js')
 const { act, build, ctxWith, releaseAll, settled, toolOf } = await import('./__fixtures__/computer-calls.js')
 
 beforeEach(() => resetComputerState(state))
@@ -54,6 +54,14 @@ describe('computer', () => {
         const built = build(ctxWith('a1', {}, {}, { BANK_PASSWORD: 'stale-value' }))
         expect((await settled(act(built, { action: 'type', secret: 'BANK_PASSWORD' }))).status).toBe('done')
         expect(state.calls).toEqual([['type', 'vault-value']])
+    })
+
+    it('never types the password of a login, whatever the text beside it, and points to browser_fill', async () => {
+        state.vaultItems = [portalLogin('s3cret-of-portal')]
+        const built = build(ctxWith('a1'))
+        expect(await settled(act(built, { action: 'type', secret: 'LOGIN_PORTAL_TEST_PASSWORD' }))).toEqual({ status: 'refused', reason: expect.stringMatching(/portal\.test.*browser_fill/) })
+        expect(await settled(act(built, { action: 'type', text: 'hello', secret: '${LOGIN_PORTAL_TEST_PASSWORD}' }))).toMatchObject({ status: 'refused', reason: expect.stringContaining('text or secret, not both') })
+        expect(state.calls).toEqual([])
     })
 
     it('reads a variable written as ${KEY} like its bare name', async () => {

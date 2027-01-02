@@ -4,6 +4,7 @@ import { API_METHODS, readHead, trimEndMatching, type ApiMethod, type VaultApi }
 import { deadlineSignal } from '../../lib/abort.js'
 import { parseJsonOr } from '../../lib/json.js'
 import { NonPublicHostError, fetchPublic } from '../../lib/public-fetch.js'
+import { MASK, redact } from '../../lib/redact.js'
 import type { RunContext } from '../../runtime/context.js'
 import { attachedVaultItems } from '../../vault/runtime.js'
 import type { LoadedVaultItem } from '../../vault/types.js'
@@ -11,7 +12,6 @@ import { pageExcerpt } from './page-excerpt.js'
 
 const API_REQUEST_TIMEOUT_MS = 30_000
 const MAX_BODY_BYTES = 10 * 1024 * 1024
-const MASK = '••••••'
 // The headers the engine sets itself, that would carry another identity than the item's, or that ask the
 // server for another method than the one allowed.
 const RESERVED_HEADER = /^(authorization|cookie|host|content-length|transfer-encoding|connection|proxy-.*|x-forwarded-.*|forwarded|x-http-method-override|x-http-method|x-method-override)$/i
@@ -67,11 +67,6 @@ function credentialsOf(item: VaultApiItem): Credentials | null | 'missing' {
     // The username alone opens nothing, and words like `admin` show up in what an API answers: it is
     // masked only when it is the key.
     return { header: `Basic ${encoded}`, shown: `Basic ${MASK}`, secrets: [encoded, password || username] }
-}
-
-// An API that echoes the request back would hand the credentials to the coworker: never in a result.
-function redact(text: string, secrets: string[]): string {
-    return secrets.filter(secret => secret.length >= 3).reduce((out, secret) => out.split(secret).join(MASK), text)
 }
 
 function findApi(apis: VaultApiItem[], name: string): VaultApiItem | string {

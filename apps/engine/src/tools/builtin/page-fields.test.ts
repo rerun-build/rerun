@@ -17,6 +17,7 @@ const browser = vi.hoisted(() => {
         stops: [] as unknown[],
         failure: null as Error | null,
         window: true,
+        held: '',
         reset() {
             page.shown = 'https://calendar.example.com/new'
             this.opened.length = 0
@@ -24,6 +25,7 @@ const browser = vi.hoisted(() => {
             this.stops.length = 0
             this.failure = null
             this.window = true
+            this.held = ''
         },
     }
 })
@@ -51,17 +53,17 @@ vi.mock('../url.js', async importOriginal => ({ ...(await importOriginal<typeof 
 vi.mock('../../desktop/page-steps.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../desktop/page-steps.js')>()),
     shownPage: async () => tab,
-    readFields: async () => ({ page: { url: browser.page.shown, title: 'New event' }, fields: [{ name: 'Name', kind: 'text', value: '' }], buttons: ['Create'] }),
+    readFields: async () => ({ page: { url: browser.page.shown, title: 'New event' }, fields: [{ name: 'Name', kind: 'text', value: browser.held }], buttons: ['Create'] }),
     runPageSteps: async (_context: unknown, steps: PageStep[], { stopBefore }: RunSteps): Promise<PageStepsResult> => {
         if (browser.failure) throw browser.failure
         browser.steps.push(...steps)
         browser.stops.push(await stopBefore(tab as never, steps[0]!))
-        return { status: 'done', steps: [] }
+        return { status: 'done', steps: [], ...(browser.held ? { page: { url: `https://portal.test/?q=${encodeURIComponent(browser.held)}`, title: browser.held } } : {}) }
     },
 }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
-const { resetComputerState } = await import('./__fixtures__/computer-fakes.js')
+const { portalLogin, resetComputerState } = await import('./__fixtures__/computer-fakes.js')
 const { ctxWith } = await import('./__fixtures__/computer-calls.js')
 const { HUMAN_DRIVING, RUN_OVER, SCREEN_TAKEN, agentsOnScreen, takeScreen } = await import('../../desktop/screen-turn.js')
 const { pageFieldTools } = await import('./page-fields.js')
@@ -76,6 +78,7 @@ const use = (config: Record<string, unknown> = {}, tasks: TaughtTask[] = []) => 
     Object.assign(ctx.agent.config, config)
     return (built = pageFieldTools(ctx, tasks))
 }
+const defaultTools = () => ctxWith().agent.config.tools
 const call = async (name: 'browser_read_fields' | 'browser_fill' | 'task_run', input: unknown) => {
     const answer = await (built.tools[name]!.execute as (input: unknown, options: unknown) => Promise<string>)(input, { toolCallId: 'c', messages: [] })
     expect(typeof answer).toBe('string')
@@ -140,6 +143,25 @@ describe('browser_fill', () => {
         expect(browser.steps).toHaveLength(1)
     })
 
+    it('types the password of a login on its own site only', async () => {
+        state.vaultItems = [portalLogin('s3cret-of-portal')]
+        const step = { action: 'fill', name: 'Password', secret: '${LOGIN_PORTAL_TEST_PASSWORD}' }
+        await fill(step)
+        expect(browser.steps).toEqual([{ kind: 'secret', target: 'Password', value: 's3cret-of-portal', onlyAt: 'portal.test' }])
+        state.vaultItems = [portalLogin('')]
+        expect(await fill(step)).toMatchObject({ status: 'refused', reason: expect.stringContaining('holds no password') })
+    })
+
+    it('masks the password of a login a page shows back, however it is written', async () => {
+        const password = 'p"a&s?s w<ord'
+        state.vaultItems = [portalLogin(password)]
+        browser.held = password
+        const read = await call('browser_read_fields', {})
+        expect(read.fields[0].value).toBe('••••••')
+        const filled = await fill({ action: 'click', name: 'Create' })
+        expect(filled.page).toEqual({ url: 'https://portal.test/?q=••••••', title: '••••••' })
+    })
+
     it('asks for the value a step forgot', async () => {
         expect(await fill({ action: 'choose', name: 'Calendar' })).toMatchObject({ status: 'refused', reason: 'choose "Calendar" needs a value.' })
     })
@@ -185,6 +207,9 @@ describe('task_run', () => {
         expect(browser.steps).toMatchObject([{ kind: 'open' }, { kind: 'fill', target: 'Name', value: 'Sam' }])
         const { properties } = (await asSchema(built.tools.task_run!.inputSchema).jsonSchema) as { properties: Record<string, unknown> }
         expect(properties.values).toMatchObject({ type: 'array', items: { properties: { field: {}, value: {} } } })
+        state.vaultItems = [portalLogin('s3cret-of-portal')]
+        browser.held = 's3cret-of-portal'
+        expect((await call('task_run', { slug: task.slug, values: [{ field: 'Name', value: 'Sam' }] })).page).toEqual({ url: 'https://portal.test/?q=••••••', title: '••••••' })
         expect(await call('task_run', { slug: 'other', values: [] })).toMatchObject({ status: 'refused', reason: expect.stringContaining('other') })
     })
 })

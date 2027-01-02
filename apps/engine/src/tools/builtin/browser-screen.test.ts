@@ -10,6 +10,8 @@ vi.mock('../virtual-display.js', async () => (await import('./__fixtures__/fake-
 vi.mock('../../desktop/session.js', async () => (await import('./__fixtures__/fake-chromium.js')).desktopSessionMock(fakes.pw))
 vi.mock('../../desktop/takeover.js', async () => (await import('./__fixtures__/fake-chromium.js')).takeoverMock(fakes.pw))
 vi.mock('patchright', async () => (await import('./__fixtures__/fake-chromium.js')).patchrightMock(fakes.pw))
+const vault = vi.hoisted(() => ({ items: [] as unknown[] }))
+vi.mock('../../vault/runtime.js', async importOriginal => ({ ...(await importOriginal<typeof import('../../vault/runtime.js')>()), attachedVaultItems: () => vault.items }))
 vi.mock('../../runtime/resources/monitor.js', async () => (await import('./__fixtures__/fake-chromium.js')).monitorMock(fakes.memory))
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-browser-screen-'))
@@ -19,10 +21,14 @@ process.env.RERUN_PORT = '3000'
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { showing, resetBrowserFakes } = await import('./__fixtures__/fake-chromium.js')
 const { agentId, ctxWith, navigate } = await import('./__fixtures__/browser-calls.js')
+const { portalLogin } = await import('./__fixtures__/computer-fakes.js')
 const { browserFreshProfileDir } = await import('../../config/paths.js')
 const { chromium } = await import('patchright')
 
-beforeEach(() => resetBrowserFakes(fakes))
+beforeEach(() => {
+    resetBrowserFakes(fakes)
+    vault.items = []
+})
 
 describe('browser_navigate', () => {
     describe('with a browser already open on the screen', () => {
@@ -70,6 +76,15 @@ describe('browser_navigate', () => {
             expect(pw.gotos).toHaveLength(1)
             expect(pw.newPages).toBe(0)
             expect(pw.broughtToFront).toBe(1)
+        })
+
+        it('masks the password of a login the tab still shows', async () => {
+            const context = await openWindow()
+            await context.pages()[0]!.goto('https://portal.test/welcome', {})
+            pw.joinable = async () => context
+            pw.page.views = showing('Your password is s3cret-of-portal')
+            vault.items = [portalLogin('s3cret-of-portal')]
+            expect(await navigate(ctxWith(), { url: 'https://portal.test/welcome' })).toBe('[already open on your screen] https://portal.test/welcome\n\nYour password is ••••••')
         })
 
         it('knows the page a tab shows when the url is written without its trailing slash', async () => {

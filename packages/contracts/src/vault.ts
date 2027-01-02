@@ -96,6 +96,14 @@ export function vaultApiVariables(auth: VaultApiAuth): string[] {
     return []
 }
 
+// The sign-in a coworker made on a site (`login_create`): the registrable domain its password is typed on,
+// and the variable of the item's `.env` that holds it. The email is the item's `label`.
+export const vaultLoginSchema = z.object({
+    site: z.string().min(1).max(253),
+    passwordVar: vaultEnvKeySchema,
+})
+export type VaultLogin = z.infer<typeof vaultLoginSchema>
+
 export const VAULT_ACCOUNT_LABEL_MAX = 60
 export const VAULT_ENTRY_NAME_MAX = 120
 
@@ -163,6 +171,9 @@ const itemFields = {
     // On a secret only: the API its variables open, called by `api_request`. Only once the box lists
     // `vault.api`: an older one drops it and hands the variables to the shell.
     api: vaultApiSchema.optional(),
+    // On a secret only, written by the box alone: the account of a site, whose password only `browser_fill`
+    // types, on that site.
+    login: vaultLoginSchema.optional(),
     // Set on an extra account of an app: it suffixes the item's server names and variables, so a
     // second Gmail never collides with the first one on a coworker holding both.
     instanceId: z.string().optional(),

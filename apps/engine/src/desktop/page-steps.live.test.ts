@@ -107,4 +107,29 @@ describe.skipIf(!LIVE)('steps done on a page by the name of its fields', () => {
         expect(read.fields.find(({ name }) => name === 'Password')?.value).toBe('filled')
         expect(JSON.stringify([result, read])).not.toContain('correct horse')
     }, 60_000)
+
+    it('types the password of a login in a hidden field of its own site over https, and nowhere else', async () => {
+        const form = '<label>Password <input id="hidden" type="password"></label><label>Nickname <input id="shown"></label><label>Short password <input id="short" type="password" maxlength="8"></label>'
+        const frame = '<iframe src="https://elsewhere.test/form" width="600" height="200"></iframe>'
+        for (const host of ['https://portal.test', 'https://login.portal.test', 'http://portal.test', 'https://elsewhere.test', 'https://portal.test.evil.test']) {
+            await context.route(`${host}/**`, route => route.fulfill({ contentType: 'text/html', body: route.request().url().endsWith('/framed') ? frame : form }))
+        }
+        const password = 'correct-horse-battery'
+        const type = async (url: string, target = 'Password') => {
+            await page.goto(url)
+            return run([{ kind: 'secret', target, value: password, onlyAt: 'portal.test' }])
+        }
+        for (const url of ['https://portal.test/form', 'https://login.portal.test/form']) {
+            expect(await type(url), url).toMatchObject({ status: 'done' })
+            expect(await page.inputValue('#hidden')).toBe(password)
+        }
+        for (const url of ['http://portal.test/form', 'https://elsewhere.test/form', 'https://portal.test.evil.test/form', 'https://portal.test/framed']) {
+            const result = await type(url)
+            expect(result, url).toMatchObject({ status: 'stopped', reason: expect.stringContaining('the only site') })
+            expect(JSON.stringify(result)).not.toContain(password)
+            for (const at of page.frames()) for (const field of await at.$$('input')) expect(await field.inputValue(), url).toBe('')
+        }
+        expect((await type('https://portal.test/form', 'Nickname')).reason).toContain('hides what is typed')
+        expect((await type('https://portal.test/form', 'Short password')).reason).toContain('8 characters at most')
+    }, 90_000)
 })
