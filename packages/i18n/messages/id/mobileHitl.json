@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Izinkan kali ini",
             "failed": "Tidak tersimpan di komputer. Coba lagi."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Perlu Perintah admin di #{computer}} other {{coworker} perlu Perintah admin di #{computer}}}",
+            "note": "Kata sandi tetap di komputer. Matikan kapan saja di Komputer.",
+            "notNow": "Nanti saja",
+            "tonight": "Izinkan sampai malam ini",
+            "longer": "Izinkan untuk waktu lain",
+            "durations": {
+                "none": "Tanpa batas waktu",
+                "hour": "Selama 1 jam",
+                "tonight": "Sampai malam ini",
+                "week": "Selama 7 hari"
+            },
+            "cancel": "Batal",
+            "ownerOnly": "{owner, select, none {Menunggu orang yang menautkan komputer ini} other {Menunggu {owner}, yang menautkan komputer ini}}",
+            "needsPassword": "Cukup sekali, di komputer itu, di Akun saya, Komputer ini, Perintah admin: simpan kata sandinya dan nyalakan “Aktifkan dari perangkat saya yang lain”",
+            "refused": "Komputer tidak menerimanya. Jika ada coworker yang memakai layarnya, coba lagi setelah selesai.",
+            "noAnswer": "Komputer belum menjawab. Perintah admin aktif setelah komputer online lagi.",
+            "loadFailed": "Tidak bisa membaca komputer ini",
+            "retry": "Coba lagi",
+            "failed": "Tidak terkirim. Coba lagi."
         }
     },
     "feature": {

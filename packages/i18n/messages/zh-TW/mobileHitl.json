@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "允許此次啟動",
             "failed": "未儲存到電腦。請重試。"
+        },
+        "admin": {
+            "title": "{coworker, select, none {需要在 #{computer} 上使用管理員指令} other {{coworker} 需要在 #{computer} 上使用管理員指令}}",
+            "note": "密碼只留在這台電腦上。您可以隨時在「電腦」中關閉。",
+            "notNow": "暫時不要",
+            "tonight": "允許到今晚",
+            "longer": "允許其他時間長度",
+            "durations": {
+                "none": "無結束日期",
+                "hour": "1 小時",
+                "tonight": "直到今晚",
+                "week": "7 天"
+            },
+            "cancel": "取消",
+            "ownerOnly": "{owner, select, none {正在等待連結這台電腦的人} other {正在等待連結這台電腦的 {owner}}}",
+            "needsPassword": "只需一次：在那台電腦上前往「我的帳號」、「這台電腦」、「管理員指令」，儲存其密碼並開啟「從我的其他裝置開啟」",
+            "refused": "電腦未接受這項變更。如果有同事正在使用它的螢幕，請等對方完成後再試一次。",
+            "noAnswer": "電腦尚未回應。它重新上線後，管理員指令就會開啟。",
+            "loadFailed": "無法讀取這台電腦",
+            "retry": "再試一次",
+            "failed": "未送出。請再試一次。"
         }
     },
     "feature": {

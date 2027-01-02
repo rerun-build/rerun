@@ -258,7 +258,21 @@
         "managersOnly": "Bunu yalnızca bir yönetici veya bağlayan kişi değiştirebilir",
         "needsEngine": "Çalışma alanının makinesi yanıt verdiğinde kullanılabilir",
         "link": "Bilgisayar bağlayın",
-        "linkHint": "{brand} uygulamasını yüklemek için bu bağlantıyı bilgisayarda açın"
+        "linkHint": "{brand} uygulamasını yüklemek için bu bağlantıyı bilgisayarda açın",
+        "admin": {
+            "title": "Yönetici komutları",
+            "hint": "sudo. Parola {name} üzerinde kalır",
+            "ownerOnly": "{owner, select, none {Bunu yalnızca bilgisayarı bağlayan kişi değiştirebilir} other {Bunu yalnızca bilgisayarı bağlayan {owner} değiştirebilir}}",
+            "needsPassword": "Bir kez, {name} üzerinde, “Hesabım”, “Bu bilgisayar”, “Yönetici komutları” bölümünde: parolasını kaydedin ve “Diğer cihazlarımdan açma” seçeneğini etkinleştirin",
+            "waiting": "{name} yeniden çevrimiçi olunca başlar",
+            "confirmTitle": "{name} üzerinde Yönetici komutları açılsın mı?",
+            "confirmBody": "Coworker’lar orada yönetici olarak komut çalıştırabilir. Her komut yine bu bilgisayarın onay moduna uyar.",
+            "confirmFullAccess": "Coworker’lar orada yönetici olarak komut çalıştırabilir. Bu bilgisayarda Tam erişim açık: sudo sormadan çalışır.",
+            "fullAccess": "Tam erişim: sudo sormadan çalışır",
+            "howLong": "Ne kadar süre",
+            "cancel": "İptal",
+            "refused": "{name} bunu kabul etmedi. Bir coworker ekranını kullanıyorsa işi bitince tekrar deneyin."
+        }
     },
     "voice": {
         "title": "Arama sesi",

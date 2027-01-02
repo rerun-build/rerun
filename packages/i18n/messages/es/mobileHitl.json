@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Permitir este inicio",
             "failed": "No se guardó en la computadora. Inténtalo de nuevo."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Se necesitan comandos de administrador en #{computer}} other {{coworker} necesita comandos de administrador en #{computer}}}",
+            "note": "La contraseña se queda en la computadora. Desactívalo cuando quieras en Computadoras.",
+            "notNow": "Ahora no",
+            "tonight": "Permitir hasta esta noche",
+            "longer": "Permitir por otro tiempo",
+            "durations": {
+                "none": "Sin fecha de fin",
+                "hour": "Durante 1 hora",
+                "tonight": "Hasta esta noche",
+                "week": "Durante 7 días"
+            },
+            "cancel": "Cancelar",
+            "ownerOnly": "{owner, select, none {Esperando a la persona que vinculó esta computadora} other {Esperando a {owner}, que vinculó esta computadora}}",
+            "needsPassword": "Una sola vez, en esa computadora, en «Mi cuenta», «Esta computadora», «Comandos de administrador»: guarda su contraseña y activa «Activar desde mis otros dispositivos»",
+            "refused": "La computadora no lo aplicó. Si un coworker está usando su pantalla, inténtalo de nuevo cuando termine.",
+            "noAnswer": "La computadora aún no ha respondido. Los comandos de administrador se activarán cuando vuelva a estar en línea.",
+            "loadFailed": "No se pudo leer esta computadora",
+            "retry": "Intentar de nuevo",
+            "failed": "No se envió. Inténtalo de nuevo."
         }
     },
     "feature": {

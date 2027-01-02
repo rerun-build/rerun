@@ -258,7 +258,21 @@
         "managersOnly": "Só um admin ou quem o vinculou pode alterar isto",
         "needsEngine": "Disponível quando a máquina do workspace responder",
         "link": "Vincular um computador",
-        "linkHint": "Abra este link no computador para instalar o {brand}"
+        "linkHint": "Abra este link no computador para instalar o {brand}",
+        "admin": {
+            "title": "Comandos de administrador",
+            "hint": "sudo. A senha fica em {name}",
+            "ownerOnly": "{owner, select, none {Só quem o vinculou pode alterar isto} other {Só {owner}, que o vinculou, pode alterar isto}}",
+            "needsPassword": "Uma única vez, em {name}, em “Minha conta”, “Este computador”, “Comandos de administrador”: salve a senha dele e ative “Ativar pelos meus outros dispositivos”",
+            "waiting": "Começa quando {name} voltar a ficar online",
+            "confirmTitle": "Ativar os Comandos de administrador em {name}?",
+            "confirmBody": "Os coworkers poderão então executar comandos como administrador nele. Cada comando continua seguindo o modo de aprovação deste computador.",
+            "confirmFullAccess": "Os coworkers poderão então executar comandos como administrador nele. Este computador está com Acesso total: sudo é executado sem perguntar.",
+            "fullAccess": "Acesso total: sudo é executado sem perguntar",
+            "howLong": "Por quanto tempo",
+            "cancel": "Cancelar",
+            "refused": "{name} não aceitou. Se um coworker estiver usando a tela dele, tente de novo quando terminar."
+        }
     },
     "voice": {
         "title": "Voz da chamada",

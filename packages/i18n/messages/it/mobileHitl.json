@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Consenti questo avvio",
             "failed": "Non salvato sul computer. Riprova."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Servono i Comandi admin su #{computer}} other {{coworker} ha bisogno dei Comandi admin su #{computer}}}",
+            "note": "La password resta sul computer. Puoi disattivarli quando vuoi in Computer.",
+            "notNow": "Non ora",
+            "tonight": "Consenti fino a stasera",
+            "longer": "Consenti per un’altra durata",
+            "durations": {
+                "none": "Nessuna scadenza",
+                "hour": "Per 1 ora",
+                "tonight": "Fino a stasera",
+                "week": "Per 7 giorni"
+            },
+            "cancel": "Annulla",
+            "ownerOnly": "{owner, select, none {In attesa della persona che ha collegato questo computer} other {In attesa di {owner}, che ha collegato questo computer}}",
+            "needsPassword": "Una sola volta, su quel computer, in Il mio account, Questo computer, Comandi admin: salva la sua password e attiva «Attiva dagli altri miei dispositivi»",
+            "refused": "Il computer non l’ha accettato. Se un coworker sta usando il suo schermo, riprova quando ha finito.",
+            "noAnswer": "Il computer non ha ancora risposto. I Comandi admin si attivano quando torna online.",
+            "loadFailed": "Impossibile leggere questo computer",
+            "retry": "Riprova",
+            "failed": "Non inviato. Riprova."
         }
     },
     "feature": {

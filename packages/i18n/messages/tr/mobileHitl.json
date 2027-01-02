@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Bu başlatmaya izin ver",
             "failed": "Bilgisayara kaydedilmedi. Yeniden deneyin."
+        },
+        "admin": {
+            "title": "{coworker, select, none {#{computer} üzerinde Yönetici komutları gerekiyor} other {{coworker}, #{computer} üzerinde Yönetici komutlarına ihtiyaç duyuyor}}",
+            "note": "Parola bilgisayarda kalır. Bilgisayarlar bölümünden istediğiniz zaman kapatabilirsiniz.",
+            "notNow": "Şimdi değil",
+            "tonight": "Bu akşama kadar izin ver",
+            "longer": "Başka bir süre için izin ver",
+            "durations": {
+                "none": "Bitiş tarihi yok",
+                "hour": "1 saatliğine",
+                "tonight": "Bu akşama kadar",
+                "week": "7 gün boyunca"
+            },
+            "cancel": "İptal",
+            "ownerOnly": "{owner, select, none {Bu bilgisayarı bağlayan kişi bekleniyor} other {Bu bilgisayarı bağlayan {owner} bekleniyor}}",
+            "needsPassword": "Bir kez, o bilgisayarda, “Hesabım”, “Bu bilgisayar”, “Yönetici komutları” bölümünde: parolasını kaydedin ve “Diğer cihazlarımdan açma” seçeneğini etkinleştirin",
+            "refused": "Bilgisayar bunu kabul etmedi. Bir coworker ekranını kullanıyorsa işi bitince tekrar deneyin.",
+            "noAnswer": "Bilgisayar henüz yanıt vermedi. Yeniden çevrimiçi olunca Yönetici komutları açılır.",
+            "loadFailed": "Bu bilgisayar okunamadı",
+            "retry": "Tekrar deneyin",
+            "failed": "Gönderilmedi. Tekrar deneyin."
         }
     },
     "feature": {

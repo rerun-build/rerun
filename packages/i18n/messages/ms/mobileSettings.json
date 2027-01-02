@@ -258,7 +258,21 @@
         "managersOnly": "Hanya pentadbir atau orang yang memautkannya boleh menukar ini",
         "needsEngine": "Tersedia apabila mesin ruang kerja memberi respons",
         "link": "Pautkan komputer",
-        "linkHint": "Buka pautan ini pada komputer untuk memasang {brand}"
+        "linkHint": "Buka pautan ini pada komputer untuk memasang {brand}",
+        "admin": {
+            "title": "Arahan pentadbir",
+            "hint": "sudo. Kata laluan kekal pada {name}",
+            "ownerOnly": "{owner, select, none {Hanya orang yang memautkannya boleh menukar ini} other {Hanya {owner}, yang memautkannya, boleh menukar ini}}",
+            "needsPassword": "Sekali sahaja, pada {name}, dalam “Akaun saya”, “Komputer ini”, “Arahan pentadbir”: simpan kata laluannya dan hidupkan “Hidupkan daripada peranti saya yang lain”",
+            "waiting": "Bermula apabila {name} kembali dalam talian",
+            "confirmTitle": "Hidupkan Arahan pentadbir pada {name}?",
+            "confirmBody": "Coworker kemudian boleh menjalankan arahan sebagai pentadbir di situ. Setiap arahan masih mengikut mod kelulusan komputer ini.",
+            "confirmFullAccess": "Coworker kemudian boleh menjalankan arahan sebagai pentadbir di situ. Komputer ini menggunakan Akses penuh: sudo berjalan tanpa bertanya.",
+            "fullAccess": "Akses penuh: sudo berjalan tanpa bertanya",
+            "howLong": "Berapa lama",
+            "cancel": "Batal",
+            "refused": "{name} tidak menerimanya. Jika coworker sedang menggunakan skrinnya, cuba lagi selepas selesai."
+        }
     },
     "voice": {
         "title": "Suara panggilan",

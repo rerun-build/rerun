@@ -258,7 +258,21 @@
         "managersOnly": "Hanya admin atau orang yang menautkannya yang bisa mengubah ini",
         "needsEngine": "Tersedia setelah mesin workspace merespons",
         "link": "Tautkan komputer",
-        "linkHint": "Buka link ini di komputer untuk menginstal {brand}"
+        "linkHint": "Buka link ini di komputer untuk menginstal {brand}",
+        "admin": {
+            "title": "Perintah admin",
+            "hint": "sudo. Kata sandi tetap di {name}",
+            "ownerOnly": "{owner, select, none {Hanya orang yang menautkannya yang bisa mengubah ini} other {Hanya {owner}, yang menautkannya, yang bisa mengubah ini}}",
+            "needsPassword": "Cukup sekali, di {name}, di Akun saya, Komputer ini, Perintah admin: simpan kata sandinya dan nyalakan “Aktifkan dari perangkat saya yang lain”",
+            "waiting": "Dimulai saat {name} online lagi",
+            "confirmTitle": "Aktifkan Perintah admin di {name}?",
+            "confirmBody": "Coworker lalu bisa menjalankan perintah sebagai administrator di sana. Setiap perintah tetap mengikuti mode persetujuan komputer ini.",
+            "confirmFullAccess": "Coworker lalu bisa menjalankan perintah sebagai administrator di sana. Komputer ini memakai Akses penuh: sudo berjalan tanpa bertanya.",
+            "fullAccess": "Akses penuh: sudo berjalan tanpa bertanya",
+            "howLong": "Berapa lama",
+            "cancel": "Batal",
+            "refused": "{name} tidak menerimanya. Jika ada coworker yang memakai layarnya, coba lagi setelah selesai."
+        }
     },
     "voice": {
         "title": "Suara panggilan",

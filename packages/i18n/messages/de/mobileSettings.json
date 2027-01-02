@@ -258,7 +258,21 @@
         "managersOnly": "Nur ein Admin oder die Person, die ihn verknüpft hat, kann das ändern",
         "needsEngine": "Verfügbar, sobald die Maschine des Workspace antwortet",
         "link": "Computer verknüpfen",
-        "linkHint": "Öffne diesen Link auf dem Computer, um {brand} zu installieren"
+        "linkHint": "Öffne diesen Link auf dem Computer, um {brand} zu installieren",
+        "admin": {
+            "title": "Admin-Befehle",
+            "hint": "sudo. Das Passwort bleibt auf {name}",
+            "ownerOnly": "{owner, select, none {Nur die Person, die ihn verknüpft hat, kann das ändern} other {Nur {owner} kann das ändern, da die Verknüpfung von dort stammt}}",
+            "needsPassword": "Einmalig auf {name} unter „Mein Konto“, „Dieser Computer“, „Admin-Befehle“: Speichere sein Passwort und aktiviere „Von anderen Geräten aktivieren“",
+            "waiting": "Startet, sobald {name} wieder online ist",
+            "confirmTitle": "Admin-Befehle auf {name} einschalten?",
+            "confirmBody": "Coworker können dort dann Befehle als Administrator ausführen. Jeder Befehl folgt weiterhin dem Genehmigungsmodus dieses Computers.",
+            "confirmFullAccess": "Coworker können dort dann Befehle als Administrator ausführen. Dieser Computer hat vollen Zugriff: sudo läuft ohne Rückfrage.",
+            "fullAccess": "Voller Zugriff: sudo läuft ohne Rückfrage",
+            "howLong": "Wie lange",
+            "cancel": "Abbrechen",
+            "refused": "{name} hat es nicht übernommen. Falls ein Coworker den Bildschirm nutzt, versuche es erneut, sobald er fertig ist."
+        }
     },
     "voice": {
         "title": "Anrufstimme",

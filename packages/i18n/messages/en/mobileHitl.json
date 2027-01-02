@@ -171,7 +171,9 @@
         "spend.estimatedTotal": "On the card where the coworker asks to spend Rerun credits on paid data: label next to the estimated total cost.",
         "feature.today": "What the person can already do today to get close, under a request drafted for the Rerun team. <strong> is bold.",
         "feature.send": "Button: sends the request the coworker drafted to the Rerun team.",
-        "actions.signInAgain": "Secondary button on the card asking to sign in to a custom MCP server that already answers: starts a fresh sign-in that replaces the old token."
+        "actions.signInAgain": "Secondary button on the card asking to sign in to a custom MCP server that already answers: starts a fresh sign-in that replaces the old token.",
+        "computer.admin.title": "\"Admin commands\" is the name of a setting of a person's linked computer: whether AI coworkers may run sudo (administrator) commands on it. Use the same words everywhere.",
+        "computer.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
     },
     "spend": {
         "estimatedTotal": "Estimated total",
@@ -213,6 +215,27 @@
             "vault": "Vault",
             "allow": "Allow this launch",
             "failed": "Not saved on the computer. Try again."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Admin commands needed on #{computer}} other {{coworker} needs Admin commands on #{computer}}}",
+            "note": "The password stays on the computer. Turn it off any time in Computers.",
+            "notNow": "Not now",
+            "tonight": "Allow until tonight",
+            "longer": "Allow for another time",
+            "durations": {
+                "none": "No end date",
+                "hour": "For 1 hour",
+                "tonight": "Until tonight",
+                "week": "For 7 days"
+            },
+            "cancel": "Cancel",
+            "ownerOnly": "{owner, select, none {Waiting for the person who linked this computer} other {Waiting for {owner}, who linked this computer}}",
+            "needsPassword": "Once, on that computer, in My account, This computer, Admin commands: save its password and switch on Turn on from my other devices",
+            "refused": "The computer did not take it. If a coworker is using its screen, try again once it is done.",
+            "noAnswer": "The computer has not answered yet. Admin commands turn on once it is back online.",
+            "loadFailed": "Couldn't read this computer",
+            "retry": "Try again",
+            "failed": "Not sent. Try again."
         }
     },
     "feature": {

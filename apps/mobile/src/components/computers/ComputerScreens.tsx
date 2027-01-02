@@ -1,11 +1,12 @@
-import { FOREMAN_AGENT_ID, type ComputerApprovals as Approvals, type ComputerApprovalsPatch } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type ComputerApprovals as Approvals, type ComputerApprovalsPatch, type RemoteAdminChange } from '@rerun/contracts'
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Fragment, useCallback, useMemo, useState } from 'react'
 import { Alert, Platform, Share, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { getComputerApprovals, readComputers, updateComputerApprovals, type ComputerSummary } from '@/api/computers'
+import { getComputerApprovals, readComputers, setComputerAdmin, updateComputerApprovals, type ComputerSummary } from '@/api/computers'
 import { useCaller } from '@/auth/useCaller'
+import { ComputerAdmin } from '@/components/computers/ComputerAdmin'
 import { ComputerApprovals } from '@/components/computers/ComputerApprovals'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { AppText } from '@/components/ui/AppText'
@@ -143,6 +144,21 @@ export function ComputerApprovalsScreen() {
         })
     }
 
+    const changeAdmin = (next: RemoteAdminChange) => {
+        if (!caller || !computer?.admin) return
+        setComputer({ ...computer, admin: { ...computer.admin, ...next } })
+        setComputerAdmin(caller, id, next).then(
+            admin => {
+                setComputer(current => current && { ...current, admin })
+                if (next.on && !admin.on && !admin.pending) Alert.alert(t('admin.refused', { name: computer.name }))
+            },
+            (err: Error) => {
+                Alert.alert(err.message)
+                load()
+            },
+        )
+    }
+
     const lockedReason = !computer ? null : !computer.canManage ? t('managersOnly') : null
     return (
         <SettingsSheet title={computer?.name ?? name}>
@@ -151,7 +167,10 @@ export function ComputerApprovalsScreen() {
             ) : computer.settings === null ? (
                 <Failed text={t('needsEngine')} />
             ) : (
-                <ComputerApprovals settings={computer.settings} coworkers={coworkers} lockedReason={lockedReason} onChange={change} />
+                <>
+                    {computer.admin && <ComputerAdmin computerName={computer.name} admin={computer.admin} fullAccess={computer.settings.mode === 'full'} onChange={changeAdmin} />}
+                    <ComputerApprovals settings={computer.settings} coworkers={coworkers} lockedReason={lockedReason} onChange={change} />
+                </>
             )}
         </SettingsSheet>
     )

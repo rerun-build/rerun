@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Zezwól na start",
             "failed": "Nie zapisano na komputerze. Spróbuj ponownie."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Potrzebne Polecenia administratora na #{computer}} other {{coworker} potrzebuje Poleceń administratora na #{computer}}}",
+            "note": "Hasło zostaje na komputerze. Wyłączysz to w każdej chwili w sekcji Komputery.",
+            "notNow": "Nie teraz",
+            "tonight": "Zezwól do wieczora",
+            "longer": "Zezwól na inny czas",
+            "durations": {
+                "none": "Bez końca",
+                "hour": "Na 1 godzinę",
+                "tonight": "Do wieczora",
+                "week": "Na 7 dni"
+            },
+            "cancel": "Anuluj",
+            "ownerOnly": "{owner, select, none {Czekamy na osobę, która połączyła ten komputer} other {Czekamy na: {owner} (osoba, która połączyła ten komputer)}}",
+            "needsPassword": "Jednorazowo, na tym komputerze, w „Moje konto”, „Ten komputer”, „Polecenia administratora”: zapisz jego hasło i włącz „Włączaj z innych moich urządzeń”",
+            "refused": "Komputer tego nie przyjął. Jeśli coworker używa jego ekranu, spróbuj ponownie, gdy skończy.",
+            "noAnswer": "Komputer jeszcze nie odpowiedział. Polecenia administratora włączą się, gdy wróci online.",
+            "loadFailed": "Nie udało się odczytać tego komputera",
+            "retry": "Spróbuj ponownie",
+            "failed": "Nie wysłano. Spróbuj ponownie."
         }
     },
     "feature": {

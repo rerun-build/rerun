@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Deze start toestaan",
             "failed": "Niet opgeslagen op de computer. Probeer opnieuw."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Beheerdersopdrachten nodig op #{computer}} other {{coworker} heeft Beheerdersopdrachten nodig op #{computer}}}",
+            "note": "Het wachtwoord blijft op de computer. Zet het altijd uit in Computers.",
+            "notNow": "Niet nu",
+            "tonight": "Toestaan tot vanavond",
+            "longer": "Toestaan voor een andere duur",
+            "durations": {
+                "none": "Geen einddatum",
+                "hour": "1 uur lang",
+                "tonight": "Tot vanavond",
+                "week": "7 dagen lang"
+            },
+            "cancel": "Annuleren",
+            "ownerOnly": "{owner, select, none {Wachten op degene die deze computer koppelde} other {Wachten op {owner}, die deze computer koppelde}}",
+            "needsPassword": "Eenmalig, op die computer, in ‘Mijn account’, ‘Deze computer’, ‘Beheerdersopdrachten’: sla het wachtwoord op en zet ‘Aanzetten vanaf mijn andere apparaten’ aan",
+            "refused": "De computer heeft het niet aangenomen. Gebruikt een coworker het scherm, probeer het dan opnieuw als die klaar is.",
+            "noAnswer": "De computer heeft nog niet geantwoord. Beheerdersopdrachten gaan aan zodra hij weer online is.",
+            "loadFailed": "Kan deze computer niet lezen",
+            "retry": "Opnieuw proberen",
+            "failed": "Mislukt. Opnieuw."
         }
     },
     "feature": {

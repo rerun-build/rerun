@@ -258,7 +258,21 @@
         "managersOnly": "只有管理員或連結此電腦的人可以變更",
         "needsEngine": "工作區的機器回應後即可使用",
         "link": "連結電腦",
-        "linkHint": "在電腦上開啟此連結以安裝 {brand}"
+        "linkHint": "在電腦上開啟此連結以安裝 {brand}",
+        "admin": {
+            "title": "管理員指令",
+            "hint": "sudo。密碼只留在 {name} 上",
+            "ownerOnly": "{owner, select, none {只有連結它的人可以變更此設定} other {只有連結它的 {owner} 可以變更此設定}}",
+            "needsPassword": "只需一次：在 {name} 上前往「我的帳號」、「這台電腦」、「管理員指令」，儲存其密碼並開啟「從我的其他裝置開啟」",
+            "waiting": "{name} 重新上線後開始",
+            "confirmTitle": "要在 {name} 上開啟管理員指令嗎？",
+            "confirmBody": "之後同事就能在該電腦上以管理員身分執行指令。每個指令仍依照這台電腦的核准模式。",
+            "confirmFullAccess": "之後同事就能在該電腦上以管理員身分執行指令。這台電腦為「完整存取」：sudo 不經詢問即可執行。",
+            "fullAccess": "完整存取：sudo 不經詢問即可執行",
+            "howLong": "時間長度",
+            "cancel": "取消",
+            "refused": "{name} 未接受這項變更。如果有同事正在使用它的螢幕，請等對方完成後再試一次。"
+        }
     },
     "voice": {
         "title": "通話語音",

@@ -192,6 +192,27 @@
             "vault": "Vault",
             "allow": "Cho phép lần khởi động này",
             "failed": "Chưa lưu vào máy tính. Thử lại."
+        },
+        "admin": {
+            "title": "{coworker, select, none {Cần lệnh quản trị trên #{computer}} other {{coworker} cần lệnh quản trị trên #{computer}}}",
+            "note": "Mật khẩu vẫn nằm trên máy tính. Bạn có thể tắt bất cứ lúc nào trong Máy tính.",
+            "notNow": "Để sau",
+            "tonight": "Cho phép đến tối nay",
+            "longer": "Cho phép trong thời gian khác",
+            "durations": {
+                "none": "Không có ngày kết thúc",
+                "hour": "Trong 1 giờ",
+                "tonight": "Đến tối nay",
+                "week": "Trong 7 ngày"
+            },
+            "cancel": "Hủy",
+            "ownerOnly": "{owner, select, none {Đang chờ người đã liên kết máy tính này} other {Đang chờ {owner}, người đã liên kết máy tính này}}",
+            "needsPassword": "Làm một lần trên máy tính đó, trong “Tài khoản của tôi”, “Máy tính này”, “Lệnh quản trị”: lưu mật khẩu của máy và bật “Bật từ các thiết bị khác của tôi”",
+            "refused": "Máy tính chưa nhận thay đổi này. Nếu có coworker đang dùng màn hình, hãy thử lại khi họ xong.",
+            "noAnswer": "Máy tính chưa phản hồi. Lệnh quản trị sẽ bật khi máy trực tuyến trở lại.",
+            "loadFailed": "Không đọc được máy tính này",
+            "retry": "Thử lại",
+            "failed": "Chưa gửi được. Hãy thử lại."
         }
     },
     "feature": {
