@@ -132,12 +132,12 @@ export function AgentPanel() {
     const surfaceDismissible = cardShown && !covered
     const scrimmed = surfaceDismissible && cardPlace === 'floating'
 
-    // Escape does what the scrim does. A key typed in a field (a rename) or in a dialog or a menu opened over the surface is theirs.
+    // Escape does what the scrim does. A key typed in a field (a rename), in a dialog or a menu opened over the surface, or in a floating window is theirs.
     useEffect(() => {
         if (!surfaceDismissible) return
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key !== 'Escape' || event.defaultPrevented) return
-            if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable="true"], [role="dialog"], [role="alertdialog"], [role="menu"]')) return
+            if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable="true"], [role="dialog"], [role="alertdialog"], [role="menu"], [data-floating-window]')) return
             // Taken first and spent: the Chief of Staff's column, which also closes on Escape, stays open.
             event.preventDefault()
             setSurface(null)

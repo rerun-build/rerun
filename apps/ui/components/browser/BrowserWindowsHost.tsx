@@ -10,36 +10,23 @@ import { openPublishedHref } from '@/lib/published/links'
 import { type BrowserWindowEntry, SHELL_WINDOW_ID, useBrowserWindowsStore } from '@/stores/browser-windows.store'
 
 import { BrowserWindow } from './BrowserWindow'
+import { cascadeOffset, FLOATING_LAYER_ID } from './floating-layer'
 
-// Each window sits this far up and to the right of the one opened before it.
-const CASCADE_STEP = 32
 // "Updated just now" stays this long after the coworker changed the page.
 const UPDATED_SHOWN_MS = 60_000
 
 // Rerun's browser windows, over the whole app and under its dialogs. Mounted once at the root, so a
 // window stays while the person moves to another conversation, coworker or page. z-50 like the chat
 // and the side panels, drawn after them so a window stays over the chat a phone shows full screen;
-// dialogs and menus portal after it, so they still come on top.
+// dialogs and menus portal after it, so they still come on top. Drawn even empty: the window of the chat's
+// files (FileWindowHost) portals into the same layer.
 export function BrowserWindowsHost() {
     const windows = useBrowserWindowsStore(state => state.windows)
 
-    useEffect(() => {
-        if (windows.length === 0) return
-        const onKeyDown = (event: KeyboardEvent) => {
-            // Even when a tooltip of its bar takes the same key: one press closes the window.
-            if (event.key !== 'Escape') return
-            const holder = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-browser-window]')
-            if (holder?.dataset.browserWindow) closeWindow(holder.dataset.browserWindow)
-        }
-        document.addEventListener('keydown', onKeyDown)
-        return () => document.removeEventListener('keydown', onKeyDown)
-    }, [windows.length])
-
-    if (windows.length === 0) return null
     return (
-        <div className="pointer-events-none fixed inset-0 isolate z-50">
+        <div id={FLOATING_LAYER_ID} className="pointer-events-none fixed inset-0 isolate z-50">
             {windows.map(entry => (
-                <div key={entry.id} data-browser-window={entry.id} className="absolute inset-x-3 bottom-3 flex items-end max-sm:top-14 max-sm:bottom-auto max-sm:items-start sm:inset-x-4 sm:bottom-4 [&>section]:pointer-events-auto">
+                <div key={entry.id} data-floating-window={entry.id} className="absolute inset-x-3 bottom-3 flex items-end max-sm:top-14 max-sm:bottom-auto max-sm:items-start sm:inset-x-4 sm:bottom-4 [&>section]:pointer-events-auto">
                     <HostedWindow entry={entry} />
                 </div>
             ))}
@@ -56,7 +43,6 @@ function HostedWindow({ entry }: { entry: BrowserWindowEntry }) {
     const { focus, reload, patch, setMinimized } = useBrowserWindowsStore.getState()
     // A phone shows the windows full width from the top of the screen: the pile only goes down there.
     const narrow = useIsMobile()
-    const cascade = narrow ? { x: 0, y: entry.slot * CASCADE_STEP } : { x: entry.slot * CASCADE_STEP, y: -entry.slot * CASCADE_STEP }
     usePublishedFrame(entry)
     useLinkFrame(entry)
     useUpdatedFades(entry)
@@ -88,7 +74,7 @@ function HostedWindow({ entry }: { entry: BrowserWindowEntry }) {
             minimized={entry.minimized}
             onMinimizedChange={minimized => setMinimized(entry.id, minimized)}
             zIndex={entry.z}
-            initialOffset={cascade}
+            initialOffset={cascadeOffset(entry.slot, narrow)}
             reloadKey={entry.reloadKey}
         >
             {shell ? <ShellPageBox /> : undefined}
@@ -139,12 +125,12 @@ function useUpdatedFades({ id, updated, updatedAt }: BrowserWindowEntry) {
     }, [id, updated, updatedAt])
 }
 
-// Whether another browser window sits in front of the box, over part of it.
+// Whether another window, of a link or of files, sits in front of the box, over part of it.
 function coveredByAnotherWindow(box: HTMLElement): boolean {
     const own = box.closest('section')
     const ownZ = Number(own?.style.zIndex) || 0
     const rect = box.getBoundingClientRect()
-    return [...document.querySelectorAll<HTMLElement>('[data-browser-window] > section')].some(other => {
+    return [...document.querySelectorAll<HTMLElement>('[data-floating-window] > section')].some(other => {
         if (other === own || (Number(other.style.zIndex) || 0) <= ownZ) return false
         const area = other.getBoundingClientRect()
         return area.width > 0 && area.height > 0 && area.left < rect.right && area.right > rect.left && area.top < rect.bottom && area.bottom > rect.top

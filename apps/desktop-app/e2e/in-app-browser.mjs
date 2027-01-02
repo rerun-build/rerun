@@ -42,16 +42,16 @@ const followLink = (page, href) =>
 
 // The floating window that holds the shell's page. A link followed in place leaves Playwright
 // waiting on a navigation the shell cancelled, so the window is read and clicked from inside the page.
-const windowOpen = (page) => page.locator('[data-browser-window="shell"] section').isVisible().catch(() => false)
+const windowOpen = (page) => page.locator('[data-floating-window="shell"] section').isVisible().catch(() => false)
 const windowShows = (page, text) =>
-    page.evaluate((wanted) => [...document.querySelectorAll('[data-browser-window="shell"] section span')].some((span) => span.textContent === wanted && span.getClientRects().length > 0), text)
+    page.evaluate((wanted) => [...document.querySelectorAll('[data-floating-window="shell"] section span')].some((span) => span.textContent === wanted && span.getClientRects().length > 0), text)
 const windowButton = (page, label) =>
     page.evaluate((name) => {
-        const button = document.querySelector(`[data-browser-window="shell"] section button[aria-label="${name}"]`)
+        const button = document.querySelector(`[data-floating-window="shell"] section button[aria-label="${name}"]`)
         return button ? { enabled: !button.disabled } : null
     }, label)
 const clickInWindow = (page, label) =>
-    page.evaluate((name) => document.querySelector(`[data-browser-window="shell"] section button[aria-label="${name}"]`).click(), label)
+    page.evaluate((name) => document.querySelector(`[data-floating-window="shell"] section button[aria-label="${name}"]`).click(), label)
 
 // Playwright sees the app's page only: the shell's capture of the browser is laid where the view
 // sits, for the screenshot of the step, then taken away.
@@ -120,7 +120,7 @@ export default async function inAppBrowserScenario({ app, page, step, base, shel
     await new Promise((resolve) => setTimeout(resolve, 1000))
     const view = await browserView(app, base)
     const box = await page.evaluate(() => {
-        const rect = document.querySelector('[data-browser-window="shell"] section > div.relative').getBoundingClientRect()
+        const rect = document.querySelector('[data-floating-window="shell"] section > div.relative').getBoundingClientRect()
         return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
     })
     const near = (a, b) => Math.abs(a - b) <= 2
