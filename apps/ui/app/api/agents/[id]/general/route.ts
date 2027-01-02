@@ -1,7 +1,7 @@
 import { assertAgentAccess } from '@/app/api/_auth/access'
 import { UnauthenticatedError } from '@/app/api/_auth/ownership'
 import { findGeneralSession } from '@/app/api/_services/chat.service'
-import { agentKindPolicy, type AgentKind } from '@rerun/contracts'
+import { agentKindPolicy, reportBestEffortFailure, type AgentKind } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,5 +19,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     }
     // A coworker whose conversations are each member's own has no General to share: each member's is read by its own route.
     if (agentKindPolicy(kind).conversations === 'per-member') return Response.json({ general: null })
-    return Response.json({ general: await findGeneralSession(id).catch(() => null) })
+    try {
+        return Response.json({ general: await findGeneralSession(id) })
+    } catch (err) {
+        reportBestEffortFailure(err, 'general not read', { agentId: id })
+        return Response.json({ error: 'Unavailable' }, { status: 503 })
+    }
 }

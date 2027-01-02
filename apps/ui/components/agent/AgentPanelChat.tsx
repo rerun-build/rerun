@@ -2,7 +2,6 @@
 
 import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import { useConversationGone } from '@/lib/chat/conversation-gone'
-import { fetchGeneralSession } from '@/lib/chat/session-snapshot'
 import { useArchiveConversation } from '@/hooks/useArchiveConversation'
 import { useDeleteConversation } from '@/hooks/useDeleteConversation'
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
@@ -19,8 +18,9 @@ import { SLIDE } from '@rerun/ui/motion'
 import { useUiDirection } from '@rerun/ui/locale'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
+import { useGeneralLookup } from '@/components/agent/useGeneralLookup'
 import { useTabTravel } from '@/hooks/useTabTravel'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
 import { PORTRAIT_HOST } from '@/components/agent/sheet/ChatPortrait'
@@ -91,34 +91,8 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     const { resume, dismiss: dismissResume, stay } = useOpenChatsSync({ agentId, storageKey: agentId, tabs: sessionTabs, onScreen: selected })
     const { feed: threadFeed, refresh: refreshThreads, patch: patchThread } = useAgentThreads(agentId)
 
-    // General's row exists once someone has spoken in it; until then its tab opens on nothing. One opened
-    // or reset after this read arrives through the sessions channel below, and is read again when that
-    // channel comes back: a change made meanwhile sent no event this tab heard.
-    const generalIdRef = useRef<string | null>(null)
-    const readGeneral = useCallback(
-        (alive: () => boolean = () => true) =>
-            fetchGeneralSession(agentId).then(general => {
-                const shown = generalIdRef.current
-                if (!alive() || (general?.id ?? null) === shown) return
-                if (shown) startGeneralOver()
-                if (general) setGeneralSessionId(general.id)
-            }),
-        [agentId, setGeneralSessionId, startGeneralOver]
-    )
-    const [generalLookedUp, setGeneralLookedUp] = useState(false)
-    useEffect(() => {
-        let alive = true
-        readGeneral(() => alive)
-            .catch(() => {})
-            .finally(() => alive && setGeneralLookedUp(true))
-        return () => {
-            alive = false
-        }
-    }, [readGeneral])
     const generalId = isGeneralTab(tabs[0]) ? tabs[0].id : null
-    useEffect(() => {
-        generalIdRef.current = generalId
-    }, [generalId])
+    const { readGeneral, lookedUp: generalLookedUp } = useGeneralLookup({ agentId, generalId, setGeneralSessionId, startGeneralOver })
     const generalWorking = useBoardStore(s => !!generalId && s.sessions.some(session => session.id === generalId && session.status === 'working'))
     const generalReset = useResetGeneral({ sessionId: generalId, shared: true, onDone: startGeneralOver })
     const [pendingCloseIndex, setPendingCloseIndex] = useState<number | null>(null)

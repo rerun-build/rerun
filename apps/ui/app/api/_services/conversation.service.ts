@@ -524,7 +524,7 @@ export async function readSessionSnapshot(sessionId: string): Promise<SessionSna
     const [page, runs, proposals] = await Promise.all([
         getSessionMessagePage(conn, engineAgentId, engineSessionId, { turns: MESSAGE_PAGE_TURNS })
             .then(last => transcriptPageOf(last ?? EMPTY_MESSAGE_PAGE))
-            .catch(() => transcriptPageOf(EMPTY_MESSAGE_PAGE)),
+            .catch(() => ({ ...transcriptPageOf(EMPTY_MESSAGE_PAGE), unread: true as const })),
         listSessionRuns(conn, engineAgentId, engineSessionId).catch(() => null),
         listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => []),
     ])

@@ -400,6 +400,14 @@ describe('readSessionSnapshot', () => {
         expect(readUsageSeed).not.toHaveBeenCalled()
     })
 
+    it('says when the transcript could not be read', async () => {
+        vi.mocked(getSessionMessagePage).mockRejectedValue(new Error('box down'))
+        vi.mocked(transformEngineMessages).mockReturnValue([] as never)
+        vi.mocked(listSessionRuns).mockRejectedValue(new Error('box down'))
+
+        await expect(readSessionSnapshot('session-1')).resolves.toMatchObject({ messages: [], unread: true })
+    })
+
     it('answers an empty conversation for a session not on the engine yet', async () => {
         vi.mocked(getSessionEngineContext).mockResolvedValue({ conn, engineAgentId: 'engine-agent', engineSessionId: null } as never)
 

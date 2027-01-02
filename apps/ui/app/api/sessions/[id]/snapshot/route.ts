@@ -1,6 +1,6 @@
-import { UnauthenticatedError } from '@/app/api/_auth/ownership'
+import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/ownership'
 import { readSessionSnapshot } from '@/app/api/_services/conversation.service'
-import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
+import { EMPTY_SESSION_SNAPSHOT, UNREAD_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +14,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         return Response.json(await readSessionSnapshot(id))
     } catch (err) {
         if (err instanceof UnauthenticatedError) return Response.json({ error: 'Unauthorized' }, { status: 401 })
-        // Out of the caller's reach, or its machine not answering: the conversation opens empty.
-        return Response.json(EMPTY_SESSION_SNAPSHOT)
+        return Response.json(err instanceof AuthorizationError ? EMPTY_SESSION_SNAPSHOT : UNREAD_SESSION_SNAPSHOT)
     }
 }

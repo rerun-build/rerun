@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Tables } from '@/app/api/database.types'
 import { sessionRows } from '@/hooks/useSessionRows'
+import { forgetLastKnown } from '@/lib/reads/last-known'
 
 import { useCoworkerConversation } from './useCoworkerConversation'
 import { useCoworkerHistory } from './useCoworkerHistory'
@@ -118,6 +119,7 @@ async function sendHere() {
 beforeEach(async () => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+    forgetLastKnown()
     streams = new Map()
     resumed = []
     engine.stored = [said('engine-u1', 'user', 'Hi'), said('engine-a1', 'assistant', 'Hello')]
