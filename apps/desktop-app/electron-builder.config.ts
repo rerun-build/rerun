@@ -118,7 +118,9 @@ const config: Configuration = {
         // only signs an extra resource it copies out of a directory, a `from` naming the file alone ships it
         // unsigned (0.10.0, 04/12/2026: the signature check of the release refused it).
         extraResources: [{ from: 'native/win/build/${arch}', to: '.', filter: ['rerun-screen-helper.exe'] }],
-        ...(azureSigning ? { azureSignOptions: azureSigning } : {}),
+        // The Microsoft Store takes an app only when every PE file it installs is signed, Electron's
+        // DLLs included: electron-builder signs the .exe files alone unless told otherwise.
+        ...(azureSigning ? { azureSignOptions: azureSigning, signExts: ['.dll'] } : {}),
     },
     nsis: {
         oneClick: true,
