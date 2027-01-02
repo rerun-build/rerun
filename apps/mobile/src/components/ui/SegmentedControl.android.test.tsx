@@ -3,6 +3,9 @@ import { Platform } from 'react-native'
 
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 
+const mockSelection = jest.fn()
+jest.mock('@/lib/haptics', () => ({ selectionAsync: () => mockSelection() }))
+
 const describeOnAndroid = Platform.OS === 'android' ? describe : describe.skip
 
 const OPTIONS = [
@@ -18,5 +21,8 @@ describeOnAndroid('SegmentedControl on Android', () => {
         expect(screen.getByRole('tab', { name: 'Docs' })).not.toBeSelected()
         await fireEvent.press(screen.getByRole('tab', { name: 'Docs' }))
         expect(onChange).toHaveBeenCalledWith('doc')
+        expect(mockSelection).toHaveBeenCalledTimes(1)
+        await fireEvent.press(screen.getByRole('tab', { name: 'Media' }))
+        expect(mockSelection).toHaveBeenCalledTimes(1)
     })
 })

@@ -13,6 +13,9 @@ jest.mock('@expo/ui/swift-ui', () => {
 })
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({ pickerStyle: jest.fn(), tag: jest.fn() }))
 
+const mockSelection = jest.fn()
+jest.mock('@/lib/haptics', () => ({ selectionAsync: () => mockSelection() }))
+
 const describeOnIos = Platform.OS === 'ios' ? describe : describe.skip
 
 const OPTIONS = [
@@ -21,6 +24,8 @@ const OPTIONS = [
 ] as const
 
 describeOnIos('SegmentedControl on iOS', () => {
+    beforeEach(() => mockSelection.mockClear())
+
     // Inside a page that scrolls, a Host that keeps the window's safe area can stay pushed down by the
     // status bar's inset after a fast scroll, drawn under the content that follows and out of reach (RER-1672).
     it('ignores the safe area of the window', async () => {
@@ -33,5 +38,12 @@ describeOnIos('SegmentedControl on iOS', () => {
         await render(<SegmentedControl options={OPTIONS} value="available" onChange={onChange} />)
         screen.getByTestId('picker').props.onSelectionChange('connected')
         expect(onChange).toHaveBeenCalledWith('connected')
+        expect(mockSelection).toHaveBeenCalledTimes(1)
+    })
+
+    it('stays still when the picker reports the value it already has', async () => {
+        await render(<SegmentedControl options={OPTIONS} value="available" onChange={jest.fn()} />)
+        screen.getByTestId('picker').props.onSelectionChange('available')
+        expect(mockSelection).not.toHaveBeenCalled()
     })
 })
