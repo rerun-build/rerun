@@ -85,6 +85,10 @@
                 "automation": "Automasi",
                 "fullDiskAccess": "Akses Cakera Penuh"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Buka terminal di sini dari sembang"
         }
     },
     "linked": "Dipautkan",
@@ -165,6 +169,7 @@
         "screen": "Skrin",
         "screenOn": "Hidup. Coworker boleh menggunakan satu tetingkapnya, dengan izin anda.",
         "screenOff": "Mati. Ia hanya boleh dihidupkan daripada aplikasi {brand} pada komputer ini.",
+        "terminalOff": "Mati. Hidupkan dalam aplikasi {brand} pada komputer ini.",
         "machine": "Mesin",
         "system": "Sistem",
         "processor": "Pemproses",
@@ -231,5 +236,29 @@
         "allowed": "Dibenarkan",
         "denied": "Ditolak",
         "failed": "Tidak disimpan pada komputer. Cuba lagi."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Terminal baharu",
+        "command": "Arahan",
+        "reconnect": "Sambung semula",
+        "dropped": "Sambungan terputus",
+        "over": {
+            "ended": "Terminal tamat",
+            "switched_off": "Terminal dimatikan pada komputer ini",
+            "paused": "Dijeda pada komputer ini",
+            "disconnected": "Komputer luar talian",
+            "forbidden": "Anda tidak lagi boleh membuka terminal ini",
+            "failed": "Terminal tidak dapat dibuka"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Atas",
+            "down": "Bawah",
+            "left": "Kiri",
+            "right": "Kanan"
+        }
     }
 }

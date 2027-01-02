@@ -8,7 +8,10 @@
         "linkDialog.handle": "{handle} is rendered as #handle, the word typed in the chat to name this computer (e.g. #studio-pc). Keep the tag around it.",
         "mcpLaunch.title": "Card asking to start one MCP server (a local tool server) on a linked computer. {server} is the server's name, <computer> wraps the computer's handle (#studio-pc).",
         "detail.admin.title": "\"Admin commands\" is the name of a setting of a person's linked computer: whether AI coworkers may run sudo (administrator) commands on it. Use the same words everywhere.",
-        "detail.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
+        "detail.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels.",
+        "terminal.over.switched_off": "Said in the terminal window: the person turned the setting \"Terminal\" off on that computer.",
+        "terminal.keys.escape": "Names printed on the keys of a keyboard: Esc, Tab, Ctrl, then the four arrow keys.",
+        "thisComputer.terminal.hint": "Setting of a computer. When on, the person can open a terminal (command line) of this computer from the chat of the web app."
     },
     "title": "Computers",
     "description": "Your own computers, where coworkers run commands and long jobs",
@@ -96,6 +99,10 @@
                 "automation": "Automation",
                 "fullDiskAccess": "Full Disk Access"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Open one here from the chat"
         }
     },
     "linked": "Linked",
@@ -176,6 +183,7 @@
         "screen": "Screen",
         "screenOn": "On. A coworker may use one window of it, with your yes.",
         "screenOff": "Off. It can only be turned on from the {brand} app on this computer.",
+        "terminalOff": "Off. Turn it on in the {brand} app on this computer.",
         "machine": "Machine",
         "system": "System",
         "processor": "Processor",
@@ -242,5 +250,29 @@
         "allowed": "Allowed",
         "denied": "Denied",
         "failed": "Not saved on the computer. Try again."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "New terminal",
+        "command": "Command",
+        "reconnect": "Reconnect",
+        "dropped": "Connection lost",
+        "over": {
+            "ended": "Terminal ended",
+            "switched_off": "Terminal is off on this computer",
+            "paused": "Paused on this computer",
+            "disconnected": "The computer is offline",
+            "forbidden": "You can no longer open this terminal",
+            "failed": "The terminal could not open"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Up",
+            "down": "Down",
+            "left": "Left",
+            "right": "Right"
+        }
     }
 }

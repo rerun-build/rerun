@@ -18,7 +18,7 @@ export function useComputers(open: boolean) {
     const reload = useCallback(async () => {
         const res = await listComputersAction()
         if (res.ok) {
-            setList({ computers: res.computers, engine: res.engine })
+            setList({ computers: res.computers, engine: res.engine, machineTerminal: res.machineTerminal })
             setError(null)
         } else {
             setError(errorText(res))

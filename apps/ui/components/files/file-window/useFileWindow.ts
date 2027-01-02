@@ -30,7 +30,7 @@ export function useFileWindow() {
     const open = useCallback(({ file, from }: OpenFileRequest) => {
         const returnTo = document.activeElement
         const entry = { ...file, openedAt: Date.now() }
-        useBrowserWindowsStore.getState().raiseFileWindow()
+        useBrowserWindowsStore.getState().raiseHosted('files')
         setLayer(document.getElementById(FLOATING_LAYER_ID) ?? document.body)
         setOpened(current => {
             const files = current?.files ?? []
@@ -47,13 +47,13 @@ export function useFileWindow() {
     }, [])
 
     const close = useCallback(() => {
-        useBrowserWindowsStore.getState().dropFileWindow()
+        useBrowserWindowsStore.getState().dropHosted('files')
         setOpened(null)
     }, [])
 
     // Signing in to another account without reloading leaves nothing of the previous one on screen.
     useEffect(() => useForemanStore.subscribe((state, previous) => state.accountSwitches !== previous.accountSwitches && close()), [close])
-    useEffect(() => () => useBrowserWindowsStore.getState().dropFileWindow(), [])
+    useEffect(() => () => useBrowserWindowsStore.getState().dropHosted('files'), [])
 
     const patch = (change: Partial<Pick<OpenFileWindow, 'activeUrl' | 'minimized'>>) => setOpened(current => current && { ...current, ...change })
     const closeFile = (rawUrl: string) =>

@@ -85,6 +85,10 @@
                 "automation": "Otomatisasi",
                 "fullDiskAccess": "Akses Disk Penuh"
             }
+        },
+        "terminal": {
+            "label": "Terminal",
+            "hint": "Buka terminal di sini dari chat"
         }
     },
     "linked": "Tertaut",
@@ -165,6 +169,7 @@
         "screen": "Layar",
         "screenOn": "Aktif. Coworker boleh memakai satu jendelanya, dengan izin Anda.",
         "screenOff": "Nonaktif. Hanya bisa diaktifkan dari aplikasi {brand} di komputer ini.",
+        "terminalOff": "Nonaktif. Aktifkan di aplikasi {brand} di komputer ini.",
         "machine": "Mesin",
         "system": "Sistem",
         "processor": "Prosesor",
@@ -231,5 +236,29 @@
         "allowed": "Diizinkan",
         "denied": "Ditolak",
         "failed": "Tidak tersimpan di komputer. Coba lagi."
+    },
+    "terminal": {
+        "open": "Terminal",
+        "newShell": "Terminal baru",
+        "command": "Perintah",
+        "reconnect": "Hubungkan lagi",
+        "dropped": "Koneksi terputus",
+        "over": {
+            "ended": "Terminal berakhir",
+            "switched_off": "Terminal nonaktif di komputer ini",
+            "paused": "Dijeda di komputer ini",
+            "disconnected": "Komputer sedang offline",
+            "forbidden": "Anda tidak bisa lagi membuka terminal ini",
+            "failed": "Terminal tidak bisa dibuka"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Atas",
+            "down": "Bawah",
+            "left": "Kiri",
+            "right": "Kanan"
+        }
     }
 }

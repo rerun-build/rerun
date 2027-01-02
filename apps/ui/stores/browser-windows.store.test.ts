@@ -4,7 +4,7 @@ import { useBrowserWindowsStore } from './browser-windows.store'
 
 const store = useBrowserWindowsStore.getState
 
-beforeEach(() => useBrowserWindowsStore.setState({ windows: [], fileWindow: null, topZ: 0 }))
+beforeEach(() => useBrowserWindowsStore.setState({ windows: [], hosted: { files: null, terminals: null }, topZ: 0 }))
 
 describe('browser windows', () => {
     it('opens one window per link, a step further each, the newest in front', () => {
@@ -37,14 +37,14 @@ describe('browser windows', () => {
 
     it('piles the window of the files with the links, each in front in its turn', () => {
         store().openLink('https://example.com/a')
-        store().raiseFileWindow()
-        expect(store().fileWindow).toEqual({ z: store().topZ, slot: 1 })
+        store().raiseHosted('files')
+        expect(store().hosted.files).toEqual({ z: store().topZ, slot: 1 })
         store().openLink('https://example.com/b')
         expect(store().windows[1].slot).toBe(2)
-        expect(store().windows[1].z).toBeGreaterThan(store().fileWindow!.z)
-        store().raiseFileWindow()
-        expect(store().fileWindow).toEqual({ z: store().topZ, slot: 1 })
-        store().dropFileWindow()
+        expect(store().windows[1].z).toBeGreaterThan(store().hosted.files!.z)
+        store().raiseHosted('files')
+        expect(store().hosted.files).toEqual({ z: store().topZ, slot: 1 })
+        store().dropHosted('files')
         store().openLink('https://example.com/c')
         expect(store().windows[2].slot).toBe(1)
     })

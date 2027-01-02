@@ -85,6 +85,10 @@
                 "automation": "自動化",
                 "fullDiskAccess": "完整磁碟取用權限"
             }
+        },
+        "terminal": {
+            "label": "終端機",
+            "hint": "從聊天中在這裡開啟終端機"
         }
     },
     "linked": "已連結",
@@ -165,6 +169,7 @@
         "screen": "螢幕",
         "screenOn": "已開啟。同事可以使用其中一個視窗，需要您同意。",
         "screenOff": "已關閉。只能從這台電腦上的 {brand} App 開啟。",
+        "terminalOff": "已關閉。請在這台電腦的 {brand} App 中開啟。",
         "machine": "機器",
         "system": "系統",
         "processor": "處理器",
@@ -231,5 +236,29 @@
         "allowed": "已允許",
         "denied": "已拒絕",
         "failed": "未儲存到電腦。請重試。"
+    },
+    "terminal": {
+        "open": "終端機",
+        "newShell": "新增終端機",
+        "command": "指令",
+        "reconnect": "重新連線",
+        "dropped": "連線中斷",
+        "over": {
+            "ended": "終端機已結束",
+            "switched_off": "這台電腦的終端機已關閉",
+            "paused": "已在這台電腦上暫停",
+            "disconnected": "電腦離線",
+            "forbidden": "你已無法開啟這個終端機",
+            "failed": "無法開啟終端機"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "上",
+            "down": "下",
+            "left": "左",
+            "right": "右"
+        }
     }
 }

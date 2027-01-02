@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { CrispChat } from '@rerun/cloud/support'
 import { CoworkerLooks } from '@/components/agent/CoworkerLooks'
+import { TerminalWindowHost } from '@/components/computers/terminal/TerminalWindowHost'
 import { FileWindowHost } from '@/components/files/file-window/FileWindowHost'
 import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { BoardChatSplit } from '@/components/layout/BoardChatSplit'
@@ -96,7 +97,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
                                         <CoworkerLooks>
                                             <WelcomeBackFrame>
                                                 <FileWindowHost>
-                                                    <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                                    <TerminalWindowHost>
+                                                        <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                                    </TerminalWindowHost>
                                                 </FileWindowHost>
                                             </WelcomeBackFrame>
                                         </CoworkerLooks>

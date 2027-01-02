@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 
 import { computerJobAction, stopComputerJobAction } from '@/app/api/_actions/remote-computers.actions'
 import { ComputerHandle } from '@/components/computers/ComputerBits'
+import { useComputerTerminal } from '@/components/computers/terminal/useComputerTerminal'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -42,8 +43,6 @@ type JobView = { job: RemoteJob | null; output: string; offline: boolean; gone?:
 // last lines it printed, and Stop. Read again every few seconds while it runs; its end wakes the
 // coworker, which then says what came out of it.
 export function ComputerJobCard({ computer, jobId, command, label }: { computer: string; jobId: string; command: string; label?: string }) {
-    const t = useTranslations('chat.computerJob')
-    const locale = useLocale()
     const errorText = useErrorText()
     const [view, setView] = useState<JobView | null>(null)
     const [stopping, setStopping] = useState(false)
@@ -63,6 +62,8 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
     }, [computer, jobId])
 
     const running = !view?.gone && (!view?.job || view.job.state === 'running')
+    const title = label || command
+    const openTerminal = useComputerTerminal({ handle: computer, jobId, title, running })
     const every = view?.offline || readFailed ? OFFLINE_POLL_MS : POLL_MS
     const poll = useCallback(() => {
         // One steady tick, with those that come too early skipped: changing the interval itself would
@@ -71,7 +72,6 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
         return read()
     }, [read, running, every])
     useVisibleInterval(poll, POLL_MS)
-    const now = useNow(running ? 1_000 : 60_000)
 
     const stop = async () => {
         setStopping(true)
@@ -81,6 +81,26 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
         await read()
     }
 
+    return <JobCard computer={computer} jobId={jobId} title={title} view={view} stopping={stopping} onStop={() => void stop()} onOpenTerminal={view?.gone ? undefined : openTerminal} />
+}
+
+type JobCardProps = {
+    computer: string
+    jobId: string
+    title: string
+    view: JobView | null
+    stopping?: boolean
+    onStop: () => void
+    // Absent for whoever may not open a terminal on this computer.
+    onOpenTerminal?: (from: HTMLElement) => void
+}
+
+function JobCard({ computer, jobId, title, view, stopping = false, onStop, onOpenTerminal }: JobCardProps) {
+    const t = useTranslations('chat.computerJob')
+    const tTerminal = useTranslations('computers.terminal')
+    const locale = useLocale()
+    const running = !view?.gone && (!view?.job || view.job.state === 'running')
+    const now = useNow(running ? 1_000 : 60_000)
     const state: CardState = view?.gone ? 'gone' : view?.offline ? 'offline' : (view?.job?.state ?? 'running')
     const job = view?.job
     const elapsed = job ? formatDuration((job.endedAt ? Date.parse(job.endedAt) : now) - Date.parse(job.startedAt), locale) : null
@@ -92,7 +112,7 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
             <div className="flex items-center gap-2.5">
                 <Icon size="sm" icon={TerminalIcon} />
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">{label || command}</p>
+                    <p className="truncate text-sm font-medium">{title}</p>
                     <p className="truncate text-xs text-muted-foreground">
                         <ComputerHandle handle={computer} />
                         {elapsed && <span className="tabular-nums"> · {elapsed}</span>}
@@ -111,12 +131,20 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
             {state === 'offline' && <p className="text-xs text-muted-foreground">{t('offlineNote')}</p>}
             {state === 'lost' && <p className="text-xs text-muted-foreground">{t('lostNote')}</p>}
             {state === 'gone' && <p className="text-xs text-muted-foreground">{t('goneNote')}</p>}
-            {state === 'running' && view && (
-                <div className="flex justify-end">
-                    <Button size="xs" variant="outline" disabled={stopping} onClick={() => void stop()}>
-                        <SquareIcon className="size-3" />
-                        {t('stop')}
-                    </Button>
+            {view && (state === 'running' || onOpenTerminal) && (
+                <div className="flex justify-end gap-1.5">
+                    {onOpenTerminal && (
+                        <Button size="xs" variant="outline" onClick={event => onOpenTerminal(event.currentTarget)}>
+                            <TerminalIcon className="size-3" />
+                            {tTerminal('open')}
+                        </Button>
+                    )}
+                    {state === 'running' && (
+                        <Button size="xs" variant="outline" disabled={stopping} onClick={onStop}>
+                            <SquareIcon className="size-3" />
+                            {t('stop')}
+                        </Button>
+                    )}
                 </div>
             )}
         </div>

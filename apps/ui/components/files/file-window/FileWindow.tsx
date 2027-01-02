@@ -1,18 +1,19 @@
 'use client'
 
 import { MOTION } from '@rerun/ui/motion'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { memo, useEffect, useRef } from 'react'
+import { memo } from 'react'
 
 import { FloatingWindow } from '@/components/browser/FloatingWindow'
+import { WindowTabs } from '@/components/browser/WindowTabs'
 import { CopyImageButton } from '@/components/files/CopyImageButton'
 import { FilePreview } from '@/components/files/FilePreview'
 import { useFileContent } from '@/components/files/useFileContent'
 import { Button } from '@/components/ui/button'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { filePreviewKind, fileTypeIcon } from '@/lib/files/preview'
-import { DownloadIcon, FileTextIcon, type LucideIcon, XIcon } from '@/lib/icons'
+import { DownloadIcon, FileTextIcon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { WindowPlace } from './placement'
@@ -48,7 +49,7 @@ export function FileWindow({ files, activeUrl, onActiveChange, onCloseFile, plac
             width="100%"
             bar={
                 <>
-                    <FileTabs files={files} activeUrl={file.rawUrl} onSelect={onActiveChange} onClose={onCloseFile} />
+                    <WindowTabs tabs={files.map(({ rawUrl, name }) => ({ id: rawUrl, title: name, icon: <FileGlyph icon={fileTypeIcon(name) ?? FileTextIcon} /> }))} activeId={file.rawUrl} onSelect={onActiveChange} onClose={onCloseFile} />
                     {filePreviewKind(file.name) === 'image' && <CopyImage key={file.rawUrl} file={file} />}
                     <Download file={file} />
                 </>
@@ -99,42 +100,5 @@ function Download({ file }: { file: OpenedFile }) {
                 </a>
             </Button>
         </TooltipLabeled>
-    )
-}
-
-function FileTabs({ files, activeUrl, onSelect, onClose }: { files: OpenedFile[]; activeUrl: string; onSelect: (rawUrl: string) => void; onClose: (rawUrl: string) => void }) {
-    const t = useTranslations('agent.openChatsTabs')
-    const list = useRef<HTMLDivElement>(null)
-    useEffect(() => {
-        // The whole tab, its close button included.
-        list.current?.querySelector('[aria-selected="true"]')?.parentElement?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    }, [activeUrl])
-
-    return (
-        <div ref={list} role="tablist" className="flex min-w-0 flex-1 items-center gap-1 scroll-pe-4 overflow-x-auto pe-4 ltr:mask-r-from-[calc(100%-1rem)] rtl:mask-l-from-[calc(100%-1rem)] [scrollbar-width:none]">
-            <AnimatePresence initial={false} mode="popLayout">
-                {files.map(file => {
-                    const active = file.rawUrl === activeUrl
-                    return (
-                        <motion.div
-                            key={file.rawUrl}
-                            layout="position"
-                            {...MOTION.pop}
-                            className={cn('group/tab flex h-8 shrink-0 items-center rounded-lg text-[0.8rem] transition-colors duration-(--motion-fast) ease-standard', active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground')}
-                        >
-                            <button type="button" role="tab" aria-selected={active} title={file.name} onClick={() => onSelect(file.rawUrl)} className={cn('flex h-full items-center gap-1.5 ps-2', active ? 'pe-1' : 'pe-2')}>
-                                <FileGlyph icon={fileTypeIcon(file.name) ?? FileTextIcon} />
-                                <span className="max-w-32 truncate">{file.name}</span>
-                            </button>
-                            {active && files.length > 1 && (
-                                <button type="button" aria-label={t('closeTab', { title: file.name })} onClick={() => onClose(file.rawUrl)} className="me-1 flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
-                                    <XIcon className="size-3" />
-                                </button>
-                            )}
-                        </motion.div>
-                    )
-                })}
-            </AnimatePresence>
-        </div>
     )
 }

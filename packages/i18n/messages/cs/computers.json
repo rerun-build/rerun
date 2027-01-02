@@ -85,6 +85,10 @@
                 "automation": "Automatizace",
                 "fullDiskAccess": "Plný přístup k disku"
             }
+        },
+        "terminal": {
+            "label": "Terminál",
+            "hint": "Otevři ho tady z chatu"
         }
     },
     "linked": "Propojené",
@@ -165,6 +169,7 @@
         "screen": "Obrazovka",
         "screenOn": "Zapnuto. Kolega může po tvém souhlasu používat jedno její okno.",
         "screenOff": "Vypnuto. Zapnout jde jen z aplikace {brand} na tomto počítači.",
+        "terminalOff": "Vypnuto. Zapni ho v aplikaci {brand} na tomto počítači.",
         "machine": "Stroj",
         "system": "Systém",
         "processor": "Procesor",
@@ -231,5 +236,29 @@
         "allowed": "Povoleno",
         "denied": "Zamítnuto",
         "failed": "V počítači se to neuložilo. Zkus to znovu."
+    },
+    "terminal": {
+        "open": "Terminál",
+        "newShell": "Nový terminál",
+        "command": "Příkaz",
+        "reconnect": "Připojit znovu",
+        "dropped": "Spojení ztraceno",
+        "over": {
+            "ended": "Terminál ukončen",
+            "switched_off": "Terminál je na tomto počítači vypnutý",
+            "paused": "Na tomto počítači pozastaveno",
+            "disconnected": "Počítač je offline",
+            "forbidden": "Tento terminál už nemůžeš otevřít",
+            "failed": "Terminál se nepodařilo otevřít"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Nahoru",
+            "down": "Dolů",
+            "left": "Doleva",
+            "right": "Doprava"
+        }
     }
 }

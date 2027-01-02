@@ -62,7 +62,7 @@ const gone = () => vi.waitFor(() => expect(frame()).toBeNull())
 
 beforeEach(async () => {
     text = 'first'
-    useBrowserWindowsStore.setState({ windows: [], fileWindow: null, topZ: 0 })
+    useBrowserWindowsStore.setState({ windows: [], hosted: { files: null, terminals: null }, topZ: 0 })
     const container = document.body.appendChild(document.createElement('div'))
     root = createRoot(container)
     await draw()
@@ -170,7 +170,7 @@ describe('the window of the files', () => {
         await act(async () => void document.activeElement!.dispatchEvent(escape))
         expect(escape.defaultPrevented).toBe(true)
         expect(document.activeElement?.getAttribute('data-tile')).toBe('plan.md')
-        expect(useBrowserWindowsStore.getState().fileWindow).toBeNull()
+        expect(useBrowserWindowsStore.getState().hosted.files).toBeNull()
         await gone()
     })
 

@@ -85,6 +85,10 @@
                 "automation": "Automazione",
                 "fullDiskAccess": "Accesso completo al disco"
             }
+        },
+        "terminal": {
+            "label": "Terminale",
+            "hint": "Aprine uno qui dalla chat"
         }
     },
     "linked": "Collegato",
@@ -165,6 +169,7 @@
         "screen": "Schermo",
         "screenOn": "Attivo. Un coworker può usarne una finestra, con il tuo ok.",
         "screenOff": "Disattivato. Si può attivare solo dall'app {brand} su questo computer.",
+        "terminalOff": "Disattivato. Attivalo nell'app {brand} su questo computer.",
         "machine": "Macchina",
         "system": "Sistema",
         "processor": "Processore",
@@ -231,5 +236,29 @@
         "allowed": "Consentito",
         "denied": "Rifiutato",
         "failed": "Non salvato sul computer. Riprova."
+    },
+    "terminal": {
+        "open": "Terminale",
+        "newShell": "Nuovo terminale",
+        "command": "Comando",
+        "reconnect": "Riconnetti",
+        "dropped": "Connessione persa",
+        "over": {
+            "ended": "Terminale chiuso",
+            "switched_off": "Terminale disattivato su questo computer",
+            "paused": "In pausa su questo computer",
+            "disconnected": "Il computer è offline",
+            "forbidden": "Non puoi più aprire questo terminale",
+            "failed": "Impossibile aprire il terminale"
+        },
+        "keys": {
+            "escape": "Esc",
+            "tab": "Tab",
+            "control": "Ctrl",
+            "up": "Su",
+            "down": "Giù",
+            "left": "Sinistra",
+            "right": "Destra"
+        }
     }
 }
