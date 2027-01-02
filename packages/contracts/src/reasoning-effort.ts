@@ -134,6 +134,13 @@ export function acceptsReasoningEffort(provider: Provider | null | undefined, mo
     return reasoningEffortsOf(provider, model).length > 0
 }
 
+// Why a level cannot be saved for a model, or null: said the same way by the hub's tools and the coworker's own.
+export function effortRefusal(provider: Provider | null | undefined, model: string, effort: ReasoningEffort): string | null {
+    const levels = reasoningEffortsOf(provider, model)
+    if (levels.length === 0) return `${model} takes no reasoning effort: leave effort out, or pass null.`
+    return levels.includes(effort) ? null : `${model} does not take effort "${effort}". It takes: ${levels.join(', ')}.`
+}
+
 // The level a model is actually asked for: the one picked when the model takes it, else the deepest
 // it takes below that, else none. An effort picked for another model (a backup, a delegation, a
 // conversation that changed model) never reaches a model that would refuse it.

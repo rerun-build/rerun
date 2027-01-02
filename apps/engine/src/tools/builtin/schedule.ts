@@ -14,7 +14,7 @@ import { listComputerViews } from '../../remote/registry.js'
 import { assertCommandAllowed } from '../sandbox.js'
 import type { RunContext } from '../../runtime/context.js'
 import { getSession } from '../../db/repos/sessions.js'
-import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
+import { AUTOMATION_EFFORT_INPUT, PROVIDER_WITHOUT_MODEL, automationEffortRefusal, pinnedModel, savedEffortText } from './automation-model.js'
 import { unknownComputer } from './remote-common.js'
 
 const SCHEDULE_CREATE_DESCRIPTION =
@@ -43,6 +43,7 @@ const createInput = z.object({
     weeksFrom: WEEKS_FROM_INPUT,
     provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
     model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one: left out, the task follows your model."),
+    effort: AUTOMATION_EFFORT_INPUT,
     script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Ignored next to provider, model or checkIn.'),
     inThisConversation: z.boolean().optional().describe('Required from a chat: true runs it in this conversation as its follow-up, false in a thread of its own.'),
 })
@@ -136,7 +137,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
     const taskField = (runsTasks ? { task: TASK_INPUT } : {}) as { task: typeof TASK_INPUT }
     const foreman = ctx.agent.config.kind === 'foreman'
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
-    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script, task, inThisConversation }: z.infer<typeof foremanCreateInput> & { task?: AgentTaskInput }) => {
+    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, effort, checkIn, script, task, inThisConversation }: z.infer<typeof foremanCreateInput> & { task?: AgentTaskInput }) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
         if (cron && runAt) return BOTH_TIMINGS
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
@@ -144,7 +145,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
         if (weeksError) return weeksError
         if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
         if (givenTimezone && !isValidTimezone(givenTimezone)) return `Invalid timezone: ${givenTimezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
-        if (task && (provider || model || checkIn || script)) return 'A shown task runs with no model and no command: leave provider, model, checkIn and script out. Nothing changed.'
+        if (task && (provider || model || effort || checkIn || script)) return 'A shown task runs with no model and no command: leave provider, model, effort, checkIn and script out. Nothing changed.'
         if (!task && !body.trim()) return 'Give the body: what to run when it fires.'
         const slug = engineSlug(name)
         // A script never runs a model: a script block next to one is a field the model filled, not a command.
@@ -152,6 +153,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
         const scriptInput = namesModel ? undefined : script
         // A linked computer is never a default a model fills in: that one was meant to run as a script.
         if (namesModel && script && scriptRunsOnRef(script, null)) return 'A script runs no model, and this one names a computer: leave provider, model and checkIn out to run it there as a script, or leave script out for an instruction. Nothing changed.'
+        if (scriptInput && effort) return 'A script runs no model: leave effort out. Nothing changed.'
         const existing = scheduleExists(id, slug) ? await readSchedule(id, slug) : null
         // A routine created again under the same name keeps its zone: only a new one takes the workspace's.
         const timezone = givenTimezone || (existing ? undefined : workspaceTimezone)
@@ -171,15 +173,18 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
         }
         const pin = await pinnedModel(ctx, provider, model)
         if ('refusal' in pin) return pin.refusal
+        const effortRefused = automationEffortRefusal(ctx, effort, pin)
+        if (effortRefused) return effortRefused
         const chat = await chatWithPerson(ctx)
         if (chat && inThisConversation === undefined) return CONVERSATION_CHOICE
         const conversationId = inThisConversation ? chat : null
-        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}), conversationId }, ctx.author)
+        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, ...pin, effort, ...(foreman && checkIn ? { checkIn: true } : {}), conversationId }, ctx.author)
         const notes = [
             schedule.conversationId ? 'it runs in this conversation' : '',
             inThisConversation && !schedule.conversationId ? 'it runs in a thread of its own, as this is no chat with a person' : '',
             schedule.checkIn && !schedule.conversationId ? 'it wakes you in a check-in' : '',
             script ? 'an instruction run by a model, the script block was ignored since a script runs no model' : '',
+            savedEffortText(effort, schedule),
         ].filter(Boolean)
         return notes.length ? `Created schedule ${schedule.slug}: ${notes.join('; ')}` : `Created schedule ${schedule.slug}`
     }
@@ -216,6 +221,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                     schedule.enabled ? `Next run: ${nextRunAt(schedule, new Date()) ?? 'never'}` : '',
                     schedule.lastRunAt ? `Last run: ${schedule.lastRunAt}` : '',
                     schedule.model ? `Model: ${schedule.model}${schedule.provider ? ` (${schedule.provider})` : ''}` : '',
+                    schedule.effort ? `Effort: ${schedule.effort}` : '',
                     schedule.conversationId ? 'Runs in the conversation it was created from' : '',
                     schedule.checkIn && !schedule.conversationId ? 'Wakes you in a check-in' : '',
                     schedule.script?.task ? `Runs the shown task ${schedule.script.task.slug} in your browser without a model, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}` : '',
@@ -231,7 +237,7 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
         schedule_create: foreman ? tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: foremanCreateInput.extend(taskField), execute: create }) : tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: createInput.extend(taskField), execute: create }),
         schedule_update: tool({
             description:
-                'Update an existing scheduled task (name, description, cron, runAt, timezone, everyWeeks, provider, model, script settings, or enable/disable it). To rename a routine, pass name here: it keeps its slug and its runs. Never delete and recreate it to rename it. An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
+                'Update an existing scheduled task (name, description, cron, runAt, timezone, everyWeeks, provider, model, effort, script settings, or enable/disable it). To rename a routine, pass name here: it keeps its slug and its runs. Never delete and recreate it to rename it. An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
             inputSchema: z.object({
                 slug: z.string(),
                 name: z.string().trim().min(1).max(120).optional().describe('New display name. The slug, the schedule and the run history stay as they are.'),
@@ -245,10 +251,11 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                 enabled: z.boolean().optional(),
                 provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
                 model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one."),
+                effort: AUTOMATION_EFFORT_INPUT,
                 script: agentScriptInputSchema.optional().describe('Change where and how a script runs. Only on a script.'),
                 ...taskField,
             }),
-            execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script, task }) => {
+            execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, effort, script, task }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 if (cron && runAt) return BOTH_TIMINGS
                 if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
@@ -260,7 +267,9 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                 const current = await readSchedule(id, slug)
                 const weeksError = weeksRefusal({ everyWeeks, weeksFrom }, runAt ? false : Boolean(cron ?? current.cron))
                 if (weeksError) return weeksError
-                if (current.kind === 'script' && (model !== undefined || provider !== undefined)) return 'A script runs no model: leave provider and model out. Nothing changed.'
+                if (current.kind === 'script' && (model !== undefined || provider !== undefined || effort)) return 'A script runs no model: leave provider, model and effort out. Nothing changed.'
+                const effortRefused = automationEffortRefusal(ctx, effort, pin, current)
+                if (effortRefused) return effortRefused
                 if (current.kind !== 'script' && script) return `${slug} is an instruction: to run a command instead, delete it and create a script. Nothing changed.`
                 const runs = runsOf(current)
                 if (task && runs !== 'runs a shown task') return `${slug} ${runs}: to run a shown task instead, delete it and create it again with task. Nothing changed.`
@@ -277,11 +286,13 @@ export function scheduleTools(ctx: RunContext, { checkInsOnly = false, runsTasks
                     warning = settled.warning
                     nextScript = settled.script
                 }
-                await updateScheduleAt(id, slug, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, ...pin, ...(nextScript ? { script: nextScript } : {}) })
+                const saved = await updateScheduleAt(id, slug, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, ...pin, effort, ...(nextScript ? { script: nextScript } : {}) })
                 const renamed = name !== undefined && name !== current.name ? `; renamed to "${name}", slug and run history unchanged` : ''
-                if (warning) return savedScript('Updated', `${slug}${renamed}`, warning)
-                if (body !== undefined && body !== current.body) return `Updated schedule ${slug} (body replaced: ${current.body.length} → ${body.length} chars)${renamed}`
-                return `Updated schedule ${slug}${renamed}`
+                const effortText = savedEffortText(effort, saved)
+                const changes = `${renamed}${effortText && `; ${effortText}`}`
+                if (warning) return savedScript('Updated', `${slug}${changes}`, warning)
+                if (body !== undefined && body !== current.body) return `Updated schedule ${slug} (body replaced: ${current.body.length} → ${body.length} chars)${changes}`
+                return `Updated schedule ${slug}${changes}`
             },
         }),
         schedule_edit: tool({

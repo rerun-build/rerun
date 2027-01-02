@@ -7,6 +7,7 @@ const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-triggers-'))
 process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it, beforeEach } = await import('vitest')
+const { asSchema } = await import('ai')
 const { triggerTools } = await import('./trigger.js')
 const { readTrigger, writeTrigger } = await import('../../triggers/loader.js')
 
@@ -149,5 +150,32 @@ describe('trigger_create of the Chief of Staff', () => {
         expect(foreman()).toContain('give that coworker the trigger instead.')
         expect(foreman()).not.toContain('coworker_triggers')
         expect(tools.trigger_create!.description).not.toContain('account tools')
+    })
+})
+
+describe('the reasoning effort of a trigger (RER-2143)', () => {
+    // As a model's call goes: a field the schema does not know is dropped before the tool runs.
+    async function runAsModel(name: string, args: Record<string, unknown>): Promise<string> {
+        const parsed = await asSchema(tools[name].inputSchema).validate!(args)
+        if (!parsed.success) throw parsed.error
+        return run(name, parsed.value as Record<string, unknown>)
+    }
+    const hook = { name: 'Effort hook', description: 'x', body: 'Answer.', model: 'claude-sonnet-5' }
+
+    it('is saved at creation, changed by an update, read back and taken off with null', async () => {
+        expect(await runAsModel('trigger_create', { ...hook, effort: 'low' })).toContain('Created trigger effort-hook (POST), effort low.')
+        expect(await readTrigger(id, 'effort-hook')).toMatchObject({ model: 'claude-sonnet-5', effort: 'low' })
+        expect(await runAsModel('trigger_update', { slug: 'effort-hook', effort: 'high' })).toBe('Updated trigger effort-hook; effort high')
+        expect(await run('trigger_get', { slug: 'effort-hook' })).toContain('Model: claude-sonnet-5 (claude)\nEffort: high\n')
+        expect(await runAsModel('trigger_update', { slug: 'effort-hook', effort: null })).toBe('Updated trigger effort-hook; no effort of its own')
+        expect((await readTrigger(id, 'effort-hook')).effort).toBeNull()
+    })
+
+    it('is refused, and nothing is written, when the model does not take it', async () => {
+        const before = await readTrigger(id, slug)
+        expect(await runAsModel('trigger_update', { slug, body: 'Something else.', effort: 'ultra' })).toContain('claude-opus-4-8 does not take effort "ultra"')
+        expect(await readTrigger(id, slug)).toEqual(before)
+        expect(await runAsModel('trigger_create', { ...hook, name: 'Refused hook', effort: 'ultra' })).toContain('Nothing changed.')
+        await expect(readTrigger(id, 'refused-hook')).rejects.toThrow()
     })
 })

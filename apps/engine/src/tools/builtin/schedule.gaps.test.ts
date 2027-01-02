@@ -22,9 +22,9 @@ const { scheduleFile, schedulesDir } = await import('../../config/paths.js')
 
 let agentCount = 0
 
-function freshAgent() {
+function freshAgent(running = { provider: 'openai', model: 'gpt-5' }) {
     const id = `sched-${++agentCount}`
-    const tools = scheduleTools({ agent: { id, config: { kind: 'user' }, resolved: { connection: { id: 'cnx-openai' }, provider: 'openai', model: 'gpt-5' } }, sessionId: 'no-session', provider: 'openai', model: 'gpt-5' } as any)
+    const tools = scheduleTools({ agent: { id, config: { kind: 'user' }, resolved: { connection: { id: 'cnx-openai' }, provider: 'openai', model: 'gpt-5' } }, sessionId: 'no-session', ...running } as any)
     const run = async (name: string, args: Record<string, unknown>) => (await runTool(tools[name], args, {})) as string
     return { id, run }
 }
@@ -95,7 +95,14 @@ describe('schedule_create', () => {
         expect(await readSchedule(id, 'weekly-report')).toMatchObject({ name: 'Weekly report', description: 'Report every Monday', body: 'Write the report.', cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', enabled: true, connectionId: null, provider: null, model: null })
     })
 
-    it('pins the running connection and provider for a model named without one', async () => {
+    it('pins the connection of the provider named, when it is the one of the backup the run is on', async () => {
+        const { id, run } = freshAgent({ provider: 'anthropic', model: 'claude-opus-4-8' })
+        const anthropic = await createConnection({ name: 'Anthropic', provider: 'anthropic', models: DEFAULT_CONNECTION_MODELS.anthropic, extraModels: [], keys: {} })
+        await run('schedule_create', { ...base, cron: '0 9 * * 1', provider: 'anthropic', model: 'claude-opus-4-8' })
+        expect(await readSchedule(id, 'weekly-report')).toMatchObject({ connectionId: anthropic.id, provider: 'anthropic', model: 'claude-opus-4-8' })
+    })
+
+    it('pins the coworker\'s connection and provider for a model named without one', async () => {
         const { id, run } = freshAgent()
         await run('schedule_create', { ...base, cron: '0 9 * * 1', model: 'gpt-5-mini' })
         expect(await readSchedule(id, 'weekly-report')).toMatchObject({ connectionId: 'cnx-openai', provider: 'openai', model: 'gpt-5-mini' })

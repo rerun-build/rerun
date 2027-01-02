@@ -4,7 +4,7 @@ import { ADDON_NAMES, addonSlugSchema, engineSlug, providerSchema, triggerMethod
 import { deleteTrigger, listTriggers, readTrigger, rotateTriggerToken, triggerExists, writeTrigger } from '../../triggers/loader.js'
 import { triggerPublicUrl, urlLine } from '../../triggers/url.js'
 import type { RunContext } from '../../runtime/context.js'
-import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
+import { AUTOMATION_EFFORT_INPUT, PROVIDER_WITHOUT_MODEL, automationEffortRefusal, pinnedModel, savedEffortText } from './automation-model.js'
 
 // The Chief of Staff's own triggers wake it without its account tools, like its routines. The group that
 // reaches a coworker's triggers is named only to a run whose brief holds it.
@@ -53,16 +53,20 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 methods: z.array(triggerMethodSchema).optional().describe('HTTP methods the URL accepts. Defaults to POST only. Adding GET means any link preview can fire it.'),
                 provider: providerSchema.optional().describe('Model provider to run this trigger under. Only with a model, and only for a provider plugged into this box.'),
                 model: z.string().optional().describe('Model id to run this trigger under. Only if the user asks for one: left out, it follows your model.'),
+                effort: AUTOMATION_EFFORT_INPUT,
             }),
-            execute: async ({ name, description, body, methods, provider, model }) => {
+            execute: async ({ name, description, body, methods, provider, model, effort }) => {
                 const pin = await pinnedModel(ctx, provider, model)
                 if ('refusal' in pin) return pin.refusal
+                const effortRefused = automationEffortRefusal(ctx, effort, pin)
+                if (effortRefused) return effortRefused
                 const slug = engineSlug(name)
                 const refusal = triggerExists(id, slug) ? managedElsewhere(await readTrigger(id, slug)) : null
                 if (refusal) return refusal
-                const trigger = await writeTrigger(id, { name, description, body, methods, ...pin }, ctx.author)
+                const trigger = await writeTrigger(id, { name, description, body, methods, ...pin, effort }, ctx.author)
                 const url = await triggerPublicUrl(id, trigger)
-                return `Created trigger ${trigger.slug} (${trigger.methods.join('/')}). ${urlLine(url)}`
+                const effortText = savedEffortText(effort, trigger)
+                return `Created trigger ${trigger.slug} (${trigger.methods.join('/')})${effortText && `, ${effortText}`}. ${urlLine(url)}`
             },
         }),
         trigger_get: tool({
@@ -78,6 +82,8 @@ export function triggerTools(ctx: RunContext): ToolSet {
                     trigger.description ? `Description: ${trigger.description}` : '',
                     trigger.messages ? '' : `Methods: ${trigger.methods.join('/')}`,
                     `Enabled: ${trigger.enabled}`,
+                    trigger.model ? `Model: ${trigger.model}${trigger.provider ? ` (${trigger.provider})` : ''}` : '',
+                    trigger.effort ? `Effort: ${trigger.effort}` : '',
                     `Calls: ${trigger.fireCount}${trigger.lastFiredAt ? ` (last ${trigger.lastFiredAt})` : ''}`,
                     address,
                     '',
@@ -119,7 +125,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
         }),
         trigger_update: tool({
             description:
-                'Update a webhook trigger: its description, instruction body, accepted HTTP methods, model, or enable/disable it. The name and URL cannot change. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with trigger_get, never for one you reconstructed from memory. For ANY partial change to the body, use trigger_edit instead.',
+                'Update a webhook trigger: its description, instruction body, accepted HTTP methods, model, effort, or enable/disable it. The name and URL cannot change. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with trigger_get, never for one you reconstructed from memory. For ANY partial change to the body, use trigger_edit instead.',
             inputSchema: z.object({
                 slug: z.string(),
                 description: z.string().optional(),
@@ -128,8 +134,9 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 enabled: z.boolean().optional(),
                 provider: providerSchema.optional().describe('Model provider to run this trigger under. Only with a model, and only for a provider plugged into this box.'),
                 model: z.string().optional().describe('Model id to run this trigger under. Only if the user asks for one.'),
+                effort: AUTOMATION_EFFORT_INPUT,
             }),
-            execute: async ({ slug, description, body, methods, enabled, provider, model }) => {
+            execute: async ({ slug, description, body, methods, enabled, provider, model, effort }) => {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
                 if (provider && !model) return PROVIDER_WITHOUT_MODEL
                 const pin = model ? await pinnedModel(ctx, provider, model) : {}
@@ -139,16 +146,21 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 const calledOtherwise = methods !== undefined && (methods.length !== current.methods.length || methods.some(method => !current.methods.includes(method)))
                 const refusal = current.messages || switched || calledOtherwise ? managedElsewhere(current) : null
                 if (refusal) return refusal
-                await writeTrigger(id, {
+                const effortRefused = automationEffortRefusal(ctx, effort, pin, current)
+                if (effortRefused) return effortRefused
+                const saved = await writeTrigger(id, {
                     name: current.name,
                     description: description ?? current.description,
                     body: body ?? current.body,
                     methods: methods ?? current.methods,
                     enabled: enabled ?? current.enabled,
                     ...pin,
+                    effort,
                 })
-                if (body !== undefined && body !== current.body) return `Updated trigger ${slug} (body replaced: ${current.body.length} → ${body.length} chars)`
-                return `Updated trigger ${slug}`
+                const effortText = savedEffortText(effort, saved)
+                const changes = effortText && `; ${effortText}`
+                if (body !== undefined && body !== current.body) return `Updated trigger ${slug} (body replaced: ${current.body.length} → ${body.length} chars)${changes}`
+                return `Updated trigger ${slug}${changes}`
             },
         }),
         trigger_rotate_token: tool({

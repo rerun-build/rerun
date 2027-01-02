@@ -33,6 +33,13 @@ async function run(name: string, args: Record<string, unknown>, from = tools): P
     return (await from[name].execute!(args, { toolCallId: 'c', messages: [] })) as string
 }
 
+// As a model's call goes: a field the schema does not know is dropped before the tool runs.
+async function runAsModel(name: string, args: Record<string, unknown>, from = tools): Promise<string> {
+    const parsed = await asSchema(from[name].inputSchema).validate!(args)
+    if (!parsed.success) throw parsed.error
+    return run(name, parsed.value as Record<string, unknown>, from)
+}
+
 beforeEach(async () => {
     await writeSchedule(id, {
         name: 'Daily research',
@@ -447,5 +454,62 @@ describe('a routine that runs a shown task', () => {
         expect(await run('schedule_edit', { slug: 'weekly-entry', oldString: 'exit 1', newString: 'exit 0' }, shown)).toContain('no body to edit')
         expect(await run('schedule_update', { slug: 'weekly-entry', body: 'echo hi' }, shown)).toContain('runs a shown task')
         expect(await run('schedule_update', { slug, task }, shown)).toContain('is an instruction')
+    })
+})
+
+describe('the reasoning effort of a routine (RER-2143)', () => {
+    const luna = { provider: 'codex', model: 'gpt-6-luna' } as const
+    const codex = { ...ctx, provider: 'codex', agent: { ...ctx.agent, resolved: { connection: { id: 'cnx-codex' }, provider: 'codex', model: 'gpt-6.3-astra' } } }
+    const onCodex = scheduleTools(codex)
+    const quota = { name: 'Quota check', description: 'x', body: 'Read the quota.', cron: '30 7 * * *' }
+    const saved = () => readSchedule(id, 'quota-check')
+
+    beforeEach(() => deleteSchedule(id, 'quota-check'))
+
+    it('is saved with the routine, said in the answer and read back', async () => {
+        expect(await runAsModel('schedule_create', { ...quota, ...luna, effort: 'low' }, onCodex)).toBe('Created schedule quota-check: effort low')
+        expect(await saved()).toMatchObject({ model: 'gpt-6-luna', effort: 'low' })
+        expect(await run('schedule_get', { slug: 'quota-check' }, onCodex)).toContain('Model: gpt-6-luna (codex)\nEffort: low\n')
+    })
+
+    it('is changed by an update, kept through a new model, and taken off with null', async () => {
+        await writeSchedule(id, { ...quota, ...luna })
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', ...luna, effort: 'low' }, onCodex)).toBe('Updated schedule quota-check; effort low')
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', effort: 'max' }, onCodex)).toBe('Updated schedule quota-check; effort max')
+        await runAsModel('schedule_update', { slug: 'quota-check', provider: 'codex', model: 'gpt-6.3-astra' }, onCodex)
+        expect(await saved()).toMatchObject({ model: 'gpt-6.3-astra', effort: 'max' })
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', effort: null }, onCodex)).toBe('Updated schedule quota-check; no effort of its own')
+        expect((await saved()).effort).toBeNull()
+    })
+
+    it('is checked against the model the routine runs: the one named, its own, or its coworker\'s', async () => {
+        const refused = 'gpt-6-luna does not take effort "ultra". It takes: low, medium, high, xhigh, max. Nothing changed.'
+        expect(await runAsModel('schedule_create', { ...quota, ...luna, effort: 'ultra' }, onCodex)).toBe(refused)
+        expect(scheduleExists(id, 'quota-check')).toBe(false)
+
+        await writeSchedule(id, { ...quota, ...luna, effort: 'low' })
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', body: 'Something else.', effort: 'ultra' }, onCodex)).toBe(refused)
+        expect(await saved()).toMatchObject({ body: 'Read the quota.', effort: 'low' })
+
+        await deleteSchedule(id, 'quota-check')
+        expect(await runAsModel('schedule_create', { ...quota, effort: 'ultra' }, onCodex)).toBe('Created schedule quota-check: effort ultra')
+        expect(await saved()).toMatchObject({ model: null, effort: 'ultra' })
+        const onHaiku = scheduleTools({ ...ctx, agent: { ...ctx.agent, resolved: { ...ctx.agent.resolved, model: 'claude-haiku-4-5' } } })
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', effort: 'low' }, onHaiku)).toContain('claude-haiku-4-5 takes no reasoning effort')
+    })
+
+    it('is checked against the coworker\'s provider while the run is on a backup', async () => {
+        const onBackup = scheduleTools({ ...codex, provider: 'claude', model: 'claude-opus-4-8' })
+        expect(await runAsModel('schedule_create', { ...quota, model: luna.model, effort: 'ultra' }, onBackup)).toContain('It takes: low, medium, high, xhigh, max.')
+        expect(await runAsModel('schedule_create', { ...quota, model: luna.model, effort: 'max' }, onBackup)).toBe('Created schedule quota-check: effort max')
+        expect(await saved()).toMatchObject({ connectionId: 'cnx-codex', provider: 'codex', model: 'gpt-6-luna', effort: 'max' })
+    })
+
+    it('is refused on what runs no model', async () => {
+        expect(await runAsModel('schedule_create', { ...quota, body: 'python3 quota.py', script: {}, effort: 'low' })).toBe('A script runs no model: leave effort out. Nothing changed.')
+        expect(scheduleExists(id, 'quota-check')).toBe(false)
+        await run('schedule_create', { ...quota, body: 'python3 quota.py', script: {} })
+        expect(await runAsModel('schedule_update', { slug: 'quota-check', effort: 'low' })).toContain('A script runs no model')
+        expect(await runAsModel('schedule_create', { ...quota, body: '', effort: 'low', task: { slug: 'create' } }, scheduleTools(ctx, { runsTasks: true }))).toContain('A shown task runs with no model')
     })
 })

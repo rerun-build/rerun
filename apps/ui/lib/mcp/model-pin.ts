@@ -1,4 +1,4 @@
-import { canonicalModelId, effortFor, providerSchema, reasoningEffortSchema, reasoningEffortsOf, type Provider, type ReasoningEffort } from '@rerun/contracts'
+import { canonicalModelId, effortFor, effortRefusal, providerSchema, reasoningEffortSchema, type Provider, type ReasoningEffort } from '@rerun/contracts'
 
 import type { BoxConnection } from '@/lib/engine/types'
 
@@ -98,9 +98,8 @@ export function parseEffort(value: unknown): ReasoningEffort | null | undefined 
 
 export function checkEffort(effort: ReasoningEffort, target: EffortTarget): void {
     if (!target.model) throw new Error('An effort goes with a model of its own: pass connectionId and model with it.')
-    const levels = reasoningEffortsOf(target.provider, target.model)
-    if (levels.length === 0) throw new Error(`${target.model} takes no reasoning effort: leave effort out, or pass null.`)
-    if (!levels.includes(effort)) throw new Error(`${target.model} does not take effort "${effort}". It takes: ${levels.join(', ')}.`)
+    const refusal = effortRefusal(target.provider, target.model, effort)
+    if (refusal) throw new Error(refusal)
 }
 
 // The effort written on a coworker. A new model named without an effort keeps the one it had, brought
