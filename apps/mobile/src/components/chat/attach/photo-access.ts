@@ -30,8 +30,10 @@ export function usePhotoAccess() {
         }
     }, [])
 
-    const ask = async () => {
-        if (mediaLibrary) setAccess(await accessIn(mediaLibrary.requestPermissionsAsync()))
+    const ask = async (): Promise<PhotoAccess> => {
+        const answered = mediaLibrary ? await accessIn(mediaLibrary.requestPermissionsAsync()) : 'off'
+        setAccess(answered)
+        return answered
     }
 
     return { access, ask }

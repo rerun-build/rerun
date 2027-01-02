@@ -192,6 +192,10 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
         // Android's grid comes with its own tabs and its own Done: it needs the room.
         if (GALLERY_COVERS) travel(tallest)
     }
+    // The photos chosen in iOS's own question are only ones the app may see: none comes back picked.
+    const showRecentPhotos = async () => {
+        if ((await askForPhotos()) !== 'all') pickPhotos()
+    }
     const tileOpensPhotos = GALLERY_EMBEDDED && photoAccess === 'off'
     const actions: AttachAction[] = [
         ...(GALLERY_EMBEDDED ? [] : [{ key: 'camera', label: t('camera'), icon: 'camera' as const, disabled: filled, onPress: () => void openCamera() }]),
@@ -222,7 +226,7 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
                             </Pressable>
                         )}
                         {GALLERY_EMBEDDED && (photoAccess === 'ask' || photoAccess === 'off') && (
-                            <PhotosTile label={tileOpensPhotos ? t('allPhotos') : t('showRecentPhotos')} disabled={full} onPress={tileOpensPhotos ? pickPhotos : () => void askForPhotos()} style={{ position: 'absolute', top: TRAY_TOP, start: BESIDE_CAMERA, end: spacing.lg, height: TILE }} />
+                            <PhotosTile label={tileOpensPhotos ? t('allPhotos') : t('showRecentPhotos')} disabled={full} onPress={tileOpensPhotos ? pickPhotos : () => void showRecentPhotos()} style={{ position: 'absolute', top: TRAY_TOP, start: BESIDE_CAMERA, end: spacing.lg, height: TILE }} />
                         )}
                         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: picked.length > 0 ? foot + ATTACH_ROOM : foot }}>
                             <AttachRows actions={actions} />
