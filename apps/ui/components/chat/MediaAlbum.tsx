@@ -24,6 +24,7 @@ function MediaTile({ item, shape, onOpen }: { item: MediaAlbumItem; shape: Media
             onClick={onOpen}
             title={item.name}
             aria-label={t('open', { name: item.name })}
+            data-picture-src={item.src}
             className={cn('overflow-hidden rounded-2xl bg-muted transition-opacity hover:opacity-90', natural ? 'max-h-72 max-w-full' : cn('w-full', MEDIA_CELL_ASPECT[shape]))}
         >
             <img src={item.src} alt={item.name} loading="lazy" decoding="async" className={natural ? 'max-h-72 max-w-full object-contain' : 'size-full object-cover'} />

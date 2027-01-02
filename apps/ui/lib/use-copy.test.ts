@@ -3,6 +3,8 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { stubPictureClipboard } from '@/test/picture-clipboard'
+
 import { useCopy } from './use-copy'
 
 let root: Root
@@ -53,7 +55,7 @@ beforeEach(() => {
     write.mockReset().mockImplementation(async items => {
         await (items[0] as unknown as FakeClipboardItem).items['text/plain']
     })
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText, write }, configurable: true })
+    vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText, write } as unknown as Clipboard)
     vi.stubGlobal('ClipboardItem', FakeClipboardItem)
     root = createRoot(document.createElement('div'))
 })
@@ -61,6 +63,7 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     vi.useRealTimers()
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
 })
 
@@ -120,5 +123,32 @@ describe('useCopy', () => {
         mount()
         expect(await copy(Promise.resolve('https://example.com/c/abc'))).toBe(true)
         expect(writeText).toHaveBeenCalledWith('https://example.com/c/abc')
+    })
+
+    it('hands a picture to the clipboard as a PNG at once, in the click', async () => {
+        const clipboard = stubPictureClipboard()
+        mount()
+        const going = copier.copyImage('/raw/pump.jpg')
+        expect(clipboard.write).toHaveBeenCalledTimes(1)
+        await act(async () => {
+            expect(await going).toBe(true)
+        })
+        expect(await clipboard.pictures()).toEqual([{ type: 'image/png', src: '/raw/pump.jpg' }])
+        expect(copier.copied).toBe(true)
+        await wait(1200)
+        expect(copier.copied).toBe(false)
+    })
+
+    it.each([
+        ['cannot be read', () => void stubPictureClipboard({ readable: false })],
+        ['is refused', () => void stubPictureClipboard().write.mockRejectedValue(new Error('denied'))],
+        ['meets a browser without a clipboard for pictures', () => (stubPictureClipboard(), void vi.stubGlobal('ClipboardItem', undefined))],
+    ])('says the copy failed when a picture %s', async (_case, stub) => {
+        stub()
+        mount()
+        await act(async () => {
+            expect(await copier.copyImage('/raw/pump.jpg')).toBe(false)
+        })
+        expect(copier.copied).toBe(false)
     })
 })
