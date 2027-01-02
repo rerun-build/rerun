@@ -88,7 +88,8 @@ export function AttachPanelProvider({ children }: { children: ReactNode }) {
             covered,
             base,
             show: next => {
-                setView(next)
+                // Asked for after a question of the system: the panel may have closed meanwhile.
+                setView(current => (current === null ? null : next))
                 if (next === 'tray') height.set(withTiming(base, PANEL_TRAVEL))
             },
             open: opener => {

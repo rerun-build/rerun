@@ -204,15 +204,32 @@ describe('the attach panel', () => {
         it.each([
             ['refused', REFUSED],
             ['only a few photos', LIMITED],
-        ])('leads to all the photos once asked and answered: %s', async (_, answer) => {
+        ])('opens all the photos as soon as iOS is answered: %s', async (_, answer) => {
             mockReadPhotoAccess.mockResolvedValue(NEVER_ASKED)
             mockAskPhotoAccess.mockResolvedValue(answer)
             await open()
             await fireEvent.press(screen.getByLabelText('Show recent photos'))
+            expect(screen.getByText('gallery grid')).toBeTruthy()
+            await fireEvent.press(screen.getByLabelText('Back'))
             expect(screen.queryByText('gallery strip')).toBeNull()
             expect(screen.getAllByLabelText('All photos')).toHaveLength(1)
             await fireEvent.press(screen.getByLabelText('All photos'))
-            expect(screen.getByText('gallery grid')).toBeTruthy()
+            await act(async () => mockPick?.([photo('a')]))
+            await fireEvent.press(screen.getByLabelText('Attach 1 item'))
+            expect(screen.getByText('attached a')).toBeTruthy()
+        })
+
+        it('stays closed when it was closed while iOS was asking', async () => {
+            mockReadPhotoAccess.mockResolvedValue(NEVER_ASKED)
+            let answer: (access: PhotoAccess) => void = () => {}
+            mockAskPhotoAccess.mockReturnValue(new Promise(resolve => (answer = resolve)))
+            await open()
+            await fireEvent.press(screen.getByLabelText('Show recent photos'))
+            await fireEvent.press(screen.getByLabelText('plus'))
+            await wait(1000)
+            expect(screen.queryByTestId('attach-panel')).toBeNull()
+            await act(async () => answer(LIMITED))
+            expect(screen.queryByTestId('attach-panel')).toBeNull()
         })
 
         it('still leads to all the photos when the access cannot be read', async () => {
