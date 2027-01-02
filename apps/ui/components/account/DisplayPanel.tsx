@@ -15,6 +15,7 @@ import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { setAppFont, useAppFont } from '@/lib/app-font'
 import { APP_FONTS } from '@/lib/app-font-keys'
 import { setLinkTarget, useLinkTarget } from '@/lib/browser/link-target'
+import { setAnswerBubbles, useAnswerBubbles } from '@/lib/chat/answer-bubbles'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
 import { setChatWidth, useChatWidth } from '@/lib/chat/chat-width'
 import { CHAT_WIDTHS } from '@/lib/chat/chat-width-keys'
@@ -22,7 +23,7 @@ import { setContextGauge, useContextGauge } from '@/lib/chat/context-gauge'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { CHAT_TEXT_SIZES } from '@/lib/chat/chat-text-size-keys'
 import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
-import { AudioWaveformIcon, CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, Maximize2Icon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
+import { AudioWaveformIcon, CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, Maximize2Icon, MessageSquareIcon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
 import { setReadAloud, useReadAloud } from '@/lib/voice/read-aloud'
 
 const OPTION_LABEL = { small: 'small', default: 'default', large: 'large', wide: 'wide', full: 'full' } as const
@@ -38,6 +39,7 @@ export function DisplayPanel() {
     const width = useChatWidth()
     const font = useAppFont()
     const enterKey = useEnterKey()
+    const answerBubbles = useAnswerBubbles()
     const contextGauge = useContextGauge()
     const mod = useModKeyLabel()
     const linkTarget = useLinkTarget()
@@ -76,6 +78,7 @@ export function DisplayPanel() {
                         className="max-md:hidden"
                         actions={<Segmented variant="compact" label={t('chatWidth')} value={width} onChange={setChatWidth} options={CHAT_WIDTHS.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
                     />
+                    <PanelToggle icon={MessageSquareIcon} title={t('answerBubbles')} description={t('answerBubblesHint')} checked={answerBubbles} onCheckedChange={setAnswerBubbles} />
                     <PanelRow
                         icon={CornerDownLeftIcon}
                         title={t('enterKey')}

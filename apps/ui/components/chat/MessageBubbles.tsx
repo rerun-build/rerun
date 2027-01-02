@@ -4,6 +4,7 @@ import { AgentWorkspaceMessage } from '@/components/chat/AgentWorkspaceMessage'
 import { AGENT_BUBBLE_SURFACE } from '@/components/chat/bubble-styles'
 import { MessageTimeTooltip } from '@/components/chat/MessageTimeTooltip'
 import { QuotableBubble } from '@/components/chat/quote/QuotableBubble'
+import { useAnswerBubbles } from '@/lib/chat/answer-bubbles'
 import { type BubbleFrame, splitIntoBubbles } from '@/lib/chat/message-bubbles'
 import { cn } from '@/lib/utils'
 import { Fragment, useMemo } from 'react'
@@ -23,8 +24,32 @@ const FRAME_CLASSES: Record<BubbleFrame, string> = {
     media: 'max-w-[88%] md:max-w-[92%]',
 }
 
+// As wide as its text, so the reply icon stays beside a short answer; a table, a code block or a diagram takes the whole row.
+const WHOLE_ANSWER_WIDTH = 'w-fit max-w-full has-[[data-streamdown=table-wrapper],[data-streamdown=code-block],[data-streamdown=mermaid-block]]:w-full'
+
+/** An answer of a coworker, in bubbles unless Display switched them off. */
+export function MessageBubbles(props: MessageBubblesProps) {
+    return useAnswerBubbles() ? <SectionBubbles {...props} /> : <WholeAnswer {...props} />
+}
+
+/** The whole answer on the page, without a surface. */
+function WholeAnswer({ agentId, children, isAnimating = false, createdAt }: MessageBubblesProps) {
+    return (
+        <QuotableBubble side="assistant" bubbleClassName={WHOLE_ANSWER_WIDTH}>
+            {/* At its start: the middle of a long answer can be under the message box. */}
+            <MessageTimeTooltip createdAt={createdAt} side="top">
+                <div data-answer-layout="page" data-chat-text data-quote-text="assistant" className="w-full min-w-0 py-1">
+                    <AgentWorkspaceMessage agentId={agentId} isAnimating={isAnimating}>
+                        {children}
+                    </AgentWorkspaceMessage>
+                </div>
+            </MessageTimeTooltip>
+        </QuotableBubble>
+    )
+}
+
 /** An answer drawn as a stack of bubbles, one per section. */
-export function MessageBubbles({ agentId, children, isAnimating = false, createdAt }: MessageBubblesProps) {
+function SectionBubbles({ agentId, children, isAnimating = false, createdAt }: MessageBubblesProps) {
     const bubbles = useMemo(() => splitIntoBubbles(children), [children])
 
     return (

@@ -26,6 +26,8 @@
         "sidebarCoworkers": "コワーカー",
         "sidebarConversations": "会話",
         "chatWidth": "チャットの幅",
+        "answerBubbles": "吹き出し",
+        "answerBubblesHint": "コワーカーの回答を囲みます。",
         "wide": "広い",
         "full": "全幅",
         "enterKey": "Enterキー",

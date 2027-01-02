@@ -26,6 +26,8 @@
         "sidebarCoworkers": "동료",
         "sidebarConversations": "대화",
         "chatWidth": "채팅 너비",
+        "answerBubbles": "말풍선",
+        "answerBubblesHint": "동료의 답변을 감싸요.",
         "wide": "넓게",
         "full": "전체",
         "enterKey": "Enter 키",
