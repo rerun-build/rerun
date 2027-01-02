@@ -101,8 +101,8 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
         const at = resolved ? resolved.list.findIndex(message => message.id === resolved.id) : -1
         const engineId = resolved ? engineMessageIdOf(resolved.id) : null
         if (!resolved || at < 0 || !engineId) return failed('notReady')
-        // The engine writes the message again under a new row: the id of the old one must not stay on it.
-        live.current.setMessages([...resolved.list.slice(0, at), { ...resolved.list[at], id: generateId() }])
+        // The engine writes the message again under a new row: neither the id of the old one nor its reactions stay on it.
+        live.current.setMessages([...resolved.list.slice(0, at), { ...withReactions(resolved.list[at], []), id: generateId() }])
         live.current.regenerate({ replaceFrom: resolved.id })
     })
 

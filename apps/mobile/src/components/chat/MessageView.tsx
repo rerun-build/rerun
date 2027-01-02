@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseThreadNote, parseTriggeringMessage, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, stoppedTaskOf, meetingNeedsMachineOf, pageStepLines, pageStepStatus, pageStepSymbolOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type ThreadNote, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseThreadNote, parseTriggeringMessage, parseTriggerPayload, isReactionAlone, isUndrawnTool, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, stoppedTaskOf, meetingNeedsMachineOf, pageStepLines, pageStepStatus, pageStepSymbolOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type ThreadNote, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { router } from 'expo-router'
 import { memo } from 'react'
@@ -42,12 +42,12 @@ type ToolPart = { type: string; toolName?: string; toolCallId?: string; state?: 
 // The Foreman's shortcuts to a coworker: no question, nothing to answer, a chip under its text.
 const FOREMAN_SHORTCUTS = new Set(['show_agents', 'open_connector_setup'])
 
-// The quick replies are chips under the message, never a step. A HITL call is answered through its
-// block and its reply draws a receipt, so it only keeps its step when it failed, which is where the
-// error shows.
+// The quick replies are chips under the message, a reaction one under the message it was set on, never a
+// step. A HITL call is answered through its block and its reply draws a receipt, so it only keeps its step
+// when it failed, which is where the error shows.
 function isStep(part: ToolPart): boolean {
     const name = toolNameOf(part)
-    if (name === QUICK_REPLIES_TOOL) return false
+    if (isUndrawnTool(name)) return false
     return !hitlKindOf(name) || part.state === 'output-error'
 }
 
@@ -213,6 +213,7 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
     // A shortcut the Foreman draws before it writes about it, shown under that text as on the web.
     let underText: Block[] = []
     const lastPart = message.parts.length - 1
+    const withoutThoughts = !(isLastAssistant && running) && isReactionAlone(message.parts)
     const subRuns = pairSubRuns(message.parts as { type: string; id?: string; toolCallId?: string; toolName?: string; data?: unknown }[], { settled })
     const flushText = (key: string) => {
         if (!buffer.trim()) return
@@ -247,6 +248,7 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
             return
         }
         if (part.type === 'reasoning') {
+            if (withoutThoughts) return
             const text = (part as { text: string }).text.trim()
             const streaming = isLastAssistant && running && index === lastPart
             if (!text && !streaming) return

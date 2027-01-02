@@ -1,4 +1,4 @@
-import type { MessageReaction } from '@rerun/contracts'
+import { COWORKER_REACTION_ID, type MessageReaction } from '@rerun/contracts'
 import { useRef, useState, type ReactNode } from 'react'
 import { Modal, Pressable, ScrollView, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -6,10 +6,12 @@ import { useTranslations } from 'use-intl'
 
 import { EmojiGlyph, EmojiPicker } from '@/components/coworker/EmojiPicker'
 import { AppText } from '@/components/ui/AppText'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
+import type { Coworker } from '@/types/coworker'
 
 import { AuthorAvatar } from '../AuthorAvatar'
 
@@ -64,12 +66,12 @@ export function EmojiReactionSheet({ onPick, onClose }: { onPick: (emoji: string
     )
 }
 
-// Who reacted to a message, all of them or by emoji.
-export function ReactionsSheet({ reactions, onClose }: { reactions: readonly MessageReaction[]; onClose: () => void }) {
+// Who reacted to a message, all of them or by emoji: the members, and the coworker of the conversation.
+export function ReactionsSheet({ reactions, coworker, onClose }: { reactions: readonly MessageReaction[]; coworker: Coworker; onClose: () => void }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.reactions')
     const [shown, setShown] = useState<string | null>(null)
-    const profileOf = useMemberProfiles([...new Set(reactions.flatMap(reaction => reaction.memberIds))])
+    const profileOf = useMemberProfiles([...new Set(reactions.flatMap(reaction => reaction.memberIds).filter(id => id !== COWORKER_REACTION_ID))])
     const rows = reactions.filter(reaction => shown === null || reaction.emoji === shown).flatMap(reaction => reaction.memberIds.map(memberId => ({ memberId, emoji: reaction.emoji })))
     const total = reactions.reduce((sum, reaction) => sum + reaction.memberIds.length, 0)
     const tab = (key: string | null, label: ReactNode, count: number) => {
@@ -97,12 +99,13 @@ export function ReactionsSheet({ reactions, onClose }: { reactions: readonly Mes
             </ScrollView>
             <View>
                 {rows.map(({ memberId, emoji }) => {
-                    const profile = profileOf(memberId)
+                    const byCoworker = memberId === COWORKER_REACTION_ID
+                    const profile = byCoworker ? null : profileOf(memberId)
                     return (
                         <View key={`${memberId}-${emoji}`} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52 }}>
-                            {profile ? <AuthorAvatar author={profile} size={32} /> : <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: theme.muted }} />}
+                            {byCoworker ? <CoworkerFace coworker={coworker} size={32} animated={false} /> : profile ? <AuthorAvatar author={profile} size={32} /> : <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: theme.muted }} />}
                             <AppText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.regular, fontSize: 17 }}>
-                                {profile?.name ?? ''}
+                                {byCoworker ? coworker.name : (profile?.name ?? '')}
                             </AppText>
                             <Text style={{ fontSize: 20 }}>{emoji}</Text>
                         </View>
