@@ -97,8 +97,14 @@
         "whoCanWrite": "Кој може да пишува",
         "mail": {
             "open": "Отворено",
-            "strict": "Строго"
+            "strict": "Строго",
+            "off": "Исклучено"
         },
+        "allCoworkers": "Сите колеги",
+        "mixed": "Различно",
+        "allSetTo": "Сите колеги: {level}",
+        "someSetTo": "{count, plural, one {# колега: {level}} other {# колеги: {level}}}",
+        "undo": "Врати",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Сите негови колеги} nobody {Никој} other {{name}}}} one {# испраќач, потоа {others, select, everyone {сите негови колеги} nobody {никој} other {{name}}}} other {# испраќачи, потоа {others, select, everyone {сите негови колеги} nobody {никој} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Сите} one {Ограничено за # колега} other {Ограничено за # колеги}}",
         "noPlace": "Нема"

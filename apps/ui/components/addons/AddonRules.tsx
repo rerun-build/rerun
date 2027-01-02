@@ -2,7 +2,6 @@
 
 import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
-import { Segmented } from '@/components/ui/segmented'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isAppSlug, isCoworkerAppSlug } from '@/lib/apps/types'
 import { CameraIcon, CircleCheckIcon, EyeIcon, MailIcon, UsersIcon } from '@/lib/icons'
@@ -10,8 +9,9 @@ import { CoworkerFace } from '@rerun/ui/inbox'
 import { AnimatedSize } from '@rerun/ui/steps'
 import { useState, type ReactNode } from 'react'
 import { useAddonActions, type NumberScreen } from './addon-actions'
-import { rowKey, withCoworker, type AddonBlockProps, type AddonCoworker, type AddonNumber, type AddonView } from './addon'
+import { mailLevelOf, rowKey, withCoworker, withMailLevel, type AddonBlockProps, type AddonCoworker, type AddonNumber, type AddonView } from './addon'
 import { FoldChevron, RowChevron, useLockReason } from './AddonConnection'
+import { LevelSegmented } from './MailLevels'
 import { useAddonText } from './useAddonText'
 
 // The channels or the groups one coworker answers in: the row says which, a click unfolds the list.
@@ -70,6 +70,9 @@ function PlacesRules({ addon, onChange }: AddonBlockProps) {
     )
 }
 
+// Switched on or off by its own event, just above: only the two levels that let mail in are picked here.
+const LEVELS_ONCE_ON = ['open', 'strict'] as const
+
 function MailRules({ addon, onChange }: AddonBlockProps) {
     const { t } = useAddonText()
     const { openCoworker } = useAddonActions()
@@ -86,18 +89,7 @@ function MailRules({ addon, onChange }: AddonBlockProps) {
                         onClick={openCoworker && (() => openCoworker(coworker.id))}
                         actions={
                             <>
-                                <span className="flex" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
-                                    <Segmented
-                                        variant="compact"
-                                        disabled={coworker.locked}
-                                        value={coworker.mail ?? 'open'}
-                                        onChange={mail => onChange(withCoworker(addon, coworker, { mail }))}
-                                        options={[
-                                            { value: 'open', label: t('rules.mail.open') },
-                                            { value: 'strict', label: t('rules.mail.strict') },
-                                        ]}
-                                    />
-                                </span>
+                                <LevelSegmented levels={LEVELS_ONCE_ON} value={mailLevelOf(coworker)} label={coworker.name} disabled={coworker.locked} onChange={level => void onChange(withMailLevel(addon, coworker, level))} />
                                 {openCoworker && <RowChevron />}
                             </>
                         }
@@ -167,7 +159,7 @@ export function RulesBlock({ addon, onChange }: AddonBlockProps) {
                         )
                     )
                 })}
-            <CoworkerAddonRules addon={addon} onChange={onChange} />
+            <PlacesRules addon={addon} onChange={onChange} />
         </>
     )
 }

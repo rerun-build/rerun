@@ -5,11 +5,15 @@
         "wake.ofAccount": "Read by a screen reader only: names the group of events (wake.title) of one account. {account} is a person's name or a phone number.",
         "cost.monthly.account": "Price of an add-on, very short. {price} is like $9.",
         "machineOff": "Shown in place of an add-on's settings when the workspace's machine (the server its AI coworkers run on) did not answer.",
-        "wake.mailOff": "Why the checkbox that lets an email wake a coworker is greyed: the switch 'Receive emails' is off for the whole workspace.",
+        "wake.mailOff": "Why the control that lets an email reach a coworker is greyed: the switch 'Receive emails' is off for the whole workspace.",
         "wake.unreached": "Under a coworker's name in the Meetings add-on: its own email address is switched off, and a meeting invitation comes by mail.",
         "rules.whoAnswersValue": "Who answers the people writing to a shared WhatsApp number. 'sender' is a person listed by phone number, each with their own coworker; then who answers anyone else: every coworker of the number, nobody, or one coworker called {name}.",
         "rules.chatsValue": "{count} is the number of AI coworkers that may read only some of the chats of the WhatsApp number.",
         "rules.noPlace": "The coworker answers in no channel or group.",
+        "rules.mail": "Who may email an AI coworker, three levels: Open (the team and listed addresses), Strict (listed addresses only), Off (nobody). Same words as agent coworkerEmail.level.",
+        "rules.mixed": "Under 'All coworkers', when they are not all on the same email level.",
+        "rules.allSetTo": "Short confirmation: every coworker is now on the email level {level} (Open, Strict or Off, as in rules.mail).",
+        "rules.someSetTo": "Short confirmation: {count} coworkers are now on the email level {level} (Open, Strict or Off, as in rules.mail).",
         "rules.callsAtOnceValue": "How many video calls the coworkers may join at the same time, for the size of the workspace's machine (its server).",
         "empty": "Title of the add-ons page when the organization running the workspace opened none of them to it.",
         "triggers.instructions": "Row that opens what an AI coworker is told to do when an event of the add-on (a message, an email) wakes it."
@@ -112,8 +116,14 @@
         "whoCanWrite": "Who can write",
         "mail": {
             "open": "Open",
-            "strict": "Strict"
+            "strict": "Strict",
+            "off": "Off"
         },
+        "allCoworkers": "All coworkers",
+        "mixed": "Mixed",
+        "allSetTo": "All coworkers on {level}",
+        "someSetTo": "{count, plural, one {# coworker on {level}} other {# coworkers on {level}}}",
+        "undo": "Undo",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {All its coworkers} nobody {Nobody} other {{name}}}} one {# sender, then {others, select, everyone {all its coworkers} nobody {nobody} other {{name}}}} other {# senders, then {others, select, everyone {all its coworkers} nobody {nobody} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {All} one {Limited for # coworker} other {Limited for # coworkers}}",
         "noPlace": "None"

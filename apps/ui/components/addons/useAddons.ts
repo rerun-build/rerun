@@ -28,11 +28,12 @@ export function useAddons({ onSaved }: { onSaved?: () => void } = {}) {
     useEffect(() => reload(), [reload, revision])
 
     const onChange: AddonChange = useCallback(
-        next =>
-            void save(next).then(refused => {
-                if (refused) toast.error(errorText(refused))
-                else onSaved?.()
-            }),
+        async next => {
+            const refused = await save(next)
+            if (refused) toast.error(errorText(refused))
+            else onSaved?.()
+            return !refused
+        },
         [save, errorText, onSaved],
     )
 

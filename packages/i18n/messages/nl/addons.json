@@ -97,8 +97,14 @@
         "whoCanWrite": "Wie kan schrijven",
         "mail": {
             "open": "Open",
-            "strict": "Streng"
+            "strict": "Streng",
+            "off": "Uit"
         },
+        "allCoworkers": "Alle coworkers",
+        "mixed": "Gemengd",
+        "allSetTo": "Alle coworkers op {level}",
+        "someSetTo": "{count, plural, one {# coworker op {level}} other {# coworkers op {level}}}",
+        "undo": "Ongedaan maken",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Alle coworkers ervan} nobody {Niemand} other {{name}}}} one {# afzender, daarna {others, select, everyone {alle coworkers ervan} nobody {niemand} other {{name}}}} other {# afzenders, daarna {others, select, everyone {alle coworkers ervan} nobody {niemand} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Alle} one {Beperkt voor # coworker} other {Beperkt voor # coworkers}}",
         "noPlace": "Geen"

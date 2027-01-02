@@ -14,6 +14,7 @@ import { ConnectionBlock, ConnectionOfOne, useLockReason } from './AddonConnecti
 import { AddonIcon } from './AddonIcon'
 import { CoworkerAddonRules, RulesBlock } from './AddonRules'
 import { CoworkerAccounts } from './CoworkerAccounts'
+import { MailLevelList } from './MailLevels'
 import { useAddonText } from './useAddonText'
 import { WakeMatrix, WakeOfOne } from './WakeBlocks'
 
@@ -57,6 +58,12 @@ function MachineBlock({ machine }: { machine: NonNullable<AddonView['machine']> 
     return <p className="rounded-xl bg-muted/50 px-4 py-6 text-center text-sm text-muted-foreground">{t('machineOff')}</p>
 }
 
+// An email wakes a coworker or not by its level: the one list says both.
+function CoworkersOf(block: AddonBlockProps) {
+    if (block.addon.slug === 'email') return <MailLevelList {...block} />
+    return ADDON_EVENTS[block.addon.slug].length > 0 ? <WakeMatrix {...block} /> : <CoworkersBlock {...block} />
+}
+
 // Every add-on opens on the same blocks, in the same order: connection, coworkers and what wakes them,
 // rules, cost. A block with nothing in it is left out.
 export function AddonDetail({ addon, onChange, className }: AddonBlockProps & { className?: string }) {
@@ -78,7 +85,7 @@ export function AddonDetail({ addon, onChange, className }: AddonBlockProps & { 
     return (
         <div className={frame}>
             <ConnectionBlock addon={addon} />
-            {ADDON_EVENTS[addon.slug].length > 0 ? <WakeMatrix {...block} /> : <CoworkersBlock {...block} />}
+            <CoworkersOf {...block} />
             <RulesBlock {...block} />
             <CostBlock addon={addon} />
         </div>

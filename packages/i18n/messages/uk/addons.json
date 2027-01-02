@@ -97,8 +97,14 @@
         "whoCanWrite": "Хто може писати",
         "mail": {
             "open": "Відкритий",
-            "strict": "Суворий"
+            "strict": "Суворий",
+            "off": "Вимкнено"
         },
+        "allCoworkers": "Усі колеги",
+        "mixed": "По-різному",
+        "allSetTo": "Усі колеги: {level}",
+        "someSetTo": "{count, plural, one {# колега: {level}} few {# колеги: {level}} many {# колег: {level}} other {# колеги: {level}}}",
+        "undo": "Скасувати",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Усі колеги номера} nobody {Ніхто} other {{name}}}} one {# відправник, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} few {# відправники, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} many {# відправників, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} other {# відправника, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Усі} one {Обмежено для # колеги} few {Обмежено для # колег} many {Обмежено для # колег} other {Обмежено для # колеги}}",
         "noPlace": "Немає"

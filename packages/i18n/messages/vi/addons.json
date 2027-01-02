@@ -97,8 +97,14 @@
         "whoCanWrite": "Ai được nhắn",
         "mail": {
             "open": "Mở",
-            "strict": "Nghiêm ngặt"
+            "strict": "Nghiêm ngặt",
+            "off": "Tắt"
         },
+        "allCoworkers": "Mọi coworker",
+        "mixed": "Khác nhau",
+        "allSetTo": "Mọi coworker: {level}",
+        "someSetTo": "{count, plural, other {# coworker: {level}}}",
+        "undo": "Hoàn tác",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Mọi coworker của số} nobody {Không ai} other {{name}}}} other {# người gửi, sau đó {others, select, everyone {mọi coworker của số} nobody {không ai} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Tất cả} other {Giới hạn với # coworker}}",
         "noPlace": "Không"

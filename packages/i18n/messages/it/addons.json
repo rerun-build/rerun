@@ -97,8 +97,14 @@
         "whoCanWrite": "Chi può scrivere",
         "mail": {
             "open": "Aperto",
-            "strict": "Rigido"
+            "strict": "Rigido",
+            "off": "Disattivato"
         },
+        "allCoworkers": "Tutti i coworker",
+        "mixed": "Misto",
+        "allSetTo": "Tutti i coworker: {level}",
+        "someSetTo": "{count, plural, one {# coworker: {level}} many {# coworker: {level}} other {# coworker: {level}}}",
+        "undo": "Annulla",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Tutti i suoi coworker} nobody {Nessuno} other {{name}}}} one {# mittente, poi {others, select, everyone {tutti i suoi coworker} nobody {nessuno} other {{name}}}} many {# mittenti, poi {others, select, everyone {tutti i suoi coworker} nobody {nessuno} other {{name}}}} other {# mittenti, poi {others, select, everyone {tutti i suoi coworker} nobody {nessuno} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Tutte} one {Limitato per # coworker} many {Limitato per # coworker} other {Limitato per # coworker}}",
         "noPlace": "Nessuno"
