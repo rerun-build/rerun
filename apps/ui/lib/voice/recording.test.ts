@@ -1,5 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { markRecordingFormatBroken, pickBackupFormat, pickRecordingFormat } from './recording'
+import { markRecordingFormatBroken, MAX_RECORDING_MS, pickBackupFormat, pickRecordingFormat, RECORDING_BITS_PER_SECOND } from './recording'
+
+describe('RECORDING_BITS_PER_SECOND', () => {
+    it('stays above the bitrates where AAC recorded on a Mac crackles', () => {
+        expect(RECORDING_BITS_PER_SECOND).toBeGreaterThanOrEqual(48_000)
+    })
+
+    it('keeps the longest recording under the 10 MB a request body is cut at', () => {
+        const longestRecordingBytes = (RECORDING_BITS_PER_SECOND / 8) * (MAX_RECORDING_MS / 1000)
+        expect(longestRecordingBytes).toBeLessThan(10 * 1024 * 1024)
+    })
+})
 
 describe('pickRecordingFormat', () => {
     it('prefers AAC in mp4', () => {

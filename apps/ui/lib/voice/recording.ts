@@ -1,9 +1,10 @@
 // The cap is shared with the iOS recorder, so it lives in contracts.
 export { MAX_RECORDING_MS } from '@rerun/contracts'
 
-// 32 kbps is plenty for speech in AAC or Opus and keeps 5 minutes around 1.2 MB, well under the
-// 10 MB the middleware truncates request bodies at (see proxy.ts).
-export const RECORDING_BITS_PER_SECOND = 32_000
+// Under 48 kbps, the AAC Chromium records on macOS clicks at the start of its frames, which is heard as
+// crackling (RER-2164). 64 kbps keeps 5 minutes around 2.4 MB, well under the 10 MB the middleware
+// truncates request bodies at (see proxy.ts).
+export const RECORDING_BITS_PER_SECOND = 64_000
 
 export type RecordingFormat = {
     /** What MediaRecorder is asked to produce. */
