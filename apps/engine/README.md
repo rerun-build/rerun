@@ -258,6 +258,7 @@ DELETE /agents/:id/sessions/:sid/messages/:mid
 GET    /agents/:id/runs   /runs/live   /runs/:rid   /runs/:rid/stream   /runs/:rid/steps   /runs/:rid/tools
 POST   /agents/:id/runs/:rid/cancel   /runs/:rid/tasks/:taskId/cancel
 GET    /agents/:id/usage   /agents/:id/stats
+GET    /runs/live                            what every run in flight is doing, for the list of the coworkers
 GET    /usage/runs                           every run of every agent, for the usage dashboard
 GET|POST /audit/events                       the audit log of the workspace, read by its admins
 

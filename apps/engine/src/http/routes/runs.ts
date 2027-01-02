@@ -24,6 +24,11 @@ usageRoutes.get('/', async c => {
     return c.json({ buckets: await aggregateUsageByDay(agentId, sinceIso) })
 })
 
+// What every conversation at work on the machine is doing right now, for the list of the coworkers.
+export const liveRunRoutes = new Hono()
+
+liveRunRoutes.get('/live', c => c.json({ runs: liveRunsOf() }))
+
 export const runRoutes = new Hono()
 
 runRoutes.post('/:rid/cancel', async c => {

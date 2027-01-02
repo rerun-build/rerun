@@ -20,7 +20,7 @@ import { createSkillFilesRouter, skillRoutes } from './routes/skills.js'
 import { skillProposalRoutes } from './routes/skill-proposals.js'
 import { scheduleRoutes } from './routes/schedules.js'
 import { triggerRoutes } from './routes/triggers.js'
-import { runRoutes, usageRoutes } from './routes/runs.js'
+import { liveRunRoutes, runRoutes, usageRoutes } from './routes/runs.js'
 import { workspaceUsageRoutes } from './routes/workspace-usage.js'
 import { rewindRoutes } from './routes/rewind.js'
 import { auditRoutes } from './routes/audit.js'
@@ -113,6 +113,7 @@ export function createServer(): Hono {
     api.route('/agents/:id/published', createPublishedRouter())
     api.route('/shared/files', createFilesRouter(() => sharedDir(), sharedFileMetaHooks))
     api.route('/shared/data', createDataRouter(() => getSharedDb(), { hidden: SHARED_HIDDEN_TABLES, sourceAgentIds: () => listAgentIdsOnDisk(), filesRoot: () => sharedDir() }))
+    api.route('/runs', liveRunRoutes)
     api.route('/usage', workspaceUsageRoutes)
     api.route('/rewind', rewindRoutes)
     api.route('/audit', auditRoutes)

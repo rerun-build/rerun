@@ -121,10 +121,11 @@ export function setRunDoing(runId: string, doing: () => RunDoing): void {
     if (handle) handle.doing = doing
 }
 
-export function liveRunsOf(agentId: string): LiveRun[] {
+// Every agent's when none is named: a session belongs to one agent, so its id is enough to tell them apart.
+export function liveRunsOf(agentId?: string): LiveRun[] {
     return [...sessionClaims].flatMap(([sessionId, { runId }]) => {
         const handle = controllers.get(runId)
-        return handle?.agentId === agentId && handle.doing ? [{ sessionId, doing: handle.doing() }] : []
+        return handle?.doing && (agentId === undefined || handle.agentId === agentId) ? [{ sessionId, doing: handle.doing() }] : []
     })
 }
 
