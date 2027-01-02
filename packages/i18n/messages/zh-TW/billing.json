@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "付款",
-                "description": "我們扣款的信用卡，以及發票上顯示的資訊。"
+                "description": "付款方式，以及發票上顯示的資訊。"
             },
             "card": {
                 "replaceTitle": "更換信用卡",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "{date} 到期",
             "none": "尚未儲存信用卡"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "本期結束後不再開立發票",
                     "on": "於 {date}",
                     "onCard": "{date}，從 {card} 扣款",
+                    "with": "{date}，透過 {method} 扣款",
                     "ends": "方案將於 {date} 結束：不會再收費。",
                     "totalMonth": "每月總計",
                     "totalYear": "每年總計"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "信用卡",
+            "card": "付款方式",
             "replace": "更換",
             "add": "新增",
-            "everyCharge": "所有費用都會從這張信用卡扣款。",
+            "everyCharge": "所有費用都從這裡扣款。",
             "onInvoices": "發票資訊",
             "edit": "編輯",
             "company": "公司",

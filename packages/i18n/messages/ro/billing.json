@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Plată",
-                "description": "Cardul debitat și ce apare pe facturi."
+                "description": "Cum plătiți și ce apare pe facturi."
             },
             "card": {
                 "replaceTitle": "Înlocuiți cardul",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Expiră pe {date}",
             "none": "Niciun card salvat"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Nicio factură după această perioadă",
                     "on": "Pe {date}",
                     "onCard": "Pe {date}, pe cardul {card}",
+                    "with": "Pe {date}, cu {method}",
                     "ends": "Planul se încheie pe {date}: nu se mai facturează nimic.",
                     "totalMonth": "Total pe lună",
                     "totalYear": "Total pe an"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Card",
+            "card": "Metodă de plată",
             "replace": "Înlocuiți",
             "add": "Adăugați",
-            "everyCharge": "Toate plățile merg pe acest card.",
+            "everyCharge": "Toate plățile merg aici.",
             "onInvoices": "Pe facturi",
             "edit": "Editați",
             "company": "Firmă",

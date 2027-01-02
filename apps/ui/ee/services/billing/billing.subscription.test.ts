@@ -51,7 +51,7 @@ describe('getSubscriptionState', () => {
             addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
             pendingDowngrade: { rerun_budget_micros: 5 * MICROS_PER_USD },
             periodEnd: '2030-01-01T00:00:00+00:00',
-            card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+            card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
             nextInvoice: { at: iso(PERIOD_END), amountCents: 2400 },
             openInvoice: null,
             hasPaymentMethod: true,
@@ -62,6 +62,17 @@ describe('getSubscriptionState', () => {
             partnerOffer: null,
             business: { name: null, country: null, taxId: null },
         })
+    })
+
+    it('names Link as what pays the plan, which holds no card of its own (RER-2162)', async () => {
+        useDb({ row })
+        const paidWith = (paymentMethod: unknown) => vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ customer: { id: 'cus_1', invoice_settings: { default_payment_method: paymentMethod } } }) as never)
+
+        paidWith({ id: 'pm_link', type: 'link', link: { email: 'ada@example.com' } })
+        await expect(getSubscriptionState()).resolves.toMatchObject({ card: { kind: 'link', email: 'ada@example.com' }, hasPaymentMethod: true })
+
+        paidWith(null)
+        await expect(getSubscriptionState()).resolves.toMatchObject({ card: null, hasPaymentMethod: false })
     })
 
     it('counts a coupon limited to products only when the subscription holds one of them (RER-705)', async () => {

@@ -28,7 +28,7 @@ const ACTIVE: SubscriptionState = {
     addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2026-12-27T18:17:53Z',
-    card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
     nextInvoice: { at: '2026-12-27T18:17:53Z', amountCents: 2900 },
     openInvoice: null,
     hasPaymentMethod: true,
@@ -69,6 +69,13 @@ describe('PlanPanel', () => {
 
     it('offers nothing to cancel on a subscription with no cancel flow', () => {
         expect(managePlan({ ...ACTIVE, cancelPhase: null })).not.toMatch(cancelButton)
+    })
+
+    // RER-2162: a trial started with Link read "No card on file", with no way to change what pays.
+    it('names Link as what pays the plan', () => {
+        const html = managePlan({ ...ACTIVE, status: 'trialing', cancelPhase: 'trial', card: { kind: 'link', email: 'ada@example.com' } })
+        expect(html).toContain('ada@example.com')
+        expect(html).not.toContain('No card on file')
     })
 
     it('offers nothing labelled Cancel plan during a trial, which the Billing home cancels as a trial', () => {

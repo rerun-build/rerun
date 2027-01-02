@@ -41,7 +41,7 @@ const PLAN: SubscriptionState = {
     addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2027-01-19T18:28:15Z',
-    card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
     nextInvoice: null,
     openInvoice: null,
     hasPaymentMethod: true,

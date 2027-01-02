@@ -4,7 +4,10 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const CARD = { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 }
+import type { SavedCard } from '@/ee/services/billing'
+
+const LINK: SavedCard = { kind: 'link', email: 'ada@example.com' }
+const CARD: SavedCard = { kind: 'card', brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 }
 
 const mocks = vi.hoisted(() => ({
     quoteCreditPacksAction: vi.fn(),
@@ -24,8 +27,8 @@ let root: Root
 let host: HTMLElement
 const onDone = vi.fn()
 
-function quotes(card: typeof CARD | null, taxRate = 0) {
-    return async (packsList: number[]) => ({ ok: true, quotes: packsList.map(packs => ({ dueTodayCents: Math.round(packs * 1000 * (1 + taxRate)), taxCents: Math.round(packs * 1000 * taxRate), taxIncluded: !!card, card })) })
+function quotes(card: SavedCard | null, taxRate = 0, charged = !!card) {
+    return async (packsList: number[]) => ({ ok: true, quotes: packsList.map(packs => ({ dueTodayCents: Math.round(packs * 1000 * (1 + taxRate)), taxCents: Math.round(packs * 1000 * taxRate), taxIncluded: charged, card })) })
 }
 
 async function draw() {
@@ -92,6 +95,27 @@ describe('credit packs', () => {
         expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5, 'usd')
         expect(onDone).toHaveBeenCalledWith({ title: expect.any(String), body: expect.stringContaining('5,000') })
         expect(payButton('$12').disabled).toBe(true)
+    })
+
+    // RER-2162: Link was read as no card, so the pack was charged in one click without the terms.
+    it('asks for the terms before charging Link, and names it', async () => {
+        mocks.quoteCreditPacksAction.mockImplementation(quotes(LINK))
+        mocks.runCreditPurchase.mockResolvedValue({ ok: true, kind: 'paid' })
+        await draw()
+        expect(document.body.textContent).toContain('Link')
+        expect(document.body.textContent).toContain('ada@example.com')
+        expect(payButton('$50').disabled).toBe(true)
+
+        await act(async () => (document.body.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
+        await act(async () => payButton('$50').click())
+        expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5, 'usd')
+    })
+
+    it('asks for the terms whenever the server charges at once, even on something it cannot name', async () => {
+        mocks.quoteCreditPacksAction.mockImplementation(quotes(null, 0, true))
+        await draw()
+        expect(document.body.querySelector('[role="checkbox"]')).not.toBeNull()
+        expect(payButton('$50').disabled).toBe(true)
     })
 
     it('asks for the terms above the packs', async () => {

@@ -10,7 +10,7 @@ import { AppIcon } from '@/components/apps/PaidAppViews'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { Button } from '@/components/ui/button'
 import { DeepBand } from '@/components/ui/shader-band'
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
+import { savedCardName } from '@/ee/lib/billing/card-brand'
 import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, addonPriceCents, machinePriceCents } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { appInfo } from '@/lib/apps/catalog'
@@ -91,7 +91,6 @@ function BillLines({ lines }: { lines: BillLine[] }) {
 export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' | 'go'>) {
     const money = usePriceText()
     const t = useTranslations('billing.tiles.home.plan')
-    const tCard = useTranslations('billing.tiles.card')
     const locale = useLocale()
     const trial = state.status === 'trialing'
     const badge = planBadge(state)
@@ -115,8 +114,12 @@ export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' 
             : badge.kind === 'monthlyFrom'
               ? t('badge.monthlyFrom', { date: state.pendingSwitch ? billingDate(state.pendingSwitch.at, locale) : date })
               : t(`badge.${badge.kind}`)
-    const card = state.card ? tCard('number', { network: cardBrandName(state.card.brand), last4: state.card.last4 }) : null
-    const charge = state.cancelAtPeriodEnd ? t('sheet.ends', { date }) : card ? t('sheet.onCard', { date, card }) : t('sheet.on', { date })
+    const chargedOn = () => {
+        if (state.cancelAtPeriodEnd) return t('sheet.ends', { date })
+        if (!state.card) return t('sheet.on', { date })
+        const card = savedCardName(state.card)
+        return state.card.kind === 'link' ? t('sheet.with', { date, method: card }) : t('sheet.onCard', { date, card })
+    }
 
     return (
         <DeepBand>
@@ -135,7 +138,7 @@ export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' 
             </div>
             <div className="relative mx-2 mb-2 rounded-xl bg-background px-4 pt-3 text-foreground shadow-sm @lg:mx-3 @lg:mb-3">
                 <p className="text-sm font-medium">{state.cancelAtPeriodEnd ? t('sheet.lastTitle') : trial ? t('sheet.firstTitle') : t('sheet.title')}</p>
-                <p className={cn('text-xs text-pretty text-muted-foreground', state.cancelAtPeriodEnd && 'pb-3')}>{charge}</p>
+                <p className={cn('text-xs text-pretty text-muted-foreground', state.cancelAtPeriodEnd && 'pb-3')}>{chargedOn()}</p>
                 {!state.cancelAtPeriodEnd && (
                     <>
                         <div className="mt-2 border-t border-border/70">

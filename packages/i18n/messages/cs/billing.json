@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Platba",
-                "description": "Karta, ze které strháváme, a údaje na fakturách."
+                "description": "Jak platíš a údaje na fakturách."
             },
             "card": {
                 "replaceTitle": "Vyměnit kartu",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Platí do {date}",
             "none": "Žádná uložená karta"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Po tomto období už žádná faktura",
                     "on": "K datu {date}",
                     "onCard": "K datu {date} z karty {card}",
+                    "with": "K datu {date} přes {method}",
                     "ends": "Tarif končí {date}: nic dalšího se nestrhne.",
                     "totalMonth": "Celkem měsíčně",
                     "totalYear": "Celkem ročně"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Karta",
+            "card": "Platební metoda",
             "replace": "Vyměnit",
             "add": "Přidat",
-            "everyCharge": "Všechny platby jdou z této karty.",
+            "everyCharge": "Všechny platby jdou odsud.",
             "onInvoices": "Na tvých fakturách",
             "edit": "Upravit",
             "company": "Firma",

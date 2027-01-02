@@ -33,7 +33,8 @@ function useCreditPackQuotes(currency: Currency): { quotes: Quotes | null; settl
             if (!result.ok) return setAnswer({ currency, quotes: null })
             const card = result.quotes[0]?.card ?? null
             const prices = Object.fromEntries(CREDIT_PACK_OFFERS_USD.map((amount, index) => [amount, result.quotes[index]?.dueTodayCents ?? creditPriceCents(amount, currency)])) as Record<CreditPackUsd, number>
-            setAnswer({ currency, quotes: { prices, card, onCheckout: !card } })
+            // The server's word, never the card shown: it also charges at once what this screen cannot name.
+            setAnswer({ currency, quotes: { prices, card, onCheckout: result.quotes[0]?.taxIncluded === false } })
         })
         return () => {
             cancelled = true

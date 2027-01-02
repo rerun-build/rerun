@@ -42,7 +42,7 @@ const stripe = (overrides: Partial<StripeBilling> = {}): StripeBilling => ({
     currencyLock: null,
     autoTopUp: { enabled: false, pausedAt: null, threshold: 2, batch: 5, max: 30 },
     invoiceUrl: null,
-    card: { brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
     ...overrides,
 })
 const TRIAL = { status: 'trialing', seats: 12, activeWorkspaces: 1, monthlyCents: 18_000, trialEndsAt: '2026-12-19T12:00:00.000Z' } as const
@@ -206,6 +206,15 @@ describe('the free trial', () => {
         await click('Pay now')
         expect(document.querySelector('[role="dialog"]')).toBeNull()
         expect(onQuote).not.toHaveBeenCalled()
+    })
+})
+
+describe('a plan paid with Link', () => {
+    it('names Link where a card would be', async () => {
+        await show(stripe({ card: { kind: 'link', email: 'ada@example.com' } }))
+        expect(text()).toContain('to Link.')
+        expect(text()).toContain('ada@example.com')
+        expect(text()).not.toContain('No card on file')
     })
 })
 

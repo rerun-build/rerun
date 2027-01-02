@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Betaling",
-                "description": "De kaart die we belasten, en wat er op je facturen staat."
+                "description": "Hoe je betaalt, en wat er op je facturen staat."
             },
             "card": {
                 "replaceTitle": "Kaart vervangen",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Verloopt {date}",
             "none": "Geen kaart opgeslagen"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Geen factuur meer na deze periode",
                     "on": "Op {date}",
                     "onCard": "Op {date}, met {card}",
+                    "with": "Op {date}, met {method}",
                     "ends": "Het abonnement stopt op {date}: niets meer te betalen.",
                     "totalMonth": "Totaal per maand",
                     "totalYear": "Totaal per jaar"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Kaart",
+            "card": "Betaalmethode",
             "replace": "Vervangen",
             "add": "Toevoegen",
-            "everyCharge": "Elke afschrijving gaat naar deze kaart.",
+            "everyCharge": "Elke afschrijving gaat hierheen.",
             "onInvoices": "Op je facturen",
             "edit": "Bewerken",
             "company": "Bedrijf",

@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Paiement",
-                "description": "La carte débitée, et ce qui figure sur vos factures."
+                "description": "Votre moyen de paiement, et ce qui figure sur vos factures."
             },
             "card": {
                 "replaceTitle": "Remplacer la carte",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Expire en {date}",
             "none": "Aucune carte enregistrée"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Aucune facture après cette période",
                     "on": "Le {date}",
                     "onCard": "Le {date}, sur la {card}",
+                    "with": "Le {date}, avec {method}",
                     "ends": "La formule prend fin le {date} : plus rien n'est facturé.",
                     "totalMonth": "Total par mois",
                     "totalYear": "Total par an"
@@ -1029,7 +1029,7 @@
                 "add": "Ajouter une carte",
                 "noCard": "Aucune carte",
                 "change": "Changer de carte",
-                "declinedOn": "Refusée le {date}",
+                "declinedOn": "Paiement refusé le {date}",
                 "billedTo": "Facturé à {name}"
             },
             "history": "Historique",
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Carte",
+            "card": "Moyen de paiement",
             "replace": "Remplacer",
             "add": "Ajouter",
-            "everyCharge": "Chaque prélèvement passe sur cette carte.",
+            "everyCharge": "Chaque prélèvement passe par ici.",
             "onInvoices": "Sur vos factures",
             "edit": "Modifier",
             "company": "Entreprise",

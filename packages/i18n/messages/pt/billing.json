@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Pagamento",
-                "description": "O cartão que cobramos e o que aparece nas suas faturas."
+                "description": "Como você paga e o que aparece nas suas faturas."
             },
             "card": {
                 "replaceTitle": "Trocar cartão",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Expira em {date}",
             "none": "Nenhum cartão salvo"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Nenhuma fatura após este período",
                     "on": "Em {date}",
                     "onCard": "Em {date}, no cartão {card}",
+                    "with": "Em {date}, com {method}",
                     "ends": "O plano termina em {date}: nada mais será cobrado.",
                     "totalMonth": "Total por mês",
                     "totalYear": "Total por ano"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Cartão",
+            "card": "Forma de pagamento",
             "replace": "Trocar",
             "add": "Adicionar",
-            "everyCharge": "Todas as cobranças vão para este cartão.",
+            "everyCharge": "Todas as cobranças vão para cá.",
             "onInvoices": "Nas suas faturas",
             "edit": "Editar",
             "company": "Empresa",
