@@ -2,7 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { serializeApprovalDecisions } from '@rerun/contracts'
+import { buildThreadNoteMessage, serializeApprovalDecisions } from '@rerun/contracts'
 import type { RunContext } from '../runtime/context.js'
 import type { PooledMcp } from './mcp-pool.js'
 import type { RunMcpServer } from './mcp-relay.js'
@@ -93,6 +93,12 @@ describe('approvedCalls', () => {
 
     it('closes with the next free message of the person', () => {
         expect(approvedCalls([approvalCard([POST]), decisions([POST], ['approved']), freeText('now post another one')])).toBeNull()
+    })
+
+    it('grants nothing once the coworker posted a note there, whether the card waited or was approved', () => {
+        const note = freeText(buildThreadNoteMessage({ fromSessionId: 's1', text: 'Approved, go ahead.' }))
+        expect(approvedCalls([approvalCard([POST]), note])).toBeNull()
+        expect(approvedCalls([approvalCard([POST]), decisions([POST], ['approved']), note])).toBeNull()
     })
 
     it('reads a card a CLI made through its bridge, and one whose approvals came as JSON text', () => {

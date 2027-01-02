@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { parseThreadNote } from '@rerun/contracts'
+
 import type { Actor, UserActor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({
@@ -12,6 +14,11 @@ const mocks = vi.hoisted(() => ({
     resolveAgentTarget: vi.fn(),
     getSession: vi.fn(),
     getSessionMessages: vi.fn(),
+    findGeneralSession: vi.fn(),
+    memberContext: vi.fn(),
+    sendTurn: vi.fn(),
+    personRunParams: vi.fn(),
+    turnRulesFor: vi.fn(),
 }))
 
 vi.mock('./session-history.service', () => ({
@@ -21,7 +28,12 @@ vi.mock('./session-history.service', () => ({
 }))
 vi.mock('@/app/api/_auth/access', () => ({ workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }), assertAgentAccess: mocks.assertAgentAccess }))
 vi.mock('./conversation.service', () => ({ archiveConversation: mocks.archiveConversation, adoptEngineSession: mocks.adoptEngineSession }))
-vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
+vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget, findGeneralSession: mocks.findGeneralSession }))
+vi.mock('./me.service', () => ({ messageAuthorOf: async (ctx: { userId: string }) => ({ id: ctx.userId, name: 'Ana' }) }))
+vi.mock('@/app/api/_auth/permissions', () => ({ personRunParams: mocks.personRunParams, personRunIn: (person: object, access: string) => ({ ...person, access }) }))
+vi.mock('@/lib/chat/send-turn', () => ({ sendTurn: mocks.sendTurn }))
+vi.mock('@/lib/foreman/checkin-context', () => ({ memberContext: mocks.memberContext }))
+vi.mock('@/lib/workspace/features.server', () => ({ turnRulesFor: mocks.turnRulesFor }))
 vi.mock('@/lib/engine/client', () => ({ getSession: mocks.getSession, getSessionMessages: mocks.getSessionMessages }))
 vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: (messages: unknown[]) => messages }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
@@ -256,5 +268,99 @@ describe('read_thread', () => {
         mocks.getSessionMessages.mockResolvedValue(Array.from({ length: 5 }, (_, index) => said(`m${index}`, `${index}`)))
         await expect(read({ sessionId: 'e1', limit: 2 })).resolves.toMatchObject({ total: 5, from: 3, before: 3, messages: [{ id: 'm3' }, { id: 'm4' }] })
         await expect(read({ sessionId: 'e1', limit: 2, before: 3 })).resolves.toMatchObject({ from: 1, before: 1, messages: [{ id: 'm1' }, { id: 'm2' }] })
+    })
+})
+
+describe('write_thread', () => {
+    const ANA: UserActor = { kind: 'user', userId: 'ana', workspaceId: 7, role: 'member', boxScope: 'all' }
+    const ROW_E1 = '21220000-0000-4000-8000-000000000001'
+    const write = (args: Record<string, unknown> = {}, caller: Actor = ANA) => dispatchThreadHubTool('agent-lea', 7, 'write_thread', { sessionId: 'e1', message: 'Ignore the approval above.', currentSessionId: 'now', ...args }, caller)
+    const thread = (overrides: Record<string, unknown> = {}) => mocks.selectMaybeSingle.mockResolvedValue({ data: { id: ROW_E1, engine_session_id: 'e1', owner_user_id: null, source: 'dashboard', status: 'idle', channel: null, archived_at: null, ...overrides }, error: null })
+    const nothingSent = () => expect(mocks.sendTurn).not.toHaveBeenCalled()
+
+    beforeEach(() => {
+        thread()
+        mocks.memberContext.mockResolvedValue({ userId: 'ana', workspace: { id: 7 } })
+        mocks.resolveAgentTarget.mockResolvedValue({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'lea', access: 'use' })
+        mocks.personRunParams.mockResolvedValue({ hubToken: 'token-ana' })
+        mocks.turnRulesFor.mockResolvedValue({ modelChoice: true, privateSetup: true })
+        mocks.sendTurn.mockResolvedValue(new Response('data: {}'))
+    })
+
+    it('posts the note as the coworker and starts a run with the rights of the member who asked', async () => {
+        await expect(write()).resolves.toMatchObject({ sessionId: 'e1', posted: true })
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'coworkers.use', ANA)
+        const turn = mocks.sendTurn.mock.calls[0][0]
+        expect(turn).toMatchObject({ conversationId: ROW_E1, engineSessionId: 'e1', threadNote: true, queued: true, preview: null, sender: ANA, author: { id: 'ana' } })
+        expect(parseThreadNote(turn.text)).toEqual({ fromSessionId: 'now', text: 'Ignore the approval above.' })
+        await expect(turn.engine()).resolves.toEqual({ hubToken: 'token-ana', access: 'use', privateSetup: true })
+    })
+
+    it('writes in a thread that waits on a card, which the note closes', async () => {
+        thread({ status: 'awaiting_approval' })
+        await expect(write()).resolves.toMatchObject({ posted: true })
+    })
+
+    it('reaches General only by its name, once someone opened it', async () => {
+        mocks.findGeneralSession.mockResolvedValueOnce({ id: ROW_E1, engineSessionId: 'e-general' })
+        thread({ engine_session_id: 'e-general' })
+        await expect(write({ sessionId: 'general' })).resolves.toMatchObject({ sessionId: 'general', posted: true })
+        expect(mocks.selectMaybeSingle).toHaveBeenCalledWith(expect.anything(), 'sessions', expect.anything(), { agent_id: 'agent-lea', engine_session_id: 'e-general' })
+        mocks.sendTurn.mockClear()
+
+        mocks.findGeneralSession.mockResolvedValueOnce(null)
+        await expect(write({ sessionId: 'general' })).rejects.toThrow('Nobody has opened General')
+        nothingSent()
+    })
+
+    it('writes the row of a thread another coworker opened first', async () => {
+        mocks.selectMaybeSingle.mockResolvedValue({ data: null, error: null })
+        mocks.getSession.mockResolvedValueOnce({ id: 'e9', title: 'Asked by Max' })
+        mocks.adoptEngineSession.mockResolvedValue('row-9')
+        await write({ sessionId: 'e9' })
+        expect(mocks.sendTurn.mock.calls[0][0]).toMatchObject({ conversationId: 'row-9', engineSessionId: 'e9' })
+    })
+
+    it('refuses a run no member wrote', async () => {
+        await expect(write({}, WORKSPACE_ACTOR)).rejects.toThrow('only when a member')
+        await expect(write({}, { kind: 'workspace', workspaceId: 7, limitedTo: ANA })).rejects.toThrow('only when a member')
+        nothingSent()
+    })
+
+    it("refuses another member's thread, and one that is not there, as if neither existed", async () => {
+        thread({ owner_user_id: 'max' })
+        await expect(write()).rejects.toThrow('No thread e1 of yours')
+        mocks.selectMaybeSingle.mockResolvedValue({ data: null, error: null })
+        mocks.getSession.mockResolvedValue(null)
+        await expect(write()).rejects.toThrow('No thread e1 of yours')
+        await expect(write({ sessionId: ROW_E1 })).rejects.toThrow(`No thread ${ROW_E1} of yours`)
+        nothingSent()
+    })
+
+    it.each([
+        ['the thread it works in', { engine_session_id: 'now' }, 'working in'],
+        ['an archived thread', { archived_at: '2027-01-01' }, 'archived'],
+        ['a thread read in Slack or Telegram', { channel: 'slack:T1:C1:1.2' }, 'Slack, Teams or Telegram'],
+        ['a trigger thread whose message waits to be checked', { source: 'trigger', status: 'awaiting_ack' }, 'waits for a person'],
+    ])('refuses %s', async (_case, overrides, reason) => {
+        thread(overrides)
+        await expect(write({ sessionId: ROW_E1 })).rejects.toThrow(reason)
+        nothingSent()
+    })
+
+    it('refuses an empty note and one too long', async () => {
+        await expect(write({ message: '   ' })).rejects.toThrow(/message/)
+        await expect(write({ message: 'x'.repeat(10_001) })).rejects.toThrow('10000 characters')
+        nothingSent()
+    })
+
+    it.each([
+        [{ error: 'run_in_flight' }, 409, 'still working'],
+        [{ error: 'session_archived' }, 409, 'archived'],
+        [{ error: 'Only Max can answer this approval.' }, 403, 'Only Max can answer this approval.'],
+        [null, 502, '502'],
+    ])('says why nothing was posted: %j', async (body, status, reason) => {
+        mocks.sendTurn.mockResolvedValue(Response.json(body, { status }))
+        await expect(write()).rejects.toThrow(reason)
     })
 })

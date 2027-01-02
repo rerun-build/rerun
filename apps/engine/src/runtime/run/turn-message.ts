@@ -1,6 +1,6 @@
 import type { ModelMessage } from 'ai'
 import { contextTextPart, isCoworkerIntro, type MessageAuthor } from '@rerun/contracts'
-import { calledByBlock, coworkerIntroBlock, nowBlock, privateSetupBlock, relayedBlock, skippedAnswersBlock, userBlock, userLanguageBlock } from '../../agents/systemPrompt.js'
+import { calledByBlock, coworkerIntroBlock, nowBlock, privateSetupBlock, relayedBlock, skippedAnswersBlock, threadNoteBlock, userBlock, userLanguageBlock } from '../../agents/systemPrompt.js'
 import { routineInConversation, type RunTrigger } from '../context.js'
 import { signText } from '../message-authors.js'
 import { ROUTINE_NOTHING_NEW_TOOL } from '../../tools/builtin/routine-outcome.js'
@@ -38,7 +38,7 @@ const ROUTINE_IN_CONVERSATION_CUE = `This run of the routine happens in the conv
 // A shared conversation already signs each turn with its sender.
 export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker, quickReplies = false, privateSetup = false }: TurnContextInput): TurnContext {
     const chat = trigger.source === 'chat' ? trigger : undefined
-    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText), quickReplies)] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
+    const cues = chat ? [skippedAnswersBlock(userText), threadNoteBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText), quickReplies)] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
     const suffix = [...cues, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
     return { before: stateUpdate ? [contextTextPart(stateUpdate)] : [], after: suffix ? [contextTextPart(suffix)] : [] }
 }
