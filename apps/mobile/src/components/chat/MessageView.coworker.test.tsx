@@ -43,6 +43,19 @@ describe('the coworker in its thread', () => {
         expect(await facesOf(answer(tool('web_search', 'output-available'), text('streaming')), { running: true })).toEqual({ inSteps: [], coworkerBelow: true })
     })
 
+    it('draws no step for the emoji it sets, alone or before its words', async () => {
+        for (const message of [answer(tool('react_to_message', 'output-available')), answer(tool('react_to_message', 'output-available'), text('done'))]) {
+            expect(await facesOf(message, { running: false })).toEqual({ inSteps: [], coworkerBelow: false })
+        }
+    })
+
+    it('draws nothing of the thoughts that only led to an emoji, and keeps them beside an answer', async () => {
+        const thought = { type: 'reasoning', text: 'They only say thanks.', state: 'done' } as Part
+        const reaction = { ...tool('react_to_message', 'output-available'), input: { emoji: '👍' } } as Part
+        expect(await facesOf(answer(thought, reaction), { running: false })).toEqual({ inSteps: [], coworkerBelow: false })
+        expect(await facesOf(answer(thought, reaction, text('done')), { running: false })).toEqual({ inSteps: ['face rest'], coworkerBelow: false })
+    })
+
     it('comes back beside its last steps once the run is over', async () => {
         const done = answer(tool('fs_read', 'output-available'), text('done'), tool('web_search', 'output-available'), text('done'))
         expect(await facesOf(done, { running: false })).toEqual({ inSteps: ['face rest'], coworkerBelow: false })

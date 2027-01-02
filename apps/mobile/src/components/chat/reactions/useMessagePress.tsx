@@ -1,4 +1,4 @@
-import { messageText, reactionChipsOf, stripQuote } from '@rerun/contracts'
+import { messageText, reactionChipsOf, stripQuote, withCoworkerReactions } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useMemo, useState } from 'react'
 
@@ -19,7 +19,8 @@ type Pressed = { messageId: string; rect: MessageRect; menu: MessageMenu }
 export function useMessagePress(options: Omit<MessageActionsOptions, 'onSelect'>) {
     const [selecting, setSelecting] = useState<string | null>(null)
     const acts = useMessageActions({ ...options, onSelect: setSelecting })
-    const { memberId, chat: { messages } } = options
+    const { memberId, agentId, coworkerName, foreman = false, chat } = options
+    const messages = useMemo(() => withCoworkerReactions(chat.messages), [chat.messages])
     const { react } = acts
     const [pressed, setPressed] = useState<Pressed | null>(null)
     const [picking, setPicking] = useState<string | null>(null)
@@ -73,7 +74,7 @@ export function useMessagePress(options: Omit<MessageActionsOptions, 'onSelect'>
                     onClose={() => setPicking(null)}
                 />
             )}
-            {shown && <ReactionsSheet reactions={reactionsOf(shown)} onClose={() => setShowing(null)} />}
+            {shown && <ReactionsSheet reactions={reactionsOf(shown)} coworker={{ id: agentId, kind: foreman ? 'foreman' : 'coworker', name: coworkerName, status: 'idle' }} onClose={() => setShowing(null)} />}
             {selecting !== null && <SelectTextSheet text={selecting} onClose={() => setSelecting(null)} />}
         </>
     )

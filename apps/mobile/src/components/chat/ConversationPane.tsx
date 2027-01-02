@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, buildAttachmentsRef, findPendingHitl, findUnknownPendingCall, needsHuman, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, authorIdOf, runUsesScreen, scrollCueOf, buildAttachmentsRef, findPendingHitl, findUnknownPendingCall, needsHuman, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
@@ -26,7 +26,6 @@ import { useConversationDraft, useKeepDraft } from '@/chat/useConversationDraft'
 import { useVoiceDrafts } from '@/chat/useVoiceDrafts'
 import { useAcknowledgeSeen } from '@/chat/useAcknowledgeSeen'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
-import { useMessageTimes } from '@/chat/useMessageTimes'
 import { useMessageFeedback } from '@/chat/useMessageFeedback'
 import { usePendingAlert } from '@/chat/usePendingAlert'
 import { useQueueFlush } from '@/chat/useQueueFlush'
@@ -86,6 +85,7 @@ import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from '.
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
 import { TranscriptScrollView } from './TranscriptScrollView'
+import { useConversationWindow } from './useConversationWindow'
 import { useReadAbove } from './useReadAbove'
 import { useThreadScroll } from './useThreadScroll'
 import { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
@@ -225,22 +225,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const { covered, raise } = usePaneRaise(insets.bottom)
 
     const lastAssistant = chat.messages.findLastIndex(message => message.role === 'assistant')
-    const messageTimes = useMessageTimes(chat.messages)
-    // General reads its messages and its threads a page at a time each, and shows nothing older than the
-    // feed that has read the least far back: the messages above wait for the threads of their time.
-    const feeds = useMemo(() => (threadFeed ? [{ oldest: messageTimes[0] ?? null, olderLeft: chat.olderLeft }, { oldest: threadFeed.threads.at(-1)?.createdAt ?? null, olderLeft: threadFeed.olderLeft }] : null), [threadFeed, messageTimes, chat.olderLeft])
-    const windowStart = feeds ? generalWindowStart(feeds) : null
-    const generalWindow = useMemo(() => generalWindowOf(messageTimes, threadFeed?.threads ?? [], windowStart), [messageTimes, threadFeed?.threads, windowStart])
-    const { firstMessage } = generalWindow
-    const shownMessages = useMemo(() => (firstMessage > 0 ? chat.messages.slice(firstMessage) : chat.messages), [chat.messages, firstMessage])
-    const threadRows = useMemo(() => ({ leading: generalWindow.placement.leading, after: new Map([...generalWindow.placement.after].map(([index, rows]) => [index - firstMessage, rows])) }), [generalWindow, firstMessage])
-    const loadingOlder = chat.loadingOlder || !!threadFeed?.loadingOlder
-    const readOlder = () => {
-        if (!feeds) return void chat.loadOlder()
-        const [readMessages, readThreads] = feedsToExtend(feeds)
-        if (readMessages) void chat.loadOlder()
-        if (readThreads) void threadFeed?.loadOlder()
-    }
+    const { shownMessages, threadRows, loadingOlder, readOlder } = useConversationWindow(chat, threadFeed)
     const openThread = useStableCallback((sessionId: string) => onOpenThread?.(sessionId))
     const isForeman = coworker.kind === 'foreman'
     // The Foreman is the person's own assistant: nobody else writes there, so nothing is signed.
