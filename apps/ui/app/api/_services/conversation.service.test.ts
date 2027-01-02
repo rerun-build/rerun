@@ -122,7 +122,6 @@ describe('markSessionsHandled', () => {
             ['agent_id', ['a', 'b']],
             ['status', expect.arrayContaining(['awaiting_question', 'awaiting_approval', 'awaiting_connector'])],
             ['id', ['own-session', 'foreign-session']],
-            ['id'],
         ])
     })
 
@@ -214,7 +213,6 @@ describe('resetGeneral', () => {
         expect(setSessionArchived).toHaveBeenCalledWith(conn, 'engine-agent', 'engine-general', true)
         expect(deleteSession).not.toHaveBeenCalled()
         expect(db.writes('open_chats').map(w => w.method)).toEqual(['delete'])
-        expect(db.writes('foreman_conversations').map(w => w.method)).toEqual(['delete'])
     })
 
     it("resets the Chief of Staff's General of the caller", async () => {

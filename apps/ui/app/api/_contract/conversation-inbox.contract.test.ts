@@ -203,9 +203,9 @@ describe('a conversation in the mobile app', () => {
             const { POST } = await import('@/app/api/v1/inbox/read/route')
             await expectContract(mobileApi.markInboxRead, await callRoute(POST, mobileApi.markInboxRead, { body: { sessionIds: [PRICING, MORNING_RUN_2] } }))
             expect(state.db?.writes('sessions')).toMatchObject([
-                { method: 'update', payload: { status: 'idle' }, filters: [{ args: ['agent_id', [AGENT]] }, { method: 'in', args: ['status', expect.arrayContaining(['awaiting_question'])] }, { args: ['id', [PRICING, MORNING_RUN_2]] }, { method: 'select' }] },
+                { method: 'update', payload: { status: 'idle' }, filters: [{ args: ['agent_id', [AGENT]] }, { method: 'in', args: ['status', expect.arrayContaining(['awaiting_question'])] }, { args: ['id', [PRICING, MORNING_RUN_2]] }] },
                 // The caller's own conversations with the Chief of Staff, never another member's.
-                { method: 'update', payload: { status: 'idle' }, filters: [{ args: ['agent_id', [CHIEF]] }, { method: 'in' }, { args: ['owner_user_id', 'user-ada'] }, { args: ['id', [PRICING, MORNING_RUN_2]] }, { method: 'select' }] },
+                { method: 'update', payload: { status: 'idle' }, filters: [{ args: ['agent_id', [CHIEF]] }, { method: 'in' }, { args: ['owner_user_id', 'user-ada'] }, { args: ['id', [PRICING, MORNING_RUN_2]] }] },
             ])
             expect(state.db?.writes('session_reads')).toEqual([
                 {

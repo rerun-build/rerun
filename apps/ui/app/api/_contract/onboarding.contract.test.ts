@@ -88,7 +88,6 @@ let tables: {
     space_members: Rows<'space_members'>
     sessions: Rows<'sessions'>
     session_reads: Rows<'session_reads'>
-    foreman_conversations: Rows<'foreman_conversations'>
     services: Rows<'services'>
     'rpc:unseen_runs': Database['public']['Functions']['unseen_runs']['Returns']
 }
@@ -129,7 +128,6 @@ describe('the onboarding of the mobile app', () => {
             space_members: [],
             sessions: [],
             session_reads: [],
-            foreman_conversations: [],
             services: [{ slug: 'shopify', enabled: true }, { slug: 'gmail', enabled: true }, { slug: 'retired', enabled: false }],
             'rpc:unseen_runs': [],
         }
@@ -295,7 +293,6 @@ describe('the onboarding of the mobile app', () => {
                 { id: 'fc-thread', agent_id: 'agent-cos', owner_user_id: 'user-ada', kind: 'thread', title: 'Find me twenty agencies in Lille', status: 'awaiting_approval', first_message: 'Find me twenty agencies in Lille', engine_session_id: 'engine-thread', created_at: '2026-11-18T10:00:00.000Z', updated_at: '2026-11-18T10:05:00.000Z' },
                 { id: 'fc-grace', agent_id: 'agent-cos', owner_user_id: 'user-grace', kind: 'general', title: 'General', status: 'idle', first_message: null, engine_session_id: 'engine-grace', created_at: '2026-11-18T09:00:00.000Z', updated_at: '2026-11-18T12:00:00.000Z' },
             ]
-            tables.foreman_conversations = [{ id: 'fc-hub', workspace_id: 7, user_id: 'user-ada', backend: 'hub', kind: 'thread', title: 'Onboarding', status: 'idle', first_message: null, engine_session_id: null, created_at: '2026-11-17T09:00:00.000Z', updated_at: '2026-11-18T11:00:00.000Z' }]
             tables['rpc:unseen_runs'] = [{ session_id: 'fc-general', agent_id: 'agent-cos', source: 'dashboard', slug: null, title: 'General', message: 'Done.', run_count: 1, last_at: '2026-11-18T10:30:00.000Z', automation_name: null }]
             const { GET } = await import('@/app/api/v1/foreman/conversations/route')
             const conversations = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations))) as { id: string; title: string; status: string; kind?: string; unseen?: boolean; limitResumesAt?: string | null }[]

@@ -30,7 +30,6 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
-import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
@@ -269,11 +268,11 @@ export async function markSessionsHandled(ctx: WorkspaceContext, sessionIds: str
         if (owner) update = update.eq('owner_user_id', owner)
         if (sessionIds !== 'all') update = update.in('id', sessionIds)
         if (theirs.length) update = update.not('id', 'in', `(${theirs.join(',')})`)
-        return update.select('id')
+        return update
     }
     if (agentIds.length) await handled(agentIds)
     // The Chief of Staff's conversations with the caller, theirs alone to set aside.
-    if (chief.data) for (const row of (await handled(chief.data.id, ctx.userId)).data ?? []) await copyToShippedForemanRow(row.id)
+    if (chief.data) await handled(chief.data.id, ctx.userId)
 }
 
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
@@ -291,13 +290,12 @@ export async function archiveConversation(sessionId: string, actor?: Actor): Pro
     return true
 }
 
-// Once its row is archived: the machine archives it too, its tab closes on every device of every member
-// at their next look, and the copy the shipped builds of the app list the Chief of Staff's conversations
-// from goes with it.
+// Once its row is archived: the machine archives it too, and its tab closes on every device of every member
+// at their next look.
 async function settleArchived(session: { id: string; agent_id: string; engine_session_id: string | null }, actor?: Actor): Promise<void> {
     await archiveOnEngine(session.id, true, actor).catch(err => console.error('[conversation] the machine did not archive the conversation', err))
     const supabase = createServiceRoleClient()
-    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), supabase.from('foreman_conversations').delete().eq('id', session.id), markSeenByRecipients(session).then(() => clearUnreadMarks(session.id))])
+    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), markSeenByRecipients(session).then(() => clearUnreadMarks(session.id))])
 }
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
@@ -344,7 +342,6 @@ export async function restoreConversation(sessionId: string, actor?: Actor): Pro
     }
     const { error } = await supabase.from('sessions').update<SessionUpdate>({ archived_at: null, general_reset_at: null }).eq('id', session.id)
     if (error) throw new Error(`Failed to restore session ${session.id}: ${error.message}`)
-    await copyToShippedForemanRow(session.id)
     return true
 }
 
@@ -412,7 +409,6 @@ async function removeConversation(sessionId: string, actor?: Actor): Promise<voi
     const supabase = createServiceRoleClient()
     const { error } = await supabase.from('sessions').delete().eq('id', sessionId)
     if (error) throw new Error(`Failed to delete session ${sessionId}: ${error.message}`)
-    await supabase.from('foreman_conversations').delete().eq('id', sessionId)
 }
 
 // Throws when the machine does not answer: its silence does not mean that it predates deleting.
@@ -560,7 +556,6 @@ export async function deleteConversationMessage(sessionId: string, messageId: st
         throw err
     }
     await settleAfterDelete(sessionId, ctx.conn, ctx.engineAgentId, ctx.engineSessionId).catch(err => console.error('[conversation] could not settle the row after a deleted message', err))
-    await copyToShippedForemanRow(sessionId)
     return deletedIds
 }
 

@@ -18,7 +18,7 @@ vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: async () => 
 vi.mock('@/lib/chat/send-turn', () => ({ sendTurn: mocks.sendTurn }))
 vi.mock('@/lib/services/embed', () => ({ embedAhead: vi.fn() }))
 vi.mock('./checkin-context', () => ({ memberContext: mocks.memberContext }))
-vi.mock('./conversation', () => ({ copyToShippedForemanRow: vi.fn(), engineSessionOf: mocks.engineSessionOf, startEngineConversation: mocks.startEngineConversation }))
+vi.mock('./conversation', () => ({ engineSessionOf: mocks.engineSessionOf, startEngineConversation: mocks.startEngineConversation }))
 vi.mock('./engine-turn', () => ({ foremanTurnParams: mocks.foremanTurnParams }))
 vi.mock('./state', () => ({ loadForemanState: mocks.loadForemanState }))
 vi.mock('./surface.server', () => ({ resolveForemanSurface: mocks.resolveForemanSurface }))

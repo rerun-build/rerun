@@ -26,7 +26,7 @@ import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
 import { pendingRequestIn } from '@/app/api/_services/pending-request.service'
 import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
@@ -52,8 +52,6 @@ const ENGINE_CONVERSATION_COLUMNS = ['id', 'title', 'engine_session_id', 'kind']
 
 type EngineConversationRow = Pick<Database['public']['Tables']['sessions']['Row'], (typeof ENGINE_CONVERSATION_COLUMNS)[number]>
 
-type ConversationUpdate = Database['public']['Tables']['foreman_conversations']['Update']
-type ConversationInsert = Database['public']['Tables']['foreman_conversations']['Insert']
 type SessionInsert = Database['public']['Tables']['sessions']['Insert']
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
 
@@ -62,38 +60,6 @@ const UNIQUE_VIOLATION = '23505'
 // The rows of the caller's conversations with the Chief of Staff of their workspace.
 async function ownedBy(ctx: WorkspaceContext): Promise<{ agent_id: string; owner_user_id: string }> {
     return { agent_id: await ensureForemanAgentRow(createServiceRoleClient(), ctx.workspace.id), owner_user_id: ctx.userId }
-}
-
-// The builds of the app published before the one that listens to `sessions` listen to
-// `foreman_conversations` to know when to read the list again: every write to a conversation of the
-// Chief of Staff touches its row there, under the same id. Only what that signal needs is written,
-// never a title nor a line of the conversation, which they read from the hub. Never thrown: the
-// conversation lives in `sessions`.
-export async function copyToShippedForemanRow(sessionId: string): Promise<void> {
-    const supabase = createServiceRoleClient()
-    try {
-        const { data: session } = await selectMaybeSingleWithJoins(
-            supabase,
-            'sessions',
-            ['id', 'owner_user_id', 'engine_session_id', 'kind', 'status', 'created_at', 'updated_at'] as const,
-            { agent: { table: 'agents', foreignKey: 'agents!sessions_agent_id_fkey', columns: ['workspace_id', 'kind'] } } as const,
-            { id: sessionId },
-        )
-        if (!session?.owner_user_id || session.agent?.kind !== 'foreman') return
-        const copy = { engine_session_id: session.engine_session_id, kind: session.kind, status: session.status, updated_at: session.updated_at }
-        const owner = { id: session.id, workspace_id: session.agent.workspace_id, user_id: session.owner_user_id }
-        // The id comes from the client: a row of that id that is not this conversation's copy (someone
-        // else's, or a conversation the hub kept) is never taken over.
-        const inserted = await supabase
-            .from('foreman_conversations')
-            .upsert<ConversationInsert>({ ...owner, ...copy, backend: 'engine', created_at: session.created_at }, { onConflict: 'id', ignoreDuplicates: true })
-        const { error } = inserted.error
-            ? inserted
-            : await supabase.from('foreman_conversations').update<ConversationUpdate>(copy).eq('id', owner.id).eq('workspace_id', owner.workspace_id).eq('user_id', owner.user_id).eq('backend', 'engine')
-        if (error) console.error('[foreman] failed to signal the conversation to the shipped builds', error)
-    } catch (err) {
-        console.error('[foreman] failed to signal the conversation to the shipped builds', err)
-    }
 }
 
 // The conversation the column opens on: this person's General, the one that never closes. None
@@ -113,9 +79,8 @@ export async function loadForemanConversationById(ctx: WorkspaceContext, session
     if (!data) return null
     const conversation = await readEngineConversation(ctx, data, options)
     if (findPendingAlert(conversation.messages).held) return conversation
-    const { data: read, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('owner_user_id', ctx.userId).eq('status', 'awaiting_ack').select('id')
+    const { error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('owner_user_id', ctx.userId).eq('status', 'awaiting_ack')
     if (error) console.error('[foreman] failed to mark the thread as read', error)
-    else if (read?.length) await copyToShippedForemanRow(sessionId)
     return conversation
 }
 
@@ -252,9 +217,7 @@ export async function readForemanPendingRequest(ctx: WorkspaceContext, sessionId
     if (!messages.length) return null
     // Proposals that cannot be read may still wait: the row is then left as it is.
     const proposalWaits = () => listSkillProposals(conn, FOREMAN_AGENT_ID, engineSessionId).then(proposals => openSkillProposal(proposals) !== null).catch(() => true)
-    const { peek, settled } = await pendingRequestIn({ workspaceId: ctx.workspace.id, sessionId, messages, proposalWaits })
-    if (settled) await copyToShippedForemanRow(sessionId)
-    return peek
+    return pendingRequestIn({ workspaceId: ctx.workspace.id, sessionId, messages, proposalWaits })
 }
 
 // Stop covers the whole conversation, not just the run this tab happens to be streaming: after a
@@ -295,8 +258,7 @@ export async function sweepForemanThreads(ctx: WorkspaceContext): Promise<void> 
         if (error) throw error
         const working = (data ?? []).map(row => ({ id: row.id, agentId: row.agent_id, originAgentId: null, status: 'working' as const }))
         const actor = actorFromContext(ctx)
-        const swept = await sweepZombieSessions(supabase, working, sessionIds => findIdleSessions(sessionIds, actor))
-        for (const id of swept) await copyToShippedForemanRow(id)
+        await sweepZombieSessions(supabase, working, sessionIds => findIdleSessions(sessionIds, actor))
     } catch (err) {
         reportBestEffortFailure(err, 'foreman threads not swept', { workspaceId: ctx.workspace.id })
     }
@@ -326,7 +288,6 @@ export async function startEngineConversation(ctx: WorkspaceContext, sessionId: 
         }
         throw new Error(error.message)
     }
-    await copyToShippedForemanRow(sessionId)
 
     // General keeps its name; a thread is named after what it opens with, unless someone renamed it
     // first. Not awaited: the stream is waiting on this row, not on its title.
@@ -341,8 +302,7 @@ export function nameThreadAfter(sessionId: string, seed: string, workspaceId?: n
     bestEffort(
         (workspaceId ? workspaceAiRegion(workspaceId) : Promise.resolve(undefined)).then(region => generateSessionTitle(seed, region)).then(async title => {
             if (!title) return
-            const { data } = await createServiceRoleClient().from('sessions').update<SessionUpdate>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(seed)).select('id')
-            if (data?.length) await copyToShippedForemanRow(sessionId)
+            await createServiceRoleClient().from('sessions').update<SessionUpdate>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(seed))
         }),
         'session title not written',
         { sessionId },
@@ -389,7 +349,6 @@ export async function openForemanRoutineThread(workspaceId: number, engineSessio
             if (error?.code !== UNIQUE_VIOLATION) console.error('[foreman] failed to open the thread of a routine', error)
             return null
         }
-        await copyToShippedForemanRow(data.id)
         return { id: data.id, userId }
     } catch (err) {
         console.error('[foreman] failed to open the thread of a routine', err)
@@ -405,9 +364,8 @@ export async function clearForemanSkillProposalAttention(conn: EngineConnection,
     if (!engineSessionId) return
     const [proposals, messages] = await Promise.all([listSkillProposals(conn, FOREMAN_AGENT_ID, engineSessionId), readEngineTranscript(conn, engineSessionId)])
     if (openSkillProposal(proposals) || pendingRequestPeek(messages).pending) return
-    const { data, error } = await createServiceRoleClient().from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_approval').select('id')
+    const { error } = await createServiceRoleClient().from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_approval')
     if (error) console.error('[foreman] failed to clear the skill proposal attention', error)
-    else if (data?.length) await copyToShippedForemanRow(sessionId)
 }
 
 // The caller's thread holding an engine conversation, when it is theirs to read.

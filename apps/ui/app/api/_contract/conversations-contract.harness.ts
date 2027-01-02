@@ -258,8 +258,6 @@ export function resetConversationsContract() {
     const rows = tableResolver(tables)
     const resolve: SupabaseResolver = (table, calls) => {
         if (table === 'message_feedback' && writeMethodOf(calls) === 'upsert') return { data: { id: FEEDBACK } }
-        // An update that hands back its rows: none to copy for the shipped builds here.
-        if (table === 'sessions' && writeMethodOf(calls) === 'update' && calls.some(call => call.method === 'select')) return { data: [] }
         // The answer to the routine offer takes it by an update that hands back the row it took.
         if (table === 'agents' && writeMethodOf(calls) === 'update') return { data: [{ id: AGENT }] }
         return rows(table, calls)

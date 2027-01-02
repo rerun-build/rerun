@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, keeps, writeMethodOf } from '@/test/supabase-fake'
 
 type Row = Record<string, unknown>
-const state = vi.hoisted(() => ({ client: null as unknown, afterResponse: [] as (() => unknown)[], copied: [] as string[] }))
+const state = vi.hoisted(() => ({ client: null as unknown, afterResponse: [] as (() => unknown)[] }))
 
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void state.afterResponse.push(task) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.client }))
@@ -17,7 +17,7 @@ vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
 vi.mock('./run-alert.service', () => ({ alertOnRunEnd: async () => {} }))
 vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => true }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
-vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: async (id: string) => void state.copied.push(id), openForemanRoutineThread: async () => null }))
+vi.mock('@/lib/foreman/conversation', () => ({ openForemanRoutineThread: async () => null }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
 
 const WORKSPACE = 24
@@ -64,7 +64,6 @@ async function record(payload: Row) {
 
 beforeEach(() => {
     state.afterResponse = []
-    state.copied = []
     vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -84,12 +83,11 @@ describe('the end of a run on its conversation', () => {
         expect(session).toMatchObject({ status: 'idle', last_message: 'Nothing urgent today.' })
     })
 
-    it('does the same for the Chief of Staff, and still signals the shipped builds', async () => {
+    it('does the same for the Chief of Staff', async () => {
         const { session, written } = world({ agent_id: 'cos-1' })
         await record(ended({ agentId: 'foreman' }))
         expect(written).toHaveLength(1)
         expect(session).toMatchObject({ status: 'idle', last_message: 'Three bakeries answered.' })
-        expect(state.copied).toEqual(['session-1'])
     })
 
     it.each([
