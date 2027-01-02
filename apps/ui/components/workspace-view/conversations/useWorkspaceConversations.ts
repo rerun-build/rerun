@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { useMarkUnread } from '@/components/agent/sheet/SessionRename'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useArchiveConversation } from '@/hooks/useArchiveConversation'
+import { useDeleteConversation } from '@/hooks/useDeleteConversation'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useForemanRowId } from '@/hooks/useForemanRowId'
@@ -99,12 +100,13 @@ export function usePinnedConversationIds(conversations: readonly WorkspaceConver
     return useMemo(() => pinnedConversationIds(pins ?? [], conversations ?? []), [conversations, pins])
 }
 
-/** What the menu of a conversation of the list does. */
+/** What the menu of a conversation of the list does, and the confirmation its Delete opens. */
 export function useConversationActions(pinnedIds: readonly string[]) {
     const errorText = useErrorText()
     const markUnread = useMarkUnread()
     const archive = useArchiveConversation()
-    return (conversation: WorkspaceConversation): ConversationActions => {
+    const deletion = useDeleteConversation()
+    const actionsFor = (conversation: WorkspaceConversation): ConversationActions => {
         const pinned = pinnedIds.includes(conversation.id)
         return {
             pinned,
@@ -114,9 +116,12 @@ export function useConversationActions(pinnedIds: readonly string[]) {
             },
             onMarkUnread: conversation.unread ? undefined : () => void markUnread(conversation.id),
             onArchive: conversation.general ? undefined : () => void archive(conversation.id),
+            onDelete: conversation.general ? undefined : () => deletion.ask(conversation.id),
+            deleteLockedReason: deletion.lockedReason,
             working: conversation.state === 'working',
         }
     }
+    return { actionsFor, dialog: deletion.dialog }
 }
 
 /** Opens a conversation of the list on its coworker's chat, beside the list or over it on a phone. */

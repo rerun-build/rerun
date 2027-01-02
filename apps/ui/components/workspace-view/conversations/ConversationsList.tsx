@@ -40,11 +40,16 @@ export function ConversationsList({ routines, large = false }: { routines: boole
     const open = useOpenWorkspaceConversation()
     const asleep = useMachineAway() !== null
     const pinnedIds = usePinnedConversationIds(conversations)
-    const actionsFor = useConversationActions(pinnedIds)
+    const { actionsFor, dialog } = useConversationActions(pinnedIds)
     const shown = conversations?.filter(conversation => isListed(conversation, routines, pinnedIds.includes(conversation.id))) ?? null
     const before = useWorkspaceConversationsStore(s => s.before)
     const foremanThreadOpen = shown?.some(conversation => conversation.open && conversation.agentId === FOREMAN_AGENT_ID) ?? false
-    return <ConversationsListView conversations={shown} pinnedIds={pinnedIds} before={before} actionsFor={actionsFor} failed={failed} asleep={asleep} large={large} top={!large && <ForemanTile lit={!foremanThreadOpen} />} foot={<OlderConversations large={large} />} onOpen={open} />
+    return (
+        <>
+            <ConversationsListView conversations={shown} pinnedIds={pinnedIds} before={before} actionsFor={actionsFor} failed={failed} asleep={asleep} large={large} top={!large && <ForemanTile lit={!foremanThreadOpen} />} foot={<OlderConversations large={large} />} onOpen={open} />
+            {dialog}
+        </>
+    )
 }
 
 type ConversationsListViewProps = {
