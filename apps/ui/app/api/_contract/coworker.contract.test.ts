@@ -1,11 +1,11 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { CREATED, CURRENT_IOS, GENERAL, LEDGER, OLD_IOS, SCOUT, SPACE, STRANGER, THREAD, engine, notifications, resetCoworkerContract, restoreCoworkerContract, state, workspace, type Rows } from './coworker-contract.harness'
-import { agentViewSchema, mobileApi, type CoworkerAddressAvailability, type CoworkerEmailView } from '@rerun/contracts'
+import { CREATED, CURRENT_IOS, GENERAL, LEDGER, OLD_IOS, SCOUT, SPACE, STRANGER, THREAD, engine, notifications, resetCoworkerContract, restoreCoworkerContract, scoutDetail, state, workspace, type Rows } from './coworker-contract.harness'
+import { agentDetailSchema, agentViewSchema, mobileApi, type CoworkerAddressAvailability, type CoworkerEmailView } from '@rerun/contracts'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { shippedIosAgentViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity } from '@/test/shipped-ios'
 import type { FakeSupabase } from '@/test/supabase-fake'
 
 describe('a coworker in the mobile app', () => {
@@ -103,11 +103,12 @@ describe('a coworker in the mobile app', () => {
         })
 
         it('leaves out a provider an older iOS build does not know, so that build still reads it', async () => {
+            engine.getAgent.mockResolvedValue(agentDetailSchema.parse({ ...scoutDetail, config: { ...scoutDetail.config, connectionId: 'cnx-agy', provider: 'antigravity', model: 'agy/gemini-4-hydrogen' }, resolvedConnectionId: 'cnx-agy', resolvedProvider: 'antigravity', resolvedModel: 'agy/gemini-4-hydrogen' }))
             const { GET } = await import('@/app/api/v1/agents/[id]/route')
             const res = await callRoute(GET, mobileApi.getAgent, { params: { id: SCOUT }, client: OLD_IOS })
-            const shipped = shippedIosAgentViewSchema.parse(await res.clone().json())
+            const shipped = shippedBeforeAntigravity.agentView.parse(await res.clone().json())
             await expectContract(mobileApi.getAgent, res)
-            expect(shipped.detail).toMatchObject({ config: { provider: null, model: null, connectionId: 'cnx-oc' }, resolvedProvider: null, resolvedModel: null })
+            expect(shipped.detail).toMatchObject({ config: { provider: null, model: null, connectionId: 'cnx-agy' }, resolvedProvider: null, resolvedModel: null })
         })
 
         it('reads a switched-off coworker without asking its engine', async () => {

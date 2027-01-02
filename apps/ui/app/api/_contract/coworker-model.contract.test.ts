@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
 import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { shippedIosAgentModelsSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity } from '@/test/shipped-ios'
 import type { FakeSupabase } from '@/test/supabase-fake'
 
 describe('a coworker in the mobile app', () => {
@@ -36,7 +36,7 @@ describe('a coworker in the mobile app', () => {
             const models = (await expectContract(mobileApi.getAgentModels, await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentModelsSchema>
             expect(models.pinnedToTop).toEqual([{ connectionId: 'rerun', model: 'rerun-fast' }, { connectionId: 'cnx-gone', model: 'gpt-5' }])
             const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
-            expect(shippedIosAgentModelsSchema.safeParse(await res.json()).success).toBe(true)
+            expect(shippedBeforeAntigravity.agentModels.safeParse(await res.json()).success).toBe(true)
         })
 
         it('shows how much of each subscription and of the Rerun credit of the month is used, and when it resets', async () => {
@@ -59,7 +59,7 @@ describe('a coworker in the mobile app', () => {
                 ],
             ])
             const shipped = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
-            expect(shippedIosAgentModelsSchema.safeParse(await shipped.json()).success).toBe(true)
+            expect(shippedBeforeAntigravity.agentModels.safeParse(await shipped.json()).success).toBe(true)
         })
 
         it('shows no gauge for a paused credit nor for a plan not read yet', async () => {
@@ -70,11 +70,12 @@ describe('a coworker in the mobile app', () => {
         })
 
         it('leaves out a provider an older iOS build does not know, so that build still reads the picker', async () => {
+            engine.listConnections.mockResolvedValue(connectionsListSchema.parse({ ...connections, connections: [...connections.connections, { ...connections.connections[1], id: 'cnx-agy', name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'] }] }))
             const { GET } = await import('@/app/api/v1/agents/[id]/models/route')
             const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
-            const shipped = shippedIosAgentModelsSchema.parse(await res.clone().json())
+            const shipped = shippedBeforeAntigravity.agentModels.parse(await res.clone().json())
             await expectContract(mobileApi.getAgentModels, res)
-            expect(shipped.groups.map(group => group.connectionId)).toEqual(['rerun'])
+            expect(shipped.groups.map(group => group.connectionId)).toEqual(['rerun', 'cnx-oc'])
         })
 
         it('reads the reasoning effort pinned with the model, and an older build still reads the picker', async () => {
@@ -83,7 +84,7 @@ describe('a coworker in the mobile app', () => {
             const models = (await expectContract(mobileApi.getAgentModels, await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentModelsSchema>
             expect(models.pinned).toEqual({ connectionId: 'cnx-oc', model: 'go/glm-5.3', effort: 'medium' })
             const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
-            expect(shippedIosAgentModelsSchema.parse(await res.json()).pinned).toMatchObject({ connectionId: 'cnx-oc', model: 'go/glm-5.3' })
+            expect(shippedBeforeAntigravity.agentModels.parse(await res.json()).pinned).toMatchObject({ connectionId: 'cnx-oc', model: 'go/glm-5.3' })
         })
 
         it('pins a model with the reasoning effort picked for it', async () => {
@@ -113,7 +114,7 @@ describe('a coworker in the mobile app', () => {
             engine.getAgent.mockResolvedValue(agentDetailSchema.parse({ ...scoutDetail, config: { ...scoutDetail.config, smartRouting: true } }))
             expect(await read()).toEqual({ on: true, available: true })
             const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
-            expect(shippedIosAgentModelsSchema.safeParse(await res.json()).success).toBe(true)
+            expect(shippedBeforeAntigravity.agentModels.safeParse(await res.json()).success).toBe(true)
         })
 
         it('puts it on Smart routing and takes it off, keeping its model', async () => {
