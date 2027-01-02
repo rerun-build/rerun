@@ -2,7 +2,9 @@
 // full width instead of inside a bubble. `media`: an image alone is its own frame too, at its own
 // width.
 export type BubbleFrame = 'bubble' | 'bare' | 'media'
-export type MessageBubble = { markdown: string; frame: BubbleFrame }
+// `afterRule`: a horizontal rule stood before it. The gap between two bubbles says it; an answer written
+// without bubbles draws the rule.
+export type MessageBubble = { markdown: string; frame: BubbleFrame; afterRule?: true }
 
 type BlockKind = 'heading' | 'bare' | 'media' | 'rule' | 'text' | 'unsettled'
 
@@ -53,7 +55,8 @@ function kindOf(block: string, streamedLast: boolean): BlockKind {
 export function bubblesOfBlocks(blocks: string[]): MessageBubble[] {
     let lastIndex = blocks.length - 1
     while (lastIndex >= 0 && !blocks[lastIndex].trim()) lastIndex--
-    const bubbles: { blocks: string[]; frame: BubbleFrame; endsOnHeading: boolean; closed: boolean }[] = []
+    const bubbles: { blocks: string[]; frame: BubbleFrame; endsOnHeading: boolean; afterRule: boolean }[] = []
+    let afterRule = false
     for (let i = 0; i <= lastIndex; i++) {
         const block = blocks[i]
         if (!block.trim()) continue
@@ -61,17 +64,18 @@ export function bubblesOfBlocks(blocks: string[]): MessageBubble[] {
         if (kind === 'unsettled') continue
         const last = bubbles.at(-1)
         if (kind === 'rule') {
-            if (last) last.closed = true
+            afterRule = true
             continue
         }
         const frame: BubbleFrame = kind === 'bare' || kind === 'media' ? kind : 'bubble'
         const joins = kind !== 'heading' || !!last?.endsOnHeading
-        if (frame === 'bubble' && last?.frame === 'bubble' && !last.closed && joins) {
+        if (frame === 'bubble' && last?.frame === 'bubble' && !afterRule && joins) {
             last.blocks.push(block)
             last.endsOnHeading = kind === 'heading'
             continue
         }
-        bubbles.push({ blocks: [block], frame, endsOnHeading: kind === 'heading', closed: false })
+        bubbles.push({ blocks: [block], frame, endsOnHeading: kind === 'heading', afterRule })
+        afterRule = false
     }
-    return bubbles.map(bubble => ({ markdown: bubble.blocks.map(block => block.replace(/^\n+/, '').trimEnd()).join('\n\n'), frame: bubble.frame }))
+    return bubbles.map(bubble => ({ markdown: bubble.blocks.map(block => block.replace(/^\n+/, '').trimEnd()).join('\n\n'), frame: bubble.frame, ...(bubble.afterRule && { afterRule: true as const }) }))
 }

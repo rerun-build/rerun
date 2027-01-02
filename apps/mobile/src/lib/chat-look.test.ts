@@ -1,6 +1,6 @@
 import { brand } from '@/theme/tokens'
 
-import { bubbleFillOf, DEFAULT_CHAT_LOOK, inkOn, parseChatLook } from './chat-look'
+import { bubbleFillOf, DEFAULT_CHAT_LOOK, inkOn, parseChatLook, wallpaperVeilOf } from './chat-look'
 
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(async () => null), setItemAsync: jest.fn(async () => {}) }))
 jest.mock('expo-file-system', () => {
@@ -18,15 +18,26 @@ describe('parseChatLook', () => {
     it('keeps today’s conversation when nothing was chosen or the value cannot be read', () => {
         expect(parseChatLook(null)).toEqual(DEFAULT_CHAT_LOOK)
         expect(parseChatLook('{not json')).toEqual(DEFAULT_CHAT_LOOK)
-        expect(parseChatLook(JSON.stringify({ bubble: 'pink', avatarSize: 'huge', avatarBackdrop: 'blur', textSize: 'tiny', wallpaper: 3, contextGauge: 'yes' }))).toEqual(DEFAULT_CHAT_LOOK)
+        expect(parseChatLook(JSON.stringify({ bubble: 'pink', avatarSize: 'huge', avatarBackdrop: 'blur', textSize: 'tiny', wallpaper: 3, answerBubbles: 'no', contextGauge: 'yes' }))).toEqual(DEFAULT_CHAT_LOOK)
     })
 
     it('reads back every choice', () => {
-        expect(parseChatLook(JSON.stringify({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, contextGauge: true }))).toEqual({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, contextGauge: true })
+        expect(parseChatLook(JSON.stringify({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, answerBubbles: false, contextGauge: true }))).toEqual({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, answerBubbles: false, contextGauge: true })
+    })
+
+    it('keeps the bubbles of a look saved before the choice existed', () => {
+        expect(parseChatLook(JSON.stringify({ bubble: 'ink' })).answerBubbles).toBe(true)
     })
 
     it('finds the photo by its name in the app’s folder, which iOS moves on each update', () => {
         expect(parseChatLook(JSON.stringify({ wallpaper: '1734600000000.jpg' })).wallpaper).toBe('file:///Documents/chat-wallpaper/1734600000000.jpg')
+    })
+})
+
+describe('wallpaperVeilOf', () => {
+    it('covers the photo more once the answers are written straight on it', () => {
+        expect(wallpaperVeilOf(DEFAULT_CHAT_LOOK)).toBe(0.3)
+        expect(wallpaperVeilOf({ ...DEFAULT_CHAT_LOOK, answerBubbles: false })).toBe(0.8)
     })
 })
 

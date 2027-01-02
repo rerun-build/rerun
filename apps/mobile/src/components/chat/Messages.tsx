@@ -9,7 +9,7 @@ import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
 import { FADE_IN, RISE_IN_BLOCK } from '@/theme/motion'
-import { BubbleInk, useBubbleFill, useBubbleInk } from '@/lib/chat-look'
+import { BubbleInk, useBubbleFill, useBubbleInk, useChatLook } from '@/lib/chat-look'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
 
@@ -21,6 +21,7 @@ import { LinkMessageScope } from './link-origin'
 import { Markdown } from './Markdown'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
 import { QuoteCard, SwipeToQuote } from './QuoteReply'
+import { BlockFrameContext } from './markdown/block-frame'
 import { splitIntoBubbles } from './markdown/blocks'
 import { VideoThumb } from './VideoThumb'
 
@@ -31,6 +32,10 @@ export const BUBBLE_RADIUS = 20
 export const BUBBLE_PADDING_X = 14
 export const BUBBLE_PADDING_Y = 8
 export const BUBBLE_GAP = 6
+
+// Between the sections of an answer written without bubbles: more air before a heading and around a rule, as on the web.
+const PAGE_GAP = { heading: 28, rule: 20, other: spacing.md } as const
+const STARTS_ON_HEADING = /^\s*#{1,3}\s/
 
 // The web's `ExpandableMessage`: a user message taller than this opens on a pill.
 const COLLAPSED_HEIGHT = 384
@@ -127,34 +132,48 @@ export function Action({ symbol, label, onPress, selected, disabled = false }: {
 }
 
 // An answer drawn as a stack of bubbles, one per section, the way the web's `MessageBubbles` cuts it: a
-// code block, a table or an image alone stands bare at full width.
+// code block, a table or an image alone stands bare at full width. Without bubbles (Appearance), the same
+// sections follow one another on the page, so the answer reads in one piece and each is still swiped alone.
 function AssistantBubbles({ text, streaming, owner, messageId }: { text: string; streaming: boolean; owner: FileOwner | null; messageId?: string }) {
     const theme = useTheme()
+    const inBubbles = useChatLook().look.answerBubbles
     const bubbles = useMemo(() => splitIntoBubbles(text), [text])
+    const maxWidth = inBubbles ? '88%' : '100%'
+    const surface: ViewStyle = inBubbles ? { paddingHorizontal: BUBBLE_PADDING_X, paddingVertical: BUBBLE_PADDING_Y, borderRadius: BUBBLE_RADIUS, borderCurve: 'continuous', backgroundColor: theme.muted } : {}
     const frames: Record<'bubble' | 'bare' | 'media', ViewStyle> = {
-        bubble: { maxWidth: '88%', paddingHorizontal: BUBBLE_PADDING_X, paddingVertical: BUBBLE_PADDING_Y, borderRadius: BUBBLE_RADIUS, borderCurve: 'continuous', backgroundColor: theme.muted },
+        bubble: { ...surface, maxWidth },
         bare: { alignSelf: 'stretch' },
-        media: { maxWidth: '88%', width: '100%' },
+        media: { maxWidth, width: '100%' },
     }
+    const gapBefore = (markdown: string) => (inBubbles ? BUBBLE_GAP : STARTS_ON_HEADING.test(markdown) ? PAGE_GAP.heading : PAGE_GAP.other)
     return (
-        <View style={{ alignItems: 'flex-start', gap: BUBBLE_GAP }}>
-            {bubbles.map((bubble, i) => {
-                // A code block or a table scrolls sideways: only a bubble of prose is swiped to quote it.
-                const swipeable = bubble.frame === 'bubble' && !!messageId
-                // Keyed by position: a stream only ever grows the last bubble or opens a new one after it.
-                const frame = (
-                    <View key={i} style={swipeable ? { ...frames.bubble, maxWidth: undefined } : frames[bubble.frame]}>
-                        <Markdown text={bubble.markdown} streaming={streaming && i === bubbles.length - 1} surface={bubble.frame === 'bubble' ? 'bubble' : 'page'} owner={owner} />
-                    </View>
-                )
-                if (!swipeable) return frame
-                return (
-                    <SwipeToQuote key={i} side="assistant" messageId={messageId} text={plainQuoteOf(bubble.markdown)} maxWidth={frames.bubble.maxWidth}>
-                        {frame}
-                    </SwipeToQuote>
-                )
-            })}
-        </View>
+        <BlockFrameContext value={inBubbles ? 'filled' : 'outlined'}>
+            <View>
+                {bubbles.map((bubble, i) => {
+                    // A code block or a table scrolls sideways: only a bubble of prose is swiped to quote it.
+                    const swipeable = bubble.frame === 'bubble' && !!messageId
+                    const ruled = !inBubbles && !!bubble.afterRule
+                    const frame = (
+                        <View style={swipeable ? surface : frames[bubble.frame]}>
+                            <Markdown text={bubble.markdown} streaming={streaming && i === bubbles.length - 1} surface={inBubbles && bubble.frame === 'bubble' ? 'bubble' : 'page'} owner={owner} />
+                        </View>
+                    )
+                    // Keyed by position: a stream only ever grows the last bubble or opens a new one after it.
+                    return (
+                        <View key={i} style={{ alignItems: 'flex-start', marginTop: i === 0 || ruled ? 0 : gapBefore(bubble.markdown) }}>
+                            {ruled && <View testID="answer-rule" style={{ alignSelf: 'stretch', height: 1, marginVertical: PAGE_GAP.rule, backgroundColor: theme.border }} />}
+                            {swipeable ? (
+                                <SwipeToQuote side="assistant" messageId={messageId} text={plainQuoteOf(bubble.markdown)} maxWidth={maxWidth}>
+                                    {frame}
+                                </SwipeToQuote>
+                            ) : (
+                                frame
+                            )}
+                        </View>
+                    )
+                })}
+            </View>
+        </BlockFrameContext>
     )
 }
 

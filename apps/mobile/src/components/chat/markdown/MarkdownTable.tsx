@@ -7,6 +7,8 @@ import { AppText } from '@/components/ui/AppText'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
 
+import { useBlockFrame } from './block-frame'
+
 const CHAR_WIDTH = 7.5
 const MIN_COLUMN = 72
 const MAX_COLUMN = 240
@@ -26,9 +28,10 @@ function columnWidths(token: Tokens.Table, available: number): number[] {
 const ALIGN = { left: 'left', center: 'center', right: 'right' } as const
 
 // The web's table in a chat answer: a header row over a rule, hairlines between rows, in the
-// answer's muted frame.
+// frame of the answer.
 export function MarkdownTable({ token, renderCell }: { token: Tokens.Table; renderCell: (cell: Tokens.TableCell) => ReactNode }) {
     const theme = useTheme()
+    const { outer, inner } = useBlockFrame()
     const [available, setAvailable] = useState(0)
     const widths = columnWidths(token, available)
     const row = (cells: Tokens.TableCell[], header: boolean, last: boolean) =>
@@ -40,9 +43,9 @@ export function MarkdownTable({ token, renderCell }: { token: Tokens.Table; rend
             </View>
         ))
     return (
-        <View style={{ alignSelf: 'stretch', borderRadius: 20, borderCurve: 'continuous', backgroundColor: theme.muted, padding: 6 }}>
-            <View onLayout={event => setAvailable(event.nativeEvent.layout.width)} style={{ borderRadius: 14, borderCurve: 'continuous', backgroundColor: theme.background, overflow: 'hidden' }}>
-                <HorizontalScroll>
+        <View style={outer}>
+            <View style={inner}>
+                <HorizontalScroll onLayout={event => setAvailable(event.nativeEvent.layout.width)}>
                     <View style={{ flexDirection: 'row' }}>{row(token.header, true, false)}</View>
                     {token.rows.map((cells, i) => (
                         <View key={i} style={{ flexDirection: 'row' }}>
