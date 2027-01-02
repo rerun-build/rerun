@@ -8,7 +8,6 @@ import type { Caller } from '@/api/client'
 import { useCaller } from '@/auth/useCaller'
 import { isPaidAppSlug, paidAppScreen } from '@/components/paid-apps/paid-app-model'
 import { putHub, useHub } from '@/data/hub-store'
-import * as Haptics from '@/lib/haptics'
 import { alertRefused } from '@/lib/refused-alert'
 
 import { addOnLogoPath } from './AddOnLogo'
@@ -51,7 +50,6 @@ export function useAddOns() {
         const part: AddonsPart = machine.value?.some(addOn => addOn.slug === next.slug) ? 'machine' : 'hub'
         const held = part === 'machine' ? machine : hub
         putHub(keyOf(caller.workspaceId, part), (held.value ?? []).map(addOn => (addOn.slug === next.slug ? next : addOn)))
-        void Haptics.selectionAsync()
         waiting += 1
         saving = saving
             .then(() => save(caller))

@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import type { SegmentedControlProps } from '@/components/ui/segmented-types'
+import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { mix, withAlpha } from '@/theme/tokens'
 
@@ -13,6 +14,10 @@ const INSET = 2
 // a muted track, the chosen segment on a raised card, a ripple on press.
 export function SegmentedControl<Value extends string>({ options, value, onChange }: SegmentedControlProps<Value>) {
     const theme = useTheme()
+    const choose = (next: Value) => {
+        if (next !== value) Haptics.selectionAsync()
+        onChange(next)
+    }
     return (
         <View accessibilityRole="tablist" style={{ alignSelf: 'stretch', flexDirection: 'row', height: HEIGHT, padding: INSET, borderRadius: HEIGHT / 2, backgroundColor: theme.muted }}>
             {options.map(option => {
@@ -20,7 +25,7 @@ export function SegmentedControl<Value extends string>({ options, value, onChang
                 return (
                     <Pressable
                         key={option.value}
-                        onPress={() => onChange(option.value)}
+                        onPress={() => choose(option.value)}
                         accessibilityRole="tab"
                         accessibilityState={{ selected }}
                         accessibilityLabel={option.label}

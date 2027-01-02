@@ -12,6 +12,7 @@ import { Card, CardFooter, Rows, Section, SectionTitle, Separator, SettingsRow, 
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Switch } from '@/components/ui/Switch'
 import { webHost } from '@/config/environment'
+import * as Haptics from '@/lib/haptics'
 import { radius, spacing } from '@/theme/tokens'
 
 import { rowKeyOf, signedOutCount, withMember, type AddOnCoworker } from './add-ons'
@@ -56,6 +57,7 @@ function Coworkers({ addOn, change }: BlockProps) {
         const choice = choices.find(item => item.value === value)
         if (!choice) return
         const on = !using.includes(value)
+        Haptics.selectionAsync()
         change(withMember(addOn, choice.member, choice.account.id, on), caller => setAddOnCoworker(caller, addOn.slug, choice.member.id, { accountId: choice.account.id, on }))
     }
     return (

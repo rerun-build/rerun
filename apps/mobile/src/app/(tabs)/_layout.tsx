@@ -3,6 +3,7 @@ import { NativeTabs } from 'expo-router/native-tabs'
 import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
+import { tabHaptics } from '@/components/home/tab-haptics'
 import { useIsSplit } from '@/components/layout/PaneSize'
 import { useTheme } from '@/theme/theme'
 import { withAlpha } from '@/theme/tokens'
@@ -22,6 +23,7 @@ export default function HomeTabs() {
     return (
         <NativeTabs
             hidden={split}
+            screenListeners={tabHaptics}
             backBehavior="initialRoute"
             labelVisibilityMode="unlabeled"
             tintColor={theme.foreground}
