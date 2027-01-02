@@ -1,0 +1,50 @@
+{
+    "_context": {
+        "label": "Name of the feature: small apps a coworker builds for the team, living in the workspace.",
+        "card.tables": "How many tables of the workspace the workapp reads or writes.",
+        "screen.builtBy": "Who last worked on the workapp: a coworker's name.",
+        "settings.wakes.label": "Title of the list of changes in the workapp that start a coworker's run."
+    },
+    "label": "Workapps",
+    "new": "New workapp",
+    "open": "Open",
+    "empty": {
+        "title": "No workapps yet",
+        "action": "Ask a coworker"
+    },
+    "card": {
+        "building": "Building {name}",
+        "tables": "{count, plural, one {# table} other {# tables}}"
+    },
+    "screen": {
+        "back": "Back",
+        "reload": "Reload",
+        "settings": "Settings",
+        "showChat": "Show the chat",
+        "hideChat": "Hide the chat",
+        "builtBy": "Built by {name}"
+    },
+    "settings": {
+        "name": "Name",
+        "icon": "Icon",
+        "visibility": {
+            "label": "Who can open it",
+            "everyone": "Everyone",
+            "boxes": "Some Boxes",
+            "members": "Some members"
+        },
+        "tables": {
+            "label": "Tables",
+            "read": "Read",
+            "write": "Read and write"
+        },
+        "wakes": {
+            "label": "Wakes a coworker"
+        },
+        "versions": {
+            "label": "Versions",
+            "current": "Version {version}"
+        },
+        "delete": "Delete"
+    }
+}
