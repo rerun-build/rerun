@@ -9,23 +9,26 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { toast as notify } from 'sonner'
 
-import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction, listFinishedThreadsAction } from '@/app/api/_actions/session.actions'
+import { adoptEngineSessionAction } from '@/app/api/_actions/session.actions'
 import { fileThreadAction } from '@/app/api/_actions/thread-folders.actions'
-import { isScheduledSource, reportBestEffortFailure, type SessionHistoryEntry, type ThreadFolder, type ThreadPlaces } from '@rerun/contracts'
+import { isScheduledSource, reportBestEffortFailure, type SessionHistoryEntry, type ThreadFolder } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ReadError, ReadErrorLine } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { ArchiveIcon, CalendarClock, CheckCheckIcon, CircleIcon, CopyIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
 import { ChatRowRenameField, useCopySessionId, useMarkUnread, useSessionRename, type SessionRename } from './SessionRename'
+import { useKeptPart } from './kept-threads'
 import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
 import { folderOfPlace } from './thread-folders'
 import { DraggableThread, ThreadMoveMenu, useAfterMenuClose, type ThreadFoldersModel } from './ThreadFolders'
@@ -38,6 +41,8 @@ import { useThreadPages } from './useThreadPages'
 
 // Where the list opens: on what waits for the person, or on the place that makes sense right now.
 export type ChatsFilter = 'all' | 'needs'
+
+const NO_ENTRIES: SessionHistoryEntry[] = []
 
 const isAutomated = (entry: SessionHistoryEntry) => isScheduledSource(entry.source)
 
@@ -85,28 +90,18 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
     const pages = useThreadPages(agentId, searched ? { filter: 'all', options: { query: searched } } : requestOfPlace(place), scrollRef, generation)
     const { sentinelRef } = pages
 
-    const [places, setPlaces] = useState<ThreadPlaces | null>(null)
-    useEffect(() => {
-        let alive = true
-        listAgentThreadPlacesAction(agentId).then(read => alive && setPlaces(read))
-        return () => {
-            alive = false
-        }
-    }, [agentId, readCount])
-
+    const [places] = useKeptPart('places', agentId, readCount)
     // The archived ones fold at the bottom of Chats, read when the list opens.
-    const [archivedPage, setArchivedPage] = useState<{ entries: SessionHistoryEntry[]; total: number }>({ entries: [], total: 0 })
-    useEffect(() => {
-        let alive = true
-        listArchivedAgentSessionsAction(agentId).then(page => alive && setArchivedPage(page))
-        return () => {
-            alive = false
-        }
-    }, [agentId, readCount])
+    const [archivedPage, changeArchived] = useKeptPart('archived', agentId, readCount)
+    const archivedEntries = archivedPage?.entries ?? NO_ENTRIES
+    const threadGone = (sessionId: string) => {
+        pages.forget(sessionId)
+        onThreadGone(sessionId)
+    }
 
     const runningIds = useMemo(() => new Set(sessions.filter(s => s.status === 'working').map(s => s.id)), [sessions])
     const adopt = (entry: SessionHistoryEntry) => adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title)
-    const threads = useThreadArchive({ live: pages.entries ?? [], archived: archivedPage.entries, archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone, onSettled: () => setReadCount(count => count + 1) })
+    const threads = useThreadArchive({ live: pages.entries ?? NO_ENTRIES, archived: archivedEntries, archivedTotal: archivedPage?.total ?? 0, resolveId: adopt, onGone: threadGone, onSettled: () => setReadCount(count => count + 1) })
     const searchedIds = useMemo(() => new Set((pages.entries ?? []).map(entry => entry.engineSessionId)), [pages.entries])
     // A thread restored from Archived goes back to its own place, and a search keeps what it found. One
     // waiting on the person stays in its place too: Needs you is a shortcut to it, not where it lives.
@@ -172,14 +167,14 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 
     // The history is not read again while the list is open: the new title is written into it.
     const rename = useSessionRename(async (engineSessionId, title) => {
-        const entry = [...(pages.entries ?? []), ...archivedPage.entries].find(candidate => candidate.engineSessionId === engineSessionId)
+        const entry = [...(pages.entries ?? []), ...archivedEntries].find(candidate => candidate.engineSessionId === engineSessionId)
         if (!entry) return false
         // Like opening it: a conversation that lives on the engine only gets its row first.
         const sessionId = entry.id ?? (await adoptEngineSessionAction(agentId, engineSessionId, entry.title))
         if (!(await onRename(sessionId, title))) return false
         const renamed = (candidate: SessionHistoryEntry) => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)
         pages.update(entries => entries.map(renamed))
-        setArchivedPage(page => ({ ...page, entries: page.entries.map(renamed) }))
+        changeArchived(page => ({ ...page, entries: page.entries.map(renamed) }))
         return true
     })
 
@@ -235,10 +230,12 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
     }
     const byDay = (entries: SessionHistoryEntry[]) => <ThreadDays entries={entries} rowOf={rowOf} />
 
-    const loadMore =
+    const loadMore = pages.error ? (
+        <ReadErrorLine onRetry={pages.retry} className="justify-center py-1" />
+    ) : (
         pages.hasOlder &&
-        (pages.failed ? (
-            <Button variant="ghost" size="sm" className="mx-auto my-1 flex h-auto whitespace-normal text-center text-xs text-muted-foreground" onClick={pages.retry}>
+        (pages.olderFailed ? (
+            <Button variant="ghost" size="sm" className="mx-auto my-1 flex h-auto whitespace-normal text-center text-xs text-muted-foreground" onClick={pages.retryOlder}>
                 {t('loadOlderFailed')}
             </Button>
         ) : (
@@ -246,11 +243,14 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                 {pages.loadingOlder && <ChatsSkeleton rows={2} />}
             </div>
         ))
+    )
+
+    const unread = pages.error ? <ReadError error={pages.error} onRetry={pages.retry} className="mt-2" /> : <ChatsSkeleton />
 
     const folders: ThreadFoldersModel | undefined = folderBook.available
         ? {
               folders: folderBook.folders,
-              rowsOf: () => (listed === null ? <ChatsSkeleton /> : listed.length > 0 ? [<Fragment key="rows">{byDay(listed)}</Fragment>, <Fragment key="more">{loadMore}</Fragment>] : null),
+              rowsOf: () => (listed === null ? unread : listed.length > 0 ? [<Fragment key="rows">{byDay(listed)}</Fragment>, <Fragment key="more">{loadMore}</Fragment>] : null),
               onCreate: (parentId, name) => void createFolder(parentId, name),
               onRename: (id, name) => void folderBook.rename(id, name),
               onDelete: id => void deleteFolder(id),
@@ -294,7 +294,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                     </ArchivedThreads>
                 }
                 byDay={byDay}
-                skeleton={<ChatsSkeleton />}
+                unread={unread}
                 loadMore={loadMore}
                 query={query}
                 onQueryChange={search}
@@ -323,7 +323,7 @@ function useFinishedThreads(agentId: string, place: ThreadPlace | null, selectin
         if (!key) return
         let alive = true
         const [, { filter, options }] = JSON.parse(key) as [string, NonNullable<ReturnType<typeof requestOfPlace>>]
-        listFinishedThreadsAction(agentId, filter, options, CLEANUP_AGES[0])
+        readFromHub('finishedThreads', agentId, { filter, options, days: CLEANUP_AGES[0] })
             .then(entries => alive && setRead({ key, entries }))
             .catch(error => {
                 reportBestEffortFailure(error, 'thread cleanup periods')

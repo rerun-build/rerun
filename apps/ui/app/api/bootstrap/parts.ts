@@ -21,8 +21,9 @@ import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.ac
 import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listLinkedMacsAction, listMacChatsAction } from '@/app/api/_actions/messages-trigger.actions'
-import { conversationsDeletableAction, fetchSessionActiveRun, fetchSessionRunState, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { conversationsDeletableAction, fetchSessionActiveRun, fetchSessionRunState, listAgentThreadPlacesAction, listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import { listTaughtTasksAction, readTeachingAction } from '@/app/api/_actions/taught-tasks.actions'
+import { listThreadFoldersAction } from '@/app/api/_actions/thread-folders.actions'
 import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
@@ -57,6 +58,8 @@ const BOOT_PARTS = {
     agentActivity: (agentId: string) => readThreadActivities(agentId),
     teamActivity: () => readTeamActivities(),
     agentArchived: (agentId: string) => listArchivedAgentSessionsAction(agentId),
+    threadFolders: (agentId: string) => listThreadFoldersAction(agentId),
+    threadPlaces: (agentId: string) => listAgentThreadPlacesAction(agentId),
     agentSkills: (agentId: string) => listSkillSummariesAction(agentId),
     taughtTasks: (agentId: string) => listTaughtTasksAction(agentId),
     teaching: (agentId: string) => readTeachingAction(agentId),

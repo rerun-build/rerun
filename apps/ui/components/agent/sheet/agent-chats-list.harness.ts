@@ -11,8 +11,51 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 
+// Next runs the server actions a page calls one after the other: `serveActionsOneByOne` does the same here. What
+// goes out through the hub's own routes answers on its own.
+const actionQueue = vi.hoisted(() => ({ enabled: false, throughHub: false, last: Promise.resolve() as Promise<unknown> }))
+const serverAction = vi.hoisted(() => <A extends unknown[], R>(run: (...args: A) => Promise<R>) => (...args: A): Promise<R> => {
+    if (!actionQueue.enabled || actionQueue.throughHub) return run(...args)
+    const turn = actionQueue.last.then(() => run(...args))
+    actionQueue.last = turn.catch(() => null)
+    return turn
+})
+const throughHub = vi.hoisted(() => <T>(run: () => T): T => {
+    actionQueue.throughHub = true
+    try {
+        return run()
+    } finally {
+        actionQueue.throughHub = false
+    }
+})
+vi.mock('@/lib/reads/read-from-hub', async () => {
+    const { parseHubRead } = await import('@/app/api/reads/reads')
+    const { AppError } = await import('@/lib/i18n/action-error')
+    const { HubReadError } = await import('@/lib/reads/read-error')
+    return {
+        readFromHub: async (name: string, ...args: unknown[]) => {
+            const read = parseHubRead(JSON.parse(JSON.stringify({ name, args })))
+            if (!read) throw new Error(`Unknown hub read ${name}`)
+            return throughHub(read.run).catch((err: unknown) => {
+                throw new HubReadError(name, err instanceof AppError ? err.code : 'generic')
+            })
+        },
+    }
+})
+vi.mock('@/lib/boot/read-boot-part', async () => {
+    const { parseBootPart, readPart } = await import('@/app/api/bootstrap/parts')
+    const read = async (key: string) => {
+        const part = parseBootPart(key)
+        if (!part) throw new Error(`Unknown boot part ${key}`)
+        return throughHub(() => readPart(part))
+    }
+    return { readBootPart: (part: string) => read(part), readBootPartFor: (part: string, id: string) => read(`${part}:${id}`) }
+})
+
 const listAgentSessionsAction = vi.hoisted(() => vi.fn<(agentId: string, filter?: string, before?: string, options?: HistoryOptions) => Promise<SessionHistoryPage>>())
 const places = vi.hoisted(() => ({ current: null as ThreadPlaces | null }))
+const listAgentThreadPlacesAction = vi.hoisted(() => vi.fn<() => Promise<ThreadPlaces | null>>())
+const listThreadFoldersAction = vi.hoisted(() => vi.fn<() => Promise<{ folders: ThreadFolder[]; available: boolean }>>())
 const attention = vi.hoisted(() => ({ current: [] as { id: string; title: string; status: string }[] }))
 const archiveConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
 const restoreConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
@@ -30,14 +73,14 @@ const folderBook = vi.hoisted(() => ({ current: { folders: [] as ThreadFolder[],
 const fileThreadAction = vi.hoisted(() => vi.fn<(agentId: string, threadId: string, folderId: string | null) => Promise<{ ok: true } | { ok: false; error: string }>>(async () => ({ ok: true })))
 const createThreadFolderAction = vi.hoisted(() => vi.fn<(agentId: string, name: string, parentId: string | null) => Promise<{ ok: true; folder: ThreadFolder }>>())
 vi.mock('@/app/api/_actions/thread-folders.actions', () => ({
-    listThreadFoldersAction: vi.fn(async () => folderBook.current),
+    listThreadFoldersAction: serverAction(listThreadFoldersAction),
     createThreadFolderAction,
     renameThreadFolderAction: vi.fn(async () => ({ ok: true })),
     deleteThreadFolderAction: vi.fn(async () => ({ ok: true })),
     fileThreadAction,
 }))
 vi.mock('sonner', () => ({ toast: { error: toastError } }))
-vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction, listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true), archiveConversationsAction, restoreConversationsAction, deleteConversationsAction, listFinishedThreadsAction }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction: serverAction(listAgentSessionsAction), listAgentThreadPlacesAction: serverAction(listAgentThreadPlacesAction), adoptEngineSessionAction, listArchivedAgentSessionsAction: serverAction(listArchivedAgentSessionsAction), archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true), archiveConversationsAction, restoreConversationsAction, deleteConversationsAction, listFinishedThreadsAction }))
 const markUnread = vi.hoisted(() => vi.fn<(sessionId: string) => Promise<boolean>>())
 const unseen = vi.hoisted(() => ({ runs: [] as { session_id: string; agent_id: string }[], prefs: {} as unknown }))
 vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ runs: unseen.runs, marked: null, markSeen: vi.fn(), markUnread }) }))
@@ -72,6 +115,7 @@ class FakeIntersectionObserver {
 }
 
 const { AgentChatsList } = await import('./AgentChatsList')
+const { forgetLastKnown } = await import('@/lib/reads/last-known')
 // happy-dom cancels the Web Animations motion starts, and vitest reports each cancel as an error.
 const { MotionGlobalConfig } = await import('motion')
 MotionGlobalConfig.skipAnimations = true
@@ -105,7 +149,11 @@ export function mountChatsList() {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver)
     observers = []
+    actionQueue.enabled = false
+    actionQueue.last = Promise.resolve()
     listAgentSessionsAction.mockReset()
+    listAgentThreadPlacesAction.mockReset().mockImplementation(async () => places.current)
+    listThreadFoldersAction.mockReset().mockImplementation(async () => folderBook.current)
     archiveConversationsAction.mockReset().mockImplementation(settleAll)
     restoreConversationsAction.mockReset().mockImplementation(settleAll)
     deleteConversationsAction.mockReset().mockImplementation(settleAll)
@@ -121,6 +169,7 @@ export function mountChatsList() {
     attention.current = []
     unseen.runs = []
     unseen.prefs = {}
+    forgetLastKnown()
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -131,6 +180,15 @@ export function unmountChatsList() {
     container.remove()
     vi.unstubAllGlobals()
 }
+
+// The list closed, then opened again in the same tab.
+export async function reopen() {
+    act(() => root.unmount())
+    root = createRoot(container)
+    await render()
+}
+
+export const serveActionsOneByOne = () => void (actionQueue.enabled = true)
 
 export const onThreadGone = vi.fn()
 export const onSelect = vi.fn()
@@ -151,4 +209,4 @@ export const titles = () => [...container.querySelectorAll('button span.truncate
 
 export const chip = (label: string) => [...container.querySelectorAll('button')].find(button => button.textContent?.startsWith(label))!
 
-export { adoptEngineSessionAction, archiveConversationAction, archiveConversationsAction, attention, createThreadFolderAction, deleteConversationsAction, fileThreadAction, folderBook, listAgentSessionsAction, listArchivedAgentSessionsAction, listFinishedThreadsAction, markUnread, places, restoreConversationAction, restoreConversationsAction, toastError, unseen }
+export { adoptEngineSessionAction, archiveConversationAction, archiveConversationsAction, attention, createThreadFolderAction, deleteConversationsAction, fileThreadAction, folderBook, listAgentSessionsAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction, listFinishedThreadsAction, listThreadFoldersAction, markUnread, places, restoreConversationAction, restoreConversationsAction, toastError, unseen }

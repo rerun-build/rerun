@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ identity: vi.fn(), files: vi.fn(), rows: vi.fn(), views: vi.fn(), payments: vi.fn(), client: vi.fn() }))
+const mocks = vi.hoisted(() => ({ identity: vi.fn(), files: vi.fn(), rows: vi.fn(), views: vi.fn(), payments: vi.fn(), client: vi.fn(), threads: vi.fn(), finished: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.identity }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ readOrganizationPayments: mocks.payments, readClientSettings: mocks.client }))
 vi.mock('@/app/api/_actions/file.actions', () => ({ listFilesAction: mocks.files, readFileAction: vi.fn(), readFileHeadAction: vi.fn() }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ readAgentTableRowsAction: mocks.rows }))
 vi.mock('@/app/api/_actions/data-views.actions', () => ({ listTableViewsAction: mocks.views, listRowFilesAction: vi.fn(), readTableGroupsAction: vi.fn(), readTableSourcesAction: vi.fn() }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction: mocks.threads, listFinishedThreadsAction: mocks.finished }))
 vi.mock('@/app/api/_actions/services.actions', () => ({ listCatalogServicesAction: vi.fn(), searchServicesAction: vi.fn() }))
 vi.mock('@/app/api/_actions/workspace-db.actions', () => ({ readWorkspaceTableRowsAction: vi.fn() }))
 vi.mock('@/app/api/_actions/workspace-file.actions', () => ({ listWorkspaceFilesAction: vi.fn() }))
@@ -51,6 +52,19 @@ describe('POST /api/reads', () => {
         await ask({ name: 'clientAccess', args: [7] })
         expect(mocks.client.mock.calls).toEqual([['replays', 7], ['access', 7]])
         for (const args of [[], ['7'], [-1], [1.5]]) expect((await ask({ name: 'clientModels', args })).status, JSON.stringify(args)).toBe(400)
+    })
+
+    it('reads a page of conversations by its place and its cursor, and the finished ones by their age', async () => {
+        mocks.threads.mockResolvedValue({ entries: [], before: null })
+        mocks.finished.mockResolvedValue([])
+        const options = { folder: 'none' }
+        const before = '2026-12-31T10:00:00.000Z'
+        expect(await (await ask({ name: 'threadPage', args: ['agent-1', { filter: 'coworkers', options }] })).json()).toEqual({ data: { entries: [], before: null } })
+        await ask({ name: 'threadPage', args: ['agent-1', { filter: 'all', before, options: { query: 'invoice' } }] })
+        expect(mocks.threads.mock.calls).toEqual([['agent-1', 'coworkers', undefined, options], ['agent-1', 'all', before, { query: 'invoice' }]])
+        await ask({ name: 'finishedThreads', args: ['agent-1', { filter: 'chats', options, days: 7 }] })
+        expect(mocks.finished).toHaveBeenCalledWith('agent-1', 'chats', options, 7)
+        for (const args of [['agent-1'], ['agent-1', { filter: 'mine' }], ['agent-1', { filter: 'all', before: 'yesterday' }]]) expect((await ask({ name: 'threadPage', args })).status, JSON.stringify(args)).toBe(400)
     })
 
     it('answers nothing without a session', async () => {

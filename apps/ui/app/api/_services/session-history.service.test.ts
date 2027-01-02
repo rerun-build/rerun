@@ -34,6 +34,18 @@ describe('listAgentSessions', () => {
         ])
     })
 
+    // RER-2150: the list waited for the folders of the machine before it read a single conversation.
+    it('reads the newest page while it still learns where the threads are filed, then leaves the filed ones out', async () => {
+        history({ threads: [session('a', 'filed', minutesAgo(1)), session('a', 'free', minutesAgo(2))] })
+        let filed: (folderOf: ReadonlyMap<string, string>) => void = () => {}
+        const reading = listAgentSessions('a', adminActor, 'chats', undefined, { folder: 'none' }, SESSION_HISTORY_LIMIT, new Promise(resolve => (filed = resolve)))
+        await vi.waitFor(() => expect(historyCall(f => f.kind === 'thread')).toBeDefined())
+
+        filed(new Map([['engine-filed', 'f1']]))
+        expect((await reading).entries.map(e => [e.id, e.folderId])).toEqual([['free', null]])
+        expect(vi.mocked(selectMany).mock.calls.filter(call => call[1] === 'sessions')).toHaveLength(1)
+    })
+
     it('asks the table for the sources of the filter, and leaves the General out of a filtered list', async () => {
         history({})
 

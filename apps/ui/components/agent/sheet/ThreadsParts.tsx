@@ -26,7 +26,8 @@ export type ThreadsBodyProps = {
     listed: SessionHistoryEntry[] | null
     archived: ReactNode
     byDay: (entries: SessionHistoryEntry[]) => ReactNode
-    skeleton: ReactNode
+    // In their place until then: a skeleton, or why they could not be read.
+    unread: ReactNode
     loadMore: ReactNode
     query: string
     onQueryChange: (query: string) => void

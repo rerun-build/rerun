@@ -23,6 +23,8 @@ vi.mock('@/components/dialogs/ConfirmDialog', () => ({ ConfirmDialog: () => null
 vi.mock('@number-flow/react', () => ({ default: ({ value }: { value: number }) => String(value) }))
 
 const { AgentChatsList } = await import('./AgentChatsList')
+// Loaded ahead: the first read would otherwise wait for it past the render.
+await import('@/app/api/reads/reads')
 // happy-dom cancels the Web Animations motion starts, and vitest reports each cancel as an error.
 const { MotionGlobalConfig } = await import('motion')
 MotionGlobalConfig.skipAnimations = true

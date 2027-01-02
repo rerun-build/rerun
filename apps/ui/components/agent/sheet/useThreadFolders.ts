@@ -1,30 +1,24 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { toast as notify } from 'sonner'
 
-import { createThreadFolderAction, deleteThreadFolderAction, listThreadFoldersAction, renameThreadFolderAction } from '@/app/api/_actions/thread-folders.actions'
-import type { ThreadFolder, ThreadFolders } from '@rerun/contracts'
+import { createThreadFolderAction, deleteThreadFolderAction, renameThreadFolderAction } from '@/app/api/_actions/thread-folders.actions'
+import type { ThreadFolder } from '@rerun/contracts'
+
+import { useKeptPart } from './kept-threads'
 
 /**
  * The folders the person sorts a coworker's conversations into, read again with `readCount`. A
  * rename or a deletion shows at once and comes back if the hub refuses it.
  */
 export function useThreadFolders(agentId: string, readCount: number) {
-    const [read, setRead] = useState<{ agentId: string; folders: ThreadFolders } | null>(null)
-    useEffect(() => {
-        let alive = true
-        listThreadFoldersAction(agentId).then(folders => alive && setRead({ agentId, folders }))
-        return () => {
-            alive = false
-        }
-    }, [agentId, readCount])
-    const current = read?.agentId === agentId ? read.folders : null
+    const [current, update] = useKeptPart('folders', agentId, readCount)
     const folders = useMemo(() => current?.folders ?? [], [current])
     // The folder each filed conversation sits in, for a list that did not ask where its threads are (a search).
     const folderOf = useMemo<ReadonlyMap<string, string>>(() => new Map(folders.flatMap(folder => folder.conversationIds.map(id => [id, folder.id] as const))), [folders])
 
-    const change = (next: (folders: ThreadFolder[]) => ThreadFolder[]) => setRead(previous => (previous ? { ...previous, folders: { ...previous.folders, folders: next(previous.folders.folders) } } : previous))
+    const change = (next: (folders: ThreadFolder[]) => ThreadFolder[]) => update(held => ({ ...held, folders: next(held.folders) }))
     const undoOnRefusal = async (done: Promise<{ ok: true } | { ok: false; error: string }>, before: ThreadFolder[]) => {
         const result = await done
         if (result.ok) return true

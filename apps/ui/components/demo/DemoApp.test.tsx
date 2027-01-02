@@ -59,8 +59,6 @@ const DemoApp = await loadDemoApp()
 const { useTemplateFlowStore } = await import('@/stores/template-flow.store')
 const { useUnseenRunsStore } = await import('@/stores/unseen-runs.store')
 const { SESSIONS } = await import('./northwind')
-const { NORTHWIND_BACKEND } = await import('./northwind-backend')
-const { listAgentSessionsAction, listArchivedAgentSessionsAction } = await import('@/app/api/_actions/session.actions')
 
 const container = document.createElement('div')
 const root = createRoot(container)
@@ -120,13 +118,14 @@ describe('the demo of the app', () => {
         expect(snapshot.messages[0].parts[0].text).toBe('Hello')
     })
 
-    it('lists the conversations of a coworker, and finds one by its title', () => {
-        const answerOf = (action: unknown) => NORTHWIND_BACKEND.actions.find(([known]) => known === action)![1]
+    it('lists the conversations of a coworker, and finds one by its title', async () => {
         const [{ agent_id, title }] = SESSIONS
-        const titles = (query?: string) => (answerOf(listAgentSessionsAction)(agent_id, 'all', undefined, { query }) as { entries: { title: string }[] }).entries.map(entry => entry.title)
-        expect(titles()).toHaveLength(SESSIONS.filter(session => session.agent_id === agent_id).length)
-        expect(titles(title.toUpperCase())).toEqual([title])
-        expect(answerOf(listArchivedAgentSessionsAction)(agent_id)).toEqual({ entries: [], total: 0 })
+        const titles = async (query?: string) => {
+            const answer = await window.fetch('/api/reads', { method: 'POST', body: JSON.stringify({ name: 'threadPage', args: [agent_id, { filter: 'all', options: { query } }] }) })
+            return ((await answer.json()) as { data: { entries: { title: string }[] } }).data.entries.map(entry => entry.title)
+        }
+        expect(await titles()).toHaveLength(SESSIONS.filter(session => session.agent_id === agent_id).length)
+        expect(await titles(title.toUpperCase())).toEqual([title])
     })
 
     // RER-1913

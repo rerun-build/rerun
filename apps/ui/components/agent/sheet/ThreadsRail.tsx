@@ -26,7 +26,7 @@ type RailPlace = { place: ThreadPlace; label: string; count: number | null; icon
  */
 export function ThreadsRail(props: ThreadsBodyProps) {
     const t = useTranslations('agent.agentChatsList')
-    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, skeleton, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose, pinned, folders } = props
+    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, unread, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose, pinned, folders } = props
     const title = props.labels?.title ?? t('title')
     const create = props.labels?.create ?? t('newThread')
     const [searchOpen, setSearchOpen] = useState(false)
@@ -123,7 +123,7 @@ export function ThreadsRail(props: ThreadsBodyProps) {
                                     {shown !== 'needs' && props.listTop}
                                     {shown === 'needs' && (needsCount > 0 ? needs : <EmptyLine>{t('emptyNeeds')}</EmptyLine>)}
                                     {shown === 'chats' && pinned}
-                                    {shown !== 'needs' && listed === null && skeleton}
+                                    {shown !== 'needs' && listed === null && unread}
                                     {shown !== 'needs' && listed !== null && (listed.length > 0 ? byDay(listed) : !(shown === 'chats' && pinned) && <EmptyLine>{searched ? t('noMatch') : shown === 'chats' ? t('emptyChats') : t('emptyThreads')}</EmptyLine>)}
                                     {shown !== 'needs' && listed !== null && loadMore}
                                     {shown === 'chats' && listed !== null && archived}

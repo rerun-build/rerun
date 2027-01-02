@@ -5,10 +5,12 @@ import { z } from 'zod'
 import { readAgentTableRowsAction, recallMemoriesAction } from '@/app/api/_actions/agent.actions'
 import { listRowFilesAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction } from '@/app/api/_actions/data-views.actions'
 import { listFilesAction, readFileAction, readFileHeadAction } from '@/app/api/_actions/file.actions'
+import { listAgentSessionsAction, listFinishedThreadsAction } from '@/app/api/_actions/session.actions'
 import { listCatalogServicesAction, searchServicesAction } from '@/app/api/_actions/services.actions'
 import { readTaughtRunAction, readTaughtTaskAction } from '@/app/api/_actions/taught-tasks.actions'
 import { readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
 import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
+import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema } from '@/lib/chat/history-filter'
 import { readRerunLibrary } from '@/lib/templates/rerun-library'
 
 const agentId = z.string().min(1).max(64)
@@ -21,6 +23,8 @@ const rowsParams = z.object({ limit: z.number().int().positive(), offset: z.numb
 const groupsParams = z.object({ groupBy: z.string(), sum: z.string().optional(), q: z.string().optional(), where })
 const sourceRows = z.array(z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])))
 const clientId = z.tuple([z.number().int().positive()])
+const threadPage = z.object({ filter: sessionHistoryFilterSchema, before: historyCursorSchema, options: historyOptionsSchema })
+const finishedThreads = z.object({ filter: sessionHistoryFilterSchema, options: historyOptionsSchema, days: z.number().int().positive() })
 const catalogPage = z.object({ category: z.string().optional(), limit: z.number().int().positive(), offset: z.number().int().min(0) })
 
 type HubRead = { args: z.ZodType<unknown[]>; run: (...args: never[]) => Promise<unknown> }
@@ -43,6 +47,8 @@ export const HUB_READS = {
     tableGroups: read(z.tuple([scope, table, groupsParams]), readTableGroupsAction),
     tableSources: read(z.tuple([scope, sourceRows]), readTableSourcesAction),
     rowFiles: read(z.tuple([scope, table, z.union([z.number(), z.string()])]), listRowFilesAction),
+    threadPage: read(z.tuple([agentId, threadPage]), (id, { filter, before, options }) => listAgentSessionsAction(id, filter, before, options)),
+    finishedThreads: read(z.tuple([agentId, finishedThreads]), (id, { filter, options, days }) => listFinishedThreadsAction(id, filter, options, days)),
     memoryRecall: read(z.tuple([agentId, z.string().min(1)]), (id, query) => recallMemoriesAction(id, query)),
     taughtTask: read(z.tuple([agentId, taskSlug]), readTaughtTaskAction),
     taughtRun: read(z.tuple([agentId, taskSlug, z.string().min(1).max(200)]), readTaughtRunAction),

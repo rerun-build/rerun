@@ -15,6 +15,7 @@ import { useSessionReplay } from '@/hooks/useSessionReplay'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { enterActiveWorkspace, isWorkspaceSwitchInFlight } from '@/lib/workspace/workspace-switch'
 import { opensOnHost, pickHostWorkspace, type HostMembership, type HostScope } from '@/lib/workspace/host-workspace'
+import { forgetLastKnown } from '@/lib/reads/last-known'
 import { clearTabWorkspace, forgetHostWorkspace, installWorkspaceHeader, pinTabWorkspace, readLastHostWorkspace, readTabWorkspace, readUrlWorkspace, rememberHostWorkspace } from '@/lib/workspace/tab-workspace'
 import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { awaitSignupStamp } from '@/supabase/session/signup-stamp'
@@ -170,6 +171,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             const previousUserId = sessionUserId.current
             const switchedAccount = event !== 'INITIAL_SESSION' && event !== 'SIGNED_OUT' && nextUserId !== previousUserId
             sessionUserId.current = nextUserId
+            if (nextUserId !== previousUserId) forgetLastKnown()
             if (switchedAccount) {
                 if (previousUserId) resetCrisp()
                 setUser(null)

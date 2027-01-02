@@ -7,7 +7,7 @@ import { listMentionMembersAction } from '@/app/api/_actions/members.actions'
 import { fetchSessionFeedbackAction } from '@/app/api/_actions/message-feedback.actions'
 import { readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions'
 import { listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
-import { findIdleSessionsAction, listAgentSessionsAction, listArchivedAgentSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
+import { findIdleSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
 import { refreshAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import type { DesktopSocket } from '@/app/api/_actions/desktop.actions'
 import type { BootLine, BootParts } from '@/app/api/bootstrap/parts'
@@ -197,6 +197,8 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentActivity: () => ({ activities: [] }),
     teamActivity: () => ({ activities: [] }),
     agentArchived: () => ({ entries: [], total: 0 }),
+    threadFolders: () => ({ folders: [], available: false }),
+    threadPlaces: id => ({ chats: newestOf(id ?? '').length, fromCoworkers: 0, routines: [] }),
     agentSkills: () => [],
     agentContext: () => ({
         model: { connectionId: DEFAULT_MODEL.connectionId, model: DEFAULT_MODEL.model, effort: null, resolvedConnectionId: DEFAULT_MODEL.connectionId, resolvedModel: DEFAULT_MODEL.model, smartRouting: false, ownRoutes: null, loaded: true },
@@ -259,6 +261,8 @@ const READS: { [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K>
     agentFile: () => ({ content: '', truncated: false }),
     agentFileHead: () => '',
     agentTableRows: () => ({ columns: [], rows: [], total: 0 }),
+    threadPage: (agentId, { options }) => historyPageOf(agentId, options?.query),
+    finishedThreads: () => [],
     memoryRecall: () => [],
     taughtTask: () => null,
     taughtRun: () => null,
@@ -347,8 +351,6 @@ export const NORTHWIND_BACKEND: DemoBackend = {
     },
     actions: [
         answering(findIdleSessionsAction, () => []),
-        answering(listAgentSessionsAction, (agentId, _filter, _before, options) => historyPageOf(agentId, options?.query)),
-        answering(listArchivedAgentSessionsAction, () => ({ entries: [], total: 0 })),
         answering(peekPendingRequestsAction, () => ({})),
         answering(listMentionMembersAction, () => []),
         answering(fetchSessionFeedbackAction, () => []),

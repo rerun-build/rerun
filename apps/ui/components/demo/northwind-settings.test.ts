@@ -23,6 +23,8 @@ import { NORTHWIND_BACKEND } from './northwind-backend'
 type Action = (...args: never[]) => Promise<unknown>
 
 const READ_ARGS: Record<string, unknown[]> = {
+    threadPage: ['lead', { filter: 'all' }],
+    finishedThreads: ['lead', { filter: 'chats', days: 7 }],
     sharedFiles: ['Clients'],
     sharedTableRows: ['leads', { limit: 50, offset: 0 }],
     tableViews: [{ kind: 'shared' }, 'leads'],
@@ -86,7 +88,7 @@ describe('the settings of the Northwind demo', () => {
     })
 
     it('answers what the card of a coworker and its panels read', async () => {
-        const parts = ['agentEmail:lead', 'agentRoutines:lead', 'agentOutcomes:lead', 'agentTriggers:lead', 'agentMemories:lead', 'agentTables:lead', 'agentPublished:lead', 'agentVault:lead', 'workspaceRoutines', 'foremanCheckins']
+        const parts = ['agentEmail:lead', 'agentRoutines:lead', 'agentOutcomes:lead', 'agentTriggers:lead', 'agentMemories:lead', 'agentTables:lead', 'agentPublished:lead', 'agentVault:lead', 'threadFolders:lead', 'threadPlaces:lead', 'conversationsDeletable', 'agentArchived:lead', 'workspaceRoutines', 'foremanCheckins']
         const url = new URL(`http://demo.test/api/bootstrap?parts=${parts.join(',')}`)
         const answer = (await NORTHWIND_BACKEND.routes['/api/bootstrap']({ url, method: 'GET', params: {}, body: null })) as Response
         const lines = (await answer.text()).trim().split('\n').map(line => JSON.parse(line))

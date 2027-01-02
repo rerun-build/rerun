@@ -34,20 +34,23 @@ export function ownerFilterOf(agent: { kind: AgentKind }, caller: Actor): { filt
 // so those show up in the history like regular ones until adopted.
 // `routine` keeps the runs of one routine, `query` the threads whose title, routine or first message holds it.
 // `filed`: where the caller's filed threads sit, read by whoever asks for the threads of one folder or of
-// none (`options.folder`, `thread-folders.service.ts`); each entry then says its folder.
-export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}, limit = SESSION_HISTORY_LIMIT, filed?: FolderOf): Promise<SessionHistoryPage> {
+// none (`options.folder`, `thread-folders.service.ts`); each entry then says its folder. Still being read, it does not hold up
+// the newest page of a place.
+export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}, limit = SESSION_HISTORY_LIMIT, filed?: FolderOf | Promise<FolderOf>): Promise<SessionHistoryPage> {
     const folder = options?.folder
     if (!folder || !filed) return readHistoryPage(agentId, actor, filter, before, options, limit)
-    const withFolders = (page: SessionHistoryPage): SessionHistoryPage => ({ ...page, entries: page.entries.map(entry => (entry.kind === 'general' ? entry : { ...entry, folderId: filed.get(entry.engineSessionId) ?? null })) })
+    const withFolders = (page: SessionHistoryPage, folderOf: FolderOf): SessionHistoryPage => ({ ...page, entries: page.entries.map(entry => (entry.kind === 'general' ? entry : { ...entry, folderId: folderOf.get(entry.engineSessionId) ?? null })) })
     if (!isFolderNone(folder)) {
-        const ids = threadsOfFolder(filed, folder)
+        const folderOf = await filed
+        const ids = threadsOfFolder(folderOf, folder)
         const page = await readFolderPage(ids, async chunk => pageItems(await readHistoryPage(agentId, actor, filter, before, { ...options, engineSessionIds: chunk }, limit)), entry => entry.updatedAt, limit)
-        return withFolders({ entries: page.items, before: page.before })
+        return withFolders({ entries: page.items, before: page.before }, folderOf)
     }
-    if (filed.size === 0) return withFolders(await readHistoryPage(agentId, actor, filter, before, options, limit))
+    const [folderOf, newest] = await Promise.all([filed, readHistoryPage(agentId, actor, filter, before, options, limit)])
+    if (folderOf.size === 0) return withFolders(newest, folderOf)
     // General opens the first page only, and is never filed.
-    const page = await readUntilFull(async cursor => pageItems(await readHistoryPage(agentId, actor, filter, cursor, options, limit)), entry => entry.kind === 'general' || !filed.has(entry.engineSessionId), entry => entry.engineSessionId, limit, before)
-    return withFolders({ entries: page.items, before: page.before })
+    const page = await readUntilFull(async cursor => pageItems(cursor === before ? newest : await readHistoryPage(agentId, actor, filter, cursor, options, limit)), entry => entry.kind === 'general' || !folderOf.has(entry.engineSessionId), entry => entry.engineSessionId, limit, before)
+    return withFolders({ entries: page.items, before: page.before }, folderOf)
 }
 
 const pageItems = (page: SessionHistoryPage) => ({ items: page.entries, before: page.before })
