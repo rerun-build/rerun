@@ -9,7 +9,7 @@ import { replayTask } from '../../desktop/replay.js'
 import type { RunContext } from '../../runtime/context.js'
 import { readTaughtTask } from '../../taught-tasks/store.js'
 import { redact } from '../../lib/redact.js'
-import { loginNamed, loginSecrets } from '../../vault/logins.js'
+import { LOGINS_OFF, loginNamed, loginSecrets } from '../../vault/logins.js'
 import { publicHttpUrl } from '../url.js'
 import { textToType, variableName } from './computer.js'
 
@@ -32,11 +32,12 @@ const FILL_DESCRIPTION =
 const RUN_DESCRIPTION =
     'Run a task the user showed you once in your browser: every step they did, the final click included, with the values you give for the fields that change. It sends for real, so run it when the user asked for what it does, once per request. It answers what became of each step and stops at the first one the page does not allow, saying where: go on from there with browser_fill when the user wants it finished, after checking what is already filled in, and never run it again to find out whether it worked.'
 
-// The password of a login is typed on its own site alone.
+// The password of a login is typed on its own site alone, while the coworker may use its logins.
 function secretStep(agent: RunContext['agent'], secret: string): { kind: 'secret'; value: string; onlyAt?: string } {
     const key = variableName(secret)
     const login = loginNamed(agent, key)
     if (!login) return { kind: 'secret', value: textToType(agent, { action: 'type', secret }) }
+    if (!agent.config.tools.logins) throw new ControlRefusal(LOGINS_OFF)
     const value = login.env[key]
     if (!value) throw new ControlRefusal(`${key} holds no password any more: an admin sets it again in the Vault.`)
     return { kind: 'secret', value, onlyAt: login.config.login.site }

@@ -7,7 +7,9 @@
         "labels.remote_exec": "A coworker ran a command on a person's own computer linked to Rerun. {program} is the program (ffmpeg) or 'a command'; #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
         "labels.remote_screen": "A coworker acted in one window of a person's own computer linked to Rerun (looked at it, clicked, typed…). #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
         "labels.remote_mac_app": "A coworker used an app of a person's own Mac linked to Rerun (Reminders, Notes, Messages…). Keep the app names as Apple names them in that language; #{computer} is the Mac's handle, e.g. #studio-mac. Keep the # before it.",
-        "pageSteps.stopped": "Why a task the coworker was running stopped. {field} is the name of a field or a button on the site."
+        "pageSteps.stopped": "Why a task the coworker was running stopped. {field} is the name of a field or a button on the site.",
+        "labels.login_create": "A coworker just created an account on a website and kept its email and password (a \"login\") in the Vault. \"Vault\" is a product name.",
+        "labels.login_discard": "A coworker took back an email and password (a \"login\") it had just kept in the Vault, because the sign-up failed."
     },
     "labels": {
         "shell_exec": "Terminal",
@@ -24,6 +26,8 @@
         "browser_navigate": "Browse Web",
         "browser_read_fields": "Read a form",
         "browser_fill": "Filled in a page",
+        "login_create": "Saved a login in the Vault",
+        "login_discard": "Removed a login from the Vault",
         "task_run": "Ran a task",
         "task_shown": "Was shown a task",
         "computer": "Used its computer",
@@ -255,6 +259,7 @@
         "browser_navigate": "Browsing the web",
         "browser_read_fields": "Reading a form",
         "browser_fill": "Filling in a page",
+        "login_create": "Saving a login in the Vault",
         "task_run": "Running a task",
         "computer": "Using its computer",
         "computer_open_app": "Opening an app",

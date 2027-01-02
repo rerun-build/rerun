@@ -88,6 +88,16 @@ describe('foreman', () => {
         expect((await listAgentIndex()).map(agent => agent.id)).not.toContain(FOREMAN_AGENT_ID)
     })
 
+    it('holds site accounts by default, and keeps them off across a boot once a person switched them off', async () => {
+        const foreman = await getAgent(FOREMAN_AGENT_ID)
+        expect(foreman.config.tools.logins).toBe(true)
+        await writeAgentConfig(FOREMAN_AGENT_ID, { ...foreman.config, tools: { ...foreman.config.tools, logins: false } })
+        await ensureForeman()
+        expect((await getAgent(FOREMAN_AGENT_ID)).config.tools.logins).toBe(false)
+        await writeAgentConfig(FOREMAN_AGENT_ID, foreman.config)
+        await ensureForeman()
+    })
+
     it('works on the box like an agent and on the account through its brief', async () => {
         const { tools, close } = await foremanToolSet()
         const names = Object.keys(tools)

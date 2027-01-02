@@ -103,7 +103,7 @@ describe('buildTools', () => {
     })
 
     describe('own tools on demand', () => {
-        const HELD_GROUPS = ['tableViews', 'capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads', 'healthData', 'meetings']
+        const HELD_GROUPS = ['tableViews', 'capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'logins', 'vision', 'notify', 'hub', 'threads', 'healthData', 'meetings']
         const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
         // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
         const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads' && group !== 'tableViews')

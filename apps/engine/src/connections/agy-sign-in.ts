@@ -7,6 +7,7 @@ import { agyHomeDir, agySignInDir, connectionDir } from '../config/paths.js'
 import { withoutAnsi } from '../lib/ansi.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
+import { sameEmail } from '../lib/same-email.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../runtime/agy-cli.js'
 import { AGY_EMAIL_KEY, AGY_REFRESH_KEY, lockAgyTokenFile, readAgyAccount } from './agy-auth.js'
 import { runCliHomeReplaced } from './connection-hooks.js'
@@ -165,8 +166,6 @@ function waitForExit(session: Session): Promise<number | null> {
         })
     })
 }
-
-const sameEmail = (a: string | undefined, b: string) => !!a && a.trim().toLowerCase() === b.trim().toLowerCase()
 
 // One Google account per connection: a second sign-in of the same account would share its limits.
 async function assertAccountFree(email: string, except: string | undefined): Promise<void> {

@@ -10,6 +10,8 @@ export type VaultLoginItem = LoadedVaultItem & { config: LoadedVaultItem['config
 
 type VaultHolder = Parameters<typeof attachedVaultItems>[0]
 
+export const LOGINS_OFF = 'Your "Site accounts" capability is off, so you cannot use the logins of the Vault: ask the user to switch it on in your capabilities.'
+
 const LOWER = 'abcdefghijkmnopqrstuvwxyz'
 const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 const DIGITS = '23456789'

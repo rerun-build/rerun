@@ -23,6 +23,7 @@ import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
 import { pageFieldTools } from './builtin/page-fields.js'
+import { loginTools } from './builtin/logins.js'
 import { listTaughtTasks } from '../taught-tasks/store.js'
 import { visionTools } from './builtin/vision.js'
 import { computerTools, runOffersComputer } from './builtin/computer.js'
@@ -258,6 +259,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         add('browser', onPage)
         if (taskRun) tools[TASK_RUN_TOOL] = taskRun
     }
+    // Only browser_fill types the password, on the coworker's own screen.
+    if (cfg.logins && pageFields) add('logins', loginTools(ctx))
     if (cfg.vision) add('vision', visionTools(ctx))
     const computer = runOffersComputer(config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
     if (computer) add('computer', computer.tools)

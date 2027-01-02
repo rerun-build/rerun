@@ -1462,6 +1462,9 @@
                             "createAgent": {
                                 "type": "boolean"
                             },
+                            "logins": {
+                                "type": "boolean"
+                            },
                             "aiProviders": {
                                 "type": "boolean"
                             },

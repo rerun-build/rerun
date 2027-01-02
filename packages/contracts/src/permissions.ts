@@ -276,6 +276,8 @@ export const ENGINE_TOOL_PERMISSIONS = {
     trigger_delete: 'coworkers.edit',
     create_agent: 'coworkers.create',
     mcp_remove: 'apps.connect',
+    login_create: 'apps.connect',
+    login_discard: 'apps.connect',
 } as const satisfies Record<string, PermissionKey>
 
 const OWN_AUTOMATION_TOOL = /^(schedule|trigger)_/
