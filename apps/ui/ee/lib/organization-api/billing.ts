@@ -62,7 +62,7 @@ export async function setPaidWorkspaces(ctx: OrganizationContext, workspaces: nu
 
 export async function setAutoTopUp(ctx: OrganizationContext, change: Partial<AutoTopUpRule> & Pick<AutoTopUpChange, 'enabled'>): Promise<Charged> {
     const billing = await loadOrganizationBilling(ctx)
-    if (billing.mode === 'manual') throw new AppError('organizationBillingManual')
+    if (billing.mode === 'manual' || !billing.autoTopUp) throw new AppError('organizationBillingManual')
     const { threshold, batch, max } = billing.autoTopUp
     const chargedCents = await saveAutoTopUp(ctx.supabase, ctx.organization.id, { threshold, batch, max, ...change })
     return { chargedCents, billing: await readBillingView(ctx) }

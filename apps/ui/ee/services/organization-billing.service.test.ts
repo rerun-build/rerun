@@ -455,7 +455,34 @@ describe('changing the currency of its invoices', () => {
 })
 
 describe('an organization billed on the workspaces it runs', () => {
+    const waiting = (...items: [amount: number, subscription: string][]) => ({
+        async *[Symbol.asyncIterator]() {
+            for (const [amount, id] of items) yield { amount, parent: { subscription_details: { subscription: id } } }
+        },
+    })
     const prorated = (overrides: Record<string, unknown> = {}) => paidOrganization({ prorated_seats: true, max_workspaces: 300, ...overrides })
+
+    it('counts its price on what Stripe bills, apart from its ceiling, with the changes that wait', async () => {
+        open(prorated())
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ quantity: 12 }))
+        mocks.stripe.invoiceItems.list.mockReturnValue(waiting([-5_000, 'sub_1'], [8_500, 'sub_1'], [900, 'sub_other']))
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ prorated: true, seats: 300, billedSeats: 12, monthlyCents: whiteLabelMonthlyCents(12, 'usd'), pendingCents: 3_500, autoTopUp: null, currencyLock: 'prorated' })
+    })
+
+    it('says it does not know the changes that wait when Stripe does not answer', async () => {
+        open(prorated())
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        mocks.stripe.invoiceItems.list.mockImplementation(() => {
+            throw new Error('stripe down')
+        })
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ billedSeats: 10, pendingCents: null })
+    })
+
+    it('reads nothing more for the others', async () => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ prorated: false, seats: 10, billedSeats: 10, pendingCents: 0, autoTopUp: { enabled: false } })
+        expect(mocks.stripe.invoiceItems.list).not.toHaveBeenCalled()
+    })
 
     it('keeps its ceiling when a webhook brings another quantity', async () => {
         open(prorated())

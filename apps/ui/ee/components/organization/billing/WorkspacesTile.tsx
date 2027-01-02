@@ -29,7 +29,7 @@ type WorkspacesTileProps = { billing: StripeBilling; facts: BillingFacts; client
 export function WorkspacesTile({ billing, facts, clients, actions, held, onOpenSeats }: WorkspacesTileProps) {
     const t = useTranslations('organization.billing')
     const [told, setTold] = useState(false)
-    const { status, seats, activeWorkspaces, autoTopUp } = billing
+    const { status, prorated, seats, activeWorkspaces, autoTopUp } = billing
     // Held by Rerun, nothing they settle would lift it: their block says so.
     const locked = billing.heldByRerun ? null : status === 'past_due' || status === 'paymentDue' || status === 'ended' ? status : null
     // The control stays live: what has to be settled first unfolds under it.
@@ -48,21 +48,23 @@ export function WorkspacesTile({ billing, facts, clients, actions, held, onOpenS
             icon={Building2}
             title={t('tiles.workspaces')}
             actions={
-                <div className="flex flex-1 flex-col gap-3">
-                    <Button variant="outline" size="sm" onClick={unlessLocked(() => onOpenSeats('once'))}>
-                        {t('change')}
-                    </Button>
-                    <LimitNote
-                        shown={told && locked !== null}
-                        title={locked ? t(`locked.${locked}`) : ''}
-                        action={locked === 'ended' ? <RenewButton actions={actions} seats={facts.renewSeats} /> : <PayInvoiceButton billing={billing} actions={actions} />}
-                    />
-                </div>
+                !prorated && (
+                    <div className="flex flex-1 flex-col gap-3">
+                        <Button variant="outline" size="sm" onClick={unlessLocked(() => onOpenSeats('once'))}>
+                            {t('change')}
+                        </Button>
+                        <LimitNote
+                            shown={told && locked !== null}
+                            title={locked ? t(`locked.${locked}`) : ''}
+                            action={locked === 'ended' ? <RenewButton actions={actions} seats={facts.renewSeats} /> : <PayInvoiceButton billing={billing} actions={actions} />}
+                        />
+                    </div>
+                )
             }
         >
             <Places billing={billing} />
             <p className="text-xs text-pretty text-muted-foreground">{t('places', { running: activeWorkspaces, left: Math.max(seats - activeWorkspaces, 0) })}</p>
-            {!facts.over && (
+            {!facts.over && autoTopUp && (
                 <>
                     <ScheduledRule billing={billing} facts={facts} busy={actions.pending === 'keepSeats'} onKeep={unlessLocked(actions.onKeepSeats)} />
                     <AutoTopUpRule saved={autoTopUp} seats={seats} onOpen={unlessLocked(() => onOpenSeats('automatic'))} />

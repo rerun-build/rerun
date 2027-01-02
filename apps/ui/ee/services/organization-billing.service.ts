@@ -38,6 +38,7 @@ import {
     keepPaidSeats,
     organizationOfSubscription,
     payFromConsole,
+    pendingItemsOf,
     priceTiersOf,
     quoteSeats,
     readBillingRow,
@@ -182,7 +183,11 @@ export type OrganizationBilling =
           pendingCurrency: PendingCurrencyChange | null
           // Why it cannot change right now.
           currencyLock: CurrencyLock | null
+          // Its quantity follows the workspaces that run: `seats` is then the ceiling it may open.
+          prorated: boolean
           seats: number
+          // What the amounts below are counted on: `seats`, unless prorated.
+          billedSeats: number
           activeWorkspaces: number
           // Null with `monthlyCents` when Stripe did not tell the price: no amount beats a wrong one.
           workspaceCents: number | null
@@ -193,6 +198,8 @@ export type OrganizationBilling =
           // The Medium and Large machines its workspaces run on, inside `monthlyCents`.
           machinesCents: number
           monthlyCents: number | null
+          // The changes of the month that wait for the next invoice, before tax. Null when Stripe did not tell.
+          pendingCents: number | null
           periodEnd: string | null
           // While the free trial runs: when it ends and Stripe bills `seats`, which it holds only one of meanwhile.
           trialEndsAt: string | null
@@ -202,7 +209,8 @@ export type OrganizationBilling =
           deletionAt: string | null
           // A lower count asked for, in force once the month paid is over.
           scheduledSeats: { seats: number; date: string } | null
-          autoTopUp: AutoTopUp
+          // Null when prorated: no place is bought ahead.
+          autoTopUp: AutoTopUp | null
           // Stripe's page of the invoice left to pay, for a payment that failed.
           invoiceUrl: string | null
           // Rerun's team suspended it: subscribing again would not bring it back.
@@ -213,12 +221,12 @@ export type OrganizationBilling =
 // The card, the workspaces the subscription bills (during the trial the organization holds fewer than
 // that, so the row does not say it), the grid of its price and what holds its currency. Without a
 // subscription, a new one would be on the formula.
-type BilledSubscription = { card: SavedCard | null; seats: number | null; tiers: WhiteLabelStripeTier[] | null; pendingCurrency: PendingCurrencyChange | null; currencyLock: CurrencyLock | null; invoiceUrl: string | null }
+type BilledSubscription = { card: SavedCard | null; seats: number | null; tiers: WhiteLabelStripeTier[] | null; pendingCents: number | null; pendingCurrency: PendingCurrencyChange | null; currencyLock: CurrencyLock | null; invoiceUrl: string | null }
 
 async function subscriptionOf(row: BillingRow, currency: Currency): Promise<BilledSubscription> {
     const customerId = row.stripe_customer_id
-    const unread: BilledSubscription = { card: null, seats: null, tiers: null, pendingCurrency: null, currencyLock: 'pending', invoiceUrl: null }
-    if (!row.stripe_subscription_id || !customerId) return { ...unread, tiers: whiteLabelStripeTiers(currency) }
+    const unread: BilledSubscription = { card: null, seats: null, tiers: null, pendingCents: null, pendingCurrency: null, currencyLock: 'pending', invoiceUrl: null }
+    if (!row.stripe_subscription_id || !customerId) return { ...unread, tiers: whiteLabelStripeTiers(currency), pendingCents: 0 }
     let subscription: Stripe.Subscription
     try {
         subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['default_payment_method', 'items.data.price.tiers', 'latest_invoice', ...CURRENCY_LOCK_EXPAND] })
@@ -227,8 +235,22 @@ async function subscriptionOf(row: BillingRow, currency: Currency): Promise<Bill
         return unread
     }
     const item = seatItemOf(subscription)
-    const [card, tiers, lock] = await Promise.all([savedCard(subscription.default_payment_method) ?? customerCard(row.id, customerId), priceTiersOf(item, currency), organizationCurrencyLock(row, subscription)])
-    return { seats: item?.quantity ?? null, card, tiers, pendingCurrency: pendingCurrencyChange(subscription), currencyLock: lock, invoiceUrl: openInvoiceUrl(subscription.latest_invoice) }
+    const [card, tiers, lock, pendingCents] = await Promise.all([
+        savedCard(subscription.default_payment_method) ?? customerCard(row.id, customerId),
+        priceTiersOf(item, currency),
+        organizationCurrencyLock(row, subscription),
+        row.prorated_seats ? pendingChangesCents(row.id, customerId, subscription.id) : 0,
+    ])
+    return { seats: item?.quantity ?? null, card, tiers, pendingCents, pendingCurrency: pendingCurrencyChange(subscription), currencyLock: lock, invoiceUrl: openInvoiceUrl(subscription.latest_invoice) }
+}
+
+async function pendingChangesCents(organizationId: string, customer: string, subscriptionId: string): Promise<number | null> {
+    try {
+        return (await pendingItemsOf(customer, subscriptionId)).reduce((sum, item) => sum + item.amount, 0)
+    } catch (err) {
+        reportBestEffortFailure(err, 'organizations.pending-changes', { organizationId })
+        return null
+    }
 }
 
 // A lower count waiting for the end of the month would be paid for as if it had started.
@@ -263,33 +285,37 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
     // Over, it is sold again: in the currency of the person who looks, unless its apps still hold another one.
     const heldCurrency = row.ended_at && row.stripe_customer_id ? await billedCurrency(row.stripe_customer_id) : null
     const currency = row.ended_at ? (heldCurrency ?? (await requestCurrency())) : currencyOf(row.billing_currency)
-    const [activeWorkspaces, { card, seats: billedSeats, tiers, invoiceUrl, pendingCurrency, currencyLock: lock }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row, currency), proAppsMonthlyCents(supabase, row.id, currency), machinesMonthlyCents(supabase, row.id, currency)])
+    const [activeWorkspaces, { card, seats: quantity, tiers, pendingCents, invoiceUrl, pendingCurrency, currencyLock: lock }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row, currency), proAppsMonthlyCents(supabase, row.id, currency), machinesMonthlyCents(supabase, row.id, currency)])
     const trialing = row.subscription_status === 'trialing'
     const status = organizationBillingStatus(row)
     // Until its first payment an organization holds fewer workspaces than its subscription bills, and none
     // before its trial: the price is said for what it will pay.
-    const held = isUnpaidTrial(row) ? (billedSeats ?? row.max_workspaces) : row.max_workspaces
+    const held = isUnpaidTrial(row) ? (quantity ?? row.max_workspaces) : row.max_workspaces
     const seats = status === 'notStarted' ? WHITE_LABEL_MIN_WORKSPACES : held
+    const billedSeats = row.prorated_seats ? (quantity ?? seats) : seats
     return {
         mode: 'stripe',
         status,
         currency,
         pendingCurrency: row.ended_at ? null : pendingCurrency,
         currencyLock: row.ended_at ? (heldCurrency && 'otherSubscription') : lock,
+        prorated: row.prorated_seats,
         seats,
+        billedSeats,
         activeWorkspaces,
-        workspaceCents: tiers ? tieredWorkspaceCents(tiers, seats) : null,
+        workspaceCents: tiers ? tieredWorkspaceCents(tiers, billedSeats) : null,
         priceTiers: tiers,
         proAppsCents,
         machinesCents,
-        monthlyCents: tiers ? tieredMonthlyCents(tiers, seats) + proAppsCents + machinesCents : null,
+        monthlyCents: tiers ? tieredMonthlyCents(tiers, billedSeats) + proAppsCents + machinesCents : null,
+        pendingCents,
         periodEnd: row.current_period_end,
         trialEndsAt: trialing ? row.trial_ends_at : null,
         cancelAt: row.cancel_at,
         endedAt: row.ended_at,
         deletionAt: row.ended_at ? deletionDayOf(row.ended_at, row.deletion_notice_at, retentionDaysOf(row)).toISOString() : null,
         scheduledSeats: row.scheduled_seats !== null && row.current_period_end ? { seats: row.scheduled_seats, date: row.current_period_end } : null,
-        autoTopUp: autoTopUpOf(row, seats),
+        autoTopUp: row.prorated_seats ? null : autoTopUpOf(row, seats),
         invoiceUrl,
         heldByRerun: isHeldByRerun(row),
         card,

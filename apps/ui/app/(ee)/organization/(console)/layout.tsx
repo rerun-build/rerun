@@ -21,7 +21,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
         <>
             <BrandStyle brand={brand} />
             <Suspense fallback={<ConsoleLoading organization={{ name: organization.name, iconUrl: organization.icon_url }} hosted={organizationRootDomain() !== null} />}>
-                <ConsoleProvider userId={userId} role={role} suspended={organization.status !== 'active'} suspendedBy={isHeldByRerun(organization) ? 'rerun' : 'billing'} adminName={adminName} billingNotice={billingNoticeOf(organization)} selfBilled={organization.billing === 'stripe'} planNotStarted={isPlanNotStarted(organization)} origin={origin} appsPack={organization.apps_pack !== null} viewer={viewer} brand={brand} overview={openConsoleOverview()}>
+                <ConsoleProvider userId={userId} role={role} suspended={organization.status !== 'active'} suspendedBy={isHeldByRerun(organization) ? 'rerun' : 'billing'} adminName={adminName} billingNotice={billingNoticeOf(organization)} selfBilled={organization.billing === 'stripe' && !organization.prorated_seats} planNotStarted={isPlanNotStarted(organization)} origin={origin} appsPack={organization.apps_pack !== null} viewer={viewer} brand={brand} overview={openConsoleOverview()}>
                     <BilledCurrency billed={billed}>{children}</BilledCurrency>
                 </ConsoleProvider>
             </Suspense>

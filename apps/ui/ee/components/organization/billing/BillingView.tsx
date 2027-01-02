@@ -117,15 +117,19 @@ function Plan({ brand, billing, clients, viewerEmail, block, actions, onQuote, o
     const [changing, setChanging] = useState(false)
     // Kept while the dialog leaves, so it does not change tab on its way out.
     const [tab, setTab] = useState<SeatsDialogTab>('once')
+    const [openedOn, setOpenedOn] = useState(billing)
     const openSeats = (next: SeatsDialogTab) => {
         setTab(next)
+        setOpenedOn(billing)
         setChanging(true)
     }
     const payNow = () => {
         track('org_billing_pay_now_clicked', { from: 'band' })
         openSeats('once')
     }
-    const { status, seats, activeWorkspaces, autoTopUp } = billing
+    const { status, seats } = billing
+    // Its places stopped being sold while the dialog was open: it stays as it was, to show the refusal.
+    const sold = billing.autoTopUp ? billing : openedOn
     // The notice at the top already says these.
     const calendar = status === 'active' || facts.trial ? facts.calendar : null
 
@@ -162,20 +166,22 @@ function Plan({ brand, billing, clients, viewerEmail, block, actions, onQuote, o
             )}
             {!facts.over && facts.monthlyDetail && <p className="px-1 text-xs text-muted-foreground">{facts.monthlyDetail}</p>}
             <PaymentHistory version={[status, seats, billing.monthlyCents, billing.currency].join(':')} upcoming={upcomingOf(billing, facts)} load={loadPayments} onPortal={() => openPortal('history')} />
-            <SeatsDialog
-                open={changing}
-                onOpenChange={setChanging}
-                startsOn={tab}
-                automatic={facts.trial ? undefined : { saved: autoTopUp, onSave: onAutoTopUp }}
-                topUpThreshold={autoTopUp.enabled ? autoTopUp.threshold : undefined}
-                seats={seats}
-                floor={activeWorkspaces}
-                tiers={billing.priceTiers}
-                addOnsCents={billing.proAppsCents + billing.machinesCents}
-                endsTrial={facts.trial}
-                onQuote={onQuote}
-                onChange={onChangeSeats}
-            />
+            {sold.autoTopUp && (
+                <SeatsDialog
+                    open={changing}
+                    onOpenChange={setChanging}
+                    startsOn={tab}
+                    automatic={facts.trial ? undefined : { saved: sold.autoTopUp, onSave: onAutoTopUp }}
+                    topUpThreshold={sold.autoTopUp.enabled ? sold.autoTopUp.threshold : undefined}
+                    seats={sold.seats}
+                    floor={sold.activeWorkspaces}
+                    tiers={sold.priceTiers}
+                    addOnsCents={sold.proAppsCents + sold.machinesCents}
+                    endsTrial={facts.trial}
+                    onQuote={onQuote}
+                    onChange={onChangeSeats}
+                />
+            )}
         </div>
     )
 }

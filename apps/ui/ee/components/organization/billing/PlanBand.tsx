@@ -9,7 +9,7 @@ import { useMemo, type ReactNode } from 'react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { BrandProvider } from '@/components/brand/BrandProvider'
 import { DeepBand } from '@/components/ui/shader-band'
-import { Building2, PlusIcon } from '@/lib/icons'
+import { Building2, CalendarIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { BillingFacts, StripeBilling } from './useBillingFacts'
@@ -82,44 +82,45 @@ export function InvoiceSheet({ billing, facts }: { billing: StripeBilling; facts
     )
 }
 
-type Line = { key: string; add?: boolean; label: string; detail?: string; amount?: string }
+type Line = { key: string; icon: typeof PlusIcon; label: string; detail?: string; amount?: string }
 
-function InvoiceLines({ billing: { seats, scheduledSeats, proAppsCents, machinesCents }, facts: { nextInvoice, money } }: { billing: StripeBilling; facts: BillingFacts }) {
+function InvoiceLines({ billing: { billedSeats, scheduledSeats, proAppsCents, machinesCents }, facts: { nextInvoice, money } }: { billing: StripeBilling; facts: BillingFacts }) {
     const t = useTranslations('organization.billing.sheet')
+    const tHistory = useTranslations('organization.billing.history')
+    const changesCents = nextInvoice?.changesCents ?? 0
     const lines: Line[] = [
         {
             key: 'workspaces',
-            label: t('workspaces', { count: nextInvoice?.seats ?? scheduledSeats?.seats ?? seats }),
+            icon: Building2,
+            label: t('workspaces', { count: nextInvoice?.seats ?? scheduledSeats?.seats ?? billedSeats }),
             detail: nextInvoice ? t('each', { amount: money(nextInvoice.eachCents) }) : undefined,
             amount: nextInvoice ? money(nextInvoice.workspacesCents) : undefined,
         },
-        ...(proAppsCents > 0 ? [{ key: 'apps', add: true, label: t('proApps'), amount: money(proAppsCents) }] : []),
-        ...(machinesCents > 0 ? [{ key: 'machines', add: true, label: t('machines'), amount: money(machinesCents) }] : []),
+        ...(proAppsCents > 0 ? [{ key: 'apps', icon: PlusIcon, label: t('proApps'), amount: money(proAppsCents) }] : []),
+        ...(machinesCents > 0 ? [{ key: 'machines', icon: PlusIcon, label: t('machines'), amount: money(machinesCents) }] : []),
+        ...(changesCents !== 0 ? [{ key: 'changes', icon: CalendarIcon, label: tHistory('planChange'), detail: tHistory('planChangeDetail'), amount: money(changesCents) }] : []),
     ]
     return (
         <>
             <ul className="flex flex-col py-1">
-                {lines.map(({ key, add, label, detail, amount }, index) => {
-                    const LineIcon = add ? PlusIcon : Building2
-                    return (
-                        <li key={key}>
-                            <Appear preset="fade" delay={staggerDelay(index)} className="flex items-center gap-3 py-2 text-sm">
-                                <span className="flex size-6 shrink-0 items-center justify-center">
-                                    <LineIcon className="size-4 text-muted-foreground" />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                    <span className="block truncate">{label}</span>
-                                    {detail && <span className="block text-xs text-muted-foreground">{detail}</span>}
-                                </span>
-                                {amount && <span className="tabular-nums">{amount}</span>}
-                            </Appear>
-                        </li>
-                    )
-                })}
+                {lines.map(({ key, icon: LineIcon, label, detail, amount }, index) => (
+                    <li key={key}>
+                        <Appear preset="fade" delay={staggerDelay(index)} className="flex items-center gap-3 py-2 text-sm">
+                            <span className="flex size-6 shrink-0 items-center justify-center">
+                                <LineIcon className="size-4 text-muted-foreground" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                                <span className="block truncate">{label}</span>
+                                {detail && <span className="block text-xs text-muted-foreground">{detail}</span>}
+                            </span>
+                            {amount && <span className="tabular-nums">{amount}</span>}
+                        </Appear>
+                    </li>
+                ))}
             </ul>
             {nextInvoice && (
                 <div className="flex items-baseline justify-between gap-3 border-t border-border/70 py-3">
-                    <span className="text-sm font-medium">{t('total')}</span>
+                    <span className="text-sm font-medium">{changesCents !== 0 ? tHistory('next') : t('total')}</span>
                     <span className="text-lg font-semibold tabular-nums">{money(nextInvoice.totalCents)}</span>
                 </div>
             )}
