@@ -272,7 +272,9 @@
             "howLong": "Berapa lama",
             "cancel": "Batal",
             "refused": "{name} tidak menerimanya. Jika coworker sedang menggunakan skrinnya, cuba lagi selepas selesai."
-        }
+        },
+        "machine": "Mesin ruang kerja",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Suara panggilan",

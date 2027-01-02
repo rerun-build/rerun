@@ -480,8 +480,8 @@ describe('the computers of the workspace', () => {
         const sent = (await res.clone().json()) as { engine: string; computers: Record<string, unknown>[] }
         expect(await expectContract(mobileApi.listComputers, res)).toEqual({
             computers: [
-                { id: STUDIO_MAC, name: 'Studio Mac', handle: 'studio-mac', status: 'busy' },
-                { id: OFFICE_PC, name: 'Office PC', handle: 'office-pc', status: 'offline' },
+                { id: STUDIO_MAC, name: 'Studio Mac', handle: 'studio-mac', status: 'busy', terminal: false },
+                { id: OFFICE_PC, name: 'Office PC', handle: 'office-pc', status: 'offline', terminal: false },
             ],
             canLink: true,
         })

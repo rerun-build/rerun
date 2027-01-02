@@ -572,5 +572,9 @@
         "recent": "Son kullanılanlar",
         "title": "Tepkiler",
         "all": "Tümü"
+    },
+    "terminal": {
+        "failed": "Terminal açılamadı",
+        "retry": "Tekrar dene"
     }
 }

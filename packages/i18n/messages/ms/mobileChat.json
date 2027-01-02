@@ -572,5 +572,9 @@
         "recent": "Terkini",
         "title": "Reaksi",
         "all": "Semua"
+    },
+    "terminal": {
+        "failed": "Terminal tidak dapat dibuka",
+        "retry": "Cuba lagi"
     }
 }

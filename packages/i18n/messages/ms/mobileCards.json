@@ -153,5 +153,19 @@
         "notNow": "Bukan sekarang",
         "created": "Rutin dicipta: setiap pagi pukul 8",
         "failed": "Rutin tidak dapat dicipta. Cuba lagi sebentar lagi."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Berjalan",
+            "succeeded": "Selesai",
+            "failed": "Gagal",
+            "stopped": "Dihentikan",
+            "lost": "Hilang",
+            "offline": "Komputer luar talian",
+            "gone": "Tidak tersedia"
+        },
+        "stop": "Hentikan",
+        "stopFailed": "Kerja tidak dapat dihentikan",
+        "terminal": "Terminal"
     }
 }

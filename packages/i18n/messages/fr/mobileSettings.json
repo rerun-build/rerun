@@ -272,7 +272,9 @@
             "howLong": "Durée",
             "cancel": "Annuler",
             "refused": "{name} ne l’a pas pris en compte. Si un coworker utilise son écran, réessayez quand il aura terminé."
-        }
+        },
+        "machine": "Machine du workspace",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Voix d’appel",

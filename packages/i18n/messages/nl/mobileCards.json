@@ -153,5 +153,19 @@
         "notNow": "Nu niet",
         "created": "Routine gemaakt: elke ochtend om 8 uur",
         "failed": "De routine kon niet worden gemaakt. Probeer het zo meteen opnieuw."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Bezig",
+            "succeeded": "Klaar",
+            "failed": "Mislukt",
+            "stopped": "Gestopt",
+            "lost": "Verloren",
+            "offline": "Computer offline",
+            "gone": "Niet beschikbaar"
+        },
+        "stop": "Stoppen",
+        "stopFailed": "De taak kon niet worden gestopt",
+        "terminal": "Terminal"
     }
 }

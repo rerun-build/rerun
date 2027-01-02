@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseThreadNote, parseTriggeringMessage, parseTriggerPayload, isReactionAlone, isUndrawnTool, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, stoppedTaskOf, meetingNeedsMachineOf, pageStepLines, pageStepStatus, pageStepSymbolOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type ThreadNote, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseThreadNote, parseTriggeringMessage, parseTriggerPayload, isReactionAlone, isUndrawnTool, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, stoppedTaskOf, meetingNeedsMachineOf, pageStepLines, pageStepStatus, pageStepSymbolOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type ThreadNote, type TriggeringMessage, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { router } from 'expo-router'
 import { memo } from 'react'
@@ -20,6 +20,7 @@ import { PublishedCardView } from './cards/PublishedCardView'
 import { SkillProposalRow } from './cards/SkillProposalRow'
 import { Sources, type Source } from './cards/Sources'
 import { FileCardView } from './cards/FileCardView'
+import { ComputerJobCardView } from './cards/ComputerJobCardView'
 import { MeetingCardView, MeetingNeedsMachineView } from './cards/MeetingCardView'
 import { TableCardView } from './cards/TableCardView'
 import { ApprovalReceipt, CancelledReceipt, McpReceipt, QuestionReceipt, SecretReceipt, ServiceReceipt, SpendReceipt, TakeoverReceipt, FeatureRequestReceipt, ComputerLinkedReceipt } from './hitl/Receipts'
@@ -289,6 +290,11 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
         const meeting = startedMeetingOf(part)
         if (meeting) {
             addBlock({ key: `m${index}`, node: <MeetingCardView started={meeting} /> }, index)
+            return
+        }
+        const job = startedComputerJobOf(part)
+        if (job) {
+            addBlock({ key: `j${index}`, node: <ComputerJobCardView started={job} /> }, index)
             return
         }
         const needsMachine = meetingNeedsMachineOf(part)

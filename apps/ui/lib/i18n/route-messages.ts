@@ -25,6 +25,8 @@ export const ROUTE_MESSAGES = {
     rewind: ['rewind'],
     coworkerShare: ['coworkerShare'],
     desktopView: ['desktop'],
+    // A terminal in the mobile app's web view.
+    terminalView: ['computers.terminal', 'errors'],
     diagramEmbed: ['brain.editor.diagram'],
     // The window an app is connected in, before and after the provider's page.
     appSignIn: ['services.signInPopup'],

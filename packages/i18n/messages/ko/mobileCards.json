@@ -153,5 +153,19 @@
         "notNow": "나중에",
         "created": "루틴을 만들었어요: 매일 오전 8시",
         "failed": "루틴을 만들지 못했어요. 잠시 후 다시 시도하세요."
+    },
+    "computerJob": {
+        "state": {
+            "running": "실행 중",
+            "succeeded": "완료",
+            "failed": "실패",
+            "stopped": "중지됨",
+            "lost": "끊김",
+            "offline": "컴퓨터 오프라인",
+            "gone": "사용할 수 없음"
+        },
+        "stop": "중지",
+        "stopFailed": "작업을 중지하지 못했어요",
+        "terminal": "터미널"
     }
 }

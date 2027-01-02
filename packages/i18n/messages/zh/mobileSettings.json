@@ -272,7 +272,9 @@
             "howLong": "时长",
             "cancel": "取消",
             "refused": "{name} 未接受此更改。如果有同事正在使用它的屏幕，请等其完成后重试。"
-        }
+        },
+        "machine": "工作区机器",
+        "terminal": "终端"
     },
     "voice": {
         "title": "通话语音",

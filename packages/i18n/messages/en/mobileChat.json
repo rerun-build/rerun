@@ -638,5 +638,9 @@
         "recent": "Recent",
         "title": "Reactions",
         "all": "All"
+    },
+    "terminal": {
+        "failed": "The terminal could not open",
+        "retry": "Try again"
     }
 }

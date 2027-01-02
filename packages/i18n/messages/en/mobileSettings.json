@@ -211,7 +211,8 @@
         "addOns.machineOff": "The workspace's machine (the server its AI coworkers run on) did not answer.",
         "addOns.usedBy": "Row label: which AI coworkers use the add-on's account. Its value is a number of coworkers.",
         "computers.admin.title": "\"Admin commands\" is the name of a setting of a person's linked computer: whether AI coworkers may run sudo (administrator) commands on it. Use the same words everywhere.",
-        "computers.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels."
+        "computers.admin.needsPassword": "Names the page \"My account\" > \"This computer\" of the desktop app, its setting \"Admin commands\" and the switch \"Turn on from my other devices\": use the exact translations of those labels.",
+        "computers.machine": "The server the workspace's coworkers run on, listed among the computers people linked."
     },
     "storage": {
         "title": "Storage",
@@ -337,7 +338,9 @@
             "howLong": "How long",
             "cancel": "Cancel",
             "refused": "{name} did not take it. If a coworker is using its screen, try again once it is done."
-        }
+        },
+        "machine": "Workspace machine",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Call voice",

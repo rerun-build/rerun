@@ -1,3 +1,4 @@
+import { computerHandleOf } from '@rerun/contracts'
 import { useMemo } from 'react'
 
 import { readComputers, type ComputerSummary } from '@/api/computers'
@@ -18,6 +19,12 @@ function useComputers(): { computers: ComputerSummary[]; canLink: boolean } | nu
 export function useMentionComputers(): MentionComputer[] | null {
     const read = useComputers()
     return useMemo(() => read?.computers.map(({ id, name, handle, status }) => ({ id, name, handle, online: status !== 'offline' })) ?? null, [read])
+}
+
+// The computer of this #handle or id, where the caller may open a terminal now.
+export function useTerminalComputer(named: string): ComputerSummary | null {
+    const handle = computerHandleOf(named)
+    return useComputers()?.computers.find(computer => computer.terminal && (computer.id === named || computer.handle === handle)) ?? null
 }
 
 // Computers is open to the caller: the settings offer to link one even before the first.

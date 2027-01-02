@@ -153,5 +153,19 @@
         "notNow": "Để sau",
         "created": "Đã tạo tác vụ định kỳ: mỗi sáng lúc 8 giờ",
         "failed": "Không thể tạo tác vụ định kỳ. Hãy thử lại sau giây lát."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Đang chạy",
+            "succeeded": "Xong",
+            "failed": "Thất bại",
+            "stopped": "Đã dừng",
+            "lost": "Đã mất",
+            "offline": "Máy tính ngoại tuyến",
+            "gone": "Không khả dụng"
+        },
+        "stop": "Dừng",
+        "stopFailed": "Không dừng được tác vụ",
+        "terminal": "Terminal"
     }
 }

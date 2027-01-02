@@ -272,7 +272,9 @@
             "howLong": "Hoelang",
             "cancel": "Annuleren",
             "refused": "{name} heeft het niet aangenomen. Gebruikt een coworker het scherm, probeer het dan opnieuw als die klaar is."
-        }
+        },
+        "machine": "Machine van de workspace",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Gespreksstem",

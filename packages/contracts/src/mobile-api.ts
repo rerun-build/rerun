@@ -68,6 +68,7 @@ import {
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
 import { addonEndpoints } from './mobile-api-addons.js'
+import { computerEndpoints } from './mobile-api-computers.js'
 import { coworkerListEndpoints } from './mobile-api-coworkers.js'
 import { threadSheetEndpoints } from './mobile-api-threads.js'
 import { workspaceVaultEndpoints } from './mobile-api-vault.js'
@@ -100,10 +101,7 @@ import {
     whatsappUnlistedRouteSchema,
 } from './paid-app.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
-import { computerApprovalsPatchSchema, computerApprovalsSchema, computersListSchema } from './mobile-computers.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
-import { computerAdminSchema, remoteAdminChangeSchema } from './remote-admin.js'
-import { remoteComputerRuleSchema } from './remote-computer.js'
 import { routineDetailSchema, routineRunSchema, routinesViewSchema, updateRoutineSchema } from './routine.js'
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
@@ -472,11 +470,7 @@ export const mobileApi = {
     listSystemMessages: hubEndpoint({ method: 'GET', path: '/api/v1/inbox/system-messages', response: z.array(systemMessageSchema) }),
     markInboxRead: hubEndpoint({ method: 'POST', path: '/api/v1/inbox/read', body: markHandledSchema, response: 'none' }),
 
-    listComputers: hubEndpoint({ method: 'GET', path: '/api/v1/computers', response: computersListSchema }),
-    allowOnComputer: hubEndpoint({ method: 'POST', path: '/api/v1/computers/{id}/rules', body: remoteComputerRuleSchema, response: 'none' }),
-    getComputerApprovals: hubEndpoint({ method: 'GET', path: '/api/v1/computers/{id}', response: computerApprovalsSchema }),
-    setComputerAdmin: hubEndpoint({ method: 'PUT', path: '/api/v1/computers/{id}/admin', body: remoteAdminChangeSchema, response: computerAdminSchema }),
-    updateComputerApprovals: hubEndpoint({ method: 'PATCH', path: '/api/v1/computers/{id}', body: computerApprovalsPatchSchema, response: computerApprovalsSchema }),
+    ...computerEndpoints,
 
     listAiConnections: hubEndpoint({ method: 'GET', path: '/api/v1/ai-connections', response: aiConnectionsViewSchema }),
     createAiConnection: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections', body: createAiConnectionInputSchema, response: aiConnectionCreatedSchema, errors: NO_PLAN }),
@@ -560,6 +554,8 @@ export const mobilePages = {
     authBoard: { method: 'GET', path: '/render/app-auth', query: z.object({ theme: z.enum(['light', 'dark']) }) },
     // The viewer reads its socket and its mode from the fragment, which no request carries.
     desktopViewer: { method: 'GET', path: '/desktop-view' },
+    // A terminal, its socket asked of the app each time it opens (`terminal-embed.ts`).
+    terminalViewer: { method: 'GET', path: '/terminal-view', query: z.object({ theme: z.enum(['light', 'dark']) }) },
     webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional() }) },
     // The Rewind story, drawn from the year the app hands it, with no session of its own.
     rewindStory: { method: 'GET', path: '/rewind-embed' },

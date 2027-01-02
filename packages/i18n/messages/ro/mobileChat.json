@@ -572,5 +572,9 @@
         "recent": "Recente",
         "title": "Reacții",
         "all": "Toate"
+    },
+    "terminal": {
+        "failed": "Terminalul nu s-a putut deschide",
+        "retry": "Încercați din nou"
     }
 }

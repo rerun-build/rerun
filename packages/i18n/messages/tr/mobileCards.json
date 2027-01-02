@@ -153,5 +153,19 @@
         "notNow": "Şimdi değil",
         "created": "Rutin oluşturuldu: her sabah 08.00",
         "failed": "Rutin oluşturulamadı. Birazdan tekrar deneyin."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Çalışıyor",
+            "succeeded": "Bitti",
+            "failed": "Başarısız",
+            "stopped": "Durduruldu",
+            "lost": "Kayboldu",
+            "offline": "Bilgisayar çevrimdışı",
+            "gone": "Kullanılamıyor"
+        },
+        "stop": "Durdur",
+        "stopFailed": "İş durdurulamadı",
+        "terminal": "Terminal"
     }
 }
