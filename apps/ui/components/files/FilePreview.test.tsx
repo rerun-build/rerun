@@ -1,10 +1,13 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
-import { FilePreview } from './FilePreview'
+import { describe, expect, it, vi } from 'vitest'
 
-function preview(fileName: string, content: string): string {
-    return renderToStaticMarkup(createElement(FilePreview, { fileName, content, rawUrl: '/raw', loading: false }))
+vi.mock('@/components/published/viewers/ViewerTable', async () => ({ ViewerTable: (await import('@/components/published/viewers/TableGrid')).TableGrid }))
+
+const { FilePreview } = await import('./FilePreview')
+
+function preview(fileName: string, content: string, truncated = false): string {
+    return renderToStaticMarkup(createElement(FilePreview, { fileName, content, rawUrl: '/raw', loading: false, truncated }))
 }
 
 describe('FilePreview', () => {
@@ -50,8 +53,22 @@ describe('FilePreview', () => {
     it('still draws a Windows-1252 CSV read as utf8, its accents lost but its rows readable', () => {
         const markup = preview('prospects.csv', 'Soci�t�;Pr�nom;Ville\nBoulangerie G�n�rale;H�l�ne;Orl�ans\n')
 
-        expect(markup).toContain('<pre')
+        expect(markup).toContain('<table')
         expect(markup).toContain('Boulangerie')
+    })
+
+    it('draws a CSV as a table, and says so when only the beginning of the file was read', () => {
+        const markup = preview('orders.csv', 'order,total\n10421,"1,200"\n')
+
+        expect(markup).toContain('>order</th>')
+        expect(markup).toContain('title="1,200"')
+        expect(markup).not.toContain('Showing the first')
+        expect(preview('orders.csv', 'order,total\n10421,12\n', true)).toContain('Showing the first 1 row.')
+    })
+
+    it('keeps the source toggle of a table clear of its header', () => {
+        expect(preview('orders.csv', 'order,total\n10421,12\n')).toContain('end-4 bottom-4')
+        expect(preview('notes.md', '# Notes')).toContain('end-2 top-2')
     })
 
     it('offers an Excel workbook as a download, never as its zip bytes', () => {

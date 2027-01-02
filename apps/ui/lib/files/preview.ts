@@ -24,16 +24,18 @@ export function filePreviewKind(name: string): FilePreviewKind {
     return 'text'
 }
 
-export type TextPreviewFormat = 'html' | 'markdown' | 'plain'
+export type TextPreviewFormat = 'html' | 'markdown' | 'table' | 'plain'
 
 const HTML_EXTS = new Set(['html', 'htm'])
 const MARKDOWN_EXTS = new Set(['md', 'markdown'])
+const TABLE_EXTS = new Set(['csv', 'tsv'])
 
 // How a file read as text is drawn: a report a coworker wrote reads as a page, not as its source.
 export function textPreviewFormat(name: string): TextPreviewFormat {
     const ext = fileExtension(name)
     if (HTML_EXTS.has(ext)) return 'html'
     if (MARKDOWN_EXTS.has(ext)) return 'markdown'
+    if (TABLE_EXTS.has(ext)) return 'table'
     return 'plain'
 }
 

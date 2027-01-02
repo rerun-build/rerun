@@ -45,6 +45,11 @@ describe('textPreviewFormat', () => {
         expect(textPreviewFormat('README.markdown')).toBe('markdown')
     })
 
+    it('draws CSV and TSV as a table', () => {
+        expect(textPreviewFormat('orders.CSV')).toBe('table')
+        expect(textPreviewFormat('orders.tsv')).toBe('table')
+    })
+
     it('keeps any other text as its source', () => {
         expect(textPreviewFormat('notes.txt')).toBe('plain')
         expect(textPreviewFormat('Dockerfile')).toBe('plain')

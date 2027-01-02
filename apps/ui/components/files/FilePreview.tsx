@@ -1,24 +1,28 @@
 'use client'
 
+import { CsvTable } from '@/components/published/viewers/CsvTable'
 import { DOCUMENT_CLASS } from '@/components/published/viewers/document-class'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { filePreviewKind, framedHtmlDocument, textPreviewFormat, type TextPreviewFormat } from '@/lib/files/preview'
 import { Code2, DownloadIcon, EyeIcon, FileIcon } from '@/lib/icons'
+import { readCsvTable } from '@/lib/published/csv'
 import { withoutFrontmatter } from '@/lib/published/viewer-kind'
 import { cn } from '@/lib/utils'
 import { Markdown } from '@rerun/ui/markdown'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 type FilePreviewProps = {
     fileName: string
     content: string | null
     rawUrl: string
     loading: boolean
+    // `content` is only the beginning of the file.
+    truncated?: boolean
 }
 
-export function FilePreview({ fileName, content, rawUrl, loading }: FilePreviewProps) {
+export function FilePreview({ fileName, content, rawUrl, loading, truncated = false }: FilePreviewProps) {
     const t = useTranslations('files.preview')
     if (loading) return <FilePreviewSkeleton />
 
@@ -51,7 +55,7 @@ export function FilePreview({ fileName, content, rawUrl, loading }: FilePreviewP
     if (kind === 'text' && content !== null && !content.includes('\u0000')) {
         const format = textPreviewFormat(fileName)
         if (format === 'plain') return <SourceText content={content} />
-        return <RenderedText key={fileName} fileName={fileName} format={format} content={content} />
+        return <RenderedText key={fileName} fileName={fileName} format={format} content={content} truncated={truncated} />
     }
 
     return (
@@ -72,29 +76,42 @@ function SourceText({ content, className }: { content: string; className?: strin
     return <pre className={cn('h-full overflow-auto p-3 text-xs font-mono whitespace-pre-wrap break-all', className)}>{content}</pre>
 }
 
-function RenderedText({ fileName, format, content }: { fileName: string; format: Exclude<TextPreviewFormat, 'plain'>; content: string }) {
+function RenderedText({ fileName, format, content, truncated }: { fileName: string; format: Exclude<TextPreviewFormat, 'plain'>; content: string; truncated: boolean }) {
     const t = useTranslations('files.preview')
     const [showSource, setShowSource] = useState(false)
     const toggleLabel = showSource ? t('showRendered') : t('showSource')
+    // The header of a table takes the whole top: its toggle sits at the bottom, clear of the window's resize corner.
+    const toggleAtBottom = format === 'table'
 
     return (
         <div className="relative h-full">
             {showSource ? (
-                <SourceText content={content} className="pe-12" />
+                <SourceText content={content} className={toggleAtBottom ? 'pb-12' : 'pe-12'} />
             ) : format === 'html' ? (
                 // No scripts and an opaque origin: whatever a coworker wrote in the page can neither run
                 // nor reach the app's session. Popups only, so its links open in a tab of their own.
                 <iframe sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={framedHtmlDocument(content)} title={fileName} className="h-full w-full bg-white" />
+            ) : format === 'table' ? (
+                <TableText content={content} truncated={truncated} />
             ) : (
                 <div className="h-full overflow-auto py-4 pe-12 ps-4 sm:ps-6">
                     <Markdown content={withoutFrontmatter(content)} className={DOCUMENT_CLASS} />
                 </div>
             )}
-            <div className="absolute top-2 end-2 rounded-md bg-background shadow-sm">
+            <div className={cn('absolute rounded-md bg-background shadow-sm', toggleAtBottom ? 'end-4 bottom-4' : 'end-2 top-2')}>
                 <Button size="icon-sm" variant="outline" onClick={() => setShowSource(current => !current)} title={toggleLabel} aria-label={toggleLabel}>
                     {showSource ? <EyeIcon className="size-4" /> : <Code2 className="size-4" />}
                 </Button>
             </div>
+        </div>
+    )
+}
+
+function TableText({ content, truncated }: { content: string; truncated: boolean }) {
+    const table = useMemo(() => readCsvTable(content, truncated), [content, truncated])
+    return (
+        <div className="isolate h-full overflow-auto pb-12">
+            <CsvTable {...table} />
         </div>
     )
 }

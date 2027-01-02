@@ -102,6 +102,19 @@ export function parseCsv(input: string, { delimiter, maxRows = Infinity, maxColu
     return { rows, truncated, columnsTruncated }
 }
 
+const MAX_ROWS = 5000
+const MAX_COLUMNS = 256
+const MAX_CELLS = 20 * (MAX_ROWS + 1)
+
+export type CsvTableData = { rows: string[][]; width: number; rowCount: number; cut: boolean; columnsTruncated: boolean }
+
+// A file as the table a screen draws, within what a browser lays out at once. `textTruncated`: the text
+// is itself only the beginning of the file.
+export function readCsvTable(text: string, textTruncated: boolean): CsvTableData {
+    const { rows, truncated, columnsTruncated } = parseCsv(text, { maxRows: MAX_ROWS + 1, maxColumns: MAX_COLUMNS, maxCells: MAX_CELLS })
+    return { rows, width: Math.max(0, ...rows.map(row => row.length)), rowCount: Math.max(0, rows.length - 1), cut: truncated || textTruncated, columnsTruncated }
+}
+
 const NUMERIC = /^[-+]?[$€£¥]?\s?[-+]?(\d{1,3}([ ,.  ]\d{3})*|\d+)([.,]\d+)?\s?(%|[$€£¥]|[kKmMbB])?$/
 
 export function isNumericCell(cell: string): boolean {
