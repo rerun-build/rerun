@@ -42,6 +42,18 @@ name: Desktop release
 #   RERUN_AZURE_SIGNING_PROFILE     its Public Trust certificate profile
 #   RERUN_AZURE_SIGNING_PUBLISHER   the certificate's CN, the company's validated legal name, to the
 #                                   letter: the Windows updater refuses an update signed by any other
+#
+# The Microsoft Store (stable, signed, full rollout only) takes the new Windows version once it is in the
+# feed, through apps/desktop-app/scripts/store-submit.ts. It needs the listing made once by hand in
+# Partner Center, then:
+#   secrets MS_STORE_CLIENT_ID, MS_STORE_CLIENT_SECRET   an Entra app with the Manager role in Partner Center
+#   variables MS_STORE_TENANT_ID, MS_STORE_SELLER_ID, MS_STORE_PRODUCT_ID
+# Without MS_STORE_PRODUCT_ID the step only says so. A refusal of the Store leaves the job green with a
+# warning: the feed is already published, and a red job would have the next /release publish it again.
+# The Store keeps the URL of each versioned installer, whose file must never change: a Windows version
+# already in the feed is never built again (a run started because another system lags), only its feed is
+# rewritten for the rollout, and a version already at 100 % is not sent twice. A Store step that warned is
+# then sent by hand: node --experimental-strip-types scripts/store-submit.ts <version> <feed url>.
 
 on:
   workflow_dispatch:
@@ -119,6 +131,21 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      # Windows keeps the installers of a version already in the feed (see the top of this file). Its feed
+      # is kept where the build would have written it, for the publish and the Store steps.
+      - name: Published version
+        id: published
+        if: runner.os == 'Windows'
+        run: |
+          version="$(node -p "require('./apps/desktop-app/package.json').version")"
+          feed="$(aws s3 cp --endpoint-url "$S3_ENDPOINT" "s3://$S3_BUCKET/desktop/$CHANNEL/latest.yml" - 2>/dev/null || true)"
+          [ "$(printf '%s\n' "$feed" | sed -n 's/^version: *//p')" = "$version" ] || exit 0
+          mkdir -p "apps/desktop-app/release/$CHANNEL"
+          printf '%s\n' "$feed" > "apps/desktop-app/release/$CHANNEL/latest.yml"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$feed" | grep -q '^stagingPercentage:' || echo "full=true" >> "$GITHUB_OUTPUT"
+          echo "Windows: $version is already in the feed, its installers are kept as they are." >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -126,6 +153,7 @@ jobs:
       # No install scripts: the root postinstall is POSIX shell that cmd.exe cannot run, and nothing the
       # desktop app builds with needs one (the public CI builds the same way).
       - name: Install
+        if: steps.published.outputs.published != 'true'
         run: corepack enable && corepack prepare --activate && pnpm install --frozen-lockfile --ignore-scripts --filter rerun-desktop...
 
       - name: rpmbuild, for the .rpm
@@ -143,6 +171,7 @@ jobs:
       # electron-builder signs on its own when its credentials are in the environment: the Developer ID
       # on macOS, Azure Artifact Signing on Windows (RERUN_AZURE_SIGNING_ENDPOINT switches it on).
       - name: Build and sign
+        if: steps.published.outputs.published != 'true'
         env:
           RERUN_DESKTOP_CHANNEL: ${{ inputs.channel }}
           RERUN_DESKTOP_DEFAULT_URL: ${{ inputs.channel == 'stable' && 'https://app.rerun.build' || 'https://staging.rerun.build' }}
@@ -184,20 +213,22 @@ jobs:
           for dmg in "${dmgs[@]}"; do xcrun stapler validate "$dmg" || echo "::warning::$dmg has no stapled ticket; the app inside is notarized"; done
 
       # The installer and the app inside it carry a valid signature whose subject is the publisher the
-      # updater will expect: a mismatch here would brick every later update.
+      # updater will expect: a mismatch here would brick every later update. The DLLs are checked too:
+      # the Microsoft Store refuses an app with one PE file unsigned.
       - name: Check the signature
-        if: runner.os == 'Windows' && !inputs.windows_unsigned
+        if: runner.os == 'Windows' && !inputs.windows_unsigned && steps.published.outputs.published != 'true'
         shell: pwsh
         working-directory: apps/desktop-app/release/${{ inputs.channel }}
         env:
           PUBLISHER: ${{ vars.RERUN_AZURE_SIGNING_PUBLISHER }}
         run: |
-          $files = @(Get-ChildItem -Filter *.exe) + @(Get-ChildItem -Recurse -Filter *.exe -Path win-unpacked, win-arm64-unpacked -ErrorAction SilentlyContinue)
+          $files = @(Get-ChildItem -Filter *.exe) + @(Get-ChildItem -Recurse -Include *.exe, *.dll -Path win-unpacked, win-arm64-unpacked -ErrorAction SilentlyContinue)
           foreach ($file in $files) {
             $signature = Get-AuthenticodeSignature $file.FullName
             Write-Host "$($file.Name): $($signature.Status) $($signature.SignerCertificate.Subject)"
             if ($signature.Status -ne 'Valid') { throw "$($file.Name) is not validly signed" }
-            if ($signature.SignerCertificate.Subject -notmatch "CN=`"?$([regex]::Escape($env:PUBLISHER))`"?(,|$)") { throw "$($file.Name) is signed by $($signature.SignerCertificate.Subject), not $env:PUBLISHER" }
+            # A DLL Microsoft signed itself (d3dcompiler_47.dll) may keep its own signer; the programs carry ours.
+            if ($file.Extension -eq '.exe' -and $signature.SignerCertificate.Subject -notmatch "CN=`"?$([regex]::Escape($env:PUBLISHER))`"?(,|$)") { throw "$($file.Name) is signed by $($signature.SignerCertificate.Subject), not $env:PUBLISHER" }
           }
 
       - name: Publish to the feed
@@ -209,10 +240,19 @@ jobs:
           FIXED_NAMES: ${{ matrix.fixed_names }}
           PRODUCT: ${{ inputs.channel == 'stable' && 'Rerun' || 'Rerun Staging' }}
           WINDOWS_UNSIGNED: ${{ inputs.windows_unsigned }}
+          PUBLISHED: ${{ steps.published.outputs.published }}
         run: |
           shopt -s nullglob
           prefix="desktop/$CHANNEL"
+          # The feed of a version already published comes from the bucket and may carry its rollout. Windows only:
+          # the BSD sed of the macOS runner reads -i differently.
+          if [ "$PUBLISHED" = true ]; then sed -i '/^stagingPercentage:/d' "$FEED"; fi
           if [ "$ROLLOUT" -lt 100 ]; then echo "stagingPercentage: $ROLLOUT" >> "$FEED"; fi
+          if [ "$PUBLISHED" = true ]; then
+            aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read --cache-control 'no-cache' "$FEED" "s3://$S3_BUCKET/$prefix/$FEED"
+            echo "${{ matrix.name }}: $(grep '^version:' "$FEED") already published, only its feed rewritten ($ROLLOUT%)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           for file in $FILES; do
             aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read "$file" "s3://$S3_BUCKET/$prefix/$file"
           done
@@ -245,3 +285,21 @@ jobs:
           aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read --cache-control 'no-cache' "$FEED" "s3://$S3_BUCKET/$prefix/$FEED"
           echo "${{ matrix.name }}: published $(grep '^version:' "$FEED") of $GITHUB_SHA to $prefix ($ROLLOUT%): $(paste -sd' ' fixed-names.txt)." >> "$GITHUB_STEP_SUMMARY"
           if [ "$RUNNER_OS" = Windows ] && [ "$WINDOWS_UNSIGNED" = true ]; then echo "Windows: **unsigned**, SmartScreen warns on install." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Microsoft Store
+        if: runner.os == 'Windows' && inputs.channel == 'stable' && !inputs.windows_unsigned && inputs.rollout == 100 && steps.published.outputs.full != 'true'
+        working-directory: apps/desktop-app
+        env:
+          MS_STORE_TENANT_ID: ${{ vars.MS_STORE_TENANT_ID }}
+          MS_STORE_CLIENT_ID: ${{ secrets.MS_STORE_CLIENT_ID }}
+          MS_STORE_CLIENT_SECRET: ${{ secrets.MS_STORE_CLIENT_SECRET }}
+          MS_STORE_SELLER_ID: ${{ vars.MS_STORE_SELLER_ID }}
+          MS_STORE_PRODUCT_ID: ${{ vars.MS_STORE_PRODUCT_ID }}
+        run: |
+          if [ -z "$MS_STORE_PRODUCT_ID" ]; then echo "Microsoft Store: no listing set up (MS_STORE_PRODUCT_ID), nothing sent." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          version="$(sed -n 's/^version: //p' "release/$CHANNEL/latest.yml")"
+          if ! node --experimental-strip-types scripts/store-submit.ts "$version" "https://downloads.rerun.build/desktop/$CHANNEL" > store.log 2>&1; then
+            cat store.log
+            echo "::warning::$(tail -n 1 store.log)"
+          fi
+          cat store.log >> "$GITHUB_STEP_SUMMARY"
