@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(19);
+select plan(20);
 
 -- An admin, a member scoped to `all`, a member scoped to `assigned` with no Box named to them.
 insert into auth.users (id, email) values
@@ -240,6 +240,34 @@ select cmp_ok(
     (select read from long_blocks where runs = 4000), '<', (select read * 6 from long_blocks where runs = 1000),
     'four times the runs of one conversation cost about four times the blocks, not sixteen'
 );
+reset role;
+
+-- Counting the runs of one conversation read every notification of its coworker, once per conversation told
+-- (RER-2169). Postgres only picks that plan when it takes a conversation for more notifications than it has
+-- and a coworker for far fewer, as in production: both estimates are set by hand, with the page cost of
+-- production, and the first one higher than there because this table is small. Without them the slow version
+-- passes too. The blocks hide that plan, the index entries do not.
+set local random_page_cost = 1.1;
+alter table public.notifications alter column engine_session_id set (n_distinct = -0.05);
+alter table public.notifications alter column agent_id set (n_distinct = 44);
+select pg_temp.refresh_statistics();
+create function pg_temp.index_entries_read(workspace integer) returns bigint language plpgsql as $$
+declare
+    entries_before bigint;
+    entries_after bigint;
+begin
+    select sum(pg_stat_get_xact_tuples_returned(indexrelid)) into entries_before from pg_index where indrelid = 'public.notifications'::regclass;
+    perform * from public.unseen_runs(workspace);
+    select sum(pg_stat_get_xact_tuples_returned(indexrelid)) into entries_after from pg_index where indrelid = 'public.notifications'::regclass;
+    return entries_after - entries_before;
+end;
+$$;
+create temp table entries (read bigint);
+grant all on entries to authenticated;
+set local role authenticated;
+insert into entries values (pg_temp.index_entries_read(990103));
+select diag('index entries read: ' || read) from entries;
+select cmp_ok((select read from entries), '<', 10000::bigint, 'the runs of a conversation are counted without reading the history of its coworker');
 reset role;
 
 select ok(not has_function_privilege('anon', 'public.unseen_runs(integer)', 'execute'), 'a visitor without an account cannot call it');
