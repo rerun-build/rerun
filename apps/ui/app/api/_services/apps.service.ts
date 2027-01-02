@@ -1,7 +1,7 @@
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { TRIAL_DAYS, addonPriceCents, appNeedsSlot, basePriceCents, currencyOf, type Currency, type SlotAppSlug } from '@rerun/contracts'
+import { TRIAL_DAYS, addonPriceCents, appNeedsSlot, basePriceCents, currencyOf, reportBestEffortFailure, type Currency, type SlotAppSlug } from '@rerun/contracts'
 import { actorFromContext, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -26,7 +26,7 @@ import { setAccountEvents } from '@/lib/apps/wake-triggers'
 import { openChatCounts } from '@/lib/apps/telegram/connections'
 import { canRemoveSlot, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
-import { addPaidSlot, addTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
+import { addPaidSlot, addTrialSlot, removeTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
 import { APP_ADDON_KEYS, APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AgentAppAccount, type AppConnectionStatus, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import {
@@ -179,15 +179,16 @@ export async function addAppSlot(slug: SlotAppSlug, requestId: string, currency:
     return { trialSlot: false, checkoutUrl: null }
 }
 
-// A lifetime workspace gives a slot back one at a time, from the app or from its billing dialog. A
-// plan's slots are changed with the plan.
+// A lifetime workspace gives a slot back one at a time, from the app or from its billing dialog, and a
+// workspace on its trial from its billing dialog. A paid plan's slots are changed with the plan.
 export async function removeAppSlot(slug: SlotAppSlug): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()
     const state = await readSlotState(supabase, workspace.id, slug)
     const app = appDefinition(slug)
-    if (!state.lifetime || !state.subscription) throw new AppActionError('not_entitled', 'appSubscribeToAddSlot', { provider: app.providerLabel })
+    if (!state.subscription || !(state.lifetime || state.workspaceTrialing)) throw new AppActionError('not_entitled', 'appSubscribeToAddSlot', { provider: app.providerLabel })
     if (!canRemoveSlot(state.stripeSlots, slotsInUseOf(state))) throw new AppActionError('needs_slot', 'appSlotInUse', { provider: app.providerLabel })
-    await removeLifetimeAddonSlot(state.subscription, APP_ADDON_KEYS[slug])
+    if (state.lifetime) await removeLifetimeAddonSlot(state.subscription, APP_ADDON_KEYS[slug])
+    else await removeTrialSlot(state.subscription, APP_ADDON_KEYS[slug])
 }
 
 // Back from the Checkout of a lifetime workspace's first slot.
@@ -419,8 +420,8 @@ export async function takeSlot(supabase: Client, slug: SlotAppSlug, { state, all
 
 // --- Disconnecting ---
 
-// The account is deleted at Linkup straight away, so it stops costing. The slot stays on the bill
-// until it is removed from Billing: a slot is what is sold, not an account.
+// The account is deleted at Linkup straight away, so it stops costing. Its trial slot leaves with it, a paid
+// one stays on the bill until it is removed from Billing: a slot is what is sold, not an account.
 export async function disconnectConnection(slug: AppSlug, connectionId: string): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'status', 'unlisted_agent_id', 'ignore_unlisted', 'ask_before_posting'] as const, { id: connectionId, workspace_id: workspace.id, app_slug: slug })
@@ -429,6 +430,18 @@ export async function disconnectConnection(slug: AppSlug, connectionId: string):
     if (connection.provider_account_id) await appDefinition(slug).deleteProviderAccount(connection.provider_account_id)
     await unbindConnection(supabase, workspace.id, connectionId, slug)
     await updateConnection(supabase, connectionId, { status: 'deleted', pause_reason: null, paused_until: null, disconnected_setup: setup })
+    if (appNeedsSlot(slug) && workspace.subscription_status === 'trialing') await releaseTrialSlot(supabase, workspace.id, slug)
+}
+
+// The account is gone whatever Stripe answers: a slot left behind can still be given back from Billing.
+async function releaseTrialSlot(supabase: Client, workspaceId: number, slug: SlotAppSlug): Promise<void> {
+    try {
+        const state = await readSlotState(supabase, workspaceId, slug)
+        if (state.lifetime || !state.workspaceTrialing || !state.subscription || !canRemoveSlot(state.stripeSlots, slotsInUseOf(state))) return
+        await removeTrialSlot(state.subscription, APP_ADDON_KEYS[slug])
+    } catch (err) {
+        reportBestEffortFailure(err, 'apps: trial slot left on the subscription', { workspaceId, slug })
+    }
 }
 
 // --- An account connected again ---
