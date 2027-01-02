@@ -547,22 +547,32 @@ function hostnameOf(url: string | undefined): string | null {
     }
 }
 
+// Nothing is recorded for a skip: the address is read again on the next sweep.
+async function prepare(supabase: Client, input: DeliverInput): Promise<{ email: string; send: () => Promise<SendEmailResult> } | { skip: string }> {
+    const recipient = await loadRecipient(supabase, input.candidate.userId)
+    if (!recipient) return { skip: 'no address' }
+    if (input.candidate.category !== 'billing' && isTeamAddress(recipient.email)) return { skip: 'team account' }
+
+    const locale = await recipientLocale(supabase, input.candidate.userId, input.candidate.workspaceId)
+    const brand = await workspaceBrand(input.candidate.workspaceId)
+    const built = await build(supabase, input, recipient, locale, brand)
+    return 'skip' in built ? built : { email: recipient.email, send: built.send }
+}
+
+// Why this candidate would get nothing, null when the email would go out. Sends and records nothing.
+export async function lifecycleSkipReason(supabase: Client, input: DeliverInput): Promise<string | null> {
+    const prepared = await prepare(supabase, input)
+    return 'skip' in prepared ? prepared.skip : null
+}
+
 /**
  * Sends one candidate and records it. Recording happens whatever the outcome: a `failed` row keeps
  * its slot under the unique index, which is what stops a dead address being retried every tick.
  */
 export async function deliverLifecycleEmail(supabase: Client, input: DeliverInput): Promise<DeliverResult> {
-    const recipient = await loadRecipient(supabase, input.candidate.userId)
-    if (!recipient) return { sent: false, reason: 'no address' }
-    // Nothing is recorded: the address is read again on the next sweep, as for one with no address.
-    if (input.candidate.category !== 'billing' && isTeamAddress(recipient.email)) return { sent: false, reason: 'team account' }
-
-    const locale = await recipientLocale(supabase, input.candidate.userId, input.candidate.workspaceId)
-    const brand = await workspaceBrand(input.candidate.workspaceId)
-    const built = await build(supabase, input, recipient, locale, brand)
-    if ('skip' in built) return { sent: false, reason: built.skip }
-
-    const result = await built.send()
+    const prepared = await prepare(supabase, input)
+    if ('skip' in prepared) return { sent: false, reason: prepared.skip }
+    const result = await prepared.send()
     if (!result.ok) {
         // A rate limit says nothing about this address, so recording it would spend the sequence
         // slot on a passing shortage. Leaving no row at all is what puts the candidate back in
@@ -576,7 +586,7 @@ export async function deliverLifecycleEmail(supabase: Client, input: DeliverInpu
     const outcome = await recordSent(supabase, input.candidate, result.id)
     if (outcome === 'duplicate') return { sent: false, reason: 'already recorded' }
 
-    await reportLifecycleEmailSent(recipient.email, input.candidate.sequenceKey, result.id, input.candidate.workspaceId)
+    await reportLifecycleEmailSent(prepared.email, input.candidate.sequenceKey, result.id, input.candidate.workspaceId)
 
     // The email is out, but without its row the next sweep picks the same candidate and sends it again.
     if (outcome === 'failed') return { sent: false, reason: 'delivered but not recorded, the next sweep may send it again' }

@@ -9,7 +9,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import type { UserRow, WorkspaceRow } from './discovery'
 import { loadRecipient } from './recipient'
-import { deliverLifecycleEmail, type DeliverInput } from './send'
+import { deliverLifecycleEmail, lifecycleSkipReason, type DeliverInput } from './send'
 import type { LifecycleSequenceKey } from './sequences'
 import { LIFECYCLE_SEQUENCES } from './sequences'
 import { recordLifecycleEmail } from './store'
@@ -249,6 +249,13 @@ describe('deliverLifecycleEmail', () => {
 
         await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'no founder writes here' })
         expect(emails.sendTrustpilotInviteEmail).not.toHaveBeenCalled()
+    })
+
+    it('says why an email would not go, without sending nor recording anything', async () => {
+        await expect(lifecycleSkipReason(withRuns({ routines: 3, failures: 0 }), input('trustpilot_invite'))).resolves.toBeNull()
+        await expect(lifecycleSkipReason(withRuns({ routines: 3, failures: 1 }), input('trustpilot_invite'))).resolves.toBe('a coworker broke this week')
+        expect(emails.sendTrustpilotInviteEmail).not.toHaveBeenCalled()
+        expect(recordLifecycleEmail).not.toHaveBeenCalled()
     })
 
     it('leaves out a workspace whose routines did not work lately, or whose coworker broke this week', async () => {

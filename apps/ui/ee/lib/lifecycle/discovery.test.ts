@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { loadLifecycleContext } from './discovery'
-import { isUsageDropScan } from './discovery-customers'
+import { findTrustpilotBacklog, isUsageDropScan } from './discovery-customers'
 
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: vi.fn().mockResolvedValue([]), recommendContext: vi.fn(), shortlistTemplates: vi.fn().mockReturnValue([]) }))
 
@@ -324,6 +324,13 @@ describe('loadLifecycleContext', () => {
         expect(snapshots.map(snapshot => snapshot.workspaceId).sort((a, b) => a - b)).toEqual(ids)
     })
 
+    it('brings in the founders of the workspaces a catch-up adds', async () => {
+        const tables = { workspaces: [workspace(1), workspace(2)], users: [user('a', 1), user('b', 2)], workspace_members: [member(1, 'a', at(-60 * DAY)), member(2, 'b', at(-60 * DAY))] }
+
+        expect((await loadLifecycleContext(database(tables).client, NOW)).snapshots).toEqual([])
+        expect((await loadLifecycleContext(database(tables).client, NOW, undefined, new Set([2]))).snapshots.map(snapshot => snapshot.userId)).toEqual(['b'])
+    })
+
     it('narrows the sweep to the users asked for', async () => {
         const db = database({
             users: [user('a', 1, { signed_up_at: at(-30 * HOUR) }), user('b', 2, { signed_up_at: at(-30 * HOUR) })],
@@ -509,5 +516,25 @@ describe('isUsageDropScan', () => {
         expect(isUsageDropScan(new Date('2026-09-20T09:14:59.000Z'))).toBe(true)
         expect(isUsageDropScan(new Date('2026-09-20T09:15:00.000Z'))).toBe(false)
         expect(isUsageDropScan(new Date('2026-09-20T21:05:00.000Z'))).toBe(false)
+    })
+})
+
+describe('findTrustpilotBacklog', () => {
+    it('lists the paying customers past the three weeks the invitation runs for, organizations left out', async () => {
+        const db = database({
+            workspaces: [
+                workspace(1, { plan: 'pro', first_paid_at: at(-22 * DAY) }),
+                workspace(2, { plan: 'pro', first_paid_at: at(-20 * DAY) }),
+                workspace(3, { plan: 'lifetime', first_paid_at: null }),
+                // Paid a plan long ago, then redeemed a code: the redeem counts.
+                workspace(4, { plan: 'lifetime_restricted', first_paid_at: at(-90 * DAY) }),
+                workspace(5, { plan: 'pro', first_paid_at: at(-60 * DAY), subscription_status: 'canceled' }),
+                workspace(6, { plan: 'pro', first_paid_at: at(-60 * DAY), organization_id: 'org-nordlys' }),
+                workspace(7, { plan: 'pro', first_paid_at: null }),
+            ],
+            invitation_redemptions: [{ workspace_id: 3, redeemed_at: at(-45 * DAY) }, { workspace_id: 4, redeemed_at: at(-15 * DAY) }],
+        })
+
+        expect([...(await findTrustpilotBacklog(db.client, NOW))]).toEqual([1, 3])
     })
 })

@@ -38,4 +38,16 @@ describe('trustpilot_invite', () => {
     it('asks once per person, for life', () => {
         expect(pickLifecycleEmail({ ...due, sent: [sent('trustpilot_invite', { sentAt: ago(700 * DAY) })] }, NOW)).toBeNull()
     })
+
+    it('reaches past its window in a catch-up, and nothing else with it', () => {
+        const catchUp = { ladder: ['trustpilot_invite'], late: true } as const
+        const old = customer({ planInterval: 'lifetime', lifetimeSince: ago(50 * DAY) })
+        expect(pickLifecycleEmail(old, NOW)).toBeNull()
+        expect(pickLifecycleEmail(old, NOW, catchUp)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail({ ...old, activeDays: backOn(7) }, NOW, catchUp)).toBeNull()
+        expect(pickLifecycleEmail({ ...old, wantsProduct: false }, NOW, catchUp)).toBeNull()
+        expect(pickLifecycleEmail({ ...old, sent: [sent('trustpilot_invite', { sentAt: ago(30 * DAY) })] }, NOW, catchUp)).toBeNull()
+        expect(pickLifecycleEmail({ ...old, sent: [sent('usage_drop', { sentAt: ago(HOUR) })] }, NOW, catchUp)).toBeNull()
+        expect(pickLifecycleEmail({ ...old, lifetimeSince: ago(13 * DAY) }, NOW, catchUp)).toBeNull()
+    })
 })
