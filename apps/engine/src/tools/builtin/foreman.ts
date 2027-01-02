@@ -1,4 +1,4 @@
-import { FOREMAN_INTENT_PART, type ForemanToolGroup, type ForemanToolSpec } from '@rerun/contracts'
+import { FOREMAN_INTENT_PART, FOREMAN_POST_NOTE_TOOL, type ForemanToolGroup, type ForemanToolSpec } from '@rerun/contracts'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import type { RunContext } from '../../runtime/context.js'
@@ -17,7 +17,8 @@ function inputSchemaOf(spec: ForemanToolSpec, ctx: RunContext): z.ZodType | null
 }
 
 function hubTool(spec: ForemanToolSpec, inputSchema: z.ZodType, ctx: RunContext) {
-    const call = (args: unknown) => callHub(ctx.agent, spec.name, (args ?? {}) as Record<string, unknown>, ACCOUNT_HUB_TIMEOUT_MS)
+    const asking = spec.name === FOREMAN_POST_NOTE_TOOL ? { currentSessionId: ctx.sessionId } : {}
+    const call = (args: unknown) => callHub(ctx.agent, spec.name, { ...((args ?? {}) as Record<string, unknown>), ...asking }, ACCOUNT_HUB_TIMEOUT_MS)
     return tool({
         description: spec.description,
         inputSchema,
@@ -43,6 +44,8 @@ export function foremanTools(ctx: RunContext): ToolSet {
     const tools: ToolSet = {}
     for (const spec of ctx.agent.brief?.tools ?? []) {
         if (HITL_TOOL_SET.has(spec.name)) continue
+        // Two conversations would answer each other for ever.
+        if (ctx.openedByNote && spec.name === FOREMAN_POST_NOTE_TOOL) continue
         const inputSchema = inputSchemaOf(spec, ctx)
         if (!inputSchema) continue
         tools[spec.name] = spec.kind === 'intent' ? intentTool(spec, inputSchema, ctx) : hubTool(spec, inputSchema, ctx)

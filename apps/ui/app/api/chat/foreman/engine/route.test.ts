@@ -3,6 +3,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { GeneralAlreadyOpenError, recordMessageSent, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { startChat } from '@/lib/chat/start-chat'
+import { NOT_THE_COWORKERS_NOTE } from '@/lib/chat/thread-note'
 import { addPickedAppsToVault } from '@/app/api/_services/vault-install.service'
 import { cancelRun, supportsForemanVault } from '@/lib/engine/client'
 import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
@@ -43,7 +44,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({
         }
     },
 }))
-vi.mock('@/lib/engine/client', () => ({ cancelRun: vi.fn(), getRun: vi.fn(async (_conn: unknown, _agent: string, runId: string) => ({ id: runId, sessionId: runId === 'run-a' ? 'session' : 'another-members' })), reconnectRun: vi.fn(), supportsForemanVault: vi.fn().mockResolvedValue(false), supportsBrainSkillAudience: vi.fn().mockResolvedValue(false), supportsServiceTarget: vi.fn().mockResolvedValue(false), supportsMcpSignInVault: vi.fn().mockResolvedValue(false), supportsForemanToolRules: vi.fn().mockResolvedValue(false), supportsVaultFromAgentKeys: vi.fn().mockResolvedValue(false) }))
+vi.mock('@/lib/engine/client', () => ({ cancelRun: vi.fn(), getRun: vi.fn(async (_conn: unknown, _agent: string, runId: string) => ({ id: runId, sessionId: runId === 'run-a' ? 'session' : 'another-members' })), reconnectRun: vi.fn(), supportsForemanVault: vi.fn().mockResolvedValue(false), supportsBrainSkillAudience: vi.fn().mockResolvedValue(false), supportsServiceTarget: vi.fn().mockResolvedValue(false), supportsMcpSignInVault: vi.fn().mockResolvedValue(false), supportsForemanToolRules: vi.fn().mockResolvedValue(false), supportsThreadNote: vi.fn().mockResolvedValue(false), supportsVaultFromAgentKeys: vi.fn().mockResolvedValue(false) }))
 vi.mock('@/lib/foreman/conversation', () => ({
     cancelForemanSessionRuns: vi.fn(),
     engineSessionOf: vi.fn().mockResolvedValue(null),
@@ -126,6 +127,16 @@ describe('/api/chat/foreman/engine', () => {
         await POST(post({ text: 'Show me Léa.' }))
 
         expect(vi.mocked(foremanEngineBrief).mock.calls[0]?.[1]?.surface).toBe('board')
+    })
+
+    it('refuses a note typed in its name as a bad request, not as a machine that is down', async () => {
+        onTheEngine()
+        vi.mocked(startChat).mockResolvedValue(Response.json({ error: NOT_THE_COWORKERS_NOTE }, { status: 400 }))
+
+        const response = await POST(post())
+
+        expect(response.status).toBe(400)
+        expect(await response.json()).toEqual({ error: NOT_THE_COWORKERS_NOTE })
     })
 
     describe('the first words the welcome page leaves owed', () => {

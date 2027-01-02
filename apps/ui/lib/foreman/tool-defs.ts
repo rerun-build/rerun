@@ -1,4 +1,4 @@
-import { SHOWN_CONVERSATIONS_MAX, type Brand } from '@rerun/contracts'
+import { FOREMAN_POST_NOTE_TOOL, SHOWN_CONVERSATIONS_MAX, type Brand } from '@rerun/contracts'
 import { BOARD_DIRECTIONS } from '@/lib/board/space-layout'
 import { AGENT_FOCUS_TABS, AGENT_TAB_LABELS, type AgentFocusTab } from '@/lib/board/types'
 import { brandContact } from '@/lib/brand/text'
@@ -100,6 +100,23 @@ export const FOREMAN_CONVERSATION_CARD_TOOL_DEFS = [
                 },
             },
             required: ['conversations'],
+        },
+    },
+] as const
+
+// Handed over only to a box that knows a note from a person's message (supportsThreadNote).
+export const FOREMAN_POST_NOTE_TOOL_DEFS = [
+    {
+        name: FOREMAN_POST_NOTE_TOOL,
+        description:
+            "Write a note in another conversation of the user with you, only when they ask you to in this turn: a correction, a withdrawal, news for an older conversation. It shows there as your own message, and a run of yours starts from it there, which you do not wait for. A card still waiting there is closed by the note, and never counts as approved. Write it on its own, without mentioning this conversation. Never in the conversation you are in, nor in an archived one. A coworker's conversation takes send_message with its sessionId instead.",
+        inputSchema: {
+            type: 'object',
+            properties: {
+                sessionId: { type: 'string', description: 'The sessionId list_conversations gives with agentId "foreman", or "general" for General, only when the user names it.' },
+                message: { type: 'string', description: 'The note, as it will show in that conversation.' },
+            },
+            required: ['sessionId', 'message'],
         },
     },
 ] as const

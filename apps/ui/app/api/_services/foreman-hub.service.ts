@@ -10,6 +10,7 @@ import { addVaultEntry, moveVariableToVault } from '@/app/api/_services/mcp-vaul
 import { showMemberConversations } from '@/app/api/_services/thread-hub.service'
 import { dispatchBoxTool } from '@/lib/foreman/box-tools'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
+import { postForemanNote } from '@/lib/foreman/post-note'
 import { FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES, accountToolNameOf } from '@/lib/foreman/engine-brief'
 import { dispatchWorkspaceOnboardingTool } from '@/lib/foreman/onboarding-tools'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
@@ -26,7 +27,7 @@ import { failure } from '@/lib/i18n/action-error'
 import { readCompanySite, saveCompanySite, skipCompanySite } from '@/lib/company/company-site'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectSingle } from '@/supabase/supabase-helpers'
-import { FOREMAN_AGENT_ID, grantsWithin, platformHost, rolePermissions } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_POST_NOTE_TOOL, grantsWithin, platformHost, rolePermissions } from '@rerun/contracts'
 
 const BOX_TOOL_NAMES = new Set<string>([...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_BOX_MOVE_TOOL_DEFS].map(def => def.name))
 const INBOX_TOOL_NAMES = new Set<string>(FOREMAN_INBOX_TOOL_DEFS.map(def => def.name))
@@ -53,6 +54,7 @@ export async function dispatchForemanHubTool(actor: Actor, tool: string, args: R
     if (INBOX_TOOL_NAMES.has(tool)) return dispatchInboxTool(actor, tool, args)
     if (tool === 'add_vault_entry') return addVaultEntry(actor, args)
     if (tool === 'show_conversations') return showMemberConversations(actor, args)
+    if (tool === FOREMAN_POST_NOTE_TOOL) return postForemanNote(actor, args)
     if (tool === 'move_variable_to_vault') return moveVariableToVault(actor, args)
     if (tool === 'send_message' && args.agentId === FOREMAN_AGENT_ID) throw new Error('You are the Chief of Staff: send_message reaches the coworkers of the workspace, not you.')
 

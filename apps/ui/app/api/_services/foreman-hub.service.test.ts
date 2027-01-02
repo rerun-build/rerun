@@ -15,6 +15,7 @@ vi.mock('@/app/api/_auth/ownership', () => ({ workspaceFounderUserId: vi.fn(asyn
 vi.mock('@/app/api/_auth/workspace-members', () => ({ earliestOrganizationStaff: async () => 'u-staff' }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
 vi.mock('@/lib/foreman/box-tools', () => ({ dispatchBoxTool: vi.fn() }))
+vi.mock('@/lib/foreman/post-note', () => ({ postForemanNote: vi.fn() }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ dispatchInboxTool: vi.fn(async () => ({ cards: [] })) }))
 vi.mock('@/lib/foreman/onboarding-tools', () => ({ dispatchWorkspaceOnboardingTool: vi.fn() }))
 vi.mock('@/lib/company/company-site', () => ({ readCompanySite: mocks.readCompanySite, saveCompanySite: mocks.saveCompanySite, skipCompanySite: mocks.skipCompanySite }))

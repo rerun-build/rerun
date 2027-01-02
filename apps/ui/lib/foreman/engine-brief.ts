@@ -7,7 +7,7 @@ import { brandOf, isMobileApp, pendingForemanInstall, type ForemanState } from '
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { asksForAName, foremanEngineInstructions, owesWebsite } from './prompt'
 import { capabilitiesToolDef, CAPABILITIES_TOOL_NAME, forTheChiefOfStaff, lookToolDef, LOOK_TOOL_NAME } from './foreman-tool-overrides'
-import { FOREMAN_BOX_MOVE_TOOL_DEFS, FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_FILING_TOOL_NAMES, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_EMAIL_TOOL_NAMES, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_INSTALL_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_ROUTE_TOOL_NAMES, FOREMAN_CONVERSATION_TOOL_NAMES, FOREMAN_CONVERSATION_CARD_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VARIABLE_MOVE_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, forAnOrganization, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
+import { FOREMAN_BOX_MOVE_TOOL_DEFS, FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_FILING_TOOL_NAMES, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_EMAIL_TOOL_NAMES, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_INSTALL_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_ROUTE_TOOL_NAMES, FOREMAN_CONVERSATION_TOOL_NAMES, FOREMAN_CONVERSATION_CARD_TOOL_DEFS, FOREMAN_POST_NOTE_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VARIABLE_MOVE_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, forAnOrganization, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
 // POST /api/hub; the board gestures only reach the browser, as transient data parts, so nothing
@@ -62,6 +62,7 @@ const VAULT_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VAULT_TOOL_NAMES.map(a
 const VARIABLE_MOVE_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VARIABLE_MOVE_TOOL_DEFS]
 const ROUTE_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_ROUTE_TOOL_NAMES.map(accountToolDef)
 const CONVERSATION_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_CONVERSATION_TOOL_NAMES.map(accountToolDef), ...FOREMAN_CONVERSATION_CARD_TOOL_DEFS]
+const POST_NOTE_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_POST_NOTE_TOOL_DEFS]
 const EMAIL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_EMAIL_TOOL_NAMES.map(accountToolDef)
 const BRAIN_FILING_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_FILING_TOOL_NAMES.map(accountToolDef)
 // Past the 64 tools a box that has not been updated takes: there, an organization's install instructions
@@ -123,17 +124,18 @@ type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: Work
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
 // `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
 // `serviceTarget` one with ENGINE_CAPABILITY_SERVICE_TARGET, `toolRules` one with ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
-// `variableMove` one with ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS, `mcpSignIn` one with ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT.
-export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean; toolRules?: boolean; variableMove?: boolean; mcpSignIn?: boolean }
+// `variableMove` one with ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS, `mcpSignIn` one with ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT,
+// `threadNote` one with ENGINE_CAPABILITY_THREAD_NOTE.
+export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean; toolRules?: boolean; variableMove?: boolean; mcpSignIn?: boolean; threadNote?: boolean }
 
-function hubToolDefs({ vault = false, brainSkills = false, serviceTarget = false, variableMove = false }: ForemanBoxFeatures): ForemanToolDef[] {
-    const defs = [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? [...VAULT_HUB_TOOL_DEFS, ...(variableMove ? VARIABLE_MOVE_HUB_TOOL_DEFS : []), ...FOREMAN_BOX_MOVE_TOOL_DEFS, ...ROUTE_HUB_TOOL_DEFS, ...CONVERSATION_HUB_TOOL_DEFS, ...EMAIL_HUB_TOOL_DEFS, ...BRAIN_FILING_HUB_TOOL_DEFS, ...INSTALL_HUB_TOOL_DEFS] : [])]
+function hubToolDefs({ vault = false, brainSkills = false, serviceTarget = false, variableMove = false, threadNote = false }: ForemanBoxFeatures): ForemanToolDef[] {
+    const defs = [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? [...VAULT_HUB_TOOL_DEFS, ...(variableMove ? VARIABLE_MOVE_HUB_TOOL_DEFS : []), ...FOREMAN_BOX_MOVE_TOOL_DEFS, ...ROUTE_HUB_TOOL_DEFS, ...CONVERSATION_HUB_TOOL_DEFS, ...(threadNote ? POST_NOTE_HUB_TOOL_DEFS : []), ...EMAIL_HUB_TOOL_DEFS, ...BRAIN_FILING_HUB_TOOL_DEFS, ...INSTALL_HUB_TOOL_DEFS] : [])]
     return serviceTarget ? defs.map(withServiceTarget) : defs
 }
 
 // The tools the hub runs for a box, whatever it can take: a turn the box started on an older brief
 // still reaches them.
-export const FOREMAN_ENGINE_HUB_TOOL_NAMES: ReadonlySet<string> = new Set([...HUB_TOOL_DEFS, ...BRAIN_SKILL_HUB_TOOL_DEFS, ...VAULT_HUB_TOOL_DEFS, ...VARIABLE_MOVE_HUB_TOOL_DEFS, ...FOREMAN_BOX_MOVE_TOOL_DEFS, ...ROUTE_HUB_TOOL_DEFS, ...CONVERSATION_HUB_TOOL_DEFS, ...EMAIL_HUB_TOOL_DEFS, ...BRAIN_FILING_HUB_TOOL_DEFS, ...INSTALL_HUB_TOOL_DEFS].map(def => def.name))
+export const FOREMAN_ENGINE_HUB_TOOL_NAMES: ReadonlySet<string> = new Set([...HUB_TOOL_DEFS, ...BRAIN_SKILL_HUB_TOOL_DEFS, ...VAULT_HUB_TOOL_DEFS, ...VARIABLE_MOVE_HUB_TOOL_DEFS, ...FOREMAN_BOX_MOVE_TOOL_DEFS, ...ROUTE_HUB_TOOL_DEFS, ...CONVERSATION_HUB_TOOL_DEFS, ...POST_NOTE_HUB_TOOL_DEFS, ...EMAIL_HUB_TOOL_DEFS, ...BRAIN_FILING_HUB_TOOL_DEFS, ...INSTALL_HUB_TOOL_DEFS].map(def => def.name))
 
 // What a check-in may call on the hub: reads, nothing that creates, changes, sends or runs anything.
 // Named one by one, so a tool added to the belt stays out of a check-in until someone puts it here.
@@ -186,7 +188,7 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
     { name: 'models', description: 'What the coworkers run on: AI connections, models, the default, the backups, Smart routing and its routes. For any question or change of a model, a subscription or an AI provider.', tools: ['list_ai_connections', 'set_default_model', 'set_backup_models', 'set_model_routes', 'enable_smart_routing_for_all'] },
     { name: 'coworker_skills', description: "Any coworker's skills, by its id; yours are the skill_ tools.", tools: ['list_skills', 'get_skill', 'read_skill_file', 'upsert_skill', 'delete_skill'] },
     { name: 'brain_skills', description: "The skills of the Brain, one copy several coworkers share: list them, read one, change what one says once the user approved, share a coworker's skill into it, change who uses one, delete one.", tools: ['list_brain_skills', 'get_brain_skill', 'update_brain_skill', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill'] },
-    { name: 'conversations', description: "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), or tidy them (archive, restore or delete several at once).", tools: ['list_conversations', 'show_conversations', 'read_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations'] },
+    { name: 'conversations', description: "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), write a note in another one of the user's with you when they ask, or tidy them (archive, restore or delete several at once).", tools: ['list_conversations', 'show_conversations', 'read_conversation', 'post_in_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations'] },
     { name: 'emails', description: "The team's own email addresses: every coworker's address and who may write to it, and the mail people outside the workspace sent there. Read only.", tools: ['list_email_settings', 'list_received_emails'] },
     { name: 'inbox', description: "The cards your coworkers left waiting on the user (questions, approvals, spends, apps, keys): read them, answer one in the user's name.", tools: ['list_pending_cards', 'answer_card'] },
     { name: 'members', description: 'Invite people to the workspace by email.', tools: ['invite_members'] },

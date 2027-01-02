@@ -31,6 +31,7 @@ import {
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
+    ENGINE_CAPABILITY_THREAD_NOTE,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
     ENGINE_CAPABILITY_GROK,
     ENGINE_CAPABILITY_ANTIGRAVITY,
@@ -180,6 +181,8 @@ const CAPABILITY_CHECKS = {
     supportsMcpSignInVault: ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT,
     // The Chief of Staff's prompt and tools carry their own rules: an older box gets them in the instructions.
     supportsForemanToolRules: ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
+    // A note posted from another conversation reads as the coworker's: an older box takes it for the person's words.
+    supportsThreadNote: ENGINE_CAPABILITY_THREAD_NOTE,
     // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.
     supportsForemanCheckins: ENGINE_CAPABILITY_FOREMAN_CHECKINS,
     // Its Recent list of check-ins can be cleared: an older box answers 404.
@@ -278,6 +281,7 @@ export const {
     supportsServiceTarget,
     supportsMcpSignInVault,
     supportsForemanToolRules,
+    supportsThreadNote,
     supportsForemanCheckins,
     supportsForemanCheckinsClear,
     supportsRemoteComputers,
