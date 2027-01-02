@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 
 import { brandPalette } from '@rerun/contracts'
 import { Orb } from '@rerun/ui/foreman'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { AgentBuddy, FrontBuddy } from '@rerun/ui/iso-grid'
 
 import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { BARE_PARAM, bareSideOf, PORTRAIT_SIZE, portraitOfSlug } from '@/lib/og/coworker-portrait'
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
 }
 
 const ORB_COLOR = '#4d34f7'
-// A phone shows the portrait at some 40 points: the buddy drawn for that size, whose face is larger, then
-// scaled up to fill the capture.
-const BUDDY_SIZE = 36
-const BUDDY_SCALE = (PORTRAIT_SIZE * 0.78) / BUDDY_SIZE
+// The face of the coworker lists, as large as the circle holds with its corners and its fur.
+const FACE_SIZE = 88
 const ORB_SIZE = PORTRAIT_SIZE * 0.66
-// Alone, it fills the capture: there is no circle to fit in.
-const BARE_BUDDY_SCALE = PORTRAIT_SIZE / BUDDY_SIZE
+// Alone, it fills the capture: there is no circle to fit in. An email shows it small: the buddy drawn for
+// that size, whose face is larger, then scaled up.
+const BARE_BUDDY_SIZE = 36
+const BARE_BUDDY_SCALE = PORTRAIT_SIZE / BARE_BUDDY_SIZE
 const BARE_ORB_SIZE = PORTRAIT_SIZE * 0.84
 
 // The portrait is one picture for both themes: the body keeps its light one's tone whatever the page's.
@@ -48,10 +48,12 @@ export default async function CoworkerPortraitPage({ params, searchParams }: { p
             <style>{`nextjs-portal{display:none}${bare ? 'html,body{background:transparent!important}' : ''}`}</style>
             {portrait.kind === 'foreman' ? (
                 <Orb size={bare ? BARE_ORB_SIZE : ORB_SIZE} paused facing={bare ?? undefined} />
-            ) : (
-                <div style={{ transform: `scale(${bare ? BARE_BUDDY_SCALE : BUDDY_SCALE})` }}>
-                    <AgentBuddy agentId="portrait" look={portrait.look} size={BUDDY_SIZE} animated={false} facing={bare ?? undefined} />
+            ) : bare ? (
+                <div style={{ transform: `scale(${BARE_BUDDY_SCALE})` }}>
+                    <AgentBuddy agentId="portrait" look={portrait.look} size={BARE_BUDDY_SIZE} animated={false} facing={bare} />
                 </div>
+            ) : (
+                <FrontBuddy agentId="portrait" look={portrait.look} size={FACE_SIZE} framing="block" alive={false} />
             )}
             <OgReadyMarker />
         </main>
