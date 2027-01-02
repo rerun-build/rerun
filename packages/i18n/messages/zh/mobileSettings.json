@@ -429,6 +429,13 @@
                 "userRead": "读取个人资料"
             }
         },
+        "mail": {
+            "title": "谁可以发消息",
+            "all": "所有同事",
+            "mixed": "混合",
+            "setAllTitle": "{count, plural, other {将 # 位同事设为{level}？}}",
+            "setAll": "应用"
+        },
         "mailOff": "此工作区不接收邮件。",
         "unreached": "其邮箱地址已关闭",
         "machineOff": "机器无响应",

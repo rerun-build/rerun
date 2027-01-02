@@ -429,6 +429,13 @@
                 "userRead": "Citire profil"
             }
         },
+        "mail": {
+            "title": "Cine poate scrie",
+            "all": "Toți coworkerii",
+            "mixed": "Mixt",
+            "setAllTitle": "{count, plural, one {# coworker: {level}?} few {# coworkeri: {level}?} other {# de coworkeri: {level}?}}",
+            "setAll": "Aplică"
+        },
         "mailOff": "Acest spațiu de lucru nu primește e-mailuri.",
         "unreached": "Adresa de e-mail este dezactivată",
         "machineOff": "Mașina nu răspunde",

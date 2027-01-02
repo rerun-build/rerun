@@ -429,6 +429,13 @@
                 "userRead": "Přečtení profilu"
             }
         },
+        "mail": {
+            "title": "Kdo může psát",
+            "all": "Všichni kolegové",
+            "mixed": "Různé",
+            "setAllTitle": "{count, plural, one {# kolega: {level}?} few {# kolegové: {level}?} many {# kolegy: {level}?} other {# kolegů: {level}?}}",
+            "setAll": "Použít"
+        },
         "mailOff": "Prostor nepřijímá žádné e-maily.",
         "unreached": "Jeho e-mailová adresa je vypnutá",
         "machineOff": "Stroj neodpovídá",

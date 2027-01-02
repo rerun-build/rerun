@@ -1,4 +1,4 @@
-import type { AddonEventKey, AddonSummary } from '@rerun/contracts'
+import type { AddonEventKey, AddonSummary, CoworkerMailLevel } from '@rerun/contracts'
 
 export type AddOnCoworker = AddonSummary['coworkers'][number]
 export type AddOnMember = AddonSummary['team'][number]
@@ -20,6 +20,18 @@ export function mergeAddOns(hub: readonly AddonSummary[], machine: readonly Addo
 export function withEvent(addOn: AddonSummary, coworker: AddOnCoworker, event: AddonEventKey, on: boolean): AddonSummary {
     const others = coworker.events.filter(key => key !== event)
     return { ...addOn, coworkers: addOn.coworkers.map(row => (sameRow(row, coworker) ? { ...row, events: on ? [...others, event] : others } : row)) }
+}
+
+// A level wakes the coworker or not: both move together.
+export function withMailLevel(addOn: AddonSummary, ids: readonly string[], level: CoworkerMailLevel): AddonSummary {
+    const events: AddonEventKey[] = level === 'off' ? [] : ['mail']
+    return { ...addOn, coworkers: addOn.coworkers.map(row => (ids.includes(row.id) ? { ...row, events, mailLevel: level } : row)) }
+}
+
+// The level these coworkers are all on, null when they differ.
+export function sharedMailLevel(coworkers: readonly AddOnCoworker[]): CoworkerMailLevel | null {
+    const [first, ...others] = coworkers
+    return first?.mailLevel && others.every(row => row.mailLevel === first.mailLevel) ? first.mailLevel : null
 }
 
 // A coworker who joins wakes on nothing yet: each event is switched on for it.

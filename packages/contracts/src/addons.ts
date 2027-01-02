@@ -72,8 +72,9 @@ export const addonSummarySchema = z.object({
     // Every coworker of the workspace has it, without being given an account.
     everyCoworker: z.boolean(),
     // Those using it, once per account they hold. `detail` is the coworker's own address; `unreached` says
-    // it is switched off, so a meeting invitation never comes.
-    coworkers: z.array(addonTeamMemberSchema.extend({ accountId: z.string().nullable(), detail: z.string().nullable(), events: z.array(addonEventKeySchema), unreached: z.boolean() })),
+    // it is switched off, so a meeting invitation never comes. `mailLevel` is on Email only, and left out by a
+    // hub older than the field.
+    coworkers: z.array(addonTeamMemberSchema.extend({ accountId: z.string().nullable(), detail: z.string().nullable(), events: z.array(addonEventKeySchema), unreached: z.boolean(), mailLevel: coworkerMailLevelSchema.nullable().optional() })),
     // The coworkers an account may be given to, or that may be put in Teams. Empty where that is not how it works.
     team: z.array(addonTeamMemberSchema),
     // Email only: whether the workspace receives any mail.

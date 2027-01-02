@@ -429,6 +429,13 @@
                 "userRead": "Baca profil"
             }
         },
+        "mail": {
+            "title": "Siapa yang bisa menulis",
+            "all": "Semua coworker",
+            "mixed": "Campuran",
+            "setAllTitle": "{count, plural, other {Ubah # coworker ke {level}?}}",
+            "setAll": "Terapkan"
+        },
         "mailOff": "Workspace ini tidak menerima email.",
         "unreached": "Alamat emailnya nonaktif",
         "machineOff": "Mesin tidak merespons",

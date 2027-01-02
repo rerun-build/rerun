@@ -102,7 +102,7 @@ describe('one add-on', () => {
         await waitFor(() => expect(isSwitchOn(screen.getByTestId('wake-nora-dm'))).toBe(true))
     })
 
-    it('puts one switch beside each address, greyed for a coworker the caller may not change, and opens what a mail may do', async () => {
+    it('keeps one switch beside each address on a hub that does not send the levels, greyed for a coworker the caller may not change, and opens what a mail may do', async () => {
         await render(<AddOnScreen slug="email" />)
         expect(await screen.findByText('nora@rerun.email')).toBeTruthy()
         expect(isSwitchDisabled(screen.getByTestId('wake-nora'))).toBe(false)

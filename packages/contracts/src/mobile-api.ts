@@ -1,6 +1,5 @@
 import { z } from 'zod'
 
-import { addonsAnswerSchema, addonsQuerySchema, setAddonCoworkerSchema, setAddonEventsSchema } from './addons.js'
 import { featureRequestSendSchema } from './chat-hitl-feature.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
@@ -68,6 +67,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
+import { addonEndpoints } from './mobile-api-addons.js'
 import { coworkerListEndpoints } from './mobile-api-coworkers.js'
 import { threadSheetEndpoints } from './mobile-api-threads.js'
 import { workspaceVaultEndpoints } from './mobile-api-vault.js'
@@ -400,11 +400,7 @@ export const mobileApi = {
     listVaultAccounts: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/vault', response: coworkerVaultAccountsSchema }),
     lendVaultAccount: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/vault', body: attachVaultAccountInputSchema, response: 'none' }),
     ...workspaceVaultEndpoints,
-    // Settings › Add-ons: the seven of them, who uses each and what wakes them. The accounts themselves are
-    // connected through the paid apps below and the Vault. The Chief of Staff's id is `foreman`.
-    getAddons: hubEndpoint({ method: 'GET', path: '/api/v1/addons', query: addonsQuerySchema, response: addonsAnswerSchema }),
-    setAddonCoworker: hubEndpoint({ method: 'PUT', path: '/api/v1/addons/{addon}/coworkers/{id}', body: setAddonCoworkerSchema, response: 'none', errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
-    setAddonEvents: hubEndpoint({ method: 'PUT', path: '/api/v1/addons/{addon}/coworkers/{id}/events', body: setAddonEventsSchema, response: 'none', errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
+    ...addonEndpoints,
     // The paid apps (LinkedIn Pro, WhatsApp Pro, Slack, Telegram): the workspace's accounts and
     // what it may connect next, a sign-in and its steps, who answers on a WhatsApp number, the customer's
     // Slack or Microsoft 365, a coworker's Telegram bot, and the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).

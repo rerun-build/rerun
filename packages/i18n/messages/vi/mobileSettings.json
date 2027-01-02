@@ -429,6 +429,13 @@
                 "userRead": "Đọc hồ sơ"
             }
         },
+        "mail": {
+            "title": "Ai được nhắn",
+            "all": "Mọi coworker",
+            "mixed": "Khác nhau",
+            "setAllTitle": "{count, plural, other {Chuyển # coworker sang {level}?}}",
+            "setAll": "Áp dụng"
+        },
         "mailOff": "Workspace này không nhận email.",
         "unreached": "Địa chỉ email đang tắt",
         "machineOff": "Máy không phản hồi",

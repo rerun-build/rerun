@@ -429,6 +429,13 @@
                 "userRead": "讀取個人檔案"
             }
         },
+        "mail": {
+            "title": "誰可以傳訊息",
+            "all": "所有同事",
+            "mixed": "混合",
+            "setAllTitle": "{count, plural, other {將 # 位同事設為{level}？}}",
+            "setAll": "套用"
+        },
         "mailOff": "此工作區不接收郵件。",
         "unreached": "其信箱地址已關閉",
         "machineOff": "機器沒有回應",

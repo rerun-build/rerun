@@ -429,6 +429,13 @@
                 "userRead": "Odczyt profilu"
             }
         },
+        "mail": {
+            "title": "Kto może pisać",
+            "all": "Wszyscy coworkerzy",
+            "mixed": "Różne",
+            "setAllTitle": "{count, plural, one {# coworker: {level}?} few {# coworkerzy: {level}?} many {# coworkerów: {level}?} other {# coworkera: {level}?}}",
+            "setAll": "Zastosuj"
+        },
         "mailOff": "Ten workspace nie odbiera e-maili.",
         "unreached": "Adres e-mail wyłączony",
         "machineOff": "Maszyna nie odpowiada",

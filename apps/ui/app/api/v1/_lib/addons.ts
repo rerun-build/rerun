@@ -1,8 +1,8 @@
-import { ADDON_EVENTS, addonSlugSchema, FOREMAN_AGENT_ID, isLentAddon, type AddonSlug, type AddonSummary, type SetAddonCoworkerInput, type SetAddonEventsInput } from '@rerun/contracts'
+import { ADDON_EVENTS, addonSlugSchema, FOREMAN_AGENT_ID, isLentAddon, type AddonSlug, type AddonSummary, type SetAddonCoworkerInput, type SetAddonEventsInput, type SetAddonMailLevelsInput } from '@rerun/contracts'
 
 import { ApiError } from '@/app/api/v1/_lib/api-route'
 import { agentRef } from '@/app/api/v1/_lib/paid-app'
-import type { AddonView } from '@/components/addons/addon'
+import { mailLevelOf, type AddonView } from '@/components/addons/addon'
 import type { AddonSave } from '@/lib/addons/saves'
 import { refusal } from '@/lib/i18n/action-error'
 
@@ -30,7 +30,7 @@ export function addonSummary({ slug, connected, machine, accounts, everyCoworker
         machine: machine ?? null,
         accounts: accounts.map(({ id, name, status }) => ({ id, name, status })),
         everyCoworker: !!everyCoworker,
-        coworkers: coworkers.map(({ id, name, locked, accountId, detail, events, unreached }) => ({ id, name, locked: !!locked, accountId: accountId ?? null, detail: detail ?? null, events, unreached: !!unreached })),
+        coworkers: coworkers.map(({ id, name, locked, accountId, detail, events, unreached, mail }) => ({ id, name, locked: !!locked, accountId: accountId ?? null, detail: detail ?? null, events, unreached: !!unreached, mailLevel: slug === 'email' ? mailLevelOf({ events, mail }) : null })),
         team: joinable(slug, team).map(({ id, name, locked }) => ({ id, name, locked: !!locked })),
         receivesMail: rules.receivesMail ?? null,
         cost: cost && { kind: cost.kind, rates: cost.kind === 'credits' ? cost.rates : [] },
@@ -52,3 +52,5 @@ export function eventsSave({ addon, id }: CoworkerPath, { accountId, events: ask
     if (slug === 'x' || !accountId) throw notFound()
     return { kind: 'events', addon: slug, coworkerId, accountId, events }
 }
+
+export const mailLevelsSave = ({ levels }: SetAddonMailLevelsInput): AddonSave => ({ kind: 'mailLevels', levels: levels.map(({ coworkerId, level }) => ({ coworkerId: agentRef(coworkerId), level })) })

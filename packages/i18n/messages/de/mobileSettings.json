@@ -429,6 +429,13 @@
                 "userRead": "Profil lesen"
             }
         },
+        "mail": {
+            "title": "Wer schreiben darf",
+            "all": "Alle Coworker",
+            "mixed": "Gemischt",
+            "setAllTitle": "{count, plural, one {# Coworker auf {level} setzen?} other {# Coworker auf {level} setzen?}}",
+            "setAll": "Anwenden"
+        },
         "mailOff": "Dieser Workspace empfängt keine E-Mails.",
         "unreached": "Die E-Mail-Adresse ist aus",
         "machineOff": "Die Maschine antwortet nicht",
