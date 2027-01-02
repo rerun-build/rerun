@@ -1162,6 +1162,7 @@
             "roleDeleted": "Deleted the role {target}",
             "boxAccessChanged": "Changed the Boxes {target} can reach",
             "boxVisibilityChanged": "Changed who can open the Box {target}",
+            "terminalOpened": "Opened a terminal on {target}",
             "actionApproved": "Approved {target}",
             "actionDenied": "Denied {target}",
             "pagePublished": "Published {target}",

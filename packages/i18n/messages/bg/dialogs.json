@@ -1080,6 +1080,7 @@
             "roleDeleted": "Изтри ролята {target}",
             "boxAccessChanged": "Промени до кои Boxes има достъп {target}",
             "boxVisibilityChanged": "Промени кой може да отваря Box {target}",
+            "terminalOpened": "Отвори терминал на {target}",
             "actionApproved": "Одобри {target}",
             "actionDenied": "Отказа {target}",
             "pagePublished": "Публикува {target}",

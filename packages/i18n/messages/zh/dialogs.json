@@ -1080,6 +1080,7 @@
             "roleDeleted": "删除了角色 {target}",
             "boxAccessChanged": "更改了 {target} 可访问的 Boxes",
             "boxVisibilityChanged": "更改了谁可以打开 Box {target}",
+            "terminalOpened": "在 {target} 上打开了终端",
             "actionApproved": "批准了 {target}",
             "actionDenied": "拒绝了 {target}",
             "pagePublished": "发布了 {target}",

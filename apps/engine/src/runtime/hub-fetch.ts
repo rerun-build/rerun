@@ -10,6 +10,7 @@ export const HUB_ROUTES = {
     engineDataKey: '/api/engines/data-key',
     engineMcpRefresh: '/api/engines/mcp-refresh',
     enginePerson: '/api/engines/person',
+    engineTerminal: '/api/engines/terminal',
     checkinBrief: '/api/foreman/checkin-brief',
     checkinTriage: '/api/foreman/triage',
     paidData: '/api/paid-data',

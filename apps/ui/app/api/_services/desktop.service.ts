@@ -21,19 +21,20 @@ export class DesktopUnavailableError extends AppError {
 
 export type WorkspaceDesktop = { conn: EngineConnection; socketBase: string }
 
-async function socketBaseOf(conn: EngineConnection, hostId: string | null, boxIndex: number | null): Promise<string> {
-    const url = await engineSocketUrl(conn, hostId, boxIndex, DESKTOP_WS_PATH)
-    if (!url) throw new DesktopUnavailableError('desktopNotHereYet')
-    return url
-}
-
-export async function resolveWorkspaceDesktop(workspaceId: number): Promise<WorkspaceDesktop> {
+// The address every socket a person opens on the machine shares (a screen, a terminal): the one its host relays.
+export async function workspaceSocket(workspaceId: number, refusals: { supports?: (conn: EngineConnection) => Promise<boolean>; needsUpdate: ErrorCode; notHereYet: ErrorCode }): Promise<WorkspaceDesktop> {
     const supabase = createServiceRoleClient()
     const { data } = await selectMaybeSingle(supabase, 'engine_pool', DESKTOP_ENGINE_COLUMNS, { claimed_by_workspace_id: workspaceId })
     if (!data?.engine_host) throw new NoEngineError()
     const conn = { baseUrl: buildBaseUrl(data.engine_host), apiKey: data.engine_api_key }
-    if (!(await supportsDesktop(conn))) throw new DesktopUnavailableError('desktopNeedsUpdate')
-    return { conn, socketBase: await socketBaseOf(conn, data.host_id, data.box_index) }
+    if (refusals.supports && !(await refusals.supports(conn))) throw new DesktopUnavailableError(refusals.needsUpdate)
+    const socketBase = await engineSocketUrl(conn, data.host_id, data.box_index, DESKTOP_WS_PATH)
+    if (!socketBase) throw new DesktopUnavailableError(refusals.notHereYet)
+    return { conn, socketBase }
+}
+
+export async function resolveWorkspaceDesktop(workspaceId: number): Promise<WorkspaceDesktop> {
+    return workspaceSocket(workspaceId, { supports: supportsDesktop, needsUpdate: 'desktopNeedsUpdate', notHereYet: 'desktopNotHereYet' })
 }
 
 // Every agent of a machine answers on the same address: the ticket is what picks the screen.

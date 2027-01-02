@@ -1080,6 +1080,7 @@
             "roleDeleted": "Função {target} excluída",
             "boxAccessChanged": "Mudou as Boxes que {target} pode acessar",
             "boxVisibilityChanged": "Mudou quem pode abrir a Box {target}",
+            "terminalOpened": "Abriu um terminal em {target}",
             "actionApproved": "Aprovou {target}",
             "actionDenied": "Negou {target}",
             "pagePublished": "Publicou {target}",

@@ -29,6 +29,7 @@ export {
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,
+    supportsTerminal,
     supportsTaughtTasks,
     supportsTaskRoutines,
     supportsFolderZip,

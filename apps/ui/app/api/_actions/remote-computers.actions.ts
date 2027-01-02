@@ -4,12 +4,11 @@ import { remoteAdminChangeSchema, remoteComputerRuleSchema, remoteComputerSettin
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, removeMcpLaunch, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobs, linkComputer, readComputerJob, removeMcpLaunch, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
-import { assertComputersFor, changeComputerAdmin, computerAdminByHandle, managedComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
-import { EngineRequestError } from '@/lib/engine/client'
-import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import { assertComputersFor, changeComputerAdmin, computerAdminByHandle, computersPanel, managedComputer, mentionComputerItems } from '@/app/api/_services/remote-computer-items.service'
+import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 
 async function computersContext(): Promise<WorkspaceContext> {
     const ctx = await requireWorkspaceContext()
@@ -20,7 +19,7 @@ async function computersContext(): Promise<WorkspaceContext> {
 export async function listComputersAction(): Promise<({ ok: true } & ComputersList) | ActionFailure> {
     try {
         const ctx = await computersContext()
-        return { ok: true, ...(await workspaceComputerItems(ctx)) }
+        return { ok: true, ...(await computersPanel(ctx)) }
     } catch (err) {
         return failureOf(err)
     }
@@ -156,9 +155,8 @@ export async function computerJobsAction(computerId: string): Promise<{ ok: true
 export async function computerJobAction(handle: string, jobId: string): Promise<{ ok: true; logs: RemoteJobLogs | null; gone?: boolean } | ActionFailure> {
     try {
         const ctx = await computersContext()
-        return { ok: true, logs: await computerJobLogs(ctx.workspace.id, handle, jobId) }
+        return { ok: true, ...(await readComputerJob(ctx.workspace.id, handle, jobId)) }
     } catch (err) {
-        if ((err instanceof AppError && err.code === 'computerNotFound') || (err instanceof EngineRequestError && err.status === 404)) return { ok: true, logs: null, gone: true }
         return failureOf(err)
     }
 }

@@ -1080,6 +1080,7 @@
             "roleDeleted": "역할 삭제: {target}",
             "boxAccessChanged": "접근 가능한 Boxes 변경 (대상: {target})",
             "boxVisibilityChanged": "Box 열람 권한 변경 (대상: {target})",
+            "terminalOpened": "터미널 열기 (대상: {target})",
             "actionApproved": "{target} 승인",
             "actionDenied": "{target} 거부",
             "pagePublished": "{target} 게시",

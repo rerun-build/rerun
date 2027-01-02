@@ -1080,6 +1080,7 @@
             "roleDeleted": "A șters rolul {target}",
             "boxAccessChanged": "A schimbat Boxes la care are acces {target}",
             "boxVisibilityChanged": "A schimbat cine poate deschide Box-ul {target}",
+            "terminalOpened": "A deschis un terminal pe {target}",
             "actionApproved": "A aprobat {target}",
             "actionDenied": "A respins {target}",
             "pagePublished": "A publicat {target}",

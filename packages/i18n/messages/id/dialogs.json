@@ -1080,6 +1080,7 @@
             "roleDeleted": "Menghapus peran {target}",
             "boxAccessChanged": "Mengubah akses Boxes {target}",
             "boxVisibilityChanged": "Mengubah siapa yang bisa membuka Box {target}",
+            "terminalOpened": "Membuka terminal di {target}",
             "actionApproved": "Menyetujui {target}",
             "actionDenied": "Menolak {target}",
             "pagePublished": "Menerbitkan {target}",

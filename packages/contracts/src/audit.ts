@@ -13,6 +13,7 @@ export const AUDIT_ACTIONS = {
     roleDeleted: 'access',
     boxAccessChanged: 'access',
     boxVisibilityChanged: 'access',
+    terminalOpened: 'access',
     actionApproved: 'approval',
     actionDenied: 'approval',
     pagePublished: 'publish',

@@ -1080,6 +1080,7 @@
             "roleDeleted": "Видалено роль {target}",
             "boxAccessChanged": "Змінили, до яких Boxes має доступ {target}",
             "boxVisibilityChanged": "Змінили, хто може відкрити Box {target}",
+            "terminalOpened": "Відкрили термінал на {target}",
             "actionApproved": "Погодили: {target}",
             "actionDenied": "Відхилили: {target}",
             "pagePublished": "Опублікували: {target}",

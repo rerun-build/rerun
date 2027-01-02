@@ -1080,6 +1080,7 @@
             "roleDeleted": "Избришана улога {target}",
             "boxAccessChanged": "Променет пристап до Boxes за {target}",
             "boxVisibilityChanged": "Променето кој може да го отвори Box {target}",
+            "terminalOpened": "Отворен терминал на {target}",
             "actionApproved": "Одобрено: {target}",
             "actionDenied": "Одбиено: {target}",
             "pagePublished": "Објавено: {target}",
