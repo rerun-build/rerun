@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Sesli okunuyor",
         "stop": "Durdur"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {<computer></computer> üzerinde Yönetici komutları gerekiyor} other {{coworker}, <computer></computer> üzerinde Yönetici komutlarına ihtiyaç duyuyor}}",
+        "note": "Parola bilgisayarda kalır. Bilgisayarlar bölümünden istediğiniz zaman kapatabilirsiniz.",
+        "notNow": "Şimdi değil",
+        "tonight": "Bu akşama kadar izin ver",
+        "more": "Başka bir süre için izin ver",
+        "ownerOnly": "{owner, select, none {Bu bilgisayarı bağlayan kişi bekleniyor} other {Bu bilgisayarı bağlayan {owner} bekleniyor}}",
+        "needsPassword": "Bir kez, o bilgisayarda, “Hesabım”, “Bu bilgisayar”, “Yönetici komutları” bölümünde: parolasını kaydedin ve “Diğer cihazlarımdan açma” seçeneğini etkinleştirin",
+        "refused": "Bilgisayar bunu kabul etmedi. Bir coworker ekranını kullanıyorsa işi bitince tekrar deneyin.",
+        "noAnswer": "Bilgisayar henüz yanıt vermedi. Yeniden çevrimiçi olunca Yönetici komutları açılır.",
+        "allowed": "{coworker, select, none {Yönetici komutları açık} other {Yönetici komutları açık. {coworker} devam ediyor.}}",
+        "declined": "Yönetici komutları kapalı kalıyor"
     }
 }

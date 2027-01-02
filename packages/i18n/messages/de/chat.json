@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Wird vorgelesen",
         "stop": "Stopp"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Admin-Befehle auf <computer></computer> nötig} other {{coworker} braucht Admin-Befehle auf <computer></computer>}}",
+        "note": "Das Passwort bleibt auf dem Computer. Jederzeit unter „Computer“ ausschaltbar.",
+        "notNow": "Nicht jetzt",
+        "tonight": "Bis heute Abend erlauben",
+        "more": "Für eine andere Dauer erlauben",
+        "ownerOnly": "{owner, select, none {Warten auf die Person, die diesen Computer verknüpft hat} other {Warten auf {owner}, von dort wurde dieser Computer verknüpft}}",
+        "needsPassword": "Einmalig auf diesem Computer unter „Mein Konto“, „Dieser Computer“, „Admin-Befehle“: Speichere sein Passwort und aktiviere „Von anderen Geräten aktivieren“",
+        "refused": "Der Computer hat es nicht übernommen. Falls ein Coworker seinen Bildschirm nutzt, versuche es erneut, sobald er fertig ist.",
+        "noAnswer": "Der Computer hat noch nicht geantwortet. Admin-Befehle werden aktiviert, sobald er wieder online ist.",
+        "allowed": "{coworker, select, none {Admin-Befehle sind eingeschaltet} other {Admin-Befehle sind eingeschaltet. {coworker} macht weiter.}}",
+        "declined": "Admin-Befehle bleiben ausgeschaltet"
     }
 }

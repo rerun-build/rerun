@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Czytanie na głos",
         "stop": "Zatrzymaj"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Potrzebne Polecenia administratora na <computer></computer>} other {{coworker} potrzebuje Poleceń administratora na <computer></computer>}}",
+        "note": "Hasło zostaje na komputerze. Wyłączysz to w każdej chwili w sekcji Komputery.",
+        "notNow": "Nie teraz",
+        "tonight": "Zezwól do wieczora",
+        "more": "Zezwól na inny czas",
+        "ownerOnly": "{owner, select, none {Czekamy na osobę, która połączyła ten komputer} other {Czekamy na: {owner} (osoba, która połączyła ten komputer)}}",
+        "needsPassword": "Jednorazowo, na tym komputerze, w „Moje konto”, „Ten komputer”, „Polecenia administratora”: zapisz jego hasło i włącz „Włączaj z innych moich urządzeń”",
+        "refused": "Komputer tego nie przyjął. Jeśli coworker używa jego ekranu, spróbuj ponownie, gdy skończy.",
+        "noAnswer": "Komputer jeszcze nie odpowiedział. Polecenia administratora włączą się, gdy wróci online.",
+        "allowed": "{coworker, select, none {Polecenia administratora są włączone} other {Polecenia administratora są włączone. {coworker} wraca do pracy.}}",
+        "declined": "Bez Poleceń administratora"
     }
 }

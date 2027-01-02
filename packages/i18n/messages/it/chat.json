@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Lettura ad alta voce",
         "stop": "Stop"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Servono i Comandi admin su <computer></computer>} other {{coworker} ha bisogno dei Comandi admin su <computer></computer>}}",
+        "note": "La password resta sul computer. Puoi disattivarli quando vuoi in Computer.",
+        "notNow": "Non ora",
+        "tonight": "Consenti fino a stasera",
+        "more": "Consenti per un’altra durata",
+        "ownerOnly": "{owner, select, none {In attesa della persona che ha collegato questo computer} other {In attesa di {owner}, che ha collegato questo computer}}",
+        "needsPassword": "Una sola volta, su quel computer, in Il mio account, Questo computer, Comandi admin: salva la sua password e attiva «Attiva dagli altri miei dispositivi»",
+        "refused": "Il computer non l’ha accettato. Se un coworker sta usando il suo schermo, riprova quando ha finito.",
+        "noAnswer": "Il computer non ha ancora risposto. I Comandi admin si attivano quando torna online.",
+        "allowed": "{coworker, select, none {I Comandi admin sono attivi} other {I Comandi admin sono attivi. {coworker} riprende.}}",
+        "declined": "I Comandi admin restano disattivati"
     }
 }

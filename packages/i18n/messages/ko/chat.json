@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "소리 내어 읽는 중",
         "stop": "중지"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {<computer></computer>에서 관리자 명령이 필요해요} other {동료 {coworker}에게 <computer></computer>의 관리자 명령이 필요해요}}",
+        "note": "비밀번호는 컴퓨터에만 남아요. ‘컴퓨터’에서 언제든 끌 수 있어요.",
+        "notNow": "나중에",
+        "tonight": "오늘 밤까지 허용",
+        "more": "다른 기간으로 허용",
+        "ownerOnly": "{owner, select, none {이 컴퓨터를 연결한 사람을 기다리는 중} other {이 컴퓨터를 연결한 {owner}님을 기다리는 중}}",
+        "needsPassword": "그 컴퓨터에서 한 번만, ‘내 계정’ > ‘이 컴퓨터’ > ‘관리자 명령’에서 비밀번호를 저장하고 ‘내 다른 기기에서 켜기’를 켜세요",
+        "refused": "컴퓨터가 받아들이지 않았어요. 동료가 화면을 사용 중이라면 끝난 뒤 다시 시도하세요.",
+        "noAnswer": "컴퓨터가 아직 응답하지 않았어요. 다시 온라인이 되면 관리자 명령이 켜져요.",
+        "allowed": "{coworker, select, none {관리자 명령이 켜졌어요} other {관리자 명령이 켜졌어요. {coworker}, 이어서 진행해요.}}",
+        "declined": "관리자 명령은 꺼진 상태로 유지돼요"
     }
 }

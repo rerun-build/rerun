@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "読み上げ中",
         "stop": "停止"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {<computer></computer>で管理者コマンドが必要です} other {{coworker}が<computer></computer>で管理者コマンドを必要としています}}",
+        "note": "パスワードはコンピューターに保存されたままです。「コンピューター」でいつでもオフにできます。",
+        "notNow": "今はしない",
+        "tonight": "今夜まで許可",
+        "more": "別の期間で許可",
+        "ownerOnly": "{owner, select, none {このコンピューターを接続した人を待っています} other {このコンピューターを接続した{owner}を待っています}}",
+        "needsPassword": "そのコンピューターで一度だけ、「マイアカウント」の「このコンピューター」の「管理者コマンド」でパスワードを保存し、「ほかのデバイスからオンにする」をオンにしてください",
+        "refused": "コンピューターが受け付けませんでした。コワーカーが画面を使っている場合は、終わってからもう一度お試しください。",
+        "noAnswer": "コンピューターはまだ応答していません。オンラインに戻ると管理者コマンドがオンになります。",
+        "allowed": "{coworker, select, none {管理者コマンドはオンです} other {管理者コマンドはオンです。{coworker}が作業を再開します。}}",
+        "declined": "管理者コマンドはオフのままです"
     }
 }

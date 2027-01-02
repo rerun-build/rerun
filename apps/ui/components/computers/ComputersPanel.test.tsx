@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { DESKTOP_SHELL_API_VERSION, type DesktopRemoteComputerState } from '@rerun/contracts'
+import { DESKTOP_SHELL_API_VERSION, type ComputerAdmin, type DesktopRemoteComputerState, type RemoteAdminChange } from '@rerun/contracts'
+import { MotionGlobalConfig } from 'motion'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -15,6 +16,9 @@ vi.mock('next-intl', async () => {
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
 const removeScreenGrant = vi.hoisted(() => vi.fn<(computerId: string, grantId: string) => Promise<{ ok: true }>>())
 const removeMcpLaunch = vi.hoisted(() => vi.fn<(computerId: string, launchId: string) => Promise<{ ok: true }>>(async () => ({ ok: true })))
+const setComputerAdmin = vi.hoisted(() => vi.fn<(computerId: string, change: RemoteAdminChange) => Promise<unknown>>())
+const toast = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }))
+vi.mock('sonner', () => ({ toast }))
 const updateSettings = vi.fn<(id: string, patch: unknown) => Promise<{ ok: true }>>(async () => ({ ok: true }))
 vi.mock('@/app/api/_actions/remote-computers.actions', () => ({
     removeScreenGrantAction: (computerId: string, grantId: string) => removeScreenGrant(computerId, grantId),
@@ -23,6 +27,7 @@ vi.mock('@/app/api/_actions/remote-computers.actions', () => ({
     stopComputerJobAction: async () => ({ ok: true }),
     unlinkComputerAction: async () => ({ ok: true }),
     updateComputerSettingsAction: (id: string, patch: unknown) => updateSettings(id, patch),
+    setComputerAdminAction: (computerId: string, change: RemoteAdminChange) => setComputerAdmin(computerId, change),
     linkThisComputerAction: async () => ({ ok: false }),
 }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: { id: 7 } }) }))
@@ -37,6 +42,8 @@ vi.mock('@/hooks/useCoworkerOptions', () => ({
 vi.mock('@/components/notifications/settings/CoworkerRules', () => ({ CoworkerAvatar: () => null }))
 
 const { ComputersPanel } = await import('./ComputersPanel')
+
+MotionGlobalConfig.skipAnimations = true
 
 const SCREEN_OFF = 'Off. It can only be turned on from the Rerun app on this computer.'
 
@@ -264,5 +271,72 @@ describe('the modes of the coworkers on a computer', () => {
         await openDetail(MBP, [MBP])
         expect(container.textContent).toContain('Per coworker')
         expect(container.textContent).not.toContain('Always asks')
+    })
+})
+
+// RER-2121: Admin commands, lent from another device by the person who linked the computer.
+describe('the Admin commands of a computer', () => {
+    const OFF: ComputerAdmin = { on: false, until: null, mine: true, ready: true, pending: false, ownerName: 'Léa' }
+    const withAdmin = (admin: Partial<ComputerAdmin>, overrides: Partial<ComputerItem> = {}) => computer({ admin: { ...OFF, ...admin }, ...overrides })
+    const adminSwitch = () => container.querySelector<HTMLElement>('[data-testid="computer-admin-remote"]')
+    const inDialog = (label: string) => [...document.querySelectorAll<HTMLElement>('[role="dialog"] button, [role="dialog"] [role="radio"]')].find(element => element.textContent?.includes(label))
+
+    beforeEach(() => {
+        setComputerAdmin.mockReset()
+        toast.error.mockReset()
+    })
+
+    async function show(item: ComputerItem) {
+        await openDetail(item, [item])
+    }
+
+    it('turn on for the time picked, once the person said yes', async () => {
+        setComputerAdmin.mockResolvedValue({ ok: true, admin: { ...OFF, on: true, pending: true } })
+        await show(withAdmin({}))
+        await act(async () => adminSwitch()?.click())
+        expect(setComputerAdmin).not.toHaveBeenCalled()
+        expect(document.body.textContent).toContain('Each command still follows the approval mode of this computer.')
+        await act(async () => inDialog('No end date')?.click())
+        await act(async () => inDialog('Turn on')?.click())
+        expect(setComputerAdmin).toHaveBeenCalledWith(MBP.id, { on: true, until: null })
+        expect(toast.error).not.toHaveBeenCalled()
+    })
+
+    it('say when the computer did not take it', async () => {
+        setComputerAdmin.mockResolvedValue({ ok: true, admin: OFF })
+        await show(withAdmin({}))
+        await act(async () => adminSwitch()?.click())
+        await act(async () => inDialog('Turn on')?.click())
+        expect(toast.error).toHaveBeenCalledWith('MBP did not take it. If a coworker is using its screen, try again once it is done.')
+    })
+
+    it('turn off at once, even on a computer no longer ready', async () => {
+        setComputerAdmin.mockResolvedValue({ ok: true, admin: { ...OFF, ready: false } })
+        await show(withAdmin({ on: true, ready: false }))
+        await act(async () => adminSwitch()?.click())
+        expect(setComputerAdmin).toHaveBeenCalledWith(MBP.id, { on: false, until: null })
+    })
+
+    it('change nothing for anyone else, nor before the password is kept there', async () => {
+        await show(withAdmin({ mine: false }))
+        expect(container.textContent).toContain('Only Léa, who linked it, can change this')
+        await act(async () => adminSwitch()?.click())
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+        act(() => root.unmount())
+        root = createRoot(container)
+        await show(withAdmin({ ready: false }))
+        expect(container.textContent).toContain('Once, on MBP, in My account')
+        await act(async () => adminSwitch()?.click())
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+        expect(setComputerAdmin).not.toHaveBeenCalled()
+    })
+
+    it('warn of Full access, and stay out of sight where they cannot be steered', async () => {
+        await show(withAdmin({ on: true }, { settings: { ...MBP.settings!, mode: 'full' } }))
+        expect(container.textContent).toContain('Full access: sudo runs without asking')
+        act(() => root.unmount())
+        root = createRoot(container)
+        await show(MBP)
+        expect(adminSwitch()).toBeNull()
     })
 })

@@ -941,5 +941,18 @@
     "readAloud": {
         "reading": "Lecture à voix haute",
         "stop": "Arrêter"
+    },
+    "computerAdmin": {
+        "title": "{coworker, select, none {Commandes admin nécessaires sur <computer></computer>} other {{coworker} a besoin des commandes admin sur <computer></computer>}}",
+        "note": "Le mot de passe reste sur l’ordinateur. Désactivez à tout moment dans Ordinateurs.",
+        "notNow": "Plus tard",
+        "tonight": "Autoriser jusqu’à ce soir",
+        "more": "Autoriser pour une autre durée",
+        "ownerOnly": "{owner, select, none {En attente de la personne qui a relié cet ordinateur} other {En attente de {owner}, qui a relié cet ordinateur}}",
+        "needsPassword": "Une seule fois, sur cet ordinateur, dans « Mon compte », « Cet ordinateur », « Commandes admin » : enregistrez son mot de passe et activez « Activer depuis mes autres appareils »",
+        "refused": "L’ordinateur ne l’a pas pris en compte. Si un coworker utilise son écran, réessayez quand il aura terminé.",
+        "noAnswer": "L’ordinateur n’a pas encore répondu. Les commandes admin s’activeront quand il sera de nouveau en ligne.",
+        "allowed": "{coworker, select, none {Les commandes admin sont activées} other {Les commandes admin sont activées. {coworker} reprend.}}",
+        "declined": "Commandes admin désactivées"
     }
 }
