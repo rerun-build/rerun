@@ -5,7 +5,7 @@ import { useTranslations } from 'use-intl'
 
 import { AuthorAvatar } from '@/components/chat/AuthorAvatar'
 import { AppText } from '@/components/ui/AppText'
-import * as Haptics from '@/lib/haptics'
+import { decisionHaptic } from '@/lib/decision-haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
@@ -63,7 +63,7 @@ function ApprovalCard({ pending, onAnswer }: Pick<HitlWidgetProps, 'pending' | '
     const item = approvals[index]
 
     const decide = (decision: ApprovalDecision['decision'], note?: string) => {
-        Haptics.selectionAsync()
+        decisionHaptic(decision === 'approved')
         setDeclining(false)
         const next = decisions.map((current, at) => (at === index ? { ...item, decision, ...(note?.trim() ? { note: note.trim() } : {}) } : current))
         setDecisions(next)

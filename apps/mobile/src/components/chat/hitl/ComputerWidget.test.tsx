@@ -5,7 +5,8 @@ import { showActionSheet } from '@/components/ui/system-dialogs'
 
 import { ComputerWidget } from './ComputerWidget'
 
-jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
+const mockDecisionHaptic = jest.fn()
+jest.mock('@/lib/decision-haptics', () => ({ decisionHaptic: (approved: boolean) => mockDecisionHaptic(approved) }))
 jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/api/computers', () => ({ allowOnComputer: jest.fn().mockResolvedValue(undefined) }))
@@ -85,6 +86,7 @@ describe('ComputerWidget for the launch of an MCP server', () => {
         await waitFor(() => expect(answered.onAnswer).toHaveBeenCalled())
         expect(allowOnComputer).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'c1', { kind: 'mcp', ...launch })
         expect(answered.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*APPROVED\*\* — #abder-mbp\n\n/)
+        expect(mockDecisionHaptic.mock.calls).toEqual([[true]])
     })
 
     it('answers nothing when the computer could not keep the launch', async () => {
@@ -94,6 +96,7 @@ describe('ComputerWidget for the launch of an MCP server', () => {
         await fireEvent.press(screen.getByLabelText('Allow this launch'))
         await waitFor(() => expect(screen.getByText('Not saved on the computer. Try again.')).toBeTruthy())
         expect(answered.onAnswer).not.toHaveBeenCalled()
+        expect(mockDecisionHaptic).not.toHaveBeenCalled()
     })
 
     it('only says no when its launch cannot be read, never the card of the commands', async () => {

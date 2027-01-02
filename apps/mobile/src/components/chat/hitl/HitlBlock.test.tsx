@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react-native'
 
 import { HitlBlock } from './HitlBlock'
 
-jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
 jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('react-native-webview', () => ({ WebView: () => null }))

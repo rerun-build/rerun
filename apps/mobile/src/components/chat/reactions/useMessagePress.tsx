@@ -78,7 +78,11 @@ export function useMessagePress(options: Omit<MessageActionsOptions, 'onSelect'>
         </>
     )
 
-    const scope = useMemo(() => ({ memberId, onToggle: (message: UIMessage, emoji: string) => react?.(message, emoji), onShowAll: (message: UIMessage) => setShowing(message.id) }), [memberId, react])
+    const showAll = useStableCallback((message: UIMessage) => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+        setShowing(message.id)
+    })
+    const scope = useMemo(() => ({ memberId, onToggle: (message: UIMessage, emoji: string) => react?.(message, emoji), onShowAll: showAll }), [memberId, react, showAll])
 
     return { actions: acts, open, overlay, scope }
 }

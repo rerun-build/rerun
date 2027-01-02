@@ -9,6 +9,7 @@ import { AppText } from '@/components/ui/AppText'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { MenuItem, MenuSection, NativeMenu } from '@/components/ui/NativeMenu'
+import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
 
@@ -77,11 +78,16 @@ export function useBlockEditor({ blocks, onChange, pages }: BlockEditorProps): {
         focus(index)
     }
 
+    const removeDivider = (index: number) => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+        onChange(list.filter((_, at) => at !== index))
+    }
+
     const fieldsView = (
             <View style={{ gap: spacing.sm }}>
                 {list.map((block, index) =>
                     block.kind === 'divider' ? (
-                        <Pressable key={index} onLongPress={() => onChange(list.filter((_, at) => at !== index))} accessibilityLabel={t('divider')} style={{ paddingVertical: spacing.sm }}>
+                        <Pressable key={index} onLongPress={() => removeDivider(index)} accessibilityLabel={t('divider')} style={{ paddingVertical: spacing.sm }}>
                             <View style={{ height: 1, backgroundColor: theme.border }} />
                         </Pressable>
                     ) : (

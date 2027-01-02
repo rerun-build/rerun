@@ -8,6 +8,7 @@ import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { foremanNameValues, useForemanName } from '@/data/useForemanName'
+import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
@@ -59,12 +60,16 @@ function MemberGroup({ author, children }: { author: AuthorProfile | null; child
         const timer = setTimeout(() => setNamed(false), NAMED_FOR_MS)
         return () => clearTimeout(timer)
     }, [named])
+    const showName = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+        setNamed(true)
+    }
 
     return (
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
             <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>{children}</View>
             {author ? (
-                <Pressable onLongPress={() => setNamed(true)} delayLongPress={250} accessibilityRole="image" accessibilityLabel={t('sentBy', { name: author.name })}>
+                <Pressable onLongPress={showName} delayLongPress={250} accessibilityRole="image" accessibilityLabel={t('sentBy', { name: author.name })}>
                     {named && (
                         <Animated.View entering={FadeIn.duration(120)} exiting={FadeOut.duration(120)} pointerEvents="none" style={{ position: 'absolute', bottom: SIZE + 6, right: 0, width: 200, alignItems: 'flex-end' }}>
                             <View style={{ paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.sm, backgroundColor: theme.foreground }}>

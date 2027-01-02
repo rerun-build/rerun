@@ -7,7 +7,7 @@ import { allowOnComputer } from '@/api/computers'
 import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { showActionSheet } from '@/components/ui/system-dialogs'
-import * as Haptics from '@/lib/haptics'
+import { decisionHaptic } from '@/lib/decision-haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
@@ -43,7 +43,7 @@ function ScreenWidget({ pending, coworkerName, onAnswer }: HitlWidgetProps) {
     }
 
     const allow = async (duration: ScreenGrantDuration) => {
-        Haptics.selectionAsync()
+        decisionHaptic(true)
         if (duration === 'once' || !computerId || !window || !lasting || !caller) return answer('approved')
         setBusy(true)
         try {
@@ -93,7 +93,7 @@ function ScreenWidget({ pending, coworkerName, onAnswer }: HitlWidgetProps) {
             )}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'flex-end' }}>
                 <HitlAction label={t('computer.deny')} tone="destructive" disabled={busy} onPress={() => {
-                        Haptics.selectionAsync()
+                        decisionHaptic(false)
                         answer('declined')
                     }} />
                 {lasting && computerId && <HitlAction label={t('computer.screen.longer')} disabled={busy} onPress={chooseDuration} />}
@@ -121,7 +121,7 @@ function CommandsWidget({ pending, onAnswer }: HitlWidgetProps) {
     }
 
     const decide = async (decision: ComputerAccessDecision['decision'], keep = false) => {
-        Haptics.selectionAsync()
+        decisionHaptic(decision === 'approved')
         if (!keep || !always || !computerId || !caller) return answer({ computer: request.computer, decision })
         setBusy(true)
         try {

@@ -10,7 +10,8 @@ jest.mock('@/api/inbox', () => ({ fetchConversationDecision: (...args: unknown[]
 jest.mock('@/api/chat', () => ({ replyToConversation: (...args: unknown[]) => mockReply(...args) }))
 const mockCaller = { accessToken: 'token', workspaceId: 7 }
 jest.mock('@/auth/useCaller', () => ({ useCaller: () => mockCaller }))
-jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
+const mockDecisionHaptic = jest.fn()
+jest.mock('@/lib/decision-haptics', () => ({ decisionHaptic: (approved: boolean) => mockDecisionHaptic(approved) }))
 jest.mock('@/components/ui/GlassStatus', () => ({ GlassStatus: () => null }))
 
 const item = (patch: Partial<InboxItem>): InboxItem => ({ id: 'row-1', sessionId: 'conv-1', sessionIds: ['conv-1'], agentId: 'a1', agentName: 'Scout', status: 'awaiting_approval', title: 'Invoices', message: 'Send 12 emails?', updatedAt: '2026-12-22T09:00:00Z', count: 1, ...patch })
@@ -21,6 +22,7 @@ describe('the answers of a « Needs you » row', () => {
     beforeEach(() => {
         jest.useFakeTimers()
         onHold.mockReset()
+        mockDecisionHaptic.mockReset()
         mockFetchDecision.mockReset()
         mockReply.mockReset().mockResolvedValue({ runId: 'run-1' })
     })
@@ -35,6 +37,7 @@ describe('the answers of a « Needs you » row', () => {
         expect(mockReply).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, 'conv-1', { action: 'approve', toolCallId: 'call-1' })
         expect(onHold).toHaveBeenCalledWith(expect.objectContaining({ id: 'row-1' }), true)
         expect(await screen.findByText('Approved')).toBeTruthy()
+        expect(mockDecisionHaptic.mock.calls).toEqual([[true]])
         expect(onSettled).not.toHaveBeenCalled()
         await act(async () => jest.advanceTimersByTime(1400))
         expect(onSettled).toHaveBeenCalledTimes(1)
@@ -72,6 +75,7 @@ describe('the answers of a « Needs you » row', () => {
         await render(<InboxRowDecision item={item({})} onHold={onHold} onSettled={onSettled} />)
         await fireEvent.press(await screen.findByText('Decline'))
         expect(onSettled).toHaveBeenCalledTimes(1)
+        expect(mockDecisionHaptic.mock.calls).toEqual([[false]])
     })
 
     it('keeps its buttons and says so when the answer did not go', async () => {
@@ -81,6 +85,7 @@ describe('the answers of a « Needs you » row', () => {
         await fireEvent.press(await screen.findByText('Approve'))
         expect(await screen.findByText('Your answer did not go through. Try again.')).toBeTruthy()
         expect(screen.getByText('Approve')).toBeTruthy()
+        expect(mockDecisionHaptic).not.toHaveBeenCalled()
         expect(onHold).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'row-1' }), false)
     })
 
