@@ -4,6 +4,8 @@ import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { ThreadActivity } from '@rerun/contracts'
+
 import type { InboxItem } from '@/hooks/useInboxItems'
 import type { IsoAgent } from '@/lib/board/types'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
@@ -33,8 +35,8 @@ const WAITING = { id: 'session-1', agentId: 'a1', agentName: 'Scout', engineSess
 const glances = (items: InboxItem[]) => ({ itemsOf: () => items, onOpenItem: vi.fn(), onOpenChat: vi.fn() })
 const withGlances = (tile: ReactElement, items: InboxItem[]) => <CoworkerGlanceProvider value={glances(items)}>{tile}</CoworkerGlanceProvider>
 
-async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number; size?: 'compact' | 'large'; glances?: boolean; waiting?: InboxItem[] }) {
-    const tile = createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions, size: props.size })
+async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number; size?: 'compact' | 'large'; glances?: boolean; waiting?: InboxItem[]; activity?: ThreadActivity }) {
+    const tile = createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions, size: props.size, activity: props.activity })
     await act(async () => root.render(props.glances ? withGlances(tile, props.waiting ?? [WAITING]) : tile))
 }
 
@@ -62,6 +64,24 @@ afterEach(async () => {
 })
 
 describe('CoworkerTile', () => {
+    it('says what it does right now after its chip, in place of its conversation, then names it again', async () => {
+        const working = { agent: agent({ status: 'working' }), preview: preview({ status: 'working' }) }
+        await render({ ...working, activity: { act: 'writing', label: 'Writing' } })
+        expect(chip()?.textContent).toBe('Working')
+        expect(text()).toContain('Writing')
+        expect(text()).not.toContain('Q4 prospects')
+
+        await render(working)
+        expect(text()).toContain('Q4 prospects')
+        expect(text()).not.toContain('Writing')
+    })
+
+    it.each(['idle', 'waiting_human', 'error'] as const)('says nothing of what it did once it is %s', async status => {
+        await render({ agent: agent({ status }), preview: preview(), activity: { act: 'writing', label: 'Writing' } })
+        expect(text()).toContain('Q4 prospects')
+        expect(text()).not.toContain('Writing')
+    })
+
     it('shows the name, when it last spoke and its latest conversation', async () => {
         await render({ preview: preview() })
         expect(text()).toContain('Scout')

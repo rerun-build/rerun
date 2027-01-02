@@ -25,8 +25,8 @@ import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
 import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
-import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
+import { CoworkerActivities, LiveCoworkerTile } from '@/components/workspace-view/LiveCoworkerTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import { SidebarCreateMenu } from '@/components/workspace-view/SidebarCreateMenu'
 import { ShareTeamDialog } from '@/components/agent/share/team/ShareTeamDialog'
@@ -48,6 +48,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const TILE_SKELETONS = 4
@@ -76,6 +77,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const previewsLoaded = useCoworkerPreviewsStore(s => s.loaded)
     const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
+    const settingsOpen = useSettingsStore(s => s.open)
     const openNewAgent = useBuilderDialogsStore(s => s.openNewAgent)
     const openLibrary = useBuilderDialogsStore(s => s.openLibrary)
     const { needsMachineReason } = useWorkspaceAccess()
@@ -104,7 +106,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
         const newest = openFromNumber(agentId, unseenRuns, () => useBoardStore.getState().showAgentGeneral(agentId))
         onOpenCoworker(agentId, newest ? { sessionId: newest.session_id, title: newest.title } : undefined)
     }
-    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => openTile(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
+    const renderTile = (agent: IsoAgent) => <LiveCoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => openTile(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
     const [listElement, setListElement] = useState<HTMLElement | null>(null)
     const listFade = useScrollFade(listElement)
 
@@ -145,48 +147,50 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
             </div>
 
             <nav ref={setListElement} data-place="coworkers" aria-label={byConversation ? tConversations('label') : t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
-                {byConversation ? (
-                    <ConversationsList routines={routines} />
-                ) : (
-                    <div className="relative space-y-1 pb-2">
-                        <Glide className="bg-accent" />
-                        <ForemanTile />
-                        {!previewsLoaded ? (
-                            <TileSkeletons />
-                        ) : agents.length === 0 && sections.length <= 1 ? (
-                            <EmptyState
-                                icon={UsersIcon}
-                                title={t('empty')}
-                                action={
-                                    createCoworkers && (
-                                        <div className="flex flex-wrap justify-center gap-2">
-                                            <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
-                                                <Button size="sm" disabled={!!needsMachineReason} onClick={openNewAgent}>
-                                                    <CirclePlusIcon className="size-4" />
-                                                    {tBuilder('newCoworker')}
-                                                </Button>
-                                            </TooltipDisabledReason>
-                                            <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
-                                                <Button size="sm" variant="outline" disabled={!!needsMachineReason} onClick={() => openLibrary()}>
-                                                    <GridIcon className="size-4" />
-                                                    {tBuilder('template')}
-                                                </Button>
-                                            </TooltipDisabledReason>
-                                        </div>
-                                    )
-                                }
-                            />
-                        ) : (
-                            <SidebarBoxList
-                                sections={sections}
-                                collapsed={collapsed}
-                                onToggle={toggleBox}
-                                onDialog={(kind, boxId) => setBoxDialog({ kind, boxId })}
-                                renderTile={renderTile}
-                            />
-                        )}
-                    </div>
-                )}
+                <CoworkerActivities onScreen={!settingsOpen}>
+                    {byConversation ? (
+                        <ConversationsList routines={routines} />
+                    ) : (
+                        <div className="relative space-y-1 pb-2">
+                            <Glide className="bg-accent" />
+                            <ForemanTile />
+                            {!previewsLoaded ? (
+                                <TileSkeletons />
+                            ) : agents.length === 0 && sections.length <= 1 ? (
+                                <EmptyState
+                                    icon={UsersIcon}
+                                    title={t('empty')}
+                                    action={
+                                        createCoworkers && (
+                                            <div className="flex flex-wrap justify-center gap-2">
+                                                <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
+                                                    <Button size="sm" disabled={!!needsMachineReason} onClick={openNewAgent}>
+                                                        <CirclePlusIcon className="size-4" />
+                                                        {tBuilder('newCoworker')}
+                                                    </Button>
+                                                </TooltipDisabledReason>
+                                                <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
+                                                    <Button size="sm" variant="outline" disabled={!!needsMachineReason} onClick={() => openLibrary()}>
+                                                        <GridIcon className="size-4" />
+                                                        {tBuilder('template')}
+                                                    </Button>
+                                                </TooltipDisabledReason>
+                                            </div>
+                                        )
+                                    }
+                                />
+                            ) : (
+                                <SidebarBoxList
+                                    sections={sections}
+                                    collapsed={collapsed}
+                                    onToggle={toggleBox}
+                                    onDialog={(kind, boxId) => setBoxDialog({ kind, boxId })}
+                                    renderTile={renderTile}
+                                />
+                            )}
+                        </div>
+                    )}
+                </CoworkerActivities>
             </nav>
 
             <SidebarFoot />
