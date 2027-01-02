@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Pagamento",
-                "description": "La carta che addebitiamo e cosa compare sulle tue fatture."
+                "description": "Come paghi e cosa compare sulle tue fatture."
             },
             "card": {
                 "replaceTitle": "Sostituisci la carta",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Scade il {date}",
             "none": "Nessuna carta registrata"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Nessuna fattura dopo questo periodo",
                     "on": "Il {date}",
                     "onCard": "Il {date}, sulla {card}",
+                    "with": "Il {date}, con {method}",
                     "ends": "Il piano termina il {date}: non ti verrà addebitato altro.",
                     "totalMonth": "Totale al mese",
                     "totalYear": "Totale all'anno"
@@ -1029,7 +1029,7 @@
                 "add": "Aggiungi carta",
                 "noCard": "Ancora nessuna carta",
                 "change": "Cambia carta",
-                "declinedOn": "Rifiutata il {date}",
+                "declinedOn": "Pagamento rifiutato il {date}",
                 "billedTo": "Intestata a {name}"
             },
             "history": "Cronologia",
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Carta",
+            "card": "Metodo di pagamento",
             "replace": "Sostituisci",
             "add": "Aggiungi",
-            "everyCharge": "Ogni addebito va su questa carta.",
+            "everyCharge": "Ogni addebito va qui.",
             "onInvoices": "Sulle tue fatture",
             "edit": "Modifica",
             "company": "Azienda",

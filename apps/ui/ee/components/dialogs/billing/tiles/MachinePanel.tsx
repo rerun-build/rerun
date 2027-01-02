@@ -7,12 +7,11 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { INCLUDED_MACHINE_SIZE, addonPriceCents, machineDiskGib, machinePriceCents, type Currency } from '@/ee/lib/billing/plans'
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { cn } from '@/lib/utils'
 
 import { MachineSizeCards, StorageRow } from '../machine/MachinePicker'
 import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, type SummaryRow } from '../parts'
-import { CardBrand, cardExpiry, Note, Panel, TILE_FRAME } from './bits'
+import { CardBrand, CardText, Note, Panel, TILE_FRAME } from './bits'
 import { useMachineChange, type MachineChange, type MachineDraft } from './useMachineChange'
 import type { PanelProps } from './views'
 
@@ -106,13 +105,10 @@ function PaymentLine({ change, go }: { change: MachineChange; go: PanelProps['go
     const card = change.state.card
     return (
         <div className="flex flex-wrap items-center gap-3 py-1">
-            <CardBrand brand={card?.brand ?? null} />
+            <CardBrand card={card} />
             <div className="min-w-0 flex-1 basis-40">
                 {card ? (
-                    <>
-                        <p className="truncate text-sm font-medium">{tCard('number', { network: cardBrandName(card.brand), last4: card.last4 })}</p>
-                        <p className="text-xs text-muted-foreground">{tCard('expires', { date: cardExpiry(card) })}</p>
-                    </>
+                    <CardText card={card} />
                 ) : (
                     <>
                         <p className="text-sm font-medium">{tCard('none')}</p>

@@ -6,7 +6,7 @@ import type { ComponentType, ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
+import { savedCardName } from '@/ee/lib/billing/card-brand'
 import type { SavedCard } from '@/ee/services/billing'
 import { CreditCardIcon, InfoIcon, MinusIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -73,7 +73,8 @@ export function Stepper({ value, min, max, onChange, lessLabel, moreLabel, lessR
 }
 
 // A card's network as a small white card with its wordmark, the way payment forms show it.
-export function CardBrand({ brand, className }: { brand: string | null; className?: string }) {
+export function CardBrand({ card, className }: { card: SavedCard | null; className?: string }) {
+    const brand = card?.kind === 'link' ? 'link' : card?.brand
     return (
         <span aria-hidden className={cn('flex h-7 w-11 shrink-0 items-center justify-center rounded-md bg-white ring-1 ring-black/10', className)}>
             {brand === 'visa' ? (
@@ -85,6 +86,8 @@ export function CardBrand({ brand, className }: { brand: string | null; classNam
                 </span>
             ) : brand === 'amex' ? (
                 <span className="rounded-sm bg-[#006fcf] px-1 text-[9px] font-black tracking-tight text-white">AMEX</span>
+            ) : brand === 'link' ? (
+                <span className="text-[13px] font-bold tracking-tight text-[#00a355]">link</span>
             ) : (
                 <CreditCardIcon className="size-4 text-neutral-500" />
             )}
@@ -92,24 +95,29 @@ export function CardBrand({ brand, className }: { brand: string | null; classNam
     )
 }
 
-export function cardExpiry(card: Pick<SavedCard, 'expMonth' | 'expYear'>): string {
+export function cardExpiry(card: { expMonth: number; expYear: number }): string {
     return `${String(card.expMonth).padStart(2, '0')}/${String(card.expYear).slice(-2)}`
+}
+
+// What is charged, and under it when the card expires, or the email Link knows. `alert` takes that line's place.
+export function CardText({ card, alert, className }: { card: SavedCard; alert?: string; className?: string }) {
+    const t = useTranslations('billing.tiles.card')
+    const detail = alert ?? (card.kind === 'link' ? card.email : t('expires', { date: cardExpiry(card) }))
+    return (
+        <>
+            <p className={cn('truncate text-sm font-medium', className)}>{savedCardName(card)}</p>
+            {detail && <p className={cn('text-xs', alert ? 'text-pretty text-destructive' : 'truncate text-muted-foreground')}>{detail}</p>}
+        </>
+    )
 }
 
 export function CardLine({ card, action, onAction }: { card: SavedCard | null; action?: string; onAction?: () => void }) {
     const t = useTranslations('billing.tiles.card')
     return (
         <div className={cn('flex items-center gap-3 px-4 py-3', TILE_FRAME)}>
-            <CardBrand brand={card?.brand ?? null} />
+            <CardBrand card={card} />
             <div className="min-w-0 flex-1">
-                {card ? (
-                    <>
-                        <p className="truncate text-sm font-medium">{t('number', { network: cardBrandName(card.brand), last4: card.last4 })}</p>
-                        <p className="text-xs text-muted-foreground">{t('expires', { date: cardExpiry(card) })}</p>
-                    </>
-                ) : (
-                    <p className="text-sm text-muted-foreground">{t('none')}</p>
-                )}
+                {card ? <CardText card={card} /> : <p className="text-sm text-muted-foreground">{t('none')}</p>}
             </div>
             {action && onAction && (
                 <Button size="sm" variant="ghost" onClick={onAction}>

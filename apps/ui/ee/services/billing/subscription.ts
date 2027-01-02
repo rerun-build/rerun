@@ -16,7 +16,8 @@ import { type BusinessDetails, businessDetailsOf } from './business-details'
 import { CURRENCY_LOCK_EXPAND, currencyLock } from './currency-lock'
 import { type FullPlanSelection } from './selection'
 
-export type SavedCard = { brand: string; last4: string; expMonth: number; expYear: number }
+// What Stripe charges. Link holds the card itself and only tells its email.
+export type SavedCard = { kind: 'card'; brand: string; last4: string; expMonth: number; expYear: number } | { kind: 'link'; email: string | null }
 
 export type SubscriptionState = {
     entitled: boolean
@@ -206,9 +207,11 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
 }
 
 export function savedCard(paymentMethod: string | Stripe.PaymentMethod | null): SavedCard | null {
-    if (!paymentMethod || typeof paymentMethod === 'string' || !paymentMethod.card) return null
+    if (!paymentMethod || typeof paymentMethod === 'string') return null
+    if (paymentMethod.link) return { kind: 'link', email: paymentMethod.link.email ?? null }
+    if (!paymentMethod.card) return null
     const { brand, last4, exp_month, exp_year } = paymentMethod.card
-    return { brand, last4, expMonth: exp_month, expYear: exp_year }
+    return { kind: 'card', brand, last4, expMonth: exp_month, expYear: exp_year }
 }
 
 // Best effort: the dialog still opens on a plan whose upcoming invoice Stripe cannot preview.

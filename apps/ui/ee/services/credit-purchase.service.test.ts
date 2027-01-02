@@ -58,8 +58,14 @@ beforeEach(() => {
 describe('quoteCreditPacks', () => {
     it('quotes the invoice the card is about to pay, tax included', async () => {
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 2400, total_taxes: [{ amount: 400 }] } as never)
-        await expect(quoteCreditPacks([2])).resolves.toEqual([{ dueTodayCents: 2400, currency: 'usd', taxCents: 400, taxIncluded: true, card: { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } }])
+        await expect(quoteCreditPacks([2])).resolves.toEqual([{ dueTodayCents: 2400, currency: 'usd', taxCents: 400, taxIncluded: true, card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } }])
         expect(vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]).toMatchObject({ invoice_items: [{ price: 'price_credit_once', quantity: 2 }], automatic_tax: { enabled: true } })
+    })
+
+    it('names Link when it is what the purchase charges (RER-2162)', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer({ invoice_settings: { default_payment_method: { id: 'pm_link', type: 'link', link: { email: 'ada@example.com' } } } }) as never)
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 2400, total_taxes: [{ amount: 400 }] } as never)
+        await expect(quoteCreditPacks([2])).resolves.toMatchObject([{ taxIncluded: true, card: { kind: 'link', email: 'ada@example.com' } }])
     })
 
     it('previews the pack alone, not the next invoice of the plan subscription', async () => {

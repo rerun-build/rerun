@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "결제 수단",
-                "description": "결제할 카드와 청구서에 표시될 정보예요."
+                "description": "결제 수단과 청구서에 표시될 정보예요."
             },
             "card": {
                 "replaceTitle": "카드 교체",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "만료 {date}",
             "none": "등록된 카드 없음"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "이번 기간 이후 청구 없음",
                     "on": "{date} 청구",
                     "onCard": "{date} 청구 · {card}",
+                    "with": "{date} 청구 · {method}",
                     "ends": "요금제가 {date}에 종료돼요. 이후에는 청구되지 않아요.",
                     "totalMonth": "월 합계",
                     "totalYear": "연 합계"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "카드",
+            "card": "결제 수단",
             "replace": "교체",
             "add": "추가",
-            "everyCharge": "모든 결제가 이 카드로 청구돼요.",
+            "everyCharge": "모든 결제가 여기로 청구돼요.",
             "onInvoices": "청구서 표시 정보",
             "edit": "수정",
             "company": "회사",

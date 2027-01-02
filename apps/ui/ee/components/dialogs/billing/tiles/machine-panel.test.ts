@@ -61,7 +61,7 @@ const TRIAL: SubscriptionState = {
     addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2026-12-27T18:17:53Z',
-    card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
     nextInvoice: null,
     openInvoice: null,
     hasPaymentMethod: true,
@@ -99,6 +99,13 @@ describe('MachinePanel', () => {
         const page = machinePage({ ...TRIAL, card: null, hasPaymentMethod: false }, { size: 'large', packs: 0 })
         expect(page).toMatch(/>Add a payment method<\/button>/)
         expect(page).toContain('Add a payment method first.')
+    })
+
+    it('charges the change on Link when it is what pays the plan (RER-2162)', () => {
+        const page = machinePage({ ...TRIAL, card: { kind: 'link', email: 'ada@example.com' } }, { size: 'large', packs: 0 })
+        expect(page).toContain('ada@example.com')
+        expect(page).toMatch(/>Change<\/button>/)
+        expect(page).not.toContain('No card on file')
     })
 
     it('bills a paid plan as an upgrade, without starting anything', () => {

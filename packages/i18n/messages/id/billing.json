@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Pembayaran",
-                "description": "Kartu yang kami tagih, dan isi faktur Anda."
+                "description": "Cara Anda membayar, dan isi faktur Anda."
             },
             "card": {
                 "replaceTitle": "Ganti kartu",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Kedaluwarsa {date}",
             "none": "Belum ada kartu"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Tidak ada faktur setelah periode ini",
                     "on": "Pada {date}",
                     "onCard": "Pada {date}, dengan {card}",
+                    "with": "Pada {date}, dengan {method}",
                     "ends": "Paket berakhir pada {date}: tidak ada tagihan lagi.",
                     "totalMonth": "Total per bulan",
                     "totalYear": "Total per tahun"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Kartu",
+            "card": "Metode pembayaran",
             "replace": "Ganti",
             "add": "Tambah",
-            "everyCharge": "Semua tagihan masuk ke kartu ini.",
+            "everyCharge": "Semua tagihan masuk ke sini.",
             "onInvoices": "Di faktur Anda",
             "edit": "Edit",
             "company": "Perusahaan",

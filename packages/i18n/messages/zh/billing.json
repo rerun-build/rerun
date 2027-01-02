@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "付款",
-                "description": "我们扣款的银行卡，以及发票上显示的信息。"
+                "description": "付款方式，以及发票上显示的信息。"
             },
             "card": {
                 "replaceTitle": "更换银行卡",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "{date} 到期",
             "none": "未绑定银行卡"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "本期结束后不再开具发票",
                     "on": "于 {date}",
                     "onCard": "{date}，从 {card} 扣款",
+                    "with": "{date}，通过 {method} 扣款",
                     "ends": "套餐将于 {date} 结束：不再扣费。",
                     "totalMonth": "每月合计",
                     "totalYear": "每年合计"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "银行卡",
+            "card": "付款方式",
             "replace": "更换",
             "add": "添加",
-            "everyCharge": "所有费用都从这张卡扣除。",
+            "everyCharge": "所有费用都从这里扣除。",
             "onInvoices": "发票信息",
             "edit": "编辑",
             "company": "公司",

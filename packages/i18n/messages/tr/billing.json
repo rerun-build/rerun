@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Ödeme",
-                "description": "Ücret aldığımız kart ve faturalarınızda yer alan bilgiler."
+                "description": "Ödeme yönteminiz ve faturalarınızda yer alan bilgiler."
             },
             "card": {
                 "replaceTitle": "Kartı değiştir",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Son kullanma: {date}",
             "none": "Kayıtlı kart yok"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Bu dönemden sonra fatura yok",
                     "on": "{date} tarihinde",
                     "onCard": "{date} tarihinde, {card} kartından",
+                    "with": "{date} tarihinde, {method} ile",
                     "ends": "Plan {date} tarihinde sona erer: başka ücret alınmaz.",
                     "totalMonth": "Aylık toplam",
                     "totalYear": "Yıllık toplam"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Kart",
+            "card": "Ödeme yöntemi",
             "replace": "Değiştir",
             "add": "Ekle",
-            "everyCharge": "Her ödeme bu karttan alınır.",
+            "everyCharge": "Her ödeme buradan alınır.",
             "onInvoices": "Faturalarınızda",
             "edit": "Düzenle",
             "company": "Şirket",

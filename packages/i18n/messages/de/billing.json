@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Zahlung",
-                "description": "Die Karte, die wir belasten, und was auf deinen Rechnungen steht."
+                "description": "Wie du bezahlst und was auf deinen Rechnungen steht."
             },
             "card": {
                 "replaceTitle": "Karte ersetzen",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Gültig bis {date}",
             "none": "Keine Karte hinterlegt"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Keine Rechnung nach diesem Zeitraum",
                     "on": "Am {date}",
                     "onCard": "Am {date}, über {card}",
+                    "with": "Am {date}, über {method}",
                     "ends": "Der Tarif endet am {date}: Danach wird nichts mehr berechnet.",
                     "totalMonth": "Gesamt pro Monat",
                     "totalYear": "Gesamt pro Jahr"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Karte",
+            "card": "Zahlungsmethode",
             "replace": "Ersetzen",
             "add": "Hinzufügen",
-            "everyCharge": "Jede Abbuchung geht auf diese Karte.",
+            "everyCharge": "Jede Abbuchung läuft hierüber.",
             "onInvoices": "Auf deinen Rechnungen",
             "edit": "Bearbeiten",
             "company": "Firma",

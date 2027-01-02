@@ -218,10 +218,10 @@ function CardTile({ billing: { card }, facts, busy, onPortal }: { billing: Strip
             }
         >
             <div className="flex min-w-0 items-center gap-3">
-                <CardBrand brand={card?.brand ?? null} />
+                <CardBrand card={card} />
                 <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{facts.cardLabel ?? t('noCard')}</p>
-                    {card && <p className="text-xs text-muted-foreground tabular-nums">{t('tiles.expires', { date: cardExpiry(card) })}</p>}
+                    {card && <p className="truncate text-xs text-muted-foreground tabular-nums">{card.kind === 'link' ? card.email : t('tiles.expires', { date: cardExpiry(card) })}</p>}
                 </div>
             </div>
             <p className="text-xs text-pretty text-muted-foreground">{t('portalHint')}</p>

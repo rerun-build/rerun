@@ -3,7 +3,7 @@ import { longDate } from '@rerun/i18n/format'
 import { useClientValue } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
+import { cardBrandName, LINK_NAME } from '@/ee/lib/billing/card-brand'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
 
 import { useMoney } from '../useMoney'
@@ -67,7 +67,7 @@ export function useBillingFacts(billing: StripeBilling) {
         monthly: monthlyCents === null ? null : money(monthlyCents),
         monthlyDetail: monthlyDetail(),
         calendar: status in calendar ? calendar[status as keyof typeof calendar] : null,
-        cardLabel: card && t('card', { cardBrand: cardBrandName(card.brand), last4: card.last4 }),
+        cardLabel: card && (card.kind === 'link' ? LINK_NAME : t('card', { cardBrand: cardBrandName(card.brand), last4: card.last4 })),
         nextChargeAt: status === 'trialing' ? trialEndsAt : periodEnd,
         nextInvoice: nextInvoiceOf(billing),
         date,

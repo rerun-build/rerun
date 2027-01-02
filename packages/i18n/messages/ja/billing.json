@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "お支払い",
-                "description": "請求先のカードと、請求書に記載される情報。"
+                "description": "お支払い方法と、請求書に記載される情報。"
             },
             "card": {
                 "replaceTitle": "カードを変更",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "有効期限：{date}",
             "none": "登録済みのカードはありません"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "この期間後の請求はありません",
                     "on": "{date}に請求",
                     "onCard": "{date}に{card}で請求",
+                    "with": "{date}に{method}で請求",
                     "ends": "プランは{date}に終了します。以降の請求はありません。",
                     "totalMonth": "月額合計",
                     "totalYear": "年額合計"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "カード",
+            "card": "支払い方法",
             "replace": "変更",
             "add": "追加",
-            "everyCharge": "すべての請求はこのカードに行われます。",
+            "everyCharge": "すべてここに請求されます。",
             "onInvoices": "請求書の記載内容",
             "edit": "編集",
             "company": "会社名",

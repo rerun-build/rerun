@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Płatność",
-                "description": "Karta do opłat i dane na fakturach."
+                "description": "Metoda płatności i dane na fakturach."
             },
             "card": {
                 "replaceTitle": "Zmień kartę",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Ważna do {date}",
             "none": "Brak zapisanej karty"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Po tym okresie nie będzie faktury",
                     "on": "{date}",
                     "onCard": "{date}, z karty {card}",
+                    "with": "{date}, przez {method}",
                     "ends": "Plan kończy się {date}: nic więcej nie pobierzemy.",
                     "totalMonth": "Razem miesięcznie",
                     "totalYear": "Razem rocznie"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Karta",
+            "card": "Metoda płatności",
             "replace": "Zmień",
             "add": "Dodaj",
-            "everyCharge": "Wszystkie opłaty idą z tej karty.",
+            "everyCharge": "Wszystkie opłaty idą stąd.",
             "onInvoices": "Na fakturach",
             "edit": "Edytuj",
             "company": "Firma",

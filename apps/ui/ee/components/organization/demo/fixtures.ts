@@ -228,7 +228,7 @@ export const BILLING: OrganizationBilling = {
     scheduledSeats: null,
     autoTopUp: { enabled: true, pausedAt: null, threshold: 2, batch: 5, max: 40 },
     invoiceUrl: null,
-    card: { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2028 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 8, expYear: 2028 },
 }
 
 const paid = (id: string, at: string, cents: number, what: OrganizationPayment['what']): OrganizationPayment => ({ id, at, kind: 'payment', what, cents, currency: PLAN_CURRENCY, status: 'paid', card: { brand: 'visa', last4: '4242' }, retryAt: null, documentUrl: null, payUrl: null })

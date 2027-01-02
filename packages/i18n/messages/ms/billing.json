@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Bayaran",
-                "description": "Kad yang dicaj dan maklumat pada invois anda."
+                "description": "Cara anda membayar dan maklumat pada invois anda."
             },
             "card": {
                 "replaceTitle": "Ganti kad",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Luput {date}",
             "none": "Tiada kad disimpan"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Tiada invois selepas tempoh ini",
                     "on": "Pada {date}",
                     "onCard": "Pada {date}, pada {card}",
+                    "with": "Pada {date}, dengan {method}",
                     "ends": "Pelan tamat pada {date}: tiada caj lagi.",
                     "totalMonth": "Jumlah sebulan",
                     "totalYear": "Jumlah setahun"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Kad",
+            "card": "Kaedah pembayaran",
             "replace": "Ganti",
             "add": "Tambah",
-            "everyCharge": "Semua caj masuk ke kad ini.",
+            "everyCharge": "Semua caj masuk ke sini.",
             "onInvoices": "Pada invois anda",
             "edit": "Edit",
             "company": "Syarikat",

@@ -37,7 +37,7 @@ const PAUSED: SubscriptionState = {
     addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2026-12-27T18:17:53Z',
-    card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+    card: { kind: 'card', brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
     nextInvoice: null,
     openInvoice: null,
     hasPaymentMethod: true,
@@ -84,6 +84,26 @@ describe('the Billing home of a plan with a pause', () => {
         const ending = home({ ...PAUSED, cancelAtPeriodEnd: true })
         expect(ending).not.toContain('Paused from')
         expect(ending).toMatch(/>Resume Pro<\/button>/)
+    })
+})
+
+describe('the Billing home of a plan paid with Link (RER-2162)', () => {
+    const LINK: SubscriptionState = { ...PAUSED, paused: false, card: { kind: 'link', email: 'ada@example.com' } }
+
+    beforeEach(() => {
+        session.workspace = {}
+    })
+
+    it('names Link on the next invoice and on the Payment tile', () => {
+        const html = home(LINK)
+        expect(html).toContain(`On ${day('2026-12-27T18:17:53Z')}, with Link`)
+        expect(html).toContain('ada@example.com')
+        expect(html).not.toContain('No card yet')
+    })
+
+    it('says when Link was declined', () => {
+        const html = home({ ...LINK, status: 'past_due', openInvoice: { id: 'in_1', createdAt: '2026-12-27T18:17:53Z', amountCents: 2900, currency: 'usd' } as SubscriptionState['openInvoice'] })
+        expect(html).toContain(`Declined on ${day('2026-12-27T18:17:53Z')}`)
     })
 })
 

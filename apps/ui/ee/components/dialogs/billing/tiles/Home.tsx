@@ -19,7 +19,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { resumeSubscriptionAction } from '@/ee/actions/billing.actions'
 import { ResumePauseButton } from '@/ee/components/layout/ResumePauseButton'
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { addonPriceCents, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { useCanRefer } from '@/hooks/useCanRefer'
@@ -37,7 +36,7 @@ import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import { LOW_CREDITS, planBillCents, tilesAccountState } from './account'
-import { billingDate, CardBrand, cardExpiry, Tile } from './bits'
+import { billingDate, CardBrand, CardText, Tile } from './bits'
 import { creditsLeftOf, creditsPercent } from './CreditsPanels'
 import { MachineUsage } from './MachineUsage'
 import { PlanBand, usePlanPause } from './PlanBand'
@@ -368,10 +367,9 @@ function PaymentTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
         >
             {card ? (
                 <div className="flex items-center gap-3">
-                    <CardBrand brand={card.brand} />
+                    <CardBrand card={card} />
                     <div className="min-w-0">
-                        <p className="truncate text-base font-medium">{t('card.number', { network: cardBrandName(card.brand), last4: card.last4 })}</p>
-                        <p className={cn('text-xs', declined ? 'text-destructive' : 'text-muted-foreground')}>{declined ? t('home.payment.declinedOn', { date: billingDate(declined.createdAt, locale) }) : t('card.expires', { date: cardExpiry(card) })}</p>
+                        <CardText card={card} className="text-base" alert={declined ? t('home.payment.declinedOn', { date: billingDate(declined.createdAt, locale) }) : undefined} />
                     </div>
                 </div>
             ) : (

@@ -907,7 +907,7 @@
             },
             "payment": {
                 "title": "Thanh toán",
-                "description": "Thẻ chúng tôi trừ tiền, và nội dung ghi trên hóa đơn của bạn."
+                "description": "Cách bạn thanh toán, và nội dung ghi trên hóa đơn của bạn."
             },
             "card": {
                 "replaceTitle": "Đổi thẻ",
@@ -930,7 +930,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Hết hạn {date}",
             "none": "Chưa có thẻ nào"
         },
@@ -976,6 +975,7 @@
                     "lastTitle": "Không có hóa đơn sau kỳ này",
                     "on": "Ngày {date}",
                     "onCard": "Ngày {date}, qua thẻ {card}",
+                    "with": "Ngày {date}, qua {method}",
                     "ends": "Gói kết thúc vào {date}: không trừ thêm tiền.",
                     "totalMonth": "Tổng mỗi tháng",
                     "totalYear": "Tổng mỗi năm"
@@ -1158,10 +1158,10 @@
             }
         },
         "payment": {
-            "card": "Thẻ",
+            "card": "Phương thức thanh toán",
             "replace": "Thay thế",
             "add": "Thêm",
-            "everyCharge": "Mọi khoản phí đều được tính vào thẻ này.",
+            "everyCharge": "Mọi khoản phí đều tính vào đây.",
             "onInvoices": "Trên hóa đơn của bạn",
             "edit": "Sửa",
             "company": "Công ty",

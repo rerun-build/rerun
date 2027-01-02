@@ -21,7 +21,9 @@ import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { savedCardName } from '@/ee/lib/billing/card-brand'
 import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, TRIAL_DAYS, ZERO_QUANTITIES, perMonthCents, planPriceCents, yearlyDiscountPercent, type BillingInterval } from '@/ee/lib/billing/plans'
+import type { SavedCard } from '@/ee/services/billing'
 import { ArrowLeft, BrainIcon, CheckIcon, ChevronDownIcon, CoinsIcon, CpuIcon, CreditCardIcon, KeyIcon, Loader2Icon, Package, Repeat, TriangleAlertIcon, UserPlus, XIcon, ZapIcon, type LucideIcon } from '@/lib/icons'
 import { TESTIMONIALS, testimonialCopy } from '@rerun/cloud/testimonials'
 import { useTimedRotation } from '@/hooks/useTimedRotation'
@@ -318,18 +320,14 @@ export function SummaryRows({ rows }: { rows: SummaryRow[] }) {
     )
 }
 
-export type SavedCardView = { brand: string; last4: string }
-
-export function CardOnFile({ card, action, onAction }: { card: SavedCardView | null; action?: string; onAction?: () => void }) {
+export function CardOnFile({ card, action, onAction }: { card: SavedCard | null; action?: string; onAction?: () => void }) {
     const t = useTranslations('billing.parts')
     return (
-        <div className="flex items-center justify-between rounded-xl bg-background/60 px-4 py-3 text-sm ring-1 ring-border">
-            <span className="flex items-center gap-3">
-                <CreditCardIcon className="size-4 text-muted-foreground" />
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-background/60 px-4 py-3 text-sm ring-1 ring-border">
+            <span className="flex min-w-0 items-center gap-3">
+                <CreditCardIcon className="size-4 shrink-0 text-muted-foreground" />
                 {card ? (
-                    <span>
-                        <span className="capitalize">{card.brand}</span> •••• {card.last4}
-                    </span>
+                    <span className="min-w-0 truncate">{card.kind === 'link' && card.email ? `${savedCardName(card)} · ${card.email}` : savedCardName(card)}</span>
                 ) : (
                     <span className="text-muted-foreground">{t('cardOnFile')}</span>
                 )}

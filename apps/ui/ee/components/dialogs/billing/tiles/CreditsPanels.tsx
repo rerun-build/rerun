@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
-import { cardBrandName } from '@/ee/lib/billing/card-brand'
+import { savedCardName } from '@/ee/lib/billing/card-brand'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -84,7 +84,7 @@ function PaidCreditsPanel({ state, data, go, onDone }: Parameters<typeof Credits
             onDone({
                 title: t('success.title', { count: added }),
                 body: t('success.body', { count: figures.left + added }),
-                rows: charged ? [{ label: t('success.chargedTo', { card: `${cardBrandName(charged.brand)} •••• ${charged.last4}` }), value: money(chargedCents) }] : undefined,
+                rows: charged ? [{ label: t('success.chargedTo', { card: savedCardName(charged) }), value: money(chargedCents) }] : undefined,
             })
         },
     })

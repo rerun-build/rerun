@@ -83,7 +83,6 @@
         "lifetime.slots.oneOnCheckout": "Tooltip of a disabled plus button: the first app slot is paid alone on a Stripe page.",
         "tiles.home.machine.title": "Tile title: the workspace's machine, the server its coworkers run on.",
         "tiles.home.notice.trialTitle": "Banner during a free trial: {amount} is the first charge, {date} the day it is taken.",
-        "tiles.card.number": "A saved card: {network} is the card network, like Visa, {last4} its last four digits.",
         "tiles.card.expires": "{date} is the card's expiry, like 04/30.",
         "tiles.plan.perMonth": "The plan's price per month. <amount> is the animated price, <unit> the smaller text after it.",
         "tiles.invoice.appSlots": "An app on an invoice: {app} is its name, like LinkedIn Pro, {count} its slots.",
@@ -100,7 +99,9 @@
         "machine.notes.move": "A smaller machine cannot shrink in place: the workspace is copied onto a fresh one at the renewal.",
         "actionLink": "The page a billing link of an email opens, signed out: it names a workspace and has one button. 'checkout' pays for the plan on Stripe's page, 'trial' starts the free trial without a card.",
         "tiles.home.apps.slotsMonthly": "Beside a paid app on the billing page: how many slots and what they cost a month, like \"2 slots · $18/mo\". {amount} is a dollar amount.",
+        "tiles.home.payment.declinedOn": "Under the name of what pays, a card or Link: the payment was declined that day. Never agree it with \"card\", say the payment where the language needs a gender.",
         "tiles.home.plan.sheet.onCard": "Under \"Next invoice\": the day it is charged and the card, like \"On Jan 4, 2027, on the Visa •••• 4242\". {date} is a date, {card} the card name and last digits.",
+        "tiles.home.plan.sheet.with": "Same line as `onCard` when it is charged on something that is not a card: {method} is its brand name, like Link, never translated.",
         "tiles.home.plan.lines.planDetail": "Under the name of the plan on the invoice lines: what the base plan pays for. \"the Brain\" is the product feature, keep it capitalised.",
         "tiles.home.credits.left": "Big figure of the credits tile: <n> wraps the number shown big, {countText} is that number already formatted.",
         "tiles.home.credits.monthOf": "Credits left of the monthly allowance, like \"740 of the month's 2,000\".",
@@ -1036,7 +1037,7 @@
             },
             "payment": {
                 "title": "Payment",
-                "description": "The card we charge, and what goes on your invoices."
+                "description": "How you pay, and what goes on your invoices."
             },
             "card": {
                 "replaceTitle": "Replace card",
@@ -1059,7 +1060,6 @@
             }
         },
         "card": {
-            "number": "{network} •••• {last4}",
             "expires": "Expires {date}",
             "none": "No card on file"
         },
@@ -1105,6 +1105,7 @@
                     "lastTitle": "No invoice after this period",
                     "on": "On {date}",
                     "onCard": "On {date}, on the {card}",
+                    "with": "On {date}, with {method}",
                     "ends": "The plan ends on {date}: nothing more is charged.",
                     "totalMonth": "Total a month",
                     "totalYear": "Total a year"
@@ -1287,10 +1288,10 @@
             }
         },
         "payment": {
-            "card": "Card",
+            "card": "Payment method",
             "replace": "Replace",
             "add": "Add",
-            "everyCharge": "Every charge goes to this card.",
+            "everyCharge": "Every charge goes here.",
             "onInvoices": "On your invoices",
             "edit": "Edit",
             "company": "Company",
