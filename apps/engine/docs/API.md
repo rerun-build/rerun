@@ -2446,6 +2446,11 @@ values that name the tool on screen (the computer and the program of a command, 
 command, a path or a query. A script's run and a run that is still starting are left out; `{ "runs": [] }`
 when nothing runs.
 
+### `GET /runs/live`
+
+The same answer for every agent of the machine at once, the Chief of Staff included, for a list that shows
+them all. A session belongs to one agent, so `sessionId` says whose run it is.
+
 ### `GET /agents/:id/runs/:rid`
 
 One run plus its final assistant `output` (the text produced during the run, from the session

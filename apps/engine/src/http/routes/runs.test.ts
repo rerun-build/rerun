@@ -74,7 +74,7 @@ beforeEach(() => {
 })
 
 describe('GET /agents/:id/runs/live', () => {
-    it("lists what the agent's conversations at work are doing, and no other agent's", async () => {
+    it("lists what the agent's conversations at work are doing, and the whole machine's when no agent is named", async () => {
         registerRunAbort('live-mine', id)
         claimSession('sess-mine', 'live-mine')
         setRunDoing('live-mine', () => ({ phase: 'tool', tool: 'web_search' }))
@@ -88,11 +88,21 @@ describe('GET /agents/:id/runs/live', () => {
         expect(res.status).toBe(200)
         expect(await res.json()).toEqual({ runs: [{ sessionId: 'sess-mine', doing: { phase: 'tool', tool: 'web_search' } }] })
 
+        const machine = await app.request('/runs/live')
+        expect(machine.status).toBe(200)
+        expect(await machine.json()).toEqual({
+            runs: [
+                { sessionId: 'sess-mine', doing: { phase: 'tool', tool: 'web_search' } },
+                { sessionId: 'sess-other', doing: { phase: 'writing' } },
+            ],
+        })
+
         for (const run of ['live-mine', 'live-silent', 'live-other']) {
             unregisterRunAbort(run)
             releaseSession(run)
         }
         expect(await (await api('/runs/live')).json()).toEqual({ runs: [] })
+        expect(await (await app.request('/runs/live')).json()).toEqual({ runs: [] })
     })
 })
 
