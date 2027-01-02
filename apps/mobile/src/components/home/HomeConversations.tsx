@@ -28,15 +28,15 @@ type HomeConversationsProps = {
     nameOf: (agentId: string) => string
     isOpen: (conversation: Conversation) => boolean
     onOpen: (conversation: Conversation) => void
-    // Archived from here: the one open beside the list leaves the screen.
-    onArchived: (conversation: Conversation) => void
+    // Archived or deleted from here: the one open beside the list leaves the screen.
+    onGone: (conversation: Conversation) => void
     // The machine is away: every coworker sleeps, whatever its conversations last said.
     asleep: boolean
 }
 
 // The Home's list when it shows conversations rather than coworkers, as the web's Classic view does: by
 // day, each row named by its conversation, then whose it is.
-export function HomeConversations({ list, nameOf, isOpen, onOpen, onArchived, asleep }: HomeConversationsProps) {
+export function HomeConversations({ list, nameOf, isOpen, onOpen, onGone, asleep }: HomeConversationsProps) {
     const t = useTranslations('mobileHome.conversations')
     const time = useTimeFormat()
     const listed = list.state === 'ready' ? list.conversations : []
@@ -44,9 +44,9 @@ export function HomeConversations({ list, nameOf, isOpen, onOpen, onArchived, as
     const menuOf = useConversationMenu({
         list,
         pinnedIds,
-        onArchived: id => {
-            const archived = listed.find(conversation => conversation.id === id)
-            if (archived) onArchived(archived)
+        onGone: id => {
+            const gone = listed.find(conversation => conversation.id === id)
+            if (gone) onGone(gone)
         },
     })
     if (list.state === 'loading') return <HomeSkeleton />
