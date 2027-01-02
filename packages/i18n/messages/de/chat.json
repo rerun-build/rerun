@@ -894,6 +894,9 @@
         "open": "Öffnen",
         "forkedFrom": "Abgezweigt aus"
     },
+    "threadNote": {
+        "fromAnother": "Aus einer anderen Unterhaltung"
+    },
     "conversationLink": {
         "open": "Öffnen",
         "openTitle": "{title} öffnen",

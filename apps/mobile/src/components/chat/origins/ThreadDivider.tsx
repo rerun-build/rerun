@@ -65,6 +65,12 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
 // `lines`: how many a text may take before it is cut.
 export type DividerPiece = { kind: 'text'; text: ReactNode; shrink?: boolean; lines?: number } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void; shrink?: boolean }
 
+// A longer name cut short keeps this much; one that fits in it stays whole, at its own width.
+const NAME_MIN_WIDTH = 64
+const SHORT_NAME_CHARS = 8
+
+const givesWay = (piece: DividerPiece) => (piece.shrink ?? piece.kind === 'name') && !(typeof piece.text === 'string' && piece.text.length <= SHORT_NAME_CHARS)
+
 const blankBeside = (lines: { x: number }[]) => (lines.length > 1 ? Math.max(0, Math.min(...lines.map(line => line.x))) : 0)
 
 // `onToggle`: the label folds what it sums up, under a chevron, like the web's folded routine checks.
@@ -78,10 +84,10 @@ export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, acc
         <>
             <View style={{ transform: [{ translateX: RIGHT_TO_LEFT ? -blank : blank }] }}>{accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? tint ?? theme.mutedForeground} />}</View>
             {pieces.map((piece, i) => {
-                const shrinks = piece.shrink ?? piece.kind === 'name'
+                const shrinks = givesWay(piece)
                 const lines = piece.kind === 'text' ? (piece.lines ?? 1) : 1
                 return (
-                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? 64 : undefined }}>
+                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? NAME_MIN_WIDTH : undefined }}>
                         {i > 0 && (
                             <AppText variant="caption" tone="muted" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={tint ? { color: tint } : undefined}>
                                 ·

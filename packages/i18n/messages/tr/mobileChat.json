@@ -272,6 +272,7 @@
         "reportOf": "#{computer} raporu",
         "callFailed": "Başarısız",
         "callAnswered": "Yanıtladı",
+        "fromAnother": "Başka bir konuşmadan",
         "smartRouting": "Akıllı yönlendirme",
         "routeOtherwise": "Diğer her şey",
         "routeModelOn": "{connection} üzerinde {model}",

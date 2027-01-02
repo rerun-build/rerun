@@ -237,3 +237,23 @@ export function parseCallEnd(text: string): CallEnd | null {
         report: match[4].replaceAll(ESCAPED_CALL_END_CLOSING_TAG, CALL_END_CLOSING_TAG),
     }
 }
+
+export type ThreadNote = { fromSessionId: string; text: string }
+
+// A message a coworker posts in another of its conversations, when a person asks it to. The run it
+// starts there needs a user message, so this one is: every client draws it as the coworker's own words,
+// and nothing reads it as the person's. The block is the entire message.
+const THREAD_NOTE_BLOCK = /^<thread_note from="([^"]*)">\n?([\s\S]*?)\n?<\/thread_note>$/
+const THREAD_NOTE_CLOSING_TAG = '</thread_note>'
+const ESCAPED_THREAD_NOTE_CLOSING_TAG = '<\\/thread_note>'
+
+export function buildThreadNoteMessage({ fromSessionId, text }: ThreadNote): string {
+    const body = text.trim().replaceAll(THREAD_NOTE_CLOSING_TAG, ESCAPED_THREAD_NOTE_CLOSING_TAG)
+    return `<thread_note from="${escapeMarkerAttribute(fromSessionId)}">\n${body}\n${THREAD_NOTE_CLOSING_TAG}`
+}
+
+export function parseThreadNote(text: string): ThreadNote | null {
+    const match = THREAD_NOTE_BLOCK.exec(text.trim())
+    if (!match) return null
+    return { fromSessionId: unescapeMarkerAttribute(match[1]), text: match[2].replaceAll(ESCAPED_THREAD_NOTE_CLOSING_TAG, THREAD_NOTE_CLOSING_TAG) }
+}

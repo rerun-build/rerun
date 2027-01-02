@@ -272,6 +272,7 @@
         "reportOf": "Wat #{computer} meldde",
         "callFailed": "Mislukt",
         "callAnswered": "Beantwoord",
+        "fromAnother": "Vanuit een ander gesprek",
         "smartRouting": "Slimme routering",
         "routeOtherwise": "Al het andere",
         "routeModelOn": "{model} via {connection}",

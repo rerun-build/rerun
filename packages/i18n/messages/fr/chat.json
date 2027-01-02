@@ -894,6 +894,9 @@
         "open": "Ouvrir",
         "forkedFrom": "Bifurqué depuis"
     },
+    "threadNote": {
+        "fromAnother": "Depuis une autre conversation"
+    },
     "conversationLink": {
         "open": "Ouvrir",
         "openTitle": "Ouvrir {title}",

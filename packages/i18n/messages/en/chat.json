@@ -8,6 +8,7 @@
         "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
         "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on.",
         "limitPause.switch": "Link on the same line: pick another AI model to carry on now instead of waiting.",
+        "threadNote.fromAnother": "Small line above a message the AI coworker itself posted here while it was working in another of its conversations; the coworker's name stands right before it.",
         "messageActions.link": "Short label of a toolbar button that copies a link to a chat message.",
         "messageActions.copyAppLink": "Right-click menu of a chat message, only in the Rerun desktop app: copies a link that opens the desktop app itself on that message, instead of a web link. Shown right under \"Copy link\" (copyLink): start with the same verb as copyLink, an action that copies, never a noun like \"App link\".",
         "computerLink.askedBy": "Title of a card in the chat when an AI coworker ({coworker}) needs the person's own computer and none is linked to Rerun yet.",
@@ -1036,6 +1037,9 @@
         "forkedNew": "Forked to a new conversation",
         "open": "Open",
         "forkedFrom": "Forked from"
+    },
+    "threadNote": {
+        "fromAnother": "From another conversation"
     },
     "conversationLink": {
         "open": "Open",

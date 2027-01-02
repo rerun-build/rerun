@@ -894,6 +894,9 @@
         "open": "開く",
         "forkedFrom": "フォーク元"
     },
+    "threadNote": {
+        "fromAnother": "別の会話から"
+    },
     "conversationLink": {
         "open": "開く",
         "openTitle": "{title}を開く",

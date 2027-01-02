@@ -272,6 +272,7 @@
         "reportOf": "Laporan #{computer}",
         "callFailed": "Gagal",
         "callAnswered": "Dijawab",
+        "fromAnother": "Dari percakapan lain",
         "smartRouting": "Perutean pintar",
         "routeOtherwise": "Lainnya",
         "routeModelOn": "{model} di {connection}",

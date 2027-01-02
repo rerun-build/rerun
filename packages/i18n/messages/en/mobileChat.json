@@ -272,6 +272,7 @@
         "reportOf": "What #{computer} reported",
         "callFailed": "Failed",
         "callAnswered": "Answered",
+        "fromAnother": "From another conversation",
         "smartRouting": "Smart routing",
         "routeOtherwise": "Anything else",
         "routeModelOn": "{model} on {connection}",

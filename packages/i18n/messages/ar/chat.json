@@ -894,6 +894,9 @@
         "open": "فتح",
         "forkedFrom": "متفرّع من"
     },
+    "threadNote": {
+        "fromAnother": "من محادثة أخرى"
+    },
     "conversationLink": {
         "open": "فتح",
         "openTitle": "فتح {title}",

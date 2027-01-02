@@ -272,6 +272,7 @@
         "reportOf": "Raport z #{computer}",
         "callFailed": "Niepowodzenie",
         "callAnswered": "Odebrano",
+        "fromAnother": "Z innej rozmowy",
         "smartRouting": "Inteligentny wybór modelu",
         "routeOtherwise": "Wszystko inne",
         "routeModelOn": "{model} przez {connection}",

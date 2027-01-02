@@ -894,6 +894,9 @@
         "open": "Openen",
         "forkedFrom": "Afgesplitst van"
     },
+    "threadNote": {
+        "fromAnother": "Vanuit een ander gesprek"
+    },
     "conversationLink": {
         "open": "Openen",
         "openTitle": "{title} openen",

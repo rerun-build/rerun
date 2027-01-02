@@ -1,8 +1,10 @@
-import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, sleep, type MessageAuthor } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, messageText, parseApprovalDecisions, parseThreadNote, sleep, type MessageAuthor } from '@rerun/contracts'
 
 import { auditSourceOfRequest, recordAudit, type AuditAuthor, type AuditBy } from '@/app/api/_services/audit.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
-import { chat } from '@/lib/engine/client'
+import { transformEngineMessages } from '@/lib/chat/engine-history'
+import { NOT_THE_COWORKERS_NOTE } from '@/lib/chat/thread-note'
+import { chat, getSessionMessages } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { emitReplyWebhook } from '@/lib/webhooks/hub-events'
 import { discardBody } from '@/lib/net/discard-body'
@@ -22,7 +24,9 @@ export const QUEUED_RETRY_DELAYS_MS = [250, 500, 1_000, 1_500, 2_500, 4_000, 4_0
 // back would answer the same message a second time (RER-1768).
 // `answering`: the tool call of the card whose button sent the message, checked by the caller against
 // the card the conversation waits on.
-export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal, answering }: { auditBy?: AuditAuthor; signal?: AbortSignal; answering?: string | null } = {}): Promise<Response> {
+// `threadNote`: the coworker itself posts this message from another of its conversations.
+export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal, answering, threadNote = false }: { auditBy?: AuditAuthor; signal?: AbortSignal; answering?: string | null; threadNote?: boolean } = {}): Promise<Response> {
+    if (!threadNote && parseThreadNote(chatParams.message) && !(await alreadyPosted(conn, engineAgentId, chatParams))) return Response.json({ error: NOT_THE_COWORKERS_NOTE }, { status: 400 })
     const params = { ...chatParams, teamRequests: await offersTeamRequests(conn), ...((await inGeneral(chatParams.sessionId)) ? { general: true } : {}) }
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
@@ -40,6 +44,14 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
         if (conn.workspaceId && by) recordDecisions(conn.workspaceId, engineAgentId, chatParams.message, by)
     }
     return res
+}
+
+// A note reads as the coworker's own words, so nobody types one in its place. Asking again for the answer
+// to a note sends it a second time: that one the conversation already holds.
+async function alreadyPosted(conn: EngineConnection, engineAgentId: string, { sessionId, message }: ChatParams): Promise<boolean> {
+    if (!sessionId) return false
+    const history = transformEngineMessages(await getSessionMessages(conn, engineAgentId, sessionId))
+    return history.some(held => held.role === 'user' && messageText(held).trim() === message.trim())
 }
 
 // A coworker called from a General, which every member shares, opens a thread of its own each time

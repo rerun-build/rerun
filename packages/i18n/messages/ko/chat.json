@@ -894,6 +894,9 @@
         "open": "열기",
         "forkedFrom": "포크한 위치"
     },
+    "threadNote": {
+        "fromAnother": "다른 대화에서"
+    },
     "conversationLink": {
         "open": "열기",
         "openTitle": "{title} 열기",
