@@ -9,8 +9,8 @@ import type { BOARD_AGENT_COLUMNS } from '@/lib/board/types'
 
 type Tables = Database['public']['Tables']
 type Row<T extends keyof Tables> = Tables[T]['Row']
-// What the workspace reads of a coworker: the board's columns and its kind.
-export type AgentRow = Pick<Row<'agents'>, (typeof BOARD_AGENT_COLUMNS)[number] | 'kind'>
+// What the workspace reads of a coworker: the board's columns, its kind and the status the demo's health poll answers.
+export type AgentRow = Pick<Row<'agents'>, (typeof BOARD_AGENT_COLUMNS)[number] | 'kind' | 'status'>
 
 const MINUTE = 60_000
 export const HOUR = 60 * MINUTE

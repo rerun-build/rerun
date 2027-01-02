@@ -3,7 +3,7 @@ import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/owner
 import { heldApprover } from '@/app/api/_services/approver.service'
 import { findIdleSessions, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
-import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
+import { fetchLiveSessions, liveStatusOf, sweepZombieSessions } from '@/lib/board/live-sessions'
 import { agentFromRow, computeAgentStatus } from '@/lib/board/types'
 import { getAgent as engineGetAgent } from '@/lib/engine/client'
 import { errorMessageOf } from '@/lib/notifications/attention-details'
@@ -13,7 +13,7 @@ import type { Database } from '@/app/api/database.types'
 import type { AgentView, BoardAgent, CoworkerLook } from '@rerun/contracts'
 import { sitsInABox } from '@/lib/agents/in-box'
 
-const AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'disabled_at', 'disabled_reason', 'look'] as const
+const AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'col', 'row', 'workspace_id', 'space_id', 'disabled_at', 'disabled_reason', 'look'] as const
 
 function boardAgentFromRow(row: Parameters<typeof agentFromRow>[0]): BoardAgent {
     const { position: _position, ...agent } = agentFromRow(row)
@@ -48,11 +48,11 @@ export async function listBoardAgents(ctx: WorkspaceContext): Promise<BoardAgent
 
 export async function readAgentView(ctx: WorkspaceContext, agentId: string): Promise<AgentView> {
     const actor = actorFromContext(ctx)
-    const [{ data: row, error }, { access, agent: accessed, actor: caller }] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actor)])
+    const [{ data: row, error }, { access, agent: accessed, actor: caller }, statusOf] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actor), liveStatusOf(ctx.supabase, [agentId])])
     if (error) throw error
     if (!row || !sitsInABox(row) || row.workspace_id !== ctx.workspace.id || access === 'none') throw new AuthorizationError('coworkerNotFound')
 
-    const agent: BoardAgent = { ...boardAgentFromRow(row), access }
+    const agent: BoardAgent = { ...boardAgentFromRow(row), status: statusOf(row.id), access }
     if (agent.disabledAt) return { agent, detail: null, locked: false, lastError: null }
 
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)

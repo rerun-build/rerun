@@ -78,10 +78,10 @@ export type IsoAgent = {
 }
 
 // What the board reads of a coworker to draw its tile.
-export const BOARD_AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const
+export const BOARD_AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const
 
 // A tile of the board: a coworker, always in a Box.
-type AgentRowFields = Pick<AgentRow, 'id' | 'name' | 'handle' | 'description' | 'template_id' | 'status' | 'col' | 'row' | 'workspace_id' | 'disabled_at' | 'disabled_reason'> & { space_id: string } & Partial<Pick<AgentRow, 'created_at' | 'sidebar_order' | 'look'>>
+type AgentRowFields = Pick<AgentRow, 'id' | 'name' | 'handle' | 'description' | 'template_id' | 'col' | 'row' | 'workspace_id' | 'disabled_at' | 'disabled_reason'> & { space_id: string } & Partial<Pick<AgentRow, 'created_at' | 'sidebar_order' | 'look'>>
 
 export function agentFromRow(row: AgentRowFields): IsoAgent {
     return {
@@ -90,7 +90,8 @@ export function agentFromRow(row: AgentRowFields): IsoAgent {
         handle: row.handle,
         description: row.description,
         templateId: row.template_id,
-        status: (row.status as AgentStatus) || 'idle',
+        // Never `agents.status`, which is not kept in step (RER-2168): the caller works it out from the conversations.
+        status: 'idle',
         position: { col: row.col, row: row.row },
         workspaceId: row.workspace_id,
         spaceId: row.space_id,

@@ -1,5 +1,5 @@
 import type { Database } from '@/app/api/database.types'
-import type { SessionEntry, SessionStatus } from '@/lib/board/types'
+import { computeAgentStatus, type AgentStatus, type SessionEntry, type SessionStatus } from '@/lib/board/types'
 import { selectMany } from '@/supabase/supabase-helpers'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -17,6 +17,13 @@ const STALE_CHECK_LIMIT = 10
 export async function fetchLiveSessions(supabase: Client, agentIds: string[]): Promise<SessionEntry[] | null> {
     const { data } = await selectMany(supabase, 'sessions', ['id', 'agent_id', 'origin_agent_id', 'status'] as const, { agent_id: agentIds, status: { neq: 'idle' } }, { column: 'updated_at', ascending: false }, 500)
     return data?.map(s => ({ id: s.id, agentId: s.agent_id, originAgentId: s.origin_agent_id, status: (s.status as SessionStatus) || 'idle' })) ?? null
+}
+
+// What each of these coworkers is doing, from its conversations: `agents.status` is not kept in step (RER-2168).
+export async function liveStatusOf(supabase: Client, agentIds: string[]): Promise<(agentId: string) => AgentStatus> {
+    const sessions = agentIds.length > 0 ? await fetchLiveSessions(supabase, agentIds) : []
+    if (!sessions) throw new Error('Failed to read what the coworkers are doing')
+    return agentId => computeAgentStatus(sessions.filter(session => session.agentId === agentId), true)
 }
 
 // Flips to idle, in place and in the table, the `working` sessions the engine no longer runs.

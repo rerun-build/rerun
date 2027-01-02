@@ -414,10 +414,28 @@ describe('Boxes and the Chief of Staff on the account server', () => {
             { id: 'agent-photo', space_id: 'box-own', look: { ...look, sticker: { kind: 'image', src: `data:image/png;base64,${'A'.repeat(20000)}` } } },
             { id: 'agent-fox', space_id: 'box-own', look: fox },
         ]
-        withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: rows } : undefined)))
+        withServiceRole(fakeSupabase(table => ({ data: table === 'agents' ? rows : [] })))
 
         const { agents } = (await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_agents', {})) as { agents: { look: unknown }[] }
         expect(agents.map(agent => agent.look)).toEqual([{ ...look, sticker: { kind: 'image' } }, fox])
+    })
+
+    // RER-2168
+    it('says what each coworker is doing from its conversations, whatever its row says', async () => {
+        const agents = ['agent-busy', 'agent-asking', 'agent-resting'].map(id => ({ id, space_id: 'box-own', look: null, status: 'error' }))
+        const sessions = [
+            { id: 's-1', agent_id: 'agent-busy', origin_agent_id: null, status: 'error' },
+            { id: 's-2', agent_id: 'agent-busy', origin_agent_id: null, status: 'working' },
+            { id: 's-3', agent_id: 'agent-asking', origin_agent_id: null, status: 'awaiting_approval' },
+        ]
+        withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: agents } : table === 'sessions' ? { data: sessions } : undefined)))
+
+        const listed = (await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_agents', {})) as { agents: { id: string; status: string }[] }
+        expect(listed.agents.map(agent => [agent.id, agent.status])).toEqual([
+            ['agent-busy', 'working'],
+            ['agent-asking', 'waiting_human'],
+            ['agent-resting', 'idle'],
+        ])
     })
 
     it('hands a name it does not know to the next family', async () => {

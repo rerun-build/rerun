@@ -6700,6 +6700,13 @@ export type Database = {
         }
         Returns: number[]
       }
+      coworker_counts_by_status: {
+        Args: never
+        Returns: {
+          coworkers: number
+          status: Database["public"]["Enums"]["agent_status"]
+        }[]
+      }
       coworker_previews: {
         Args: { p_workspace_id: number }
         Returns: {

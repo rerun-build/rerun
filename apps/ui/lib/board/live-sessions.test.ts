@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SessionEntry } from '@/lib/board/types'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { fetchLiveSessions, sweepZombieSessions } from './live-sessions'
+import { fetchLiveSessions, liveStatusOf, sweepZombieSessions } from './live-sessions'
 
 const NOW = new Date('2026-09-30T12:00:00Z').getTime()
 const minutesAgo = (m: number) => new Date(NOW - m * 60_000).toISOString()
@@ -85,5 +85,11 @@ describe('fetchLiveSessions', () => {
         expect(chain).toContainEqual({ table: 'sessions', method: 'neq', args: ['status', 'idle'] })
         expect(chain).toContainEqual({ table: 'sessions', method: 'order', args: ['updated_at', { ascending: false }] })
         expect(await fetchLiveSessions(fakeSupabase(() => ({ error: { message: 'x' } })).client, ['a1'])).toBeNull()
+    })
+})
+
+describe('liveStatusOf', () => {
+    it('fails when the conversations cannot be read, instead of calling everyone idle', async () => {
+        await expect(liveStatusOf(fakeSupabase(() => ({ error: { message: 'x' } })).client, ['a1'])).rejects.toThrow()
     })
 })

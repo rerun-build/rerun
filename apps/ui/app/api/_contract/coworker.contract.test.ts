@@ -75,6 +75,21 @@ describe('a coworker in the mobile app', () => {
             expect(view.lastError).toBeNull()
         })
 
+        // RER-2168: `agents.status` is no longer kept in step, what the coworker does is read from its conversations.
+        it('says what it is doing from its conversations, whatever its row says', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/route')
+            const statusOf = async () => ((await expectContract(mobileApi.getAgent, await callRoute(GET, mobileApi.getAgent, { params: { id: SCOUT } }))) as z.infer<typeof agentViewSchema>).agent.status
+            expect(await statusOf()).toBe('waiting_human')
+
+            const thread = state.rows.sessions.find(row => (row as { id: string }).id === THREAD)!
+            Object.assign(thread, { status: 'working' })
+            expect(await statusOf()).toBe('working')
+
+            Object.assign(thread, { status: 'idle' })
+            Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { status: 'working' })
+            expect(await statusOf()).toBe('idle')
+        })
+
         it('says why it is in error, from the failed run of its latest conversation in error', async () => {
             const failed = { id: '3d4e5f6a-7b8c-4d9e-8f0a-1b2c3d4e5f6a', agent_id: SCOUT, engine_session_id: 'eng-failed', title: 'Weekly report', status: 'error', source: 'dashboard', kind: 'thread', origin_agent_id: null, automation_name: null, outcome: null, first_message: 'Write the weekly report', created_at: '2026-11-18T10:00:00.000Z', updated_at: '2026-11-18T10:05:00.000Z' } satisfies Rows<'sessions'>[number]
             state.rows.sessions.push(failed)
