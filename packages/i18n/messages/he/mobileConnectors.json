@@ -44,6 +44,7 @@
         "coworkerApps": "האפליקציות שלו",
         "serversAndKeys": "שרתים ומפתחות",
         "secret": "סוד",
+        "login": "פרטי התחברות",
         "api": "API",
         "server": "שרת MCP",
         "addOnWeb": "הוספת שרת או מפתח ב־{host}",

@@ -48,6 +48,11 @@ describe("A secret's value (RER-1640)", () => {
         expect(screen.getByLabelText('WP_USER').props.value).toBe('admin2')
     })
 
+    it('takes a new password for a login a coworker made on a site', async () => {
+        await render(<SecretValueSetting caller={caller} entry={entry({ name: 'Portal', account: 'ops@acme.test', login: { site: 'portal.test' }, detail: 'portal.test', variables: ['LOGIN_PORTAL_TEST_PASSWORD'] })} onSaved={jest.fn()} />)
+        expect(screen.getByLabelText('LOGIN_PORTAL_TEST_PASSWORD').props.secureTextEntry).toBe(true)
+    })
+
     it('lets a member who may not change the secret type nothing', async () => {
         await render(<SecretValueSetting caller={caller} entry={entry({ canChange: false })} onSaved={jest.fn()} />)
         expect(screen.getByLabelText('WP_USER').props.editable).toBe(false)

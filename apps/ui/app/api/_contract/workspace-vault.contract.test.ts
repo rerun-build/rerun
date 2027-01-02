@@ -54,6 +54,7 @@ describe("the workspace's Vault", () => {
                 entry({ id: STRIPE, slug: 'stripe', name: 'Stripe', status: 'needs_auth', oauth: { serverName: 'stripe', url: 'https://mcp.stripe.com' }, tokens: ['stripe'], coworkers: [{ id: SOCIALS, engineAgentId: 'eng-socials', name: 'Rerun Socials', spaceId: BOX }] }),
                 entry({ id: NOTION, slug: 'notion', name: 'Notion', status: 'needs_auth', oauth: { serverName: 'notion', url: 'https://mcp.notion.com/mcp' }, tokens: [] }),
                 entry({ id: 'vlt_key', kind: 'secret', slug: null, name: 'OpenAI key', envKeys: ['OPENAI_API_KEY'] }),
+                entry({ id: 'vlt_login', kind: 'secret', slug: null, name: 'Portal', label: 'ops@acme.test', login: { site: 'portal.test', passwordVar: 'LOGIN_PORTAL_TEST_PASSWORD' }, envKeys: ['LOGIN_PORTAL_TEST_PASSWORD'] }),
             ],
             coworkers: [
                 { id: 'foreman', engineAgentId: 'foreman', name: 'Chief of Staff', spaceId: '', canManage: false },
@@ -65,19 +66,22 @@ describe("the workspace's Vault", () => {
         })
         const { GET } = await import('@/app/api/v1/vault/route')
 
-        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { id: string; state: string; icon: string | null; account: string | null; detail: string | null; coworkerIds: string[]; variables?: string[] }[]; boxes: unknown; coworkers: { kind: string; boxId: string | null }[] }
+        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { id: string; state: string; icon: string | null; account: string | null; detail: string | null; coworkerIds: string[]; variables?: string[]; login?: { site: string } }[]; boxes: unknown; coworkers: { kind: string; boxId: string | null }[] }
 
         expect(read.entries.map(({ id, state, icon }) => ({ id, state, icon }))).toEqual([
             { id: GMAIL, state: 'connected', icon: '/services/gmail.svg' },
             { id: STRIPE, state: 'signedOut', icon: '/services/stripe.svg' },
             { id: NOTION, state: 'toConnect', icon: null },
             { id: 'vlt_key', state: 'connected', icon: null },
+            { id: 'vlt_login', state: 'connected', icon: null },
         ])
         expect(read.entries[0].account).toBe('theo@rerun.build')
         expect(read.entries[1].coworkerIds).toEqual([SOCIALS])
         expect(read.entries[3].detail).toBe('OPENAI_API_KEY')
         expect(read.entries[3].variables).toEqual(['OPENAI_API_KEY'])
         expect(read.entries[0]).not.toHaveProperty('variables')
+        expect(read.entries[3]).not.toHaveProperty('login')
+        expect(read.entries[4]).toMatchObject({ account: 'ops@acme.test', detail: 'portal.test', login: { site: 'portal.test' }, variables: ['LOGIN_PORTAL_TEST_PASSWORD'] })
         expect(read.boxes).toEqual([{ id: BOX, name: 'Growth' }])
         expect(read.coworkers.map(({ kind, boxId }) => ({ kind, boxId }))).toEqual([
             { kind: 'foreman', boxId: null },

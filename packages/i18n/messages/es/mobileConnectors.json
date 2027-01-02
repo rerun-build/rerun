@@ -44,6 +44,7 @@
         "coworkerApps": "Sus apps",
         "serversAndKeys": "Servidores y claves",
         "secret": "Secreto",
+        "login": "Credenciales",
         "api": "API",
         "server": "Servidor MCP",
         "addOnWeb": "Añade un servidor o una clave en {host}",

@@ -44,6 +44,7 @@
         "coworkerApps": "Неговите апликации",
         "serversAndKeys": "Сервери и клучеви",
         "secret": "Тајна",
+        "login": "Најава",
         "api": "API",
         "server": "MCP сервер",
         "addOnWeb": "Додај сервер или клуч на {host}",

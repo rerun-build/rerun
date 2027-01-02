@@ -31054,6 +31054,17 @@
                                                         ],
                                                         "type": "string"
                                                     },
+                                                    "login": {
+                                                        "properties": {
+                                                            "site": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "site"
+                                                        ],
+                                                        "type": "object"
+                                                    },
                                                     "name": {
                                                         "type": "string"
                                                     },

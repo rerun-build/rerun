@@ -44,6 +44,7 @@
         "coworkerApps": "تطبيقاته",
         "serversAndKeys": "الخوادم والمفاتيح",
         "secret": "سر",
+        "login": "بيانات دخول",
         "api": "API",
         "server": "خادم MCP",
         "addOnWeb": "أضف خادمًا أو مفتاحًا على {host}",

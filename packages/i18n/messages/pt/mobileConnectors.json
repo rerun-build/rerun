@@ -44,6 +44,7 @@
         "coworkerApps": "Seus apps",
         "serversAndKeys": "Servidores e chaves",
         "secret": "Segredo",
+        "login": "Credenciais",
         "api": "API",
         "server": "Servidor MCP",
         "addOnWeb": "Adicione um servidor ou uma chave em {host}",

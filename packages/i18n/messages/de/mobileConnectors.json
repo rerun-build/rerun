@@ -44,6 +44,7 @@
         "coworkerApps": "Seine Apps",
         "serversAndKeys": "Server und Schlüssel",
         "secret": "Geheimnis",
+        "login": "Zugangsdaten",
         "api": "API",
         "server": "MCP-Server",
         "addOnWeb": "Server oder Schlüssel auf {host} hinzufügen",

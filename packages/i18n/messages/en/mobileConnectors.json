@@ -44,6 +44,7 @@
         "coworkerApps": "Its apps",
         "serversAndKeys": "Servers and keys",
         "secret": "Secret",
+        "login": "Login",
         "api": "API",
         "server": "MCP server",
         "addOnWeb": "Add a server or a key on {host}",
@@ -273,7 +274,8 @@
         "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts.",
         "naming.work": "A suggested name for a connected account, such as a work Gmail. One short word.",
         "naming.personal": "A suggested name for a connected account, such as a personal Gmail. One short word.",
-        "naming.taken": "{app} is the name of an app, such as Instagram."
+        "naming.taken": "{app} is the name of an app, such as Instagram.",
+        "connected.login": "Kind of an entry: the email and password of an account on a website. A noun, not the action of signing in."
     },
     "health": {
         "summary": "Steps, sleep, heart rate and workouts",
