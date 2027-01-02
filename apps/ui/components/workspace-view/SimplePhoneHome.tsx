@@ -19,8 +19,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/compon
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
+import { CoworkerActivities, LiveCoworkerTile } from '@/components/workspace-view/LiveCoworkerTile'
 import { ConversationsList } from '@/components/workspace-view/conversations/ConversationsList'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
@@ -107,7 +107,7 @@ export function SimplePhoneHome() {
 
     const tile = ({ agent, latest }: Listed) => (
         <li key={agent.id}>
-            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
+            <LiveCoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
         </li>
     )
 
@@ -135,6 +135,7 @@ export function SimplePhoneHome() {
             </header>
 
             <div className="relative flex min-h-0 flex-1 flex-col">
+            <CoworkerActivities onScreen={!covered}>
             <div className="min-h-0 flex-1 overflow-y-auto pb-28">
                 {!byConversation && pinned.length > 0 && (
                     <ul aria-label={t('phone.pinned')} className="grid grid-cols-3 px-3 pt-2 pb-4 min-[480px]:grid-cols-4">
@@ -190,6 +191,7 @@ export function SimplePhoneHome() {
                     })
                 )}
             </div>
+            </CoworkerActivities>
             <MachineTransitionOverlay veil />
             </div>
 

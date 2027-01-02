@@ -7,7 +7,7 @@ import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
-import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
+import { LiveCoworkerTile } from '@/components/workspace-view/LiveCoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useForemanRowId } from '@/hooks/useForemanRowId'
 import { useSessionRows } from '@/hooks/useSessionRows'
@@ -93,8 +93,9 @@ function VisibleForemanTile({ paused, lit }: { paused: boolean; lit: boolean }) 
     const agent = useMemo(() => ({ ...base, description: tView('line'), status }), [base, tView, status])
 
     return (
-        <CoworkerTile
+        <LiveCoworkerTile
             agent={agent}
+            rowId={rowId}
             preview={preview}
             viewerId={viewerId}
             selected={open && lit}

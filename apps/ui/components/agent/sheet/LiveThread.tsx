@@ -1,13 +1,14 @@
-import { agentKindOfEngineId, agentKindPolicy, isScheduledSource, takeLivePhase, type ThreadActivity, type ThreadRow } from '@rerun/contracts'
+import { agentKindOfEngineId, agentKindPolicy, isScheduledSource, type ThreadActivity, type ThreadRow } from '@rerun/contracts'
 import { formatContact } from '@rerun/i18n/format'
-import { BorderBeam, TextShimmer } from '@rerun/ui'
+import { BorderBeam } from '@rerun/ui'
 import { FOREMAN_MOTION } from '@rerun/ui/foreman'
 import { CoworkerFace } from '@rerun/ui/inbox'
 import { MOTION } from '@rerun/ui/motion'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useLayoutEffect, useState } from 'react'
+import { useState } from 'react'
 
+import { LiveActivityLabel, onPageClock, useLivePhase } from '@/components/agent/LiveActivityLabel'
 import { Orb } from '@/components/foreman/Orb'
 import { ShaderBand, useDeepBandColors } from '@/components/ui/shader-band'
 import { CalendarClock, ChevronRightIcon, WebhookIcon } from '@/lib/icons'
@@ -17,7 +18,6 @@ import { cn } from '@/lib/utils'
 export const LIVE_CARD = { height: 56, maxWidth: 400 }
 
 const BEAM_SECONDS = 6
-const SHIMMER_SECONDS = 2
 // The grain drifts for minutes before it comes back: two cards start far apart in it.
 const GRAIN_SPREAD_MS = 60_000
 
@@ -28,21 +28,6 @@ export function ThreadSourceIcon({ thread }: { thread: ThreadRow }) {
     return <Icon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
 }
 
-/** Where the card stands in every movement, null until it has its place. */
-function useLivePhase(threadId: string): number | null {
-    const [phase, setPhase] = useState<number | null>(null)
-    useLayoutEffect(() => {
-        const place = takeLivePhase(threadId)
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- taken while rendering, a place would be lost with a render React drops
-        setPhase(place.phase)
-        return place.release
-    }, [threadId])
-    return phase
-}
-
-// Counted on the page's clock, not from the moment it came: cards that come one by one keep their distance.
-const onPageClock = (phase: number, seconds: number) => (phase + performance.now() / (seconds * 1000)) % 1
-
 // The beam has two opposite arcs: it looks the same after half a turn, so its places share one half.
 function LiveBeam({ phase }: { phase: number }) {
     const [start] = useState(() => onPageClock(phase / 2, BEAM_SECONDS))
@@ -52,15 +37,6 @@ function LiveBeam({ phase }: { phase: number }) {
 function LiveOrb({ phase }: { phase: number }) {
     const [start] = useState(() => onPageClock(phase, FOREMAN_MOTION.thinking.period))
     return <Orb size={24} state="thinking" facing="right" phase={start} />
-}
-
-function LiveLabel({ phase, label }: { phase: number; label: string }) {
-    const [start] = useState(() => onPageClock(phase, SHIMMER_SECONDS))
-    return (
-        <TextShimmer duration={SHIMMER_SECONDS} delay={-start * SHIMMER_SECONDS} className="truncate">
-            {label}
-        </TextShimmer>
-    )
 }
 
 /** A running thread as a card laid over its row: the coworker at work, and what it does right now. */
@@ -85,11 +61,7 @@ export function LiveThread({ thread, agentId, activity }: { thread: ThreadRow; a
                     <span className="truncate font-medium">{formatContact(thread.title, locale)}</span>
                 </span>
                 <span className="relative flex h-4 min-w-0 text-xs">
-                    <AnimatePresence initial={false} mode="popLayout">
-                        <motion.span key={label} {...MOTION.rise} className="flex min-w-0">
-                            {phase === null ? label : <LiveLabel phase={phase} label={label} />}
-                        </motion.span>
-                    </AnimatePresence>
+                    <LiveActivityLabel phase={phase} label={label} />
                 </span>
             </span>
             <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{shortRelativeTime(thread.createdAt, locale)}</span>
