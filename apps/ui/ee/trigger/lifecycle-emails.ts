@@ -14,7 +14,7 @@ type SweepPayload = {
     userIds?: string[]
 }
 
-const lifecycleQueue = queue({ name: 'lifecycle-emails', concurrencyLimit: 1 })
+export const lifecycleQueue = queue({ name: 'lifecycle-emails', concurrencyLimit: 1 })
 
 async function sweep(payload: SweepPayload) {
     const supabase = createServiceRoleClient()

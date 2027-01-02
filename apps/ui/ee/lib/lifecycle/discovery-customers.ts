@@ -47,7 +47,8 @@ async function findFirstPaidWithin(supabase: Client, now: Date, windows: readonl
     return found
 }
 
-// When the review is asked for, and the last moment it still is.
+// When the review is asked for, and the last moment it still is: past it only the catch-up does
+// (ee/trigger/trustpilot-catch-up.ts).
 const TRUSTPILOT_WINDOW: Window = { fromMs: TRUSTPILOT_AFTER_MS, toMs: TRUSTPILOT_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs }
 
 // Every lifetime deal redeemed inside this window, however many: a week can bring in more of them than
@@ -193,4 +194,16 @@ export async function findCustomerCandidates(supabase: Client, now: Date): Promi
         findCancelRequested(supabase, now),
     ])
     return { workspaceIds: new Set([...paying, ...lifetime, ...lifetimeToAsk, ...subscribers, ...cancelling]), userIds: signups }
+}
+
+// The paying customers past the window of `trustpilot_invite`, in no organization: who the catch-up
+// considers.
+export async function findTrustpilotBacklog(supabase: Client, now: Date): Promise<Set<number>> {
+    const customers = rowsOrThrow('workspaces', await selectAll(supabase, 'workspaces', ['id', 'plan', 'first_paid_at'] as const, { subscription_status: 'active', organization_id: { isNull: true } }, { column: 'id' }))
+    const redeemedAt = await loadRedeemedAt(supabase, customers.filter(isLifetimePlan).map(workspace => workspace.id))
+    const closedBefore = now.getTime() - TRUSTPILOT_WINDOW.toMs
+    return new Set(customers.flatMap(workspace => {
+        const since = isLifetimePlan(workspace) ? redeemedAt.get(workspace.id)?.getTime() : workspace.first_paid_at && Date.parse(workspace.first_paid_at)
+        return since && since < closedBefore ? [workspace.id] : []
+    }))
 }

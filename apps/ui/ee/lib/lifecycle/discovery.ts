@@ -399,9 +399,10 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 
 /**
  * One snapshot per person the sweeper should consider. `only` narrows the whole sweep to a few
- * accounts, which is how the task is exercised by hand without touching anybody else.
+ * accounts, which is how the task is exercised by hand without touching anybody else. `alsoWorkspaceIds`
+ * brings in the founders of workspaces no query of the sweep would find.
  */
-export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
+export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[], alsoWorkspaceIds: Iterable<number> = []): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
     const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, customers, organizationCheckouts] = await Promise.all([
@@ -433,6 +434,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
     for (const workspaceId of idleAgents.keys()) workspaceIds.add(workspaceId)
+    for (const workspaceId of alsoWorkspaceIds) workspaceIds.add(workspaceId)
     if (workspaceIds.size === 0 && userIds.size === 0) return empty
 
     // Read once here to turn the candidate workspaces into recipients, and again below over the

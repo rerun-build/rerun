@@ -448,9 +448,12 @@ function wantsCategory(snapshot: LifecycleSnapshot, category: EmailCategory): bo
  * than ending the pass, so someone who turned off product emails still hears that their trial ended.
  * The end-of-access rungs are `mandatory` and skip the category check altogether: they announce
  * that a workspace is about to be paused, which no email preference can be read as declining.
+ *
+ * `ladder` narrows the walk to some rungs, and `late` keeps one whose window has closed: a catch-up
+ * asks for both, every other rule still holds.
  */
-export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): LifecycleCandidate | null {
-    for (const key of LIFECYCLE_LADDER) {
+export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date, { ladder = LIFECYCLE_LADDER, late = false }: { ladder?: readonly LifecycleSequenceKey[]; late?: boolean } = {}): LifecycleCandidate | null {
+    for (const key of ladder) {
         const sequence = LIFECYCLE_SEQUENCES[key]
         if (!sequence.mandatory && !wantsCategory(snapshot, sequence.category)) continue
 
@@ -461,7 +464,7 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
         if (alreadySent(snapshot, key, rung.agentId, now)) continue
 
         const age = now.getTime() - rung.at.getTime()
-        if (age < (rung.delayMs ?? sequence.delayMs) || age > sequence.maxAgeMs) continue
+        if (age < (rung.delayMs ?? sequence.delayMs) || (!late && age > sequence.maxAgeMs)) continue
 
         if (!sequence.urgent && isCapped(snapshot, now)) return null
         if (sequence.category !== 'billing' && isMarketingCapped(snapshot, now)) return null
