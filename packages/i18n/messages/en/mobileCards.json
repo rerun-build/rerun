@@ -162,7 +162,9 @@
         "published.open": "Screen reader label of the button that opens a published page.",
         "published.fallbackCoworker": "Stands in for the name of a coworker that no longer exists.",
         "published.fallbackWorkspace": "Stands in for the name of a workspace that has none.",
-        "published.access.public": "Screen reader label of the small badge on a published page's thumbnail: who can open the link. {workspace} in the workspace label is the name of the workspace."
+        "published.access.public": "Screen reader label of the small badge on a published page's thumbnail: who can open the link. {workspace} in the workspace label is the name of the workspace.",
+        "computerJob.state.lost": "Badge on the card of a command a coworker runs on a linked computer: the app was closed there while it ran, nobody knows how it ended.",
+        "computerJob.terminal": "Button that opens a command-line terminal showing what the command prints."
     },
     "routineOffer": {
         "title": "{name} finished its first job",
@@ -171,5 +173,19 @@
         "notNow": "Not now",
         "created": "Routine created: every morning at 8",
         "failed": "The routine could not be created. Try again in a moment."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Running",
+            "succeeded": "Done",
+            "failed": "Failed",
+            "stopped": "Stopped",
+            "lost": "Lost",
+            "offline": "Computer offline",
+            "gone": "Unavailable"
+        },
+        "stop": "Stop",
+        "stopFailed": "Couldn't stop the job",
+        "terminal": "Terminal"
     }
 }

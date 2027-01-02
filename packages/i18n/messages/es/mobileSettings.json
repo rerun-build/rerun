@@ -272,7 +272,9 @@
             "howLong": "Cuánto tiempo",
             "cancel": "Cancelar",
             "refused": "{name} no lo aplicó. Si un coworker está usando su pantalla, inténtalo de nuevo cuando termine."
-        }
+        },
+        "machine": "Máquina del espacio",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Voz de llamada",

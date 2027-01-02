@@ -153,5 +153,19 @@
         "notNow": "今はしない",
         "created": "ルーティンを作成しました：毎朝8時",
         "failed": "ルーティンを作成できませんでした。しばらくしてからもう一度お試しください。"
+    },
+    "computerJob": {
+        "state": {
+            "running": "実行中",
+            "succeeded": "完了",
+            "failed": "失敗",
+            "stopped": "停止",
+            "lost": "中断",
+            "offline": "コンピューターがオフライン",
+            "gone": "利用不可"
+        },
+        "stop": "停止",
+        "stopFailed": "ジョブを停止できませんでした",
+        "terminal": "ターミナル"
     }
 }

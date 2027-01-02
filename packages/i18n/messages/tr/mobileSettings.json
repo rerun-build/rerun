@@ -272,7 +272,9 @@
             "howLong": "Ne kadar süre",
             "cancel": "İptal",
             "refused": "{name} bunu kabul etmedi. Bir coworker ekranını kullanıyorsa işi bitince tekrar deneyin."
-        }
+        },
+        "machine": "Çalışma alanı makinesi",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Arama sesi",

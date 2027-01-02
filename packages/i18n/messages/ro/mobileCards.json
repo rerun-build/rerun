@@ -153,5 +153,19 @@
         "notNow": "Nu acum",
         "created": "Rutină creată: în fiecare dimineață la 8",
         "failed": "Rutina nu a putut fi creată. Încercați din nou în câteva momente."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Rulează",
+            "succeeded": "Gata",
+            "failed": "Eșuat",
+            "stopped": "Oprit",
+            "lost": "Pierdut",
+            "offline": "Computer deconectat",
+            "gone": "Indisponibil"
+        },
+        "stop": "Opriți",
+        "stopFailed": "Sarcina nu a putut fi oprită",
+        "terminal": "Terminal"
     }
 }

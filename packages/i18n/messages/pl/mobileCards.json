@@ -153,5 +153,19 @@
         "notNow": "Nie teraz",
         "created": "Utworzono rutynę: co rano o 8",
         "failed": "Nie udało się utworzyć rutyny. Spróbuj ponownie za chwilę."
+    },
+    "computerJob": {
+        "state": {
+            "running": "W toku",
+            "succeeded": "Gotowe",
+            "failed": "Niepowodzenie",
+            "stopped": "Zatrzymano",
+            "lost": "Utracono",
+            "offline": "Komputer offline",
+            "gone": "Niedostępne"
+        },
+        "stop": "Zatrzymaj",
+        "stopFailed": "Nie udało się zatrzymać zadania",
+        "terminal": "Terminal"
     }
 }

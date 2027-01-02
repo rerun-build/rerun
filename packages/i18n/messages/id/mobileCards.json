@@ -153,5 +153,19 @@
         "notNow": "Nanti saja",
         "created": "Tugas rutin dibuat: tiap pagi pukul 8",
         "failed": "Tugas rutin tidak dapat dibuat. Coba lagi sebentar lagi."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Berjalan",
+            "succeeded": "Selesai",
+            "failed": "Gagal",
+            "stopped": "Dihentikan",
+            "lost": "Terputus",
+            "offline": "Komputer offline",
+            "gone": "Tidak tersedia"
+        },
+        "stop": "Hentikan",
+        "stopFailed": "Tugas tidak bisa dihentikan",
+        "terminal": "Terminal"
     }
 }

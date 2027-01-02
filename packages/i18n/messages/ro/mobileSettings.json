@@ -272,7 +272,9 @@
             "howLong": "Cât timp",
             "cancel": "Anulați",
             "refused": "{name} nu a preluat modificarea. Dacă un coworker îi folosește ecranul, încercați din nou după ce termină."
-        }
+        },
+        "machine": "Mașina spațiului de lucru",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Vocea apelului",

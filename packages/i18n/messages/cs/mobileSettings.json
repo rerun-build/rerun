@@ -272,7 +272,9 @@
             "howLong": "Jak dlouho",
             "cancel": "Zrušit",
             "refused": "Zařízení {name} to nepřijalo. Pokud jeho obrazovku používá kolega, zkus to znovu, až skončí."
-        }
+        },
+        "machine": "Stroj pracovního prostoru",
+        "terminal": "Terminál"
     },
     "voice": {
         "title": "Hlas při hovoru",

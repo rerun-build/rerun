@@ -572,5 +572,9 @@
         "recent": "Recenti",
         "title": "Reazioni",
         "all": "Tutte"
+    },
+    "terminal": {
+        "failed": "Impossibile aprire il terminale",
+        "retry": "Riprova"
     }
 }

@@ -572,5 +572,9 @@
         "recent": "Gần đây",
         "title": "Cảm xúc",
         "all": "Tất cả"
+    },
+    "terminal": {
+        "failed": "Không mở được terminal",
+        "retry": "Thử lại"
     }
 }

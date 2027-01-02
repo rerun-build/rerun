@@ -572,5 +572,9 @@
         "recent": "Terbaru",
         "title": "Reaksi",
         "all": "Semua"
+    },
+    "terminal": {
+        "failed": "Terminal tidak bisa dibuka",
+        "retry": "Coba lagi"
     }
 }

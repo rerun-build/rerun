@@ -572,5 +572,9 @@
         "recent": "Recent",
         "title": "Reacties",
         "all": "Alle"
+    },
+    "terminal": {
+        "failed": "De terminal kon niet worden geopend",
+        "retry": "Opnieuw proberen"
     }
 }

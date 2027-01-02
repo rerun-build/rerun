@@ -153,5 +153,19 @@
         "notNow": "Teď ne",
         "created": "Rutina vytvořena: každé ráno v 8",
         "failed": "Rutinu se nepodařilo vytvořit. Zkus to za chvíli znovu."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Běží",
+            "succeeded": "Hotovo",
+            "failed": "Selhalo",
+            "stopped": "Zastaveno",
+            "lost": "Ztraceno",
+            "offline": "Počítač offline",
+            "gone": "Nedostupné"
+        },
+        "stop": "Zastavit",
+        "stopFailed": "Úlohu se nepodařilo zastavit",
+        "terminal": "Terminál"
     }
 }

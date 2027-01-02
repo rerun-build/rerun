@@ -272,7 +272,9 @@
             "howLong": "Wie lange",
             "cancel": "Abbrechen",
             "refused": "{name} hat es nicht übernommen. Falls ein Coworker den Bildschirm nutzt, versuche es erneut, sobald er fertig ist."
-        }
+        },
+        "machine": "Workspace-Maschine",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Anrufstimme",

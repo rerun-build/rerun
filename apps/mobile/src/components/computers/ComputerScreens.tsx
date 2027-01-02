@@ -13,8 +13,10 @@ import { AppText } from '@/components/ui/AppText'
 import { Card, GROUPED_ROW_HEIGHT, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
+import { useTerminalComputer } from '@/data/useMentionComputers'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { useBrandName } from '@/data/useBrand'
+import { openTerminal } from '@/terminal/open-terminal'
 import { spacing } from '@/theme/tokens'
 import type { Coworker } from '@/types/coworker'
 
@@ -61,21 +63,24 @@ function LinkComputer() {
     )
 }
 
-// The computers linked to the workspace, each opening its coworkers' modes, and how to link another.
+// The machine of the workspace, opening a terminal there, the computers linked to it, each opening its
+// coworkers' modes, and how to link another.
 export function ComputersScreen() {
     const t = useTranslations('mobileSettings.computers')
     const caller = useCaller()
     const [computers, setComputers] = useState<ComputerSummary[] | null>(null)
     const [failed, setFailed] = useState(false)
     const [canLink, setCanLink] = useState(false)
+    const [machineTerminal, setMachineTerminal] = useState(false)
 
     useFocusEffect(
         useCallback(() => {
             if (!caller) return
-            readComputers(caller).then(
+            readComputers(caller, { machine: true }).then(
                 read => {
                     setComputers(read.computers)
                     setCanLink(read.canLink)
+                    setMachineTerminal(read.machineTerminal)
                     setFailed(false)
                 },
                 () => setFailed(true)
@@ -85,6 +90,11 @@ export function ComputersScreen() {
 
     return (
         <SettingsSheet title={t('title')}>
+            {machineTerminal && (
+                <Card>
+                    <SettingsRow testID="machine-terminal" icon="server" label={t('machine')} value={t('terminal')} accessory="chevron" onPress={() => openTerminal({ target: { kind: 'machine' }, title: t('machine') })} />
+                </Card>
+            )}
             {computers === null ? (
                 failed ? <Failed text={t('loadFailed')} /> : <Loading rows={2} />
             ) : computers.length === 0 ? (
@@ -120,6 +130,7 @@ export function ComputerApprovalsScreen() {
     const t = useTranslations('mobileSettings.computers')
     const caller = useCaller()
     const coworkers = useCoworkers()
+    const terminal = useTerminalComputer(id)
     const [computer, setComputer] = useState<Approvals | null>(null)
     const [failed, setFailed] = useState(false)
 
@@ -162,6 +173,11 @@ export function ComputerApprovalsScreen() {
     const lockedReason = !computer ? null : !computer.canManage ? t('managersOnly') : null
     return (
         <SettingsSheet title={computer?.name ?? name}>
+            {terminal && (
+                <Card>
+                    <SettingsRow testID="computer-terminal" icon="terminal" label={t('terminal')} accessory="chevron" onPress={() => openTerminal({ target: { kind: 'computer', computerId: terminal.id }, title: terminal.name })} />
+                </Card>
+            )}
             {computer === null ? (
                 failed ? <Failed text={t('loadFailed')} /> : <Loading rows={3} />
             ) : computer.settings === null ? (

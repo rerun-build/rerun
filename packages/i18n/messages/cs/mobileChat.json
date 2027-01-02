@@ -572,5 +572,9 @@
         "recent": "Nedávné",
         "title": "Reakce",
         "all": "Vše"
+    },
+    "terminal": {
+        "failed": "Terminál se nepodařilo otevřít",
+        "retry": "Zkusit znovu"
     }
 }

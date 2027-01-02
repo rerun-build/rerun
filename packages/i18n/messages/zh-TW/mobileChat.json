@@ -572,5 +572,9 @@
         "recent": "最近使用",
         "title": "回應",
         "all": "全部"
+    },
+    "terminal": {
+        "failed": "無法開啟終端機",
+        "retry": "重試"
     }
 }

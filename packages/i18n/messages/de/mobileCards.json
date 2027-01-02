@@ -153,5 +153,19 @@
         "notNow": "Nicht jetzt",
         "created": "Routine erstellt: jeden Morgen um 8 Uhr",
         "failed": "Die Routine konnte nicht erstellt werden. Versuch es gleich noch einmal."
+    },
+    "computerJob": {
+        "state": {
+            "running": "Läuft",
+            "succeeded": "Fertig",
+            "failed": "Fehlgeschlagen",
+            "stopped": "Gestoppt",
+            "lost": "Verloren",
+            "offline": "Computer offline",
+            "gone": "Nicht verfügbar"
+        },
+        "stop": "Stoppen",
+        "stopFailed": "Der Job ließ sich nicht stoppen",
+        "terminal": "Terminal"
     }
 }

@@ -153,5 +153,19 @@
         "notNow": "暫時不要",
         "created": "已建立例行工作：每天早上 8 點",
         "failed": "無法建立例行工作。請稍後再試。"
+    },
+    "computerJob": {
+        "state": {
+            "running": "執行中",
+            "succeeded": "完成",
+            "failed": "失敗",
+            "stopped": "已停止",
+            "lost": "已中斷",
+            "offline": "電腦離線",
+            "gone": "無法使用"
+        },
+        "stop": "停止",
+        "stopFailed": "無法停止工作",
+        "terminal": "終端機"
     }
 }

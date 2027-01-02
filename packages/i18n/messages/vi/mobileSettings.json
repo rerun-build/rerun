@@ -272,7 +272,9 @@
             "howLong": "Trong bao lâu",
             "cancel": "Hủy",
             "refused": "{name} chưa nhận thay đổi này. Nếu có coworker đang dùng màn hình, hãy thử lại khi họ xong."
-        }
+        },
+        "machine": "Máy của workspace",
+        "terminal": "Terminal"
     },
     "voice": {
         "title": "Giọng cuộc gọi",

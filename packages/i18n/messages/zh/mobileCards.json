@@ -153,5 +153,19 @@
         "notNow": "暂不",
         "created": "已创建例行任务：每天早上 8 点",
         "failed": "无法创建例行任务。请稍后重试。"
+    },
+    "computerJob": {
+        "state": {
+            "running": "运行中",
+            "succeeded": "已完成",
+            "failed": "失败",
+            "stopped": "已停止",
+            "lost": "已中断",
+            "offline": "电脑离线",
+            "gone": "不可用"
+        },
+        "stop": "停止",
+        "stopFailed": "无法停止任务",
+        "terminal": "终端"
     }
 }

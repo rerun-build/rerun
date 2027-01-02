@@ -21619,9 +21619,147 @@
                 "x-mobile-api": "getClientConfig"
             }
         },
+        "/api/v1/computer-jobs/{id}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "computer",
+                        "required": true,
+                        "schema": {
+                            "maxLength": 100,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "stopComputerJob"
+            },
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "computer",
+                        "required": true,
+                        "schema": {
+                            "maxLength": 100,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "gone": {
+                                            "type": "boolean"
+                                        },
+                                        "job": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "endedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "startedAt": {
+                                                    "type": "string"
+                                                },
+                                                "state": {
+                                                    "enum": [
+                                                        "running",
+                                                        "succeeded",
+                                                        "failed",
+                                                        "stopped",
+                                                        "lost"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "state",
+                                                "startedAt",
+                                                "endedAt"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "output": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "job",
+                                        "output",
+                                        "gone"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getComputerJob"
+            }
+        },
         "/api/v1/computers": {
             "get": {
-                "parameters": [],
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "machine",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "1"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "content": {
@@ -21651,6 +21789,9 @@
                                                             "offline"
                                                         ],
                                                         "type": "string"
+                                                    },
+                                                    "terminal": {
+                                                        "type": "boolean"
                                                     }
                                                 },
                                                 "required": [
@@ -21662,6 +21803,9 @@
                                                 "type": "object"
                                             },
                                             "type": "array"
+                                        },
+                                        "machineTerminal": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
@@ -31274,6 +31418,130 @@
                     }
                 },
                 "x-mobile-api": "installTemplate"
+            }
+        },
+        "/api/v1/terminal": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "kind": {
+                                                "enum": [
+                                                    "machine"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "kind"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "computerId": {
+                                                "format": "uuid",
+                                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                "type": "string"
+                                            },
+                                            "jobId": {
+                                                "maxLength": 64,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "kind": {
+                                                "enum": [
+                                                    "computer"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "kind",
+                                            "computerId"
+                                        ],
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "socketUrl": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "socketUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "openTerminal"
             }
         },
         "/api/v1/vault": {
