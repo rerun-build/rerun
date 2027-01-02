@@ -21,20 +21,19 @@ type AskingConversation = {
 }
 
 // A request to spend credits is not theirs to answer once the organization closed them: a conversation
-// that waited on nothing else stops asking for someone. Answers whether its row moved.
-export async function pendingRequestIn({ workspaceId, sessionId, messages, proposal = null, proposalWaits = async () => proposal !== null }: AskingConversation): Promise<{ peek: PendingRequestPeek; settled: boolean }> {
+// that waited on nothing else stops asking for someone.
+export async function pendingRequestIn({ workspaceId, sessionId, messages, proposal = null, proposalWaits = async () => proposal !== null }: AskingConversation): Promise<PendingRequestPeek> {
     const asked = pendingRequestPeek(messages, proposal)
     const { credits } = await workspaceFeaturesOf(workspaceId)
-    if (credits) return { peek: asked, settled: false }
+    if (credits) return asked
     const peek = pendingRequestPeek(withoutSpending(messages), proposal)
-    const settled = asked.pending?.kind === 'spend' && !peek.pending && !(await proposalWaits()) && (await clearSpendAttention(sessionId))
-    return { peek, settled }
+    if (asked.pending?.kind === 'spend' && !peek.pending && !(await proposalWaits())) await clearSpendAttention(sessionId)
+    return peek
 }
 
-async function clearSpendAttention(sessionId: string): Promise<boolean> {
-    const { data, error } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_approval').select('id')
+async function clearSpendAttention(sessionId: string): Promise<void> {
+    const { error } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_approval')
     if (error) reportBestEffortFailure(error, 'spend request attention not cleared', { sessionId })
-    return !!data?.length
 }
 
 // What the conversation waits on, read the way the chat would read it when opened: its last turn is
@@ -45,6 +44,5 @@ export async function readPendingRequest(sessionId: string, actor?: Actor): Prom
     if (!ctx || !ctx.engineSessionId) return pendingRequestPeek([])
     const { conn, engineAgentId, engineSessionId } = ctx
     const [lastTurn, proposals] = await Promise.all([getSessionMessagePage(conn, engineAgentId, engineSessionId, { turns: 1 }), listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => [])])
-    const { peek } = await pendingRequestIn({ workspaceId: caller.workspaceId, sessionId, messages: transformEngineMessages(lastTurn?.messages ?? []), proposal: openSkillProposal(proposals) })
-    return peek
+    return pendingRequestIn({ workspaceId: caller.workspaceId, sessionId, messages: transformEngineMessages(lastTurn?.messages ?? []), proposal: openSkillProposal(proposals) })
 }

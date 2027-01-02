@@ -81,10 +81,9 @@ const sessions: SessionRow[] = [
 ]
 const coworkerSessions = sessions.filter(session => session.agent_id !== 'agent-cos')
 const engine_pool: Row<'engine_pool'>[] = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
-const foreman_conversations: Row<'foreman_conversations'>[] = []
 const workspace_onboarding: Row<'workspace_onboarding'>[] = [{ workspace_id: 7, answers: { company_name: 'Atelier Nord', foreman: { language: 'en' } } }]
 
-const tables = { agents, spaces, sessions, engine_pool, foreman_conversations, workspace_onboarding, space_members: [], workspaces: [{ id: 7, waitlisted_at: null, boxes_archived_at: null }] }
+const tables = { agents, spaces, sessions, engine_pool, workspace_onboarding, space_members: [], workspaces: [{ id: 7, waitlisted_at: null, boxes_archived_at: null }] }
 
 // A write answers its payload, with the id the database gives a new conversation.
 function withNewSessionId(read: SupabaseResolver): SupabaseResolver {

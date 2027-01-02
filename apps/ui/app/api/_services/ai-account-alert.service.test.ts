@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
-import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { alertBanner, alertHeadBannerByLocale } from '@/lib/email/board-banner'
@@ -16,7 +15,6 @@ vi.mock('@/lib/engine/client', () => ({ getAgent: vi.fn(), getConnectionUsage: v
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
 vi.mock('./email.service', () => ({ sendAccountSignedOutEmail: vi.fn() }))
-vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertBanner: vi.fn(async () => undefined), alertHeadBannerByLocale: vi.fn(() => async () => 'https://app.test/og/alert-head?provider=claude') }))
 
 const WORKSPACE_ID = 7
@@ -396,16 +394,6 @@ describe('releaseSignedOutSessions', () => {
         await releaseSignedOutSessions(WORKSPACE_ID, 'claude')
 
         expect(released()).toHaveLength(1)
-    })
-
-    it('copies a conversation of the Chief of Staff it released to the table the shipped apps listen to', async () => {
-        tables.agents.push({ id: 'chief', name: 'Chief of Staff', engine_agent_id: 'foreman', workspace_id: WORKSPACE_ID, kind: 'foreman', disabled_at: null, created_at: '0' })
-        tables.sessions = [session('thread', 'chief'), session('s1', 'a1')]
-        tables.notifications = [said('thread', 'chief', '2026-11-27T06:30:00Z', 'error', refused('claude')), said('s1', 'a1', '2026-11-27T06:30:00Z', 'error', refused('claude'))]
-
-        await releaseSignedOutSessions(WORKSPACE_ID, 'claude')
-
-        expect(vi.mocked(copyToShippedForemanRow).mock.calls).toEqual([['thread']])
     })
 
     it('releases hundreds of conversations a few at a time, every one of them', async () => {

@@ -10,7 +10,6 @@ import { alertBanner, alertHeadBannerByLocale, BANNER_WARM_BACKGROUND_MS } from 
 import { AI_PROVIDER_PARAM, PLAN_PROVIDERS, planName, RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
-import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 import { causeAlertBoard } from '@/lib/og/alert-crew'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -195,11 +194,10 @@ export async function releaseSignedOutSessions(workspaceId: number, provider: st
         if (connections.some(connection => isRejected(connection) && (!provider || connection.provider === provider))) return
 
         const supabase = createServiceRoleClient()
-        const { data: agents, error: agentsError } = await selectAll(supabase, 'agents', ['id', 'kind'] as const, { workspace_id: workspaceId })
+        const { data: agents, error: agentsError } = await selectAll(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId })
         if (agentsError) return failedTo('read the coworkers', agentsError)
         const agentIds = (agents ?? []).map(agent => agent.id)
         if (!agentIds.length) return
-        const chief = new Set((agents ?? []).filter(agent => agent.kind === 'foreman').map(agent => agent.id))
 
         const { data: failed, error: failedError } = await selectAll(supabase, 'sessions', ['id', 'agent_id', 'engine_session_id'] as const, { agent_id: agentIds, status: 'error' })
         if (failedError) return failedTo('read the conversations in error', failedError)
@@ -223,13 +221,11 @@ export async function releaseSignedOutSessions(workspaceId: number, provider: st
             const last = lastWord.get(`${session.agent_id}:${session.engine_session_id}`)
             return last?.kind === 'error' && refusedHere(last.metadata)
         })
-        const chiefSessions = new Set(released.filter(session => chief.has(session.agent_id)).map(session => session.id))
 
         for (const batch of inBatches(released.map(session => session.id))) {
             // The status filter is the race guard: a conversation back at work since belongs to its run.
-            const { data: updated, error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).in('id', batch).eq('status', 'error').select('id')
+            const { error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).in('id', batch).eq('status', 'error')
             if (error) failedTo('release the conversations', error)
-            for (const row of updated ?? []) if (chiefSessions.has(row.id)) await copyToShippedForemanRow(row.id)
         }
     } catch (err) {
         failedTo('release the conversations', err)

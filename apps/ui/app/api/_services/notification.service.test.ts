@@ -15,7 +15,7 @@ vi.mock('./notification-audience.service', () => ({ participantIdOf: vi.fn(), re
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: mocks.authenticateEngineToken }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: mocks.ensureForemanAgentRow }))
-vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn(), openForemanRoutineThread: mocks.openForemanRoutineThread }))
+vi.mock('@/lib/foreman/conversation', () => ({ openForemanRoutineThread: mocks.openForemanRoutineThread }))
 vi.mock('@/lib/foreman/checkin-thread', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/checkin-thread')>()), openCheckinThread: mocks.openCheckinThread }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: vi.fn(), resolveWorkspaceOwner: vi.fn() }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))

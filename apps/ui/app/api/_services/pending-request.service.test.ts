@@ -25,10 +25,9 @@ beforeEach(() => {
 
 describe('a conversation waiting on a spend', () => {
     it('stops asking for someone once the organization closed the credits', async () => {
-        const { peek, settled } = await pendingRequestIn(conversation)
+        const peek = await pendingRequestIn(conversation)
 
         expect(peek.pending).toBeNull()
-        expect(settled).toBe(true)
         const [write] = state.db!.writes('sessions')
         expect(write.payload).toEqual({ status: 'idle' })
         expect(write.filters.filter(filter => filter.method === 'eq').map(filter => filter.args)).toEqual([['id', 's1'], ['status', 'awaiting_approval']])
@@ -36,24 +35,22 @@ describe('a conversation waiting on a spend', () => {
 
     it('keeps waiting while the credits are open', async () => {
         state.credits = true
-        const { peek, settled } = await pendingRequestIn(conversation)
+        const peek = await pendingRequestIn(conversation)
 
         expect(peek.pending?.kind).toBe('spend')
-        expect(settled).toBe(false)
         expect(state.db!.writes('sessions')).toEqual([])
     })
 
     it('keeps waiting on a skill proposed in the same conversation', async () => {
-        expect((await pendingRequestIn({ ...conversation, proposal })).settled).toBe(false)
-        expect((await pendingRequestIn({ ...conversation, proposalWaits: async () => true })).settled).toBe(false)
+        await pendingRequestIn({ ...conversation, proposal })
+        await pendingRequestIn({ ...conversation, proposalWaits: async () => true })
         expect(state.db!.writes('sessions')).toEqual([])
     })
 
     it('leaves a conversation that waits on anything else', async () => {
-        const { peek, settled } = await pendingRequestIn({ ...conversation, messages: asking('ask_user', { questions: [{ question: 'Which city?' }] }) })
+        const peek = await pendingRequestIn({ ...conversation, messages: asking('ask_user', { questions: [{ question: 'Which city?' }] }) })
 
         expect(peek.pending?.kind).toBe('question')
-        expect(settled).toBe(false)
         expect(state.db!.writes('sessions')).toEqual([])
     })
 })

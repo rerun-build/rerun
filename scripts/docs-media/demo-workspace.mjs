@@ -234,7 +234,6 @@ async function clearChiefOfStaff(admin, workspaceId) {
         await check(admin.from('sessions').delete().in('agent_id', ids), 'clear the Chief of Staff sessions')
         await check(admin.from('agents').delete().in('id', ids), 'clear the Chief of Staff')
     }
-    await check(admin.from('foreman_conversations').delete().eq('workspace_id', workspaceId), 'clear the Chief of Staff conversation')
 }
 
 const COMPUTER = { id: '5c2e8f14-7a3b-4d6e-9f01-2b3c4d5e6f70', handle: 'studio-mac', name: 'Studio Mac' }
@@ -437,7 +436,7 @@ export async function seedDemoWorkspace({ admin, workspaceId, userId, email, api
     // writes a new one as soon as an open page finds none: it goes right before ours is written.
     await clearChiefOfStaff(admin, workspaceId)
     const [foreman] = await check(admin.from('agents').insert({ workspace_id: workspaceId, kind: 'foreman', space_id: null, name: 'Chief of Staff', engine_agent_id: 'foreman' }).select('id'), 'write the Chief of Staff')
-    const [general] = await check(
+    await check(
         admin.from('sessions').insert({
             agent_id: foreman.id,
             owner_user_id: userId,
@@ -448,22 +447,8 @@ export async function seedDemoWorkspace({ admin, workspaceId, userId, email, api
             title: 'General',
             created_at: FOREMAN_SESSION.turns[0].at,
             updated_at: FOREMAN_SESSION.turns.at(-1).at,
-        }).select('id'),
-        'open the Chief of Staff conversation',
-    )
-    await check(
-        admin.from('foreman_conversations').insert({
-            id: general.id,
-            workspace_id: workspaceId,
-            user_id: userId,
-            backend: 'engine',
-            kind: 'general',
-            engine_session_id: FOREMAN_SESSION.id,
-            status: 'idle',
-            created_at: FOREMAN_SESSION.turns[0].at,
-            updated_at: FOREMAN_SESSION.turns.at(-1).at,
         }),
-        'copy it for the shipped builds',
+        'open the Chief of Staff conversation',
     )
 
     for (const page of BRAIN_PAGES) {

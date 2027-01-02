@@ -6,7 +6,7 @@ import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service
 import { ApiError } from '@/lib/api-error'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { EngineRequestError, forkSessionMessage, supportsMessageFork } from '@/lib/engine/client'
-import { copyToShippedForemanRow, nameThreadAfter } from '@/lib/foreman/conversation'
+import { nameThreadAfter } from '@/lib/foreman/conversation'
 import { refusal } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -35,7 +35,6 @@ export async function forkConversationMessage(sessionId: string, messageId: stri
     const seed = messagePreview(forked.text)
     const forkId = await createSessionRow(ctx.agentId, forked.sessionId, seed, null, 'dashboard', 'thread', seed, origin.owner_user_id)
     await recordTranscriptEnd(forkId, [{ id: `${ENGINE_MESSAGE_ID_PREFIX}${forked.sessionId}`, role: forked.role, parts: [{ type: 'text', text: forked.text }] }]).catch(err => console.error('[conversation] could not record the preview of a forked thread', err))
-    await copyToShippedForemanRow(forkId)
     if (seed) nameThreadAfter(forkId, seed, ctx.conn.workspaceId)
     return { sessionId: forkId, title: seedSessionTitle(seed) }
 }

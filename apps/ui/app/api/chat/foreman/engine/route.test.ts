@@ -6,7 +6,7 @@ import { startChat } from '@/lib/chat/start-chat'
 import { NOT_THE_COWORKERS_NOTE } from '@/lib/chat/thread-note'
 import { addPickedAppsToVault } from '@/app/api/_services/vault-install.service'
 import { cancelRun, supportsForemanVault } from '@/lib/engine/client'
-import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
+import { cancelForemanSessionRuns, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanEngineBrief } from '@/lib/foreman/engine-brief'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { loadForemanState } from '@/lib/foreman/state'
@@ -52,7 +52,6 @@ vi.mock('@/lib/foreman/conversation', () => ({
     loadForemanConversation: vi.fn(),
     loadForemanConversationById: vi.fn(),
     startEngineConversation: vi.fn(),
-    copyToShippedForemanRow: vi.fn(),
 }))
 vi.mock('@/lib/foreman/engine-brief', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/engine-brief')>()), foremanEngineBrief: vi.fn() }))
 vi.mock('@/lib/foreman/profile', () => ({ readAnswers: vi.fn(), writeAnswers: vi.fn() }))
@@ -297,7 +296,6 @@ describe('/api/chat/foreman/engine', () => {
 
             expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ sessionId: 'engine-general' })
             expect(recordMessageSent).toHaveBeenCalledWith('general', expect.objectContaining({ userId: 'user-1' }), 'ship it')
-            expect(copyToShippedForemanRow).toHaveBeenCalledWith('general')
             expect(startEngineConversation).not.toHaveBeenCalled()
             expect(response.headers.get('X-Session-Id')).toBe('general')
         })

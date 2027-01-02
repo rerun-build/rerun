@@ -11,7 +11,7 @@ import { cancelRunAction } from '@/app/api/_actions/agent.actions'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { copyToShippedForemanRow, readForemanPendingRequest } from '@/lib/foreman/conversation'
+import { readForemanPendingRequest } from '@/lib/foreman/conversation'
 import { listSessionsOfPlace, listThreadPlaces } from '@/app/api/_services/thread-folders.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { readPendingRequest } from '@/app/api/_services/pending-request.service'
@@ -28,7 +28,7 @@ export async function finalizeSessionAction(sessionId: string, status: 'idle' | 
 
 export async function acknowledgeSessionAlertAction(sessionId: string): Promise<void> {
     await assertSessionInWorkspace(sessionId)
-    if (await clearSessionAlert(sessionId)) await copyToShippedForemanRow(sessionId)
+    await clearSessionAlert(sessionId)
 }
 
 // `ran` is false when there was nothing left to run: another member ran it or marked it read first.

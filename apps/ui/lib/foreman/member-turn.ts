@@ -10,7 +10,7 @@ import { noteRefusal } from '@/lib/chat/thread-note'
 import { randomUuid } from '@/lib/random-uuid'
 import { embedAhead } from '@/lib/services/embed'
 import { memberContext } from './checkin-context'
-import { copyToShippedForemanRow, engineSessionOf, startEngineConversation } from './conversation'
+import { engineSessionOf, startEngineConversation } from './conversation'
 import { foremanTurnParams } from './engine-turn'
 import { workspaceHasChiefOfStaff } from './availability.server'
 import { loadForemanState } from './state'
@@ -69,7 +69,6 @@ export async function startForemanTurnAsMember(actor: UserActor, message: string
             await startEngineConversation(ctx, sessionId, engineSessionId, message, 'thread', 'api')
             return sessionId
         },
-        recorded: copyToShippedForemanRow,
     })
 
     if (!res.ok) {

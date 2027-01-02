@@ -26,7 +26,7 @@ import { computeRecipients, isEmailedKind, needsOwnerFollow, wantsIncidentEmail,
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { coworkerAlertBoard } from '@/lib/og/alert-crew'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
-import { copyToShippedForemanRow, openForemanRoutineThread } from '@/lib/foreman/conversation'
+import { openForemanRoutineThread } from '@/lib/foreman/conversation'
 import { CHECKIN_ROUTINE_NAME, isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-thread'
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -298,9 +298,8 @@ export async function liftLimitPause(workspaceId: number, engineAgentId: string,
     const supabase = createServiceRoleClient()
     const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
     if (!agent) return
-    const { data: updated, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'working', limit_resumes_at: null }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId).not('limit_resumes_at', 'is', null).select('id')
+    const { error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'working', limit_resumes_at: null }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId).not('limit_resumes_at', 'is', null)
     if (error) console.error('[notification] failed to lift the paused session', error)
-    if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
 }
 
 // A routine created from a chat runs in that chat (RER-1186): nothing creates a session, so the
@@ -314,7 +313,6 @@ export async function markRunInConversation(workspaceId: number, engineAgentId: 
     const query = supabase.from('sessions').update<SessionUpdate>({ status: 'working' }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId)
     const { data: updated, error } = await (carriesOn ? query : query.not('source', 'in', '(schedule,trigger)')).select('id')
     if (error) console.error('[notification] failed to mark the conversation of a routine run', error)
-    if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
     return (updated ?? []).length > 0
 }
 
@@ -324,9 +322,8 @@ export async function touchConversation(workspaceId: number, engineAgentId: stri
     const supabase = createServiceRoleClient()
     const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
     if (!agent) return
-    const { data: touched, error } = await supabase.from('sessions').update<SessionUpdate>({ updated_at: new Date().toISOString() }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId).select('id')
+    const { error } = await supabase.from('sessions').update<SessionUpdate>({ updated_at: new Date().toISOString() }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId)
     if (error) console.error('[notification] failed to touch a conversation written without a run', error)
-    if (agent.kind === 'foreman') for (const row of touched ?? []) await copyToShippedForemanRow(row.id)
 }
 
 // `preview`, the line of the reply, goes in the same write: Realtime checks every write of `sessions`
@@ -347,15 +344,13 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
         const { data: updated, error, count } = await query.select('id')
         if (error) console.error('[notification] failed to update session status', error)
         written = !!updated?.length
-        if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
         // Postgres does not fail an UPDATE that matches nothing, so an unmirrored session would
         // silently keep whatever status it ends up with.
-        else if (count === 0 && status !== 'idle') console.warn('[notification] no session row for', { agentId, engineSessionId: notification.sessionId, status })
+        if (agent.kind !== 'foreman' && count === 0 && status !== 'idle') console.warn('[notification] no session row for', { agentId, engineSessionId: notification.sessionId, status })
         if (agent.kind !== 'foreman' && endsWell(notification)) await releaseEarlierErrors(supabase, agentId)
         for (const row of updated ?? []) {
             // Every check-in of the Chief of Staff bears the same name, each about something else.
-            const replaced = await setAsideEarlierRequests(supabase, row.id, status, agent.kind === 'foreman' ? CHECKIN_ROUTINE_NAME : undefined)
-            if (agent.kind === 'foreman') for (const id of replaced) await copyToShippedForemanRow(id)
+            await setAsideEarlierRequests(supabase, row.id, status, agent.kind === 'foreman' ? CHECKIN_ROUTINE_NAME : undefined)
         }
     } catch (err) {
         console.error('[notification] failed to update session status', err)

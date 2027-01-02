@@ -48,7 +48,6 @@ const tables = {
     sessions,
     spaces: [{ id: 'space-sales', workspace_id: 7, name: 'Sales', visibility: 'workspace', created_at: '2026-11-02T09:00:00.000Z' }],
     engine_pool: [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }],
-    foreman_conversations: [],
     space_members: [],
     workspaces: [{ id: 7, waitlisted_at: null, boxes_archived_at: null }],
 }

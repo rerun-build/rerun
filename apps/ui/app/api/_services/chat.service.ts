@@ -278,12 +278,11 @@ export async function recordMessageSent(sessionId: string, sender: MessageSender
 }
 
 // A heads-up read, or the error a run stopped on once seen in its conversation (RER-1328): only those are
-// cleared, a run started since then owns the status now. True when it cleared one.
-export async function clearSessionAlert(sessionId: string): Promise<boolean> {
+// cleared, a run started since then owns the status now.
+export async function clearSessionAlert(sessionId: string): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data, error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).in('status', ['awaiting_ack', 'error']).select('id')
+    const { error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).in('status', ['awaiting_ack', 'error'])
     if (error) throw error
-    return (data ?? []).length > 0
 }
 
 // A message the screening held, run anyway by a member who may use the coworker. The status is the

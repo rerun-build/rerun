@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, keeps, writeMethodOf } from '@/test/supabase-fake'
 
 type Row = Record<string, unknown>
-const state = vi.hoisted(() => ({ client: null as unknown, copied: [] as string[] }))
+const state = vi.hoisted(() => ({ client: null as unknown }))
 
 vi.mock('next/server', () => ({ after: () => {} }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.client }))
@@ -18,7 +18,7 @@ vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () 
 vi.mock('./run-alert.service', () => ({ alertOnRunEnd: async () => {} }))
 vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => true }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
-vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: async (id: string) => void state.copied.push(id), openForemanRoutineThread: async () => null }))
+vi.mock('@/lib/foreman/conversation', () => ({ openForemanRoutineThread: async () => null }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
 
 const WORKSPACE = 24
@@ -90,7 +90,6 @@ const statuses = (sessions: Row[]) => sessions.map(session => session.status)
 
 let errors: ReturnType<typeof vi.spyOn>
 beforeEach(() => {
-    state.copied = []
     errors = vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -177,7 +176,6 @@ describe('a routine of the Chief of Staff that asks again', () => {
         world(runs)
         await asks(runs[2])
         expect(statuses(runs)).toEqual(['awaiting_question', 'idle', 'awaiting_question'])
-        expect(state.copied).toEqual(['run-9', 'run-8'])
     })
 
     it('leaves the check-ins alone: they share a name, not a subject', async () => {

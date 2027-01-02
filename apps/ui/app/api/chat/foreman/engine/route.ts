@@ -11,7 +11,7 @@ import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { embedAhead } from '@/lib/services/embed'
 import { cancelRun, getRun, supportsForemanVault } from '@/lib/engine/client'
-import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
+import { cancelForemanSessionRuns, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanTurnParams } from '@/lib/foreman/engine-turn'
 import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
@@ -147,7 +147,6 @@ export async function POST(req: Request): Promise<Response> {
             await startEngineConversation(ctx, sessionId, engineSessionId, text, kind)
             return sessionId
         },
-        recorded: copyToShippedForemanRow,
     })
 }
 
