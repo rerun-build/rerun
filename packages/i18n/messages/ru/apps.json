@@ -157,6 +157,7 @@
         "routingTooltip": "Кто отвечает",
         "disconnectTitle": "Отключить {name}?",
         "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Слот останется в вашем тарифе, пока вы не удалите его в разделе «Оплата».",
+        "disconnectDescriptionTrial": "Его коллеги сразу потеряют инструменты {provider}. Пробный слот тоже уйдёт из вашего тарифа.",
         "disconnectDescriptionLifetime": "Его коллеги сразу потеряют инструменты {provider}. Слот останется за вами, пока вы не вернёте его здесь.",
         "disconnect": "Отключить",
         "disconnectTooltip": "Отключить этот аккаунт",

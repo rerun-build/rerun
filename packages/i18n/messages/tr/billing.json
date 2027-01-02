@@ -1129,7 +1129,6 @@
             "loading": "Kullanılan hesaplar kontrol ediliyor…",
             "disconnectFirst": "Önce bir {app} hesabının bağlantısını kesin.",
             "trialOneSlot": "Deneme tek bir yerle çalışır. Daha fazlası için Pro'yu başlatın.",
-            "trialKeepsSlot": "Deneme yeri, Pro başlayana kadar kalır.",
             "connectHint": "Hesapları doğrudan uygulamadan bağlayın: her biri bir yer doldurur.",
             "cantRemoveUsed": "İçinde hesap olan bir yer kaldırılamaz: önce hesabın bağlantısını kesin.",
             "addedLine": "{app}, +{count, plural, one {# yer} other {# yer}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Yerler güncellendi",
                 "addedBody": "Yeri kullanmaya başlamak için yeni hesabı uygulamadan bağlayın.",
-                "removedBody": "Yer, {date} tarihinde planınızdan çıkar."
+                "removedBody": "Yer, {date} tarihinde planınızdan çıkar.",
+                "removedBodyTrial": "Pro bu yer olmadan başlar."
             },
             "creditSold": {
                 "paidWith": "{brand} kredileriyle ödenir",

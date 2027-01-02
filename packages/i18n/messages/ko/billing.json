@@ -1129,7 +1129,6 @@
             "loading": "사용 중인 계정 확인 중…",
             "disconnectFirst": "먼저 {app} 계정 연결을 해제하세요.",
             "trialOneSlot": "체험에서는 슬롯 하나만 쓸 수 있어요. 더 쓰려면 Pro를 시작하세요.",
-            "trialKeepsSlot": "체험 슬롯은 Pro가 시작될 때까지 유지돼요.",
             "connectHint": "앱에서 직접 계정을 연결하세요. 계정마다 슬롯 하나를 써요.",
             "cantRemoveUsed": "계정이 연결된 슬롯은 뺄 수 없어요. 먼저 계정 연결을 해제하세요.",
             "addedLine": "{app}, +{count, plural, other {슬롯 #개}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "슬롯 변경됨",
                 "addedBody": "앱에서 새 계정을 연결하면 슬롯을 바로 쓸 수 있어요.",
-                "removedBody": "슬롯은 {date}에 요금제에서 빠져요."
+                "removedBody": "슬롯은 {date}에 요금제에서 빠져요.",
+                "removedBodyTrial": "Pro는 이 슬롯 없이 시작돼요."
             },
             "creditSold": {
                 "paidWith": "{brand} 크레딧으로 결제",

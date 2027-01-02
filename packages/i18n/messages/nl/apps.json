@@ -157,6 +157,7 @@
         "routingTooltip": "Wie antwoordt",
         "disconnectTitle": "{name} ontkoppelen?",
         "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft in je abonnement tot je hem verwijdert via Facturatie.",
+        "disconnectDescriptionTrial": "De coworkers verliezen meteen hun {provider}-tools. Ook de proefplek verdwijnt uit je abonnement.",
         "disconnectDescriptionLifetime": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft van jou tot je hem hier teruggeeft.",
         "disconnect": "Ontkoppelen",
         "disconnectTooltip": "Dit account ontkoppelen",

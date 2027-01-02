@@ -1258,7 +1258,6 @@
             "loading": "Checking the accounts in use…",
             "disconnectFirst": "Disconnect a {app} account first.",
             "trialOneSlot": "The trial runs one slot. Start Pro for more.",
-            "trialKeepsSlot": "Your trial slot stays until Pro starts.",
             "connectHint": "Connect accounts from the app itself: each one fills a slot.",
             "cantRemoveUsed": "A slot with an account in it can't be removed: disconnect the account first.",
             "addedLine": "{app}, +{count, plural, one {# slot} other {# slots}}",
@@ -1279,7 +1278,8 @@
             "success": {
                 "title": "Slots updated",
                 "addedBody": "Connect the new account from the app to put the slot to work.",
-                "removedBody": "The slot leaves your plan on {date}."
+                "removedBody": "The slot leaves your plan on {date}.",
+                "removedBodyTrial": "Pro starts without it."
             },
             "creditSold": {
                 "paidWith": "Paid with {brand} credits",

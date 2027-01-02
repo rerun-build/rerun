@@ -157,6 +157,7 @@
         "routingTooltip": "Ai trả lời",
         "disconnectTitle": "Ngắt kết nối {name}?",
         "disconnectDescription": "Các coworker của tài khoản này sẽ mất công cụ {provider} ngay lập tức. Slot vẫn nằm trong gói của bạn cho đến khi bạn gỡ nó trong Thanh toán.",
+        "disconnectDescriptionTrial": "Các coworker của tài khoản này sẽ mất công cụ {provider} ngay lập tức. Slot dùng thử cũng rời khỏi gói của bạn.",
         "disconnectDescriptionLifetime": "Các coworker của tài khoản này sẽ mất công cụ {provider} ngay lập tức. Slot vẫn thuộc về bạn cho đến khi bạn trả lại tại đây.",
         "disconnect": "Ngắt kết nối",
         "disconnectTooltip": "Ngắt kết nối tài khoản này",

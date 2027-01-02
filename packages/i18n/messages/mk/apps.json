@@ -157,6 +157,7 @@
         "routingTooltip": "Кој одговара",
         "disconnectTitle": "Да се исклучи {name}?",
         "disconnectDescription": "Нејзините колеги веднаш ги губат алатките на {provider}. Местото останува во твојот план додека не го отстраниш од Наплата.",
+        "disconnectDescriptionTrial": "Нејзините колеги веднаш ги губат алатките на {provider}. И пробното место излегува од твојот план.",
         "disconnectDescriptionLifetime": "Нејзините колеги веднаш ги губат алатките на {provider}. Местото останува твое додека не го вратиш овде.",
         "disconnect": "Исклучи",
         "disconnectTooltip": "Исклучи ја оваа сметка",

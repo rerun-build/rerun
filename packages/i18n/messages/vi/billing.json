@@ -1129,7 +1129,6 @@
             "loading": "Đang kiểm tra các tài khoản đang dùng…",
             "disconnectFirst": "Hãy ngắt kết nối một tài khoản {app} trước.",
             "trialOneSlot": "Bản dùng thử có một slot. Hãy bắt đầu Pro để có thêm.",
-            "trialKeepsSlot": "Slot dùng thử của bạn được giữ đến khi Pro bắt đầu.",
             "connectHint": "Hãy kết nối tài khoản từ chính ứng dụng: mỗi tài khoản chiếm một slot.",
             "cantRemoveUsed": "Không thể xóa slot đang có tài khoản: hãy ngắt kết nối tài khoản trước.",
             "addedLine": "{app}, +{count, plural, other {# slot}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Đã cập nhật slot",
                 "addedBody": "Hãy kết nối tài khoản mới từ ứng dụng để slot bắt đầu hoạt động.",
-                "removedBody": "Slot sẽ rời khỏi gói của bạn vào {date}."
+                "removedBody": "Slot sẽ rời khỏi gói của bạn vào {date}.",
+                "removedBodyTrial": "Pro bắt đầu mà không có slot này."
             },
             "creditSold": {
                 "paidWith": "Thanh toán bằng credit {brand}",

@@ -1129,7 +1129,6 @@
             "loading": "Vérification des comptes utilisés…",
             "disconnectFirst": "Déconnectez d'abord un compte {app}.",
             "trialOneSlot": "L'essai inclut une place. Passez à Pro pour en avoir plus.",
-            "trialKeepsSlot": "La place de l'essai reste jusqu'au passage à Pro.",
             "connectHint": "Connectez les comptes depuis l'app elle-même : chacun occupe une place.",
             "cantRemoveUsed": "Une place avec un compte ne peut pas être retirée : déconnectez d'abord le compte.",
             "addedLine": "{app}, +{count, plural, one {# place} other {# places}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Places mises à jour",
                 "addedBody": "Connectez le nouveau compte depuis l'app pour utiliser la place.",
-                "removedBody": "La place quitte votre abonnement le {date}."
+                "removedBody": "La place quitte votre abonnement le {date}.",
+                "removedBodyTrial": "Pro démarre sans elle."
             },
             "creditSold": {
                 "paidWith": "Payé en crédits {brand}",

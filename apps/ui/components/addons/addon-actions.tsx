@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
 import { openPaidApp } from '@/components/apps/open-paid-app'
+import { leavesTrialSlot } from '@/components/apps/paid-app-copy'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { openCreditSoldApp } from '@/components/vault/useCreditSoldApps'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -14,6 +15,7 @@ import { isAppSlug, isCoworkerAppSlug, type AppSlug, type CoworkerAppSlug } from
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
+import { useSession } from '@/supabase/session/SessionProvider'
 
 import type { AddonAccount, AddonView } from './addon'
 
@@ -77,8 +79,10 @@ function DisconnectDialog({ leaving, onClose }: { leaving: Leaving; onClose: () 
     const tVault = useTranslations('vault.paid')
     const errorText = useErrorText()
     const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
+    const { workspace } = useSession()
     const [pending, setPending] = useState(false)
     const { slug, connectionId, name } = leaving
+    const provider = appInfo(slug).providerLabel
 
     const disconnect = async () => {
         setPending(true)
@@ -94,7 +98,7 @@ function DisconnectDialog({ leaving, onClose }: { leaving: Leaving; onClose: () 
             open
             onOpenChange={next => !next && !pending && onClose()}
             title={t('disconnectTitle', { name })}
-            description={isCoworkerAppSlug(slug) ? t(DISCONNECT_DESCRIPTION[slug]) : tVault('disconnectDescription', { provider: appInfo(slug).providerLabel })}
+            description={isCoworkerAppSlug(slug) ? t(DISCONNECT_DESCRIPTION[slug]) : leavesTrialSlot(slug, workspace) ? t('disconnectDescriptionTrial', { provider }) : tVault('disconnectDescription', { provider })}
             confirmLabel={t('disconnect')}
             confirmVariant="destructive"
             pending={pending}

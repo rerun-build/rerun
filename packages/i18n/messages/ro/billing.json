@@ -1129,7 +1129,6 @@
             "loading": "Se verifică conturile în uz…",
             "disconnectFirst": "Deconectați mai întâi un cont {app}.",
             "trialOneSlot": "Proba include un loc. Începeți Pro pentru mai multe.",
-            "trialKeepsSlot": "Locul de probă rămâne până începe Pro.",
             "connectHint": "Conectați conturile din aplicația propriu-zisă: fiecare ocupă un loc.",
             "cantRemoveUsed": "Un loc cu un cont în el nu poate fi eliminat: deconectați mai întâi contul.",
             "addedLine": "{app}, +{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Locuri actualizate",
                 "addedBody": "Conectați noul cont din aplicație pentru a pune locul la treabă.",
-                "removedBody": "Locul iese din plan la {date}."
+                "removedBody": "Locul iese din plan la {date}.",
+                "removedBodyTrial": "Pro începe fără el."
             },
             "creditSold": {
                 "paidWith": "Plătit cu credite {brand}",

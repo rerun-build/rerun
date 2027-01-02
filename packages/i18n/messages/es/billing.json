@@ -1129,7 +1129,6 @@
             "loading": "Comprobando las cuentas en uso…",
             "disconnectFirst": "Primero desconecta una cuenta de {app}.",
             "trialOneSlot": "La prueba incluye una plaza. Empieza Pro para tener más.",
-            "trialKeepsSlot": "La plaza de la prueba se queda hasta que empiece Pro.",
             "connectHint": "Conecta las cuentas desde la propia app: cada una ocupa una plaza.",
             "cantRemoveUsed": "No se puede quitar una plaza con una cuenta: primero desconecta la cuenta.",
             "addedLine": "{app}, +{count, plural, one {# plaza} other {# plazas}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Plazas actualizadas",
                 "addedBody": "Conecta la nueva cuenta desde la app para empezar a usar la plaza.",
-                "removedBody": "La plaza sale de tu plan el {date}."
+                "removedBody": "La plaza sale de tu plan el {date}.",
+                "removedBodyTrial": "Pro empieza sin ella."
             },
             "creditSold": {
                 "paidWith": "Se paga con créditos de {brand}",

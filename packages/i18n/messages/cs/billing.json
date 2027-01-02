@@ -1129,7 +1129,6 @@
             "loading": "Kontrolují se používané účty…",
             "disconnectFirst": "Nejdřív odpoj účet {app}.",
             "trialOneSlot": "Zkušební období má jeden slot. Pro víc spusť Pro.",
-            "trialKeepsSlot": "Zkušební slot ti zůstane do spuštění Pro.",
             "connectHint": "Účty připojuj přímo v aplikaci: každý zabere jeden slot.",
             "cantRemoveUsed": "Slot s účtem nejde odebrat: nejdřív účet odpoj.",
             "addedLine": "{app}, +{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}}",
@@ -1150,7 +1149,8 @@
             "success": {
                 "title": "Sloty upraveny",
                 "addedBody": "Připoj v aplikaci nový účet a pusť slot do práce.",
-                "removedBody": "Slot z tarifu zmizí k datu {date}."
+                "removedBody": "Slot z tarifu zmizí k datu {date}.",
+                "removedBodyTrial": "Pro začne bez něj."
             },
             "creditSold": {
                 "paidWith": "Placeno kredity {brand}",

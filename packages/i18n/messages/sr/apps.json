@@ -157,6 +157,7 @@
         "routingTooltip": "Ко одговара",
         "disconnectTitle": "Прекинути везу са {name}?",
         "disconnectDescription": "Његове колеге одмах губе {provider} алате. Слот остаје у твом плану док га не уклониш у одељку Наплата.",
+        "disconnectDescriptionTrial": "Његове колеге одмах губе {provider} алате. И пробни слот излази из твог плана.",
         "disconnectDescriptionLifetime": "Његове колеге одмах губе {provider} алате. Слот остаје твој док га овде не вратиш.",
         "disconnect": "Прекини везу",
         "disconnectTooltip": "Прекини везу са овим налогом",

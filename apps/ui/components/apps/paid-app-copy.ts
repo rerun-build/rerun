@@ -1,7 +1,8 @@
 import { TRIAL_DAYS, appNeedsSlot, formatAmount } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import type { useTranslations } from 'next-intl'
-import type { AppsOverview } from '@/lib/apps/types'
+import { isStoreBilled } from '@rerun/cloud/billing'
+import { isCoworkerAppSlug, type AppsOverview, type AppSlug } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 
 // What the paid app screens say about a workspace's slots: their price, what is offered, why nothing
@@ -45,12 +46,18 @@ export function managedAskMore(t: AppsTranslator, manager: string): string {
     return t('managed.askMore', { organization: manager })
 }
 
-export function disconnectDescriptionKey({ slug, managed, lifetime }: Pick<AppsOverview, 'slug' | 'managed' | 'lifetime'>) {
+// Whether disconnecting this account gives its trial slot back. A trial taken in a store keeps the slots bought there.
+export function leavesTrialSlot(slug: AppSlug, workspace: { billing_provider: string | null; subscription_status: string | null } | null | undefined): boolean {
+    return !isCoworkerAppSlug(slug) && workspace?.subscription_status === 'trialing' && !isStoreBilled(workspace)
+}
+
+export function disconnectDescriptionKey({ slug, managed, lifetime, workspaceTrialing }: Pick<AppsOverview, 'slug' | 'managed' | 'lifetime' | 'workspaceTrialing'>) {
     if (slug === 'slack') return 'accounts.disconnectDescriptionSlack'
     if (slug === 'teams') return 'accounts.disconnectDescriptionTeams'
     if (slug === 'telegram') return 'accounts.disconnectDescriptionTelegram'
     if (managed) return 'managed.disconnectDescription'
-    return lifetime ? 'accounts.disconnectDescriptionLifetime' : 'accounts.disconnectDescription'
+    if (lifetime) return 'accounts.disconnectDescriptionLifetime'
+    return workspaceTrialing ? 'accounts.disconnectDescriptionTrial' : 'accounts.disconnectDescription'
 }
 
 // Why nothing new can be connected right now, if so.

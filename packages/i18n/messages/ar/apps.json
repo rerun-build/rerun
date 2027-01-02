@@ -157,6 +157,7 @@
         "routingTooltip": "من يرد",
         "disconnectTitle": "فصل {name}؟",
         "disconnectDescription": "يفقد زملاؤه أدوات {provider} فورًا. تبقى الخانة في خطتك حتى تزيلها من الفوترة.",
+        "disconnectDescriptionTrial": "يفقد زملاؤه أدوات {provider} فورًا. تغادر خانة التجربة خطتك أيضًا.",
         "disconnectDescriptionLifetime": "يفقد زملاؤه أدوات {provider} فورًا. تبقى الخانة لك حتى تعيدها من هنا.",
         "disconnect": "فصل",
         "disconnectTooltip": "فصل هذا الحساب",
