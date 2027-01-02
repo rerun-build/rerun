@@ -4,7 +4,7 @@ import type Stripe from 'stripe'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { chargesByInvoice, pageOfPayments, paymentsOf } from '@/ee/lib/billing/organization-payments'
-import { idOf, stripe } from '@/ee/lib/billing/stripe'
+import { everyItem, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { requireOrganizationContext, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { readPurchaseMetadata } from '@/ee/services/organization-credit-purchase.service'
 import { AppError } from '@/lib/i18n/action-error'
@@ -17,12 +17,6 @@ const STRIPE_PAGE = 100
 
 // Stripe cancelled these for good: paying what they still ask brings nothing back.
 const CLOSED_STATUSES: readonly string[] = ['canceled', 'incomplete_expired']
-
-async function everyItem<T>(list: AsyncIterable<T>): Promise<T[]> {
-    const items: T[] = []
-    for await (const item of list) items.push(item)
-    return items
-}
 
 async function readBuyer({ supabase, organization }: OrganizationContext) {
     const { data, error } = await selectSingle(supabase, 'organizations', ['stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'apps_pack_subscription_id'] as const, { id: organization.id })

@@ -8,7 +8,7 @@ import type { Database } from '@/app/api/database.types'
 import { isAppsPackSubscription } from '@/ee/lib/billing/apps-pack'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
-import { subscriptionColumns } from '@/ee/lib/billing/organization-seats'
+import { standingColumns, subscriptionColumns } from '@/ee/lib/billing/organization-seats'
 import { ENDED_SUBSCRIPTION_STATUSES, isHeldByRerun, isUnpaidTrial, readOrganizationCheckoutMetadata, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { recordTermsAccepted, TERMS_ACCEPTED_METADATA_KEY } from '@/ee/services/billing'
 import { reportWhiteLabelTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
@@ -118,7 +118,7 @@ async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMet
     const { data: organization, error } = await selectMaybeSingle(
         supabase,
         'organizations',
-        ['id', 'status', 'suspended_by', 'stripe_customer_id', 'stripe_subscription_id', 'trial_ends_at', 'trial_converted_at', 'ended_at'] as const,
+        ['id', 'status', 'suspended_by', 'stripe_customer_id', 'stripe_subscription_id', 'trial_ends_at', 'trial_converted_at', 'ended_at', 'prorated_seats'] as const,
         { id: meta.organizationId },
     )
     if (error) throw new Error(error.message)
@@ -132,7 +132,7 @@ async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMet
     const converted = isUnpaidTrial(organization) ? { trial_converted_at: new Date().toISOString() } : {}
     const { data: claimed, error: writeError } = await supabase
         .from('organizations')
-        .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), billing: 'stripe', terms_version: meta.termsVersion, terms_accepted_at: acceptedAt, ended_at: null, deletion_notice_at: null, ...converted })
+        .update<OrganizationUpdate>({ ...(organization.prorated_seats ? standingColumns(subscription) : subscriptionColumns(subscription)), billing: 'stripe', terms_version: meta.termsVersion, terms_accepted_at: acceptedAt, ended_at: null, deletion_notice_at: null, ...converted })
         .eq('id', organization.id)
         .not('ended_at', 'is', null)
         .select('id')

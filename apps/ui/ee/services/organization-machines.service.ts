@@ -70,7 +70,7 @@ export async function resizeOrganizationWorkspace(ctx: OrganizationContext, work
         assertSubscriptionEditable(subscription)
         const workspaces = await runningWorkspaces(ctx.supabase, ctx.organization.id)
         const counts = countMachines(workspaces.map(each => (each.id === workspaceId ? { ...each, machine_size: size } : each)))
-        await setOrganizationAddOns(subscription, machineItemsFor(counts), { charge: grows, prorate: grows, idempotencyKey: `machine-${requestId}`, endTrial })
+        await setOrganizationAddOns(subscription, machineItemsFor(counts), { charge: grows, prorate: grows, onNextInvoice: ctx.organization.prorated_seats, idempotencyKey: `machine-${requestId}`, endTrial })
     }
     const { error } = await ctx.supabase.from('workspaces').update<WorkspaceUpdate>({ machine_size: size }).eq('id', workspaceId).eq('organization_id', ctx.organization.id)
     if (error) throw new Error(error.message)

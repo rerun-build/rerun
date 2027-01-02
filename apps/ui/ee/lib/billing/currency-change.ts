@@ -153,8 +153,9 @@ export function isPaidTimeLine(line: Stripe.InvoiceLineItem): boolean {
 }
 
 // Why a subscription cannot change currency right now. Each one is something the new subscription
-// could not carry over, or a charge that would be lost with the old one.
-export type CurrencyLock = 'pastDue' | 'paused' | 'canceling' | 'scheduled' | 'pending' | 'discount' | 'credit' | 'otherSubscription' | 'oldPrice'
+// could not carry over, or a charge that would be lost with the old one. `prorated`: the changes of the
+// month wait for an invoice the old subscription would never draw.
+export type CurrencyLock = 'prorated' | 'pastDue' | 'paused' | 'canceling' | 'scheduled' | 'pending' | 'discount' | 'credit' | 'otherSubscription' | 'oldPrice'
 
 // A coupon follows only if it is worth the same afterwards: for good, and either a share of the price
 // or an amount written in the new currency too.

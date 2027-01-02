@@ -8,7 +8,7 @@ import { autoTopUpOf, seatsAfterTopUp, topsUpAt, type AutoTopUpChange, type Auto
 import { isPlanNotStarted, isUnpaidTrial, organizationBillingStatus } from '@/ee/lib/billing/white-label'
 import { noticeAutoTopUpBought, noticeAutoTopUpLimit, noticeAutoTopUpRefused } from '@/ee/services/organization-billing-notices.service'
 import { countActiveWorkspaces } from '@/ee/services/organization-context.service'
-import { fitScheduledCut, monthlyCentsAt, raiseSeats, readBillingRow, refreshSeats, requireEditableSeats, withSeatsLock, type BillingRow, type EditableSeats } from '@/ee/services/organization-seats.service'
+import { fitScheduledCut, monthlyCentsAt, raiseSeats, readBillingRow, refreshSeats, requireEditableSeats, requireSellableSeats, withSeatsLock, type BillingRow, type EditableSeats } from '@/ee/services/organization-seats.service'
 import { AppError } from '@/lib/i18n/action-error'
 
 // The rule that buys client workspaces before an organization runs out. It looks after every workspace
@@ -18,9 +18,10 @@ import { AppError } from '@/lib/i18n/action-error'
 type Client = SupabaseClient<Database>
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
-// Nothing is bought during the trial, on a payment to settle, nor for an organization that is leaving.
+// Nothing is bought during the trial, on a payment to settle, for an organization that is leaving, nor for one
+// whose places are prorated.
 function buysAlone(row: BillingRow): boolean {
-    if (row.billing !== 'stripe' || row.status !== 'active' || !row.auto_top_up_enabled || row.auto_top_up_paused_at || isUnpaidTrial(row)) return false
+    if (row.billing !== 'stripe' || row.prorated_seats || row.status !== 'active' || !row.auto_top_up_enabled || row.auto_top_up_paused_at || isUnpaidTrial(row)) return false
     return organizationBillingStatus(row) === 'active'
 }
 
@@ -95,8 +96,10 @@ export async function assertRoomForWorkspace(supabase: Client, organizationId: s
     throw new AppError('organizationWorkspaceLimit', { max: row.max_workspaces })
 }
 
+// Prorated, a workspace is paid for after it opened: none opens on a payment to settle.
 async function hasRoom(supabase: Client, organizationId: string, counted: boolean): Promise<boolean> {
     const [row, active] = await Promise.all([readBillingRow(supabase, organizationId), countActiveWorkspaces(supabase, organizationId)])
+    if (row.prorated_seats && organizationBillingStatus(row) === 'past_due') throw new AppError('organizationSubscriptionNotActive')
     return active + (counted ? 0 : 1) <= row.max_workspaces
 }
 
@@ -131,7 +134,7 @@ export async function saveAutoTopUp(supabase: Client, organizationId: string, { 
         return 0
     }
     const purchase = await withSeatsLock(supabase, organizationId, async () => {
-        const editable = await requireEditableSeats(supabase, organizationId)
+        const editable = await requireSellableSeats(supabase, organizationId)
         if (editable.subscription.status === 'trialing') throw new AppError('organizationTrialRunning')
         const bought = topsUpAt(rule, editable.seats, editable.activeWorkspaces) ? await purchaseBatch(supabase, editable, rule) : null
         await writeRule(supabase, organizationId, { ...columns, auto_top_up_enabled: true, auto_top_up_limit_noticed_at: null })
@@ -143,7 +146,7 @@ export async function saveAutoTopUp(supabase: Client, organizationId: string, { 
 }
 
 async function writeRule(supabase: Client, organizationId: string, columns: OrganizationUpdate): Promise<void> {
-    const { data, error } = await supabase.from('organizations').update<OrganizationUpdate>(columns).eq('id', organizationId).eq('billing', 'stripe').select('id')
+    const { data, error } = await supabase.from('organizations').update<OrganizationUpdate>(columns).eq('id', organizationId).eq('billing', 'stripe').eq('prorated_seats', false).select('id')
     if (error) throw new Error(error.message)
     if (!data?.length) throw new AppError('organizationBillingManual')
 }

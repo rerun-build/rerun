@@ -3322,6 +3322,7 @@ export type Database = {
           org_source_detail: string | null
           password_sign_in: boolean
           privacy_url: string | null
+          prorated_seats: boolean
           scheduled_seats: number | null
           seats_locked_until: string
           sign_in_image_url: string | null
@@ -3389,6 +3390,7 @@ export type Database = {
           org_source_detail?: string | null
           password_sign_in?: boolean
           privacy_url?: string | null
+          prorated_seats?: boolean
           scheduled_seats?: number | null
           seats_locked_until?: string
           sign_in_image_url?: string | null
@@ -3456,6 +3458,7 @@ export type Database = {
           org_source_detail?: string | null
           password_sign_in?: boolean
           privacy_url?: string | null
+          prorated_seats?: boolean
           scheduled_seats?: number | null
           seats_locked_until?: string
           sign_in_image_url?: string | null

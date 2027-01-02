@@ -83,6 +83,16 @@ describe('the size of a client machine', () => {
         expect(sizeOf(CLIENT)).toBe('medium')
     })
 
+    it('leaves the charge to the next invoice when every change waits there', async () => {
+        onStripe([SEATS, { id: 'si_medium', price: 'price_machine_medium', quantity: 1, kind: 'organization_machine' }])
+        world.rows('organizations')[0]!.prorated_seats = true
+
+        await resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST)
+
+        expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith('sub_org', { items: [{ id: 'si_medium', quantity: 2 }], proration_behavior: 'create_prorations' }, { idempotencyKey: `machine-${REQUEST}-raise` })
+        expect(sizeOf(CLIENT)).toBe('medium')
+    })
+
     it('adds the item of a size the organization did not pay for yet', async () => {
         onStripe()
 

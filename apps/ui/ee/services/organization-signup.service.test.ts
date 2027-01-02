@@ -127,6 +127,12 @@ describe('opening a paid organization', () => {
         expect(mocks.announce).not.toHaveBeenCalled()
     })
 
+    it('leaves its ceiling to an organization whose quantity follows its workspaces', async () => {
+        ended({ prorated_seats: true, max_workspaces: 300 })
+        await renewal()
+        expect(world.rows('organizations')[0]).toMatchObject({ status: 'active', stripe_subscription_id: 'sub_new', max_workspaces: 300, ended_at: null })
+    })
+
     it('counts the paid renewal of a trial that ended unpaid as its first payment', async () => {
         ended({ trial_ends_at: '2026-10-25T00:00:00.000Z', trial_converted_at: null })
         await renewal()

@@ -8,7 +8,7 @@ import { autoTopUpOf, type AutoTopUp } from '@/ee/lib/billing/auto-top-up'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { billedCurrency, requestCurrency, saleCurrency } from '@/ee/lib/billing/currency'
 import { pendingCurrencyChange, replacedInAnotherCurrency, replacedSubscriptionId, withoutReplacedMark, type CurrencyLock, type PendingCurrencyChange } from '@/ee/lib/billing/currency-change'
-import { subscriptionColumns } from '@/ee/lib/billing/organization-seats'
+import { standingColumns } from '@/ee/lib/billing/organization-seats'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import {
     deletionDayOf,
@@ -24,6 +24,7 @@ import {
     whiteLabelPriceId,
     type OrganizationBillingStatus,
 } from '@/ee/lib/billing/white-label'
+import { clampWorkspaces } from '@/ee/lib/organizations/agency-offer'
 import { CONSOLE_HOME, START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { CURRENCY_LOCK_EXPAND, currencyLock, replaceInCurrency, savedCard, type SavedCard } from '@/ee/services/billing'
 import { reportWhiteLabelTrial } from '@/ee/services/billing-analytics.service'
@@ -78,7 +79,7 @@ export async function applyOrganizationSubscription(event: Stripe.Subscription):
 }
 
 async function keepInStep(supabase: Client, organization: BillingRow, subscription: Stripe.Subscription): Promise<void> {
-    const trialEndsAt = subscriptionColumns(subscription).trial_ends_at ?? organization.trial_ends_at
+    const trialEndsAt = standingColumns(subscription).trial_ends_at ?? organization.trial_ends_at
     const converting = !!trialEndsAt && !organization.trial_converted_at && (await firstInvoicePaid(subscription))
     const trial = { trial_ends_at: trialEndsAt, trial_converted_at: converting ? new Date().toISOString() : organization.trial_converted_at }
     await writeSubscription(supabase, organization, subscription, { trial_ends_at: trialEndsAt, ...(converting ? { trial_converted_at: trial.trial_converted_at } : {}) })
@@ -231,7 +232,8 @@ async function subscriptionOf(row: BillingRow, currency: Currency): Promise<Bill
 }
 
 // A lower count waiting for the end of the month would be paid for as if it had started.
-async function organizationCurrencyLock(row: Pick<BillingRow, 'id' | 'scheduled_seats'>, subscription: Stripe.Subscription): Promise<CurrencyLock | null> {
+async function organizationCurrencyLock(row: Pick<BillingRow, 'id' | 'scheduled_seats' | 'prorated_seats'>, subscription: Stripe.Subscription): Promise<CurrencyLock | null> {
+    if (row.prorated_seats) return 'prorated'
     if (row.scheduled_seats !== null) return 'scheduled'
     try {
         return await currencyLock(subscription, otherCurrency(currencyOf(subscription.currency)))
@@ -410,7 +412,8 @@ export async function createOrganizationRenewalCheckout(ctx: OrganizationContext
     if (!row.ended_at) throw new AppError('organizationStillSubscribed')
     if (isHeldByRerun(row)) throw new AppError('organizationSuspended')
     const activeWorkspaces = await countActiveWorkspaces(supabase, row.id)
-    const floor = Math.max(WHITE_LABEL_MIN_WORKSPACES, activeWorkspaces)
+    // Prorated, more of them may run than are sold alone: the quantity catches up with them once it is paid.
+    const floor = row.prorated_seats ? clampWorkspaces(activeWorkspaces) : Math.max(WHITE_LABEL_MIN_WORKSPACES, activeWorkspaces)
     if (!Number.isInteger(workspaces) || workspaces < floor || workspaces > WHITE_LABEL_SELF_SERVE_MAX) throw new AppError('organizationWorkspaceCount', { min: floor, max: WHITE_LABEL_SELF_SERVE_MAX })
 
     // The accounts it gave its workspaces and their larger machines come back with them, paid with the

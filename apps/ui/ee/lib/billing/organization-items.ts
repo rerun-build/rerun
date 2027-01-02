@@ -60,11 +60,14 @@ function addOnRefusal(err: unknown): AppError | null {
     return refusal && new AppError(refusal === 'needsConfirmation' ? 'organizationAddOnConfirm' : 'chargeRefused')
 }
 
+type ItemsCharge = { charge: boolean; prorate?: boolean; onNextInvoice?: boolean; idempotencyKey?: string }
+
 // Every item brought to its quantity. `charge`: a raise is billed now, prorated, and refused rather than
 // left unpaid when the card declines, like a slot bought from a plan; otherwise the change lands on the
 // next invoice. A cut is never credited, so it goes in a call of its own when a raise is charged, unless
-// `prorate`: one item swapped for a dearer one, whose unused time pays toward the new one.
-export async function setOrganizationItems(subscription: Stripe.Subscription, wanted: WantedItem[], { charge, prorate = false, idempotencyKey }: { charge: boolean; prorate?: boolean; idempotencyKey?: string }): Promise<void> {
+// `prorate`: one item swapped for a dearer one, whose unused time pays toward the new one. `onNextInvoice`:
+// the raise is prorated there instead. Billed now, Stripe would draw every other change that waits with it.
+export async function setOrganizationItems(subscription: Stripe.Subscription, wanted: WantedItem[], { charge, prorate = false, onNextInvoice = false, idempotencyKey }: ItemsCharge): Promise<void> {
     const raises: Stripe.SubscriptionUpdateParams.Item[] = []
     const cuts: Stripe.SubscriptionUpdateParams.Item[] = []
     for (const each of wanted) {
@@ -80,7 +83,7 @@ export async function setOrganizationItems(subscription: Stripe.Subscription, wa
     }
     try {
         const { items, invoiceItems } = withPaidTime(subscription, prorate ? [...cuts, ...raises] : raises)
-        await stripe.subscriptions.update(subscription.id, { items, ...invoiceItems, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
+        await stripe.subscriptions.update(subscription.id, { items, ...invoiceItems, ...(onNextInvoice ? { proration_behavior: 'create_prorations' } : { proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }) }, key('raise'))
     } catch (err) {
         throw addOnRefusal(err) ?? err
     }
@@ -117,7 +120,7 @@ async function trialEndDueCents(subscription: Stripe.Subscription, wanted: Wante
 // before its end. Beyond it the trial ends and the whole subscription is billed now: refused with the
 // amount until the agency confirms it (`endTrial`), then charged, and refused rather than left unpaid
 // when the card declines.
-export async function setOrganizationAddOns(subscription: Stripe.Subscription, wanted: WantedItem[], options: { charge: boolean; prorate?: boolean; idempotencyKey?: string; endTrial?: boolean }): Promise<void> {
+export async function setOrganizationAddOns(subscription: Stripe.Subscription, wanted: WantedItem[], options: ItemsCharge & { endTrial?: boolean }): Promise<void> {
     if (subscription.status !== 'trialing') return setOrganizationItems(subscription, wanted, options)
     if (trialHoldsAddOns(subscription, wanted)) return setOrganizationItems(subscription, wanted, { charge: false, idempotencyKey: options.idempotencyKey })
     if (!options.endTrial) {
