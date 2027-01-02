@@ -4,9 +4,18 @@ import { useWindowDimensions } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated'
 
+import { usePageRoom } from './page-room'
+
 const MAX_SCALE = 4
 const DOUBLE_TAP_SCALE = 2.5
 const DISMISS_DISTANCE = 120
+
+// How far a zoomed photo moves along one axis before the edge of its frame is back where it sits unzoomed.
+export function clampTranslation(value: number, size: number, zoom: number) {
+    'worklet'
+    const bound = (size * (zoom - 1)) / 2
+    return Math.min(bound, Math.max(-bound, value))
+}
 
 type ZoomableImageProps = {
     uri: string
@@ -26,6 +35,9 @@ type ZoomableImageProps = {
  */
 export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, onDrag }: ZoomableImageProps) {
     const { width, height } = useWindowDimensions()
+    const room = usePageRoom()
+    const photoHeight = height - room.paddingTop - room.paddingBottom
+    const centerY = room.paddingTop + photoHeight / 2
     const scale = useSharedValue(1)
     const savedScale = useSharedValue(1)
     const x = useSharedValue(0)
@@ -43,12 +55,6 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
         savedX.set(0)
         savedY.set(0)
     }, [active, scale, savedScale, x, y, savedX, savedY])
-
-    const clampTranslation = (value: number, size: number, zoom: number) => {
-        'worklet'
-        const bound = Math.max(0, (size * zoom - size) / 2)
-        return Math.min(bound, Math.max(-bound, value))
-    }
 
     const settle = (zoom: number) => {
         'worklet'
@@ -77,7 +83,7 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
         .onUpdate(event => {
             if (savedScale.get() > 1.01) {
                 x.set(clampTranslation(savedX.get() + event.translationX, width, scale.get()))
-                y.set(clampTranslation(savedY.get() + event.translationY, height, scale.get()))
+                y.set(clampTranslation(savedY.get() + event.translationY, photoHeight, scale.get()))
                 return
             }
             dismissY.set(Math.max(0, event.translationY))
@@ -106,7 +112,7 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
         })
         .onUpdate(event => {
             x.set(clampTranslation(savedX.get() + event.translationX, width, scale.get()))
-            y.set(clampTranslation(savedY.get() + event.translationY, height, scale.get()))
+            y.set(clampTranslation(savedY.get() + event.translationY, photoHeight, scale.get()))
         })
         .onEnd(() => {
             savedX.set(x.get())
@@ -119,7 +125,7 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
             const zoomIn = savedScale.get() <= 1.01
             const next = zoomIn ? DOUBLE_TAP_SCALE : 1
             const targetX = zoomIn ? clampTranslation((width / 2 - event.x) * (next - 1), width, next) : 0
-            const targetY = zoomIn ? clampTranslation((height / 2 - event.y) * (next - 1), height, next) : 0
+            const targetY = zoomIn ? clampTranslation((centerY - event.y) * (next - 1), photoHeight, next) : 0
             scale.set(withTiming(next))
             x.set(withTiming(targetX))
             y.set(withTiming(targetY))
@@ -135,8 +141,8 @@ export function ZoomableImage({ uri, headers, active, onZoomChange, onDismiss, o
 
     return (
         <GestureDetector gesture={Gesture.Simultaneous(pinch, Gesture.Exclusive(zoomedPan, pan), doubleTap)}>
-            <Animated.View style={[{ width, height, alignItems: 'center', justifyContent: 'center' }, style]}>
-                <Image source={{ uri, headers }} contentFit="contain" transition={150} style={{ width, height }} />
+            <Animated.View style={[{ width, height, ...room, transformOrigin: [width / 2, centerY, 0] }, style]}>
+                <Image source={{ uri, headers }} contentFit="contain" transition={150} style={{ width, height: photoHeight }} />
             </Animated.View>
         </GestureDetector>
     )

@@ -2,7 +2,6 @@ import { isVideoFileName } from '@rerun/contracts'
 import { File } from 'expo-file-system'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, useWindowDimensions, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { WebView } from 'react-native-webview'
 import { useTranslations } from 'use-intl'
 
@@ -11,10 +10,8 @@ import { Icon } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { filePreviewOf } from '@/components/viewer/file-preview'
 import { MediaPage } from '@/components/viewer/MediaPage'
+import { usePageRoom } from '@/components/viewer/page-room'
 import { textPageHtml } from '@/components/viewer/text-page'
-
-// Below the viewer's close button, title and counter.
-const HEADER_ROOM = 64
 
 // A file that is not a photo. A video or an audio file streams from its address into the phone's player,
 // built the first time its page comes on screen (a player loads as soon as it exists, so a neighbour
@@ -40,7 +37,7 @@ export function FilePage({
 }) {
     const t = useTranslations('mobileCommon')
     const { width, height } = useWindowDimensions()
-    const insets = useSafeAreaInsets()
+    const room = usePageRoom()
     const [uri, setUri] = useState<string | null>(null)
     const [failed, setFailed] = useState(false)
     const [downloadFailed, setDownloadFailed] = useState(false)
@@ -112,7 +109,7 @@ export function FilePage({
     }
     if (streamed && nearby && seen && (!fallback || uri)) {
         return (
-            <View style={{ width, height, paddingTop: insets.top + HEADER_ROOM, paddingBottom: insets.bottom }}>
+            <View style={{ width, height, ...room }}>
                 {fallback && uri ? (
                     <MediaPage key="local" source={{ uri }} active={active} onError={() => setFailed(true)} />
                 ) : (
@@ -132,7 +129,7 @@ export function FilePage({
     }
     const folder = uri.slice(0, uri.lastIndexOf('/') + 1)
     return (
-        <View style={{ width, height, paddingTop: insets.top + HEADER_ROOM, paddingBottom: insets.bottom }}>
+        <View style={{ width, height, ...room }}>
             <WebView source={source} originWhitelist={['*']} allowingReadAccessToURL={folder} allowFileAccess style={{ flex: 1, backgroundColor: '#ffffff' }} onError={() => setFailed(true)} />
         </View>
     )
