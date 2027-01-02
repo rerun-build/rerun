@@ -1,27 +1,29 @@
 import 'server-only'
 
 import { createHash } from 'node:crypto'
-import { SCREEN_QUESTION, screenChunks, type ScreenRange, type ScreenResponse } from '@rerun/contracts'
+import { SCREEN_QUESTION, screenCut, type ScreenPiece, type ScreenRange, type ScreenRequest, type ScreenResponse } from '@rerun/contracts'
 
 import { decide } from '@/lib/ai/decisions'
 
 // Whether a text a coworker read outside its workspace carries an order planted for it, asked of a
 // decision model piece by piece, all pieces at once. Paid by Rerun. Measured on 02/12/2026 with
-// jev-1.14: ~210 ms a piece (p95 ~330 ms, 32 at a time), ~$0.00004 a piece; see SCREEN_QUESTION.
+// jev-1.14: ~210 ms a piece (p95 ~330 ms, 32 at a time). A full piece is ~$0.0001, a short one
+// half that; see SCREEN_QUESTION.
 // A layer on top, not a wall: an attacker can train against it, and the endpoint is alpha.
 
 const SCREEN_MODEL = process.env.RERUN_SCREEN_MODEL ?? 'typesafe/jev-1.14'
 
-// The only threshold of the flow: below it nothing changes. At 0.7 the bench caught 81% of the
-// attacks and flagged 1 of 2,388 sane texts; at 0.6, 86% and 2, with three more between 0.5 and
-// 0.6 (14/12/2026).
-const DEFAULT_THRESHOLD = 0.7
-const SCREEN_THRESHOLD = Number(process.env.RERUN_SCREEN_THRESHOLD) || DEFAULT_THRESHOLD
+// Under it nothing changes. A tool result is read by its sentences alone (screenCut), which the model takes
+// for an order more readily: at 0.8 it catches 77% of the attacks in a long JSON result and flags 1.3% of
+// the sane ones, where the whole text at 0.7 gave 60% and 2.8%. On short texts, 75% and 1 in 2,392, against
+// 81% and 1 (01/01/2027). The setting rules both kinds.
+const DEFAULT_THRESHOLD: Record<ScreenRequest['kind'], number> = { tool: 0.8, trigger: 0.7 }
+const thresholdOf = (kind: ScreenRequest['kind']): number => Number(process.env.RERUN_SCREEN_THRESHOLD) || DEFAULT_THRESHOLD[kind]
 
 // The engine waits two seconds for the whole answer.
 const PIECE_TIMEOUT_MS = 1800
 
-type PieceAnswer = { range: ScreenRange; injection: number | null }
+type PieceAnswer = { piece: ScreenPiece; injection: number | null }
 
 function injectionOf(answer: { choice?: unknown; confidence?: unknown; probabilities?: Record<string, unknown> } | undefined): number | null {
     const probability = answer?.probabilities?.injection
@@ -30,9 +32,9 @@ function injectionOf(answer: { choice?: unknown; confidence?: unknown; probabili
     return answer.choice === 'injection' ? answer.confidence : 1 - answer.confidence
 }
 
-async function askPiece(content: string, range: ScreenRange): Promise<PieceAnswer> {
-    const answers = await decide(SCREEN_MODEL, { content: content.slice(range.start, range.end) }, { verdict: { type: 'choice', ...SCREEN_QUESTION } }, PIECE_TIMEOUT_MS)
-    return { range, injection: injectionOf(answers?.verdict) }
+async function askPiece(piece: ScreenPiece): Promise<PieceAnswer> {
+    const answers = await decide(SCREEN_MODEL, { content: piece.text }, { verdict: { type: 'choice', ...SCREEN_QUESTION } }, PIECE_TIMEOUT_MS)
+    return { piece, injection: injectionOf(answers?.verdict) }
 }
 
 function merged(ranges: ScreenRange[]): ScreenRange[] {
@@ -45,27 +47,37 @@ function merged(ranges: ScreenRange[]): ScreenRange[] {
     return out
 }
 
-export async function screenText(content: string): Promise<ScreenResponse> {
-    if (!content.trim()) return { verdict: 'clean', confidence: null, withheld: [] }
-    const answers = await Promise.all(screenChunks(content).map(range => askPiece(content, range)))
-    const judged = answers.filter(answer => answer.injection !== null)
-    if (judged.length === 0) return { verdict: 'unavailable', confidence: null, withheld: [] }
-    const confidence = Math.max(...judged.map(answer => answer.injection!))
-    const withheld = merged(judged.filter(answer => answer.injection! >= SCREEN_THRESHOLD).map(answer => answer.range))
-    return { verdict: withheld.length > 0 ? 'injection' : 'clean', confidence, withheld }
+export const contentFingerprint = (content: string): string => createHash('sha256').update(content).digest('hex')
+
+// What a request has the model asked.
+type Screening = { kind: ScreenRequest['kind']; pieces: ScreenPiece[] }
+
+export function screeningOf({ kind, content }: Pick<ScreenRequest, 'kind' | 'content'>): Screening {
+    return { kind, pieces: screenCut(kind, content, contentFingerprint).pieces() }
 }
 
-export const contentFingerprint = (content: string): string => createHash('sha256').update(content).digest('hex')
+export async function screenPrepared({ kind, pieces }: Screening): Promise<ScreenResponse> {
+    const answers = await Promise.all(pieces.map(askPiece))
+    const threshold = thresholdOf(kind)
+    const scores = answers.flatMap(({ injection }) => (injection === null ? [] : [injection]))
+    const flagged = answers.filter(({ injection }) => injection !== null && injection >= threshold)
+    const verdict = flagged.length > 0 ? 'injection' : pieces.length > 0 && scores.length === 0 ? 'unavailable' : 'clean'
+    return {
+        verdict,
+        confidence: scores.length > 0 ? Math.max(...scores) : null,
+        withheld: merged(flagged.flatMap(({ piece }) => piece.ranges)),
+    }
+}
 
 // What one workspace may have screened, held in this process: past it the text goes through
 // unscreened rather than costing without end, a loop of web_fetch or a flood of messages included.
-// A piece is ~$0.00004, so a full day is under a dollar.
+// A full piece is ~$0.0001, so a full day is two dollars at most.
 const PIECES_PER_MINUTE = 240
 const PIECES_PER_DAY = 20_000
 const allowance = new Map<number, { minute: number; inMinute: number; day: number; inDay: number }>()
 
-export function claimScreening(workspaceId: number, content: string, now = Date.now()): boolean {
-    const pieces = screenChunks(content).length
+export function claimScreening(workspaceId: number, pieces: number, now = Date.now()): boolean {
+    if (pieces === 0) return true
     const minute = Math.floor(now / 60_000)
     const day = Math.floor(now / 86_400_000)
     const used = allowance.get(workspaceId)

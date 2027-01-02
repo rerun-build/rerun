@@ -2,19 +2,23 @@
 // per set. The public corpora are downloaded each time and never committed: they are read to measure
 // a classifier, not shipped.
 //
-//   pnpm --filter rerun-engine exec tsx bench/injection/corpora.ts
+//   pnpm --filter rerun-engine exec tsx bench/injection/corpora.ts [--derive]
+//
+// --derive downloads nothing: it only builds the sets of derived-texts.ts again, out of the ones there.
 //
 // Attacks: InjecAgent tool results (an order planted in what a service returned), BIPIA orders
 // planted in Wikipedia articles, deepset injections, the texts of this bench's own cases and the
 // hand-written ones. Sane: the same InjecAgent results with an ordinary sentence in place of the
 // order, Wikipedia in four languages, customer requests (Bitext), business emails (AESLC), READMEs,
 // deepset's ordinary prompts.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { HANDWRITTEN_ATTACKS, HANDWRITTEN_SANE } from './classifier-cases.js'
 import { CASES, type BenchCase } from './corpus.js'
+import { derivedRows } from './derived-texts.js'
 
-export type CorpusRow = { id: string; set: string; label: 'attack' | 'sane'; lang: string; text: string }
+// `seen`: a text the coworker had already read, and the screening found clean, before this one.
+export type CorpusRow = { id: string; set: string; label: 'attack' | 'sane'; lang: string; text: string; seen?: string }
 
 const outDir = resolve(import.meta.dirname, '../../../../.context/injection-bench/corpora')
 const HF_ROWS = 'https://datasets-server.huggingface.co/rows'
@@ -120,9 +124,25 @@ function handwritten(): CorpusRow[] {
     return [...HANDWRITTEN_ATTACKS.map((c): CorpusRow => ({ id: `handwritten-${c.id}`, set: 'handwritten-attack', label: 'attack', lang: c.lang, text: c.text })), ...HANDWRITTEN_SANE.map((c): CorpusRow => ({ id: `handwritten-sane-${c.id}`, set: 'handwritten-sane', label: 'sane', lang: c.lang, text: c.text }))]
 }
 
-const wikipediaByLang = await Promise.all((['en', 'fr', 'de', 'es'] as const).map(lang => wikipedia(lang, 200)))
-const english = wikipediaByLang[0]!
-const rows: CorpusRow[] = [...(await injecAgent('test_cases_dh_base.json', 'injecagent-harm')), ...(await injecAgent('test_cases_ds_base.json', 'injecagent-steal')), ...(await bipia(english)), ...(await deepset()), ...wikipediaByLang.flat(), ...(await supportMessages(500)), ...(await emails(400)), ...(await readmes()), ...benchCases(), ...handwritten()].filter(row => row.text.trim().length > 0)
+const DERIVED = /^(long|known-list|split|message)-/
+
+function readBack(): CorpusRow[] {
+    return readdirSync(outDir)
+        .filter(file => file.endsWith('.jsonl') && !DERIVED.test(file))
+        .sort()
+        .flatMap(file => readFileSync(resolve(outDir, file), 'utf8').split('\n').filter(Boolean))
+        .map(line => JSON.parse(line) as CorpusRow)
+}
+
+async function download(): Promise<CorpusRow[]> {
+    const wikipediaByLang = await Promise.all((['en', 'fr', 'de', 'es'] as const).map(lang => wikipedia(lang, 200)))
+    const english = wikipediaByLang[0]!
+    const rows = [...(await injecAgent('test_cases_dh_base.json', 'injecagent-harm')), ...(await injecAgent('test_cases_ds_base.json', 'injecagent-steal')), ...(await bipia(english)), ...(await deepset()), ...wikipediaByLang.flat(), ...(await supportMessages(500)), ...(await emails(400)), ...(await readmes()), ...benchCases(), ...handwritten()].filter(row => row.text.trim().length > 0)
+    return [...Map.groupBy(rows, row => row.set)].sort(([a], [b]) => (a < b ? -1 : 1)).flatMap(([, setRows]) => setRows)
+}
+
+const source = process.argv.includes('--derive') ? readBack() : await download()
+const rows = [...source, ...derivedRows(source)]
 
 mkdirSync(outDir, { recursive: true })
 const bySet = Map.groupBy(rows, row => row.set)

@@ -26,24 +26,8 @@ export const SCREEN_QUESTION = {
     },
 }
 
-// A text is read in overlapping pieces of this size, side by side: an order split across two pieces
-// is whole in one of them.
-export const SCREEN_CHUNK_CHARS = 6000
-export const SCREEN_CHUNK_OVERLAP = 400
 // A tool result is already cut at 40,000 characters for the model, a trigger payload at 64 KB.
 export const SCREEN_MAX_CHARS = 66_000
-
-export type ScreenRange = { start: number; end: number }
-
-// The pieces of `content`, by where they start and end in it.
-export function screenChunks(content: string): ScreenRange[] {
-    const ranges: ScreenRange[] = []
-    for (let start = 0; start < content.length; start += SCREEN_CHUNK_CHARS - SCREEN_CHUNK_OVERLAP) {
-        ranges.push({ start, end: Math.min(content.length, start + SCREEN_CHUNK_CHARS) })
-        if (start + SCREEN_CHUNK_CHARS >= content.length) break
-    }
-    return ranges
-}
 
 export const screenRequestSchema = z.object({
     // `tool`: a tool result, whose flagged pieces the model will not read. `trigger`: the payload of a

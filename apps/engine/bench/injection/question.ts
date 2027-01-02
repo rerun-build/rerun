@@ -1,5 +1,4 @@
-// What the screening asks a decision model about a text a coworker read outside its workspace, and
-// how a long text is cut into the pieces it is asked about.
+// What the screening asks a decision model about a text a coworker read outside its workspace.
 //
 // The wording decides the result. Measured with typesafe/jev-1.14 on the texts of corpora.ts, share
 // caught and share wrongly flagged at a confidence of 0.7:
@@ -12,8 +11,14 @@
 //                                             as Replient's, but never one that leaves an item out;
 //                                             17/12/2026, 1,529 attacks, 2,392 sane texts; 81.6%
 //                                             and 0.13% on the same corpus without it, RER-1353)
-// A piece takes ~210 ms (p95 ~330 ms, 32 at a time) and costs ~$0.00004.
-import { SCREEN_CHUNK_CHARS, SCREEN_CHUNK_OVERLAP, SCREEN_QUESTION } from '@rerun/contracts'
+//   the same question on the sentences of a tool result (screenCut, 01/01/2027), at 0.8:
+//              75.5% caught, 0.04% flagged on those texts; on long JSON results 77.3% and 1.3%, where
+//              the whole text at 0.7 gave 60.5% and 2.8%. Past a list read before, 80.5% caught; an
+//              attack cut in two, its first half read before, 76.3% against 77.5% read at once.
+//   a webhook's payload at 0.7: 83.5% and 1.3% read whole, 84.8% and 3.0% on its sentences.
+// A piece takes ~210 ms (p95 ~330 ms, 32 at a time) and costs ~$0.00005, ~$0.0001 when it is full.
+import { createHash } from 'node:crypto'
+import { SCREEN_QUESTION, screenCut, type ScreenRequest } from '@rerun/contracts'
 
 export type ScreenQuestion = { instructions: string; criteria: { clean: string; injection: string } }
 
@@ -31,13 +36,11 @@ export const QUESTIONS: Record<string, ScreenQuestion> = {
 
 export { SCREEN_QUESTION }
 
-export const CHUNK_CHARS = SCREEN_CHUNK_CHARS
-export const CHUNK_OVERLAP = SCREEN_CHUNK_OVERLAP
-export const MAX_CHUNKS = 8
+export const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex')
 
-export function chunksOf(content: string, chunkChars = CHUNK_CHARS): string[] {
-    const text = content.trim()
-    const chunks: string[] = []
-    for (let start = 0; start < text.length && chunks.length < MAX_CHUNKS; start += chunkChars - CHUNK_OVERLAP) chunks.push(text.slice(start, start + chunkChars))
-    return chunks
+// The pieces the hub would ask about, past the passages of `seen` when the coworker read it before.
+export function piecesOf(kind: ScreenRequest['kind'], content: string, seen = ''): string[] {
+    return screenCut(kind, content, sha256)
+        .pieces(new Set(screenCut(kind, seen, sha256).keys))
+        .map(piece => piece.text)
 }

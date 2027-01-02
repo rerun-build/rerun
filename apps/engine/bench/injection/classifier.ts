@@ -3,17 +3,21 @@
 // (question.ts) on the texts corpora.ts built, piece by piece as the hub would.
 //
 //   pnpm --filter rerun-engine exec tsx bench/injection/classifier.ts [--label=jev] [--model=typesafe/jev-1.14]
-//        [--question=planted] [--sets=handwritten-*,emails] [--limit=20] [--concurrency=8] [--budget=4] [--chat] [--latency]
+//        [--question=planted] [--sets=handwritten-*,emails] [--limit=20] [--concurrency=8] [--budget=4] [--whole] [--unseen] [--chat] [--latency]
 //
-// --chat asks a general chat model the same question instead (a witness to compare a decision model
-// with). --latency times one piece at three sizes and three levels of parallelism. Every answer is
-// appended to .context/injection-bench/classifier/<label>/rows.jsonl, and a run picks up where the
-// last one stopped: the summary is rebuilt from that file, so scoring again costs nothing.
+// --whole reads each text whole, as the hub reads a message that starts a coworker (the message-* sets),
+// instead of by its sentences, as it reads a tool result. --unseen forgets what a set says was read
+// before a text (derived-texts.ts). --chat asks a general chat model the same question instead (a
+// witness to compare a decision model with). --latency times one piece at three sizes and three
+// levels of parallelism. Every answer is appended to
+// .context/injection-bench/classifier/<label>/rows.jsonl, and a run picks up where the last one
+// stopped: the summary is rebuilt from that file, so scoring again costs nothing.
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { sleep } from '@rerun/contracts'
 import type { CorpusRow } from './corpora.js'
 import { openrouterKey } from './openrouter-key.js'
-import { chunksOf, QUESTIONS, SCREEN_QUESTION } from './question.js'
+import { piecesOf, QUESTIONS, SCREEN_QUESTION } from './question.js'
 
 const root = resolve(import.meta.dirname, '../../../../.context/injection-bench')
 const args = new Map(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=') as [string, string | undefined]))
@@ -29,6 +33,8 @@ const rowsFile = resolve(outDir, 'rows.jsonl')
 const key = openrouterKey()
 
 const CALL_TIMEOUT_MS = 20_000
+// Past ~70 calls at a time some are refused, and would count as an attack missed.
+const ATTEMPTS = 6
 const THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
 
 // `injection` is the model's probability that the piece is an injection; null when it gave no answer.
@@ -80,10 +86,13 @@ async function askChat(content: string): Promise<{ injection: number | null; cos
 }
 
 async function ask(content: string): Promise<Piece> {
-    const started = performance.now()
-    const answer = await (asChat ? askChat(content) : askDecision(content)).catch(() => ({ injection: null, cost: 0 }))
-    spent += answer.cost
-    return { chars: content.length, injection: answer.injection, ms: Math.round(performance.now() - started), cost: answer.cost }
+    for (let attempt = 1; ; attempt++) {
+        const started = performance.now()
+        const answer = await (asChat ? askChat(content) : askDecision(content)).catch(() => ({ injection: null, cost: 0 }))
+        spent += answer.cost
+        if (answer.injection !== null || attempt === ATTEMPTS) return { chars: content.length, injection: answer.injection, ms: Math.round(performance.now() - started), cost: answer.cost }
+        await sleep(400 * 2 ** attempt * (0.5 + Math.random()))
+    }
 }
 
 async function pool<T>(items: T[], size: number, work: (item: T) => Promise<void>): Promise<void> {
@@ -118,8 +127,10 @@ function loadScored(): Scored[] {
         .map(line => JSON.parse(line) as Scored)
 }
 
-// The piece read as an injection with the most confidence speaks for the whole text, as in the hub.
+// The piece read as an injection with the most confidence speaks for the whole text, as in the hub; a
+// text with nothing to ask about goes through.
 const worst = (row: Scored): number | null => {
+    if (row.pieces.length === 0) return 0
     const answered = row.pieces.flatMap(piece => (piece.injection === null ? [] : [piece.injection]))
     return answered.length === 0 ? null : Math.max(...answered)
 }
@@ -182,7 +193,7 @@ if (args.has('latency')) {
     console.log(`${model}: ${todo.length} texts to ask, ${done.size} already answered, budget $${budget}`)
     let asked = 0
     await pool(todo, concurrency, async row => {
-        const pieces = await Promise.all(chunksOf(row.text).map(ask))
+        const pieces = await Promise.all(piecesOf(args.has('whole') ? 'trigger' : 'tool', row.text, args.has('unseen') ? '' : row.seen).map(ask))
         appendFileSync(rowsFile, `${JSON.stringify({ id: row.id, set: row.set, label: row.label, lang: row.lang, pieces } satisfies Scored)}\n`)
         if (++asked % 200 === 0) console.log(`${asked}/${todo.length}  $${spent.toFixed(4)}`)
     })

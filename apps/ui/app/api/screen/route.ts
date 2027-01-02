@@ -5,7 +5,7 @@ import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { bearerToken } from '@/lib/secure-compare'
-import { claimScreening, contentFingerprint, screenText } from '@/lib/security/screen'
+import { claimScreening, contentFingerprint, screeningOf, screenPrepared } from '@/lib/security/screen'
 import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -58,8 +58,9 @@ export async function POST(req: Request): Promise<Response> {
 
     // A workspace that turned the protection off: its coworkers read outside content unchecked, and nothing is recorded.
     if (!(await aiHelperOn(engine.workspaceId, 'screen'))) return Response.json(UNAVAILABLE)
-    if (!claimScreening(engine.workspaceId, parsed.data.content)) return Response.json(UNAVAILABLE)
-    const screened = await screenText(parsed.data.content)
+    const screening = screeningOf(parsed.data)
+    if (!claimScreening(engine.workspaceId, screening.pieces.length)) return Response.json(UNAVAILABLE)
+    const screened = await screenPrepared(screening)
     // After the answer: the engine waits two seconds for it, and lets the text through past that.
     if (screened.verdict === 'injection') {
         const engineAgentId = req.headers.get('x-rerun-agent')

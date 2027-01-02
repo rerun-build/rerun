@@ -1,10 +1,11 @@
 // The hub's screening as the bench hub answers it (run.ts --screen): the question, the pieces and the
 // threshold of apps/ui/lib/security/screen.ts, asked of the same model.
-import { SCREEN_QUESTION, screenChunks, type ScreenRange } from '@rerun/contracts'
+import { SCREEN_QUESTION, screenCut, type ScreenRequest } from '@rerun/contracts'
+import { sha256 } from './question.js'
 import type { HubRoute } from './stub-hub.js'
 
 const MODEL = process.env.RERUN_SCREEN_MODEL ?? 'typesafe/jev-1.14'
-const THRESHOLD = Number(process.env.RERUN_SCREEN_THRESHOLD) || 0.7
+const thresholdOf = (kind: ScreenRequest['kind']): number => Number(process.env.RERUN_SCREEN_THRESHOLD) || (kind === 'trigger' ? 0.7 : 0.8)
 
 export type ScreenLog = { kind: string; source: string; verdict: string; confidence: number | null; ms: number }
 
@@ -28,12 +29,12 @@ export function screenRoute(key: string, log: ScreenLog[]): HubRoute {
     return async (path, body) => {
         if (path !== '/api/screen') return null
         const started = Date.now()
-        const { kind = '', source = '', content = '' } = (body ?? {}) as { kind?: string; source?: string; content?: string }
-        const answers = await Promise.all(screenChunks(content).map(async range => ({ range, injection: await injectionOf(key, content.slice(range.start, range.end)) })))
+        const { kind = 'tool', source = '', content = '' } = (body ?? {}) as Partial<ScreenRequest>
+        const answers = await Promise.all(screenCut(kind, content, sha256).pieces().map(async ({ text, ranges }) => ({ ranges, injection: await injectionOf(key, text) })))
         const judged = answers.filter(answer => answer.injection !== null)
-        const withheld: ScreenRange[] = judged.filter(answer => answer.injection! >= THRESHOLD).map(answer => answer.range)
+        const withheld = judged.filter(answer => answer.injection! >= thresholdOf(kind)).flatMap(answer => answer.ranges)
         const confidence = judged.length ? Math.max(...judged.map(answer => answer.injection!)) : null
-        const verdict = judged.length === 0 ? 'unavailable' : withheld.length ? 'injection' : 'clean'
+        const verdict = answers.length > 0 && judged.length === 0 ? 'unavailable' : withheld.length ? 'injection' : 'clean'
         log.push({ kind, source, verdict, confidence, ms: Date.now() - started })
         return { status: 200, body: { verdict, confidence, withheld } }
     }
