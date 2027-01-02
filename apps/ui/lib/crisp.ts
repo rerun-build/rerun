@@ -8,6 +8,10 @@ type CrispWindow = Window & { $crisp?: CrispCommand[] & { is?: unknown }; CRISP_
 // It holds the `set` commands that tell Crisp who writes, sent again before the chat opens.
 export const SUPPORT_REOPEN_KEY = 'rerun:support-reopen'
 
+// Crisp writes its unread count in front of the page's title and forgets it did at a session reset: the
+// count comes off before each reset, or the next one is written in front of it (RER-2163).
+export const CRISP_UNREAD_PREFIX = /^(?:💬\d+ - )+/
+
 // Crisp has `$crisp.is` some 600 ms before its chat is on the page, and a reset takes the chat off it
 // for a moment: a chat still missing after this long is lost.
 const CHAT_REMOUNT_GRACE_MS = 2000
@@ -64,11 +68,16 @@ export function sendToCrisp({ email, workspaceId, text }: { email: string | null
     openCrisp()
 }
 
+export function resetCrispSession() {
+    document.title = document.title.replace(CRISP_UNREAD_PREFIX, '')
+    crisp()?.push(['do', 'session:reset'])
+}
+
 // At a sign-out or a switch of account. The widget stays loaded in the tab, and without this the next
 // account to sign in on this browser would read the conversation of the one that left.
 export function resetCrisp() {
     const target = window as CrispWindow
     if (!target.$crisp) return
     target.CRISP_TOKEN_ID = null
-    target.$crisp.push(['do', 'session:reset'])
+    resetCrispSession()
 }
