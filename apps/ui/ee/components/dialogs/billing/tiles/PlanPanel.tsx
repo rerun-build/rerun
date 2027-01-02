@@ -36,17 +36,18 @@ function inAYear(locale: string): string {
 
 // How the plan is billed, and the way from the trial to Pro. A switch to yearly is charged today, the
 // unused part of the month taken off; a switch back to monthly waits for the end of the paid year.
-export function PlanPanel({ state, data, go, onDone }: PanelProps) {
+export function PlanPanel({ state, data, go, onDone, draft, onDraft }: PanelProps & { draft?: BillingInterval | null; onDraft?: (interval: BillingInterval) => void }) {
     const { currency } = useCurrency()
     const money = usePriceText()
     const t = useTranslations('billing.tiles.plan')
     const tHome = useTranslations('billing.tiles.home')
     const tInvoice = useTranslations('billing.tiles.invoice')
     const tSize = useTranslations('billing.machine.sizes')
+    const tPayment = useTranslations('billing.machine.payment')
     const locale = useLocale()
     const errorText = useErrorText()
     const upgrade = useBillingStore(s => s.upgrade)
-    const [interval, setBillingInterval] = useState<BillingInterval>(state.interval)
+    const [interval, setBillingInterval] = useState<BillingInterval>(draft ?? state.interval)
     const [accepted, setAccepted] = useState(false)
     const [submitting, setSubmitting] = useState(false)
     const [keeping, setKeeping] = useState(false)
@@ -62,6 +63,11 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
     const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
     const trialEnds = data.trialEndsAt ? billingDate(data.trialEndsAt, locale) : renewal
     const baseCents = planBillCents({ ...state, machineSize: INCLUDED_MACHINE_SIZE }, ZERO_QUANTITIES, interval)
+
+    const pickInterval = (next: BillingInterval) => {
+        setBillingInterval(next)
+        onDraft?.(next)
+    }
 
     const apply = async () => {
         if (submitting) return
@@ -102,7 +108,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
     return (
         <Panel>
             <TooltipDisabledReason reason={lockedReason} className="w-fit">
-                <IntervalToggle value={interval} onChange={setBillingInterval} disabled={!!lockedReason} />
+                <IntervalToggle value={interval} onChange={pickInterval} disabled={!!lockedReason} />
             </TooltipDisabledReason>
             <div className={`flex items-center gap-3 p-4 ${TILE_FRAME}`}>
                 <BrandLogo size="md" />
@@ -126,7 +132,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
                             { label: t('dueToday'), value: dueToday, strong: true },
                         ]}
                     />
-                    <CardLine card={state.card} />
+                    <CardLine card={state.card} action={state.card ? tPayment('change') : tPayment('add')} onAction={() => go('card')} />
                     <PayFooter
                         cta={trial ? t('startPro') : t('switchYearly')}
                         footnote={trial ? t('keepTrial', { date: trialEnds }) : t('yearStartsToday')}

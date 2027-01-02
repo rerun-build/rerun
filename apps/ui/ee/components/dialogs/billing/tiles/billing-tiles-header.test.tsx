@@ -1,6 +1,9 @@
-import { createElement } from 'react'
+// @vitest-environment happy-dom
+import { act, createElement, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { MotionGlobalConfig } from 'motion/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SubscriptionState } from '@/ee/services/billing'
 
@@ -18,7 +21,10 @@ vi.mock('../credit-usage/useCreditUsage', () => ({ useCreditUsage: () => ({ stat
 vi.mock('../referrals/useReferrals', () => ({ useReferrals: () => ({ overview: null, error: null, retry: () => {} }) }))
 vi.mock('../app-slots', () => ({ appSlotsOf: () => ({}), useAppSlots: () => ({}) }))
 vi.mock('./CreditsPanels', () => ({ creditsLeftOf: () => ({ left: 100, whole: 100 }), creditsPercent: () => 100, CreditsPanel: () => null, UsagePanel: () => null }))
+vi.mock('@number-flow/react', () => ({ default: ({ value }: { value: number }) => String(value) }))
 vi.mock('./MachineUsage', () => ({ MachineUsage: () => null }))
+vi.mock('../usePlanQuote', () => ({ usePlanQuote: () => null }))
+vi.mock('../CardSetup', () => ({ CardSetupForm: ({ cta, onSaved }: { cta: ReactNode; onSaved: () => void }) => createElement('button', { onClick: onSaved }, cta) }))
 
 const { BillingTiles } = await import('./BillingTiles')
 
@@ -64,5 +70,49 @@ describe('the header of Billing', () => {
         const description = 'Your plan, your credits, your machine and your invoices.'
         expect(header({ ...PLAN, partnerOffer: { name: 'JoinSecret', endsAt: OFFER_ENDS } })).toBe(description)
         expect(header(PLAN)).toBe(description)
+    })
+})
+
+// RER-2162: the page that starts Pro named what pays it with no way to change it.
+describe('changing what pays from the plan page', () => {
+    const TRIAL: SubscriptionState = { ...PLAN, status: 'trialing', cancelPhase: 'trial', card: { kind: 'link', email: 'ada@example.com' } }
+    let root: Root
+    let host: HTMLElement
+    const onChanged = vi.fn(async () => {})
+
+    const button = (name: string) => [...host.querySelectorAll('button')].find(element => element.textContent?.trim().startsWith(name))
+    const click = (name: string) =>
+        act(async () => {
+            const found = button(name)
+            if (!found) throw new Error(`no button ${name} in ${[...host.querySelectorAll('button')].map(element => element.textContent).join(' | ')}`)
+            found.click()
+        })
+    const yearlyPicked = () => button('Yearly')?.getAttribute('aria-checked') === 'true'
+
+    beforeEach(async () => {
+        ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+        MotionGlobalConfig.skipAnimations = true
+        onChanged.mockClear()
+        host = document.body.appendChild(document.createElement('div'))
+        root = createRoot(host)
+        await act(async () => root.render(createElement(BillingTiles, { state: TRIAL, initialView: 'plan', onChanged })))
+    })
+
+    afterEach(() => {
+        act(() => root.unmount())
+        host.remove()
+    })
+
+    it('goes back to the plan once the new one is saved, the interval picked still there', async () => {
+        expect(yearlyPicked()).toBe(false)
+        await click('Yearly')
+
+        await click('Change')
+        expect(button('End trial')).toBeUndefined()
+        await click('Save card')
+
+        expect(onChanged).toHaveBeenCalledOnce()
+        expect(button('End trial')).toBeDefined()
+        expect(yearlyPicked()).toBe(true)
     })
 })
