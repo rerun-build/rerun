@@ -10,13 +10,14 @@ import { minutesSince } from '@/components/home/board'
 import { AppText } from '@/components/ui/AppText'
 import { Badge, TONES } from '@/components/ui/Badge'
 import { Icon } from '@/components/ui/Icon'
+import { LiveActivity, useLivePhase } from '@/components/ui/LiveActivity'
 import { useTimeAgo } from '@/lib/time'
 import { noteRender } from '@/perf/renders'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { threadStateOf, type ThreadItem } from './general-threads'
-import { LIVE_CARD_HEIGHT, LiveActivity, LiveBackdrop, LiveFace, useLivePhase, type ThreadCoworker } from './LiveThread'
+import { LIVE_CARD_HEIGHT, LiveBackdrop, LiveFace, type ThreadCoworker } from './LiveThread'
 import { useRowHeight } from './row-fold'
 
 const STATE_BADGE_TONE = { needs: 'brand', error: 'red' } as const

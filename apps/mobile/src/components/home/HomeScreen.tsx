@@ -28,6 +28,7 @@ import { useNotificationPrefs } from '@/data/useNotificationPrefs'
 import { RewindBanner } from '@/components/home/RewindBanner'
 import { PinnedAvatar, PinnedGrid, usePinnedCell } from '@/components/home/PinnedGrid'
 import { SortableGrid } from '@/components/home/SortableGrid'
+import { useCoworkerActivities } from '@/components/home/useCoworkerActivities'
 import { useForemanLast } from '@/components/home/useForemanLast'
 import { useGroupMode } from '@/components/home/useGroupMode'
 import { usePinnedAgents } from '@/components/home/usePinnedAgents'
@@ -157,11 +158,13 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     }
 
     const machineAway = useMachineAway()
+    const unfolded = sections.filter(section => !folded.includes(section.box.id)).flatMap(section => section.members)
+    const activities = useCoworkerActivities(machineAway ? [] : [...recent, ...unfolded])
     const notifications = useNotificationPrefs()
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
 
     // The machine is away: every coworker sleeps, and its line says why.
-    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} state={machineAway ? 'asleep' : coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={machineAway ? t(`machineState.tile.${machineAway}`) : detailOf(coworker, t, unseen.get(coworker.id))} minutesAgo={minutesSince(coworker.latest?.updatedAt)} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
+    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} state={machineAway ? 'asleep' : coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={machineAway ? t(`machineState.tile.${machineAway}`) : detailOf(coworker, t, unseen.get(coworker.id))} activity={activities.get(coworker.id)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
 
     const headerHeight = insets.top + spacing.sm + GLASS_BUTTON_SIZE
 
