@@ -140,9 +140,9 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                     const sessionId = tab.id
                                     const renamed = sessionId && renaming?.id === sessionId ? renaming : null
                                     return (
-                                        <motion.div key={tab.uid} {...TAB_ROOM} className="shrink-0 [clip-path:inset(-1rem_-13px)]">
-                                            <motion.div {...MOTION.fade}>
-                                                <SortableThread uid={tab.uid} sortable={!!onMove} disabled={!!renamed}>
+                                        <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove} disabled={!!renamed}>
+                                            <motion.div {...TAB_ROOM} className="shrink-0 [clip-path:inset(-1rem_-13px)]">
+                                                <motion.div {...MOTION.fade}>
                                                     <ThreadTab
                                                         tab={tab}
                                                         active={index === activeIndex}
@@ -158,9 +158,9 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                                         renaming={renamed}
                                                         titlesRead={titlesRead}
                                                     />
-                                                </SortableThread>
+                                                </motion.div>
                                             </motion.div>
-                                        </motion.div>
+                                        </SortableThread>
                                     )
                                 })}
                             </AnimatePresence>
@@ -208,6 +208,8 @@ function SortableThreads({ uids, onMove, children }: { uids: string[]; onMove?: 
     )
 }
 
+// The row's direct child: `alongTheRow` holds a drag inside the parent of the node dnd-kit moves, and
+// what cuts a tab (its room) has to move along with it.
 function SortableThread({ uid, sortable, disabled, children }: { uid: string; sortable: boolean; disabled: boolean; children: ReactNode }) {
     if (!sortable) return children
     return (
@@ -218,7 +220,10 @@ function SortableThread({ uid, sortable, disabled, children }: { uid: string; so
 }
 
 // The click that ends a drag opens nothing: the tab under the pointer is no longer the one pressed.
+// Held, it is opaque: only the active tab has a solid fill, and the titles it passes over read through the others.
+// Its bottom corners are round in the browser look too, so the foot of the active tab beside it still shows.
 function DraggableThread({ uid, disabled, children }: { uid: string; disabled: boolean; children: ReactNode }) {
+    const browser = use(RowContext).look === 'browser'
     const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: uid, disabled })
     const dragged = useRef(false)
     useEffect(() => {
@@ -237,7 +242,7 @@ function DraggableThread({ uid, disabled, children }: { uid: string; disabled: b
             {...listeners}
             onMouseDownCapture={() => (dragged.current = false)}
             onClickCapture={swallowClick}
-            className={cn('relative shrink-0', isDragging && 'z-10 cursor-grabbing [&_*]:cursor-grabbing')}
+            className={cn('relative shrink-0', isDragging && cn("z-10 cursor-grabbing before:absolute before:inset-x-0 before:top-0 before:bg-background before:content-[''] [&_*]:cursor-grabbing", browser ? 'before:bottom-px before:rounded-xl' : 'before:bottom-0 before:rounded-md'))}
         >
             {children}
         </div>
