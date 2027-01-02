@@ -97,8 +97,14 @@
         "whoCanWrite": "メッセージを送れる人",
         "mail": {
             "open": "オープン",
-            "strict": "厳格"
+            "strict": "厳格",
+            "off": "オフ"
         },
+        "allCoworkers": "すべてのコワーカー",
+        "mixed": "混在",
+        "allSetTo": "すべてのコワーカー：{level}",
+        "someSetTo": "{count, plural, other {#人のコワーカー：{level}}}",
+        "undo": "元に戻す",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {すべてのコワーカー} nobody {なし} other {{name}}}} other {送信者#人、その他：{others, select, everyone {すべてのコワーカー} nobody {なし} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {すべて} other {#人のコワーカーは制限あり}}",
         "noPlace": "なし"

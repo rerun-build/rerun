@@ -97,8 +97,14 @@
         "whoCanWrite": "Kdo může psát",
         "mail": {
             "open": "Otevřený",
-            "strict": "Přísný"
+            "strict": "Přísný",
+            "off": "Vypnuto"
         },
+        "allCoworkers": "Všichni kolegové",
+        "mixed": "Různé",
+        "allSetTo": "Všichni kolegové: {level}",
+        "someSetTo": "{count, plural, one {# kolega: {level}} few {# kolegové: {level}} many {# kolegy: {level}} other {# kolegů: {level}}}",
+        "undo": "Vrátit zpět",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Všichni jeho kolegové} nobody {Nikdo} other {{name}}}} one {# odesílatel, pak {others, select, everyone {všichni jeho kolegové} nobody {nikdo} other {{name}}}} few {# odesílatelé, pak {others, select, everyone {všichni jeho kolegové} nobody {nikdo} other {{name}}}} many {# odesílatele, pak {others, select, everyone {všichni jeho kolegové} nobody {nikdo} other {{name}}}} other {# odesílatelů, pak {others, select, everyone {všichni jeho kolegové} nobody {nikdo} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Vše} one {Omezeno pro # kolegu} few {Omezeno pro # kolegy} many {Omezeno pro # kolegy} other {Omezeno pro # kolegů}}",
         "noPlace": "Žádné"

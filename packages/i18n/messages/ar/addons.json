@@ -97,8 +97,14 @@
         "whoCanWrite": "من يمكنه المراسلة",
         "mail": {
             "open": "مفتوح",
-            "strict": "صارم"
+            "strict": "صارم",
+            "off": "متوقف"
         },
+        "allCoworkers": "كل الزملاء",
+        "mixed": "متنوع",
+        "allSetTo": "كل الزملاء: {level}",
+        "someSetTo": "{count, plural, zero {# زميل: {level}} one {زميل واحد: {level}} two {زميلان: {level}} few {# زملاء: {level}} many {# زميلًا: {level}} other {# زميل: {level}}}",
+        "undo": "تراجع",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} zero {# مرسل، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} one {مرسل واحد، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} two {مرسلان، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} few {# مرسلين، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} many {# مرسلًا، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} other {# مرسل، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {الكل} zero {مقيّدة لـ # زميل} one {مقيّدة لزميل واحد} two {مقيّدة لزميلين} few {مقيّدة لـ # زملاء} many {مقيّدة لـ # زميلًا} other {مقيّدة لـ # زميل}}",
         "noPlace": "لا شيء"

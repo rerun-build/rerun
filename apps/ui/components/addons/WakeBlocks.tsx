@@ -8,7 +8,6 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { CoworkerFace } from '@rerun/ui/inbox'
 import type { CSSProperties } from 'react'
-import { useAddonActions } from './addon-actions'
 import { ADDON_EVENTS, rowKey, withEvent, type AddonBlockProps, type AddonCoworker, type AddonView } from './addon'
 import { CoworkerPicker, useAccountOfRow } from './AddonBlocks'
 import { useLockReason } from './AddonConnection'
@@ -21,23 +20,15 @@ export function useWakeLock() {
     return (addon: AddonView, coworker: Pick<AddonCoworker, 'locked'>) => lockReason(coworker.locked) ?? (addon.rules.receivesMail === false ? t('wake.mailOff') : undefined)
 }
 
-function CoworkerCell({ addon, coworker, detail }: { addon: AddonView; coworker: AddonCoworker; detail: string | undefined }) {
-    const { openCoworker } = useAddonActions()
-    const content = (
-        <>
+function CoworkerCell({ coworker, detail }: { coworker: AddonCoworker; detail: string | null | undefined }) {
+    return (
+        <span className="flex min-w-0 items-center gap-2.5 text-start">
             <CoworkerFace agentId={coworker.id} size={24} />
             <span className="flex min-w-0 flex-col">
                 <span className="line-clamp-2 text-sm font-medium break-words @md/wake:line-clamp-1">{coworker.name}</span>
                 {detail && <span className="truncate text-xs text-muted-foreground">{detail}</span>}
             </span>
-        </>
-    )
-    const className = 'flex min-w-0 items-center gap-2.5 text-start'
-    if (addon.slug !== 'email' || !openCoworker) return <span className={className}>{content}</span>
-    return (
-        <button type="button" onClick={() => openCoworker(coworker.id)} className={cn(className, 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring')}>
-            {content}
-        </button>
+        </span>
     )
 }
 
@@ -72,11 +63,11 @@ export function WakeMatrix({ addon, onChange }: AddonBlockProps) {
                     </div>
                     {addon.coworkers.map(coworker => {
                         const reason = lockOf(addon, coworker)
-                        const detail = accountOf(coworker.accountId) ?? (coworker.unreached ? t('wake.unreached') : coworker.detail)
+                        const detail = accountOf(coworker.accountId) ?? (coworker.unreached ? t('wake.unreached') : null)
                         return (
                             <div key={rowKey(coworker)} role="row" className={cn(layout.row, 'items-center py-2.5', PANEL_ROW_SEPARATOR)}>
                                 <span role="rowheader" className={cn('flex min-w-0', layout.name)}>
-                                    <CoworkerCell addon={addon} coworker={coworker} detail={detail} />
+                                    <CoworkerCell coworker={coworker} detail={detail} />
                                 </span>
                                 {events.map(event => (
                                     <span key={event.key} role="cell" className="flex justify-center">

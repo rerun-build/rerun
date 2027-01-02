@@ -97,8 +97,14 @@
         "whoCanWrite": "מי יכול לכתוב",
         "mail": {
             "open": "פתוח",
-            "strict": "קפדני"
+            "strict": "קפדני",
+            "off": "כבוי"
         },
+        "allCoworkers": "כל העמיתים",
+        "mixed": "מעורב",
+        "allSetTo": "כל העמיתים: {level}",
+        "someSetTo": "{count, plural, one {עמית אחד: {level}} two {שני עמיתים: {level}} other {# עמיתים: {level}}}",
+        "undo": "ביטול",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} one {שולח אחד, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} two {שני שולחים, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} other {# שולחים, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {הכול} one {מוגבל לעמית אחד} two {מוגבל לשני עמיתים} other {מוגבל ל-# עמיתים}}",
         "noPlace": "ללא"

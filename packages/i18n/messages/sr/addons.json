@@ -97,8 +97,14 @@
         "whoCanWrite": "Ко може да пише",
         "mail": {
             "open": "Отворено",
-            "strict": "Строго"
+            "strict": "Строго",
+            "off": "Искључено"
         },
+        "allCoworkers": "Све колеге",
+        "mixed": "Различито",
+        "allSetTo": "Све колеге: {level}",
+        "someSetTo": "{count, plural, one {# колега: {level}} few {# колеге: {level}} other {# колега: {level}}}",
+        "undo": "Опозови",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Све његове колеге} nobody {Нико} other {{name}}}} one {# пошиљалац, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}} few {# пошиљаоца, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}} other {# пошиљалаца, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Сви} one {Ограничено за # колегу} few {Ограничено за # колеге} other {Ограничено за # колега}}",
         "noPlace": "Нема"

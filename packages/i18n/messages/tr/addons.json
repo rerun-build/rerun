@@ -97,8 +97,14 @@
         "whoCanWrite": "Kimler yazabilir",
         "mail": {
             "open": "Açık",
-            "strict": "Sıkı"
+            "strict": "Sıkı",
+            "off": "Kapalı"
         },
+        "allCoworkers": "Tüm coworker'lar",
+        "mixed": "Karışık",
+        "allSetTo": "Tüm coworker'lar: {level}",
+        "someSetTo": "{count, plural, one {# coworker: {level}} other {# coworker: {level}}}",
+        "undo": "Geri al",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Numaranın tüm coworker'ları} nobody {Hiç kimse} other {{name}}}} one {# gönderen, ardından {others, select, everyone {numaranın tüm coworker'ları} nobody {hiç kimse} other {{name}}}} other {# gönderen, ardından {others, select, everyone {numaranın tüm coworker'ları} nobody {hiç kimse} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Tümü} one {# coworker için sınırlı} other {# coworker için sınırlı}}",
         "noPlace": "Yok"

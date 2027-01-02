@@ -97,8 +97,14 @@
         "whoCanWrite": "Cine poate scrie",
         "mail": {
             "open": "Deschis",
-            "strict": "Strict"
+            "strict": "Strict",
+            "off": "Dezactivat"
         },
+        "allCoworkers": "Toți coworkerii",
+        "mixed": "Mixt",
+        "allSetTo": "Toți coworkerii: {level}",
+        "someSetTo": "{count, plural, one {# coworker: {level}} few {# coworkeri: {level}} other {# de coworkeri: {level}}}",
+        "undo": "Anulează",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Toți coworkerii săi} nobody {Nimeni} other {{name}}}} one {# expeditor, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}} few {# expeditori, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}} other {# de expeditori, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Toate} one {Limitat pentru # coworker} few {Limitat pentru # coworkeri} other {Limitat pentru # de coworkeri}}",
         "noPlace": "Niciunul"

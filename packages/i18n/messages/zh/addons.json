@@ -97,8 +97,14 @@
         "whoCanWrite": "谁可以发消息",
         "mail": {
             "open": "开放",
-            "strict": "严格"
+            "strict": "严格",
+            "off": "关闭"
         },
+        "allCoworkers": "所有同事",
+        "mixed": "混合",
+        "allSetTo": "所有同事：{level}",
+        "someSetTo": "{count, plural, other {# 位同事：{level}}}",
+        "undo": "撤销",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {其全部同事} nobody {无人} other {{name}}}} other {# 位发件人，其余：{others, select, everyone {其全部同事} nobody {无人} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {全部} other {# 位同事受限}}",
         "noPlace": "无"

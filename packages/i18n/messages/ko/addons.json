@@ -97,8 +97,14 @@
         "whoCanWrite": "메시지를 보낼 수 있는 사람",
         "mail": {
             "open": "개방",
-            "strict": "엄격"
+            "strict": "엄격",
+            "off": "끔"
         },
+        "allCoworkers": "모든 동료",
+        "mixed": "혼합",
+        "allSetTo": "모든 동료: {level}",
+        "someSetTo": "{count, plural, other {동료 #명: {level}}}",
+        "undo": "실행 취소",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {모든 동료} nobody {없음} other {{name}}}} other {발신자 #명, 그 외: {others, select, everyone {모든 동료} nobody {없음} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {전체} other {동료 #명 제한}}",
         "noPlace": "없음"

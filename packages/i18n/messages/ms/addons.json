@@ -97,8 +97,14 @@
         "whoCanWrite": "Siapa boleh menulis",
         "mail": {
             "open": "Terbuka",
-            "strict": "Ketat"
+            "strict": "Ketat",
+            "off": "Mati"
         },
+        "allCoworkers": "Semua coworker",
+        "mixed": "Bercampur",
+        "allSetTo": "Semua coworker: {level}",
+        "someSetTo": "{count, plural, other {# coworker: {level}}}",
+        "undo": "Buat asal",
         "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Semua coworkernya} nobody {Tiada siapa} other {{name}}}} other {# pengirim, kemudian {others, select, everyone {semua coworkernya} nobody {tiada siapa} other {{name}}}}}",
         "chatsValue": "{count, plural, =0 {Semua} other {Terhad untuk # coworker}}",
         "noPlace": "Tiada"
