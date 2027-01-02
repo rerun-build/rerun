@@ -44,6 +44,7 @@
         "coworkerApps": "Aplikasinya",
         "serversAndKeys": "Pelayan dan kunci",
         "secret": "Rahsia",
+        "login": "Log masuk",
         "api": "API",
         "server": "Pelayan MCP",
         "addOnWeb": "Tambah pelayan atau kunci di {host}",

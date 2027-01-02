@@ -44,6 +44,7 @@
         "coworkerApps": "このコワーカーのアプリ",
         "serversAndKeys": "サーバーとキー",
         "secret": "シークレット",
+        "login": "ログイン情報",
         "api": "API",
         "server": "MCPサーバー",
         "addOnWeb": "サーバーまたはキーは{host}で追加",

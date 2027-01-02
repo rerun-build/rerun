@@ -44,6 +44,7 @@
         "coworkerApps": "Jeho aplikace",
         "serversAndKeys": "Servery a klíče",
         "secret": "Tajný údaj",
+        "login": "Přihlášení",
         "api": "API",
         "server": "Server MCP",
         "addOnWeb": "Server nebo klíč přidej na {host}",

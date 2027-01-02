@@ -44,6 +44,7 @@
         "coworkerApps": "Zijn apps",
         "serversAndKeys": "Servers en sleutels",
         "secret": "Geheim",
+        "login": "Inloggegevens",
         "api": "API",
         "server": "MCP-server",
         "addOnWeb": "Voeg een server of sleutel toe op {host}",

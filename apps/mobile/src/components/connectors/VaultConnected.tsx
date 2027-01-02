@@ -70,6 +70,12 @@ export function ReconnectButton({ connector, onPress, busy = false }: { connecto
     )
 }
 
+const otherKindOf = (entry: WorkspaceVaultEntry) => {
+    if (entry.api) return 'api'
+    if (entry.login) return 'login'
+    return entry.kind === 'secret' ? 'secret' : 'server'
+}
+
 // A secret opens its entry, where its value is replaced; a server or an API is read here and changed on the web.
 function OtherRow({ entry, usedBy, onOpen }: { entry: WorkspaceVaultEntry; usedBy: string; onOpen?: () => void }) {
     const theme = useTheme()
@@ -89,7 +95,7 @@ function OtherRow({ entry, usedBy, onOpen }: { entry: WorkspaceVaultEntry; usedB
                     {entry.name}
                 </AppText>
                 <AppText variant="footnote" tone="muted" numberOfLines={1}>
-                    {`${entry.api ? t('api') : entry.kind === 'secret' ? t('secret') : t('server')} · ${usedBy}`}
+                    {`${t(otherKindOf(entry))} · ${usedBy}`}
                 </AppText>
             </View>
             {onOpen && <Icon name="chevron-right" size={14} color={theme.mutedForeground} />}

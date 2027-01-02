@@ -34,6 +34,8 @@ export const workspaceVaultEntrySchema = z.object({
     // A secret that opens an API the coworkers call without a shell (`detail` is then its host). Absent
     // on any other entry.
     api: z.boolean().optional(),
+    // The account a coworker made on a site (`account` is then its email). Absent on any other entry.
+    login: z.object({ site: z.string() }).optional(),
     // An app that asks before what a coworker posts or sends through it (X): whether it still does. Absent
     // on an app without the setting.
     askBeforeWriting: z.boolean().optional(),

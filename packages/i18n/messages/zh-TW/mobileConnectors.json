@@ -44,6 +44,7 @@
         "coworkerApps": "它的應用程式",
         "serversAndKeys": "伺服器與金鑰",
         "secret": "機密",
+        "login": "登入資訊",
         "api": "API",
         "server": "MCP 伺服器",
         "addOnWeb": "在 {host} 上新增伺服器或金鑰",

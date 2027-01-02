@@ -44,6 +44,7 @@
         "coworkerApps": "동료의 앱",
         "serversAndKeys": "서버와 키",
         "secret": "시크릿",
+        "login": "로그인 정보",
         "api": "API",
         "server": "MCP 서버",
         "addOnWeb": "서버나 키는 {host}에서 추가",

@@ -44,6 +44,7 @@
         "coworkerApps": "Uygulamaları",
         "serversAndKeys": "Sunucular ve anahtarlar",
         "secret": "Gizli anahtar",
+        "login": "Giriş bilgisi",
         "api": "API",
         "server": "MCP sunucusu",
         "addOnWeb": "{host} üzerinden sunucu veya anahtar ekle",

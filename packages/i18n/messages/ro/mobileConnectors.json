@@ -44,6 +44,7 @@
         "coworkerApps": "Aplicațiile sale",
         "serversAndKeys": "Servere și chei",
         "secret": "Secret",
+        "login": "Date de conectare",
         "api": "API",
         "server": "Server MCP",
         "addOnWeb": "Adăugați un server sau o cheie pe {host}",

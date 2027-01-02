@@ -86,6 +86,11 @@ export default function VaultEntrySheet() {
                         )}
                         {!secret && <Badge label={status.label} tone={status.tone} size="xs" />}
                     </View>
+                    {entry.login && (
+                        <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                            {entry.login.site}
+                        </AppText>
+                    )}
                 </View>
                 {/* First under the title: the keyboard lifts an Android sheet without shrinking it, so a field lower down ends up under it. */}
                 <SecretValueSetting caller={caller} entry={entry} onSaved={door.reload} />

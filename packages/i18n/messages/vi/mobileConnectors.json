@@ -44,6 +44,7 @@
         "coworkerApps": "Ứng dụng của nó",
         "serversAndKeys": "Máy chủ và khóa",
         "secret": "Bí mật",
+        "login": "Đăng nhập",
         "api": "API",
         "server": "Máy chủ MCP",
         "addOnWeb": "Thêm máy chủ hoặc khóa trên {host}",
